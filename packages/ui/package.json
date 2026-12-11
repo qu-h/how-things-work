@@ -1,0 +1,10 @@
+{
+  "name": "@htw/ui",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": { "typecheck": "tsc -p tsconfig.json", "test": "vitest run --passWithNoTests" },
+  "dependencies": {"react": "^19.3.1", "react-dom": "^19.3.1", "radix-ui": "^1.8.4", "class-variance-authority": "^0.7.1", "tailwind-merge": "^3.7.3", "clsx": "^2.1.1", "lucide-react": "^1.89.0"},
+  "devDependencies": {"@types/react": "^19.3.3", "@types/react-dom": "^19.3.0", "@testing-library/react": "^16.3.3", "jsdom": "^26.1.0"}
+}

@@ -1,0 +1,80 @@
+@import "tailwindcss";
+@source "../../../../packages/ui/src";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --page: #f5f7fa;
+  --surface: #ffffff;
+  --ink: #14252d;
+  --muted: #4b616c;
+  --line: #a8bac2;
+  --accent: #176258;
+  --accent-hover: #104d45;
+  --on-accent: #ffffff;
+  --tint: #e5f1ee;
+  --focus: #0565b3;
+}
+
+:root.dark {
+  color-scheme: dark;
+  --page: #101c22;
+  --surface: #18282f;
+  --ink: #edf6f5;
+  --muted: #b2c6cd;
+  --line: #536a74;
+  --accent: #82dac7;
+  --accent-hover: #a4e6d8;
+  --on-accent: #12362e;
+  --tint: #233e42;
+  --focus: #90ceff;
+}
+
+@theme inline {
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-on-accent: var(--on-accent);
+  --color-tint: var(--tint);
+}
+
+body {
+  min-height: 100vh;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  inset: 0 auto auto 1rem;
+  z-index: 60;
+  min-height: 44px;
+  border-radius: 0.5rem;
+  padding: 0.625rem 1rem;
+  background: var(--surface);
+  color: var(--accent);
+  transform: translateY(-150%);
+}
+
+.skip-link:focus { transform: translateY(1rem); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

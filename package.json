@@ -1,0 +1,22 @@
+{
+  "name": "how-things-work",
+  "private": true,
+  "packageManager": "pnpm@12.28.0",
+  "engines": { "node": ">=20.19.0" },
+  "scripts": {
+    "dev": "pnpm --filter @htw/web dev",
+    "build": "pnpm -r --if-present build",
+    "lint": "pnpm -r --if-present lint",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "test": "pnpm -r --if-present test",
+    "test:e2e": "pnpm --filter @htw/web test:e2e",
+    "content:validate": "pnpm --filter @htw/content-validator start",
+    "research:crawl": "pnpm --filter @htw/crawler start"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "@types/node": "^20.19.0",
+    "vitest": "^4.1.12",
+    "tsx": "^4.23.15"
+  }
+}

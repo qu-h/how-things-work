@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-24.04
+    env:
+      PNPM_CONFIG_VERIFY_DEPS_BEFORE_RUN: "false"
+    steps:
+      - uses: actions/checkout@v6
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "20.19.0"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm content:validate
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test --exclude '**/e2e/**'
+      - run: pnpm build
+      - run: pnpm --filter @htw/web exec playwright install --with-deps chromium
+      - run: pnpm test:e2e
+        env:
+          HTW_PLAYWRIGHT_BROWSER: chromium
