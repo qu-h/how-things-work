@@ -1,0 +1,43 @@
+## Learning objectives
+
+Trace a DNS lookup, distinguish a referral from an address, and predict whether a cached answer can still be used.
+
+## Prerequisites
+
+An IPv4 address identifies a network interface. A name such as www.example.com is easier to remember. How does a browser find the address?
+
+## Theory
+
+The device’s stub resolver asks a recursive resolver for an A record. The recursive resolver takes responsibility for finding the answer. It checks its cache first. On a miss here, it follows referrals, asking a more specific server each time. The root and .com servers each point the resolver onward.
+
+## Step by step
+
+1. Leave Preload cache entry off. Step 0 shows the stub’s request.
+2. Advance through steps 1–4. Follow the arrows back to the recursive resolver after each question. Notice how the delegation changes from com. to example.com.
+3. At steps 5–6 the authoritative server for example.com receives the question and returns the example address 192.0.2.7. The resolver stores it for five seconds.
+4. At step 7 the stub receives the address. Each further step advances the cache clock by one second.
+
+## Experiment
+
+Turn on Preload cache entry and set the age to four seconds. Predict the number of arrows before stepping forward. Only two remain, and the reply carries one second of TTL. Advance again to see expiry. Set the age to five seconds. Why do all eight arrows return?
+
+Changing either setting starts a new lookup. Age matters only when preloading is on. Reset repeats the same starting conditions.
+
+## Common misconceptions
+
+A hit does not restart the timer. The remaining TTL is the original lifetime minus the age, bounded below by zero. Expiry means the resolver needs fresh data in this model. The address itself may stay the same.
+
+## Glossary
+
+- **A** maps a name to an IPv4 address.
+- **NS** identifies a name server for a zone.
+- **TLD** means top-level domain, such as com.
+- **TTL** means time to live, measured in seconds.
+
+## Model limitations
+
+The address and five-second lifetime are illustrative. Exchanges take no simulated time. Only the final A record is cached. Real resolvers can reuse delegations, so an expired address need not cause another root query. Aliases, failures and DNSSEC are omitted.
+
+## Sources
+
+[RFC 1034, section 5.3.3](https://www.rfc-editor.org/rfc/rfc1034.html#section-5.3.3) describes resolver behavior. [RFC 1035, section 3.2.1](https://www.rfc-editor.org/rfc/rfc1035.html#section-3.2.1) defines the record fields.

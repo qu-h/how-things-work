@@ -1,0 +1,37 @@
+## Learning objectives
+
+Calculate equivalent resistance and use readings to check both of Kirchhoff’s laws. Predict the current through R1 when you add R3.
+
+## Prerequisites
+
+Review Ohm’s law, I = V/R. With volts and ohms, the result is in amperes. Multiply by 1,000 for milliamperes.
+
+## Theory
+
+**Series.** Charge has only one path, so every resistor carries the same current. Kirchhoff’s voltage law (KVL) says the drops around this loop add up to the supply voltage. Adding the I × R terms gives Req = R1 + R2, plus R3 when enabled.
+
+**Parallel.** Each branch connects to the same two nodes and sees the full supply voltage. Kirchhoff’s current law (KCL) says the current entering a junction equals the sum leaving it. Adding the V/R terms gives 1/Req = 1/R1 + 1/R2, plus 1/R3 when enabled.
+
+## Step by step
+
+1. Turn both toggles off. Set the source to 6 V, R1 to 100 Ω and R2 to 200 Ω. The total resistance is 300 Ω, so each resistor carries 20 mA. Check whether the 2 V and 4 V drops add up to the source voltage.
+2. Turn on **Connect in parallel**. Equivalent resistance falls to about 66.67 Ω. The 100 Ω branch carries 60 mA and the 200 Ω branch carries 30 mA. Compare their sum with the source current.
+3. Set R3 to 300 Ω. Predict the current through R1 before switching on **Add R3**.
+
+## Experiment
+
+Keep the source at 6 V. In parallel, R3 adds 20 mA, bringing the total to 110 mA. R1 still carries 60 mA because its voltage hasn’t changed. Leave R3 enabled and turn off **Connect in parallel**. All three resistors now carry 10 mA each. Increase only R3 and explain why the current through R1 changes in just one arrangement.
+
+## Common misconceptions
+
+Current does not get used up as it passes through successive resistors. The resistors convert electrical energy to heat. Parallel branches share current equally only when their resistances match or the voltage is zero.
+
+## Glossary
+
+- **Node** means a set of points joined by ideal wire at one potential.
+- **Branch** means a path between two nodes.
+- **Equivalent resistance** is the single resistance that draws the same source current at the same voltage.
+
+## Model limitations
+
+This steady DC model assumes an ideal voltage source, zero wire resistance and temperature-independent resistors. It ignores power ratings. Moving marks illustrate conventional current direction. Rounded readings may give slightly different sums.

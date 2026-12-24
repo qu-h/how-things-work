@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "observer-pattern",
+  "questions": [
+    {
+      "id": "score", "type": "single-choice", "objectiveIds": ["delivery"],
+      "prompt": { "vi": "A và B đã nhận 10 điểm. A hủy đăng ký. Subject gửi 42 điểm. A và B lần lượt hiển thị gì?", "en": "A and B received 10. A unsubscribes. The Subject sends 42. What do A and B display respectively?" },
+      "options": [
+        { "id": "both", "label": { "vi": "42 và 42", "en": "42 and 42" } },
+        { "id": "last", "label": { "vi": "10 và 42", "en": "10 and 42" } },
+        { "id": "blank", "label": { "vi": "Trống và 42", "en": "Blank and 42" } }
+      ],
+      "correctAnswers": ["last"],
+      "explanation": { "vi": "A giữ điểm cũ vì hủy đăng ký chỉ chặn lần gửi sau. B vẫn nhận 42.", "en": "A keeps its previous score because unsubscribing stops future deliveries. B still receives 42." }
+    },
+    {
+      "id": "cleanup", "type": "single-choice", "objectiveIds": ["lifetime"],
+      "prompt": { "vi": "Subject tồn tại suốt phiên và giữ tham chiếu mạnh đến màn hình qua callback. Khi đóng màn hình, nên làm gì?", "en": "A session-long Subject holds a strong reference to a screen through a callback. What should happen when the screen closes?" },
+      "options": [
+        { "id": "remove", "label": { "vi": "Hủy đăng ký callback của màn hình", "en": "Unsubscribe the screen’s callback" } },
+        { "id": "hide", "label": { "vi": "Chỉ ẩn màn hình", "en": "Only hide the screen" } },
+        { "id": "clear", "label": { "vi": "Đổi điểm thành 0", "en": "Set the score to 0" } }
+      ],
+      "correctAnswers": ["remove"],
+      "explanation": { "vi": "Hủy đăng ký cắt đường tham chiếu từ Subject qua callback. Chỉ ẩn màn hình vẫn có thể khiến bộ nhớ bị giữ lại.", "en": "Unsubscribing removes the reference path through the callback. Hiding the screen alone can keep its memory reachable." }
+    },
+    {
+      "id": "sequence", "type": "single-choice", "objectiveIds": ["order"],
+      "prompt": { "vi": "Nhật ký luôn ghi A trước B. Khi nào có thể dựa vào thứ tự gọi này trong ứng dụng khác?", "en": "The log always shows A before B. When can another app rely on that call order?" },
+      "options": [
+        { "id": "name", "label": { "vi": "Khi A đứng trước B theo bảng chữ cái", "en": "When A comes first alphabetically" } },
+        { "id": "repeat", "label": { "vi": "Sau mười lần thử giống nhau", "en": "After ten identical trials" } },
+        { "id": "contract", "label": { "vi": "Khi API cam kết thứ tự đó", "en": "When the API guarantees that order" } }
+      ],
+      "correctAnswers": ["contract"],
+      "explanation": { "vi": "Mô hình gọi theo thứ tự đăng ký. Design Pattern Observer không quy định mọi API phải làm vậy.", "en": "This model uses subscription order. The Observer Design Pattern leaves that choice to each implementation." }
+    }
+  ]
+}

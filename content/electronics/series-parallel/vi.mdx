@@ -1,0 +1,37 @@
+## Mục tiêu
+
+Tính điện trở tương đương và dùng số đo để kiểm tra hai định luật Kirchhoff. Dự đoán dòng qua R1 khi thêm R3.
+
+## Kiến thức cần có
+
+Ôn định luật Ohm, I = U/R. Khi U tính bằng vôn và R tính bằng ôm, I có đơn vị ampe. Nhân với 1 000 để đổi sang miliampe.
+
+## Lý thuyết
+
+**Nối tiếp.** Điện tích chỉ có một đường đi nên dòng qua các điện trở bằng nhau. Theo định luật điện áp Kirchhoff (KVL), tổng độ sụt áp trong vòng này bằng điện áp nguồn. Cộng từng tích I × R cho ta R tương đương = R1 + R2, cộng thêm R3 nếu có.
+
+**Song song.** Các nhánh nối vào cùng hai nút nên đều nhận toàn bộ điện áp nguồn. Theo định luật dòng điện Kirchhoff (KCL), dòng đi vào nút bằng tổng dòng đi ra. Cộng các dòng U/R cho ta 1/R tương đương = 1/R1 + 1/R2, cộng thêm 1/R3 nếu có.
+
+## Từng bước
+
+1. Tắt cả hai công tắc tùy chọn. Đặt nguồn 6 V, R1 = 100 Ω và R2 = 200 Ω. Điện trở tổng là 300 Ω nên dòng qua mỗi điện trở là 20 mA. Kiểm tra xem 2 V và 4 V cộng lại có bằng điện áp nguồn không.
+2. Bật **Mắc song song**. Điện trở tương đương còn khoảng 66,67 Ω. Nhánh 100 Ω dẫn 60 mA và nhánh 200 Ω dẫn 30 mA. Đối chiếu tổng với dòng nguồn.
+3. Đặt R3 = 300 Ω. Dự đoán dòng qua R1 trước khi bật **Thêm R3**.
+
+## Thí nghiệm
+
+Giữ nguồn ở 6 V. Khi mắc song song, R3 góp thêm 20 mA, nâng dòng tổng lên 110 mA. Dòng qua R1 vẫn là 60 mA vì điện áp hai đầu R1 không đổi. Giữ R3 và tắt **Mắc song song**. Lúc này dòng qua cả ba điện trở đều là 10 mA. Thử tăng riêng R3 và giải thích vì sao chỉ một cách mắc làm đổi dòng qua R1.
+
+## Ngộ nhận thường gặp
+
+Dòng điện không bị tiêu hao dần qua các điện trở nối tiếp. Điện trở chuyển điện năng thành nhiệt. Trong mạch song song, dòng chỉ chia đều khi các nhánh có điện trở bằng nhau hoặc điện áp bằng 0.
+
+## Thuật ngữ
+
+- **Nút** là tập hợp các điểm nối trực tiếp bằng dây lý tưởng, có cùng điện thế.
+- **Nhánh** là đường dẫn giữa hai nút.
+- **Điện trở tương đương** là điện trở đơn cho cùng dòng nguồn ở cùng điện áp.
+
+## Giới hạn mô hình
+
+Mạch một chiều ở trạng thái ổn định dùng nguồn áp lý tưởng, dây không có điện trở và điện trở không đổi theo nhiệt độ. Mô hình bỏ qua giới hạn công suất. Các vạch chuyển động chỉ minh họa chiều dòng điện. Số đo làm tròn có thể khiến tổng lệch nhẹ.

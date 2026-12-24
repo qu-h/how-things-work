@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "logic-gates",
+  "slug": "logic-gates",
+  "courseId": "electronics",
+  "moduleId": "fundamentals",
+  "order": 4,
+  "title": {
+    "vi": "Cổng logic",
+    "en": "Logic gates"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 10,
+  "prerequisites": [],
+  "renderer": "2d",
+  "simulationId": "logic-gates",
+  "parameters": [
+    {
+      "id": "gate",
+      "type": "select",
+      "label": {
+        "vi": "Cổng",
+        "en": "Gate"
+      },
+      "default": "and",
+      "options": [
+        {
+          "value": "and",
+          "label": {
+            "vi": "AND",
+            "en": "AND"
+          }
+        },
+        {
+          "value": "or",
+          "label": {
+            "vi": "OR",
+            "en": "OR"
+          }
+        },
+        {
+          "value": "not",
+          "label": {
+            "vi": "NOT",
+            "en": "NOT"
+          }
+        },
+        {
+          "value": "nand",
+          "label": {
+            "vi": "NAND",
+            "en": "NAND"
+          }
+        },
+        {
+          "value": "nor",
+          "label": {
+            "vi": "NOR",
+            "en": "NOR"
+          }
+        },
+        {
+          "value": "xor",
+          "label": {
+            "vi": "XOR",
+            "en": "XOR"
+          }
+        }
+      ]
+    },
+    {
+      "id": "a",
+      "type": "toggle",
+      "default": false,
+      "label": {
+        "vi": "Đầu vào A",
+        "en": "Input A"
+      }
+    },
+    {
+      "id": "b",
+      "type": "toggle",
+      "default": false,
+      "label": {
+        "vi": "Đầu vào B (trừ NOT)",
+        "en": "Input B (except NOT)"
+      }
+    }
+  ],
+  "steps": [
+    "inputs",
+    "invert",
+    "experiment"
+  ],
+  "learningObjectives": [
+    {
+      "id": "predict",
+      "text": {
+        "vi": "Dự đoán đầu ra của sáu cổng logic.",
+        "en": "Predict the output of six logic gates."
+      }
+    },
+    {
+      "id": "compare",
+      "text": {
+        "vi": "Dùng bảng chân trị để phân biệt OR và XOR.",
+        "en": "Distinguish OR from XOR using a truth table."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "All About Circuits — Multiple-input Gates",
+      "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-3/multiple-input-gates/",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "All About Circuits — The NOT Gate",
+      "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-3/not-gate/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

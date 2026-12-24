@@ -1,0 +1,41 @@
+## Mục tiêu học tập
+
+Dự đoán màn hình nào nhận điểm mới, giải thích vì sao màn hình đã đóng có thể vẫn chiếm bộ nhớ và nhận biết khi nào thứ tự thông báo có ý nghĩa.
+
+## Kiến thức cần có
+
+Biết danh sách dùng để lưu các phần tử và callback là hàm mà đối tượng khác có thể gọi sau này.
+
+## Lý thuyết
+
+Bảng điểm cung cấp dữ liệu cho màn hình trên tường (A), điện thoại (B) và màn hình của bình luận viên (C). Làm sao để điện thoại bắt đầu nhận điểm giữa trận mà không phải sửa mã tính điểm?
+
+Trong Design Pattern Observer, Subject giữ danh sách đăng ký. Mỗi Observer cung cấp một callback cập nhật theo cùng một giao diện. Khi gọi notify, Subject truyền điểm hiện tại cho từng bên đã đăng ký mà không cần biết điện thoại hiển thị điểm ra sao. Mũi tên biểu diễn kết nối trực tiếp từ Subject. Nhật ký ghi thứ tự gọi.
+
+## Từng bước
+
+1. Chọn Đặt lại và chỉnh điểm về 10. Đăng ký A rồi B. Dấu gạch ngang nghĩa là chưa nhận điểm nào.
+2. Chọn Gửi thông báo. Cả A và B đều hiện 10. C chưa có kết nối.
+3. Hủy đăng ký A rồi kéo thanh trượt đến 42. B vẫn hiện 10 cho đến khi bạn chọn Gửi thông báo. Lúc này chỉ B hiện 42.
+4. Đăng ký lại A rồi gửi thông báo. Nhật ký ghi B trước vì A vừa được thêm vào cuối danh sách.
+
+## Thử nghiệm
+
+Hủy mọi đăng ký rồi gửi 70 điểm. Dự đoán C sẽ hiện gì ngay sau khi đăng ký. C vẫn hiện dấu gạch ngang. Gửi lại 70 để C nhận điểm. So sánh hai dòng nhật ký có cùng số điểm.
+
+## Ngộ nhận thường gặp
+
+Đóng màn hình có thể vẫn để lại callback trong danh sách. Nếu Subject tồn tại lâu và giữ tham chiếu mạnh đến màn hình qua callback, bộ thu gom rác có thể chưa giải phóng được màn hình. Hãy hủy đăng ký khi đóng màn hình.
+
+Thứ tự gọi phụ thuộc vào API. Nếu B cần kết quả của A, hãy thể hiện rõ sự phụ thuộc đó, chẳng hạn bằng cách tính kết quả trước khi thông báo cho cả hai màn hình.
+
+## Thuật ngữ
+
+- Subject — đối tượng gửi thông báo.
+- Observer — bên nhận có callback cập nhật.
+- Subscribe và unsubscribe — đăng ký và hủy nhận thông báo về sau.
+- Notify — gửi cập nhật cho các bên đang đăng ký.
+
+## Giới hạn mô hình
+
+Ba màn hình chỉ được đăng ký một lần mỗi màn hình tại cùng thời điểm. Subject gọi đồng bộ theo thứ tự đăng ký. Thanh trượt chỉ đổi điểm chờ gửi. Nhật ký giữ tám thao tác. Mô hình bỏ qua lỗi callback, thay đổi danh sách trong khi gửi và quá trình cấp phát bộ nhớ thực tế.

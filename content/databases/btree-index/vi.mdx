@@ -1,0 +1,42 @@
+## Mục tiêu học tập
+
+Dự đoán lúc tách nút, lần theo đường tìm kiếm trong cây B+ và đối chiếu số phép so sánh khóa với cách quét toàn bộ.
+
+## Kiến thức cần có
+
+Biết sắp xếp số nguyên và nhận diện gốc, nút cha, nút con trong cây.
+
+## Nguyên lý chỉ mục
+
+Hãy hình dung bạn cần tìm đơn hàng số 85 trong một bảng. Nhiều chỉ mục cơ sở dữ liệu dùng biến thể cây B+. Trong mô hình này, các nút trong hình bầu dục chỉ đường. Các lá hình chữ nhật chứa các mục chỉ mục theo thứ tự và cùng nằm ở một độ sâu. Khóa phân cách là khóa nhỏ nhất trong cây con ngay bên phải nó. Vì thế, khi gặp khóa bằng giá trị cần tìm, ta đi sang phải.
+
+Ở đây **bậc m** nghĩa là mỗi nút trong có tối đa m con và mỗi lá chứa tối đa m − 1 khóa. Tài liệu khác có thể quy ước bậc khác. Trừ gốc, mỗi nút trong cần ít nhất một nửa số con tối đa, làm tròn lên. Mỗi lá cũng cần ít nhất một nửa sức chứa, làm tròn lên. Khi chèn, nút có thể tạm thời bị tràn.
+
+## Từng bước thực hiện
+
+1. Bắt đầu ở bậc 4 với chín bội số của 10 từ 10 đến 90. Đặt cả hai khóa là 85. Chọn Tiến một bước để xem từng thay đổi.
+2. Chèn 85 khiến lá cuối bị tràn. Tách lá thành [70, 80] và [85, 90]. Sao chép 85 lên nút cha.
+3. Gốc lúc này có năm con. Tách gốc và đưa 50 lên làm khóa phân cách ở gốc mới. Độ sâu của mọi lá cùng tăng một.
+4. Tìm 85. Đi qua [50], rồi [70, 85], đến [85, 90]. Ta so sánh một lần ở gốc, hai lần ở tầng giữa và một lần tại lá.
+
+## Thí nghiệm
+
+Đến bước so sánh. Đổi khóa cần tìm thành 84. Lá nào giúp loại trừ khóa này? Thử chèn 80. Cây bỏ qua khóa trùng nên số phép so sánh khi quét giảm còn chín. Đặt lại cả hai khóa là 85 và tăng bậc lên 6. Vì sao lá có thể nhận khóa mới mà không cần tách? Mỗi lần đổi thanh trượt, mô hình dựng lại cây từ chín khóa ban đầu rồi thực hiện một lần chèn.
+
+## Hiểu lầm thường gặp
+
+Gặp 85 ở nút trong mới chỉ xác định được nhánh cần đi. Số nút đi qua cũng khác số phép so sánh khóa. Với giá trị mặc định, ta đi qua ba nút và so sánh bốn lần. Khi quét toàn bộ, ta xét mỗi khóa dữ liệu một lần, kể cả sau khi đã tìm thấy.
+
+## Thuật ngữ
+
+- **Độ phân nhánh** là số con của một nút.
+- **Khóa phân cách** đánh dấu cận dưới của cây con bên phải.
+- **Tách nút** là chia nút bị tràn và cập nhật nút cha.
+
+## Giới hạn mô hình
+
+Mô hình xét các khóa từ trái sang phải, tính một phép so sánh ba chiều (nhỏ hơn, bằng hoặc lớn hơn) cho mỗi khóa được xét. Mô hình bỏ qua con trỏ tới hàng, liên kết giữa các lá, thao tác xóa, bộ nhớ đệm và truy cập đĩa. Không thể suy ra thời gian truy vấn từ các số đếm này. Ví dụ chỉ minh họa nguyên lý lập chỉ mục và không mô phỏng riêng một hệ quản trị cụ thể.
+
+## Nguồn tham khảo
+
+[UC Berkeley CS 186, B+Trees](https://cs186berkeley.net/notes/note4/) và [PostgreSQL, B-Tree Indexes](https://www.postgresql.org/docs/current/btree.html).

@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "dns-resolution",
+  "slug": "dns-resolution",
+  "courseId": "networking",
+  "moduleId": "fundamentals",
+  "order": 1,
+  "title": {
+    "vi": "Phân giải DNS",
+    "en": "DNS resolution"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 8,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "dns-resolution",
+  "parameters": [
+    {
+      "id": "warm",
+      "type": "toggle",
+      "default": false,
+      "label": {
+        "vi": "Nạp sẵn bản ghi vào bộ nhớ đệm",
+        "en": "Preload cache entry"
+      }
+    },
+    {
+      "id": "age",
+      "type": "slider",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "default": 2,
+      "unit": "s",
+      "label": {
+        "vi": "Tuổi bản ghi nạp sẵn",
+        "en": "Preloaded entry age"
+      }
+    }
+  ],
+  "steps": [
+    "lookup",
+    "cache",
+    "experiment"
+  ],
+  "learningObjectives": [
+    {
+      "id": "referral",
+      "text": {
+        "vi": "Lần theo chỉ dẫn từ máy chủ gốc và máy chủ .com.",
+        "en": "Trace referrals from the root and .com servers."
+      }
+    },
+    {
+      "id": "answer",
+      "text": {
+        "vi": "Xác định nguồn của bản ghi A khi bộ nhớ đệm trống.",
+        "en": "Identify the source of the A record on a cold lookup."
+      }
+    },
+    {
+      "id": "expiry",
+      "text": {
+        "vi": "Dùng TTL để dự đoán khi nào cần truy vấn lại.",
+        "en": "Use TTL to predict when a fresh lookup is needed."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "RFC 1034 — Domain Names — Concepts and Facilities",
+      "url": "https://www.rfc-editor.org/rfc/rfc1034.html",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "RFC 1035 — Domain Names — Implementation and Specification",
+      "url": "https://www.rfc-editor.org/rfc/rfc1035.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

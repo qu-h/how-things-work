@@ -1,0 +1,42 @@
+## Learning objectives
+
+Predict a split, trace a lookup through a B+ tree and count key comparisons against a full scan.
+
+## Prerequisites
+
+You should be able to order integers and identify the root, parent and children in a tree.
+
+## How the index works
+
+Imagine locating order 85 in a table. Many database indexes use a B+ tree variant. In this model, rounded internal nodes hold directions. Rectangular leaves hold the actual index entries in order, all at the same depth. A separator is the smallest key in the child immediately to its right. An equal key therefore sends the search right.
+
+Here **order m** means at most m children per internal node and at most m − 1 entries per leaf. Other texts define order differently. Except for the root, an internal node needs at least half of m children rounded up, and a leaf needs at least half of its capacity rounded up. Overflow is temporary during insertion.
+
+## Step by step
+
+1. Start with order 4 and the nine multiples of ten from 10 through 90. Set both keys to 85. Use Step forward to inspect each change.
+2. Inserting 85 overfills the last leaf. Split it into [70, 80] and [85, 90]. Copy 85 into the parent.
+3. The root now has five children. Split it and promote 50 to a new root. All leaves gain one level together.
+4. Search for 85. Follow [50], then [70, 85], then [85, 90]. Compare once at the root, twice in the middle and once in the leaf.
+
+## Experiment
+
+Go to the comparison step. Change the search key to 84. Which leaf rules it out? Try inserting 80 instead. The duplicate is ignored and the scan count drops to nine. Restore both keys to 85 and raise the order to 6. Explain why the leaf can now accept the new entry without splitting. Each slider change rebuilds the same nine-key starting tree and applies one insertion.
+
+## Common misconceptions
+
+Finding 85 in an internal node only selects a branch. Counting visited nodes also differs from counting key comparisons. Here the default lookup visits three nodes and compares four times. A full scan tests every data key once, even after a match.
+
+## Glossary
+
+- **Fanout** means the number of children of a node.
+- **Separator** marks the lower bound of a right subtree.
+- **Split** divides an overflowing node and updates its parent.
+
+## Model limits
+
+The model compares keys left to right, counting one three-way comparison per inspected key. It omits row pointers, sibling links, deletion, caching and disk access. These counts cannot predict query time. The example illustrates an indexing principle without reproducing a particular database engine.
+
+## Sources
+
+[UC Berkeley CS 186, B+Trees](https://cs186berkeley.net/notes/note4/) and [PostgreSQL, B-Tree Indexes](https://www.postgresql.org/docs/current/btree.html).

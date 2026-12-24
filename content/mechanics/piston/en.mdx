@@ -1,0 +1,28 @@
+## Where does the piston turn around?
+
+Watch the orange crank pin trace a circle. The green piston can only slide between the rails. The blue connecting rod pivots at both ends, so it can follow both paths without changing length.
+
+## Predict the position
+
+Measure **x** from the fixed crank centre to the piston pin along the rails. Measure angle **a** from the direction pointing right. You will need sine, cosine and the Pythagorean theorem.
+
+The crank pin is r sin(a) above the axis and r cos(a) along it. The rod of length L forms the hypotenuse of a right triangle. Add its horizontal side to the crank pin's horizontal coordinate.
+
+**x = r cos(a) + √(L² − r² sin²(a))**
+
+The positive root puts the piston to the right of the crank pin. Keeping L greater than r lets the crank complete a full turn.
+
+## Try one revolution
+
+1. **Start at 0°.** With r = 30 mm and L = 100 mm the two links line up. The piston pin is 130 mm from the centre.
+2. **Choose 90°.** Predict the reading before you click. The rod tilts, so x is only 95.39 mm. Compare with 270°. The rod tilts the other way and x stays the same.
+3. **Choose 180°.** The reading is 70 mm. The piston reverses at each extreme, called a dead centre. The distance between them is the **stroke**, (L + r) − (L − r) = 2r. Try a longer rod and compare the endpoints again.
+4. **Play at 1×.** At 30 revolutions per minute (rpm), one round trip takes 60/30 = 2 seconds. Double the rpm. Which readings at fixed angles change?
+
+## Check your prediction
+
+The cycle takes half as long and the positions at those angles stay the same. Even at constant rpm the piston slows to a stop at each end. Step by 1° near 0° and near 90° to compare how far it moves.
+
+## Model limits
+
+The crank centre lies on the slider axis. Links are rigid and joints have no play. The model describes motion only. It omits combustion, forces and friction. Part thicknesses are illustrative.

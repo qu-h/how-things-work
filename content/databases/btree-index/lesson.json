@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "btree-index",
+  "slug": "btree-index",
+  "courseId": "databases",
+  "moduleId": "indexes",
+  "order": 1,
+  "title": { "vi": "Chỉ mục B-tree với cây B+", "en": "B-tree indexes with a B+ tree" },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 12,
+  "prerequisites": [],
+  "renderer": "2d",
+  "simulationId": "btree-index",
+  "parameters": [
+    { "id": "order", "type": "slider", "label": { "vi": "Bậc của cây", "en": "Tree order" }, "min": 3, "max": 6, "step": 1, "default": 4 },
+    { "id": "insertion", "type": "slider", "label": { "vi": "Khóa cần chèn", "en": "Key to insert" }, "min": 1, "max": 99, "step": 1, "default": 85 },
+    { "id": "query", "type": "slider", "label": { "vi": "Khóa cần tìm", "en": "Search key" }, "min": 1, "max": 99, "step": 1, "default": 85 }
+  ],
+  "steps": ["start", "insert", "search", "compare"],
+  "learningObjectives": [
+    { "id": "split", "text": { "vi": "Dự đoán khi nào lá và gốc phải tách.", "en": "Predict leaf and root splits." } },
+    { "id": "route", "text": { "vi": "Lần theo khóa phân cách đến lá đích.", "en": "Follow separators to the target leaf." } },
+    { "id": "cost", "text": { "vi": "So sánh số phép so sánh khóa giữa hai cách tìm.", "en": "Compare key comparison counts for two lookup strategies." } }
+  ],
+  "sources": [
+    { "title": "UC Berkeley CS 186 — B+Trees", "url": "https://cs186berkeley.net/notes/note4/", "accessed": "2026-12-24" },
+    { "title": "PostgreSQL — B-Tree Indexes", "url": "https://www.postgresql.org/docs/current/btree.html", "accessed": "2026-12-24" }
+  ],
+  "reviewStatus": "draft"
+}

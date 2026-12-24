@@ -1,0 +1,37 @@
+## Learning objectives
+
+Calculate how long a charging capacitor takes to reach 63.2% of the supply voltage. Use that same interval to predict how much voltage remains during discharge.
+
+## Prerequisites
+
+Review Ohm’s law and unit conversions. One kΩ equals 1,000 Ω and one µF equals one millionth of a farad.
+
+## Why does the curve flatten?
+
+A 5 V source charges an initially empty capacitor through a resistor R. At first the full 5 V appears across R. As the capacitor voltage rises, the voltage across R falls, reducing the charging current. The capacitor still gains charge, but it gains less each second.
+
+The time constant τ = RC is in seconds when R is in ohms and C in farads. With V₀ = 5 V, the charging voltage is V(t) = V₀(1 − exp(−t/τ)). For discharge, disconnect the source and connect R across a capacitor initially at 5 V. Its voltage then follows V(t) = V₀ exp(−t/τ).
+
+## Step by step
+
+1. Set 5 kΩ and 200 µF with discharge off. Press Play and watch the initial slope.
+2. Select Go to τ. At 1 s the reading is about 3.161 V. Step forward or back to compare readings 0.01 s apart.
+3. Turn on Discharge from 5 V. Jump to τ again. About 1.839 V remains. Add the two readings at the same time to check your result.
+
+## Experiment
+
+Turn discharge off. Raise R to 10 kΩ while keeping C at 200 µF. Predict the time to reach 3.161 V, then check with the τ button. Repeat with 5 kΩ and 400 µF. Both trials take 2 s because the RC products match. Read the time labels carefully since the plot always spans 0 to 5τ.
+
+## Common misconception
+
+One τ does not fully charge the capacitor. Each τ leaves about 36.8% of the previous gap to the final voltage. Even after 5τ the charging voltage is about 0.034 V below 5 V.
+
+## Glossary
+
+- Capacitance C measures the magnitude of charge on one plate per volt between the plates.
+- The time constant τ describes how quickly voltage approaches its final value. A larger τ means a slower response.
+- exp(x) is the exponential function with base e.
+
+## Model limitations
+
+The model assumes constant R and C, no leakage and a source with zero internal resistance. Each parameter change starts a fresh trial at 0 V or 5 V. The toggle does not simulate switching partway through a trial.

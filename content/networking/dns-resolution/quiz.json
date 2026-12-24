@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "dns-resolution",
+  "questions": [
+    {
+      "id": "referral",
+      "type": "single-choice",
+      "objectiveIds": [
+        "referral"
+      ],
+      "prompt": {
+        "vi": "Máy chủ gốc trả về gì trong ví dụ này?",
+        "en": "What does the root return here?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Địa chỉ của trang web",
+            "en": "The website address"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Chỉ dẫn tới máy chủ .com",
+            "en": "A referral to .com servers"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Máy chủ gốc cho biết máy chủ tên của .com để bộ phân giải tiếp tục hỏi.",
+        "en": "The root identifies name servers for .com so the resolver can continue."
+      }
+    },
+    {
+      "id": "answer",
+      "type": "single-choice",
+      "objectiveIds": [
+        "answer"
+      ],
+      "prompt": {
+        "vi": "Khi bộ nhớ đệm trống, ai cung cấp bản ghi A cho bộ phân giải đệ quy?",
+        "en": "With a cold cache, who supplies the A record to the recursive resolver?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Máy chủ có thẩm quyền của example.com",
+            "en": "The authoritative server for example.com"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Máy chủ .com",
+            "en": "The .com server"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Máy chủ .com chỉ dẫn tới vùng example.com. Máy chủ của vùng này trả về địa chỉ IPv4.",
+        "en": "The .com server delegates example.com. The server for that zone returns the IPv4 address."
+      }
+    },
+    {
+      "id": "expiry",
+      "type": "single-choice",
+      "objectiveIds": [
+        "expiry"
+      ],
+      "prompt": {
+        "vi": "Bản ghi có TTL ban đầu 5 giây và đã lưu 4 giây. Sau khi trúng bộ nhớ đệm, còn bao lâu?",
+        "en": "A record with a five-second TTL is four seconds old. How much time remains after a hit?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "5 giây",
+            "en": "5 seconds"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "1 giây",
+            "en": "1 second"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Lấy 5 trừ 4 còn 1 giây. Đọc bản ghi không làm mới TTL.",
+        "en": "Five minus four leaves one second. Reading the entry does not renew its TTL."
+      }
+    }
+  ]
+}

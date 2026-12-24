@@ -1,0 +1,28 @@
+## Pít-tông đổi chiều ở đâu?
+
+Hãy quan sát chốt tay quay màu cam đi theo đường tròn. Pít-tông màu xanh lục chỉ có thể trượt giữa hai thanh dẫn hướng. Thanh truyền màu xanh lam có khớp xoay ở cả hai đầu nên theo được cả hai chuyển động mà vẫn giữ nguyên chiều dài.
+
+## Dự đoán vị trí
+
+Đo **x** từ tâm quay cố định đến chốt pít-tông dọc theo trục trượt. Đo góc **a** từ hướng nằm ngang sang phải. Bạn sẽ dùng sin, cos và định lý Pythagore.
+
+Chốt tay quay có độ cao r sin(a) so với trục và tọa độ ngang r cos(a). Thanh truyền dài L là cạnh huyền của một tam giác vuông. Cộng chiều dài cạnh nằm ngang với tọa độ ngang của chốt tay quay, ta được:
+
+**x = r cos(a) + √(L² − r² sin²(a))**
+
+Chọn căn dương vì chốt pít-tông nằm bên phải chốt tay quay. Điều kiện L lớn hơn r cho phép tay quay quay trọn vòng.
+
+## Thử một vòng quay
+
+1. **Bắt đầu ở 0°.** Với r = 30 mm và L = 100 mm, tay quay và thanh truyền thẳng hàng. Chốt pít-tông cách tâm quay 130 mm.
+2. **Chọn 90°.** Hãy đoán kết quả trước khi bấm. Thanh truyền nghiêng nên x chỉ bằng 95,39 mm. So sánh với 270°. Thanh truyền nghiêng theo hướng ngược lại nhưng x vẫn như cũ.
+3. **Chọn 180°.** Lúc này x bằng 70 mm. Pít-tông đổi chiều ở hai vị trí biên gọi là điểm chết. Khoảng cách giữa chúng là **hành trình**, bằng (L + r) − (L − r) = 2r. Hãy tăng chiều dài thanh truyền rồi so sánh lại hai vị trí biên.
+4. **Phát ở tốc độ 1×.** Với 30 vòng mỗi phút (rpm), một lượt đi và về mất 60/30 = 2 giây. Tăng gấp đôi tốc độ quay. Số đo tại các góc đã chọn thay đổi thế nào?
+
+## Kiểm tra dự đoán
+
+Chu kỳ giảm một nửa và vị trí tại từng góc vẫn giữ nguyên. Dù tay quay quay đều, pít-tông vẫn chậm dần rồi dừng tức thời ở mỗi đầu. Hãy tiến từng bước 1° gần 0° và gần 90° để so sánh quãng đường đi được.
+
+## Giới hạn mô hình
+
+Tâm quay nằm trên trục trượt. Các thanh cứng và khớp không có độ rơ. Mô hình chỉ mô tả chuyển động, bỏ qua quá trình cháy, lực và ma sát. Độ dày các chi tiết chỉ mang tính minh họa.

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "security",
+  "slug": "security",
+  "title": { "vi": "Bảo mật", "en": "Security" },
+  "modules": [
+    {
+      "id": "fundamentals",
+      "title": { "vi": "Kiến thức cơ bản", "en": "Fundamentals" },
+      "lessonIds": ["public-key", "tls-handshake"]
+    }
+  ]
+}

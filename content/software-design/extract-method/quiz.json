@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "extract-method",
+  "questions": [
+    {
+      "id": "input", "type": "single-choice", "objectiveIds": ["boundary"],
+      "prompt": { "vi": "Hàm shipping cần nhận giá trị nào từ hàm gọi?", "en": "Which value does shipping need from the caller?" },
+      "options": [
+        { "id": "free", "label": { "vi": "Cờ miễn phí free", "en": "The free flag" } },
+        { "id": "total", "label": { "vi": "Tiền hàng total", "en": "The subtotal total" } },
+        { "id": "fee", "label": { "vi": "Phí đã tính fee", "en": "The computed fee" } }
+      ],
+      "correctAnswers": ["total"],
+      "explanation": { "vi": "Khối được tách đọc total từ bên ngoài rồi tự tính free và fee.", "en": "The extracted block reads total from outside and computes free and fee locally." }
+    },
+    {
+      "id": "output", "type": "single-choice", "objectiveIds": ["boundary"],
+      "prompt": { "vi": "Nếu hàm gọi vẫn cộng total với kết quả của shipping, shipping phải trả về gì?", "en": "If the caller still adds total to the result of shipping, what must shipping return?" },
+      "options": [
+        { "id": "fee", "label": { "vi": "Riêng phí giao hàng", "en": "Only the shipping fee" } },
+        { "id": "sum", "label": { "vi": "Tiền hàng cộng phí", "en": "Subtotal plus shipping" } },
+        { "id": "flag", "label": { "vi": "Điều kiện miễn phí", "en": "The free shipping flag" } }
+      ],
+      "correctAnswers": ["fee"],
+      "explanation": { "vi": "Hàm gọi đã cộng tiền hàng. Nếu trả về cả tổng, đơn 49 sẽ thành 49 + 54 = 103.", "en": "The caller already adds the subtotal. Returning the full amount would turn 49 into 49 + 54 = 103." }
+    },
+    {
+      "id": "threshold", "type": "single-choice", "objectiveIds": ["behavior"],
+      "prompt": { "vi": "Đầu vào nào phát hiện lỗi đổi điều kiện từ ít nhất 50 thành lớn hơn 50?", "en": "Which input exposes a change from at least 50 to strictly above 50?" },
+      "options": [
+        { "id": "below", "label": { "vi": "49", "en": "49" } },
+        { "id": "above", "label": { "vi": "51", "en": "51" } },
+        { "id": "exact", "label": { "vi": "50", "en": "50" } }
+      ],
+      "correctAnswers": ["exact"],
+      "explanation": { "vi": "Chỉ tại 50 hai điều kiện mới khác nhau. Phiên bản lỗi thu thêm 5 và trả về 55.", "en": "Only 50 distinguishes the predicates. The faulty version charges 5 extra and returns 55." }
+    }
+  ]
+}

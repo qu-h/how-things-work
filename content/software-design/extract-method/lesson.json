@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "extract-method",
+  "slug": "extract-method",
+  "courseId": "software-design",
+  "moduleId": "fundamentals",
+  "order": 1,
+  "title": { "vi": "Extract Method – Tách hàm tính phí giao hàng", "en": "Extract Method – Isolate a shipping fee" },
+  "difficulty": "beginner",
+  "estimatedMinutes": 8,
+  "prerequisites": [],
+  "renderer": "2d",
+  "simulationId": "extract-method",
+  "parameters": [
+    {
+      "id": "total", "type": "slider", "min": 0, "max": 100, "step": 1, "default": 49,
+      "label": { "vi": "Tiền hàng trước phí", "en": "Subtotal before shipping" }
+    }
+  ],
+  "steps": ["select", "extract", "replace", "verify"],
+  "learningObjectives": [
+    {
+      "id": "boundary",
+      "text": { "vi": "Xác định đầu vào và giá trị trả về của hàm được tách.", "en": "Identify the input and return value of an extracted function." }
+    },
+    {
+      "id": "behavior",
+      "text": { "vi": "Kiểm tra hành vi hai phiên bản tại ngưỡng miễn phí.", "en": "Check both versions at the free shipping threshold." }
+    }
+  ],
+  "sources": [
+    { "title": "Martin Fowler — Extract Function", "url": "https://refactoring.com/catalog/extractFunction.html", "accessed": "2026-12-24" },
+    { "title": "Martin Fowler — Code Smell", "url": "https://martinfowler.com/bliki/CodeSmell.html", "accessed": "2026-12-24" }
+  ],
+  "reviewStatus": "draft"
+}

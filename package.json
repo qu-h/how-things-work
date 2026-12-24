@@ -11,6 +11,9 @@
     "test": "pnpm -r --if-present test",
     "test:e2e": "pnpm --filter @htw/web test:e2e",
     "content:validate": "pnpm --filter @htw/content-validator start",
+    "content:import": "tsx tools/content-importer/src/cli.ts",
+    "content:generate": "tsx tools/content-generator/src/cli.ts",
+    "content:translate": "tsx tools/translator/src/cli.ts",
     "research:crawl": "pnpm --filter @htw/crawler start"
   },
   "devDependencies": {

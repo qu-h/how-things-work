@@ -10,3 +10,6 @@ playwright-report/
 research/.cache/
 .agent-patches/
 .env*
+research/evidence/*.png
+research/screenshots/
+next-env.d.ts

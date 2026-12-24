@@ -1,0 +1,41 @@
+## Learning objectives
+
+Predict which displays receive the next score, explain why a closed display might stay in memory, and identify when delivery order matters.
+
+## Prerequisites
+
+Know that a list holds items and a callback is a function another object can call later.
+
+## Theory
+
+A scoreboard feeds a wall display (A), a phone (B) and a commentator’s monitor (C). How can a phone join mid-game without changing the scoring code?
+
+In the Observer Design Pattern, a Subject keeps a list of subscriptions. Each Observer provides the same kind of update callback. When the Subject calls notify, it passes the current score to each subscriber. It can do this without knowing how a phone draws the score. The arrows show direct connections from the Subject. The log lists calls in sequence.
+
+## Step by step
+
+1. Reset and set the score to 10. Subscribe A, then B. A dash means no score has arrived yet.
+2. Select Notify. Both displays show 10. C has no connection.
+3. Unsubscribe A and move the slider to 42. B still shows 10 until you select Notify. Now only B shows 42.
+4. Subscribe A again and select Notify. The log shows B first because A rejoined at the end.
+
+## Experiment
+
+Unsubscribe everyone and send 70. Predict what C will show immediately after subscribing. It still shows a dash. Send 70 again to deliver it to C. Compare the two log entries for the same score.
+
+## Common misconceptions
+
+Closing a screen may leave its callback registered. If a long-lived Subject holds a strong reference through that callback, the garbage collector may keep the screen alive. Release the subscription when the screen closes.
+
+Call order depends on the API. If B needs A’s result, make that dependency explicit, for example by computing the result before notifying either display.
+
+## Glossary
+
+- Subject — the object that sends updates.
+- Observer — a recipient with an update callback.
+- Subscribe and unsubscribe — start and stop future deliveries.
+- Notify — send an update to current subscribers.
+
+## Model limitations
+
+Three displays accept one subscription each. Calls are synchronous in subscription order. The slider changes only the pending score. The log keeps eight actions. The model omits callback failures, changes during delivery and actual memory allocation.

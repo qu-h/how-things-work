@@ -1,13 +1,13 @@
-import { expect, test as base, type Page } from "@playwright/test";
+import type { Page } from "@playwright/test";
+import { expect, test } from "./browser-test";
 
 const home = "/vi/";
 const englishHome = "/en/";
 const course = "/vi/courses/electronics/";
-const lesson = "/vi/courses/electronics/ohms-law/";
+const lesson = "/vi/lessons/ohms-law/";
 
 async function requireExport(page: Page, path: string) {
   const response = await page.request.head(path);
-  test.fixme(response.status() === 404, `Static route ${path} is pending.`);
   await expect(response).toBeOK();
 }
 
@@ -15,27 +15,10 @@ async function expectHeading(page: Page, name: string | RegExp) {
   await expect(page.getByRole("main").getByRole("heading", { level: 1, name })).toBeVisible();
 }
 
-const test = base.extend<{ browserErrors: void }>({
-  browserErrors: [
-    async ({ page }, use) => {
-      const errors: string[] = [];
-      page.on("pageerror", (error) => errors.push(error.message));
-      page.on("console", (message) => {
-        if (message.type() === "error") errors.push(message.text());
-      });
-      await use();
-      expect(errors, "browser console errors and uncaught exceptions").toEqual([]);
-    },
-    { auto: true },
-  ],
-});
-
 test("home opens the Vietnamese catalog", async ({ page }) => {
   await requireExport(page, "/");
   await requireExport(page, home);
-  await page.goto("/");
-  await expectHeading(page, "How Things Work");
-  await page.getByRole("link", { name: "Tiếp tục bằng tiếng Việt" }).click();
+  await page.goto("/", { waitUntil: "commit" });
   await expect(page).toHaveURL(/\/vi\/$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "vi");
   await expect(page.getByRole("main").getByRole("link", { name: /Điện tử/ })).toBeVisible();
@@ -61,6 +44,7 @@ test("lesson opens through navigation and as a static deep link", async ({ page 
   const response = await page.reload();
   expect(response?.ok()).toBe(true);
   await expectHeading(page, /Định luật Ohm/i);
+  await expect(page.getByText("I = 50 mA", { exact: true })).toBeVisible();
 });
 
 test("locale switch translates the catalog and marks the active language", async ({ page }) => {

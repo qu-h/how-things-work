@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "btree-index",
+  "questions": [
+    {
+      "id": "split",
+      "type": "single-choice",
+      "objectiveIds": [
+        "split"
+      ],
+      "prompt": {
+        "vi": "Ở bậc 4, chèn 85 vào lá [70, 80, 90] tạo ra hai lá nào?",
+        "en": "At order 4, which leaves result from inserting 85 into [70, 80, 90]?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "[70] và [80, 85, 90]",
+            "en": "[70] and [80, 85, 90]"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "[70, 80] và [85, 90]",
+            "en": "[70, 80] and [85, 90]"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "[70, 80] và [90]",
+            "en": "[70, 80] and [90]"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Lá chỉ chứa tối đa 3 khóa. Chia đều 4 khóa đã sắp xếp và sao chép 85 lên nút cha, vẫn giữ 85 ở lá phải.",
+        "en": "A leaf holds at most three keys. Divide the four sorted keys evenly and copy 85 to the parent while retaining it in the right leaf."
+      }
+    },
+    {
+      "id": "route",
+      "type": "single-choice",
+      "objectiveIds": [
+        "route"
+      ],
+      "prompt": {
+        "vi": "Tìm 70 tại nút trong [70, 85]. Đi tiếp thế nào?",
+        "en": "Searching for 70 at internal node [70, 85], what comes next?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Đi đến con giữa",
+            "en": "Visit the middle child"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Đi đến con trái",
+            "en": "Visit the left child"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Dừng tại nút này",
+            "en": "Stop here"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Con giữa chứa khóa từ 70 đến dưới 85. Phải đến lá để xác nhận kết quả.",
+        "en": "The middle child covers keys from 70 up to but excluding 85. Confirm the match at a leaf."
+      }
+    },
+    {
+      "id": "cost",
+      "type": "single-choice",
+      "objectiveIds": [
+        "cost"
+      ],
+      "prompt": {
+        "vi": "Sau khi chèn 85 ở bậc 4, tìm 85 cần bao nhiêu phép so sánh với cây và khi quét toàn bộ?",
+        "en": "After inserting 85 at order 4, how many comparisons does lookup of 85 take by tree and full scan?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "3 và 9",
+            "en": "3 and 9"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "3 và 10",
+            "en": "3 and 10"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "4 và 10",
+            "en": "4 and 10"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "So sánh lần lượt với 50, 70, 85 rồi 85 tại lá. Quét toàn bộ xét cả 10 khóa dữ liệu.",
+        "en": "Compare against 50, 70, 85 and finally 85 at the leaf. A full scan checks all ten data keys."
+      }
+    }
+  ]
+}

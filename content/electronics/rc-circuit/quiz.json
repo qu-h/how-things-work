@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "rc-circuit",
+  "questions": [
+    {
+      "id": "units",
+      "type": "single-choice",
+      "objectiveIds": [
+        "time"
+      ],
+      "prompt": {
+        "vi": "Với R = 10 kΩ và C = 200 µF, τ bằng bao nhiêu?",
+        "en": "For R = 10 kΩ and C = 200 µF, what is τ?"
+      },
+      "options": [
+        {
+          "id": "opt-0",
+          "label": {
+            "vi": "1 s",
+            "en": "1 s"
+          }
+        },
+        {
+          "id": "opt-1",
+          "label": {
+            "vi": "2 s",
+            "en": "2 s"
+          }
+        },
+        {
+          "id": "opt-2",
+          "label": {
+            "vi": "2000 s",
+            "en": "2000 s"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "opt-1"
+      ],
+      "explanation": {
+        "vi": "Đổi sang đơn vị cơ bản rồi nhân 10 000 Ω × 0,0002 F = 2 s.",
+        "en": "Convert to base units and multiply 10,000 Ω × 0.0002 F = 2 s."
+      }
+    },
+    {
+      "id": "charge",
+      "type": "single-choice",
+      "objectiveIds": [
+        "voltage"
+      ],
+      "prompt": {
+        "vi": "Tụ ban đầu chưa tích điện. Sau một τ nạp từ nguồn 5 V, điện áp tụ gần giá trị nào nhất?",
+        "en": "An empty capacitor charges from a 5 V supply. Which voltage is closest after one τ?"
+      },
+      "options": [
+        {
+          "id": "opt-0",
+          "label": {
+            "vi": "1,84 V",
+            "en": "1.84 V"
+          }
+        },
+        {
+          "id": "opt-1",
+          "label": {
+            "vi": "2,50 V",
+            "en": "2.50 V"
+          }
+        },
+        {
+          "id": "opt-2",
+          "label": {
+            "vi": "3,16 V",
+            "en": "3.16 V"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "opt-2"
+      ],
+      "explanation": {
+        "vi": "Sau một τ, tụ đạt khoảng 63,2% điện áp nguồn. Nhân với 5 V được khoảng 3,16 V.",
+        "en": "One τ closes about 63.2% of the initial gap. Multiplying by 5 V gives about 3.16 V."
+      }
+    },
+    {
+      "id": "remaining",
+      "type": "single-choice",
+      "objectiveIds": [
+        "voltage"
+      ],
+      "prompt": {
+        "vi": "Khi xả, sau hai τ còn bao nhiêu phần trăm điện áp ban đầu?",
+        "en": "During discharge, what fraction of the starting voltage remains after two τ?"
+      },
+      "options": [
+        {
+          "id": "opt-0",
+          "label": {
+            "vi": "13,5%",
+            "en": "13.5%"
+          }
+        },
+        {
+          "id": "opt-1",
+          "label": {
+            "vi": "36,8%",
+            "en": "36.8%"
+          }
+        },
+        {
+          "id": "opt-2",
+          "label": {
+            "vi": "0%",
+            "en": "0%"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "opt-0"
+      ],
+      "explanation": {
+        "vi": "Mỗi khoảng τ giữ lại khoảng 36,8% giá trị đầu khoảng. Hai lần liên tiếp cho 0,368 × 0,368 ≈ 0,135.",
+        "en": "Each τ leaves about 36.8% of the previous voltage. Applying that twice gives 0.368 × 0.368 ≈ 0.135."
+      }
+    }
+  ]
+}

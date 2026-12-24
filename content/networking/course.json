@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "networking",
+  "slug": "networking",
+  "title": { "vi": "Mạng máy tính", "en": "Networking" },
+  "modules": [
+    {
+      "id": "fundamentals",
+      "title": { "vi": "Kiến thức cơ bản", "en": "Fundamentals" },
+      "lessonIds": ["dns-resolution"]
+    }
+  ]
+}

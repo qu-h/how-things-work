@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "public-key",
+  "slug": "public-key",
+  "courseId": "security",
+  "moduleId": "fundamentals",
+  "order": 1,
+  "title": {
+    "vi": "Mật mã khóa công khai",
+    "en": "Public-key cryptography"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 8,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "public-key",
+  "parameters": [
+    {
+      "id": "signing",
+      "type": "toggle",
+      "default": false,
+      "label": {
+        "vi": "Ký thay vì mã hóa",
+        "en": "Sign instead of encrypting"
+      }
+    },
+    {
+      "id": "wrong-key",
+      "type": "toggle",
+      "default": false,
+      "label": {
+        "vi": "Bình thử khóa của Chi",
+        "en": "Bình tries Chi’s key"
+      }
+    }
+  ],
+  "steps": [
+    "roles",
+    "exchange",
+    "experiment"
+  ],
+  "learningObjectives": [
+    {
+      "id": "roles",
+      "text": {
+        "vi": "Chọn khóa cho từng thao tác mã hóa, giải mã, ký và xác minh.",
+        "en": "Choose keys for encryption, decryption, signing and verification."
+      }
+    },
+    {
+      "id": "visibility",
+      "text": {
+        "vi": "Dự đoán nội dung người nghe lén đọc được.",
+        "en": "Predict what an eavesdropper can read."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "RFC 8017 — PKCS #1: RSA Cryptography Specifications Version 2.2, sections 7–8",
+      "url": "https://www.rfc-editor.org/rfc/rfc8017.html",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "NIST CSRC Glossary — Digital signature",
+      "url": "https://csrc.nist.gov/glossary/term/digital_signature",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

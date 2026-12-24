@@ -1,0 +1,38 @@
+## Learning objectives
+
+Extract the shipping rule into a separate function. Identify what goes in and what comes out, then check what the customer pays in both versions.
+
+## Prerequisites
+
+You should be able to read a TypeScript function with a numeric parameter, local variables and a `return` statement. The expression `free ? 0 : 5` yields 0 when shipping is free and 5 otherwise.
+
+## Why extract a function?
+
+Refactoring changes the structure of code while preserving observable behavior. A Code Smell is a clue that a design deserves a closer look. One example is Long Method, where several responsibilities make a function hard to follow. Line count alone cannot tell you where to split it.
+
+In this short example, orders of at least 50 units qualify for free shipping. Reading `shipping(total)` tells you what the extra charge represents before you need to read the eligibility rule.
+
+## Step by step
+
+1. Select the two fee lines in `before`. The variable `total` already exists outside the block.
+2. Create `shipping(total)`. Keep `free` local because the remaining code only needs `fee`. Return `fee`.
+3. Replace the two lines with a call. Keep the addition in the caller. The names `before` and `after` let the lesson run both versions side by side.
+4. Compare the results for the same input. Use Previous step to revisit the highlighted lines.
+
+## Experiment
+
+Predict what happens when the subtotal rises from 49 to 50. Slide through 49, 50 and 51. Both versions return 54, 50 and 51 respectively. At the threshold, the subtotal increases by 1 and the fee drops by 5, so the amount due falls by 4. Try 0 and 100 to check the endpoints.
+
+## Common misconceptions
+
+Testing only 49 and 51 misses a change from `>=` to `>`. Changing eligibility changes behavior. Make that change separately with new tests. Extracting every line can also make readers jump between functions more often.
+
+## Glossary
+
+- Extract Method, also called Extract Function for standalone functions, gives a block of code a name and calls it at the original site.
+- A parameter carries input into a function. A return value carries the result back to the caller.
+- A regression test checks whether an edit broke known behavior.
+
+## Model limitations
+
+The model uses whole numbers from 0 to 100 in fictional units. Even a subtotal of 0 incurs a fee of 5 under this rule. Both functions are pure and only return numbers. Code that writes data or throws exceptions also requires checks for effect ordering and errors. Automated checks do not replace expert review.

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "databases",
+  "slug": "databases",
+  "title": { "vi": "Cơ sở dữ liệu", "en": "Databases" },
+  "modules": [{
+    "id": "indexes",
+    "title": { "vi": "Chỉ mục", "en": "Indexes" },
+    "lessonIds": ["btree-index"]
+  }]
+}

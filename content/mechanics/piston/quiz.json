@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "piston",
+  "questions": [
+    {
+      "id": "stroke",
+      "type": "single-choice",
+      "objectiveIds": [
+        "position"
+      ],
+      "prompt": {
+        "vi": "Với bán kính 30 mm, hành trình dài bao nhiêu?",
+        "en": "What is the stroke for a 30 mm crank radius?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "30 mm",
+            "en": "30 mm"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "60 mm",
+            "en": "60 mm"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "120 mm",
+            "en": "120 mm"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Hai điểm chết cách nhau hai lần bán kính, tức 60 mm.",
+        "en": "The two dead centres are two radii apart, or 60 mm."
+      }
+    },
+    {
+      "id": "quarter",
+      "type": "single-choice",
+      "objectiveIds": [
+        "position"
+      ],
+      "prompt": {
+        "vi": "Ở 90°, với r = 40 mm và L = 85 mm, x bằng bao nhiêu?",
+        "en": "At 90° with r = 40 mm and L = 85 mm, what is x?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "75 mm",
+            "en": "75 mm"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "85 mm",
+            "en": "85 mm"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "80 mm",
+            "en": "80 mm"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Thanh truyền nghiêng nên hình chiếu ngang dài √(85² − 40²) = 75 mm.",
+        "en": "The tilted rod projects √(85² − 40²) = 75 mm along the axis."
+      }
+    },
+    {
+      "id": "period",
+      "type": "single-choice",
+      "objectiveIds": [
+        "speed"
+      ],
+      "prompt": {
+        "vi": "Ở 30 vòng/phút, một vòng mất bao lâu trong mô hình?",
+        "en": "At 30 rpm, how long does one revolution take in model time?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "0.5 s",
+            "en": "0.5 s"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "1 s",
+            "en": "1 s"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "2 s",
+            "en": "2 s"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Chia 60 giây cho 30 vòng được 2 giây mỗi vòng.",
+        "en": "Divide 60 seconds by 30 revolutions to get 2 seconds per revolution."
+      }
+    }
+  ]
+}

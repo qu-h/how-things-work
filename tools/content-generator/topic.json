@@ -1,0 +1,6 @@
+{
+  "id": "ideal-switch",
+  "title": { "vi": "Công tắc lý tưởng", "en": "Ideal switch" },
+  "objective": { "vi": "Dự đoán trạng thái đèn khi đóng công tắc.", "en": "Predict the lamp state when the switch closes." },
+  "renderer": "2d"
+}

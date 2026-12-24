@@ -24,6 +24,7 @@ export function PageFrame({
             <span>How Things Work</span>
           </Link>
           <div className="flex flex-wrap items-center gap-2">
+            <Link href={`/${locale}/studio/`} className="inline-flex min-h-11 items-center rounded-md px-2 font-semibold underline">Studio</Link>
             <LocaleSwitch label={vi ? "Ngôn ngữ" : "Language"} locale={locale} options={languageOptions} />
             <ThemeToggle label={vi ? "Chế độ tối" : "Dark mode"} />
           </div>

@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "piston",
+  "slug": "piston",
+  "courseId": "mechanics",
+  "moduleId": "kinematics",
+  "order": 1,
+  "title": {
+    "vi": "Tay quay và con trượt – chuyển động của pít-tông",
+    "en": "Slider-crank mechanism and piston motion"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 10,
+  "prerequisites": [],
+  "renderer": "3d",
+  "simulationId": "piston",
+  "parameters": [
+    {
+      "id": "radius",
+      "type": "slider",
+      "unit": "mm",
+      "label": {
+        "vi": "Bán kính tay quay",
+        "en": "Crank radius"
+      },
+      "min": 15,
+      "max": 40,
+      "step": 5,
+      "default": 30
+    },
+    {
+      "id": "length",
+      "type": "slider",
+      "unit": "mm",
+      "label": {
+        "vi": "Chiều dài thanh truyền",
+        "en": "Rod length"
+      },
+      "min": 80,
+      "max": 150,
+      "step": 5,
+      "default": 100
+    },
+    {
+      "id": "rpm",
+      "type": "slider",
+      "unit": "rpm",
+      "label": {
+        "vi": "Tốc độ quay",
+        "en": "Crank speed"
+      },
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    }
+  ],
+  "steps": [
+    "intro",
+    "quarter",
+    "stroke",
+    "speed"
+  ],
+  "learningObjectives": [
+    {
+      "id": "position",
+      "text": {
+        "vi": "Tính vị trí và hành trình của pít-tông.",
+        "en": "Calculate piston position and stroke."
+      }
+    },
+    {
+      "id": "speed",
+      "text": {
+        "vi": "Dự đoán chu kỳ từ tốc độ quay.",
+        "en": "Predict cycle time from crank speed."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Geometric Kinematics for Slider Crank, p. 9",
+      "publisher": "Penn State",
+      "url": "https://www.me.psu.edu/sommer/me481/notes_03_01.pdf#page=9",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Kinematics & Dynamics of Machines — Slider-Crank",
+      "publisher": "Ohio University",
+      "url": "https://people.ohio.edu/williams/html/PDF/NotesBook3011.pdf#page=46",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "assets": [],
+  "reviewStatus": "draft"
+}

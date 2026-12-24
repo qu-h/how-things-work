@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "rc-circuit",
+  "slug": "rc-circuit",
+  "courseId": "electronics",
+  "moduleId": "fundamentals",
+  "order": 3,
+  "title": {
+    "vi": "Nạp và xả tụ điện trong mạch RC",
+    "en": "Charging and discharging an RC circuit"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 12,
+  "prerequisites": [
+    "ohms-law"
+  ],
+  "renderer": "2d",
+  "simulationId": "rc-circuit",
+  "parameters": [
+    {
+      "id": "resistance",
+      "type": "slider",
+      "unit": "kΩ",
+      "label": {
+        "vi": "Điện trở R",
+        "en": "Resistance R"
+      },
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "id": "capacitance",
+      "type": "slider",
+      "unit": "µF",
+      "label": {
+        "vi": "Điện dung C",
+        "en": "Capacitance C"
+      },
+      "min": 100,
+      "max": 500,
+      "step": 100,
+      "default": 200
+    },
+    {
+      "id": "discharge",
+      "type": "toggle",
+      "label": {
+        "vi": "Xả tụ từ 5 V",
+        "en": "Discharge from 5 V"
+      },
+      "default": false
+    }
+  ],
+  "steps": [
+    "charge",
+    "discharge",
+    "experiment"
+  ],
+  "learningObjectives": [
+    {
+      "id": "time",
+      "text": {
+        "vi": "Tính hằng số thời gian từ R và C.",
+        "en": "Calculate the time constant from R and C."
+      }
+    },
+    {
+      "id": "voltage",
+      "text": {
+        "vi": "Đọc điện áp tụ sau một hằng số thời gian khi nạp và xả.",
+        "en": "Read capacitor voltage after one time constant in both modes."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "OpenStax College Physics 21.6 — DC Circuits Containing Resistors and Capacitors",
+      "url": "https://pressbooks.bccampus.ca/collegephysics/chapter/dc-circuits-containing-resistors-and-capacitors/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

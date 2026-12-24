@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "tls-handshake",
+  "slug": "tls-handshake",
+  "courseId": "security",
+  "moduleId": "fundamentals",
+  "order": 2,
+  "title": {
+    "vi": "Bắt tay TLS 1.3",
+    "en": "TLS 1.3 handshake"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 9,
+  "prerequisites": [
+    "public-key"
+  ],
+  "renderer": "graph",
+  "simulationId": "tls-handshake",
+  "parameters": [
+    {
+      "id": "protection",
+      "type": "toggle",
+      "default": true,
+      "label": {
+        "vi": "Hiện trạng thái mã hóa",
+        "en": "Show encryption"
+      }
+    },
+    {
+      "id": "compare",
+      "type": "toggle",
+      "default": false,
+      "label": {
+        "vi": "So sánh số vòng với TLS 1.2",
+        "en": "Compare round trips with TLS 1.2"
+      }
+    }
+  ],
+  "steps": [
+    "exchange",
+    "authentication",
+    "experiment"
+  ],
+  "learningObjectives": [
+    {
+      "id": "exchange",
+      "text": {
+        "vi": "Xác định thông điệp được mã hóa đầu tiên.",
+        "en": "Identify the first encrypted message."
+      }
+    },
+    {
+      "id": "authentication",
+      "text": {
+        "vi": "Phân biệt CertificateVerify và Finished.",
+        "en": "Distinguish CertificateVerify from Finished."
+      }
+    },
+    {
+      "id": "latency",
+      "text": {
+        "vi": "So sánh thời gian chờ của máy khách qua số vòng khứ hồi.",
+        "en": "Compare client wait times in round trips."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "RFC 8446 — The Transport Layer Security (TLS) Protocol Version 1.3 (§2, §4)",
+      "url": "https://www.rfc-editor.org/rfc/rfc8446.html",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "RFC 5246 — The Transport Layer Security (TLS) Protocol Version 1.2 (§7.3)",
+      "url": "https://www.rfc-editor.org/rfc/rfc5246.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

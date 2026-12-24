@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "public-key",
+  "questions": [
+    {
+      "id": "encrypt",
+      "type": "single-choice",
+      "objectiveIds": [
+        "roles"
+      ],
+      "prompt": {
+        "vi": "An dùng khóa nào để gửi giờ hẹn bí mật cho Bình?",
+        "en": "Which key should An use to send Bình a confidential meeting time?"
+      },
+      "options": [
+        {
+          "id": "an",
+          "label": {
+            "vi": "Khóa riêng của An",
+            "en": "An’s private key"
+          }
+        },
+        {
+          "id": "binh",
+          "label": {
+            "vi": "Khóa công khai của Bình",
+            "en": "Bình’s public key"
+          }
+        },
+        {
+          "id": "chi",
+          "label": {
+            "vi": "Khóa công khai của Chi",
+            "en": "Chi’s public key"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "binh"
+      ],
+      "explanation": {
+        "vi": "An chọn khóa công khai đã xác thực của người nhận. Bình dùng khóa riêng tương ứng để giải mã.",
+        "en": "An selects the recipient’s authenticated public key. Bình decrypts with the matching private key."
+      }
+    },
+    {
+      "id": "verify",
+      "type": "single-choice",
+      "objectiveIds": [
+        "roles"
+      ],
+      "prompt": {
+        "vi": "An ký bằng khóa riêng. Bình cần khóa nào để xác minh?",
+        "en": "An signs with a private key. Which key does Bình need to verify?"
+      },
+      "options": [
+        {
+          "id": "an",
+          "label": {
+            "vi": "Khóa công khai của An",
+            "en": "An’s public key"
+          }
+        },
+        {
+          "id": "binh",
+          "label": {
+            "vi": "Khóa riêng của Bình",
+            "en": "Bình’s private key"
+          }
+        },
+        {
+          "id": "chi",
+          "label": {
+            "vi": "Khóa công khai của Chi",
+            "en": "Chi’s public key"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "an"
+      ],
+      "explanation": {
+        "vi": "Khóa xác minh phải cùng cặp với khóa ký của An. Dùng khóa của Chi sẽ thất bại.",
+        "en": "The verification key must match An’s signing key. Chi’s key fails this check."
+      }
+    },
+    {
+      "id": "observe",
+      "type": "single-choice",
+      "objectiveIds": [
+        "visibility"
+      ],
+      "prompt": {
+        "vi": "An gửi 9:00 kèm chữ ký mà không mã hóa. Ai đọc được giờ hẹn trên đường truyền?",
+        "en": "An sends 9:00 with a signature and no encryption. Who can read the time in transit?"
+      },
+      "options": [
+        {
+          "id": "an",
+          "label": {
+            "vi": "Chỉ An",
+            "en": "Only An"
+          }
+        },
+        {
+          "id": "binh",
+          "label": {
+            "vi": "Chỉ Bình",
+            "en": "Only Bình"
+          }
+        },
+        {
+          "id": "chi",
+          "label": {
+            "vi": "Cả người nghe lén cũng đọc được",
+            "en": "Even an eavesdropper"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "chi"
+      ],
+      "explanation": {
+        "vi": "Chữ ký giúp kiểm tra nguồn gốc và tính toàn vẹn. Tin nhắn đi kèm vẫn ở dạng rõ.",
+        "en": "The signature helps check origin and integrity. The accompanying message remains in plaintext."
+      }
+    }
+  ]
+}

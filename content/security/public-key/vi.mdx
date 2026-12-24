@@ -1,0 +1,41 @@
+## Mục tiêu học tập
+
+Chọn đúng khóa cho từng thao tác và dự đoán ai đọc được giờ hẹn của An.
+
+## Kiến thức cần có
+
+Bạn không cần biết trước về mật mã hay đại số. An gửi tin cho Bình. Một người nghe lén có thể quan sát đường truyền.
+
+## Lý thuyết
+
+Hãy hình dung Bình phát cho mọi người những ổ khóa đang mở và giữ chiếc chìa duy nhất mở được chúng. Ai cũng có thể khóa một hộp thư gửi cho Bình. Vì thế, chỉ nhìn hộp đã khóa, Bình chưa thể biết người gửi có phải An hay không.
+
+Khi xét chữ ký, hãy theo dõi cặp khóa của người gửi. An dùng khóa riêng để ký đúng nội dung tin nhắn. Ai có khóa công khai đã xác thực của An đều có thể kiểm tra tin nhắn cùng chữ ký. Nếu đổi giờ hẹn nhưng giữ chữ ký cũ, phép kiểm tra sẽ thất bại.
+
+## Từng bước
+
+1. Tắt cả hai công tắc. Ở bước 0, An nhận khóa công khai của Bình. Giả sử An đã kiểm tra chủ sở hữu khóa.
+2. Sang bước 1. An dùng khóa đó để mã hóa 9:00.
+3. Ở bước 2, đối chiếu sơ đồ với ô người nghe lén. Người này nhìn thấy bản mã.
+4. Ở bước 3, Bình dùng khóa riêng tương ứng để giải mã và đọc được 9:00.
+
+## Thí nghiệm
+
+Bật chế độ ký. Mỗi lần đổi tùy chọn, quá trình bắt đầu lại. Hãy đoán người nghe lén sẽ thấy gì. Ở bước 2, giờ hẹn được gửi ở dạng rõ cùng chữ ký. Ở bước 3, Bình dùng khóa công khai của An để xác minh chữ ký.
+
+Bây giờ hãy thử khóa của Chi rồi phát lại. Bình vẫn đọc được giờ hẹn nhưng không xác minh được chữ ký. Tắt chế độ ký và thử lại. Khóa riêng khác cặp cũng không giải mã được giờ hẹn.
+
+## Ngộ nhận thường gặp
+
+Chữ ký hợp lệ tự nó không che giấu tin nhắn hay chứng minh thời điểm gửi. Chỉ từ việc xác minh thất bại, ta chưa thể kết luận nội dung đã thay đổi hay người nhận chọn sai khóa.
+
+## Thuật ngữ
+
+- Cặp khóa — khóa công khai và khóa riêng tương ứng, dùng cho một mục đích cụ thể.
+- Bản rõ — nội dung ban đầu có thể đọc được.
+- Bản mã — dạng đã mã hóa của nội dung.
+- Tính toàn vẹn — sự bảo đảm rằng nội dung được bảo vệ vẫn nguyên vẹn.
+
+## Giới hạn mô hình
+
+Đây là mô hình giáo dục dùng ký hiệu, không tạo khóa hay thực hiện phép mật mã thật. Tùy chọn dùng sai khóa minh họa việc đối chiếu với một cặp khóa thử nghiệm khác. Trong thực tế, mỗi người tự giữ kín khóa riêng. Mô hình giả định khóa công khai đáng tin cậy và bỏ qua việc kiểm tra khi phân phối khóa, chi tiết triển khai cùng siêu dữ liệu mạng.

@@ -1,0 +1,44 @@
+## Mục tiêu học tập
+
+Tìm thông điệp được mã hóa đầu tiên, giải thích cách máy chủ chứng minh danh tính và so sánh thời gian chờ trước khi trình duyệt gửi yêu cầu đầu tiên.
+
+## Kiến thức cần có
+
+Ôn bài Mật mã khóa công khai. Khóa riêng tạo chữ ký và khóa công khai tương ứng dùng để xác minh chữ ký.
+
+## Lý thuyết
+
+Khi mở kết nối HTTPS mới, làm sao trình duyệt nhận ra đúng trang web nếu máy chủ gửi chứng chỉ trong một thông điệp đã mã hóa?
+
+Trong phiên bắt tay đầy đủ của TLS 1.3, mỗi bên kết hợp phần khóa công khai nhận được với giá trị riêng tạm thời của mình để suy ra cùng một bí mật. Hai bên không gửi bí mật chung qua mạng. Trình duyệt có khóa bắt tay trước khi xác thực máy chủ và vẫn phải kiểm tra danh tính bên kia.
+
+## Từng bước
+
+1. Ở bước 0 và 1, tìm key_share trong ClientHello và ServerHello. Trong ví dụ này, người quan sát đọc được cả hai thông điệp.
+2. Ở bước 2, EncryptedExtensions xác nhận các tùy chọn dưới sự bảo vệ của khóa bắt tay. Ở bước 3, trình duyệt kiểm tra chuỗi chứng chỉ và tên máy chủ.
+3. Ở bước 4, CertificateVerify gắn khóa ký của máy chủ với phiên này. Ở bước 5 và 6, mỗi bên kiểm tra Finished của bên kia dựa trên bản ghi bắt tay và vật liệu khóa đã suy ra.
+4. Ở bước 7, trình duyệt gửi dữ liệu ứng dụng bằng khóa riêng cho luồng dữ liệu này. Trình duyệt có thể gửi yêu cầu ngay sau Finished của mình.
+
+## Thử nghiệm
+
+Ẩn nhãn mã hóa. Dự đoán xem người nghe lén có đọc được Certificate không, rồi hiện nhãn ở bước 3. Sơ đồ ghi tên thông điệp theo góc nhìn của hai đầu kết nối.
+
+Bật so sánh với TLS 1.2 và đếm số lần đổi chiều. Từ bước 1 đến bước 5, máy chủ gửi liên tiếp mà không đợi máy khách trả lời. Giả sử mỗi vòng khứ hồi mất 40 ms, máy khách chờ khoảng 40 ms với TLS 1.3 và 80 ms với phiên bắt tay đầy đủ thông thường của TLS 1.2. Trong TLS 1.2, sau khi gửi Finished, máy khách còn chờ phản hồi cuối của máy chủ.
+
+## Hiểu lầm thường gặp
+
+Mỗi mũi tên không nhất thiết tốn cả một vòng khứ hồi. Khi nội dung đã mã hóa, người quan sát vẫn thấy thời điểm truyền và độ dài bản ghi. Chỉ gửi chứng chỉ chưa đủ để chứng minh máy chủ giữ khóa riêng tương ứng.
+
+## Thuật ngữ
+
+- RTT là thời gian từ lúc gửi thông điệp đến khi nhận phản hồi từ bên kia.
+- Một lượt gửi là nhóm thông điệp được gửi liên tiếp mà không đợi phản hồi.
+- Bản ghi bắt tay là lịch sử có thứ tự của các thông điệp bắt tay dùng để xác minh.
+
+## Giới hạn mô hình
+
+Sơ đồ theo mục 2 của RFC 8446, minh họa phiên xác thực máy chủ thành công. Mô hình bỏ qua yêu cầu thử lại, nối lại phiên, dữ liệu sớm, chứng chỉ máy khách và lỗi. Sơ đồ chọn yêu cầu đầu tiên của máy khách dù máy chủ có thể gửi dữ liệu sau Finished của mình. Tốc độ phát chỉ để minh họa. Ước tính theo RTT bỏ qua thời gian thiết lập TCP và xử lý. Mô hình không thực hiện phép mật mã thật.
+
+## Nguồn
+
+RFC 8446, mục 2 và 4. RFC 5246, mục 7.3 (đối chiếu với TLS 1.2 trước đây).

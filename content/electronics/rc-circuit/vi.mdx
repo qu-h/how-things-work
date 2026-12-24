@@ -1,0 +1,37 @@
+## Mục tiêu
+
+Tính thời gian để điện áp tụ đạt 63,2% điện áp nguồn khi nạp. Dùng cùng mốc thời gian để dự đoán điện áp còn lại khi xả.
+
+## Kiến thức cần có
+
+Ôn định luật Ohm và cách đổi đơn vị. Một kΩ bằng 1 000 Ω, một µF bằng một phần triệu F.
+
+## Vì sao đường cong thoải dần?
+
+Khi nạp, nguồn 5 V nối với tụ chưa tích điện qua điện trở R. Ban đầu toàn bộ 5 V đặt lên R. Khi điện áp tụ tăng, điện áp trên R giảm nên dòng nạp giảm. Tụ vẫn nhận thêm điện tích, nhưng mỗi giây nhận ít hơn.
+
+Hằng số thời gian τ = RC tính bằng giây khi R tính bằng Ω và C bằng F. Với V₀ = 5 V, điện áp tụ lúc nạp là V(t) = V₀(1 − exp(−t/τ)). Khi xả, ngắt nguồn và nối R giữa hai cực của tụ đã nạp đến 5 V. Khi đó V(t) = V₀ exp(−t/τ).
+
+## Từng bước
+
+1. Chọn 5 kΩ và 200 µF, tắt chế độ xả. Nhấn Phát và quan sát độ dốc lúc đầu.
+2. Chọn Đến mốc τ. Tại 1 s, điện áp đạt khoảng 3,161 V. Tiến hoặc lùi một bước để so sánh hai số đo cách nhau 0,01 s.
+3. Bật Xả tụ từ 5 V. Chọn lại mốc τ. Tụ còn khoảng 1,839 V. Cộng hai số đo tại cùng thời điểm để kiểm tra kết quả.
+
+## Thí nghiệm
+
+Tắt chế độ xả. Tăng R lên 10 kΩ và giữ C ở 200 µF. Dự đoán thời gian để đạt 3,161 V rồi kiểm tra bằng nút τ. Thử lại với 5 kΩ và 400 µF. Cả hai lần đều cho 2 s vì tích RC bằng nhau. Đọc các số trên trục thời gian vì đồ thị luôn trải từ 0 đến 5τ.
+
+## Dễ nhầm
+
+Một τ chưa phải lúc tụ đầy. Sau mỗi τ, khoảng cách tới điện áp cuối còn khoảng 36,8% khoảng cách trước đó. Ngay cả sau 5τ, điện áp nạp vẫn thấp hơn 5 V khoảng 0,034 V.
+
+## Thuật ngữ
+
+- Điện dung C là điện tích trên một bản tụ tính theo độ lớn trên mỗi vôn giữa hai bản.
+- Hằng số thời gian τ cho biết tốc độ tiến tới trạng thái cuối. τ càng lớn thì quá trình càng chậm.
+- exp(x) là hàm mũ cơ số e.
+
+## Giới hạn mô hình
+
+Đây là mạch lý tưởng với R và C không đổi, bỏ qua dòng rò và điện trở trong của nguồn. Mỗi lần đổi tham số bắt đầu một lượt mới từ 0 V hoặc 5 V. Công tắc trên màn hình không mô phỏng việc chuyển mạch giữa chừng.

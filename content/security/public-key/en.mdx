@@ -1,0 +1,41 @@
+## Learning objectives
+
+Choose the correct key for each operation and predict who can read An’s meeting time.
+
+## Prerequisites
+
+No prior cryptography or algebra is needed. An sends a message to Bình. A listener can observe the channel.
+
+## Theory
+
+Think of Bình handing out open padlocks while keeping the only key that opens them. Anyone can lock a note for Bình. That explains why receiving a locked note alone does not identify An.
+
+For a signature, follow the sender’s pair instead. An signs the exact message with a private signing key. Anyone with An’s authenticated public verification key can check the message and signature together. A different time would fail that check with the original signature.
+
+## Step by step
+
+1. Leave both switches off. At step 0, An obtains Bình’s public key. Assume its owner has been checked.
+2. Advance to step 1. An encrypts 9:00 using that key.
+3. At step 2, compare the diagram with the eavesdropper’s panel. The listener sees ciphertext.
+4. At step 3, Bình uses the matching private key to recover 9:00.
+
+## Experiment
+
+Turn on signing. Each change restarts the exchange. Before advancing, predict what the listener will see. At step 2 the time travels in the clear alongside the signature. At step 3 Bình verifies it with An’s public key.
+
+Now try Chi’s key and replay. Verification fails even though the time is readable. Turn signing off and repeat. The unrelated private key cannot recover the time either.
+
+## Common misconceptions
+
+A valid signature alone does not hide a message or prove when it was sent. A failed check alone cannot tell you whether the message changed or the wrong key was selected.
+
+## Glossary
+
+- Key pair — related public and private keys for a particular purpose.
+- Plaintext — the original readable message.
+- Ciphertext — the encrypted representation.
+- Integrity — assurance that the protected content has not changed.
+
+## Model limitations
+
+Educational symbols only. No real keys or cryptography are used. The wrong-key switch represents a comparison with an unrelated test pair. Private keys stay with their owners in practice. The model assumes trusted public keys and omits key distribution checks, implementation details and network metadata.

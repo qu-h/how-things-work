@@ -16,7 +16,7 @@ Workflow [CI](../../.github/workflows/ci.yml) chạy trên Linux với Node.js 2
 
 [Bộ smoke test](../../apps/web/e2e/smoke.spec.ts) kiểm tra trang chủ mở danh mục tiếng Việt, điều hướng đến khóa Điện tử, mở và tải lại URL bài Định luật Ohm, chuyển VI/EN và lưu chế độ tối sau khi tải lại. Test cũng bắt lỗi console và ngoại lệ JavaScript. Playwright chạy mobile 390 × 844 và desktop 1440 × 900.
 
-Trong giai đoạn dựng route, bước kiểm tra HTTP 404 đánh dấu test phụ thuộc là `fixme`. Khi route có trong bản xuất, test tự chạy toàn bộ assertion. Xem số lượt `fixme` trong kết quả. Khi các route smoke được hoàn thành, bỏ điều kiện `fixme` để việc mất route trở thành lỗi CI.
+Các route smoke đã có trong bản xuất. HTTP 404 làm test thất bại. Test trang chủ chờ chuyển hướng tự động từ `/` sang `/vi/`. Sau khi build, [bước sửa đường dẫn prefetch](../adr/0081-prefetch-windows.md) bổ sung các tệp mà trình duyệt yêu cầu trên Windows.
 
 Liệt kê test mà không khởi động browser hoặc máy chủ tĩnh.
 

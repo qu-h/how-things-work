@@ -1,0 +1,41 @@
+## Learning objectives
+
+Predict output Y for six logic gates and use one truth table row to distinguish OR from XOR.
+
+## Prerequisites
+
+You only need to recognize two switch positions. Here, off means 0 and on means 1. The pair 10 means A is on and B is off.
+
+## Theory
+
+Imagine an indicator lamp connected to two sensors, A and B. When should lamp Y light up?
+
+- AND requires both sensors to be on. OR requires at least one to be on.
+- XOR requires exactly one sensor to be on. Matching signals give Y = 0.
+- NAND inverts AND. NOR inverts OR. Wherever the original gate gives 1, its inverse gives 0, and vice versa.
+- NOT takes A alone and inverts it. Since A has only two possible values, the NOT table has just two rows.
+
+## Step by step
+
+1. Choose AND and turn off both A and B. Read the current row and the value of Y to the right of the gate.
+2. Turn on A, then B. Y reaches 1 only after the second switch.
+3. Keep row 11 and switch to NAND. Y drops to 0. Select row 01 in the table to check that Y returns to 1.
+4. Choose NOT. Change B, then A. Only A affects Y.
+
+## Experiment
+
+The lamp should warn you when the sensors disagree. Predict which gate will work, then record Y for OR and XOR in the order 00, 01, 10, 11. The first three rows match. In the last row OR still gives 1 while XOR gives 0. XOR therefore detects exactly the two cases of disagreement.
+
+## Common misconceptions
+
+OR remains true when both inputs are true. NAND does not require both inputs to be off. For instance, in row 10 NAND gives 1 while NOR gives 0.
+
+## Glossary
+
+- A bit is a value of 0 or 1.
+- A truth table lists every input combination and its corresponding output.
+- Inversion changes 0 to 1 and 1 to 0.
+
+## Model limitations
+
+Ideal gates respond instantly and have no memory. This model ignores propagation delay, noise and voltage thresholds. Logic 1 does not specify a particular voltage.

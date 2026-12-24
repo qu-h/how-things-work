@@ -1,0 +1,41 @@
+## Mục tiêu
+
+Dự đoán đầu ra Y của sáu cổng logic và dùng một hàng trong bảng chân trị để phân biệt OR với XOR.
+
+## Kiến thức cần có
+
+Chỉ cần biết đọc công tắc ở hai trạng thái. Trong bài này, tắt ứng với 0 và bật ứng với 1. Cặp 10 nghĩa là A bật, B tắt.
+
+## Nguyên lý
+
+Hãy tưởng tượng một đèn báo có hai cảm biến A và B. Khi nào đèn Y nên sáng?
+
+- AND yêu cầu cả hai cảm biến cùng bật. OR chỉ cần ít nhất một cảm biến bật.
+- XOR yêu cầu đúng một cảm biến bật. Hai tín hiệu giống nhau cho Y bằng 0.
+- NAND đảo kết quả AND. NOR đảo kết quả OR. Nếu cổng gốc cho 1 thì cổng đảo cho 0 và ngược lại.
+- NOT chỉ nhận A và đảo giá trị đó. Vì A chỉ có hai trạng thái, bảng của NOT chỉ có hai hàng.
+
+## Từng bước
+
+1. Chọn AND, tắt cả A và B. Đọc hàng đang chọn và giá trị Y ở bên phải cổng.
+2. Bật A rồi bật B. Y chỉ lên 1 ở lần bật thứ hai.
+3. Giữ nguyên hàng 11 và chuyển sang NAND. Y xuống 0. Chọn hàng 01 ngay trong bảng để kiểm tra Y trở về 1.
+4. Chọn NOT. Thử đổi B rồi đổi A. Chỉ A làm Y thay đổi.
+
+## Thí nghiệm
+
+Đèn cần báo khi hai cảm biến không đồng ý. Hãy dự đoán cổng phù hợp, rồi ghi Y của OR và XOR theo thứ tự 00, 01, 10, 11. Ba hàng đầu trùng nhau. Ở hàng cuối, OR vẫn cho 1 còn XOR cho 0. Vì vậy XOR phát hiện đúng hai trường hợp bất đồng.
+
+## Ngộ nhận thường gặp
+
+OR vẫn đúng khi cả hai đầu vào đều đúng. NAND cũng không có nghĩa là cả hai đầu vào đều tắt. Chẳng hạn, ở hàng 10, NAND cho 1 nhưng NOR cho 0.
+
+## Thuật ngữ
+
+- Bit là một giá trị 0 hoặc 1.
+- Bảng chân trị liệt kê mọi tổ hợp đầu vào cùng đầu ra tương ứng.
+- Phép đảo đổi 0 thành 1 và 1 thành 0.
+
+## Giới hạn mô hình
+
+Các cổng lý tưởng phản hồi ngay và không có bộ nhớ. Mô hình bỏ qua trễ lan truyền, nhiễu và ngưỡng điện áp. Mức 1 không quy định một điện áp cụ thể.

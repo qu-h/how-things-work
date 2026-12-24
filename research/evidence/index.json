@@ -1,0 +1,2418 @@
+[
+ {
+  "site": "well-kept-secrets",
+  "url": "https://well-kept-secrets.vercel.app/robots.txt",
+  "status": 200,
+  "looksLikeHtml": false,
+  "head": "User-agent: *\nAllow: /\n\nSitemap: https://well-kept-secrets.vercel.app/sitemap.xml\n"
+ },
+ {
+  "site": "electronics-101",
+  "url": "https://electronics-101-six.vercel.app/robots.txt",
+  "status": 200,
+  "looksLikeHtml": false,
+  "head": "User-agent: *\nAllow: /\n\nSitemap: https://electronics-101-six.vercel.app/sitemap.xml\n"
+ },
+ {
+  "site": "well-kept-secrets",
+  "url": "https://well-kept-secrets.vercel.app/sitemap.xml",
+  "status": 200,
+  "looksLikeHtml": false,
+  "head": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  <url><loc>https://well-kept-secrets.vercel.app/</loc><lastmod>2026-12-05</lastmod></url>\n</urlset>\n"
+ },
+ {
+  "site": "electronics-101",
+  "url": "https://electronics-101-six.vercel.app/sitemap.xml",
+  "status": 200,
+  "looksLikeHtml": false,
+  "head": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  <url>\n    <loc>https://electronics-101-six.vercel.app/</loc>\n    <lastmod>2026-11-28</lastmod>\n  </url>\n  <url>\n    <loc>https://electronics-101-six.vercel.app/closed-loop</loc>\n    <lastmod>2026-11"
+ },
+ {
+  "site": "well-kept-secrets",
+  "page": "home",
+  "url": "https://well-kept-secrets.vercel.app/",
+  "viewport": "1440x900",
+  "scheme": "light",
+  "observedAt": "2026-12-24T04:11:17.311Z",
+  "screenshot": "well-kept-secrets-home-desktop-light.png",
+  "title": "What Runs on Cryptography · Well-Kept Secrets",
+  "lang": "en",
+  "headings": [
+   {
+    "text": "What Runs on Cryptography"
+   },
+   {
+    "text": "A morning"
+   }
+  ],
+  "links": [
+   {
+    "text": "Well-Kept Secrets — home",
+    "href": "#/"
+   },
+   {
+    "text": "designed by@DilumSanjaya",
+    "href": "https://x.com/DilumSanjaya"
+   },
+   {
+    "text": "What Runs on Cryptography",
+    "href": "#/what-runs-on-crypto/1"
+   },
+   {
+    "text": "Who’s on the Wire",
+    "href": "#/who-is-on-the-wire/1"
+   },
+   {
+    "text": "What “Secure” Means",
+    "href": "#/security-goals/1"
+   },
+   {
+    "text": "The Math the World Bets On",
+    "href": "#/hard-problems/1"
+   },
+   {
+    "text": "From Caesar to Enigma",
+    "href": "#/caesar-to-enigma/1"
+   },
+   {
+    "text": "Keys & Brute Force",
+    "href": "#/keys-brute-force/1"
+   },
+   {
+    "text": "The ECB Penguin",
+    "href": "#/block-modes/1"
+   },
+   {
+    "text": "Hash Functions",
+    "href": "#/hashing/1"
+   },
+   {
+    "text": "Tamper Seals",
+    "href": "#/tamper-seals/1"
+   },
+   {
+    "text": "Randomness",
+    "href": "#/randomness/1"
+   },
+   {
+    "text": "Diffie–Hellman Key Exchange",
+    "href": "#/key-exchange/1"
+   },
+   {
+    "text": "RSA Step by Step",
+    "href": "#/rsa/1"
+   },
+   {
+    "text": "Why Factoring Is Hard",
+    "href": "#/factoring/1"
+   },
+   {
+    "text": "Elliptic Curves",
+    "href": "#/elliptic-curves/1"
+   },
+   {
+    "text": "Digital Signatures",
+    "href": "#/signatures/1"
+   },
+   {
+    "text": "HTTP in the Clear",
+    "href": "#/http-in-the-clear/1"
+   },
+   {
+    "text": "Certificates & Authorities",
+    "href": "#/certificates/1"
+   },
+   {
+    "text": "The TLS 1.3 Handshake",
+    "href": "#/tls-handshake/1"
+   },
+   {
+    "text": "Forging the Internet’s Phone Book",
+    "href": "#/dns/1"
+   },
+   {
+    "text": "SSL Stripping & HSTS",
+    "href": "#/ssl-stripping/1"
+   },
+   {
+    "text": "Radio Anyone Can Hear",
+    "href": "#/how-wifi-works/1"
+   },
+   {
+    "text": "WEP: Broken by Design",
+    "href": "#/wep/1"
+   },
+   {
+    "text": "WPA2 & the 4-Way Handshake",
+    "href": "#/wpa2/1"
+   },
+   {
+    "text": "Cracking Wi-Fi Passwords",
+    "href": "#/wifi-cracking/1"
+   },
+   {
+    "text": "The Café Attacker",
+    "href": "#/cafe-mitm/1"
+   },
+   {
+    "text": "Storing & Cracking Passwords",
+    "href": "#/password-storage/1"
+   },
+   {
+    "text": "Sessions & Cookies",
+    "href": "#/sessions-cookies/1"
+   },
+   {
+    "text": "Phishing & Two-Factor",
+    "href": "#/phishing-2fa/1"
+   },
+   {
+    "text": "Passkeys",
+    "href": "#/passkeys/1"
+   },
+   {
+    "text": "Log in with Google",
+    "href": "#/oauth/1"
+   },
+   {
+    "text": "SQL Injection",
+    "href": "#/sql-injection/1"
+   },
+   {
+    "text": "Cross-Site Scripting",
+    "href": "#/xss/1"
+   },
+   {
+    "text": "Memory Bugs & Heartbleed",
+    "href": "#/memory-bugs/1"
+   },
+   {
+    "text": "Zero-Days & Spyware",
+    "href": "#/zero-days/1"
+   },
+   {
+    "text": "Supply-Chain Attacks",
+    "href": "#/supply-chain/1"
+   },
+   {
+    "text": "Anatomy of a Card Payment",
+    "href": "#/card-payment/1"
+   },
+   {
+    "text": "From Stripe to Chip",
+    "href": "#/stripe-to-chip/1"
+   },
+   {
+    "text": "Tap to Pay & Wallets",
+    "href": "#/contactless/1"
+   },
+   {
+    "text": "Paying Online",
+    "href": "#/online-payments/1"
+   },
+   {
+    "text": "Bank Heists",
+    "href": "#/bank-heists/1"
+   },
+   {
+    "text": "Money Without a Bank",
+    "href": "#/double-spend/1"
+   },
+   {
+    "text": "Blocks & Proof of Work",
+    "href": "#/blockchain/1"
+   },
+   {
+    "text": "Keys, Wallets & Seed Phrases",
+    "href": "#/bitcoin-keys/1"
+   },
+   {
+    "text": "Anatomy of a Bitcoin Transaction",
+    "href": "#/bitcoin-transaction/1"
+   },
+   {
+    "text": "Smart Contracts & DeFi Hacks",
+    "href": "#/smart-contracts/1"
+   },
+   {
+    "text": "What Could Break Bitcoin",
+    "href": "#/breaking-bitcoin/1"
+   },
+   {
+    "text": "Crypto Heists",
+    "href": "#/crypto-heists/1"
+   },
+   {
+    "text": "Hijacking the Internet’s Map",
+    "href": "#/bgp/1"
+   },
+   {
+    "text": "Cables, Satellites & GPS",
+    "href": "#/cables-satellites/1"
+   },
+   {
+    "text": "Phone Networks & SS7",
+    "href": "#/telecom/1"
+   },
+   {
+    "text": "Turning Off the Lights",
+    "href": "#/power-grid/1"
+   },
+   {
+    "text": "Stuxnet",
+    "href": "#/stuxnet/1"
+   },
+   {
+    "text": "Ransomware Meets the Real World",
+    "href": "#/ransomware/1"
+   },
+   {
+    "text": "One Bad Update",
+    "href": "#/one-bad-update/1"
+   },
+   {
+    "text": "Can AI Break Encryption?",
+    "href": "#/ai-vs-encryption/1"
+   },
+   {
+    "text": "AI Bug Hunters",
+    "href": "#/ai-bug-hunters/1"
+   },
+   {
+    "text": "Deepfakes & AI Phishing",
+    "href": "#/deepfakes/1"
+   },
+   {
+    "text": "Prompt Injection",
+    "href": "#/prompt-injection/1"
+   }
+  ],
+  "buttons": [
+   {
+    "text": "Learn"
+   },
+   {
+    "text": "Challenges"
+   },
+   {
+    "text": "Sandbox"
+   },
+   {
+    "text": "Case Files"
+   },
+   {
+    "text": "Search the course"
+   },
+   {
+    "text": "Language: English"
+   },
+   {
+    "text": "Switch to dark theme"
+   },
+   {
+    "text": "01. The Stakes 0/4"
+   },
+   {
+    "text": "02. Secret Codes 0/6"
+   },
+   {
+    "text": "03. Public Keys 0/5"
+   },
+   {
+    "text": "04. HTTPS & the Web 0/5"
+   },
+   {
+    "text": "05. Wi-Fi & the Café 0/5"
+   },
+   {
+    "text": "06. Logins & Identity 0/5"
+   },
+   {
+    "text": "07. Breaking Software 0/5"
+   },
+   {
+    "text": "08. Money 0/5"
+   },
+   {
+    "text": "09. Cryptocurrency 0/7"
+   },
+   {
+    "text": "10. Critical Infrastructure 0/7"
+   },
+   {
+    "text": "11. The AI Age 0/7"
+   },
+   {
+    "text": "12. Quantum Computers 0/9"
+   },
+   {
+    "text": "13. Post-Quantum 0/6"
+   },
+   {
+    "text": "14. Whole Systems 0/4"
+   },
+   {
+    "text": "Progress 0 / 80"
+   },
+   {
+    "text": "Replay"
+   },
+   {
+    "text": "Pause"
+   },
+   {
+    "text": "1 Morning"
+   },
+   {
+    "text": "2 Everything talks"
+   },
+   {
+    "text": "3 Listening"
+   },
+   {
+    "text": "4 Locks"
+   },
+   {
+    "text": "5 Stones"
+   },
+   {
+    "text": "6 Two kinds"
+   },
+   {
+    "text": "7 Crack"
+   },
+   {
+    "text": "8 Three ways"
+   },
+   {
+    "text": "9 Headlines"
+   },
+   {
+    "text": "10 Recap"
+   },
+   {
+    "text": "Back"
+   },
+   {
+    "text": "Next: Everything talks"
+   }
+  ],
+  "counts": {
+   "canvas": 0,
+   "svg": 170,
+   "input[type=range]": 0,
+   "nav": 3,
+   "aside": 2,
+   "main": 1,
+   "select": 0,
+   "[role=tab]": 0
+  },
+  "scrollWidth": 1440,
+  "requests": [
+   "https://well-kept-secrets.vercel.app/",
+   "https://well-kept-secrets.vercel.app/assets/index-BOXfxVzk.js",
+   "https://well-kept-secrets.vercel.app/assets/index-6jFTgAKq.css",
+   "https://well-kept-secrets.vercel.app/assets/jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2",
+   "https://well-kept-secrets.vercel.app/assets/jetbrains-mono-latin-ext-wght-normal-DBQx-q_a.woff2"
+  ]
+ },
+ {
+  "site": "well-kept-secrets",
+  "page": "home",
+  "url": "https://well-kept-secrets.vercel.app/",
+  "viewport": "1440x900",
+  "scheme": "dark",
+  "observedAt": "2026-12-24T04:11:22.743Z",
+  "screenshot": "well-kept-secrets-home-desktop-dark.png",
+  "title": "What Runs on Cryptography · Well-Kept Secrets",
+  "lang": "en",
+  "headings": [
+   {
+    "text": "What Runs on Cryptography"
+   },
+   {
+    "text": "A morning"
+   }
+  ],
+  "links": [
+   {
+    "text": "Well-Kept Secrets — home",
+    "href": "#/"
+   },
+   {
+    "text": "designed by@DilumSanjaya",
+    "href": "https://x.com/DilumSanjaya"
+   },
+   {
+    "text": "What Runs on Cryptography",
+    "href": "#/what-runs-on-crypto/1"
+   },
+   {
+    "text": "Who’s on the Wire",
+    "href": "#/who-is-on-the-wire/1"
+   },
+   {
+    "text": "What “Secure” Means",
+    "href": "#/security-goals/1"
+   },
+   {
+    "text": "The Math the World Bets On",
+    "href": "#/hard-problems/1"
+   },
+   {
+    "text": "From Caesar to Enigma",
+    "href": "#/caesar-to-enigma/1"
+   },
+   {
+    "text": "Keys & Brute Force",
+    "href": "#/keys-brute-force/1"
+   },
+   {
+    "text": "The ECB Penguin",
+    "href": "#/block-modes/1"
+   },
+   {
+    "text": "Hash Functions",
+    "href": "#/hashing/1"
+   },
+   {
+    "text": "Tamper Seals",
+    "href": "#/tamper-seals/1"
+   },
+   {
+    "text": "Randomness",
+    "href": "#/randomness/1"
+   },
+   {
+    "text": "Diffie–Hellman Key Exchange",
+    "href": "#/key-exchange/1"
+   },
+   {
+    "text": "RSA Step by Step",
+    "href": "#/rsa/1"
+   },
+   {
+    "text": "Why Factoring Is Hard",
+    "href": "#/factoring/1"
+   },
+   {
+    "text": "Elliptic Curves",
+    "href": "#/elliptic-curves/1"
+   },
+   {
+    "text": "Digital Signatures",
+    "href": "#/signatures/1"
+   },
+   {
+    "text": "HTTP in the Clear",
+    "href": "#/http-in-the-clear/1"
+   },
+   {
+    "text": "Certificates & Authorities",
+    "href": "#/certificates/1"
+   },
+   {
+    "text": "The TLS 1.3 Handshake",
+    "href": "#/tls-handshake/1"
+   },
+   {
+    "text": "Forging the Internet’s Phone Book",
+    "href": "#/dns/1"
+   },
+   {
+    "text": "SSL Stripping & HSTS",
+    "href": "#/ssl-stripping/1"
+   },
+   {
+    "text": "Radio Anyone Can Hear",
+    "href": "#/how-wifi-works/1"
+   },
+   {
+    "text": "WEP: Broken by Design",
+    "href": "#/wep/1"
+   },
+   {
+    "text": "WPA2 & the 4-Way Handshake",
+    "href": "#/wpa2/1"
+   },
+   {
+    "text": "Cracking Wi-Fi Passwords",
+    "href": "#/wifi-cracking/1"
+   },
+   {
+    "text": "The Café Attacker",
+    "href": "#/cafe-mitm/1"
+   },
+   {
+    "text": "Storing & Cracking Passwords",
+    "href": "#/password-storage/1"
+   },
+   {
+    "text": "Sessions & Cookies",
+    "href": "#/sessions-cookies/1"
+   },
+   {
+    "text": "Phishing & Two-Factor",
+    "href": "#/phishing-2fa/1"
+   },
+   {
+    "text": "Passkeys",
+    "href": "#/passkeys/1"
+   },
+   {
+    "text": "Log in with Google",
+    "href": "#/oauth/1"
+   },
+   {
+    "text": "SQL Injection",
+    "href": "#/sql-injection/1"
+   },
+   {
+    "text": "Cross-Site Scripting",
+    "href": "#/xss/1"
+   },
+   {
+    "text": "Memory Bugs & Heartbleed",
+    "href": "#/memory-bugs/1"
+   },
+   {
+    "text": "Zero-Days & Spyware",
+    "href": "#/zero-days/1"
+   },
+   {
+    "text": "Supply-Chain Attacks",
+    "href": "#/supply-chain/1"
+   },
+   {
+    "text": "Anatomy of a Card Payment",
+    "href": "#/card-payment/1"
+   },
+   {
+    "text": "From Stripe to Chip",
+    "href": "#/stripe-to-chip/1"
+   },
+   {
+    "text": "Tap to Pay & Wallets",
+    "href": "#/contactless/1"
+   },
+   {
+    "text": "Paying Online",
+    "href": "#/online-payments/1"
+   },
+   {
+    "text": "Bank Heists",
+    "href": "#/bank-heists/1"
+   },
+   {
+    "text": "Money Without a Bank",
+    "href": "#/double-spend/1"
+   },
+   {
+    "text": "Blocks & Proof of Work",
+    "href": "#/blockchain/1"
+   },
+   {
+    "text": "Keys, Wallets & Seed Phrases",
+    "href": "#/bitcoin-keys/1"
+   },
+   {
+    "text": "Anatomy of a Bitcoin Transaction",
+    "href": "#/bitcoin-transaction/1"
+   },
+   {
+    "text": "Smart Contracts & DeFi Hacks",
+    "href": "#/smart-contracts/1"
+   },
+   {
+    "text": "What Could Break Bitcoin",
+    "href": "#/breaking-bitcoin/1"
+   },
+   {
+    "text": "Crypto Heists",
+    "href": "#/crypto-heists/1"
+   },
+   {
+    "text": "Hijacking the Internet’s Map",
+    "href": "#/bgp/1"
+   },
+   {
+    "text": "Cables, Satellites & GPS",
+    "href": "#/cables-satellites/1"
+   },
+   {
+    "text": "Phone Networks & SS7",
+    "href": "#/telecom/1"
+   },
+   {
+    "text": "Turning Off the Lights",
+    "href": "#/power-grid/1"
+   },
+   {
+    "text": "Stuxnet",
+    "href": "#/stuxnet/1"
+   },
+   {
+    "text": "Ransomware Meets the Real World",
+    "href": "#/ransomware/1"
+   },
+   {
+    "text": "One Bad Update",
+    "href": "#/one-bad-update/1"
+   },
+   {
+    "text": "Can AI Break Encryption?",
+    "href": "#/ai-vs-encryption/1"
+   },
+   {
+    "text": "AI Bug Hunters",
+    "href": "#/ai-bug-hunters/1"
+   },
+   {
+    "text": "Deepfakes & AI Phishing",
+    "href": "#/deepfakes/1"
+   },
+   {
+    "text": "Prompt Injection",
+    "href": "#/prompt-injection/1"
+   }
+  ],
+  "buttons": [
+   {
+    "text": "Learn"
+   },
+   {
+    "text": "Challenges"
+   },
+   {
+    "text": "Sandbox"
+   },
+   {
+    "text": "Case Files"
+   },
+   {
+    "text": "Search the course"
+   },
+   {
+    "text": "Language: English"
+   },
+   {
+    "text": "Switch to dark theme"
+   },
+   {
+    "text": "01. The Stakes 0/4"
+   },
+   {
+    "text": "02. Secret Codes 0/6"
+   },
+   {
+    "text": "03. Public Keys 0/5"
+   },
+   {
+    "text": "04. HTTPS & the Web 0/5"
+   },
+   {
+    "text": "05. Wi-Fi & the Café 0/5"
+   },
+   {
+    "text": "06. Logins & Identity 0/5"
+   },
+   {
+    "text": "07. Breaking Software 0/5"
+   },
+   {
+    "text": "08. Money 0/5"
+   },
+   {
+    "text": "09. Cryptocurrency 0/7"
+   },
+   {
+    "text": "10. Critical Infrastructure 0/7"
+   },
+   {
+    "text": "11. The AI Age 0/7"
+   },
+   {
+    "text": "12. Quantum Computers 0/9"
+   },
+   {
+    "text": "13. Post-Quantum 0/6"
+   },
+   {
+    "text": "14. Whole Systems 0/4"
+   },
+   {
+    "text": "Progress 0 / 80"
+   },
+   {
+    "text": "Replay"
+   },
+   {
+    "text": "Pause"
+   },
+   {
+    "text": "1 Morning"
+   },
+   {
+    "text": "2 Everything talks"
+   },
+   {
+    "text": "3 Listening"
+   },
+   {
+    "text": "4 Locks"
+   },
+   {
+    "text": "5 Stones"
+   },
+   {
+    "text": "6 Two kinds"
+   },
+   {
+    "text": "7 Crack"
+   },
+   {
+    "text": "8 Three ways"
+   },
+   {
+    "text": "9 Headlines"
+   },
+   {
+    "text": "10 Recap"
+   },
+   {
+    "text": "Back"
+   },
+   {
+    "text": "Next: Everything talks"
+   }
+  ],
+  "counts": {
+   "canvas": 0,
+   "svg": 170,
+   "input[type=range]": 0,
+   "nav": 3,
+   "aside": 2,
+   "main": 1,
+   "select": 0,
+   "[role=tab]": 0
+  },
+  "scrollWidth": 1440,
+  "requests": [
+   "https://well-kept-secrets.vercel.app/",
+   "https://well-kept-secrets.vercel.app/assets/index-BOXfxVzk.js",
+   "https://well-kept-secrets.vercel.app/assets/index-6jFTgAKq.css",
+   "https://well-kept-secrets.vercel.app/assets/jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2",
+   "https://well-kept-secrets.vercel.app/assets/jetbrains-mono-latin-ext-wght-normal-DBQx-q_a.woff2"
+  ]
+ },
+ {
+  "site": "electronics-101",
+  "page": "home",
+  "url": "https://electronics-101-six.vercel.app/",
+  "viewport": "1440x900",
+  "scheme": "light",
+  "observedAt": "2026-12-24T04:11:22.747Z",
+  "screenshot": "electronics-101-home-desktop-light.png",
+  "title": "Electronics 101 — hands-on 3D lessons for beginners",
+  "lang": "en",
+  "headings": [
+   {
+    "text": "Electronics 101"
+   },
+   {
+    "text": "Battery"
+   },
+   {
+    "text": "Switch"
+   },
+   {
+    "text": "Bulb"
+   },
+   {
+    "text": "Circuit"
+   },
+   {
+    "text": "Switch"
+   }
+  ],
+  "links": [
+   {
+    "text": "Home",
+    "href": "#"
+   },
+   {
+    "text": "Lessons",
+    "href": "#"
+   },
+   {
+    "text": "Components",
+    "href": "#"
+   },
+   {
+    "text": "Settings",
+    "href": "#"
+   },
+   {
+    "text": "Language",
+    "href": "#"
+   },
+   {
+    "text": "Designed byx.com/DilumSanjaya",
+    "href": "https://x.com/DilumSanjaya"
+   }
+  ],
+  "buttons": [
+   {
+    "text": "Expand sidebar"
+   },
+   {
+    "text": "Battery"
+   },
+   {
+    "text": "Switch"
+   },
+   {
+    "text": "Bulb"
+   },
+   {
+    "text": "Fold the chart away"
+   },
+   {
+    "text": "Turn left"
+   },
+   {
+    "text": "Turn right"
+   },
+   {
+    "text": "Zoom out"
+   },
+   {
+    "text": "Zoom in"
+   },
+   {
+    "text": "Reset view"
+   },
+   {
+    "text": "View from above"
+   },
+   {
+    "text": "Overview"
+   },
+   {
+    "text": "Components"
+   },
+   {
+    "text": "Circuit"
+   },
+   {
+    "text": "Maths"
+   },
+   {
+    "text": "Open the circuit larger"
+   },
+   {
+    "text": "Put the values back"
+   },
+   {
+    "text": "Lesson: Basics"
+   },
+   {
+    "text": "Scroll back"
+   },
+   {
+    "text": "Scroll on"
+   },
+   {
+    "text": "Previous lesson"
+   },
+   {
+    "text": "Next lesson"
+   }
+  ],
+  "counts": {
+   "canvas": 1,
+   "svg": 67,
+   "input[type=range]": 0,
+   "nav": 1,
+   "aside": 1,
+   "main": 1,
+   "select": 0,
+   "[role=tab]": 6
+  },
+  "scrollWidth": 1440,
+  "requests": [
+   "https://electronics-101-six.vercel.app/",
+   "https://electronics-101-six.vercel.app/assets/fonts-latin-D09RdYjp.css",
+   "https://electronics-101-six.vercel.app/assets/index-D5regKeS.js",
+   "https://electronics-101-six.vercel.app/assets/three-D4ynir_D.js",
+   "blob:https://electronics-101-six.vercel.app/ed9d1fbc-e00d-40f6-bbd5-7939c3baeef6"
+  ]
+ },
+ {
+  "site": "electronics-101",
+  "page": "home",
+  "url": "https://electronics-101-six.vercel.app/",
+  "viewport": "1440x900",
+  "scheme": "dark",
+  "observedAt": "2026-12-24T04:11:27.126Z",
+  "screenshot": "electronics-101-home-desktop-dark.png",
+  "title": "Electronics 101 — hands-on 3D lessons for beginners",
+  "lang": "en",
+  "headings": [
+   {
+    "text": "Electronics 101"
+   },
+   {
+    "text": "Battery"
+   },
+   {
+    "text": "Switch"
+   },
+   {
+    "text": "Bulb"
+   },
+   {
+    "text": "Circuit"
+   },
+   {
+    "text": "Switch"
+   }
+  ],
+  "links": [
+   {
+    "text": "Home",
+    "href": "#"
+   },
+   {
+    "text": "Lessons",
+    "href": "#"
+   },
+   {
+    "text": "Components",
+    "href": "#"
+   },
+   {
+    "text": "Settings",
+    "href": "#"
+   },
+   {
+    "text": "Language",
+    "href": "#"
+   },
+   {
+    "text": "Designed byx.com/DilumSanjaya",
+    "href": "https://x.com/DilumSanjaya"
+   }
+  ],
+  "buttons": [
+   {
+    "text": "Expand sidebar"
+   },
+   {
+    "text": "Battery"
+   },
+   {
+    "text": "Switch"
+   },
+   {
+    "text": "Bulb"
+   },
+   {
+    "text": "Fold the chart away"
+   },
+   {
+    "text": "Turn left"
+   },
+   {
+    "text": "Turn right"
+   },
+   {
+    "text": "Zoom out"
+   },
+   {
+    "text": "Zoom in"
+   },
+   {
+    "text": "Reset view"
+   },
+   {
+    "text": "View from above"
+   },
+   {
+    "text": "Overview"
+   },
+   {
+    "text": "Components"
+   },
+   {
+    "text": "Circuit"
+   },
+   {
+    "text": "Maths"
+   },
+   {
+    "text": "Open the circuit larger"
+   },
+   {
+    "text": "Put the values back"
+   },
+   {
+    "text": "Lesson: Basics"
+   },
+   {
+    "text": "Scroll back"
+   },
+   {
+    "text": "Scroll on"
+   },
+   {
+    "text": "Previous lesson"
+   },
+   {
+    "text": "Next lesson"
+   }
+  ],
+  "counts": {
+   "canvas": 1,
+   "svg": 67,
+   "input[type=range]": 0,
+   "nav": 1,
+   "aside": 1,
+   "main": 1,
+   "select": 0,
+   "[role=tab]": 6
+  },
+  "scrollWidth": 1440,
+  "requests": [
+   "https://electronics-101-six.vercel.app/",
+   "https://electronics-101-six.vercel.app/assets/fonts-latin-D09RdYjp.css",
+   "https://electronics-101-six.vercel.app/assets/index-D5regKeS.js",
+   "https://electronics-101-six.vercel.app/assets/three-D4ynir_D.js",
+   "blob:https://electronics-101-six.vercel.app/3538c492-1d08-461d-92ac-9ca33ed36e2d"
+  ]
+ },
+ {
+  "site": "well-kept-secrets",
+  "page": "home",
+  "url": "https://well-kept-secrets.vercel.app/",
+  "viewport": "390x844",
+  "scheme": "light",
+  "observedAt": "2026-12-24T04:11:28.468Z",
+  "screenshot": "well-kept-secrets-home-mobile-light.png",
+  "title": "What Runs on Cryptography · Well-Kept Secrets",
+  "lang": "en",
+  "headings": [
+   {
+    "text": "What Runs on Cryptography"
+   },
+   {
+    "text": "A morning"
+   }
+  ],
+  "links": [
+   {
+    "text": "Well-Kept Secrets — home",
+    "href": "#/"
+   },
+   {
+    "text": "What Runs on Cryptography",
+    "href": "#/what-runs-on-crypto/1"
+   },
+   {
+    "text": "Who’s on the Wire",
+    "href": "#/who-is-on-the-wire/1"
+   },
+   {
+    "text": "What “Secure” Means",
+    "href": "#/security-goals/1"
+   },
+   {
+    "text": "The Math the World Bets On",
+    "href": "#/hard-problems/1"
+   },
+   {
+    "text": "From Caesar to Enigma",
+    "href": "#/caesar-to-enigma/1"
+   },
+   {
+    "text": "Keys & Brute Force",
+    "href": "#/keys-brute-force/1"
+   },
+   {
+    "text": "The ECB Penguin",
+    "href": "#/block-modes/1"
+   },
+   {
+    "text": "Hash Functions",
+    "href": "#/hashing/1"
+   },
+   {
+    "text": "Tamper Seals",
+    "href": "#/tamper-seals/1"
+   },
+   {
+    "text": "Randomness",
+    "href": "#/randomness/1"
+   },
+   {
+    "text": "Diffie–Hellman Key Exchange",
+    "href": "#/key-exchange/1"
+   },
+   {
+    "text": "RSA Step by Step",
+    "href": "#/rsa/1"
+   },
+   {
+    "text": "Why Factoring Is Hard",
+    "href": "#/factoring/1"
+   },
+   {
+    "text": "Elliptic Curves",
+    "href": "#/elliptic-curves/1"
+   },
+   {
+    "text": "Digital Signatures",
+    "href": "#/signatures/1"
+   },
+   {
+    "text": "HTTP in the Clear",
+    "href": "#/http-in-the-clear/1"
+   },
+   {
+    "text": "Certificates & Authorities",
+    "href": "#/certificates/1"
+   },
+   {
+    "text": "The TLS 1.3 Handshake",
+    "href": "#/tls-handshake/1"
+   },
+   {
+    "text": "Forging the Internet’s Phone Book",
+    "href": "#/dns/1"
+   },
+   {
+    "text": "SSL Stripping & HSTS",
+    "href": "#/ssl-stripping/1"
+   },
+   {
+    "text": "Radio Anyone Can Hear",
+    "href": "#/how-wifi-works/1"
+   },
+   {
+    "text": "WEP: Broken by Design",
+    "href": "#/wep/1"
+   },
+   {
+    "text": "WPA2 & the 4-Way Handshake",
+    "href": "#/wpa2/1"
+   },
+   {
+    "text": "Cracking Wi-Fi Passwords",
+    "href": "#/wifi-cracking/1"
+   },
+   {
+    "text": "The Café Attacker",
+    "href": "#/cafe-mitm/1"
+   },
+   {
+    "text": "Storing & Cracking Passwords",
+    "href": "#/password-storage/1"
+   },
+   {
+    "text": "Sessions & Cookies",
+    "href": "#/sessions-cookies/1"
+   },
+   {
+    "text": "Phishing & Two-Factor",
+    "href": "#/phishing-2fa/1"
+   },
+   {
+    "text": "Passkeys",
+    "href": "#/passkeys/1"
+   },
+   {
+    "text": "Log in with Google",
+    "href": "#/oauth/1"
+   },
+   {
+    "text": "SQL Injection",
+    "href": "#/sql-injection/1"
+   },
+   {
+    "text": "Cross-Site Scripting",
+    "href": "#/xss/1"
+   },
+   {
+    "text": "Memory Bugs & Heartbleed",
+    "href": "#/memory-bugs/1"
+   },
+   {
+    "text": "Zero-Days & Spyware",
+    "href": "#/zero-days/1"
+   },
+   {
+    "text": "Supply-Chain Attacks",
+    "href": "#/supply-chain/1"
+   },
+   {
+    "text": "Anatomy of a Card Payment",
+    "href": "#/card-payment/1"
+   },
+   {
+    "text": "From Stripe to Chip",
+    "href": "#/stripe-to-chip/1"
+   },
+   {
+    "text": "Tap to Pay & Wallets",
+    "href": "#/contactless/1"
+   },
+   {
+    "text": "Paying Online",
+    "href": "#/online-payments/1"
+   },
+   {
+    "text": "Bank Heists",
+    "href": "#/bank-heists/1"
+   },
+   {
+    "text": "Money Without a Bank",
+    "href": "#/double-spend/1"
+   },
+   {
+    "text": "Blocks & Proof of Work",
+    "href": "#/blockchain/1"
+   },
+   {
+    "text": "Keys, Wallets & Seed Phrases",
+    "href": "#/bitcoin-keys/1"
+   },
+   {
+    "text": "Anatomy of a Bitcoin Transaction",
+    "href": "#/bitcoin-transaction/1"
+   },
+   {
+    "text": "Smart Contracts & DeFi Hacks",
+    "href": "#/smart-contracts/1"
+   },
+   {
+    "text": "What Could Break Bitcoin",
+    "href": "#/breaking-bitcoin/1"
+   },
+   {
+    "text": "Crypto Heists",
+    "href": "#/crypto-heists/1"
+   },
+   {
+    "text": "Hijacking the Internet’s Map",
+    "href": "#/bgp/1"
+   },
+   {
+    "text": "Cables, Satellites & GPS",
+    "href": "#/cables-satellites/1"
+   },
+   {
+    "text": "Phone Networks & SS7",
+    "href": "#/telecom/1"
+   },
+   {
+    "text": "Turning Off the Lights",
+    "href": "#/power-grid/1"
+   },
+   {
+    "text": "Stuxnet",
+    "href": "#/stuxnet/1"
+   },
+   {
+    "text": "Ransomware Meets the Real World",
+    "href": "#/ransomware/1"
+   },
+   {
+    "text": "One Bad Update",
+    "href": "#/one-bad-update/1"
+   },
+   {
+    "text": "Can AI Break Encryption?",
+    "href": "#/ai-vs-encryption/1"
+   },
+   {
+    "text": "AI Bug Hunters",
+    "href": "#/ai-bug-hunters/1"
+   },
+   {
+    "text": "Deepfakes & AI Phishing",
+    "href": "#/deepfakes/1"
+   },
+   {
+    "text": "Prompt Injection",
+    "href": "#/prompt-injection/1"
+   },
+   {
+    "text": "AI Agents With Keys",
+    "href": "#/ai-agents/1"
+   }
+  ],
+  "buttons": [
+   {
+    "text": "Open the course menu"
+   },
+   {
+    "text": "Search the course"
+   },
+   {
+    "text": "Switch to dark theme"
+   },
+   {
+    "text": "Learn"
+   },
+   {
+    "text": "Challenges"
+   },
+   {
+    "text": "Sandbox"
+   },
+   {
+    "text": "Case Files"
+   },
+   {
+    "text": "Close the course menu"
+   },
+   {
+    "text": "01. The Stakes 0/4"
+   },
+   {
+    "text": "02. Secret Codes 0/6"
+   },
+   {
+    "text": "03. Public Keys 0/5"
+   },
+   {
+    "text": "04. HTTPS & the Web 0/5"
+   },
+   {
+    "text": "05. Wi-Fi & the Café 0/5"
+   },
+   {
+    "text": "06. Logins & Identity 0/5"
+   },
+   {
+    "text": "07. Breaking Software 0/5"
+   },
+   {
+    "text": "08. Money 0/5"
+   },
+   {
+    "text": "09. Cryptocurrency 0/7"
+   },
+   {
+    "text": "10. Critical Infrastructure 0/7"
+   },
+   {
+    "text": "11. The AI Age 0/7"
+   },
+   {
+    "text": "12. Quantum Computers 0/9"
+   },
+   {
+    "text": "13. Post-Quantum 0/6"
+   },
+   {
+    "text": "14. Whole Systems 0/4"
+   },
+   {
+    "text": "Progress 0 / 80"
+   },
+   {
+    "text": "Language: English"
+   },
+   {
+    "text": "Replay"
+   },
+   {
+    "text": "Pause"
+   },
+   {
+    "text": "Show the diagram full screen"
+   },
+   {
+    "text": "1 Morning"
+   },
+   {
+    "text": "2 Everything talks"
+   },
+   {
+    "text": "3 Listening"
+   },
+   {
+    "text": "4 Locks"
+   },
+   {
+    "text": "5 Stones"
+   },
+   {
+    "text": "6 Two kinds"
+   },
+   {
+    "text": "7 Crack"
+   },
+   {
+    "text": "8 Three ways"
+   },
+   {
+    "text": "9 Headlines"
+   },
+   {
+    "text": "10 Recap"
+   },
+   {
+    "text": "Back"
+   },
+   {
+    "text": "Next: Everything talks"
+   }
+  ],
+  "counts": {
+   "canvas": 0,
+   "svg": 170,
+   "input[type=range]": 0,
+   "nav": 3,
+   "aside": 2,
+   "main": 1,
+   "select": 0,
+   "[role=tab]": 0
+  },
+  "scrollWidth": 390,
+  "requests": [
+   "https://well-kept-secrets.vercel.app/",
+   "https://well-kept-secrets.vercel.app/assets/index-BOXfxVzk.js",
+   "https://well-kept-secrets.vercel.app/assets/index-6jFTgAKq.css",
+   "https://well-kept-secrets.vercel.app/assets/jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2",
+   "https://well-kept-secrets.vercel.app/assets/jetbrains-mono-latin-ext-wght-normal-DBQx-q_a.woff2"
+  ]
+ },
+ {
+  "site": "well-kept-secrets",
+  "page": "lesson1",
+  "url": "https://well-kept-secrets.vercel.app/#/",
+  "viewport": "390x844",
+  "scheme": "light",
+  "observedAt": "2026-12-24T04:11:31.230Z",
+  "screenshot": "well-kept-secrets-lesson1-mobile-light.png",
+  "title": "What Runs on Cryptography · Well-Kept Secrets",
+  "lang": "en",
+  "headings": [
+   {
+    "text": "What Runs on Cryptography"
+   },
+   {
+    "text": "A morning"
+   }
+  ],
+  "links": [
+   {
+    "text": "Well-Kept Secrets — home",
+    "href": "#/"
+   },
+   {
+    "text": "What Runs on Cryptography",
+    "href": "#/what-runs-on-crypto/1"
+   },
+   {
+    "text": "Who’s on the Wire",
+    "href": "#/who-is-on-the-wire/1"
+   },
+   {
+    "text": "What “Secure” Means",
+    "href": "#/security-goals/1"
+   },
+   {
+    "text": "The Math the World Bets On",
+    "href": "#/hard-problems/1"
+   },
+   {
+    "text": "From Caesar to Enigma",
+    "href": "#/caesar-to-enigma/1"
+   },
+   {
+    "text": "Keys & Brute Force",
+    "href": "#/keys-brute-force/1"
+   },
+   {
+    "text": "The ECB Penguin",
+    "href": "#/block-modes/1"
+   },
+   {
+    "text": "Hash Functions",
+    "href": "#/hashing/1"
+   },
+   {
+    "text": "Tamper Seals",
+    "href": "#/tamper-seals/1"
+   },
+   {
+    "text": "Randomness",
+    "href": "#/randomness/1"
+   },
+   {
+    "text": "Diffie–Hellman Key Exchange",
+    "href": "#/key-exchange/1"
+   },
+   {
+    "text": "RSA Step by Step",
+    "href": "#/rsa/1"
+   },
+   {
+    "text": "Why Factoring Is Hard",
+    "href": "#/factoring/1"
+   },
+   {
+    "text": "Elliptic Curves",
+    "href": "#/elliptic-curves/1"
+   },
+   {
+    "text": "Digital Signatures",
+    "href": "#/signatures/1"
+   },
+   {
+    "text": "HTTP in the Clear",
+    "href": "#/http-in-the-clear/1"
+   },
+   {
+    "text": "Certificates & Authorities",
+    "href": "#/certificates/1"
+   },
+   {
+    "text": "The TLS 1.3 Handshake",
+    "href": "#/tls-handshake/1"
+   },
+   {
+    "text": "Forging the Internet’s Phone Book",
+    "href": "#/dns/1"
+   },
+   {
+    "text": "SSL Stripping & HSTS",
+    "href": "#/ssl-stripping/1"
+   },
+   {
+    "text": "Radio Anyone Can Hear",
+    "href": "#/how-wifi-works/1"
+   },
+   {
+    "text": "WEP: Broken by Design",
+    "href": "#/wep/1"
+   },
+   {
+    "text": "WPA2 & the 4-Way Handshake",
+    "href": "#/wpa2/1"
+   },
+   {
+    "text": "Cracking Wi-Fi Passwords",
+    "href": "#/wifi-cracking/1"
+   },
+   {
+    "text": "The Café Attacker",
+    "href": "#/cafe-mitm/1"
+   },
+   {
+    "text": "Storing & Cracking Passwords",
+    "href": "#/password-storage/1"
+   },
+   {
+    "text": "Sessions & Cookies",
+    "href": "#/sessions-cookies/1"
+   },
+   {
+    "text": "Phishing & Two-Factor",
+    "href": "#/phishing-2fa/1"
+   },
+   {
+    "text": "Passkeys",
+    "href": "#/passkeys/1"
+   },
+   {
+    "text": "Log in with Google",
+    "href": "#/oauth/1"
+   },
+   {
+    "text": "SQL Injection",
+    "href": "#/sql-injection/1"
+   },
+   {
+    "text": "Cross-Site Scripting",
+    "href": "#/xss/1"
+   },
+   {
+    "text": "Memory Bugs & Heartbleed",
+    "href": "#/memory-bugs/1"
+   },
+   {
+    "text": "Zero-Days & Spyware",
+    "href": "#/zero-days/1"
+   },
+   {
+    "text": "Supply-Chain Attacks",
+    "href": "#/supply-chain/1"
+   },
+   {
+    "text": "Anatomy of a Card Payment",
+    "href": "#/card-payment/1"
+   },
+   {
+    "text": "From Stripe to Chip",
+    "href": "#/stripe-to-chip/1"
+   },
+   {
+    "text": "Tap to Pay & Wallets",
+    "href": "#/contactless/1"
+   },
+   {
+    "text": "Paying Online",
+    "href": "#/online-payments/1"
+   },
+   {
+    "text": "Bank Heists",
+    "href": "#/bank-heists/1"
+   },
+   {
+    "text": "Money Without a Bank",
+    "href": "#/double-spend/1"
+   },
+   {
+    "text": "Blocks & Proof of Work",
+    "href": "#/blockchain/1"
+   },
+   {
+    "text": "Keys, Wallets & Seed Phrases",
+    "href": "#/bitcoin-keys/1"
+   },
+   {
+    "text": "Anatomy of a Bitcoin Transaction",
+    "href": "#/bitcoin-transaction/1"
+   },
+   {
+    "text": "Smart Contracts & DeFi Hacks",
+    "href": "#/smart-contracts/1"
+   },
+   {
+    "text": "What Could Break Bitcoin",
+    "href": "#/breaking-bitcoin/1"
+   },
+   {
+    "text": "Crypto Heists",
+    "href": "#/crypto-heists/1"
+   },
+   {
+    "text": "Hijacking the Internet’s Map",
+    "href": "#/bgp/1"
+   },
+   {
+    "text": "Cables, Satellites & GPS",
+    "href": "#/cables-satellites/1"
+   },
+   {
+    "text": "Phone Networks & SS7",
+    "href": "#/telecom/1"
+   },
+   {
+    "text": "Turning Off the Lights",
+    "href": "#/power-grid/1"
+   },
+   {
+    "text": "Stuxnet",
+    "href": "#/stuxnet/1"
+   },
+   {
+    "text": "Ransomware Meets the Real World",
+    "href": "#/ransomware/1"
+   },
+   {
+    "text": "One Bad Update",
+    "href": "#/one-bad-update/1"
+   },
+   {
+    "text": "Can AI Break Encryption?",
+    "href": "#/ai-vs-encryption/1"
+   },
+   {
+    "text": "AI Bug Hunters",
+    "href": "#/ai-bug-hunters/1"
+   },
+   {
+    "text": "Deepfakes & AI Phishing",
+    "href": "#/deepfakes/1"
+   },
+   {
+    "text": "Prompt Injection",
+    "href": "#/prompt-injection/1"
+   },
+   {
+    "text": "AI Agents With Keys",
+    "href": "#/ai-agents/1"
+   }
+  ],
+  "buttons": [
+   {
+    "text": "Open the course menu"
+   },
+   {
+    "text": "Search the course"
+   },
+   {
+    "text": "Switch to dark theme"
+   },
+   {
+    "text": "Learn"
+   },
+   {
+    "text": "Challenges"
+   },
+   {
+    "text": "Sandbox"
+   },
+   {
+    "text": "Case Files"
+   },
+   {
+    "text": "Close the course menu"
+   },
+   {
+    "text": "01. The Stakes 0/4"
+   },
+   {
+    "text": "02. Secret Codes 0/6"
+   },
+   {
+    "text": "03. Public Keys 0/5"
+   },
+   {
+    "text": "04. HTTPS & the Web 0/5"
+   },
+   {
+    "text": "05. Wi-Fi & the Café 0/5"
+   },
+   {
+    "text": "06. Logins & Identity 0/5"
+   },
+   {
+    "text": "07. Breaking Software 0/5"
+   },
+   {
+    "text": "08. Money 0/5"
+   },
+   {
+    "text": "09. Cryptocurrency 0/7"
+   },
+   {
+    "text": "10. Critical Infrastructure 0/7"
+   },
+   {
+    "text": "11. The AI Age 0/7"
+   },
+   {
+    "text": "12. Quantum Computers 0/9"
+   },
+   {
+    "text": "13. Post-Quantum 0/6"
+   },
+   {
+    "text": "14. Whole Systems 0/4"
+   },
+   {
+    "text": "Progress 0 / 80"
+   },
+   {
+    "text": "Language: English"
+   },
+   {
+    "text": "Replay"
+   },
+   {
+    "text": "Pause"
+   },
+   {
+    "text": "Show the diagram full screen"
+   },
+   {
+    "text": "1 Morning"
+   },
+   {
+    "text": "2 Everything talks"
+   },
+   {
+    "text": "3 Listening"
+   },
+   {
+    "text": "4 Locks"
+   },
+   {
+    "text": "5 Stones"
+   },
+   {
+    "text": "6 Two kinds"
+   },
+   {
+    "text": "7 Crack"
+   },
+   {
+    "text": "8 Three ways"
+   },
+   {
+    "text": "9 Headlines"
+   },
+   {
+    "text": "10 Recap"
+   },
+   {
+    "text": "Back"
+   },
+   {
+    "text": "Next: Everything talks"
+   }
+  ],
+  "counts": {
+   "canvas": 0,
+   "svg": 170,
+   "input[type=range]": 0,
+   "nav": 3,
+   "aside": 2,
+   "main": 1,
+   "select": 0,
+   "[role=tab]": 0
+  },
+  "scrollWidth": 390,
+  "requests": [
+   "https://well-kept-secrets.vercel.app/",
+   "https://well-kept-secrets.vercel.app/assets/index-BOXfxVzk.js",
+   "https://well-kept-secrets.vercel.app/assets/index-6jFTgAKq.css",
+   "https://well-kept-secrets.vercel.app/assets/jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2",
+   "https://well-kept-secrets.vercel.app/assets/jetbrains-mono-latin-ext-wght-normal-DBQx-q_a.woff2"
+  ]
+ },
+ {
+  "site": "electronics-101",
+  "page": "home",
+  "url": "https://electronics-101-six.vercel.app/",
+  "viewport": "390x844",
+  "scheme": "light",
+  "observedAt": "2026-12-24T04:11:31.513Z",
+  "screenshot": "electronics-101-home-mobile-light.png",
+  "title": "Electronics 101 — hands-on 3D lessons for beginners",
+  "lang": "en",
+  "headings": [
+   {
+    "text": "Electronics 101"
+   },
+   {
+    "text": "Circuit"
+   },
+   {
+    "text": "Switch"
+   }
+  ],
+  "links": [
+   {
+    "text": "Home",
+    "href": "#"
+   },
+   {
+    "text": "Lessons",
+    "href": "#"
+   },
+   {
+    "text": "Components",
+    "href": "#"
+   },
+   {
+    "text": "Settings",
+    "href": "#"
+   },
+   {
+    "text": "Language",
+    "href": "#"
+   },
+   {
+    "text": "Designed byx.com/DilumSanjaya",
+    "href": "https://x.com/DilumSanjaya"
+   }
+  ],
+  "buttons": [
+   {
+    "text": "Battery"
+   },
+   {
+    "text": "Switch"
+   },
+   {
+    "text": "Bulb"
+   },
+   {
+    "text": "Turn left"
+   },
+   {
+    "text": "Turn right"
+   },
+   {
+    "text": "Zoom out"
+   },
+   {
+    "text": "Zoom in"
+   },
+   {
+    "text": "Reset view"
+   },
+   {
+    "text": "View from above"
+   },
+   {
+    "text": "Overview"
+   },
+   {
+    "text": "Components"
+   },
+   {
+    "text": "Circuit"
+   },
+   {
+    "text": "Maths"
+   },
+   {
+    "text": "Open the circuit larger"
+   },
+   {
+    "text": "Put the values back"
+   },
+   {
+    "text": "Lesson: Basics"
+   },
+   {
+    "text": "Scroll back"
+   },
+   {
+    "text": "Scroll on"
+   },
+   {
+    "text": "Previous lesson"
+   },
+   {
+    "text": "Next lesson"
+   }
+  ],
+  "counts": {
+   "canvas": 1,
+   "svg": 67,
+   "input[type=range]": 0,
+   "nav": 1,
+   "aside": 1,
+   "main": 1,
+   "select": 0,
+   "[role=tab]": 6
+  },
+  "scrollWidth": 390,
+  "requests": [
+   "https://electronics-101-six.vercel.app/",
+   "https://electronics-101-six.vercel.app/assets/fonts-latin-D09RdYjp.css",
+   "https://electronics-101-six.vercel.app/assets/index-D5regKeS.js",
+   "https://electronics-101-six.vercel.app/assets/three-D4ynir_D.js",
+   "blob:https://electronics-101-six.vercel.app/fe289e28-a85f-44bb-aa87-7406d64135c1",
+   "blob:https://electronics-101-six.vercel.app/51e1c062-3321-4ff1-aec6-53c86133f18d",
+   "blob:https://electronics-101-six.vercel.app/35577be3-7a0a-4e7a-92a1-1b57ab57f072"
+  ]
+ },
+ {
+  "site": "well-kept-secrets",
+  "page": "lesson2",
+  "url": "https://well-kept-secrets.vercel.app/#/what-runs-on-crypto/1",
+  "viewport": "390x844",
+  "scheme": "light",
+  "observedAt": "2026-12-24T04:11:33.985Z",
+  "screenshot": "well-kept-secrets-lesson2-mobile-light.png",
+  "title": "What Runs on Cryptography · Well-Kept Secrets",
+  "lang": "en",
+  "headings": [
+   {
+    "text": "What Runs on Cryptography"
+   },
+   {
+    "text": "A morning"
+   }
+  ],
+  "links": [
+   {
+    "text": "Well-Kept Secrets — home",
+    "href": "#/"
+   },
+   {
+    "text": "What Runs on Cryptography",
+    "href": "#/what-runs-on-crypto/1"
+   },
+   {
+    "text": "Who’s on the Wire",
+    "href": "#/who-is-on-the-wire/1"
+   },
+   {
+    "text": "What “Secure” Means",
+    "href": "#/security-goals/1"
+   },
+   {
+    "text": "The Math the World Bets On",
+    "href": "#/hard-problems/1"
+   },
+   {
+    "text": "From Caesar to Enigma",
+    "href": "#/caesar-to-enigma/1"
+   },
+   {
+    "text": "Keys & Brute Force",
+    "href": "#/keys-brute-force/1"
+   },
+   {
+    "text": "The ECB Penguin",
+    "href": "#/block-modes/1"
+   },
+   {
+    "text": "Hash Functions",
+    "href": "#/hashing/1"
+   },
+   {
+    "text": "Tamper Seals",
+    "href": "#/tamper-seals/1"
+   },
+   {
+    "text": "Randomness",
+    "href": "#/randomness/1"
+   },
+   {
+    "text": "Diffie–Hellman Key Exchange",
+    "href": "#/key-exchange/1"
+   },
+   {
+    "text": "RSA Step by Step",
+    "href": "#/rsa/1"
+   },
+   {
+    "text": "Why Factoring Is Hard",
+    "href": "#/factoring/1"
+   },
+   {
+    "text": "Elliptic Curves",
+    "href": "#/elliptic-curves/1"
+   },
+   {
+    "text": "Digital Signatures",
+    "href": "#/signatures/1"
+   },
+   {
+    "text": "HTTP in the Clear",
+    "href": "#/http-in-the-clear/1"
+   },
+   {
+    "text": "Certificates & Authorities",
+    "href": "#/certificates/1"
+   },
+   {
+    "text": "The TLS 1.3 Handshake",
+    "href": "#/tls-handshake/1"
+   },
+   {
+    "text": "Forging the Internet’s Phone Book",
+    "href": "#/dns/1"
+   },
+   {
+    "text": "SSL Stripping & HSTS",
+    "href": "#/ssl-stripping/1"
+   },
+   {
+    "text": "Radio Anyone Can Hear",
+    "href": "#/how-wifi-works/1"
+   },
+   {
+    "text": "WEP: Broken by Design",
+    "href": "#/wep/1"
+   },
+   {
+    "text": "WPA2 & the 4-Way Handshake",
+    "href": "#/wpa2/1"
+   },
+   {
+    "text": "Cracking Wi-Fi Passwords",
+    "href": "#/wifi-cracking/1"
+   },
+   {
+    "text": "The Café Attacker",
+    "href": "#/cafe-mitm/1"
+   },
+   {
+    "text": "Storing & Cracking Passwords",
+    "href": "#/password-storage/1"
+   },
+   {
+    "text": "Sessions & Cookies",
+    "href": "#/sessions-cookies/1"
+   },
+   {
+    "text": "Phishing & Two-Factor",
+    "href": "#/phishing-2fa/1"
+   },
+   {
+    "text": "Passkeys",
+    "href": "#/passkeys/1"
+   },
+   {
+    "text": "Log in with Google",
+    "href": "#/oauth/1"
+   },
+   {
+    "text": "SQL Injection",
+    "href": "#/sql-injection/1"
+   },
+   {
+    "text": "Cross-Site Scripting",
+    "href": "#/xss/1"
+   },
+   {
+    "text": "Memory Bugs & Heartbleed",
+    "href": "#/memory-bugs/1"
+   },
+   {
+    "text": "Zero-Days & Spyware",
+    "href": "#/zero-days/1"
+   },
+   {
+    "text": "Supply-Chain Attacks",
+    "href": "#/supply-chain/1"
+   },
+   {
+    "text": "Anatomy of a Card Payment",
+    "href": "#/card-payment/1"
+   },
+   {
+    "text": "From Stripe to Chip",
+    "href": "#/stripe-to-chip/1"
+   },
+   {
+    "text": "Tap to Pay & Wallets",
+    "href": "#/contactless/1"
+   },
+   {
+    "text": "Paying Online",
+    "href": "#/online-payments/1"
+   },
+   {
+    "text": "Bank Heists",
+    "href": "#/bank-heists/1"
+   },
+   {
+    "text": "Money Without a Bank",
+    "href": "#/double-spend/1"
+   },
+   {
+    "text": "Blocks & Proof of Work",
+    "href": "#/blockchain/1"
+   },
+   {
+    "text": "Keys, Wallets & Seed Phrases",
+    "href": "#/bitcoin-keys/1"
+   },
+   {
+    "text": "Anatomy of a Bitcoin Transaction",
+    "href": "#/bitcoin-transaction/1"
+   },
+   {
+    "text": "Smart Contracts & DeFi Hacks",
+    "href": "#/smart-contracts/1"
+   },
+   {
+    "text": "What Could Break Bitcoin",
+    "href": "#/breaking-bitcoin/1"
+   },
+   {
+    "text": "Crypto Heists",
+    "href": "#/crypto-heists/1"
+   },
+   {
+    "text": "Hijacking the Internet’s Map",
+    "href": "#/bgp/1"
+   },
+   {
+    "text": "Cables, Satellites & GPS",
+    "href": "#/cables-satellites/1"
+   },
+   {
+    "text": "Phone Networks & SS7",
+    "href": "#/telecom/1"
+   },
+   {
+    "text": "Turning Off the Lights",
+    "href": "#/power-grid/1"
+   },
+   {
+    "text": "Stuxnet",
+    "href": "#/stuxnet/1"
+   },
+   {
+    "text": "Ransomware Meets the Real World",
+    "href": "#/ransomware/1"
+   },
+   {
+    "text": "One Bad Update",
+    "href": "#/one-bad-update/1"
+   },
+   {
+    "text": "Can AI Break Encryption?",
+    "href": "#/ai-vs-encryption/1"
+   },
+   {
+    "text": "AI Bug Hunters",
+    "href": "#/ai-bug-hunters/1"
+   },
+   {
+    "text": "Deepfakes & AI Phishing",
+    "href": "#/deepfakes/1"
+   },
+   {
+    "text": "Prompt Injection",
+    "href": "#/prompt-injection/1"
+   },
+   {
+    "text": "AI Agents With Keys",
+    "href": "#/ai-agents/1"
+   }
+  ],
+  "buttons": [
+   {
+    "text": "Open the course menu"
+   },
+   {
+    "text": "Search the course"
+   },
+   {
+    "text": "Switch to dark theme"
+   },
+   {
+    "text": "Learn"
+   },
+   {
+    "text": "Challenges"
+   },
+   {
+    "text": "Sandbox"
+   },
+   {
+    "text": "Case Files"
+   },
+   {
+    "text": "Close the course menu"
+   },
+   {
+    "text": "01. The Stakes 0/4"
+   },
+   {
+    "text": "02. Secret Codes 0/6"
+   },
+   {
+    "text": "03. Public Keys 0/5"
+   },
+   {
+    "text": "04. HTTPS & the Web 0/5"
+   },
+   {
+    "text": "05. Wi-Fi & the Café 0/5"
+   },
+   {
+    "text": "06. Logins & Identity 0/5"
+   },
+   {
+    "text": "07. Breaking Software 0/5"
+   },
+   {
+    "text": "08. Money 0/5"
+   },
+   {
+    "text": "09. Cryptocurrency 0/7"
+   },
+   {
+    "text": "10. Critical Infrastructure 0/7"
+   },
+   {
+    "text": "11. The AI Age 0/7"
+   },
+   {
+    "text": "12. Quantum Computers 0/9"
+   },
+   {
+    "text": "13. Post-Quantum 0/6"
+   },
+   {
+    "text": "14. Whole Systems 0/4"
+   },
+   {
+    "text": "Progress 0 / 80"
+   },
+   {
+    "text": "Language: English"
+   },
+   {
+    "text": "Replay"
+   },
+   {
+    "text": "Pause"
+   },
+   {
+    "text": "Show the diagram full screen"
+   },
+   {
+    "text": "1 Morning"
+   },
+   {
+    "text": "2 Everything talks"
+   },
+   {
+    "text": "3 Listening"
+   },
+   {
+    "text": "4 Locks"
+   },
+   {
+    "text": "5 Stones"
+   },
+   {
+    "text": "6 Two kinds"
+   },
+   {
+    "text": "7 Crack"
+   },
+   {
+    "text": "8 Three ways"
+   },
+   {
+    "text": "9 Headlines"
+   },
+   {
+    "text": "10 Recap"
+   },
+   {
+    "text": "Back"
+   },
+   {
+    "text": "Next: Everything talks"
+   }
+  ],
+  "counts": {
+   "canvas": 0,
+   "svg": 170,
+   "input[type=range]": 0,
+   "nav": 3,
+   "aside": 2,
+   "main": 1,
+   "select": 0,
+   "[role=tab]": 0
+  },
+  "scrollWidth": 390,
+  "requests": [
+   "https://well-kept-secrets.vercel.app/",
+   "https://well-kept-secrets.vercel.app/assets/index-BOXfxVzk.js",
+   "https://well-kept-secrets.vercel.app/assets/index-6jFTgAKq.css",
+   "https://well-kept-secrets.vercel.app/assets/jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2",
+   "https://well-kept-secrets.vercel.app/assets/jetbrains-mono-latin-ext-wght-normal-DBQx-q_a.woff2"
+  ]
+ }
+]

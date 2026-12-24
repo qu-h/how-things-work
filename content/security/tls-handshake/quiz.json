@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "tls-handshake",
+  "questions": [
+    {
+      "id": "exchange",
+      "type": "single-choice",
+      "objectiveIds": [
+        "exchange"
+      ],
+      "prompt": {
+        "vi": "Thông điệp nào được mã hóa đầu tiên trong sơ đồ?",
+        "en": "Which message is encrypted first in this diagram?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "ServerHello",
+            "en": "ServerHello"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "EncryptedExtensions",
+            "en": "EncryptedExtensions"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Certificate",
+            "en": "Certificate"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Sau ServerHello, hai bên suy ra khóa bắt tay để bảo vệ EncryptedExtensions và các thông điệp bắt tay tiếp theo.",
+        "en": "After ServerHello both peers derive handshake keys that protect EncryptedExtensions and subsequent handshake messages."
+      }
+    },
+    {
+      "id": "authentication",
+      "type": "single-choice",
+      "objectiveIds": [
+        "authentication"
+      ],
+      "prompt": {
+        "vi": "Máy chủ dùng thông điệp nào để chứng minh mình giữ khóa riêng của chứng chỉ?",
+        "en": "Which message demonstrates possession of the certificate’s private key?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "CertificateVerify",
+            "en": "CertificateVerify"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Certificate",
+            "en": "Certificate"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Finished",
+            "en": "Finished"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "CertificateVerify mang chữ ký gắn với phiên này. Certificate cung cấp chứng chỉ, còn Finished xác nhận khóa và tính toàn vẹn của bản ghi bắt tay.",
+        "en": "CertificateVerify carries a signature bound to this session. Certificate supplies the chain and Finished confirms keys and transcript integrity."
+      }
+    },
+    {
+      "id": "latency",
+      "type": "single-choice",
+      "objectiveIds": [
+        "latency"
+      ],
+      "prompt": {
+        "vi": "Nếu RTT là 60 ms, máy khách tiết kiệm bao lâu với TLS 1.3 trong mô hình?",
+        "en": "At 60 ms per RTT, how much client waiting time does TLS 1.3 save here?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "30 ms",
+            "en": "30 ms"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "120 ms",
+            "en": "120 ms"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "60 ms",
+            "en": "60 ms"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Hai vòng mất 120 ms, một vòng mất 60 ms. Chênh lệch là 60 ms khi bỏ qua thời gian xử lý.",
+        "en": "Two trips take 120 ms and one takes 60 ms. The difference is 60 ms when processing time is ignored."
+      }
+    }
+  ]
+}

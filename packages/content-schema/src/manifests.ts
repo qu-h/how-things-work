@@ -35,6 +35,7 @@ export const lessonManifestSchema = z.strictObject({
   parameters: z.array(parameterSchema),
   steps: z.array(idSchema).min(1),
   learningObjectives: z.array(learningObjectiveSchema).min(1),
+  glossary: z.array(localizedStringSchema).optional(),
   sources: z.array(sourceSchema),
   reviewStatus: reviewStatusSchema,
   contentVersion: z.int().positive(),

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "mechanics",
+  "slug": "mechanics",
+  "title": {
+    "vi": "Cơ học",
+    "en": "Mechanics"
+  },
+  "modules": [
+    {
+      "id": "kinematics",
+      "title": {
+        "vi": "Động học",
+        "en": "Kinematics"
+      },
+      "lessonIds": [
+        "piston"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "logic-gates",
+  "questions": [
+    {
+      "id": "different",
+      "type": "single-choice",
+      "objectiveIds": [
+        "compare"
+      ],
+      "prompt": {
+        "vi": "Với cặp AB nào thì OR và XOR khác nhau?",
+        "en": "For which AB pair do OR and XOR differ?"
+      },
+      "options": [
+        {
+          "id": "opt-0",
+          "label": {
+            "vi": "00",
+            "en": "00"
+          }
+        },
+        {
+          "id": "opt-1",
+          "label": {
+            "vi": "01",
+            "en": "01"
+          }
+        },
+        {
+          "id": "opt-2",
+          "label": {
+            "vi": "10",
+            "en": "10"
+          }
+        },
+        {
+          "id": "opt-3",
+          "label": {
+            "vi": "11",
+            "en": "11"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "opt-3"
+      ],
+      "explanation": {
+        "vi": "Khi cả hai đầu vào bằng 1, OR cho 1 còn XOR cho 0 vì hai đầu vào giống nhau.",
+        "en": "With both inputs high, OR gives 1 while XOR gives 0 because the inputs match."
+      }
+    },
+    {
+      "id": "invert",
+      "type": "single-choice",
+      "objectiveIds": [
+        "predict"
+      ],
+      "prompt": {
+        "vi": "Khi A = 1 và B = 0, AND và NAND lần lượt cho gì?",
+        "en": "For A = 1 and B = 0, what do AND and NAND give, in order?"
+      },
+      "options": [
+        {
+          "id": "opt-0",
+          "label": {
+            "vi": "1, 0",
+            "en": "1, 0"
+          }
+        },
+        {
+          "id": "opt-1",
+          "label": {
+            "vi": "0, 1",
+            "en": "0, 1"
+          }
+        },
+        {
+          "id": "opt-2",
+          "label": {
+            "vi": "0, 0",
+            "en": "0, 0"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "opt-1"
+      ],
+      "explanation": {
+        "vi": "B bằng 0 nên AND cho 0. NAND đảo kết quả đó thành 1.",
+        "en": "B is 0, so AND gives 0. NAND inverts that result to 1."
+      }
+    },
+    {
+      "id": "unary",
+      "type": "single-choice",
+      "objectiveIds": [
+        "predict"
+      ],
+      "prompt": {
+        "vi": "Giữ A = 0 và đổi B từ 0 sang 1. Đầu ra NOT(A) thay đổi thế nào?",
+        "en": "Keep A = 0 and switch B from 0 to 1. How does NOT(A) change?"
+      },
+      "options": [
+        {
+          "id": "opt-0",
+          "label": {
+            "vi": "1 → 1",
+            "en": "1 → 1"
+          }
+        },
+        {
+          "id": "opt-1",
+          "label": {
+            "vi": "0 → 1",
+            "en": "0 → 1"
+          }
+        },
+        {
+          "id": "opt-2",
+          "label": {
+            "vi": "1 → 0",
+            "en": "1 → 0"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "opt-0"
+      ],
+      "explanation": {
+        "vi": "NOT chỉ đảo A. Khi A vẫn bằng 0, Y luôn bằng 1.",
+        "en": "NOT inverts only A. While A stays 0, Y stays 1."
+      }
+    },
+    {
+      "id": "neither",
+      "type": "single-choice",
+      "objectiveIds": [
+        "predict"
+      ],
+      "prompt": {
+        "vi": "Cổng nào chỉ cho 1 ở hàng 00?",
+        "en": "Which gate gives 1 only in row 00?"
+      },
+      "options": [
+        {
+          "id": "opt-0",
+          "label": {
+            "vi": "NAND",
+            "en": "NAND"
+          }
+        },
+        {
+          "id": "opt-1",
+          "label": {
+            "vi": "XOR",
+            "en": "XOR"
+          }
+        },
+        {
+          "id": "opt-2",
+          "label": {
+            "vi": "NOR",
+            "en": "NOR"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "opt-2"
+      ],
+      "explanation": {
+        "vi": "OR chỉ cho 0 ở hàng 00. NOR đảo OR ở từng hàng.",
+        "en": "OR gives 0 only in row 00. NOR inverts OR in every row."
+      }
+    }
+  ]
+}

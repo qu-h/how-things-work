@@ -1,0 +1,43 @@
+## Mục tiêu học tập
+
+Theo dõi một lần phân giải DNS, phân biệt chỉ dẫn với địa chỉ và dự đoán khi nào có thể dùng lại câu trả lời đã lưu.
+
+## Kiến thức cần có
+
+Địa chỉ IPv4 xác định một giao diện mạng. Tên như www.example.com dễ nhớ hơn. Vậy trình duyệt tìm địa chỉ bằng cách nào?
+
+## Lý thuyết
+
+Bộ phân giải trên máy khách (stub resolver) yêu cầu bộ phân giải đệ quy tìm bản ghi A. Bộ phân giải đệ quy chịu trách nhiệm tìm câu trả lời. Nó kiểm tra bộ nhớ đệm trước. Nếu không có bản ghi hợp lệ trong ví dụ này, nó lần lượt hỏi các máy chủ quản lý phạm vi tên ngày càng cụ thể. Máy chủ gốc và máy chủ .com lần lượt chỉ nơi cần hỏi tiếp.
+
+## Từng bước
+
+1. Tắt tùy chọn nạp sẵn. Ở bước 0, máy khách gửi yêu cầu.
+2. Đi qua các bước 1–4. Sau mỗi câu hỏi, hãy theo mũi tên quay về bộ phân giải đệ quy. Vùng được chỉ dẫn thay đổi từ com. sang example.com.
+3. Ở bước 5–6, máy chủ có thẩm quyền của example.com nhận câu hỏi và trả về địa chỉ minh họa 192.0.2.7. Bộ phân giải lưu bản ghi trong năm giây.
+4. Ở bước 7, máy khách nhận địa chỉ. Mỗi bước tiếp theo làm đồng hồ bộ nhớ đệm tiến thêm một giây.
+
+## Thí nghiệm
+
+Bật tùy chọn nạp sẵn và đặt tuổi bản ghi là bốn giây. Hãy dự đoán số mũi tên trước khi chuyển bước. Chỉ còn hai mũi tên và TTL trong câu trả lời còn một giây. Tiến thêm một bước để thấy bản ghi hết hạn. Đặt tuổi bản ghi là năm giây. Vì sao cả tám mũi tên xuất hiện trở lại?
+
+Thay đổi một trong hai thông số sẽ bắt đầu lượt tra cứu mới. Tuổi bản ghi chỉ có tác dụng khi bật nạp sẵn. Nút Đặt lại giữ nguyên các điều kiện ban đầu của lượt đó.
+
+## Hiểu lầm thường gặp
+
+Đọc bản ghi không làm đồng hồ chạy lại từ đầu. TTL còn lại bằng thời hạn ban đầu trừ tuổi bản ghi, thấp nhất là 0. Khi hết hạn, bộ phân giải trong mô hình cần hỏi lại. Địa chỉ vẫn có thể giữ nguyên.
+
+## Thuật ngữ
+
+- **A** liên kết tên với địa chỉ IPv4.
+- **NS** cho biết máy chủ tên của một vùng.
+- **TLD** là tên miền cấp cao nhất, chẳng hạn như com.
+- **TTL** là thời gian bản ghi còn hiệu lực trong bộ nhớ đệm, tính bằng giây.
+
+## Giới hạn mô hình
+
+Địa chỉ và thời hạn năm giây chỉ dùng để minh họa. Trao đổi thông điệp không làm đồng hồ mô phỏng tiến lên. Mô hình chỉ lưu bản ghi A cuối cùng. Trong thực tế, bộ phân giải có thể dùng lại chỉ dẫn nên khi địa chỉ hết hạn có thể không cần hỏi máy chủ gốc. Mô hình bỏ qua bí danh, lỗi và DNSSEC.
+
+## Nguồn
+
+[RFC 1034, mục 5.3.3](https://www.rfc-editor.org/rfc/rfc1034.html#section-5.3.3) mô tả cách phân giải. [RFC 1035, mục 3.2.1](https://www.rfc-editor.org/rfc/rfc1035.html#section-3.2.1) định nghĩa các trường của bản ghi.

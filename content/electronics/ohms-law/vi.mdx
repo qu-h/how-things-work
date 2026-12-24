@@ -1,0 +1,41 @@
+## Mục tiêu học tập
+
+Tính cường độ dòng điện và công suất trên điện trở. Dự đoán số đo khi điều chỉnh từng thanh trượt hoặc mở công tắc.
+
+## Kiến thức cần có
+
+Bạn cần biết phép chia và phép nhân. Một miliampe bằng một phần nghìn ampe, nên 1 A = 1 000 mA.
+
+## Lý thuyết
+
+Nguồn duy trì hiệu điện thế giữa hai cực. Trong mạch kín chỉ có một điện trở lý tưởng, điện áp trên điện trở bằng điện áp nguồn V. Với điện trở R dương, định luật Ohm cho ta **I = V/R**. Điện trở chuyển điện năng thành nhiệt với công suất **P = VI**. Hãy đổi I sang ampe trước khi nhân.
+
+Khi mở công tắc, điện áp nguồn xuất hiện giữa hai tiếp điểm hở. Dòng điện và công suất trên điện trở đều bằng 0 dù điện áp nguồn vẫn giữ nguyên.
+
+## Từng bước thực hành
+
+1. **Giới thiệu.** Đóng công tắc. Với 5 V và 100 Ω, lấy 5 chia 100 được 0,05 A, tức 50 mA. Công suất là 5 × 0,05 = 0,25 W.
+2. **Điện áp.** Giữ R ở 100 Ω và tăng điện áp lên 10 V. Dòng điện tăng gấp đôi lên 100 mA. Cả hai thừa số trong tích VI đều tăng gấp đôi nên công suất tăng gấp bốn lên 1 W.
+3. **Điện trở.** Đưa điện áp về 5 V. Tăng R lên 200 Ω. Dòng điện giảm một nửa còn 25 mA và công suất còn 0,125 W.
+4. **Thí nghiệm.** Dự đoán số đo khi mở công tắc rồi kiểm tra. Đóng lại công tắc để thử thách bên dưới.
+
+## Thí nghiệm — cùng dòng điện, khác công suất
+
+Bắt đầu ở 5 V và 100 Ω. Tăng điện áp lên 10 V rồi chỉnh điện trở đến khi đồng hồ lại chỉ 50 mA. Bạn cần điện trở bao nhiêu?
+
+Ở 200 Ω, tỉ số V/R giữ nguyên. Mỗi culông điện tích lúc này truyền năng lượng gấp đôi nên công suất tăng từ 0,25 W lên 0,5 W.
+
+## Ngộ nhận thường gặp
+
+Điện trở chuyển hóa năng lượng mà không tiêu hao điện tích. Trong mạch ổn định này, dòng điện vào và ra khỏi điện trở có cùng cường độ. Nguồn vẫn có thể duy trì điện áp khi không có dòng điện.
+
+## Thuật ngữ
+
+- **Điện áp (V)** — năng lượng truyền trên mỗi đơn vị điện tích, đo bằng vôn.
+- **Cường độ dòng điện (I)** — lượng điện tích đi qua một tiết diện mỗi giây, đo bằng ampe.
+- **Điện trở (R)** — tỉ số giữa điện áp và cường độ dòng điện khác 0 qua điện trở này, đo bằng ôm (Ω).
+- **Công suất (P)** — năng lượng truyền mỗi giây, đo bằng oát (W).
+
+## Giới hạn mô hình
+
+Mô phỏng giả định nguồn một chiều lý tưởng, dây dẫn không tổn hao, công tắc lý tưởng và điện trở dương không đổi. Mô hình bỏ qua ảnh hưởng của nhiệt độ lên điện trở và quá trình quá độ khi đóng ngắt. Các vạch chuyển động minh họa dòng điện quy ước. Tốc độ của chúng không phải tốc độ electron. Chỉ thực hành trên màn hình. Bài học không hướng dẫn đấu nối điện thực tế.

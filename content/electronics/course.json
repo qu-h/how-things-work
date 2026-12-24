@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "electronics",
+  "slug": "electronics",
+  "title": { "vi": "Điện tử", "en": "Electronics" },
+  "modules": [
+    {
+      "id": "fundamentals",
+      "title": { "vi": "Kiến thức cơ bản", "en": "Fundamentals" },
+      "lessonIds": ["ohms-law", "series-parallel", "rc-circuit", "logic-gates"]
+    }
+  ]
+}

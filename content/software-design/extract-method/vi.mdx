@@ -1,0 +1,38 @@
+## Mục tiêu
+
+Tách quy tắc tính phí giao hàng thành một hàm riêng. Xác định dữ liệu đi vào và đi ra, rồi kiểm tra số tiền khách phải trả ở hai phiên bản.
+
+## Kiến thức cần có
+
+Bạn cần đọc được hàm TypeScript có tham số kiểu số, biến cục bộ và lệnh `return`. Biểu thức `free ? 0 : 5` cho kết quả 0 khi được miễn phí và 5 trong trường hợp còn lại.
+
+## Vì sao tách hàm?
+
+Refactoring (tái cấu trúc mã mà vẫn giữ hành vi quan sát được) giúp người đọc hiểu mục đích của từng đoạn mã. Code Smell (dấu hiệu gợi ý cần xem lại thiết kế) có thể xuất hiện khi nhiều quy tắc chen lẫn trong một hàm. Long Method (hàm dài khiến người đọc khó theo dõi từng nhiệm vụ) là một ví dụ. Số dòng chỉ là gợi ý.
+
+Trong ví dụ ngắn này, khách được miễn phí giao hàng từ 50 đơn vị trở lên. Khi đọc `shipping(total)`, bạn biết khoản tiền cộng thêm là gì mà chưa cần đọc quy tắc miễn phí.
+
+## Các bước thực hiện
+
+1. Chọn hai dòng tính phí trong `before`. Biến `total` đã có trước khối này.
+2. Tạo `shipping(total)`. Giữ `free` bên trong vì phần còn lại chỉ cần `fee`. Trả về `fee`.
+3. Thay hai dòng cũ bằng lời gọi hàm. Giữ phép cộng ở hàm gọi. Hai tên `before` và `after` giúp chạy song song hai phiên bản trong bài.
+4. Đọc kết quả của cả hai hàm với cùng đầu vào. Dùng nút Bước trước để xem lại phần mã được đánh dấu.
+
+## Thí nghiệm
+
+Dự đoán số tiền phải trả khi tăng tiền hàng từ 49 lên 50. Kéo thanh trượt qua 49, 50 và 51. Cả hai phiên bản lần lượt cho 54, 50 và 51. Tiền hàng tăng 1 nhưng phí giảm 5 ở ngưỡng nên tổng giảm 4. Thử thêm 0 và 100 để kiểm tra hai đầu thanh trượt.
+
+## Ngộ nhận thường gặp
+
+Nếu chỉ thử 49 và 51, bạn sẽ bỏ sót lỗi đổi `>=` thành `>`. Đổi quy tắc miễn phí là thay đổi hành vi. Hãy làm việc đó riêng với kiểm thử mới. Tách từng dòng thành hàm cũng có thể khiến người đọc phải chuyển qua lại nhiều hơn.
+
+## Thuật ngữ
+
+- Extract Method (tách phương thức), còn gọi là Extract Function khi làm việc với hàm độc lập, đặt tên cho một khối lệnh và gọi nó tại vị trí cũ.
+- Tham số mang dữ liệu vào hàm. Giá trị trả về chuyển kết quả về nơi gọi.
+- Kiểm thử hồi quy kiểm tra xem thay đổi mã có làm hỏng hành vi đã biết hay không.
+
+## Giới hạn mô hình
+
+Mô hình chỉ dùng số nguyên từ 0 đến 100 theo đơn vị giả định. Đơn 0 vẫn chịu phí 5 theo quy tắc mẫu. Hai hàm thuần chỉ trả về số. Với mã ghi dữ liệu hoặc phát sinh ngoại lệ, cần kiểm tra cả thứ tự tác động và lỗi. Kiểm thử tự động không thay thế đánh giá của chuyên gia.

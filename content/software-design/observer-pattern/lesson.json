@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "observer-pattern",
+  "slug": "observer-pattern",
+  "courseId": "software-design",
+  "moduleId": "fundamentals",
+  "order": 2,
+  "title": { "vi": "Observer – Ai nhận điểm mới?", "en": "Observer – Who gets the new score?" },
+  "difficulty": "beginner",
+  "estimatedMinutes": 8,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "observer-pattern",
+  "parameters": [
+    {
+      "id": "value", "type": "slider", "min": 0, "max": 100, "step": 1, "default": 10,
+      "label": { "vi": "Điểm của Subject", "en": "Subject score" }
+    }
+  ],
+  "steps": ["subscribe", "notify", "unsubscribe", "experiment"],
+  "learningObjectives": [
+    { "id": "delivery", "text": { "vi": "Dự đoán điểm mỗi Observer nhận được sau một chuỗi thao tác.", "en": "Predict each Observer’s score after a sequence of actions." } },
+    { "id": "lifetime", "text": { "vi": "Giải thích nguy cơ rò rỉ bộ nhớ khi quên hủy đăng ký.", "en": "Explain how a forgotten subscription can leak memory." } },
+    { "id": "order", "text": { "vi": "Phân biệt thứ tự trong mô hình với cam kết của API.", "en": "Distinguish model delivery order from API guarantees." } }
+  ],
+  "sources": [
+    { "title": "Microsoft Learn — Observer design pattern", "url": "https://learn.microsoft.com/en-us/dotnet/standard/events/observer-design-pattern", "accessed": "2026-12-24" },
+    { "title": "Microsoft Learn — How to subscribe to and unsubscribe from events", "url": "https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/events/how-to-subscribe-to-and-unsubscribe-from-events", "accessed": "2026-12-24" }
+  ],
+  "reviewStatus": "draft"
+}

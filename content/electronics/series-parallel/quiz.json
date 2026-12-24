@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "series-parallel",
+  "questions": [
+    {
+      "id": "pair",
+      "type": "single-choice",
+      "objectiveIds": [
+        "equivalent"
+      ],
+      "prompt": {
+        "vi": "Hai điện trở 120 Ω mắc song song tương đương bao nhiêu?",
+        "en": "What is the equivalent of two 120 Ω resistors in parallel?"
+      },
+      "options": [
+        {
+          "id": "opt-0",
+          "label": {
+            "vi": "240 Ω",
+            "en": "240 Ω"
+          }
+        },
+        {
+          "id": "opt-1",
+          "label": {
+            "vi": "60 Ω",
+            "en": "60 Ω"
+          }
+        },
+        {
+          "id": "opt-2",
+          "label": {
+            "vi": "120 Ω",
+            "en": "120 Ω"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "opt-1"
+      ],
+      "explanation": {
+        "vi": "Hai nhánh có cùng điện áp nên dòng tổng gấp đôi dòng một nhánh. Điện trở tương đương bằng 120/2 = 60 Ω.",
+        "en": "Both branches see the same voltage, so total current doubles. Equivalent resistance is 120/2 = 60 Ω."
+      }
+    },
+    {
+      "id": "loop",
+      "type": "single-choice",
+      "objectiveIds": [
+        "balance"
+      ],
+      "prompt": {
+        "vi": "Nguồn 9 V cấp cho hai điện trở nối tiếp. R1 sụt 3 V. R2 sụt bao nhiêu?",
+        "en": "A 9 V source feeds two series resistors. R1 drops 3 V. What is the drop across R2?"
+      },
+      "options": [
+        {
+          "id": "opt-0",
+          "label": {
+            "vi": "3 V",
+            "en": "3 V"
+          }
+        },
+        {
+          "id": "opt-1",
+          "label": {
+            "vi": "9 V",
+            "en": "9 V"
+          }
+        },
+        {
+          "id": "opt-2",
+          "label": {
+            "vi": "6 V",
+            "en": "6 V"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "opt-2"
+      ],
+      "explanation": {
+        "vi": "Theo định luật điện áp Kirchhoff, hai độ sụt áp cộng lại bằng 9 V. R2 nhận phần còn lại là 6 V.",
+        "en": "Kirchhoff’s voltage law gives a total drop of 9 V. That leaves 6 V across R2."
+      }
+    },
+    {
+      "id": "junction",
+      "type": "single-choice",
+      "objectiveIds": [
+        "balance"
+      ],
+      "prompt": {
+        "vi": "Dòng 80 mA tách thành hai nhánh. Một nhánh có 50 mA. Nhánh kia có dòng bao nhiêu?",
+        "en": "An 80 mA current splits into two branches. One carries 50 mA. What does the other carry?"
+      },
+      "options": [
+        {
+          "id": "opt-0",
+          "label": {
+            "vi": "30 mA",
+            "en": "30 mA"
+          }
+        },
+        {
+          "id": "opt-1",
+          "label": {
+            "vi": "40 mA",
+            "en": "40 mA"
+          }
+        },
+        {
+          "id": "opt-2",
+          "label": {
+            "vi": "130 mA",
+            "en": "130 mA"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "opt-0"
+      ],
+      "explanation": {
+        "vi": "Dòng vào bằng tổng dòng ra tại nút. Lấy 80 trừ 50 được 30 mA.",
+        "en": "Incoming current equals total outgoing current at the junction. Subtract 50 from 80 to get 30 mA."
+      }
+    }
+  ]
+}

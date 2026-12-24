@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "series-parallel",
+  "slug": "series-parallel",
+  "courseId": "electronics",
+  "moduleId": "fundamentals",
+  "order": 2,
+  "title": {
+    "vi": "Mạch nối tiếp và song song",
+    "en": "Series and parallel circuits"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 12,
+  "prerequisites": [
+    "ohms-law"
+  ],
+  "renderer": "2d",
+  "simulationId": "series-parallel",
+  "parameters": [
+    {
+      "id": "parallel",
+      "type": "toggle",
+      "default": false,
+      "label": {
+        "vi": "Mắc song song",
+        "en": "Connect in parallel"
+      }
+    },
+    {
+      "id": "third",
+      "type": "toggle",
+      "default": false,
+      "label": {
+        "vi": "Thêm R3",
+        "en": "Add R3"
+      }
+    },
+    {
+      "id": "voltage",
+      "type": "slider",
+      "unit": "V",
+      "label": {
+        "vi": "Điện áp nguồn",
+        "en": "Source voltage"
+      },
+      "min": 0,
+      "max": 24,
+      "step": 1,
+      "default": 6
+    },
+    {
+      "id": "r1",
+      "type": "slider",
+      "unit": "Ω",
+      "label": {
+        "vi": "Điện trở R1",
+        "en": "Resistance R1"
+      },
+      "min": 10,
+      "max": 1000,
+      "step": 10,
+      "default": 100
+    },
+    {
+      "id": "r2",
+      "type": "slider",
+      "unit": "Ω",
+      "label": {
+        "vi": "Điện trở R2",
+        "en": "Resistance R2"
+      },
+      "min": 10,
+      "max": 1000,
+      "step": 10,
+      "default": 200
+    },
+    {
+      "id": "r3",
+      "type": "slider",
+      "unit": "Ω",
+      "label": {
+        "vi": "R3 (khi bật)",
+        "en": "R3 (when enabled)"
+      },
+      "min": 10,
+      "max": 1000,
+      "step": 10,
+      "default": 300
+    }
+  ],
+  "steps": [
+    "series",
+    "parallel",
+    "experiment"
+  ],
+  "learningObjectives": [
+    {
+      "id": "equivalent",
+      "text": {
+        "vi": "Tính điện trở tương đương cho hai cách mắc.",
+        "en": "Calculate equivalent resistance for both connections."
+      }
+    },
+    {
+      "id": "balance",
+      "text": {
+        "vi": "Kiểm tra tổng dòng tại nút và tổng sụt áp trong vòng kín.",
+        "en": "Check currents at a junction and voltage drops around a loop."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "College Physics 21.1 — Resistors in Series and Parallel",
+      "url": "https://pressbooks.bccampus.ca/collegephysics/chapter/resistors-in-series-and-parallel/",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "College Physics 21.3 — Kirchhoff’s Rules",
+      "url": "https://pressbooks.bccampus.ca/collegephysics/chapter/kirchhoffs-rules/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

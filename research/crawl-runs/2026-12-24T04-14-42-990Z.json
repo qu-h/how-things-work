@@ -1,0 +1,66 @@
+{
+  "sites": [
+    "https://well-kept-secrets.vercel.app/",
+    "https://electronics-101-six.vercel.app/"
+  ],
+  "mode": "fetch",
+  "maxPagesPerSite": 4,
+  "concurrency": 2,
+  "started": "2026-12-24T04:14:42.990Z",
+  "stopped": false,
+  "total": 5,
+  "reports": [
+    {
+      "root": "https://well-kept-secrets.vercel.app/",
+      "events": [
+        {
+          "url": "https://well-kept-secrets.vercel.app/robots.txt",
+          "result": 200
+        },
+        {
+          "url": "https://well-kept-secrets.vercel.app/sitemap.xml",
+          "result": 200
+        },
+        {
+          "url": "https://well-kept-secrets.vercel.app/",
+          "result": 200
+        }
+      ],
+      "attempted": 1,
+      "discovered": 1,
+      "count": 1
+    },
+    {
+      "root": "https://electronics-101-six.vercel.app/",
+      "events": [
+        {
+          "url": "https://electronics-101-six.vercel.app/robots.txt",
+          "result": 200
+        },
+        {
+          "url": "https://electronics-101-six.vercel.app/sitemap.xml",
+          "result": 200
+        },
+        {
+          "url": "https://electronics-101-six.vercel.app/",
+          "result": 200
+        },
+        {
+          "url": "https://electronics-101-six.vercel.app/closed-loop",
+          "result": 200
+        },
+        {
+          "url": "https://electronics-101-six.vercel.app/conductors",
+          "result": 200
+        },
+        {
+          "url": "https://electronics-101-six.vercel.app/ohms-law",
+          "result": 200
+        }
+      ],
+      "attempted": 4,
+      "discovered": 69,
+      "count": 4
+    }
+  ]
+}

@@ -10,6 +10,8 @@ Xây dựng nền tảng học tập trực quan, giải thích nguyên lý ho�
 Website tham khảo bắt buộc:
 - https://well-kept-secrets.vercel.app/
 - https://electronics-101-six.vercel.app/
+- https://designed-to-scale.vercel.app/
+
 - https://github.com/dilums
 - https://learn-arduino-red.vercel.app/
 - https://visualgo.net/en

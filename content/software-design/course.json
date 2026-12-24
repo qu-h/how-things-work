@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "software-design",
+  "slug": "software-design",
+  "title": { "vi": "Thiết kế phần mềm", "en": "Software Design" },
+  "modules": [
+    {
+      "id": "fundamentals",
+      "title": { "vi": "Kiến thức cơ bản", "en": "Fundamentals" },
+      "lessonIds": ["extract-method", "observer-pattern"]
+    }
+  ]
+}
