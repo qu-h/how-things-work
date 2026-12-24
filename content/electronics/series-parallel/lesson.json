@@ -4,8 +4,8 @@
   "id": "series-parallel",
   "slug": "series-parallel",
   "courseId": "electronics",
-  "moduleId": "fundamentals",
-  "order": 2,
+  "moduleId": "resistors",
+  "order": 3,
   "title": {
     "vi": "Mạch nối tiếp và song song",
     "en": "Series and parallel circuits"
@@ -120,6 +120,18 @@
       "title": "College Physics 21.3 — Kirchhoff’s Rules",
       "url": "https://pressbooks.bccampus.ca/collegephysics/chapter/kirchhoffs-rules/",
       "accessed": "2026-12-24"
+    },
+    {
+      "title": "Electronics 101 — Resistors in series",
+      "url": "https://electronics-101-six.vercel.app/series",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Electronics 101 — Resistors in parallel",
+      "url": "https://electronics-101-six.vercel.app/parallel",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
     }
   ],
   "reviewStatus": "draft"

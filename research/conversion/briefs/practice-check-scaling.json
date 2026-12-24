@@ -1,0 +1,107 @@
+{
+  "lessonId": "practice-check-scaling",
+  "courseId": "system-design",
+  "moduleId": "practice-checks",
+  "order": 1,
+  "kind": "practice",
+  "practiceType": "quiz",
+  "action": "new",
+  "family": "practice-quiz",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "designed-to-scale.vercel.app",
+      "sourceId": "check-scaling",
+      "url": "https://designed-to-scale.vercel.app/#/practice/check-scaling"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "check-scaling",
+        "kind": "quiz",
+        "title": "Quick check: Scaling",
+        "blurb": "Six questions on scaling out, load balancers, stateless servers, caches and CDNs.",
+        "module": "scaling",
+        "level": "beginner",
+        "minutes": 3,
+        "questions": [
+          {
+            "q": "Your only server sits at 100% CPU and requests are queuing. Which fix needs no change to the code?",
+            "options": [
+              "Add a cache in front of the database",
+              "Move to a bigger machine",
+              "Run three servers behind a load balancer",
+              "Split the app into services"
+            ],
+            "answer": 1,
+            "why": "Scaling up changes nothing about the design: the code doesn’t even know. It is the simplest first move, until the machines run out or one failure hurts too much.",
+            "see": "vertical-horizontal/3"
+          },
+          {
+            "q": "Most requests take 5 ms, but some take 5 seconds. Which rule stops one server from drowning in the slow ones?",
+            "options": [
+              "Round robin",
+              "IP hash",
+              "Least connections",
+              "Weighted round robin"
+            ],
+            "answer": 2,
+            "why": "A server stuck on slow work holds more open requests, so least connections automatically sends it less. Round robin counts requests, not work.",
+            "see": "load-balancing/5"
+          },
+          {
+            "q": "You add a second server. Now users are asked to sign in again at random. Why?",
+            "options": [
+              "The load balancer is overloaded",
+              "Each server keeps its sessions in its own memory",
+              "The database is too slow",
+              "Two servers halve the lifetime of a cookie"
+            ],
+            "answer": 1,
+            "why": "The user signed in on one server; the next request landed on the other, which has never heard of them. Move the session to a shared store, or carry it in a signed token.",
+            "see": "stateless/2"
+          },
+          {
+            "q": "A cache hit takes 1 ms and a database read 20 ms. The hit rate rises from 80% to 95%. What happens to the number of reads reaching the database?",
+            "options": [
+              "It falls by 15%",
+              "It halves",
+              "It falls to a quarter",
+              "It stays the same"
+            ],
+            "answer": 2,
+            "why": "Misses are what reach the database, and they went from 20% of reads to 5%. Small gains in hit rate are large cuts in database load.",
+            "see": "caching/4"
+          },
+          {
+            "q": "The most popular key in the cache expires. A moment later the database stalls under thousands of identical queries. What fixes it?",
+            "options": [
+              "A Bloom filter of valid keys",
+              "A shorter TTL on every key",
+              "More memory for the cache",
+              "Letting one request refill the key while the rest wait"
+            ],
+            "answer": 3,
+            "why": "This is a stampede. Every request missed at once and went for the same answer. One request should fetch it; the others wait a few milliseconds for that result.",
+            "see": "caching/9"
+          },
+          {
+            "q": "You replace logo.png, but people keep getting the old logo for hours. What stops this from ever happening again?",
+            "options": [
+              "A content hash in the file name",
+              "A one-minute TTL on everything",
+              "Purging the CDN after each deploy",
+              "Not caching images at all"
+            ],
+            "answer": 0,
+            "why": "A new version gets a new name, so no cache anywhere can confuse it with the old one, and files can be cached for a year. Purging works on the CDN, but can’t reach the copies in people’s browsers.",
+            "see": "cdn/6"
+          }
+        ]
+      }
+    }
+  ]
+}

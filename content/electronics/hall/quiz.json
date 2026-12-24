@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "hall",
+  "questions": [
+    {
+      "id": "flip", "type": "single-choice", "objectiveIds": ["pole"],
+      "prompt": { "vi": "Đèn đang sáng. Lật nam châm để cực Bắc hướng vào mặt in ở cùng khoảng cách. Điều gì xảy ra?", "en": "The LED is on. Flip the magnet so north faces the marked side at the same distance. What happens?" },
+      "options": [
+        { "id": "off", "label": { "vi": "Đèn tắt", "en": "The LED turns off" } },
+        { "id": "same", "label": { "vi": "Độ sáng không đổi", "en": "Brightness stays the same" } },
+        { "id": "brighter", "label": { "vi": "Đèn sáng hơn", "en": "The LED gets brighter" } }
+      ],
+      "correctAnswers": ["off"],
+      "explanation": { "vi": "Lật nam châm làm điện áp Hall đổi dấu. Công tắc này chỉ kích hoạt khi cực Nam ở gần mặt in.", "en": "Flipping reverses the Hall voltage. This switch triggers only with south close to its marked face." }
+    },
+    {
+      "id": "low", "type": "single-choice", "objectiveIds": ["output"],
+      "prompt": { "vi": "Có nguồn 3 V và cực Nam ở gần. Vì sao LED sáng dù OUT bằng 0 V?", "en": "With 3 V applied and south close, why does the LED light even though OUT reads 0 V?" },
+      "options": [
+        { "id": "field", "label": { "vi": "Nam châm cấp dòng cho LED", "en": "The magnet supplies LED current" } },
+        { "id": "return", "label": { "vi": "OUT tạo đường về GND cho dòng qua LED", "en": "OUT provides a return path to GND for LED current" } },
+        { "id": "bypass", "label": { "vi": "Dòng điện đi vòng qua LED", "en": "Current bypasses the LED entirely" } }
+      ],
+      "correctAnswers": ["return"],
+      "explanation": { "vi": "Nguồn đặt 3 V lên cả nhánh gồm điện trở 330 Ω và LED khi OUT nối với GND.", "en": "Connecting OUT to GND puts 3 V across the series combination of the 330 Ω resistor and LED." }
+    },
+    {
+      "id": "restore", "type": "single-choice", "objectiveIds": ["pole", "output"],
+      "prompt": { "vi": "Nguồn đang tắt và cực Nam ở gần. Bật lại nguồn mà không di chuyển nam châm thì sao?", "en": "Power is off and south is close. What happens if you restore power without moving the magnet?" },
+      "options": [
+        { "id": "motion", "label": { "vi": "Đèn tắt cho đến khi nam châm di chuyển", "en": "The LED stays off until the magnet moves" } },
+        { "id": "pulse", "label": { "vi": "Đèn chỉ nháy một lần", "en": "The LED flashes once" } },
+        { "id": "steady", "label": { "vi": "Đèn sáng liên tục", "en": "The LED stays lit" } }
+      ],
+      "correctAnswers": ["steady"],
+      "explanation": { "vi": "Khi có nguồn, chip nhận được cả từ trường ổn định. Cực Nam ở gần giữ đường dẫn từ OUT về GND.", "en": "The powered chip can detect a steady field. The nearby south pole keeps the path from OUT to GND conducting." }
+    }
+  ]
+}

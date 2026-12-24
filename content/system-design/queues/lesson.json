@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "queues",
+  "slug": "queues",
+  "courseId": "system-design",
+  "moduleId": "communication",
+  "order": 2,
+  "title": {
+    "vi": "Hàng đợi thông điệp",
+    "en": "Message Queues"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 12,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "queues",
+  "parameters": [],
+  "steps": [
+    "inline",
+    "enqueue",
+    "spike",
+    "scale",
+    "crash",
+    "ack",
+    "dlq",
+    "order",
+    "partitions",
+    "pressure",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "load",
+      "text": {
+        "vi": "Phân biệt thời gian phản hồi với thời gian hoàn tất và nhận biết quá tải.",
+        "en": "Distinguish response time from completion time and recognize overload."
+      }
+    },
+    {
+      "id": "delivery",
+      "text": {
+        "vi": "Dự đoán kết quả khi máy xử lý dừng hoặc gặp tệp hỏng.",
+        "en": "Predict what happens when a worker crashes or encounters a corrupt file."
+      }
+    },
+    {
+      "id": "order",
+      "text": {
+        "vi": "Giải thích cách phân vùng giữ thứ tự theo tài khoản.",
+        "en": "Explain how partitions preserve per-account order."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — Message Queues",
+      "url": "https://designed-to-scale.vercel.app/#/queues/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Amazon SQS visibility timeout",
+      "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

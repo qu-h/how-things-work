@@ -1,0 +1,401 @@
+{
+  "lessonId": "key-exchange",
+  "courseId": "security",
+  "moduleId": "public-keys",
+  "order": 2,
+  "kind": "lesson",
+  "action": "new",
+  "family": "scene",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "well-kept-secrets.vercel.app",
+      "sourceId": "key-exchange",
+      "url": "https://well-kept-secrets.vercel.app/#/key-exchange/1"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "key-exchange",
+        "title": "Diffie–Hellman Key Exchange",
+        "summary": "Agree on a secret while someone listens to every word.",
+        "minutes": 13,
+        "level": "intermediate",
+        "metrics": [
+          "secretSent",
+          "eveKnows",
+          "sharedKey"
+        ],
+        "legend": [
+          "letter",
+          "key"
+        ],
+        "goals": [
+          {
+            "text": "Why sending a key doesn’t work",
+            "step": 1
+          },
+          {
+            "text": "The paint-mixing idea",
+            "step": 2
+          },
+          {
+            "text": "The exchange with real numbers",
+            "step": 4
+          },
+          {
+            "text": "Why Mallory in the middle needs signatures",
+            "step": 7
+          },
+          {
+            "text": "Forward secrecy: fresh keys every time",
+            "step": 9
+          }
+        ],
+        "steps": [
+          {
+            "short": "Strangers",
+            "chapter": "setup",
+            "title": "Two strangers, one listener",
+            "body": [
+              "Alice wants to talk privately with Bob’s website. They have never met, and everything they send crosses the open internet, where Eve hears every word.",
+              "AES from the last module would protect them, but only once they share a key. How do two strangers agree on a secret when every message is overheard?"
+            ],
+            "metrics": {
+              "secretSent": "—",
+              "eveKnows": "every message",
+              "sharedKey": "none"
+            },
+            "scene": {
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Send a key?",
+            "chapter": "problem",
+            "title": "Sending the key gives it away",
+            "body": [
+              "Alice could make a key and send it. But Eve copies it on the way, and from then on she reads everything too.",
+              "Governments and banks once solved this with couriers carrying keys in locked briefcases. That works for embassies. It doesn’t work for billions of people visiting websites they found a minute ago."
+            ],
+            "changes": [
+              "~ Alice sends the key itself"
+            ],
+            "metrics": {
+              "secretSent": "yes",
+              "eveKnows": "the key",
+              "sharedKey": "Eve has it too"
+            },
+            "scene": {
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "am",
+                    "mb"
+                  ],
+                  "kind": "key",
+                  "caption": "the key",
+                  "rate": 0.5
+                },
+                null
+              ]
+            }
+          },
+          {
+            "short": "Paint",
+            "chapter": "insight",
+            "title": "Mixing paint",
+            "body": [
+              "Here is the trick with paint. Everyone agrees on a public colour: yellow. Alice secretly picks red, Bob secretly picks blue. Each mixes their secret with the yellow and sends the mixture.",
+              "Eve sees yellow, orange and green go past. Mixing paint is easy, but un-mixing it is practically impossible, so she can’t pull the red or the blue back out."
+            ],
+            "changes": [
+              "+ a public colour and two secret ones"
+            ],
+            "metrics": {
+              "secretSent": "no",
+              "eveKnows": "yellow, orange, green",
+              "sharedKey": "not yet"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Same brown",
+            "chapter": "solution",
+            "title": "Both end up with the same brown",
+            "body": [
+              "Alice adds her secret red to Bob’s green. Bob adds his secret blue to Alice’s orange. Both pots now hold yellow + red + blue, so both are the same brown.",
+              "The brown never crossed the wire. Eve has the yellow and both mixtures, but without a secret colour she can’t make the brown."
+            ],
+            "metrics": {
+              "sharedKey": "the same brown"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Numbers",
+            "chapter": "technique",
+            "title": "The same trick with numbers",
+            "body": [
+              "Computers mix numbers, not paint. The public colour becomes two public numbers: a prime <b>p = 23</b> and a base <b>g = 5</b>. Alice picks a secret <b>a = 4</b>, Bob a secret <b>b = 3</b>.",
+              "Mixing is “raise g to your secret, then keep the remainder after dividing by p”. Alice sends 5⁴ mod 23 = <b>4</b>, and Bob sends 5³ mod 23 = <b>10</b>. Eve sees 23, 5, 4 and 10."
+            ],
+            "changes": [
+              "~ paint becomes numbers"
+            ],
+            "metrics": {
+              "eveKnows": "23, 5, 4, 10",
+              "sharedKey": "not yet"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Same secret",
+            "chapter": "solution",
+            "title": "Both get 18",
+            "body": [
+              "Now each side mixes in their secret again. Alice takes Bob’s 10 and computes 10⁴ mod 23 = 18. Bob takes Alice’s 4 and computes 4³ mod 23 = 18.",
+              "Both have 18 because both computed 5 to the power 4 × 3. The 18 never crossed the wire, and it becomes the key for AES."
+            ],
+            "metrics": {
+              "sharedKey": 18
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Eve is stuck",
+            "chapter": "insight",
+            "title": "Why Eve is stuck",
+            "body": [
+              "To get 18, Eve needs one of the secrets: which power of 5 gives 4? With p = 23 she just tries them: 5, 2, 10, 4, so a = 4. That took four tries.",
+              "Real exchanges use a p with 2048 bits, or the curves of a later lesson. Then there are more powers to try than atoms in the universe. This is the <b>discrete logarithm</b> from <i>The Math the World Bets On</i>, and nobody knows a fast way to solve it on ordinary computers."
+            ],
+            "metrics": {},
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Mallory",
+            "chapter": "problem",
+            "title": "Mallory in the middle",
+            "body": [
+              "Eve only listens. Mallory sits in the middle and answers. She runs one exchange with Alice, pretending to be Bob, and another with Bob, pretending to be Alice.",
+              "Now Alice shares a key with Mallory, and so does Bob. Mallory decrypts each message, reads or changes it, and re-encrypts it for the other side. Neither notices, because nothing in the exchange proves who is on the other end."
+            ],
+            "changes": [
+              "~ Mallory answers both sides"
+            ],
+            "metrics": {
+              "eveKnows": "everything",
+              "sharedKey": "both with Mallory"
+            },
+            "scene": {
+              "entities": {},
+              "flows": [
+                {
+                  "route": [
+                    "am"
+                  ],
+                  "kind": "letter",
+                  "caption": "A",
+                  "rate": 0.5
+                },
+                {
+                  "route": [
+                    "mb"
+                  ],
+                  "kind": "letter",
+                  "caption": "Mallory’s A",
+                  "rate": 0.5
+                },
+                {
+                  "route": [
+                    "bm"
+                  ],
+                  "kind": "letter",
+                  "caption": "B",
+                  "rate": 0.5
+                },
+                {
+                  "route": [
+                    "ma"
+                  ],
+                  "kind": "letter",
+                  "caption": "Mallory’s B",
+                  "rate": 0.5
+                }
+              ]
+            }
+          },
+          {
+            "short": "Sign it",
+            "chapter": "solution",
+            "title": "Sign the exchange",
+            "body": [
+              "The fix is to prove who sent each half. Bob’s website signs its number with a long-term private key, and Alice checks the signature with the matching public key from its certificate.",
+              "Mallory can swap the number, but she can’t sign as Bob, so Alice rejects the swap. This is exactly what a TLS handshake does. Signatures and certificates are the last lesson of this module and the next module."
+            ],
+            "changes": [
+              "+ Bob signs his half"
+            ],
+            "metrics": {
+              "eveKnows": "23, 5, 4, 10",
+              "sharedKey": 18
+            },
+            "scene": {
+              "entities": {},
+              "flows": [
+                {
+                  "route": [
+                    "bm",
+                    "ma"
+                  ],
+                  "kind": "cert",
+                  "caption": "B = 10, signed",
+                  "rate": 0.5
+                },
+                {
+                  "route": [
+                    "am",
+                    "mb"
+                  ],
+                  "kind": "letter",
+                  "caption": "A = 4",
+                  "rate": 0.5
+                }
+              ]
+            }
+          },
+          {
+            "short": "Fresh keys",
+            "chapter": "technique",
+            "title": "Fresh keys every time",
+            "body": [
+              "There is one more habit that matters. Pick brand-new secrets for every connection and delete them when it ends. This is called <b>forward secrecy</b>.",
+              "Suppose Eve records everything for years and later steals the website’s long-term key. With fresh secrets, that key only ever signed; it never decrypted anything. The old recordings stay locked. TLS 1.3 (2018) builds this into every full handshake."
+            ],
+            "changes": [
+              "+ new a and b each connection"
+            ],
+            "metrics": {
+              "eveKnows": "recordings",
+              "sharedKey": "new every time"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Weak numbers",
+            "chapter": "problem",
+            "title": "Small and shared numbers (2015)",
+            "body": [
+              "The maths is only as strong as the numbers. In the 1990s, US export rules limited software sold abroad to 512-bit numbers, and in 2015 many servers still accepted them. The <b>Logjam</b> researchers showed an attacker in the middle could push a connection down to that weak size.",
+              "Worse, most servers used the same few primes. After about a week of preparation for one 512-bit prime, each connection using it fell in about a minute. The fixes: no weak sizes, at least 2048 bits, and, in TLS 1.3, only a short list of well-studied groups."
+            ],
+            "changes": [
+              "~ a 512-bit prime"
+            ],
+            "metrics": {
+              "sharedKey": "Eve can work it out"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "History",
+            "chapter": "insight",
+            "title": "Who found it first",
+            "body": [
+              "Whitfield Diffie and Martin Hellman published the idea in 1976, building on Ralph Merkle’s work on puzzles. It was the first public way to agree on a key in the open, and it started modern public-key cryptography.",
+              "At Britain’s GCHQ, James Ellis, Clifford Cocks and Malcolm Williamson had found the same ideas a few years earlier, in secret. GCHQ only revealed this in December 1997."
+            ],
+            "metrics": {
+              "sharedKey": 18
+            },
+            "scene": {
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Recap",
+            "chapter": "recap",
+            "title": "Recap",
+            "body": [
+              "Diffie–Hellman lets two strangers agree on a secret in the open: each mixes a private number into a public one, they swap, and both arrive at the same secret that never crossed the wire. Alone it can’t tell who is on the other end, so real protocols sign it, and fresh secrets each time give forward secrecy.",
+              "The scorecard: brute force and AI get nowhere, but a quantum computer running Shor’s algorithm solves the discrete log outright. That is why this exchange is being replaced first, as module 12 shows."
+            ],
+            "metrics": {
+              "secretSent": "no",
+              "sharedKey": 18
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          }
+        ]
+      },
+      "omittedExpressions": 86
+    }
+  ]
+}

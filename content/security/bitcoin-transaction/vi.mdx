@@ -1,0 +1,49 @@
+## Mục tiêu học tập
+
+- Giải thích vì sao ví phải chọn hai đầu vào.
+- Tính phí và tiền thừa khi thay đổi mức phí.
+- Phân biệt giao dịch đang chờ với giao dịch đã vào khối.
+
+## Kiến thức cần có
+
+Biết cộng trừ số thập phân và hiểu chữ ký số dùng để chứng minh quyền chi tiêu.
+
+## Lý thuyết
+
+Hãy thử trả 0,6 BTC từ hai khoản 0,3 và 0,5 BTC. Mỗi đầu vào tham chiếu một đầu ra chưa tiêu (UTXO) cụ thể. Khi giao dịch được xác nhận, các đầu ra cũ được tiêu trọn và các đầu ra mới có thể được dùng cho lần sau.
+
+Tổng đầu vào bằng tiền trả Bob cộng tiền thừa và phí. Một BTC bằng 100 triệu satoshi (sat). Mức phí trên mỗi byte ảo giúp so sánh các giao dịch có kích thước khác nhau.
+
+## Từng bước thực hành
+
+1. **Hai khoản tiền trong ví.** Ví Alice cộng hai đầu ra chưa tiêu (UTXO) từ các lần nhận trước. Tổng 0,8 BTC là phép tính của ví.
+2. **Chọn đầu vào.** Bob cần nhận 0,6 BTC. Ngay cả khoản lớn hơn cũng chỉ có 0,5 BTC nên Alice phải dùng trọn cả hai đầu ra.
+3. **Tách tiền thừa.** Đọc hai đầu ra mới. Bob nhận 0,6 BTC và ví Alice dành 0,19998 BTC cho một địa chỉ của mình.
+4. **Tìm phần chênh lệch.** Lấy 0,8 trừ 0,6 rồi trừ 0,19998. Phần còn lại là 0,00002 BTC hay 2.000 sat. Thợ đào có thể thu khoản này khi đưa giao dịch vào khối.
+5. **Tính phí theo dung lượng.** Giả sử giao dịch chiếm 200 byte ảo (vB). Chia 2.000 sat cho 200 để được 10 sat/vB. Gửi nhiều BTC hơn chưa chắc làm tăng kích thước.
+6. **Điều kiện chi tiêu.** Đầu ra của Bob quy định điều kiện cho lần chi tiếp theo. Trong ví dụ này, nút mạng sẽ kiểm tra khóa công khai phù hợp và chữ ký hợp lệ.
+7. **Phát giao dịch.** Ví gửi bản đã ký. Mỗi nút tự kiểm tra trước khi lưu vào hàng đợi cục bộ và chuyển tiếp. Bob đã thấy giao dịch nhưng chưa có khối nào chứa nó.
+8. **Khi mạng bận.** So sánh 10 với 50 sat/vB mà các giao dịch khác đang trả. Nếu thợ đào ưu tiên mức phí cao hơn thì giao dịch của Alice có thể phải chờ.
+9. **Tăng phí bằng bản thay thế.** Giữ nguyên 200 vB và khoản trả Bob. Với 60 sat/vB, tiền thừa giảm còn 0,19988 BTC. Trong nhánh này nút chấp nhận bản thay thế và thợ đào đưa nó vào khối.
+10. **Quay lại bản gốc.** Xét nhánh khác trước khi tăng phí. Bob thấy bản gốc trong hàng đợi. Một giao dịch xung đột vẫn có thể được xác nhận thay cho nó.
+11. **Đếm độ sâu.** Ở nhánh này bản gốc vào khối rồi có thêm năm khối nối tiếp. Bob đếm sáu xác nhận. Khi độ sâu tăng, rủi ro đảo ngược thường giảm.
+
+## Thí nghiệm
+
+Dừng ở bước 8. Dự đoán tiền thừa nếu tăng từ 10 lên 60 sat/vB. Mức tăng 50 nhân 200 là 10.000 sat, tức 0,0001 BTC. Sang bước 9 kiểm tra kết quả rồi so sánh hai nhánh ở bước 10 và 11.
+
+## Ngộ nhận thường gặp
+
+Thấy giao dịch trong ví chưa đủ để kết luận Bob đã nhận tiền chắc chắn. Tăng phí cũng không bảo đảm có chỗ ở khối kế tiếp.
+
+## Thuật ngữ
+
+- UTXO là đầu ra giao dịch chưa tiêu.
+
+- Mempool là tập giao dịch chưa xác nhận mà một nút lưu.
+
+- RBF là chính sách cho phép thay giao dịch đang chờ bằng bản trả phí cao hơn nếu đáp ứng điều kiện của nút.
+
+## Giới hạn mô hình
+
+Sơ đồ gộp các nút thành một hàng đợi và dùng kích thước giả định. Các đường chỉ quan hệ giữa đầu vào và giao dịch, không gán riêng từng khoản cho mỗi người. Sáu xác nhận chỉ là ví dụ.

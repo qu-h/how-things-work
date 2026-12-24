@@ -1,0 +1,36 @@
+## Learning objectives
+
+Separate browsing load from order writes. Explain how to prevent overselling during a launch.
+
+## Prerequisites
+
+Know how an application reads and writes a database. Follow the arrows for the selected workload.
+
+## Theory
+
+At 2% conversion, an order corresponds to about 50 visits. Ten pages per visit imply roughly 500 page views per order. Photos can be shared, while reservations need current stock.
+
+## Step by step
+
+1. **Reserve the last item** — Imagine two buyers racing for the last item. Find the decision point. [Transactions & Isolation](/en/lessons/transactions/?step=atomic)
+2. **Move photos to the edge** — Compare photo delivery with order writes. Which bypasses the shop server? [Content Delivery](/en/lessons/cdn/?step=edges)
+3. **Send mail after recording orders** — Assume mail delivery stops. Find where pending jobs accumulate. [Message Queues](/en/lessons/queues/?step=spike)
+4. **Serve cached pages** — Predict checkout if the page still shows stock after another order takes the last unit. [Caching](/en/lessons/caching/?step=stale)
+5. **Separate catalog and checkout** — Compare gateway branches. Which can tolerate a minute of display lag? [Transactions & Isolation](/en/lessons/transactions/?step=hold)
+6. **Meter a launch rush** — Compare normal and sale peaks. Would sharding by order ID alone remove contention on one item? [Sharding](/en/lessons/sharding/?step=split)
+
+## Experiment
+
+Pause at step 4. For 10,000 daily orders, divide five million views by 86,400 seconds, multiply by five and then by ten. Compare the rounded peaks with 300 and 3,000 views per second. At step 6 explain why admission needs a limit.
+
+## Common misconceptions
+
+A fast page can still show old stock. Confirm only after a conditional reservation succeeds. Reuse the same idempotency key for retries of one payment to avoid duplicate charges.
+
+## Glossary
+
+A cache stores reusable results. A CDN is a content delivery network serving nearby copies. A shard owns a subset of records. A waiting room limits how many shoppers proceed at once.
+
+## Model limitations
+
+About two orders per 100 visits and ten views per visit. Evening peaks reach five times average and sale peaks reach ten times normal peaks. Monthly bills illustrate orders of magnitude at one cloud’s list prices. They are rough estimates. Each diagram isolates selected routes. Server icons represent roles and the gauge gives fleet size.

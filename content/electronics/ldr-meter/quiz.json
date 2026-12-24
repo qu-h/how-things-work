@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "ldr-meter",
+  "questions": [
+    {
+      "id": "shade",
+      "type": "single-choice",
+      "objectiveIds": [
+        "light"
+      ],
+      "prompt": {
+        "vi": "Giảm độ sáng từ 60% xuống 40% thì sao?",
+        "en": "What happens when brightness drops from 60% to 40%?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "Điện trở giảm",
+            "en": "Resistance falls"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "Điện trở tăng",
+            "en": "Resistance rises"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "Điện trở không đổi",
+            "en": "Resistance stays constant"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "second"
+      ],
+      "explanation": {
+        "vi": "Ít ánh sáng làm quang trở dẫn điện kém hơn.",
+        "en": "Less light reduces conductivity."
+      }
+    },
+    {
+      "id": "test-current",
+      "type": "single-choice",
+      "objectiveIds": [
+        "meter"
+      ],
+      "prompt": {
+        "vi": "Đồng hồ đo được 1 µA ở 1 V. Điện trở bằng bao nhiêu?",
+        "en": "The meter reads 1 µA at 1 V. What is the resistance?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "1 Ω",
+            "en": "1 Ω"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "1 kΩ",
+            "en": "1 kΩ"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "1 MΩ",
+            "en": "1 MΩ"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "third"
+      ],
+      "explanation": {
+        "vi": "R = 1 V / 0,000001 A = 1 MΩ.",
+        "en": "R = 1 V / 0.000001 A = 1 MΩ."
+      }
+    },
+    {
+      "id": "midpoint",
+      "type": "single-choice",
+      "objectiveIds": [
+        "light"
+      ],
+      "prompt": {
+        "vi": "Ở 50%, số đo gần giá trị nào nhất?",
+        "en": "Which reading is closest at 50%?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "31,62 kΩ",
+            "en": "31.62 kΩ"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "500 kΩ",
+            "en": "500 kΩ"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "1 kΩ",
+            "en": "1 kΩ"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "first"
+      ],
+      "explanation": {
+        "vi": "Mỗi nửa thang làm điện trở giảm khoảng 31,6 lần.",
+        "en": "Each half of the scale divides resistance by about 31.6."
+      }
+    }
+  ]
+}

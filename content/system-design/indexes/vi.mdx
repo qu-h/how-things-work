@@ -1,0 +1,41 @@
+## Mục tiêu học tập
+
+Dự đoán khi nào cây B giúp tránh quét bảng. Cân đối chi phí ghi với số hàng cần đọc.
+
+## Kiến thức cần có
+
+Mỗi hàng đại diện cho một tài khoản. Một cột lưu địa chỉ email.
+
+## Lý thuyết
+
+Chỉ mục là cấu trúc phụ giúp tìm vị trí dữ liệu. Hãy tưởng tượng một danh bạ xếp theo họ. Tìm một họ dễ hơn tìm mọi tên có cùng chữ cuối. Trình tối ưu ước lượng chi phí các đường đọc trước khi chọn kế hoạch.
+
+## Từng bước thực hành
+
+1. **Tra email khi đăng nhập** — Ghi lại số hàng xét và độ trễ trước khi thay đổi.
+2. **Học cách tra danh bạ** — Kiểm tra xem số chỉ mục đã tăng chưa.
+3. **Tạo chỉ mục email** — So số hàng xét với bước 1.
+4. **Vì sao cây thấp?** — Phân biệt một hàng đích với số trang phải đọc.
+5. **Đăng ký tài khoản** — Đếm các đích ghi của một lần đăng ký.
+6. **Xếp quốc gia trước thành phố** — Thử tìm một thành phố xuất hiện ở hai nước.
+7. **Tìm theo đuôi email** — Kiểm tra chi phí ghi khi cây không được dùng để đọc.
+8. **Khi 40% hàng cùng khớp** — So đường đọc với nhánh duy trì chỉ mục quốc gia.
+9. **Đọc kế hoạch truy vấn** — Tìm nơi đường tra cứu chạm đến bảng.
+10. **Trả lời ngay tại lá** — Tìm nút biến mất so với bước 9.
+11. **Chọn cây theo truy vấn** — Đối chiếu độ trễ và chi phí ghi với bước 1.
+
+## Thí nghiệm
+
+So bước 3 và 7. Cả hai giữ một chỉ mục và chi phí ghi 2×. Đổi từ email đầy đủ sang đuôi email làm số hàng xét tăng từ 1 lên 50 triệu. Quay lại bước 3 để xác định phần đầu khóa đã biết.
+
+## Ngộ nhận thường gặp
+
+Có chỉ mục không buộc hệ thống sử dụng nó. Một lần quét có thể rẻ hơn nhiều lần đọc rải rác.
+
+## Thuật ngữ
+
+**Trang lá** chứa mục khóa cuối đường tra. **Độ chọn lọc** ở đây mô tả mức thu hẹp tập kết quả. **p95** là phân vị thứ 95 của độ trễ.
+
+## Giới hạn mô hình
+
+Các số liệu minh họa từng tình huống, không phải phép đo. Bước 6 dùng ví dụ khóa ghép riêng và giữ mốc tra cứu cũ. Sơ đồ rút gọn các cấp giữa. Chi phí ghi tính theo đơn vị tương đối, không phải thời gian.

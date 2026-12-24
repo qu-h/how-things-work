@@ -1,0 +1,149 @@
+{
+  "lessonId": "breadboard",
+  "courseId": "electronics",
+  "moduleId": "basics",
+  "order": 7,
+  "kind": "lesson",
+  "action": "new",
+  "family": "circuit",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "electronics-101-six.vercel.app",
+      "sourceId": "breadboard",
+      "url": "https://electronics-101-six.vercel.app/breadboard"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://electronics-101-six.vercel.app/breadboard",
+      "sourceUrl": "https://electronics-101-six.vercel.app/",
+      "routeRevalidated": true,
+      "sourceFile": "original/assets/index-D5regKeS.js",
+      "data": {
+        "id": "breadboard",
+        "title": "Using a breadboard",
+        "cardTitle": "7. Using a<br />breadboard",
+        "thumb": "board",
+        "heading": "Connecting a breadboard",
+        "lede": "A breadboard lets you build circuits without soldering. Inside, metal clips join its holes: each column of five holes is one clip, and each power rail is one long clip. Connect a battery to the rails, then build a path from the + rail to the − rail through your parts — and follow the current round it.",
+        "features": [
+          [
+            "battery",
+            "Red lead into the + rail, black into the −"
+          ],
+          [
+            "pins",
+            "Each column of five holes is one clip inside"
+          ],
+          [
+            "flow",
+            "The current goes + rail → parts → − rail"
+          ]
+        ],
+        "params": [
+          {
+            "key": "step",
+            "part": "circuit",
+            "label": "Step",
+            "type": "choice",
+            "value": "battery",
+            "options": [
+              {
+                "value": "battery",
+                "label": "1 · Connect the battery",
+                "note": "Red lead into the + rail (red line), black into the − rail (blue line). Nothing flows yet: nothing joins the rails."
+              },
+              {
+                "value": "loop",
+                "label": "2 · Build a loop",
+                "note": "A jumper from the + rail, the resistor, the LED across two columns and a jumper back to the − rail: a complete loop."
+              },
+              {
+                "value": "mistake",
+                "label": "3 · A common mistake",
+                "note": "Both of the LED’s legs in one column: one clip joins them, so the current goes round the LED and it stays dark."
+              }
+            ]
+          },
+          {
+            "key": "view",
+            "part": "circuit",
+            "label": "View",
+            "type": "choice",
+            "value": "top",
+            "options": [
+              {
+                "value": "top",
+                "label": "From above",
+                "note": "The holes that are joined are shaded the same colour."
+              },
+              {
+                "value": "inside",
+                "label": "Inside",
+                "note": "The plastic made see-through: a metal clip under each column of five holes, and one along each rail."
+              }
+            ]
+          }
+        ],
+        "callouts": [
+          {
+            "anchor": "part:battery",
+            "icon": "battery",
+            "title": "Battery Pack",
+            "body": "Red lead +,<br />black lead −.",
+            "x": -505,
+            "y": -372,
+            "w": 250,
+            "side": "bottom",
+            "at": 90,
+            "leg": 40,
+            "ring": true
+          },
+          {
+            "anchor": "hole:3:+F",
+            "icon": "rail",
+            "title": "+ Rail",
+            "body": "One clip, 3 V<br />all along it.",
+            "x": -505,
+            "y": 0,
+            "w": 238,
+            "side": "right",
+            "at": 50,
+            "leg": 36,
+            "ring": true
+          },
+          {
+            "anchor": "hole:1:-F",
+            "icon": "rail",
+            "title": "− Rail",
+            "body": "One clip, 0 V<br />all along it.",
+            "x": -505,
+            "y": 140,
+            "w": 238,
+            "side": "right",
+            "at": 50,
+            "leg": 36,
+            "ring": true
+          },
+          {
+            "anchor": "part:led-red",
+            "icon": "led",
+            "title": "LED",
+            "body": "Across two columns,<br />or shorted in one.",
+            "x": 210,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 50,
+            "leg": 30,
+            "ring": true
+          }
+        ]
+      },
+      "omittedExpressions": 4
+    }
+  ]
+}

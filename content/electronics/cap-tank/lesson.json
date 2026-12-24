@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "cap-tank",
+  "slug": "cap-tank",
+  "courseId": "electronics",
+  "moduleId": "capacitors",
+  "order": 1,
+  "title": {
+    "vi": "Tụ điện giống bể nước ở điểm nào?",
+    "en": "How is a capacitor like a water tank?"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 7,
+  "prerequisites": [],
+  "renderer": "2d",
+  "simulationId": "cap-tank",
+  "parameters": [
+    {
+      "id": "tank",
+      "label": {
+        "vi": "Cỡ bể",
+        "en": "Tank size"
+      },
+      "default": "medium",
+      "type": "select",
+      "options": [
+        {
+          "value": "small",
+          "label": {
+            "vi": "Nhỏ",
+            "en": "Small"
+          }
+        },
+        {
+          "value": "medium",
+          "label": {
+            "vi": "Vừa",
+            "en": "Medium"
+          }
+        },
+        {
+          "value": "large",
+          "label": {
+            "vi": "Lớn",
+            "en": "Large"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pipe",
+      "label": {
+        "vi": "Độ rộng ống",
+        "en": "Pipe width"
+      },
+      "default": "medium",
+      "type": "select",
+      "options": [
+        {
+          "value": "narrow",
+          "label": {
+            "vi": "Hẹp",
+            "en": "Narrow"
+          }
+        },
+        {
+          "value": "medium",
+          "label": {
+            "vi": "Vừa",
+            "en": "Medium"
+          }
+        },
+        {
+          "value": "wide",
+          "label": {
+            "vi": "Rộng",
+            "en": "Wide"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    "fill",
+    "tank",
+    "pipe"
+  ],
+  "learningObjectives": [
+    {
+      "id": "fill",
+      "text": {
+        "vi": "Giải thích vì sao dòng nạp giảm dần.",
+        "en": "Explain why charging current falls."
+      }
+    },
+    {
+      "id": "tank",
+      "text": {
+        "vi": "Liên hệ độ rộng bể với điện dung.",
+        "en": "Relate tank width to capacitance."
+      }
+    },
+    {
+      "id": "pipe",
+      "text": {
+        "vi": "Dự đoán ảnh hưởng của điện trở đến thời gian nạp.",
+        "en": "Predict how resistance affects charging time."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Electronics 101 — Like a water tank",
+      "url": "https://electronics-101-six.vercel.app/cap-tank",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "OpenStax College Physics 21.6 — DC Circuits Containing Resistors and Capacitors",
+      "url": "https://pressbooks.bccampus.ca/collegephysics/chapter/dc-circuits-containing-resistors-and-capacitors/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

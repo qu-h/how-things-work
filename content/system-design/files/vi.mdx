@@ -1,0 +1,49 @@
+## Mục tiêu học tập
+
+- Tính dung lượng tiết kiệm trong cơ sở dữ liệu khi tách ảnh khỏi thông tin mô tả.
+- Mô tả cách tải trực tiếp và thử lại từng phần.
+- Chọn cách phân phối và bảo vệ từng phiên bản tệp.
+
+## Kiến thức cần có
+
+Biết một hàng dữ liệu gồm nhiều cột. Dùng đơn vị thập phân, 1 GB bằng 1.000 MB và 1 MB bằng 1.000 kB.
+
+## Lý thuyết
+
+**Siêu dữ liệu** mô tả tệp. Tìm ảnh theo chủ sở hữu trong bảng rồi dùng khóa để lấy nội dung từ **kho đối tượng**. Một khóa chỉ tới một đối tượng trong kho đã chọn.
+
+**URL ký sẵn** cho phép thực hiện thao tác cụ thể trong thời hạn giới hạn. Tách quyền tải lên khỏi quyền xem. Chỉ công bố phiên bản đã xử lý và ghi nhận trạng thái từ chờ tải tới đã tải rồi sẵn sàng.
+
+## Từng bước thực hành
+
+1. Lần theo ảnh từ điện thoại đến nơi lưu và ngược lại.
+2. Nhân dung lượng một ảnh với số lượt tải lên rồi đổi sang GB.
+3. Tìm nơi tra chủ ảnh và nơi đọc nội dung ảnh.
+4. Đếm số chặng từ điện thoại tới kho qua ứng dụng.
+5. Chỉ ra đường nào chở video và đường nào cấp quyền.
+6. Giả sử chỉ phần 73 bị lỗi. Tính số MB phải gửi lại.
+7. Tìm đường ghi ảnh nhỏ và đường báo trạng thái sẵn sàng.
+8. Khi đã có bản sao hợp lệ, chặng nào có thể bỏ qua?
+9. Dự đoán lựa chọn khi tàu vào đường hầm. Chỉ số 35 ms vẫn đo ảnh.
+10. Mất mạng ngay sau khi nhận URL có thể để lại gì trong CSDL?
+11. So sánh phí với bước 10 rồi chọn bản cần giữ ở tầng nhanh.
+12. Nếu người khác biết tên tệp, lớp nào vẫn phải kiểm tra quyền?
+13. Chỉ ra hai đường truyền nội dung không cần ứng dụng chuyển tiếp.
+
+## Thí nghiệm
+
+So sánh bước 2 và 3. CSDL tăng ít hơn 1.999 GB mỗi ngày, nhưng ảnh vẫn đi qua ứng dụng. Sang bước 5, lần theo đường tải trực tiếp. Vì sao lượng dữ liệu qua ứng dụng giảm mà kích thước tệp không đổi?
+
+## Ngộ nhận thường gặp
+
+**Tên tệp khó đoán đủ để bảo vệ ảnh.** Người nhận có thể chuyển tiếp liên kết. Cần kiểm tra quyền, giới hạn thời gian và giữ kho riêng tư.
+
+**Xóa hàng là xóa ảnh.** Bản gốc, ảnh nhỏ và bản sao tại biên có vòng đời riêng.
+
+## Thuật ngữ
+
+**Tải nhiều phần** cho phép gửi lại riêng phần lỗi. **Nút biên** giữ bản sao gần người xem. **Truyền thích ứng** thay đổi chất lượng theo từng đoạn phát.
+
+## Giới hạn mô hình
+
+Sơ đồ chỉ hiện các tuyến liên quan từng bước. Độ trễ và phí tháng sau một năm là giả định của tình huống, không phải báo giá. Mô hình bỏ qua phí truyền, chỉ mục, bản sao và phí lấy lại dữ liệu lạnh.

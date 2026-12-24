@@ -1,0 +1,53 @@
+## Learning objectives
+
+Distinguish logical from physical qubits in resource estimates. Describe how published estimates changed from 2012 to 2025 and the gap to today’s machines. Explain why organizations should start moving to post-quantum cryptography now.
+
+## Prerequisites
+
+Take Why Factoring Is Hard and the Error Correction lesson first. The Shor lesson explains the idea of the algorithm.
+
+## Theory
+
+This lesson makes no estimate of its own; it reads published figures. Researchers count the logical (error-corrected) qubits Shor’s algorithm needs, then multiply out to physical qubits. Published estimates fell from about a billion physical qubits (2012) to 20 million (2019) to under a million (2025), partly by trading qubits for run time. Today’s most accurate machines have about 100 qubits. The gap is large, but replacing cryptography across whole systems takes years and data recorded today could be decrypted later, so defenders start migrating now.
+
+## Step by step
+
+1. **What would it take?** — Shor’s algorithm breaks RSA in principle. The practical question is how big a quantum computer would have to be, and how long it would run, against a real 2048-bit key. The answer comes from resource estimates that researchers publish. This lesson only reads those published figures, to understand why migration is under way.
+
+2. **Logical first, then physical** — Logical qubits are the error-corrected ones (see the Error Correction lesson). Published estimates for RSA-2048 range from about 1,400 to 4,100 logical qubits. Each logical qubit needs hundreds of physical qubits, plus extra machinery for special states. The run lasts billions of operations, error-corrected all the way.
+
+3. **2012: about a billion qubits** — In 2012 Austin Fowler and colleagues worked through a roughly 2,000-bit number with the surface code: about a billion physical qubits, running for about a day. At the time the best machines had a handful of qubits, so the threat looked very far away.
+
+4. **2019: 20 million qubits, 8 hours** — In 2019 Craig Gidney and Martin Ekerå published an estimate of about 8 hours on a machine of 20 million noisy qubits; the paper appeared in the journal Quantum in 2021. They assumed gates that fail about once in 1,000 operations. Better arithmetic and layout gave about 50 times fewer qubits than 2012.
+
+5. **2025: under a million, under a week** — In May 2025 Gidney posted a preprint (not yet peer-reviewed): under a million noisy qubits running for under a week (897,864 qubits, about 5 days). Same hardware assumptions, about 1,400 logical qubits. About twenty times fewer qubits than 2019, traded for a longer run.
+
+6. **2026: claims below 100,000** — According to the original lesson, 2026 preprints from start-ups and university teams claim under about 100,000 physical qubits, running weeks to months, using newer error-correcting codes or neutral-atom machines. These are unreviewed preprints that assume hardware nobody has built. Read them as a trend signal, not a schedule.
+
+7. **Fewer qubits, longer runs** — The falling numbers are partly a trade: 20 million qubits for 8 hours, under a million for about 5 days. A smaller machine could still be enough if it can run long enough. Every estimate assumes error correction running without a break for days across a whole machine, which nobody has done yet.
+
+8. **Elliptic curves are cheaper still** — A 256-bit elliptic-curve key (used in modern TLS and in Bitcoin) needs fewer resources than RSA-2048 in published estimates, because the key is much shorter. So post-quantum migration is not only about RSA: elliptic-curve signatures and key exchange must be replaced too (see the Bitcoin vs Quantum lesson).
+
+9. **Today’s machines: about 100 good qubits** — The most accurate machines today have about 100 qubits; the largest have about 1,000 but more errors. Error rates are already close to the 1 in 1,000 the estimates assume. The gap is size, thousands of times too small, and stamina: running error correction non-stop for days.
+
+10. **Roadmaps point at 2029** — IBM says it will deliver Starling, with 200 logical qubits running 100 million operations, by 2029; Quantinuum and Google also target fault-tolerant machines by the end of the decade. These are company targets, not guarantees, and still short of RSA-2048: 200 against about 1,400 logical qubits.
+
+11. **Defenders don’t wait** — The Global Risk Institute’s yearly expert survey puts the odds of such a machine within 10–15 years high enough that it cannot be ignored. These are opinions, not measurements. Because data recorded today could be decrypted later, organizations are moving to the standardized ML-KEM and ML-DSA, starting with data that must stay secret longest.
+
+12. **Recap: how big a machine?** — Published estimates fell from about a billion qubits (2012) to 20 million (2019) to under a million (2025); elliptic curves are cheaper still. Today’s accurate machines have about 100 qubits and cannot yet run error correction for days. The gap is large, but migration takes years, so the time to start is now.
+
+## Experiment
+
+Compare on paper: 1 billion ÷ 20 million = 50 times (2012 → 2019); 20 million ÷ 897,864 ≈ 22 times (2019 → 2025). Then divide about 1,400 logical qubits by the 200 on IBM’s 2029 roadmap: still about 7 times short. For data that must stay secret for 10 years, which conclusion is more sensible: wait for the machine, or migrate now?
+
+## Common misconceptions
+
+“The qubit count in the news is enough to break RSA” — headlines usually count noisy physical qubits; estimates need thousands of logical qubits running error correction for days. “It’s far away, so nothing needs doing” — migration takes years, and data recorded today could still be read later. “2026 preprints prove RSA is about to fall” — they are unreviewed and assume hardware that does not exist.
+
+## Glossary
+
+Physical qubit: a hardware element, error-prone. Logical qubit: an error-corrected qubit built from many physical ones. Resource estimate: a paper counting the qubits and operations an algorithm needs. Preprint: a paper not yet peer-reviewed. ML-KEM, ML-DSA: NIST’s post-quantum cryptography standards.
+
+## Model limitations
+
+The model is a sequence of story scenes; every figure is quoted from published estimates, roadmaps or surveys, not computed by the model. The 2026 claims follow the original lesson and are not independently verified. The lesson does not predict when a quantum computer will appear.

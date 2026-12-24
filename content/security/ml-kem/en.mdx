@@ -1,0 +1,43 @@
+## Learning objectives
+
+- Trace public data and the shared secret.
+- Distinguish toy arithmetic from standardized encapsulation.
+
+## Prerequisites
+
+Start with lattices. See pq-tls for use in a connection.
+
+## Theory
+
+A key encapsulation mechanism (KEM) starts with Alice generating a key pair. Bob uses her authenticated encapsulation key to produce a ciphertext and a shared secret. Alice normally obtains the same secret from the ciphertext and her decapsulation key. The insecure one-bit calculation below illustrates cancellation only.
+
+## Step by step
+
+1. **Who holds which key?** — Alice retains the decapsulation key. Bob receives the public encapsulation key over an authenticated channel.
+2. **Insecure toy example** — Take a = 3, s = 2 and error 1. Alice publishes a and b = (3 × 2 + 1) mod 17 = 7 and keeps s.
+3. **Encode one bit** — Bob uses r = 2 and encodes bit one as 8. Compute u = 3r + 1 = 7 and v = (7r + 1 + 8) mod 17 = 6. The transmitted pair is (7,6).
+4. **Wrap around the circle** — Alice computes (v − su) mod 17. Since 6 − 14 = −8, adding 17 gives 9. Center 8 is closer than 0 so she reads one.
+5. **Residual error** — The two asr products cancel. Error contributes 1 × 2 + 1 − 2 × 1 = 1. A one-unit shift preserves the nearest center.
+6. **Public transcript** — An observer sees the public key and ciphertext. These small numbers provide no secrecy. The real shared secret is never sent directly.
+7. **A 32-byte secret** — ML-KEM uses polynomial vectors and hashing to produce a 256-bit shared secret. Repeating the toy 256 times does not implement ML-KEM.
+8. **Consistency check** — During decapsulation the recipient reconstructs the ciphertext for comparison. A mismatch on a correctly sized ciphertext selects a fallback secret.
+9. **ML-KEM-768 cost** — The 1184-byte encapsulation key and 1088-byte ciphertext travel in opposite directions. Their 2272 bytes exclude protocol headers.
+10. **From Kyber to a standard** — ML-KEM grew out of Kyber. For interoperability both peers must agree on the standard version and parameter set.
+11. **Implementation limits** — Valid decapsulation still has a tiny failure probability. Use reviewed libraries to limit timing leakage.
+12. **Two local copies** — Bob keeps the secret at encapsulation. Alice obtains it on successful decapsulation. The enclosing protocol derives purpose-specific keys.
+
+## Experiment
+
+At step 3 replace the encoding 8 with 0 on paper. Then v = 15 and v − 2u = 1. Compare with 9 at step 4. Which center is closer on the 17-position circle?
+
+## Common misconceptions
+
+A shared secret alone does not establish identity. The protocol must bind the public key to the intended peer.
+
+## Glossary
+
+Encaps produces a ciphertext and secret. Decaps uses the ciphertext and private key. Mod 17 selects the residue from 0 to 16.
+
+## Model limitations
+
+The fixed scalar toy is insecure and omits polynomials, sampling, compression and hashing. Use reviewed libraries for real systems.

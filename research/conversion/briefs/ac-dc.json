@@ -1,0 +1,162 @@
+{
+  "lessonId": "ac-dc",
+  "courseId": "electronics",
+  "moduleId": "basics",
+  "order": 6,
+  "kind": "lesson",
+  "action": "new",
+  "family": "circuit",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "electronics-101-six.vercel.app",
+      "sourceId": "ac-dc",
+      "url": "https://electronics-101-six.vercel.app/ac-dc"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://electronics-101-six.vercel.app/ac-dc",
+      "sourceUrl": "https://electronics-101-six.vercel.app/",
+      "routeRevalidated": true,
+      "sourceFile": "original/assets/index-D5regKeS.js",
+      "data": {
+        "id": "ac-dc",
+        "title": "AC and DC",
+        "cardTitle": "6. AC and<br />DC",
+        "thumb": "acdc",
+        "heading": "Direct and alternating current",
+        "lede": "A battery gives direct current (DC): it always flows the same way. A generator — like the ones that make the mains — gives alternating current (AC): one way, then the other, over and over. Two LEDs facing opposite ways show which way it flows right now, and the graph draws it.",
+        "features": [
+          [
+            "wave",
+            "DC flows one way; AC keeps swapping"
+          ],
+          [
+            "led",
+            "Red lights one way, green the other"
+          ],
+          [
+            "clock",
+            "Slow AC down to watch it swap"
+          ]
+        ],
+        "params": [
+          {
+            "key": "mode",
+            "part": "battery",
+            "label": "Current",
+            "type": "choice",
+            "value": "ac",
+            "options": [
+              {
+                "value": "dc",
+                "label": "DC · battery",
+                "note": "Direct current: always the same way."
+              },
+              {
+                "value": "ac",
+                "label": "AC · generator",
+                "note": "Alternating current: one way, then the other."
+              }
+            ]
+          },
+          {
+            "key": "freq",
+            "part": "battery",
+            "label": "AC frequency",
+            "type": "choice",
+            "value": 0.5,
+            "options": [
+              {
+                "value": 0.5,
+                "label": "0.5 Hz",
+                "note": "One cycle every two seconds: slow enough to follow."
+              },
+              {
+                "value": 1,
+                "label": "1 Hz",
+                "note": "One cycle a second."
+              },
+              {
+                "value": 2,
+                "label": "2 Hz",
+                "note": "Two cycles a second."
+              },
+              {
+                "value": 10,
+                "label": "10 Hz",
+                "note": "Ten cycles a second: each LED flashes ten times a second, a visible flicker."
+              },
+              {
+                "value": 50,
+                "label": "50 Hz",
+                "note": "The mains’ frequency: each LED flashes 50 times a second, too fast to see, so both look lit."
+              }
+            ]
+          }
+        ],
+        "power": "none",
+        "live": true,
+        "chart": true,
+        "callouts": [
+          {
+            "anchor": "part:battery",
+            "icon": "battery",
+            "title": "Source",
+            "body": "A battery (DC) or<br />a generator (AC).",
+            "x": -505,
+            "y": -372,
+            "w": 250,
+            "side": "bottom",
+            "at": 90,
+            "leg": 40,
+            "ring": true
+          },
+          {
+            "anchor": "part:led-red",
+            "icon": "led",
+            "title": "Red LED",
+            "body": "Lights when current<br />flows one way.",
+            "x": -160,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 150,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:led-green",
+            "icon": "led",
+            "title": "Green LED",
+            "body": "Lights when it flows<br />the other way.",
+            "x": 210,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 50,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:graph",
+            "icon": "wave",
+            "title": "Graph",
+            "body": "The voltage<br />over time.",
+            "x": 210,
+            "y": 0,
+            "w": 238,
+            "side": "left",
+            "at": 50,
+            "leg": 30,
+            "ring": true
+          }
+        ]
+      },
+      "omittedExpressions": 7
+    }
+  ]
+}

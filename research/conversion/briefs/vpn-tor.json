@@ -1,0 +1,324 @@
+{
+  "lessonId": "vpn-tor",
+  "courseId": "security",
+  "moduleId": "whole-systems",
+  "order": 2,
+  "kind": "lesson",
+  "action": "new",
+  "family": "scene",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "well-kept-secrets.vercel.app",
+      "sourceId": "vpn-tor",
+      "url": "https://well-kept-secrets.vercel.app/#/vpn-tor/1"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "vpn-tor",
+        "title": "VPNs & Tor",
+        "summary": "What a VPN really hides and from whom, how Tor’s three relays keep anyone from seeing both who you are and where you go, and where each still leaks.",
+        "minutes": 13,
+        "level": "intermediate",
+        "metrics": [
+          "trafficVia",
+          "trustIn",
+          "linkedBy"
+        ],
+        "legend": [
+          "sealed",
+          "letter",
+          "onion3",
+          "onion2",
+          "onion1"
+        ],
+        "goals": [
+          {
+            "text": "What a VPN hides, and from whom",
+            "step": 2
+          },
+          {
+            "text": "Why a tunnel moves trust instead of removing it",
+            "step": 3
+          },
+          {
+            "text": "How Tor’s three layers work",
+            "step": 7
+          },
+          {
+            "text": "How Tor users still get identified",
+            "step": 9
+          }
+        ],
+        "steps": [
+          {
+            "short": "Who sees",
+            "chapter": "setup",
+            "title": "Who sees where you go",
+            "body": [
+              "Alice reads the news on café Wi-Fi. HTTPS seals what she reads, but not where she goes: the café’s network and her internet provider can see which site she connects to, when, and how much she downloads.",
+              "Eve, on the same Wi-Fi, sees the same. The site itself sees Alice’s internet address, which leads back to the café and, with a court order, to her provider’s records."
+            ],
+            "metrics": {
+              "trafficVia": "café, provider",
+              "trustIn": "café, provider",
+              "linkedBy": "everyone on the path"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Tunnel",
+            "chapter": "solution",
+            "title": "A tunnel to one server",
+            "body": [
+              "A <b>VPN</b>, virtual private network, wraps everything Alice sends in one encrypted tunnel to a VPN server. The café and her provider now see only that she talks to the VPN, a steady stream of sealed data.",
+              "The VPN server unwraps it and sends it on. To the news site, the visit comes from the VPN’s address, not Alice’s."
+            ],
+            "changes": [
+              "+ a VPN server",
+              "+ a tunnel from Alice to it"
+            ],
+            "metrics": {
+              "trafficVia": "the VPN",
+              "linkedBy": "the VPN"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Trust moved",
+            "chapter": "insight",
+            "title": "The trust moved, it didn’t vanish",
+            "body": [
+              "Look at who can see everything now. The VPN server sees every site Alice visits, when, and her real address. Her provider used to be in that seat; now the VPN company is.",
+              "A VPN is worth it when you trust the VPN more than the network you are on: a café, a hotel, a country that censors sites. It doesn’t make you anonymous. It picks who you trust."
+            ],
+            "callout": {
+              "kind": "insight",
+              "text": "Tunnels move trust; they don’t remove it. Ask who is at the other end, and what they keep."
+            },
+            "metrics": {
+              "trustIn": "the VPN company"
+            },
+            "scene": {
+              "entities": {},
+              "links": {}
+            }
+          },
+          {
+            "short": "No logs?",
+            "chapter": "problem",
+            "title": "“We keep no logs”",
+            "body": [
+              "Many VPNs promise to keep no logs, and some promises have failed in court. In 2011 HideMyAss said a court order made it hand over records that helped identify a member of the LulzSec hacking group. In a 2017 case, records from PureVPN helped identify a cyberstalker.",
+              "Some promises have held. In April 2023 Swedish police arrived at Mullvad’s office with a search warrant and left with nothing, because there were no customer records to take."
+            ],
+            "changes": [
+              "+ a VPN that kept records"
+            ],
+            "metrics": {
+              "trustIn": "the VPN’s word"
+            },
+            "scene": {
+              "entities": {},
+              "links": {}
+            }
+          },
+          {
+            "short": "Gateways",
+            "chapter": "problem",
+            "title": "The VPN as a front door",
+            "body": [
+              "Companies use VPNs the other way round: staff connect in to the office network. That makes the VPN gateway the front door, and attackers knock on it. Colonial Pipeline was broken into in 2021 through an old VPN account with no second factor.",
+              "Gateway software itself has serious bugs. In January 2024 the US security agency CISA ordered federal agencies to deal with actively exploited flaws in Ivanti’s VPN appliances within days, and in June 2026 it warned that logins for about 74,000 Fortinet firewalls and VPN gateways had leaked."
+            ],
+            "changes": [
+              "~ the VPN as a way in"
+            ],
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Around it",
+            "chapter": "problem",
+            "title": "Traffic that slips around the tunnel",
+            "body": [
+              "A tunnel only protects what goes into it. In May 2024 researchers described TunnelVision: a hostile Wi-Fi network can send a setting that tells the laptop to route traffic around the VPN, in the open, while the VPN app still shows “connected”.",
+              "Leaks like this are why VPN apps add a “kill switch” that blocks anything that doesn’t go through the tunnel."
+            ],
+            "changes": [
+              "~ some traffic routed around the tunnel"
+            ],
+            "metrics": {
+              "trafficVia": "partly around the VPN",
+              "linkedBy": "the café again"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Tor",
+            "chapter": "solution",
+            "title": "Tor: split the trust three ways",
+            "body": [
+              "<b>Tor</b> takes a different route. Instead of one server that knows everything, it sends traffic through three volunteer relays: a guard, a middle and an exit. The idea, onion routing, came from the US Naval Research Lab in the 1990s; Tor itself was released in 2002.",
+              "The guard knows Alice but not the site. The exit knows the site but not Alice. The middle knows neither. No single relay can link her to where she goes. In late 2026 about 9,500 relays carried traffic for roughly 3 million people a day."
+            ],
+            "changes": [
+              "+ three Tor relays"
+            ],
+            "metrics": {
+              "trafficVia": "three relays",
+              "trustIn": "no single relay",
+              "linkedBy": "no single relay"
+            },
+            "scene": {
+              "entities": {},
+              "links": {}
+            }
+          },
+          {
+            "short": "Layers",
+            "chapter": "technique",
+            "title": "Three layers, peeled one at a time",
+            "body": [
+              "Alice’s Tor app agrees a separate key with each relay, then wraps her message three times: first for the exit, then the middle, then the guard. Each relay can remove only its own layer, which tells it nothing but the next relay to pass it to.",
+              "The guard peels the outer layer, the middle the next, and the exit the last, then sends the request to the site. That is why it is called onion routing."
+            ],
+            "changes": [
+              "~ three layers in, one peeled per relay"
+            ],
+            "scene": {
+              "entities": {},
+              "links": {}
+            }
+          },
+          {
+            "short": "The exit",
+            "chapter": "problem",
+            "title": "The exit sees the last leg",
+            "body": [
+              "The last layer comes off at the exit, so whatever Alice sends without its own encryption, the exit relay can read. In 2007 a researcher ran a few exit relays and collected logins to embassy email accounts that people had sent unencrypted.",
+              "In 2020 malicious exit relays, at one point about a quarter of Tor’s exit capacity, rewrote unencrypted pages to swap in their own Bitcoin addresses. The fix is HTTPS inside Tor, or sites that live inside Tor as onion services."
+            ],
+            "changes": [
+              "~ a malicious exit"
+            ],
+            "metrics": {
+              "linkedBy": "no single relay"
+            },
+            "scene": {
+              "entities": {},
+              "links": {}
+            }
+          },
+          {
+            "short": "Timing",
+            "chapter": "problem",
+            "title": "Watching both ends",
+            "body": [
+              "Tor hides the path, not the timing. Someone who can watch traffic going into the guard and out of the exit can match the two by when packets come and go. In 2014 relays run by researchers tagged traffic this way to unmask users of hidden sites, until Tor found and removed them; a court later confirmed it had revealed at least one suspect’s address.",
+              "In 2024 German reporters revealed that police had used timing analysis between 2019 and 2021 to find a Tor user. Tor said the user ran an outdated chat app, and that newer defences block the attack used."
+            ],
+            "changes": [
+              "+ Eve at both ends"
+            ],
+            "metrics": {
+              "linkedBy": "whoever sees both ends"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Mistakes",
+            "chapter": "insight",
+            "title": "People still give themselves away",
+            "body": [
+              "The best-known Tor arrest didn’t break Tor at all. Ross Ulbricht ran the Silk Road drug market as an onion service. He was arrested in San Francisco in October 2013 after ordinary detective work, including linking an early post promoting the site to his personal email address.",
+              "Tor and VPNs protect the route. Using a real name, a reused email or a logged-in account on the other end undoes them."
+            ],
+            "changes": [
+              "~ a reused email address"
+            ],
+            "scene": {
+              "entities": {},
+              "links": {}
+            }
+          },
+          {
+            "short": "Onion sites",
+            "chapter": "technique",
+            "title": "Sites that live inside Tor",
+            "body": [
+              "An <b>onion service</b> skips the exit entirely: the site itself joins Tor, and both sides meet at a relay in the middle. Neither learns the other’s address, and nothing travels outside Tor. Facebook, The New York Times and the BBC all run onion sites so readers can reach them where they are blocked.",
+              "Tor is only partly post-quantum: by mid-2026 nearly half its relays could protect the links between them that way, but the keys for each layer still use elliptic curves. Some VPNs, such as Mullvad, already add a post-quantum layer to their tunnels."
+            ],
+            "changes": [
+              "+ the site joins Tor"
+            ],
+            "metrics": {
+              "linkedBy": "nobody on the path"
+            },
+            "scene": {
+              "entities": {},
+              "links": {}
+            }
+          },
+          {
+            "short": "Recap",
+            "chapter": "recap",
+            "title": "Recap: VPNs & Tor",
+            "body": [
+              "A VPN hides your traffic from the network you are on and your address from the sites you visit, but the VPN company sees it all: the trust moves to them. Tor splits it across three relays, each peeling one layer, so no relay knows both who and where.",
+              "The exit reads what isn’t sealed, someone watching both ends can match the timing, and personal mistakes undo both. The scorecard: brute force holds, quantum and bugs bend, people break, AI plays no part."
+            ],
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          }
+        ]
+      },
+      "omittedExpressions": 103
+    }
+  ]
+}

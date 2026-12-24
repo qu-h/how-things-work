@@ -1,0 +1,105 @@
+{
+  "lessonId": "logic-levels",
+  "courseId": "electronics",
+  "moduleId": "digital-logic",
+  "order": 3,
+  "kind": "lesson",
+  "action": "new",
+  "family": "circuit",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "electronics-101-six.vercel.app",
+      "sourceId": "logic-levels",
+      "url": "https://electronics-101-six.vercel.app/logic-levels"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://electronics-101-six.vercel.app/logic-levels",
+      "sourceUrl": "https://electronics-101-six.vercel.app/",
+      "routeRevalidated": true,
+      "sourceFile": "original/assets/index-D5regKeS.js",
+      "data": {
+        "id": "logic-levels",
+        "title": "What counts as a 1",
+        "cardTitle": "3. What counts<br />as a 1",
+        "thumb": "levels",
+        "heading": "What counts as a 0 and a 1",
+        "lede": "So far a 1 has been the wire at +3 V and a 0 the wire at 0 V. But what does a gate make of 1.5 V? A 74HC chip on 3 V counts anything below 0.9 V as a 0 and anything above 2.1 V as a 1; in between, it can’t be sure. Here a knob slides the input from 0 V to 3 V, into one AND gate with its two inputs joined — so its output simply copies what it reads. Turn the knob and watch where it makes up its mind.",
+        "features": [
+          [
+            "knob",
+            "The knob sets the input voltage"
+          ],
+          [
+            "logic",
+            "Below 0.9 V a 0, above 2.1 V a 1"
+          ],
+          [
+            "led",
+            "The LED shows what the gate read"
+          ]
+        ],
+        "params": [
+          {
+            "key": "vin",
+            "part": "pot",
+            "label": "Knob",
+            "type": "range",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "value": 40,
+            "unit": "%"
+          }
+        ],
+        "chart": true,
+        "callouts": [
+          {
+            "anchor": "part:pot",
+            "icon": "knob",
+            "title": "Knob",
+            "body": "Sets the input:<br />0 V to 3 V.",
+            "x": -505,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 90,
+            "leg": 40,
+            "ring": true
+          },
+          {
+            "anchor": "part:u1",
+            "icon": "chip",
+            "title": "74HC08",
+            "body": "Reads it as<br />a 0 or a 1.",
+            "x": -160,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 150,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:led-red",
+            "icon": "led",
+            "title": "LED",
+            "body": "On for a 1,<br />off for a 0.",
+            "x": 210,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 50,
+            "leg": 30,
+            "ring": true
+          }
+        ]
+      },
+      "omittedExpressions": 4
+    }
+  ]
+}

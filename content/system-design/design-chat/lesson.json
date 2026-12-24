@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "design-chat",
+  "slug": "design-chat",
+  "courseId": "system-design",
+  "moduleId": "whole-systems",
+  "order": 4,
+  "title": {
+    "vi": "Thiết kế hệ thống trò chuyện",
+    "en": "Design a Chat System"
+  },
+  "difficulty": "advanced",
+  "estimatedMinutes": 14,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "design-chat",
+  "parameters": [],
+  "steps": [
+    "goal",
+    "load",
+    "single",
+    "split",
+    "registry",
+    "commit",
+    "offline",
+    "retry",
+    "group",
+    "presence",
+    "failure",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "routing",
+      "text": {
+        "vi": "Lần theo đường giao tin qua nhiều cổng kết nối.",
+        "en": "Trace message delivery across gateways."
+      }
+    },
+    {
+      "id": "sync",
+      "text": {
+        "vi": "Phân biệt vai trò của mã tin, số thứ tự và con trỏ khi khôi phục hội thoại.",
+        "en": "Distinguish message IDs, sequence numbers and cursors during recovery."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — Design a Chat System",
+      "url": "https://designed-to-scale.vercel.app/#/design-chat/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "RFC 6455 — The WebSocket Protocol",
+      "url": "https://www.rfc-editor.org/rfc/rfc6455.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

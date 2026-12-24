@@ -1,0 +1,35 @@
+## Learning objectives
+
+Connect light output to charging current. Explain why the LED fades with power still on. Predict how to produce another flash.
+
+## Prerequisites
+
+Current is the same through every component in a series circuit. An LED is a diode that emits light when enough forward current flows.
+
+## Theory
+
+A 3 V supply drives a 100 Ω resistor, a red LED and a capacitor in series. Just after switch-on the capacitor voltage is close to zero. Charging current passes through the LED and the resistor limits that current.
+
+As capacitor voltage rises, less voltage remains for the LED and resistor. LED current falls. In the steady state under a constant DC supply an ideal capacitor draws no charging current.
+
+## Step by step
+
+1. **Catch the flash.** Select 4 700 µF. Advance 0.01 s from the discharged state. Read the LED current, then power on to continue.
+2. **Follow the tail.** Jump to one second. Record the current and continue to five seconds. What happens to the light as capacitor voltage keeps rising?
+3. **Repeat the flash.** Pause and resume after the LED goes dark. Then choose **Discharge** and power on. Compare the two attempts.
+
+## Experiment
+
+Switch to 2 200 µF and compare current at one second. The smaller capacitor needs less charge for the same voltage rise, so the light fades sooner. Changing capacitance starts a fresh run.
+
+## Common misconceptions
+
+A dark LED does not imply an empty capacitor. The voltage already on the capacitor limits further charging. Dividing 3 V by 100 Ω also overlooks the voltage drops across the LED and capacitor.
+
+## Glossary
+
+**Forward current** flows from the LED anode to its cathode. A **transient** is the period of changing readings after switching.
+
+## Model limitations
+
+The simulation advances in 0.01 s steps and displays the LED as dark below 0.1 mA. Brightness is illustrative. Discharge disconnects power and instantly returns the capacitor to 0 V.

@@ -1,0 +1,41 @@
+## Mục tiêu học tập
+
+Dự đoán bán kỳ nào bị chặn khi dùng một điốt.
+
+Lần theo hai đường dẫn qua cầu mà dòng qua đèn vẫn cùng chiều.
+
+Tính tần số xung từ số đỉnh trong một chu kỳ.
+
+## Kiến thức cần có
+
+Ôn chiều dẫn thuận của điốt và cách điện trở giới hạn dòng qua điốt phát quang (LED).
+
+## Lý thuyết
+
+Nguồn xoay chiều giữa A và B có điện áp hình sin, đỉnh 6 V, tần số 50 Hz. Mỗi chu kỳ dài 20 ms. Trong 10 ms đầu A cao thế hơn B, sau đó hai đầu đổi vai. Nét đứt biểu diễn điện áp A trừ B. Nét liền biểu diễn dòng qua LED theo thang riêng.
+
+Với một điốt, dòng chỉ đáng kể khi A đủ dương so với B. Cầu bốn điốt luôn đưa đầu có điện thế cao hơn về phía điện trở 220 Ω. Dòng đi qua hai điốt của cầu và LED nên chỉ tăng rõ khi độ lớn điện áp nguồn đủ cao.
+
+## Từng bước thực hành
+
+1. Chọn một điốt. Bấm +6 V rồi −6 V. D1 dẫn ở đỉnh dương, còn ở đỉnh âm đèn tắt.
+2. Chọn cầu. Ở +6 V, đi từ A qua D1, điện trở, LED và D2 về B. Ở −6 V, đi từ B qua D3, cùng tải và D4 về A.
+3. Phát chậm với hệ số 1×. Đếm hai xung trong 20 ms, tức 100 xung mỗi giây thực. Chuyển về một điốt để thấy 50 xung mỗi giây.
+
+## Thí nghiệm
+
+So sánh dòng tại +6 V của hai mạch. Cầu có thêm một điốt nối tiếp trên đường dẫn nên đỉnh dòng thấp hơn. Chọn tốc độ thật và phát để so sánh dòng trung bình. Mạch nào tận dụng được cả hai bán kỳ?
+
+## Ngộ nhận thường gặp
+
+- Dòng một chiều vẫn có thể giảm về gần 0 giữa hai xung. Cầu không tự làm phẳng điện áp.
+- Bốn điốt trong cầu chia thành hai cặp dẫn luân phiên.
+
+## Thuật ngữ
+
+- Bán kỳ là nửa chu kỳ của sóng xoay chiều.
+- Chỉnh lưu toàn sóng là biến cả hai bán kỳ thành dòng cùng chiều qua tải.
+
+## Giới hạn mô hình
+
+Mỗi chu kỳ có 40 mẫu cách nhau 0,5 ms. Mô phỏng dùng đồng hồ 10 MΩ song song với LED, bỏ qua tụ lọc và thời gian chuyển mạch. Khi phát ở tốc độ thật, khi giảm chuyển động hoặc khi tăng hệ số trên 1×, độ sáng biểu diễn dòng trung bình. Chỉ thực hành trên màn hình, không nối với điện lưới.

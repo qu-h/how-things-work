@@ -1,0 +1,35 @@
+## Mục tiêu học tập
+
+Giải thích vì sao nhấn mạnh làm kim quay xa hơn và dự đoán khi nào chuông báo lại.
+
+## Kiến thức cần có
+
+Biết điện áp tại điểm giữa hai điện trở mắc nối tiếp phụ thuộc tỉ số điện trở.
+
+## Lý thuyết
+
+Điện trở nhạy lực (FSR) nối từ 5 V tới A0. Điện trở kéo xuống nối A0 với GND. Khi lực tăng, điện trở FSR giảm nên điện áp A0 tăng. Lấy 5 V nhân điện trở kéo xuống rồi chia cho tổng hai điện trở để tính điện áp này.
+
+Cứ 20 ms, chương trình đọc mã từ 0 đến 1023. Mẫu bằng hoặc cao hơn đỉnh cập nhật cả đỉnh và thời điểm. Mẫu thấp hơn chỉ thay thế đỉnh khi đã quá thời gian giữ. Động cơ servo ở D9 nhận góc bằng phần nguyên của đỉnh nhân 180 chia 1023. D8 báo trong 400 ms khi đỉnh vượt ngưỡng và chỉ sẵn sàng lại khi đỉnh thấp hơn ngưỡng ít nhất 101 đơn vị.
+
+## Từng bước thực hành
+
+1. Chọn 10 kΩ và 100 g. Đọc mã 640 và điện trở ước tính 5984 Ω trên cổng nối tiếp.
+2. Đổi sang 500 g. So sánh mã 870 với ngưỡng 880 và quan sát vạch trên cung.
+3. Bỏ tải, đặt lại rồi nhấn mạnh 200 ms. Chạy đến 400 ms để thấy A0 đã về 0 trong khi kim còn giữ đỉnh.
+
+## Thí nghiệm
+
+Giữ 50 g rồi lần lượt chọn 1, 10 và 100 kΩ. Ghi lại ba mã. Lặp lại với 500 g. Ở 100 kΩ cả hai mã đều gần đầu trên của thang nên khó phân biệt tải. Thử đưa thời gian giữ về 0 rồi nhấn lại.
+
+## Ngộ nhận thường gặp
+
+Tăng gấp đôi tải không làm mã tăng gấp đôi. Khi không có tải, cổng nối tiếp im lặng vì phép tính điện trở chỉ chạy với mã lớn hơn 10.
+
+## Thuật ngữ
+
+Mạch chia áp tạo điện áp trung gian. Độ trễ ngưỡng là khoảng cách giữa mức báo và mức cho phép báo lại.
+
+## Giới hạn mô hình
+
+Các tải 50, 100, 200 và 500 g dùng điện trở minh họa lần lượt là 12250, 6000, 3470 và 1770 Ω. Nhấn mạnh thay bằng 500 Ω. Không tải được coi là hở mạch. Mỗi khung 50 ms gộp các mẫu 20 ms. Chuông chỉ hiển thị bằng chữ, kim bỏ qua quán tính. Đổi tham số tính lại từ đầu và xóa lần nhấn.

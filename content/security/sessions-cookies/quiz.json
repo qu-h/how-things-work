@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "sessions-cookies",
+  "questions": [
+    {
+      "id": "record",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Trong bước đầu, trình duyệt lưu gì để tìm lại phiên?",
+        "en": "In the first step what does the browser store to identify a session?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Mã phiên trong cookie",
+            "en": "Session ID in a cookie"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Toàn bộ CSDL",
+            "en": "The entire database"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Khóa riêng ngân hàng",
+            "en": "Bank private key"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Máy chủ dùng mã để tra bản ghi phiên.",
+        "en": "The server looks up the session record by ID."
+      }
+    },
+    {
+      "id": "script",
+      "type": "single-choice",
+      "objectiveIds": [
+        "tradeoffs"
+      ],
+      "prompt": {
+        "vi": "Thuộc tính nào ngăn mã trong trang đọc trực tiếp cookie?",
+        "en": "Which attribute blocks direct access by page scripts?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Secure",
+            "en": "Secure"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "HttpOnly",
+            "en": "HttpOnly"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "SameSite",
+            "en": "SameSite"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "HttpOnly giới hạn đọc bằng script dù trình duyệt vẫn có thể gửi cookie.",
+        "en": "HttpOnly blocks script reads while the browser can still send cookies."
+      }
+    },
+    {
+      "id": "strict",
+      "type": "single-choice",
+      "objectiveIds": [
+        "tradeoffs"
+      ],
+      "prompt": {
+        "vi": "Ở bước 9, yêu cầu khác trang mang gì đến ngân hàng?",
+        "en": "In step 9 what reaches the bank from the cross-site trigger?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Mật khẩu",
+            "en": "A password"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Mã phiên mới",
+            "en": "A fresh session ID"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Yêu cầu thiếu cookie phiên",
+            "en": "A request without the session cookie"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "SameSite=Strict giữ lại cookie trong tình huống khác trang này.",
+        "en": "SameSite=Strict withholds the cookie in this cross-site scenario."
+      }
+    }
+  ]
+}

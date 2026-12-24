@@ -1,0 +1,53 @@
+## Learning objectives
+
+Explain the role of periodicity. Identify which systems Shor affects. Match replacements to functions.
+
+## Prerequisites
+
+Review [RSA](/en/lessons/rsa) and [qubits](/en/lessons/qubits).
+
+## Theory
+
+Picture a patterned carpet. On a very long roll it can be hard to see how far apart matching motifs lie. Shor showed that a sufficiently capable quantum computer could exploit periodic structure in certain arithmetic problems. That changes the security assumptions of a whole family of systems.
+
+## Step by step
+
+1. **Check the product** — Given the factors, checking 3 × 5 = 15 is easy. This toy example is completely insecure.
+
+2. **Repeating motifs** — Shift from 15 to the imagined fabric. Matching flowers can belong to different repeats.
+
+3. **Spacing** — The repeat length tells us about the whole fabric. In Shor’s idea, period finding helps solve factoring.
+
+4. **Change the scale** — Given only a very large product of two suitably chosen large primes, no efficient general classical method is known for recovering them.
+
+5. **One reading** — Measuring a quantum system gives one outcome. The observer gets no list of all possibilities.
+
+6. **Waves meet** — Like ripples reinforcing or cancelling each other, quantum interference can make signs of repetition stand out.
+
+7. **Two roles** — The quantum device provides structural clues. Conventional computers still process and check results.
+
+8. **Changed assumption** — With a capable quantum device, Shor makes factoring efficient. Simply enlarging RSA keys does not address this long-term change.
+
+9. **Also at risk** — Shor also makes discrete logarithms efficient on suitable hardware. This affects Diffie–Hellman and widely used elliptic curve systems.
+
+10. **Outside the scope** — AES uses symmetric keys. The reason for replacing RSA here does not directly apply to AES.
+
+11. **Archived mail** — A message needing long confidentiality could be recorded today. Consider its secrecy lifetime before waiting for new hardware.
+
+12. **Choose by role** — Inventory services. Evaluate [ML-KEM](/en/lessons/ml-kem) for shared secret establishment and [ML-DSA](/en/lessons/pq-signatures) for signatures. Test interoperability before switching.
+
+## Experiment
+
+Compare “Also at risk” with “Outside the scope”. For a service using both key agreement and AES, circle the component to review first because of Shor. Find its replacement in the last step.
+
+## Common misconceptions
+
+Success on a tiny example cannot establish capability at deployment scale. Migration still takes time.
+
+## Glossary
+
+A period is the spacing of a repeating pattern. Crypto agility means being able to replace a cryptographic mechanism while keeping a service running.
+
+## Model limitations
+
+Arrows connect ideas. The diagram runs no algorithm, measures no hardware and predicts no availability date.

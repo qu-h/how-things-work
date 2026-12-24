@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "practice-check-design",
+  "slug": "practice-check-design",
+  "courseId": "system-design",
+  "moduleId": "practice-checks",
+  "order": 9,
+  "kind": "practice",
+  "practiceType": "quiz",
+  "title": {
+    "vi": "Kiểm tra nhanh: Thiết kế trọn hệ thống",
+    "en": "Quick check: Whole Systems"
+  },
+  "difficulty": "advanced",
+  "estimatedMinutes": 5,
+  "prerequisites": [],
+  "steps": [
+    "boundary",
+    "requirements",
+    "cache",
+    "collision",
+    "redirect",
+    "push",
+    "hybrid",
+    "ack",
+    "ordering",
+    "reconnect"
+  ],
+  "learningObjectives": [
+    {
+      "id": "scope",
+      "text": {
+        "vi": "Phân biệt thiết kế tổng thể và thiết kế chi tiết.",
+        "en": "Distinguish high-level design from implementation details."
+      }
+    },
+    {
+      "id": "reads",
+      "text": {
+        "vi": "Chọn chiến lược đọc và ghi cho liên kết ngắn và bảng tin.",
+        "en": "Choose read and write strategies for short links and feeds."
+      }
+    },
+    {
+      "id": "chat",
+      "text": {
+        "vi": "Giải thích thứ tự, xác nhận và phục hồi kết nối trong trò chuyện.",
+        "en": "Explain chat ordering, acknowledgements and reconnection."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — Quick check: Whole Systems",
+      "url": "https://designed-to-scale.vercel.app/#/practice/check-design",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Microsoft Azure Architecture Center — Microservices architecture style",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/microservices",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Microsoft Azure Architecture Center — Cache-Aside Pattern",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Microsoft Azure Architecture Center — Publisher-Subscriber Pattern",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/publisher-subscriber",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "RFC 6455 — The WebSocket Protocol",
+      "url": "https://www.rfc-editor.org/rfc/rfc6455.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

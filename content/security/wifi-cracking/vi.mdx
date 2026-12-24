@@ -1,0 +1,41 @@
+## Mục tiêu học tập
+
+Giải thích vì sao khóa tạm thời không ngăn được kiểm tra ngoại tuyến. Chọn cấu hình phù hợp với thiết bị trong nhà.
+
+## Kiến thức cần có
+
+Biết cách phân biệt tên mạng với mật khẩu.
+
+## Lý thuyết
+
+Điểm phát có thể hạn chế yêu cầu gửi đến nó. Nếu dữ liệu đã rời khỏi mạng đủ để xác nhận một phỏng đoán, giới hạn đó không còn tác dụng. Cách tạo mật khẩu và giao thức xác thực giải quyết hai phần khác nhau của vấn đề.
+
+## Từng bước thực hành
+
+1. **Kết nối lần đầu** — Điện thoại và điểm phát WPA2-Personal xác nhận hai bên có khóa phù hợp. Mật khẩu không đi qua sóng dưới dạng rõ.
+2. **Dữ liệu ngoài phiên** — Một số điểm phát đời cũ để lộ thông tin xác thực ngay cả khi điện thoại chưa kết nối xong. Đừng dựa vào việc ít người dùng mạng.
+3. **Giới hạn của khóa tạm thời** — Với WPA2-Personal, dữ liệu xác thực bị lộ có thể cho phép kiểm tra mật khẩu ngoại tuyến. Điểm phát không thấy các lần thử đó.
+4. **Có thể dự báo thời gian không?** — Hai mật khẩu dài bằng nhau có thể khác xa về độ khó đoán. Hãy so sánh một câu quen thuộc với chuỗi do trình quản lý mật khẩu tạo ngẫu nhiên.
+5. **Bên kia đường** — Tường nhà không xác định ranh giới vô tuyến. Hãy coi tín hiệu ở ngoài cửa là điều bình thường khi chọn cấu hình bảo vệ.
+6. **Dấu vết của thói quen** — Tên quán in trên biển hiệu là thông tin công khai. Dùng tên đó làm bí mật khiến mật khẩu dễ đoán dù trông khá dài.
+7. **Cửa vào thứ hai** — WPS là cơ chế ghép nối thiết bị. Nếu vẫn bật phương thức PIN yếu, mật khẩu mạnh chỉ bảo vệ một trong hai đường vào. Tắt WPS khi không cần.
+8. **Thiết bị cũ** — Nếu còn cần WPA2, dùng AES và mật khẩu dài, ngẫu nhiên, riêng cho mạng này. Đổi mật khẩu đã chia sẻ quá rộng.
+9. **Hai bên cùng tham gia** — WPA3-Personal dùng SAE, giao thức xác thực bằng mật khẩu. Với SAE đúng chuẩn, chỉ nghe thụ động không đủ để kiểm tra mật khẩu ngoại tuyến.
+10. **Phiên bản cũng quan trọng** — Lỗi triển khai có thể làm suy yếu bảo vệ của giao thức. Cập nhật cả điểm phát và điện thoại, rồi kiểm tra chế độ tương thích.
+11. **Kiểm tra chế độ thực tế** — Chế độ chuyển tiếp vẫn nhận thiết bị WPA2. Khi mọi thiết bị đã hỗ trợ WPA3, chọn riêng WPA3 và xác nhận kết nối trên điện thoại.
+
+## Thí nghiệm
+
+So sánh bước 8 và 9. Giữ nguyên mật khẩu dài. Điều gì thay đổi khi chuyển sang SAE? Dữ liệu quan sát thụ động không còn đủ để xác nhận phỏng đoán. Quay lại bước 7 để tìm đường ghép nối cần kiểm tra riêng.
+
+## Ngộ nhận thường gặp
+
+Tên mạng bị ẩn không làm sóng dừng ở cửa. Hãy kiểm tra chế độ bảo mật trên thiết bị.
+
+## Thuật ngữ
+
+Ngoại tuyến nghĩa là không cần gửi thêm yêu cầu. Chế độ chuyển tiếp cho phép cả WPA2 và WPA3.
+
+## Giới hạn mô hình
+
+Sơ đồ chỉ mô tả mạng cá nhân. Không đo tín hiệu hay dự báo thời gian đoán mật khẩu.

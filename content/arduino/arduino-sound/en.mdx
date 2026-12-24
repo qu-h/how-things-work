@@ -1,0 +1,33 @@
+## Learning objectives
+
+Predict the frequency and start time of the next note on D8.
+
+## Prerequisites
+
+Recall how Blink uses `delay()` to wait.
+
+## Theory
+
+A passive buzzer vibrates in response to a square wave. The call to `tone()` starts the pulses and returns immediately. The note fits inside the delay. After traversing the array the sketch waits another 1000 ms.
+
+## Step by step
+
+1. Trace D8 through the buzzer to GND. Select Scale and reset.
+2. Set the duration to 100 ms. Advance twice to see the frequency fall to zero.
+3. Advance once more. Compare 294 Hz with the second array entry.
+
+## Experiment
+
+Raise the duration to 200 ms and reset. The second note starts at 250 ms instead of 150 ms. Set the display level to zero and check the frequency again.
+
+## Common misconceptions
+
+A longer note does not sound lower. Frequency determines pitch.
+
+## Glossary
+
+Hertz (Hz) counts cycles per second. A gap is the time without pulses between notes.
+
+## Model limitations
+
+This silent model samples every 50 ms. The level changes only the illustration. Excerpts use uniform note lengths.

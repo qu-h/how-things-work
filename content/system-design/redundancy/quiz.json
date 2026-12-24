@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "redundancy",
+  "questions": [
+    {
+      "id": "power",
+      "type": "single-choice",
+      "objectiveIds": [
+        "risk"
+      ],
+      "prompt": {
+        "vi": "Hai nhánh chung điện. Mất điện cả tòa nhà thì sao?",
+        "en": "Both branches share power. What happens in a building blackout?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "B tiếp quản",
+            "en": "B takes over"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Cả hai dừng",
+            "en": "Both stop"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Chỉ A dừng",
+            "en": "Only A stops"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Nguồn chung là điểm lỗi đơn.",
+        "en": "Shared power is a single point of failure."
+      }
+    },
+    {
+      "id": "targets",
+      "type": "single-choice",
+      "objectiveIds": [
+        "recover"
+      ],
+      "prompt": {
+        "vi": "Mất 3 giây dữ liệu, ngừng 45 giây. RPO 2 giây, RTO 60 giây. Vượt mục tiêu nào?",
+        "en": "Three seconds of writes lost, 45 seconds down. Which target is missed for RPO 2 s and RTO 60 s?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Chỉ RPO",
+            "en": "RPO only"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Chỉ RTO",
+            "en": "RTO only"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Cả hai",
+            "en": "Both"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Ba giây vượt hai giây, còn 45 giây nằm trong một phút.",
+        "en": "Three seconds exceeds two, while 45 seconds is within a minute."
+      }
+    },
+    {
+      "id": "trial",
+      "type": "single-choice",
+      "objectiveIds": [
+        "risk"
+      ],
+      "prompt": {
+        "vi": "Thử đúng 1% trong 10.000 lượt. Bao nhiêu lượt dùng bản mới?",
+        "en": "Exactly 1% of 10,000 requests enter the trial. How many see the release?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "10",
+            "en": "10"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "1.000",
+            "en": "1,000"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "100",
+            "en": "100"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Chia 10.000 cho 100 được 100 lượt thử.",
+        "en": "Dividing 10,000 by 100 gives 100 trial requests."
+      }
+    }
+  ]
+}

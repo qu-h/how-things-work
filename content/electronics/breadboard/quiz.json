@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "breadboard",
+  "questions": [
+    {
+      "id": "battery",
+      "type": "single-choice",
+      "objectiveIds": [
+        "battery"
+      ],
+      "prompt": {
+        "vi": "Khi chỉ nối pin, dòng là bao nhiêu?",
+        "en": "With only the battery connected, what current flows?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "0 mA",
+            "en": "0 mA"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "13,64 mA",
+            "en": "13.64 mA"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "220 mA",
+            "en": "220 mA"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "first"
+      ],
+      "explanation": {
+        "vi": "Hai thanh chưa nối thành vòng.",
+        "en": "The rails have no return path."
+      }
+    },
+    {
+      "id": "loop",
+      "type": "single-choice",
+      "objectiveIds": [
+        "loop"
+      ],
+      "prompt": {
+        "vi": "Cặp cột nào giúp đèn sáng trong mạch mẫu?",
+        "en": "Which columns light the LED in this setup?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "12 và 12",
+            "en": "12 and 12"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "12 và 13",
+            "en": "12 and 13"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "8 và 8",
+            "en": "8 and 8"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "second"
+      ],
+      "explanation": {
+        "vi": "Hai kẹp riêng cho phép có điện áp trên đèn.",
+        "en": "Separate clips allow voltage across the LED."
+      }
+    },
+    {
+      "id": "mistake",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mistake"
+      ],
+      "prompt": {
+        "vi": "Khi nối tắt đèn, dòng pin qua đâu?",
+        "en": "Where does battery current go with the LED bypassed?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "Chỉ qua đèn",
+            "en": "Only through the LED"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "Không có dòng",
+            "en": "Nowhere"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "Qua điện trở và kẹp",
+            "en": "Through the resistor and clip"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "third"
+      ],
+      "explanation": {
+        "vi": "Kẹp nối thẳng từ điện trở đến dây về.",
+        "en": "The clip connects the resistor directly to the return."
+      }
+    }
+  ]
+}

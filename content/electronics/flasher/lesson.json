@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "flasher",
+  "slug": "flasher",
+  "courseId": "electronics",
+  "moduleId": "capacitors",
+  "order": 8,
+  "title": {
+    "vi": "Hai đèn LED nhấp nháy luân phiên",
+    "en": "Two flashing LEDs"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 9,
+  "prerequisites": [
+    "rc-circuit"
+  ],
+  "renderer": "2d",
+  "simulationId": "flasher",
+  "parameters": [
+    {
+      "id": "power",
+      "type": "toggle",
+      "default": false,
+      "label": {
+        "vi": "Bật nguồn 3 V",
+        "en": "Power on (3 V)"
+      }
+    },
+    {
+      "id": "c1",
+      "type": "slider",
+      "unit": "µF",
+      "label": {
+        "vi": "C1 · Đèn đỏ",
+        "en": "C1 · Red LED"
+      },
+      "min": 22,
+      "max": 100,
+      "step": 1,
+      "default": 47
+    },
+    {
+      "id": "c2",
+      "type": "slider",
+      "unit": "µF",
+      "label": {
+        "vi": "C2 · Đèn xanh",
+        "en": "C2 · Green LED"
+      },
+      "min": 22,
+      "max": 100,
+      "step": 1,
+      "default": 47
+    }
+  ],
+  "steps": [
+    "start",
+    "swap",
+    "tune"
+  ],
+  "learningObjectives": [
+    {
+      "id": "feedback",
+      "text": {
+        "vi": "Giải thích cách hai transistor thay phiên dẫn điện.",
+        "en": "Explain how the two transistors take turns conducting."
+      }
+    },
+    {
+      "id": "timing",
+      "text": {
+        "vi": "Dự đoán thời gian sáng và chu kỳ khi thay từng tụ.",
+        "en": "Predict on-times and period when either capacitor changes."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Electronics 101 — Two flashing LEDs",
+      "url": "https://electronics-101-six.vercel.app/flasher",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "OpenStax College Physics 21.6 — DC Circuits Containing Resistors and Capacitors",
+      "url": "https://pressbooks.bccampus.ca/collegephysics/chapter/dc-circuits-containing-resistors-and-capacitors/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "practice-half-trip",
+  "slug": "practice-half-trip",
+  "courseId": "system-design",
+  "moduleId": "practice-incidents",
+  "order": 6,
+  "kind": "practice",
+  "practiceType": "incident",
+  "title": {
+    "vi": "Có vé và phòng nhưng hết xe",
+    "en": "A flight, a hotel and no car"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 3,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "practice-half-trip",
+  "parameters": [],
+  "steps": [
+    "choose"
+  ],
+  "learningObjectives": [
+    {
+      "id": "diagnose",
+      "text": {
+        "vi": "Nhận ra giới hạn của giao dịch cục bộ.",
+        "en": "Identify the limits of a local transaction."
+      }
+    },
+    {
+      "id": "resolve",
+      "text": {
+        "vi": "Chọn thứ tự bù trừ cho chuyến đi.",
+        "en": "Choose a compensation order for the trip."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — A flight, a hotel and no car",
+      "url": "https://designed-to-scale.vercel.app/#/practice/half-trip",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Microsoft Azure Architecture Center — Saga distributed transactions pattern",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/saga",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "PostgreSQL — PREPARE TRANSACTION",
+      "url": "https://www.postgresql.org/docs/current/sql-prepare-transaction.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

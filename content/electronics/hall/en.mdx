@@ -1,0 +1,41 @@
+## Learning objectives
+
+Predict what happens to the LED when you flip the magnet. Explain why the LED lights as the output voltage falls and why the sensor needs power.
+
+## Prerequisites
+
+A steady current needs a closed path. An LED is a light-emitting diode that glows when enough current flows through it in the forward direction.
+
+## Theory
+
+Inside the sensor, current flows along a thin semiconductor plate. A magnetic field through the plate deflects moving charges toward one edge. A small voltage develops across the plate. This **Hall voltage** changes sign when you flip the magnet.
+
+The chip amplifies the signal and compares it with a threshold. In this unipolar switch, only a south pole close to the marked face triggers the output. The chip draws power from VCC and GND. When triggered, it connects OUT to GND without moving any mechanical contacts.
+
+Trace the path from the 3 V supply through the 330 Ω current-limiting resistor and the LED to OUT. When OUT drops to 0 V, current can return through GND and the LED lights. When the chip releases OUT, a 10 kΩ pull-up resistor brings it back to 3 V. Both ends of the LED branch are now at the same potential.
+
+## Step by step
+
+1. **Move away.** Turn on the supply and keep the magnet far away. Look for 3 V at OUT and 0 mA through the LED.
+2. **Bring south close.** Point S toward the marked face. OUT falls to 0 V and the LED lights.
+3. **Flip the magnet.** Select north close. N is just as close, yet the LED goes dark and OUT returns to 3 V.
+4. **Cut power.** Bring south close again and turn off the supply. The LED goes dark and the output is no longer a valid signal.
+
+## Experiment
+
+Keep south close and restore power. The LED lights again. Now move the magnet away. The LED is dark both when power is off and when the magnet is far away. How can you use the OUT reading to tell these cases apart?
+
+## Common misconceptions
+
+- **Either pole will work.** This switch responds to one field direction. Other designs can detect both poles.
+- **The magnet powers the LED.** The battery supplies the energy. The magnet controls the current path through the chip.
+
+## Glossary
+
+- **Unipolar** means that only one field direction can trigger the switch.
+- A **pull-up resistor** connects the output to the positive supply to establish a high level when the chip releases it.
+- **GND** is the circuit’s 0 V reference.
+
+## Model limitations
+
+Three positions stand in for a continuously varying field. The nearby south pole is assumed to exceed the threshold. The model ignores magnetic hysteresis, chip supply current and the voltage drop across the conducting switch. The diagram shows pin functions, not a physical pinout.

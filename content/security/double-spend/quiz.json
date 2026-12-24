@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "double-spend",
+  "questions": [
+    {
+      "id": "copy",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Carol kiểm tra bản sao nguyên vẹn thì sao?",
+        "en": "What happens when Carol verifies an unchanged copy?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Chữ ký sai",
+            "en": "Signature fails"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Chữ ký vẫn đúng",
+            "en": "Signature passes"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Tệp tự mất",
+            "en": "File disappears"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Bản sao giữ nguyên dữ liệu đã ký. Lịch sử chi tiêu nằm ngoài tệp.",
+        "en": "The signed bytes are identical. Spending history is external to the file."
+      }
+    },
+    {
+      "id": "delay",
+      "type": "single-choice",
+      "objectiveIds": [
+        "consensus"
+      ],
+      "prompt": {
+        "vi": "Vì sao hai nút tạm thời bất đồng?",
+        "en": "Why do the nodes temporarily disagree?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Độ trễ truyền tin",
+            "en": "Network delay"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Bob đổi khóa",
+            "en": "Bob changed keys"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Số tiền tăng",
+            "en": "The amount grew"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Hai nút nhận các khoản xung đột theo thứ tự khác nhau.",
+        "en": "The nodes receive conflicting payments in different orders."
+      }
+    },
+    {
+      "id": "choice",
+      "type": "single-choice",
+      "objectiveIds": [
+        "consensus"
+      ],
+      "prompt": {
+        "vi": "Điều gì khiến cả hai nút chọn nhánh trả Bob ở bước 8?",
+        "en": "Why do both nodes select Bob’s branch in step 8?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Bob có nhiều bí danh",
+            "en": "Bob has more aliases"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Bob ở gần hơn",
+            "en": "Bob is closer"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Nhánh hợp lệ có tổng công lớn hơn",
+            "en": "Greater work on a valid branch"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Sau khi kiểm tra tính hợp lệ, các nút so sánh công tích lũy.",
+        "en": "After validation the nodes compare cumulative work."
+      }
+    }
+  ]
+}

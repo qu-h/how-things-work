@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "stateless",
+  "questions": [
+    {
+      "id": "pin",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Nếu A mất phiên duy nhất ở bước 4, bao nhiêu lượt tiếp theo tìm được giỏ?",
+        "en": "If A loses the only session at step 4, how many subsequent requests find the cart?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Ba",
+            "en": "Three"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Không lượt nào",
+            "en": "None"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Một",
+            "en": "One"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "B nhận mã nhưng không có bản ghi mà mã trỏ tới.",
+        "en": "B receives the ID but lacks the record it identifies."
+      }
+    },
+    {
+      "id": "store",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Khi A dừng ở bước 6, vì sao B vẫn thấy hai món?",
+        "en": "Why does B still see two items after A stops in step 6?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "B đọc kho phiên chung",
+            "en": "B reads shared storage"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Cookie chứa cả giỏ",
+            "en": "The cookie holds the entire cart"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "A vẫn nhận yêu cầu",
+            "en": "A still takes requests"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "B dùng mã phiên để đọc bản ghi nằm ngoài A.",
+        "en": "B uses the session ID to read a record stored outside A."
+      }
+    },
+    {
+      "id": "avatar",
+      "type": "single-choice",
+      "objectiveIds": [
+        "tradeoffs"
+      ],
+      "prompt": {
+        "vi": "Có token hợp lệ nhưng B thiếu ảnh. Thay đổi nào giải quyết được vấn đề?",
+        "en": "B has a valid token but lacks the avatar. What solves this?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Tăng thời hạn token",
+            "en": "Extend token expiry"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Thêm máy trống",
+            "en": "Add empty servers"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Ghi ảnh vào kho đối tượng chung",
+            "en": "Write the avatar to shared object storage"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Danh tính không chứa tệp ảnh. Kho chung cho B đọc tệp mà A đã ghi.",
+        "en": "Identity does not supply the image bytes. Shared storage lets B read the file written by A."
+      }
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+## Mục tiêu học tập
+
+Tính hai giá trị công khai và bí mật chung. Giải thích vì sao cần xác thực và số mũ mới.
+
+## Kiến thức cần có
+
+Ôn [Mật mã khóa công khai](/vi/lessons/public-key) và phép chia lấy dư.
+
+## Lý thuyết
+
+Hãy coi phép chia lấy dư như vòng số từ 0 đến 22. Mỗi lần nhân, ta có thể bỏ đi các bội của 23. Alice gửi A = gᵃ mod p, Bob gửi B = gᵇ mod p. Khi nâng B lên lũy thừa a, Alice thu được cùng phần dư với Bob vì ab = ba. Trong [bắt tay TLS](/vi/lessons/tls-handshake), bí mật này là đầu vào cho quá trình dẫn xuất khóa.
+
+## Từng bước thực hành
+
+1. **Kênh mở** — Xác định ai đọc được lời chào.
+2. **Gửi thẳng khóa** — Dự đoán Eve biết gì khi Bob nhận khóa.
+3. **Pha màu** — Ghi lại thành phần Alice giữ riêng.
+4. **Cùng thành phần** — Liệt kê ba màu ở mỗi bên rồi so sánh.
+5. **Thay màu bằng số** — Tính phần dư của 625 và 125 khi chia cho 23.
+6. **Hai phép tính** — Kiểm tra 64 chia 23 dư bao nhiêu.
+7. **Bản ghi công khai** — Tìm số 18 trong danh sách đã gửi.
+8. **Ai ở đầu kia?** — Chỉ ra bằng chứng danh tính còn thiếu.
+9. **Xác thực phiên** — Nêu lý do phải kiểm tra tên máy chủ.
+10. **Bí mật tạm thời** — Phân biệt khóa ký với bí mật tạm.
+11. **Chọn nhóm** — Đánh dấu tham số không dùng được trong thực tế.
+12. **Từ ý tưởng đến TLS** — So sánh vai trò của trao đổi khóa và dẫn xuất khóa.
+13. **Kiểm tra trước khi dùng** — Quyết định có gửi dữ liệu khi chữ ký sai hay không.
+
+## Thí nghiệm
+
+Dừng ở bước 5. Che kết quả bước 6 và tính 10² mod 23 = 8, rồi 8² mod 23 = 18. Tiến đến bước 7 và đối chiếu với bản ghi. Quay về bước 2 để xem điều gì thay đổi khi gửi thẳng khóa.
+
+## Ngộ nhận thường gặp
+
+A và a tình cờ cùng bằng 4. A là kết quả công khai của phép tính. Giao thức không yêu cầu gửi số mũ riêng. Hai bên tính được khóa cũng chưa chứng minh được danh tính.
+
+## Thuật ngữ
+
+Số mũ tạm thời chỉ dùng trong một phiên. Bản ghi bắt tay là chuỗi thông điệp mà hai bên dùng để kiểm tra ngữ cảnh phiên.
+
+## Giới hạn mô hình
+
+Ví dụ số nhỏ không an toàn. Phép pha màu chỉ minh họa thứ tự kết hợp. Cảnh không mô phỏng kiểm tra chứng thư hay tạo khóa thật.

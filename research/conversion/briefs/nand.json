@@ -1,0 +1,149 @@
+{
+  "lessonId": "nand",
+  "courseId": "electronics",
+  "moduleId": "digital-logic",
+  "order": 2,
+  "kind": "lesson",
+  "action": "new",
+  "family": "circuit",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "electronics-101-six.vercel.app",
+      "sourceId": "nand",
+      "url": "https://electronics-101-six.vercel.app/nand"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://electronics-101-six.vercel.app/nand",
+      "sourceUrl": "https://electronics-101-six.vercel.app/",
+      "routeRevalidated": true,
+      "sourceFile": "original/assets/index-D5regKeS.js",
+      "data": {
+        "id": "nand",
+        "title": "NAND builds everything",
+        "cardTitle": "2. NAND builds<br />everything",
+        "thumb": "nand",
+        "heading": "NAND builds everything",
+        "lede": "A NAND gate is an AND gate with its answer turned round — the little circle on its symbol means NOT. So its output is 0 only when both inputs are 1.\n\nThat one kind of gate can be wired up into every other kind. There are four builds to try, listed below: switch between them under Build it in the Circuit tab.\n\nCheck each build’s table with the switches: every one is made of NAND gates only.",
+        "features": [
+          [
+            "logic",
+            "NAND: a 0 only when both inputs are 1"
+          ],
+          [
+            "chip",
+            "NOT: one NAND, its inputs joined"
+          ],
+          [
+            "chip",
+            "AND: a NAND, then a NAND as a NOT"
+          ],
+          [
+            "chip",
+            "OR: both inputs turned round, then a NAND"
+          ],
+          [
+            "switch",
+            "Check every case with the switches"
+          ]
+        ],
+        "params": [
+          {
+            "key": "a",
+            "part": "s1",
+            "label": "A is 1",
+            "type": "toggle",
+            "value": true
+          },
+          {
+            "key": "b",
+            "part": "s2",
+            "label": "B is 1",
+            "type": "toggle",
+            "value": false
+          },
+          {
+            "key": "build",
+            "part": "u1",
+            "also": [
+              "circuit"
+            ],
+            "label": "NAND build",
+            "type": "choice",
+            "value": "nand",
+            "circuitTab": true,
+            "options": [
+              {
+                "value": "nand",
+                "label": "NAND",
+                "note": "Just one NAND gate: a 0 only when A and B are both 1."
+              },
+              {
+                "value": "not",
+                "label": "NOT",
+                "note": "One NAND, its inputs joined: it turns A round."
+              },
+              {
+                "value": "and",
+                "label": "AND",
+                "note": "A NAND, then a NAND as a NOT: it turns the answer back."
+              },
+              {
+                "value": "or",
+                "label": "OR",
+                "note": "Turn A and B round, then NAND them."
+              }
+            ]
+          }
+        ],
+        "chart": true,
+        "callouts": [
+          {
+            "anchor": "part:s1",
+            "icon": "switch",
+            "title": "Switch A",
+            "body": "Click it to flip<br />it: 1 or 0.",
+            "x": -505,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 90,
+            "leg": 40,
+            "ring": true
+          },
+          {
+            "anchor": "part:u1",
+            "icon": "logic",
+            "title": "NAND Gates",
+            "body": "Click for<br />another build.",
+            "x": -160,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 150,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:led-red",
+            "icon": "led",
+            "title": "Output Y",
+            "body": "Lit for a 1,<br />dark for a 0.",
+            "x": 210,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 50,
+            "leg": 30,
+            "ring": true
+          }
+        ]
+      },
+      "omittedExpressions": 4
+    }
+  ]
+}

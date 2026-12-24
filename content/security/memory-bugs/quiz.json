@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "memory-bugs",
+  "questions": [
+    {
+      "id": "cause",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Điều gì phân biệt bước 6 với bước 2?",
+        "en": "What distinguishes step 6 from step 2?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Đọc thêm thay vì ghi đè",
+            "en": "Extra read instead of overwrite"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Luôn làm dừng máy",
+            "en": "Always halting the machine"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Không có vùng đệm",
+            "en": "No buffer"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Phản hồi có thể chứa dữ liệu kế bên dù dữ liệu đó không đổi.",
+        "en": "The reply may include nearby data even though it stays unchanged."
+      }
+    },
+    {
+      "id": "control",
+      "type": "single-choice",
+      "objectiveIds": [
+        "defence"
+      ],
+      "prompt": {
+        "vi": "Bước 8 xử lý thông điệp có độ dài không hợp lệ thế nào?",
+        "en": "How does step 8 handle an invalid message length?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Tin độ dài khai báo",
+            "en": "Trust the stated length"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Loại thông điệp",
+            "en": "Discard the message"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Gửi cả vùng nhớ",
+            "en": "Return the whole region"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Kiểm tra trước khi sao chép ngăn đọc ra ngoài phần hợp lệ.",
+        "en": "Checking before copying prevents reads beyond valid data."
+      }
+    },
+    {
+      "id": "scope",
+      "type": "single-choice",
+      "objectiveIds": [
+        "defence"
+      ],
+      "prompt": {
+        "vi": "Sau khi vá, vì sao cần thay bí mật có nguy cơ bị lộ?",
+        "en": "Why replace potentially exposed secrets after patching?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Để tăng dung lượng",
+            "en": "To increase capacity"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Để tăng độ dài phản hồi",
+            "en": "To lengthen replies"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Bản sao có thể vẫn tồn tại",
+            "en": "Copies may still exist"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Bản vá không làm mất hiệu lực thông tin đã bị sao chép.",
+        "en": "A patch does not invalidate copied credentials."
+      }
+    }
+  ]
+}

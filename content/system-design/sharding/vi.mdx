@@ -1,0 +1,40 @@
+## Mục tiêu học tập
+
+- Xác định mảnh đích theo phần dư của giá trị băm.
+- Nhận diện điểm nóng và chi phí khi thay đổi số mảnh.
+
+## Kiến thức cần có
+
+Biết hàng dữ liệu, mã người dùng và phép chia lấy dư.
+
+## Lý thuyết
+
+Phân mảnh ngang chia các hàng của cùng một bảng giữa nhiều máy. Bộ định tuyến dùng khóa phân mảnh để chọn máy. Chia đều dung lượng vẫn có thể để một máy nhận hầu hết yêu cầu nếu một hàng được cập nhật liên tục.
+
+## Từng bước thực hành
+
+1. Ghi lại dung lượng và tốc độ ghi của A.
+2. Chia tốc độ ban đầu cho bốn rồi đối chiếu sơ đồ.
+3. Tính số lượt ghi đến D trong một giây.
+4. Tìm đích của giá trị băm 15.
+5. So sánh tỷ trọng của C với mức đều 25%.
+6. Phân biệt cách giảm lượt đọc và cách phân tán lượt ghi.
+7. Đếm số phản hồi cần chờ trước khi gộp.
+8. So sánh đích của 14 và 2 trước và sau khi thêm E.
+9. So đường tra hồ sơ với bước 7.
+
+## Thí nghiệm
+
+So bước 3 với bước 4 ở cùng mức 40.000 lượt ghi mỗi giây. D nhận 31.200 rồi 10.000 lượt. Sang bước 5, tính lại cho C khi một khóa nổi tiếng chiếm ưu thế. Kết quả là 28.000 lượt.
+
+## Ngộ nhận thường gặp
+
+Thêm máy không tự chuyển dữ liệu. Sau khi đổi quy tắc định tuyến, hàng cũ phải đến đúng nơi tra cứu mới.
+
+## Thuật ngữ
+
+Khóa phân mảnh quyết định nơi lưu hàng. Điểm nóng là nơi chịu tải tập trung. Truy vấn phân tán gửi yêu cầu đến nhiều mảnh rồi gộp kết quả.
+
+## Giới hạn mô hình
+
+Dung lượng là trung bình. Tỷ lệ ghi là tình huống minh họa. Bước 6 làm tròn về mức trung bình. Tốc độ mũi tên chỉ gợi ý độ lệch, không đo thông lượng.

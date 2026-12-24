@@ -1,0 +1,45 @@
+## Mục tiêu học tập
+
+- Phân biệt địa chỉ nhận và khóa ký.
+- Dự đoán hậu quả khi mất bản sao.
+- Chọn cách kiểm tra giao dịch trên thiết bị.
+
+## Kiến thức cần có
+
+Ôn hai bài Khóa công khai và Chữ ký số. Hãy phân biệt người ký với người kiểm tra.
+
+## Lý thuyết
+
+An thay điện thoại. Ứng dụng mới có thể đọc cùng sổ cái, nhưng để chi một đầu ra, An cần đáp ứng điều kiện khóa của nó. Với ví một khóa trong bài, điều đó đòi hỏi chữ ký hợp lệ.
+
+Ví phân cấp tạo nhiều địa chỉ từ cùng một gốc. Cụm từ khôi phục giúp dựng lại gốc khi có đủ thông tin đi kèm. Mã mở ứng dụng chỉ bảo vệ truy cập cục bộ. Hai thứ giải quyết hai vấn đề khác nhau.
+
+## Từng bước thực hành
+
+1. **Tiền nằm ở đâu?** — Chỉ ra nơi vẫn ghi nhận khoản tiền khi điện thoại hỏng.
+2. **Bí mật của ví** — Phân biệt bí mật gốc với một khóa dùng để ký.
+3. **Phần có thể công bố** — Theo mũi tên và xác định phần người kiểm tra được biết.
+4. **Địa chỉ nhận** — So sánh địa chỉ với khóa công khai ở bước trước.
+5. **Ký khoản chi** — Nêu dữ liệu thực sự rời ví trên chặng cuối.
+6. **Mười hai từ** — Xác định phần cần giữ thêm nếu đã đặt mật khẩu bổ sung.
+7. **Mất bản cuối** — Dự đoán số dư hiển thị và khả năng chi riêng rẽ.
+8. **Lỗi tạo bí mật** — Giải thích vì sao bản sao lưu không sửa được lỗi ký.
+9. **Yêu cầu giả mạo** — Chọn thông tin có thể chia sẻ để nhận tiền thay cho cụm từ.
+10. **Kiểm tra trên thiết bị** — Nếu hai màn hình khác nhau, hãy quyết định có ký hay không.
+11. **Khôi phục quyền ký** — Tóm tắt phần cần giữ kín và phần được phát lên mạng.
+
+## Thí nghiệm
+
+So sánh bước 7 và 11. Giữ nguyên sổ cái, chỉ thay đổi việc còn đủ bản sao hay không. Ghi hai cột cho mỗi trường hợp, “thấy đầu ra” và “ký được”. Cả hai đều thấy đầu ra, chỉ trường hợp sau ký được. Không nhập dữ liệu ví thật.
+
+## Ngộ nhận thường gặp
+
+Địa chỉ nhận không cấp quyền chi. Ví phần cứng cũng không thể biết người nhận mà bạn thực sự định chọn nếu bạn bỏ qua màn hình xác nhận.
+
+## Thuật ngữ
+
+Đầu ra chưa chi (UTXO) là khoản còn dùng được làm đầu vào. Hạt giống là dữ liệu gốc để dẫn xuất khóa. Tổng kiểm giúp phát hiện một số lỗi chép từ.
+
+## Giới hạn mô hình
+
+Mũi tên thể hiện quan hệ phụ thuộc. Không có khóa thật hay thao tác ký thật. P2PKH chỉ là một kiểu địa chỉ. Ví đa chữ ký có thể cần thêm cấu hình và khóa khác.

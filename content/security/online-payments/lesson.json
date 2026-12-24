@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "online-payments",
+  "slug": "online-payments",
+  "courseId": "security",
+  "moduleId": "money",
+  "order": 4,
+  "title": {
+    "vi": "Thanh toán trực tuyến",
+    "en": "Paying Online"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 13,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "online-payments",
+  "parameters": [],
+  "steps": [
+    "order",
+    "storage",
+    "token",
+    "skimming",
+    "ticketmaster",
+    "integrity",
+    "signals",
+    "tesco",
+    "challenge",
+    "factors",
+    "friction",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "data",
+      "text": {
+        "vi": "Theo dấu số thẻ và mã đại diện khi đổi cách thu tiền.",
+        "en": "Trace card numbers and tokens across two checkout designs."
+      }
+    },
+    {
+      "id": "checks",
+      "text": {
+        "vi": "Chọn cách bảo vệ trang thanh toán và xác minh người mua.",
+        "en": "Choose controls for checkout integrity and buyer authentication."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — Paying Online",
+      "url": "https://well-kept-secrets.vercel.app/#/online-payments/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "EMVCo — EMV® 3-D Secure",
+      "url": "https://www.emvco.com/emv-technologies/3-d-secure/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

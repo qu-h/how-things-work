@@ -1,0 +1,42 @@
+## Mục tiêu học tập
+
+- Giải thích giới hạn IV và vai trò của CRC.
+- Chọn cách thay WEP an toàn hơn.
+
+## Kiến thức cần có
+
+Biết khung là đơn vị dữ liệu trên liên kết và mỗi bit có hai giá trị.
+
+## Lý thuyết
+
+WEP dùng chung một bí mật trong nhiều khung. IV giúp phân biệt các lần sử dụng. Vì mỗi bit có hai lựa chọn, 24 bit chỉ biểu diễn được 2²⁴ giá trị. Độ dài khóa bí mật không thay đổi phép đếm này.
+
+## Từng bước thực hành
+
+1. **Đường truyền vô tuyến** — Xác định nơi kết thúc bảo vệ Wi-Fi.
+2. **Dòng byte** — Theo đường từ khóa tới khung dữ liệu.
+3. **Giá trị khởi tạo** — Phân biệt trường được gửi với khóa lưu trong máy.
+4. **Không gian hữu hạn** — Dự đoán điều gì xảy ra nếu thiết bị khởi động lại bộ đếm sớm.
+5. **Lỗi truyền và giả mạo** — Quyết định xem có thể tin người gửi chỉ dựa vào CRC hay không.
+6. **Một khóa cho nhiều khung** — Tìm thành phần vẫn dùng chung giữa nhiều thiết bị.
+7. **Không có đồng hồ đếm ngược** — So sánh hai mạng có số khung mỗi giây khác nhau.
+8. **Tình huống cửa hàng** — Chọn ranh giới cần đặt giữa mạng khách và máy tính tiền.
+9. **Loại bỏ WEP** — Chọn phương án cho thiết bị chỉ hỗ trợ WEP.
+10. **Hai yêu cầu độc lập** — Đối chiếu vai trò của thẻ xác thực với CRC.
+11. **Kiểm tra sau chuyển đổi** — Nêu hai điều cần kiểm tra ngoài mật khẩu.
+
+## Thí nghiệm
+
+Quay lại bước 3 rồi tới bước 4. Giả sử hai thiết bị dùng cùng khóa và bắt đầu cùng bộ đếm từ 0. Ngay khung đầu của mỗi thiết bị đã trùng IV, dù chưa dùng hết không gian giá trị.
+
+## Ngộ nhận thường gặp
+
+16 777 216 là số giá trị khác nhau, không phải số khung được bảo đảm an toàn. Phân vùng chỉ hạn chế phạm vi sự cố.
+
+## Thuật ngữ
+
+IV là vectơ khởi tạo. XOR là phép hoặc loại trừ theo bit. CRC là mã kiểm tra lỗi. CCMP là cơ chế bảo vệ khung dựa trên AES.
+
+## Giới hạn mô hình
+
+Cửa hàng là tình huống giả định. Mũi tên diễn tả quan hệ giữa thành phần, không phải bản ghi lưu lượng hay phép đo thời gian.

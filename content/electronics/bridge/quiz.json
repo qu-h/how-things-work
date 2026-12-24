@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "bridge",
+  "questions": [
+    {
+      "id": "direction",
+      "type": "single-choice",
+      "objectiveIds": [
+        "compare"
+      ],
+      "prompt": {
+        "vi": "Nếu A − B dương, cần chỉnh thế nào để tiến về 0?",
+        "en": "If A − B is positive, which adjustment moves it toward zero?"
+      },
+      "options": [
+        {
+          "id": "option-0",
+          "label": {
+            "vi": "Tăng R3",
+            "en": "Increase R3"
+          }
+        },
+        {
+          "id": "option-1",
+          "label": {
+            "vi": "Giảm R3",
+            "en": "Decrease R3"
+          }
+        },
+        {
+          "id": "option-2",
+          "label": {
+            "vi": "Tăng điện áp nguồn",
+            "en": "Raise the supply voltage"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "option-1"
+      ],
+      "explanation": {
+        "vi": "B đang thấp hơn A. Giảm điện trở phía trên sẽ tăng phần điện áp trên Rx.",
+        "en": "B is below A. Reducing the upper resistance increases the voltage fraction across Rx."
+      }
+    },
+    {
+      "id": "unknown",
+      "type": "single-choice",
+      "objectiveIds": [
+        "balance"
+      ],
+      "prompt": {
+        "vi": "Cầu cân bằng khi núm ở 68% của 10 kΩ. Rx bằng bao nhiêu?",
+        "en": "The bridge balances at 68% of 10 kΩ. What is Rx?"
+      },
+      "options": [
+        {
+          "id": "option-0",
+          "label": {
+            "vi": "680 Ω",
+            "en": "680 Ω"
+          }
+        },
+        {
+          "id": "option-1",
+          "label": {
+            "vi": "3,2 kΩ",
+            "en": "3.2 kΩ"
+          }
+        },
+        {
+          "id": "option-2",
+          "label": {
+            "vi": "6,8 kΩ",
+            "en": "6.8 kΩ"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "option-2"
+      ],
+      "explanation": {
+        "vi": "Vì R1 bằng R2 nên Rx bằng R3, tức 68 × 100 Ω.",
+        "en": "Equal reference resistors mean Rx equals R3, or 68 × 100 Ω."
+      }
+    },
+    {
+      "id": "supply",
+      "type": "single-choice",
+      "objectiveIds": [
+        "balance"
+      ],
+      "prompt": {
+        "vi": "Cầu đang cân bằng ở 3 V. Tăng lên 4,5 V, số đo A − B là bao nhiêu?",
+        "en": "The bridge balances at 3 V. What does A − B read at 4.5 V?"
+      },
+      "options": [
+        {
+          "id": "option-0",
+          "label": {
+            "vi": "0 V",
+            "en": "0 V"
+          }
+        },
+        {
+          "id": "option-1",
+          "label": {
+            "vi": "0,75 V",
+            "en": "0.75 V"
+          }
+        },
+        {
+          "id": "option-2",
+          "label": {
+            "vi": "2,25 V",
+            "en": "2.25 V"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "option-0"
+      ],
+      "explanation": {
+        "vi": "Cả hai điểm giữa cùng tăng lên 2,25 V nên hiệu vẫn bằng 0.",
+        "en": "Both midpoints rise to 2.25 V, so their difference stays zero."
+      }
+    }
+  ]
+}

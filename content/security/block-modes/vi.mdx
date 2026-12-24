@@ -1,0 +1,43 @@
+## Mục tiêu học tập
+
+Nhận ra mẫu lặp trong ECB. Giải thích yêu cầu bộ đếm CTR. Xử lý lỗi xác thực.
+
+## Kiến thức cần có
+
+Hãy hình dung ảnh đen trắng như một lưới ô. Mỗi ô trong hình dung này đại diện cho cả một khối dữ liệu.
+
+## Lý thuyết
+
+Trên nền tuyết, nhiều vùng trắng có cùng dãy byte. Nếu cùng một ký hiệu luôn thay cho cùng một vùng, đường viền chim vẫn hiện ra. Chế độ hoạt động quy định cách dùng mã khối cho cả ảnh. Với AES, mỗi khối dài 128 bit, tức 16 byte.
+
+Trong [bắt tay TLS](/vi/lessons/tls-handshake), hãy tìm thời điểm hai bên có thể bắt đầu bảo vệ bản ghi. AEAD giữ kín nội dung và xác thực cả phần tiêu đề được chọn dù tiêu đề vẫn đọc được.
+
+## Từng bước thực hành
+
+1. **Nền tuyết** — Khoanh hai ô cùng màu trên giấy.
+2. **Chia khối** — Tính số khối trọn vẹn trong 48 byte.
+3. **Dấu vết ECB** — Dự đoán ô nào nhận cùng ký hiệu.
+4. **Bản ghi** — Phân biệt biết hai ô giống nhau với đọc được ô.
+5. **Thứ tự** — Tìm xem đã có thẻ xác thực chưa.
+6. **Nối chuỗi CBC** — Chỉ ra dữ liệu thay cho khối trước ở đầu ảnh.
+7. **Đếm với CTR** — Đánh số bốn ô từ 0 đến 3.
+8. **Quản lý nonce** — Nêu điều cần kiểm tra khi thiết bị khởi động lại.
+9. **Kiểm tra ảnh** — So sánh đích đến với CBC.
+10. **Xác minh thẻ** — Tìm nhánh chỉ mở sau khi kiểm tra thẻ.
+11. **Dừng khi lỗi** — Quay lại bước trước và nêu điều đã đổi.
+
+## Thí nghiệm
+
+Dừng ở bước 3 và vẽ A A B A thành X X Y X. Sang bước 7, đánh dấu vị trí bộ đếm thay đổi. Sang bước 10, tìm dấu hiệu cho phép giao ảnh. Vì sao chỉ giấu hình vẫn chưa đủ?
+
+## Ngộ nhận thường gặp
+
+Ảnh trông như nhiễu vẫn có thể thiếu xác thực. Chỉ giao dữ liệu sau khi thư viện xác minh thành công.
+
+## Thuật ngữ
+
+IV là vectơ khởi tạo. Nonce là giá trị dùng một lần trong phạm vi khóa. Thẻ xác thực giúp kiểm tra tính toàn vẹn và nguồn gốc theo khóa.
+
+## Giới hạn mô hình
+
+Các ô là ký hiệu minh họa. Cảnh không chạy AES, không hiển thị ảnh thật và không dùng để bảo vệ tệp.

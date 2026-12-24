@@ -1,0 +1,48 @@
+## Learning objectives
+
+Choose a transport based on the direction of traffic. Calculate polling load. Explain how to catch up after a disconnection.
+
+## Prerequisites
+
+You should know that an HTTP client makes a request and the server responds. One second equals 1,000 milliseconds (ms).
+
+## Theory
+
+Bob presses send. The chat server has his message, yet Alice’s screen is blank. Her app needs to open a path for updates.
+
+**Polling** uses repeated short requests. With N devices checking every T seconds, average load is N divided by T requests per second. With **long polling**, the server waits for news or a timeout before replying. The client asks again after each response.
+
+**Server-Sent Events** (SSE) carries multiple events down one HTTP response. A **WebSocket** lets either endpoint send on the same connection. Open connections consume resources. When users connect to different servers, those servers can publish and subscribe to channels to relay messages.
+
+## Step by step
+
+1. Follow Bob’s message and identify where it stops.
+2. Place a message just after Alice checks on a timeline. Estimate the wait.
+3. Keep the two-second interval as the scene expands to a million devices. Calculate empty replies per second.
+4. Watch the held request. Name two reasons the server might respond.
+5. Distinguish the request opening the SSE stream from the direction of incoming events.
+6. Trace both WebSocket directions and find where Alice sends her reply.
+7. Read the route from server 2 through the channel to server 1.
+8. When Alice loses connectivity, locate the messages after ID 1041.
+9. Find the two flows when Alice returns. Separate catching up from reporting presence.
+10. Choose a transport for a live scoreboard and for a two-way chat. Explain your choices.
+
+## Experiment
+
+Compare steps 3 and 4. With a million devices, 30 checks per minute each means 500,000 checks per second. At two checks per minute each in the long polling scenario, that falls to about 33,333 per second. The server must hold pending requests. Predict what happens if new messages arrive every second.
+
+## Common misconceptions
+
+**Does an open connection guarantee delivery?** When a phone disconnects, the server needs saved history to supply missing messages.
+
+**Does a green dot prove someone is reading?** A device may have disconnected just after its last heartbeat. The dot only indicates recent activity.
+
+## Glossary
+
+- A **heartbeat** is a short signal that the app is still connected.
+- **Presence** estimates who is online.
+- A **cursor** marks where to resume reading.
+
+## Model limitations
+
+Delays and empty reply rates illustrate a scenario. Protocols do not guarantee these numbers. The two-second bound excludes network time. Zero for streaming means no periodic polling or empty polls. The counts exclude setup, ordinary messages and reconnect traffic. Message IDs are assumed to increase in conversation order.

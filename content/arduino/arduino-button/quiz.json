@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "arduino-button",
+  "questions": [
+    {
+      "id": "wire",
+      "type": "single-choice",
+      "objectiveIds": [
+        "hold"
+      ],
+      "prompt": {
+        "vi": "Khi thả nút ở chế độ nhấn giữ, D2 và D13 đọc gì?",
+        "en": "On release in Hold mode, what are D2 and D13?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "LOW, LOW",
+            "en": "LOW, LOW"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "HIGH, LOW",
+            "en": "HIGH, LOW"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "HIGH, HIGH",
+            "en": "HIGH, HIGH"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Điện trở kéo D2 xuống GND. D13 theo D2.",
+        "en": "The resistor pulls D2 to ground. D13 follows D2."
+      }
+    },
+    {
+      "id": "hold",
+      "type": "single-choice",
+      "objectiveIds": [
+        "toggle"
+      ],
+      "prompt": {
+        "vi": "Ở chế độ đảo, nhấn lần đầu rồi giữ qua ba bước. Đèn thế nào?",
+        "en": "In Toggle mode, hold the first press for three steps. What happens?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Tắt",
+            "en": "Off"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Vẫn sáng",
+            "en": "Stays on"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Đảo mỗi bước",
+            "en": "Changes every step"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Chỉ bước đầu có cạnh lên.",
+        "en": "Only the first step has a rising edge."
+      }
+    },
+    {
+      "id": "toggle",
+      "type": "single-choice",
+      "objectiveIds": [
+        "toggle"
+      ],
+      "prompt": {
+        "vi": "Sau lần nhấn đầu ở chế độ đảo, thao tác nào tắt đèn?",
+        "en": "After the first press in Toggle mode, what turns the LED off?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Giữ lâu hơn",
+            "en": "Hold longer"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Chỉ thả",
+            "en": "Release only"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Thả rồi nhấn lại",
+            "en": "Release and press again"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "D2 phải trở về LOW trước cạnh lên tiếp theo.",
+        "en": "D2 must return to LOW before the next rising edge."
+      }
+    }
+  ]
+}

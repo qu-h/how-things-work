@@ -1,0 +1,42 @@
+## Learning objectives
+
+- Explain how concatenation can change the meaning of SQL.
+- Distinguish parameter binding from least privilege.
+
+## Prerequisites
+
+Know that a server can look up a table row by name.
+
+## Theory
+
+A person with an apostrophe in their name should still find their record. If an app pastes the name into SQL, the parser sees instructions and name in one string. Binding a parameter fixes the comparison in advance and supplies the name only as a value.
+
+## Step by step
+
+1. **Looking up a record** — The form sends a name. The app inserts it into a database query. This lookup happens to work.
+2. **Where a name ends** — A quote can end the text early. Here the condition changes and the app returns the wrong first record.
+3. **Excessive access** — The database checks the app’s permissions. Its account can read every table although the form needs one record.
+4. **Heartland in 2008** — At Heartland, SQL injection provided an initial foothold. Isolating payment systems limits the consequences of a web application flaw.
+5. **TalkTalk in 2015** — The TalkTalk breach showed how legacy pages could still reach customer data. Include inherited pages in access reviews.
+6. **Filtering each field** — Manual escaping depends on context. One missed field leaves a concatenation path open.
+7. **Bind the value** — The app supplies a query template and binds the name. An apostrophe belongs to the name and cannot change the comparison.
+8. **Narrow permissions** — A product service can only read the catalog. Even if another path is flawed, its account cannot read the customer table.
+9. **MOVEit in 2023** — MOVEit showed that file transfer software can also contain SQL injection flaws. Track vendor patches and review file access.
+10. **Safe defaults** — A library that binds values by default protects new forms. Raw SQL paths still need review.
+11. **Two review questions** — Can a name change the query structure? If another query fails, which tables can that account read?
+
+## Experiment
+
+Pause at step 6. Predict what happens if a field is missed. At step 7 check how input is handled. At step 8 assume another query still has a flaw and identify what remains within reach.
+
+## Common misconceptions
+
+Banning apostrophes rejects legitimate names. Read-only access can still expose records.
+
+## Glossary
+
+SQL is a database query language. A parameter holds a value. Least privilege limits the operations an account can perform.
+
+## Model limitations
+
+The diagram runs no SQL. Read access is a scenario assumption, not a breach count. Dynamic table names require an allowlist.

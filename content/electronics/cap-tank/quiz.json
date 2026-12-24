@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "cap-tank",
+  "questions": [
+    {
+      "id": "fill",
+      "type": "single-choice",
+      "objectiveIds": [
+        "fill"
+      ],
+      "prompt": {
+        "vi": "Vì sao dòng nạp giảm?",
+        "en": "Why does charging current fall?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "Chênh lệch điện áp giảm",
+            "en": "The voltage difference shrinks"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "Ống tự hẹp lại",
+            "en": "The pipe narrows itself"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "Nguồn cạn dần",
+            "en": "The supply drains"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "first"
+      ],
+      "explanation": {
+        "vi": "Điện áp tụ tiến tới 5 V nên điện áp trên điện trở giảm.",
+        "en": "As the capacitor approaches 5 V, less voltage remains across the resistor."
+      }
+    },
+    {
+      "id": "tank",
+      "type": "single-choice",
+      "objectiveIds": [
+        "tank"
+      ],
+      "prompt": {
+        "vi": "Ở cùng điện áp, bể lớn 2000 µF tích bao nhiêu điện tích so với bể nhỏ 500 µF?",
+        "en": "At equal voltage, how much charge does 2000 µF hold compared with 500 µF?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "Bằng nhau",
+            "en": "The same"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "Gấp bốn lần",
+            "en": "Four times as much"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "Một nửa",
+            "en": "Half"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "second"
+      ],
+      "explanation": {
+        "vi": "Với U cố định, Q = CU tăng theo tỉ lệ điện dung.",
+        "en": "With U fixed, Q = CU scales with capacitance."
+      }
+    },
+    {
+      "id": "pipe",
+      "type": "single-choice",
+      "objectiveIds": [
+        "pipe"
+      ],
+      "prompt": {
+        "vi": "Giữ nguyên bể, ống nào cho mực nước cao nhất sau 1 giây?",
+        "en": "With the same tank, which pipe gives the highest level at one second?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "Ống hẹp",
+            "en": "Narrow"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "Ống vừa",
+            "en": "Medium"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "Ống rộng",
+            "en": "Wide"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "third"
+      ],
+      "explanation": {
+        "vi": "Ống rộng ứng với 500 Ω, cho tích RC nhỏ nhất.",
+        "en": "The wide pipe represents 500 Ω, giving the shortest RC time."
+      }
+    }
+  ]
+}

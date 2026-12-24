@@ -1,0 +1,37 @@
+## Learning objectives
+
+Explain why warming lowers the sensor resistance. Use the divider voltage to predict when the indicator lights.
+
+## Prerequisites
+
+Resistance is measured in ohms (Ω). One kΩ equals 1000 Ω.
+
+## Theory
+
+A negative temperature coefficient (NTC) thermistor conducts better when warm because more charge carriers become available in its semiconductor. It sits above a fixed 2.4 kΩ resistor. With the base disconnected, the midpoint voltage equals 3 V times 2.4 kΩ divided by the total resistance. Warming reduces the denominator and raises this voltage.
+
+An NPN transistor uses a small base current to control current through a light-emitting diode (LED). Above about 0.65 V at the base, base current starts to rise and pulls the actual voltage below the unloaded curve.
+
+## Step by step
+
+1. Power up at 20 °C. The unloaded voltage is about 0.48 V and the LED is off.
+2. Hold to warm the sensor to 35 °C. Compare the base and unloaded readings once the LED lights.
+3. Release the button. Record the first temperature at which the LED goes out as the sensor cools.
+
+## Experiment
+
+Wait for 20 °C. Set the slider to 25 °C and then 30 °C. At 25 °C the sensor measures 10 kΩ. Predict whether the unloaded voltage at 30 °C will be higher or lower before reading it.
+
+## Common misconceptions
+
+- Falling upper resistance raises the midpoint voltage. Swapping the arms reverses this response.
+- The plot shows unloaded voltage against temperature. Its horizontal axis does not measure time.
+
+## Glossary
+
+- **Unloaded** — the midpoint supplies no base current.
+- **Base** — the control terminal of the transistor.
+
+## Model limitations
+
+The model assumes a 10 kΩ NTC at 25 °C with B equal to 3950 K. Temperature changes at a fixed rate during interaction. The display marks the LED on at 0.1 mA. This demonstration is unsuitable for fire detection.

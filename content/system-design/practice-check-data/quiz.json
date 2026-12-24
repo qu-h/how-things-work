@@ -1,0 +1,582 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "practice-check-data",
+  "questions": [
+    {
+      "id": "stores",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Cửa hàng cần giao dịch thanh toán, danh mục có trường riêng theo loại hàng và phiên đăng nhập tra theo mã. Cách phân chia nào phù hợp nhất?",
+        "en": "A shop stores payments, a catalog where every product type has different fields, and login sessions. Which split makes the most sense?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Dùng kho khóa–giá trị cho mọi thứ để tăng tốc",
+            "en": "Everything in a key–value store, for speed"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Dùng tài liệu cho mọi thứ để dễ mở rộng",
+            "en": "Everything in documents, since they scale out"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Thanh toán dùng bảng quan hệ, danh mục dùng tài liệu, phiên dùng khóa–giá trị",
+            "en": "Payments relational, the catalog in documents, sessions in a key–value store"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Thanh toán dùng khóa–giá trị, phiên dùng bảng quan hệ",
+            "en": "Payments in a key–value store, sessions relational"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Giao dịch có thể cập nhật nhiều dòng, tài liệu chứa các trường linh hoạt, còn phiên chỉ cần tra theo mã. Có thể bắt đầu với một hệ quản trị hỗ trợ đủ nhu cầu. Xem bài SQL và NoSQL, bước 7.",
+        "en": "Money needs transactions across rows, a catalog wants records of different shapes, and a session is only ever fetched by its id. Start with one database, and add another when a kind of data clearly wants it. See SQL vs NoSQL, step 7."
+      },
+      "objectiveIds": [
+        "layout"
+      ]
+    },
+    {
+      "id": "prefix",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Chỉ mục B-tree sắp theo (country, city). Khi chỉ tìm theo tiền tố trái, điều kiện nào không xác định được một khoảng liên tục theo khóa?",
+        "en": "For a B-tree on (country, city), which filter cannot define a single left-prefix search range?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "WHERE country = 'NL'",
+            "en": "WHERE country = 'NL'"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "WHERE city = 'Delft'",
+            "en": "WHERE city = 'Delft'"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "WHERE country = 'NL' AND city = 'Delft'",
+            "en": "WHERE country = 'NL' AND city = 'Delft'"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Cả ba đều xác định được",
+            "en": "All three can use it"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Tên thành phố được sắp riêng trong từng quốc gia. Máy có thể quét chỉ mục hoặc dùng kỹ thuật khác nếu thiếu country. Xem bài Chỉ mục cơ sở dữ liệu, bước 6.",
+        "en": "Cities are ordered within each country. A city alone may require a scan or multiple seeks such as a skip scan. See Indexes, step 6."
+      },
+      "objectiveIds": [
+        "layout"
+      ]
+    },
+    {
+      "id": "wal",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Máy báo đã lưu rồi mất điện. Điều gì giúp phục hồi lần ghi đó trên chính máy này?",
+        "en": "The database replies “saved”, and the power fails a moment later. What makes that write survive?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Buộc ghi nhật ký ghi trước xuống đĩa trước khi trả lời",
+            "en": "The change was appended to the write-ahead log and forced to disk before the reply"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Trang vừa sửa còn trong RAM",
+            "en": "The changed page was still in memory"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Điểm kiểm tra tiếp theo sẽ lưu trang",
+            "en": "The next checkpoint would have written it"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Máy phụ sẽ gửi lại dữ liệu",
+            "en": "A follower will send it back"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Nhật ký ghi trước (WAL) lưu bền vững thay đổi đã cam kết. Khi khởi động lại, hệ quản trị phát lại nhật ký để cập nhật các trang còn thiếu. Xem bài Bộ máy lưu trữ, bước 3.",
+        "en": "Append a few bytes describing the change, fsync, then reply. The pages themselves are updated in memory and written out later; after a crash the engine replays the log and rebuilds what it promised. See Storage Engines, step 3."
+      },
+      "objectiveIds": [
+        "durability"
+      ]
+    },
+    {
+      "id": "lag",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Alice đổi tên thành công nhưng tải lại trang vẫn thấy tên cũ. Hệ thống sao chép bất đồng bộ vẫn hoạt động bình thường. Vì sao?",
+        "en": "Alice changes her name, the page reloads, and she sees the old one. Nothing is broken. What happened?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Lần ghi bị hoàn tác",
+            "en": "The write was rolled back"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Hai máy chính bất đồng",
+            "en": "Two leaders disagreed"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Máy chính quá bận để lưu",
+            "en": "The leader was too busy to save it"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Lần đọc đến máy phụ chưa nhận thay đổi",
+            "en": "Her read went to a follower that hadn’t caught up yet"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": {
+        "vi": "Máy chính có thể xác nhận trước khi máy phụ áp dụng bản ghi. Đọc từ máy chính ngay sau khi ghi giúp Alice thấy tên mới. Xem bài Nhân bản dữ liệu, bước 4.",
+        "en": "Replication is usually asynchronous: the leader confirms at once and ships the change a moment later. For a few seconds after someone writes, send their reads to the leader. See Replication, step 4."
+      },
+      "objectiveIds": [
+        "durability"
+      ]
+    },
+    {
+      "id": "recovery",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Một lệnh cập nhật xóa địa chỉ email của mọi người. Cả ba máy phụ đã áp dụng lệnh. Cách nào lấy lại email?",
+        "en": "A migration runs UPDATE users SET email = NULL with no WHERE. You have three healthy followers. What gets the emails back?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Đưa máy phụ lên làm máy chính",
+            "en": "Promoting a follower"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Khôi phục bản chụp rồi phát lại nhật ký đến ngay trước lệnh sai",
+            "en": "Restoring a snapshot and replaying the write log up to just before the mistake"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Chờ sao chép hoàn tất",
+            "en": "Waiting for replication to settle"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Khởi động lại máy chính",
+            "en": "Restarting the leader"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Máy phụ sao chép cả lỗi. Khôi phục đến thời điểm trước sự cố trên một máy riêng cho phép trích lại email đã mất. Xem bài Nhân bản dữ liệu, bước 9.",
+        "en": "Replication copied the mistake to every follower within a second. Replicas protect you from a machine failing, not from a bad write: that takes backups and point-in-time recovery. See Replication, step 9."
+      },
+      "objectiveIds": [
+        "durability"
+      ]
+    },
+    {
+      "id": "skew",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Mã người dùng tăng dần, dữ liệu chia theo khoảng mã và người mới hoạt động nhiều nhất. Điều gì xảy ra?",
+        "en": "Users are sharded by id range, and new signups are the most active users. What goes wrong?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Phải hỏi mọi phân mảnh để tìm một người",
+            "en": "Looking up one user has to ask every shard"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Các mã trùng nhau",
+            "en": "Ids collide between shards"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Phân mảnh cuối nhận phần lớn lượt ghi trong khi phân mảnh đầu ít việc",
+            "en": "The last shard takes most of the writes while the first sits idle"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Các khoảng luôn chia đều tải",
+            "en": "Nothing: ranges spread the load evenly"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Người mới tập trung ở khoảng cuối. Băm mã giúp phân tán các mã gần nhau nhưng khiến truy vấn theo khoảng phức tạp hơn. Xem bài Phân mảnh dữ liệu, bước 3.",
+        "en": "Ids grow over time, so everything new lands in the last range. Data that arrives in order piles onto one shard; hashing the key scatters neighbours across all of them. See Sharding, step 3."
+      },
+      "objectiveIds": [
+        "distribution"
+      ]
+    },
+    {
+      "id": "remap",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Cụm cache chọn máy bằng hash(key) % 4. Với giá trị băm phân bố đều, đổi sang chia dư cho 5 khiến khoảng bao nhiêu khóa chuyển máy?",
+        "en": "With uniform hashes, switching from hash(key) % 4 to hash(key) % 5 moves roughly what share of keys?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Khoảng 80%",
+            "en": "About 80%"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Khoảng 50%",
+            "en": "About 50%"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Khoảng 20%",
+            "en": "About 20%"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Không khóa nào",
+            "en": "None"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Trong một chu kỳ 20 giá trị từ 0 đến 19, chỉ 0, 1, 2 và 3 có cùng số dư khi chia cho 4 và 5. Vậy 16/20 khóa đổi máy. Xem bài Băm nhất quán, bước 9.",
+        "en": "Only residues 0 through 3 in each block of 20 keep the same server. The other 16 move, giving 80%. See Consistent Hashing, step 9."
+      },
+      "objectiveIds": [
+        "distribution"
+      ]
+    },
+    {
+      "id": "collision",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Mỗi phân mảnh đơn hàng có bộ đếm tự tăng riêng cùng bắt đầu từ 1. Rủi ro nào xuất hiện khi chỉ dùng số đó làm mã toàn hệ thống?",
+        "en": "Order shards each count from 1. What breaks when the counter alone must uniquely identify an order globally?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Chèn chậm hơn",
+            "en": "Inserts get slower"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Mã vượt 64 bit",
+            "en": "Ids stop fitting in 64 bits"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Đơn mất thứ tự thời gian",
+            "en": "Orders are no longer sorted by time"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Hai đơn khác nhau nhận cùng mã",
+            "en": "Two different orders end up with the same id"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": {
+        "vi": "Hai bộ đếm có thể cùng cấp mã 1004. Có thể cấp các dải số riêng hoặc dùng định danh duy nhất toàn hệ thống. Xem bài Mã định danh duy nhất ở quy mô lớn, bước 2.",
+        "en": "Both counters hand out 1004. Uniqueness has to hold across the whole system: use UUID v7 or Snowflake ids, or a ticket server that hands out blocks. See Unique IDs at Scale, step 2."
+      },
+      "objectiveIds": [
+        "distribution"
+      ]
+    },
+    {
+      "id": "quorum",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Có ba bản sao cố định, không ghi đồng thời. Đọc chọn phiên bản mới nhất trong R phản hồi. Cặp nào buộc nhóm đọc giao với nhóm W máy đã xác nhận ghi?",
+        "en": "With three fixed replicas, no concurrent writes and reads choosing the newest version, which W acknowledgments and R replies must overlap?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "W = 1, R = 1",
+            "en": "W = 1, R = 1"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "W = 2, R = 2",
+            "en": "W = 2, R = 2"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "W = 1, R = 2",
+            "en": "W = 1, R = 2"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "W = 2, R = 1",
+            "en": "W = 2, R = 1"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Hai nhóm hai máy trong cụm ba máy phải có ít nhất một máy chung vì 2 + 2 > 3. Máy chung mang phiên bản đã ghi. Xem bài CAP và tính nhất quán, bước 8.",
+        "en": "Two sets of two among three replicas share at least one member. The read therefore includes the completed write. See CAP & Consistency, step 8."
+      },
+      "objectiveIds": [
+        "consistency"
+      ]
+    },
+    {
+      "id": "majority",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Cụm đồng thuận ba nút bị chia thành nhóm một và hai nút. Nhóm nào có thể xác nhận lần ghi mới sau khi bầu lãnh đạo?",
+        "en": "In majority consensus, a three-node cluster splits into one and two. Which side can commit new writes after an election?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Cả hai để duy trì dịch vụ",
+            "en": "Both, to stay available"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Không nhóm nào cho đến khi mạng phục hồi",
+            "en": "Neither, until the network heals"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Nhóm có lãnh đạo cũ",
+            "en": "The side that has the old leader"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Nhóm hai nút",
+            "en": "The side with two nodes"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": {
+        "vi": "Hai phiếu tạo đa số trong cụm ba nút. Lãnh đạo cũ đứng một mình không đủ phiếu để cam kết thay đổi. Xem bài Đồng thuận và bầu nút lãnh đạo, bước 3.",
+        "en": "Nothing counts without a majority, and two of three is one. The lone node can’t confirm anything, even if it was the leader, so two leaders can never both win. That is how split brain is prevented. See Consensus & Leaders, step 3."
+      },
+      "objectiveIds": [
+        "consistency"
+      ]
+    },
+    {
+      "id": "atomic",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Hai khách cùng đọc thấy còn một vé rồi cùng mua thành công. Ở mức Read Committed, sửa nhỏ nhất để tránh bán trùng là gì?",
+        "en": "Two buyers click “buy” on the last seat in the same instant, and both get it. The code reads the count, checks it, then writes. What is the smallest fix?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Chỉ bọc các lệnh trong BEGIN … COMMIT",
+            "en": "Wrap it in BEGIN … COMMIT"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Thử lại khi có lỗi",
+            "en": "Retry the request when it fails"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Giảm số vé bằng một lệnh UPDATE có điều kiện còn vé rồi kiểm tra số dòng đổi",
+            "en": "One statement: UPDATE … SET left = left − 1 WHERE left > 0, then check how many rows changed"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Thêm máy phụ phục vụ đọc",
+            "en": "Add a follower for the reads"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Điều kiện còn vé được kiểm tra ngay khi cập nhật. Chỉ khách làm thay đổi một dòng mới mua được vé. Xem bài Giao dịch và mức cô lập, bước 5.",
+        "en": "A plain transaction is all-or-nothing, not one-at-a-time: under read committed both reads still see 1. Letting the database check and change in one atomic step leaves no gap between the two. See Transactions & Isolation, step 5."
+      },
+      "objectiveIds": [
+        "consistency"
+      ]
+    },
+    {
+      "id": "upload",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Video 2 GB đi qua máy ứng dụng khiến trang tải chậm. Cách nào đưa luồng tải lên ra khỏi máy ứng dụng?",
+        "en": "Uploading 2 GB videos slows page loads. Which change removes the video traffic from app servers?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Lưu video vào cơ sở dữ liệu",
+            "en": "Store the videos in the database instead"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Cấp URL ký sẵn để điện thoại tải thẳng lên kho đối tượng",
+            "en": "Give the phone a presigned URL so it uploads straight to object storage"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Thêm máy ứng dụng",
+            "en": "Add app servers until it stops"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Nén video trên máy ứng dụng",
+            "en": "Compress the videos on the app servers first"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Ứng dụng cấp quyền ghi có thời hạn cho một đối tượng. Điện thoại gửi các phần video trực tiếp đến kho và có thể thử lại từng phần. Xem bài Tệp và đa phương tiện, bước 5.",
+        "en": "The servers were only relaying bytes they never look at. The app hands out permission, valid for one key and a few minutes, and gets out of the way. Big files go up in parts that can be retried on their own. See Files & Media, step 5."
+      },
+      "objectiveIds": [
+        "layout"
+      ]
+    }
+  ]
+}

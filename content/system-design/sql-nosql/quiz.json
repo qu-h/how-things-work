@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "sql-nosql",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Biết mã phiên ở bước 5, nên tra giỏ bằng gì?",
+        "en": "With a session ID at step 5, how should you fetch a cart?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Khóa phiên",
+            "en": "Session key"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Tên sách",
+            "en": "Book title"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Cỡ giày",
+            "en": "Shoe size"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Mã phiên trỏ thẳng tới giá trị giỏ hàng.",
+        "en": "The session key addresses the cart directly."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single-choice",
+      "objectiveIds": [
+        "tradeoffs"
+      ],
+      "prompt": {
+        "vi": "Dừng trước khi giao dịch bước 2 cam kết thì sao?",
+        "en": "What survives a crash before commit at step 2?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Chỉ khoản trừ",
+            "en": "Only the debit"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Không khoản nào",
+            "en": "Neither change"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Chỉ khoản cộng",
+            "en": "Only the credit"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Hai thay đổi nằm trong cùng giao dịch chưa cam kết.",
+        "en": "Both changes belong to the same uncommitted transaction."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single-choice",
+      "objectiveIds": [
+        "tradeoffs"
+      ],
+      "prompt": {
+        "vi": "Sau khi đổi tên giày, vì sao tìm kiếm còn thấy tên cũ?",
+        "en": "Why might search still show the old shoe name?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Mất mã phiên",
+            "en": "Lost session ID"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Thiếu cột tác giả",
+            "en": "Missing author column"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Chỉ mục chưa đồng bộ",
+            "en": "Index update pending"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Kho tìm kiếm nhận bản sao sau khi danh mục thay đổi.",
+        "en": "Search receives a copy after the catalog changes."
+      }
+    }
+  ]
+}

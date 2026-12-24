@@ -1,0 +1,155 @@
+{
+  "lessonId": "practice-check-reliability",
+  "courseId": "system-design",
+  "moduleId": "practice-checks",
+  "order": 5,
+  "kind": "practice",
+  "practiceType": "quiz",
+  "action": "new",
+  "family": "practice-quiz",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "designed-to-scale.vercel.app",
+      "sourceId": "check-reliability",
+      "url": "https://designed-to-scale.vercel.app/#/practice/check-reliability"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "check-reliability",
+        "kind": "quiz",
+        "title": "Quick check: Reliability",
+        "blurb": "Ten questions on nines, limits, retries and finding out what broke.",
+        "module": "reliability",
+        "level": "intermediate",
+        "minutes": 5,
+        "questions": [
+          {
+            "q": "A request passes through a load balancer, an app server and a database, each up 99.9% of the time. Roughly how available is the whole chain?",
+            "options": [
+              "99.999%",
+              "99.9%",
+              "99.7%",
+              "97%"
+            ],
+            "answer": 2,
+            "why": "The request needs all three, so their availabilities multiply: 0.999 × 0.999 × 0.999 ≈ 0.997. That is about 26 hours of downtime a year, three times what any one part has.",
+            "see": "redundancy/1"
+          },
+          {
+            "q": "You run two app servers and a database with a follower, all in one data center. What can still take everything down at once?",
+            "options": [
+              "A disk failing",
+              "One app server crashing",
+              "The follower falling behind",
+              "A power cut in the building"
+            ],
+            "answer": 3,
+            "why": "Redundancy only helps when the copies fail independently. Shared power, network or racks make failures correlated, which is why copies are spread across availability zones.",
+            "see": "redundancy/4"
+          },
+          {
+            "q": "After a failover, service was back in one minute, and the last two seconds of writes were gone. Which is which?",
+            "options": [
+              "RTO 2 seconds, RPO 1 minute",
+              "RTO 1 minute, RPO 2 seconds",
+              "Both describe the RTO",
+              "Both describe the RPO"
+            ],
+            "answer": 1,
+            "why": "Recovery time is how long until service is back; recovery point is how much recent data is lost. Asynchronous replication leaves the follower a little behind, and that gap is the RPO.",
+            "see": "redundancy/7"
+          },
+          {
+            "q": "A limit of 100 requests a minute is counted in calendar minutes that reset at :00. What can a client get away with?",
+            "options": [
+              "200 requests in two seconds, around the turn of the minute",
+              "Nothing: the limit holds",
+              "100 requests every second",
+              "Unlimited requests after the first minute"
+            ],
+            "answer": 0,
+            "why": "A full budget at 12:00:59 and another at 12:01:00. A sliding window smooths that edge, and a token bucket allows a controlled burst while capping the average.",
+            "see": "rate-limiting/4"
+          },
+          {
+            "q": "You run ten gateways, and each keeps its own rate-limit counters. What happens?",
+            "options": [
+              "Clients are limited ten times too strictly",
+              "A client spread across them gets up to ten times its limit",
+              "Nothing changes",
+              "Every request is counted twice"
+            ],
+            "answer": 1,
+            "why": "Each gateway sees only a tenth of the client’s traffic. The counters belong in a shared, fast store, with one atomic increment per request.",
+            "see": "rate-limiting/5"
+          },
+          {
+            "q": "Payments is overloaded and failing. Every caller retries three times, immediately. What does that do?",
+            "options": [
+              "It quadruples the load and keeps payments down",
+              "It helps payments recover sooner",
+              "Nothing: the retries are rejected",
+              "It halves the load"
+            ],
+            "answer": 0,
+            "why": "Each failed request becomes four, so the struggling service gets four times its normal load exactly when it can least take it. Back off exponentially, add jitter, and cap the share of traffic that may be retries.",
+            "see": "timeouts-retries/4"
+          },
+          {
+            "q": "A payment succeeds, but the response is lost on the way back and the caller retries. What stops the customer being charged twice?",
+            "options": [
+              "A longer timeout",
+              "A circuit breaker",
+              "Exponential backoff",
+              "An idempotency key sent with every attempt"
+            ],
+            "answer": 3,
+            "why": "The payment service stores the result under the key. When the same key arrives again it returns that result instead of charging again: one charge, however many retries.",
+            "see": "timeouts-retries/8"
+          },
+          {
+            "q": "A dependency is completely down. Timeouts are in place, but every call still wastes 800 ms finding that out. What helps?",
+            "options": [
+              "More retries",
+              "A circuit breaker",
+              "A longer timeout",
+              "A bigger thread pool"
+            ],
+            "answer": 1,
+            "why": "Past a failure threshold the breaker opens and fails calls instantly, without trying. Every so often it lets one trial call through, and closes again when that succeeds.",
+            "see": "timeouts-retries/6"
+          },
+          {
+            "q": "Which of these is worth waking someone up for?",
+            "options": [
+              "CPU above 80% on one server",
+              "Slow checkouts are using up the error budget 14 times too fast",
+              "A server restarted",
+              "A disk passed 50% full"
+            ],
+            "answer": 1,
+            "why": "Alert on symptoms users feel, measured against an SLO. Causes such as CPU fire constantly and often mean nothing, and people learn to ignore the pager.",
+            "see": "observability/3"
+          },
+          {
+            "q": "It is 3 a.m. Checkout errors have jumped to 6%, and a config change went out two minutes earlier. What do you do first?",
+            "options": [
+              "Find the root cause",
+              "Write the post-mortem",
+              "Roll the change back",
+              "Add more servers"
+            ],
+            "answer": 2,
+            "why": "Mitigate first, investigate afterwards. “What changed?” is the first question in almost every incident, which is why deploys and config changes belong on the dashboards.",
+            "see": "observability/7"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "npn-pnp",
+  "questions": [
+    {
+      "id": "drive",
+      "type": "single-choice",
+      "objectiveIds": [
+        "drive"
+      ],
+      "prompt": {
+        "vi": "NPN nằm ở đâu khi đèn sáng?",
+        "en": "Where is the conducting NPN?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "Trước điện trở phía nguồn",
+            "en": "Above the supply resistor"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "Giữa LED và 0 V",
+            "en": "Between LED and 0 V"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "Song song với LED",
+            "en": "Across the LED"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "second"
+      ],
+      "explanation": {
+        "vi": "Cực phát NPN nối về 0 V nên dòng qua LED đi qua transistor để về nguồn.",
+        "en": "The emitter is grounded, so LED current returns through the NPN."
+      }
+    },
+    {
+      "id": "reverse",
+      "type": "single-choice",
+      "objectiveIds": [
+        "reverse"
+      ],
+      "prompt": {
+        "vi": "Giữ nút và đổi sang PNP. Số đo ở B thế nào?",
+        "en": "Hold and switch to PNP. What does B read?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "Dương",
+            "en": "Positive"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "Bằng không",
+            "en": "Zero"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "Âm",
+            "en": "Negative"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "third"
+      ],
+      "explanation": {
+        "vi": "Nút kéo đầu điện trở xuống 0 V nên dòng đi ra B.",
+        "en": "The button pulls the resistor input low, drawing current out of B."
+      }
+    },
+    {
+      "id": "release",
+      "type": "single-choice",
+      "objectiveIds": [
+        "release"
+      ],
+      "prompt": {
+        "vi": "Thả nút PNP khi không giữ cố định thì sao?",
+        "en": "What happens when you release the unlatched PNP button?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "Đèn tắt",
+            "en": "LED goes dark"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "Đèn sáng hơn",
+            "en": "LED brightens"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "LED đảo chiều",
+            "en": "LED reverses"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "first"
+      ],
+      "explanation": {
+        "vi": "Đầu điều khiển về 3 V như E. Dòng cực gốc ngừng chạy.",
+        "en": "Drive returns to 3 V like E. Base current stops."
+      }
+    }
+  ]
+}

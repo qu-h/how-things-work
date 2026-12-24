@@ -1,0 +1,42 @@
+## Learning objectives
+
+- Identify the signing key and the verification key.
+- Predict the impact of exposed records or a lost device.
+
+## Prerequisites
+
+You can unlock a phone and identify a domain in a browser.
+
+## Theory
+
+A passkey is a credential based on a key pair for a service. Imagine the bank asking a different question each time. A signature proves use of the private key for that question. The bank also checks the origin to establish which page requested the response.
+
+## Step by step
+
+1. **Typed secret.** Distinguish what Alice types from the record at the end of the path.
+2. **Register a key pair.** Trace registration and name the key that reaches storage.
+3. **Fresh challenge.** Trace both directions. Predict what happens when an old response meets a new challenge.
+4. **Copied records.** Identify the exposed data. What is missing for login?
+5. **Unrelated fake site.** Find where the flow stops before a bank signature can be made.
+6. **Local verification.** Name two local unlock methods. Which requires the bank to store a fingerprint?
+7. **A common interface.** Imagine switching devices. Identify the verification record that stays at the bank.
+8. **Synced or device-bound.** Locate the sync branch. What will you need if it is absent and the device is lost?
+9. **Use another computer.** Compare with sync. Which device signs this time?
+10. **Lost access.** Explain why the last two indicators can differ. Suggest protection for the sync account.
+11. **Before replacing a device.** Describe one login using domain, challenge and signature.
+
+## Experiment
+
+Compare steps 4 and 10. Record what the bank stores in both. When impersonation changes, explain how the decision to allow new enrollment affects the outcome.
+
+## Common misconceptions
+
+“Fingerprint login sends my print to the bank.” The phone verifies locally before allowing signing. A device PIN can serve the same purpose.
+
+## Glossary
+
+An **authenticator** manages keys and signs. A **challenge** is fresh service data that distinguishes attempts. **WebAuthn** is the web authentication interface.
+
+## Model limitations
+
+The diagram shows one exchange and omits data formats and proximity transport details. Sync and recovery vary by provider.

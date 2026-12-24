@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "practice-retry-storm",
+  "questions": [
+    {
+      "id": "cause",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Nếu cả năm lần thử lại đều lỗi, tổng số lần gọi là bao nhiêu?",
+        "en": "If all five retries fail, how many calls were made?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "5",
+            "en": "5"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "6",
+            "en": "6"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "4",
+            "en": "4"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Còn có lần gọi đầu tiên.",
+        "en": "Include the original call."
+      },
+      "objectiveIds": [
+        "diagnose"
+      ]
+    },
+    {
+      "id": "compare",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Chia đều tải 4× cho hai máy thì mỗi máy chịu bao nhiêu?",
+        "en": "What does each of two servers handle if 4× load splits evenly?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "2×",
+            "en": "2×"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "1×",
+            "en": "1×"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "4×",
+            "en": "4×"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Hai máy chia đôi lưu lượng, chính sách thử lại vẫn giữ nguyên.",
+        "en": "Two servers halve the traffic per server while retries continue."
+      },
+      "objectiveIds": [
+        "mitigate"
+      ]
+    },
+    {
+      "id": "apply",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Vì sao thêm độ lệch ngẫu nhiên?",
+        "en": "Why add jitter?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Để tăng số luồng",
+            "en": "To add threads"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Để tránh mọi lỗi",
+            "en": "To eliminate failures"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Để tránh thử lại cùng lúc",
+            "en": "To stagger retries"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Cùng một lịch chờ có thể tạo đợt tải mới khi nhiều máy cùng hết thời gian chờ.",
+        "en": "Identical timers can expire together and cause another burst."
+      },
+      "objectiveIds": [
+        "mitigate"
+      ]
+    }
+  ]
+}

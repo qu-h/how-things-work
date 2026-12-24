@@ -1,0 +1,15 @@
+## Tình huống
+
+Một ca sĩ có 50 triệu người theo dõi vừa công bố lịch diễn. Hồ sơ và lượt thích đều nằm trên phân mảnh C. Hàm hash(user_id) % 4 chia đều người dùng, nhưng C chịu tải 98% trong khi A, B và D chỉ ở 20%.
+
+## Nhiệm vụ
+
+Thử thêm phân mảnh thứ năm và ghi lại lượng dữ liệu phải chuyển. So sánh với việc nâng cấp C rồi thử tách bộ đếm. Quan sát cả tỷ lệ lỗi và tải cao nhất.
+
+## Bài học rút ra
+
+Chia đều khóa chưa chắc chia đều lưu lượng. Dùng bộ nhớ đệm (cache) cho hồ sơ, chia lượt thích thành tám bộ đếm trên nhiều phân mảnh và cộng chúng khi đọc. Trong mô phỏng, tải cao nhất còn 27%.
+
+## Xem lại
+
+[Phân mảnh dữ liệu · bước 6](/vi/lessons/sharding/?step=split)

@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "practice-check-reliability",
+  "slug": "practice-check-reliability",
+  "courseId": "system-design",
+  "moduleId": "practice-checks",
+  "order": 5,
+  "kind": "practice",
+  "practiceType": "quiz",
+  "title": {
+    "vi": "Kiểm tra nhanh: Độ tin cậy",
+    "en": "Quick check: Reliability"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 5,
+  "prerequisites": [],
+  "steps": [
+    "chain",
+    "power",
+    "targets",
+    "windows",
+    "counters",
+    "retries",
+    "payment",
+    "breaker",
+    "alert",
+    "rollback"
+  ],
+  "learningObjectives": [
+    {
+      "id": "recovery",
+      "text": {
+        "vi": "Đánh giá miền lỗi và mục tiêu khôi phục.",
+        "en": "Evaluate failure domains and recovery objectives."
+      }
+    },
+    {
+      "id": "load",
+      "text": {
+        "vi": "Giới hạn tải và tác động của việc thử lại.",
+        "en": "Limit load and the effects of retries."
+      }
+    },
+    {
+      "id": "response",
+      "text": {
+        "vi": "Chọn cảnh báo và hành động giảm thiệt hại.",
+        "en": "Choose alerts and incident mitigation actions."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — Quick check: Reliability",
+      "url": "https://designed-to-scale.vercel.app/#/practice/check-reliability",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "AWS Well-Architected — REL10-BP01 Deploy the workload to multiple locations",
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_fault_isolation_multiaz_region_system.html",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "RFC 6585 — Additional HTTP Status Codes, §4",
+      "url": "https://www.rfc-editor.org/rfc/rfc6585.html",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Amazon API Gateway — Throttle requests to your REST APIs for better throughput",
+      "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "AWS — Timeouts, retries, and backoff with jitter",
+      "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "OpenTelemetry — Signals",
+      "url": "https://opentelemetry.io/docs/concepts/signals/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

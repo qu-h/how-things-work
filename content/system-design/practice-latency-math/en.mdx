@@ -1,0 +1,21 @@
+## Scenario
+
+A search page waits for several services. To understand where the time goes, separate propagation delay, read time and the effects of load.
+
+## Your task
+
+Enter each result in the indicated unit and select **Check**. Answers from 80% to 125% of the reference count. Retry with the same inputs or choose **New round** for fresh numbers.
+
+- Convert milliseconds to seconds before multiplying by requests per second.
+- Divide peak demand by 65% of one server’s capacity and round up.
+- For n independent calls, all are fast with probability 0.99^n. Take the complement to find the chance of any slow call.
+- Sum the time for 100 reads using the cache hit and miss shares, then divide by 100.
+- Count both directions before dividing the fibre distance by 200 km/ms.
+
+## Takeaway
+
+At fixed throughput, doubling mean latency doubles average concurrency. The 65% utilization target leaves room for bursts in this exercise. Measure real traffic and verify the minimum server count before provisioning.
+
+## Review
+
+[Latency and throughput · step 7](/en/lessons/latency-throughput/?step=flight)

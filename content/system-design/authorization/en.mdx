@@ -1,0 +1,43 @@
+## Learning objectives
+
+Identify caller, action and resource in an access decision. Predict when a read-only service can still leak data.
+
+## Prerequisites
+
+A login session lets the server recognize a user across requests.
+
+## Theory
+
+An invoice belongs to an organization. Alice needs both read permission and matching organizational scope. Role-based access control (RBAC) groups permissions by job. Relationship-based access control (ReBAC) follows links between Alice, a team and a shared object.
+
+## Step by step
+
+1. **Successful login.** Find the missing organization constraint.
+2. **Check ownership.** Keep Eve and the invoice fixed and compare outcomes.
+3. **Field permissions.** Choose which field is editable between display name and role.
+4. **Row-level security.** Identify the remaining check if the app omits its filter.
+5. **Roles.** Predict what happens when a viewer requests approval.
+6. **Sharing relationships.** Remove membership on paper and reconsider read access.
+7. **Central decision.** Distinguish the decision maker from the enforcer.
+8. **Overprivileged service.** Identify the account actually querying invoices.
+9. **Least privilege.** Compare potential damage with the previous step.
+10. **Lost caller context.** Explain renewed exposure despite removal of write access.
+11. **Scoped delegation.** Compare the same route and identify what changed.
+12. **Trace decisions.** Name the evidence needed to identify an invoice reader.
+13. **Review access.** Explain Eve’s denial using the three decision inputs.
+
+## Experiment
+
+Compare steps 9 through 11. Record service privileges and exposure. Privileges stay minimal, yet step 10 exposes data because Alice’s scope is missing. Predict which rows disappear when scope returns.
+
+## Common misconceptions
+
+Hiding an approval button only changes the interface. The server must check each approval request.
+
+## Glossary
+
+A tenant is a customer organization with isolated data in a shared system. Delegation lets a service act within a granted scope.
+
+## Model limitations
+
+Each scene considers one request. No exposure applies only to that case. The diagram omits propagation delays after revocation.

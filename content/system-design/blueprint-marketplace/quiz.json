@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "blueprint-marketplace",
+  "questions": [
+    {
+      "id": "route",
+      "type": "single-choice",
+      "objectiveIds": [
+        "paths"
+      ],
+      "prompt": {
+        "vi": "Ở bước 2, ai tạo ảnh thu nhỏ?",
+        "en": "Who creates thumbnails at step 2?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Tiến trình nền",
+            "en": "Worker"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Cổng thanh toán",
+            "en": "Payment provider"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Hộp thư",
+            "en": "Inbox"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Hàng đợi giao việc xử lý ảnh sau khi tải lên.",
+        "en": "The queue dispatches resizing after upload."
+      }
+    },
+    {
+      "id": "load",
+      "type": "single-choice",
+      "objectiveIds": [
+        "tradeoffs"
+      ],
+      "prompt": {
+        "vi": "10.000 tin tương ứng khoảng bao nhiêu đơn mỗi ngày?",
+        "en": "How many daily orders follow from 10,000 listings?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "2.000",
+            "en": "2,000"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "200",
+            "en": "200"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "50",
+            "en": "50"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Chia số tin cho chu kỳ bán 50 ngày.",
+        "en": "Divide listing count by the 50-day sale interval."
+      }
+    },
+    {
+      "id": "decision",
+      "type": "single-choice",
+      "objectiveIds": [
+        "tradeoffs"
+      ],
+      "prompt": {
+        "vi": "Không nhận được phản hồi thu tiền. Làm gì trước?",
+        "en": "A charge response goes missing. What comes first?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Thu lại với mã mới",
+            "en": "Charge with a new key"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Coi như thất bại",
+            "en": "Assume failure"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Đối soát giao dịch",
+            "en": "Reconcile the charge"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Tiền có thể đã được thu trước khi mất phản hồi.",
+        "en": "The charge may have succeeded before the response was lost."
+      }
+    }
+  ]
+}

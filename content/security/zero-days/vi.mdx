@@ -1,0 +1,42 @@
+## Mục tiêu học tập
+
+Giải thích vì sao lỗi zero-day có thể gây hại trước khi mở tin. Phân biệt cài bản vá với hạn chế tính năng.
+
+## Kiến thức cần có
+
+Biết điện thoại có thể hiển thị một phần tin nhắn trên màn hình khóa.
+
+## Lý thuyết
+
+Lỗ hổng zero-day là lỗi bảo mật còn chưa được bên phát triển biết đến trong tình huống này. Phần mềm gián điệp bí mật thu thập dữ liệu. Hai khái niệm mô tả hai việc khác nhau. Một bên là điểm yếu, bên kia là chương trình có thể lợi dụng điểm yếu đó.
+
+## Từng bước thực hành
+
+1. **Lỗi tiềm ẩn** — Tìm thành phần xử lý nội dung.
+2. **Báo lỗi riêng** — Theo dõi hướng báo cáo.
+3. **Giá của bí mật** — Dự đoán giá trị sau khi vá.
+4. **Nhiều lớp bảo vệ** — Xác định ranh giới quyền.
+5. **Không cần chạm** — Tìm thao tác xảy ra trước khi mở tin.
+6. **FORCEDENTRY năm 2021** — Kiểm tra xem máy đã cập nhật chưa.
+7. **Bên trong ảnh** — Khoanh vùng nơi đọc ảnh.
+8. **Những ca được phát hiện** — Xét các ca chưa để lại dấu vết.
+9. **Cài bản vá** — So sánh với bước 6.
+10. **Chế độ phong tỏa** — Tìm điểm luồng dừng lại.
+11. **Đổi lấy sự bất tiện** — Dự đoán tác động lên tin hợp lệ.
+12. **Hai cách giảm rủi ro** — Chọn biện pháp khi đã có bản sửa.
+
+## Thí nghiệm
+
+Dừng ở bước 6 và ghi trạng thái bản vá. Tua đến bước 9. Chỉ ở bước 9 mới có bằng chứng máy đã cài bản sửa. Sang bước 10, thử giải thích vì sao luồng dừng dù lỗi mới vẫn còn.
+
+## Ngộ nhận thường gặp
+
+Không mở tin giúp tránh một số rủi ro, nhưng máy có thể đã đọc nội dung để tạo bản xem trước.
+
+## Thuật ngữ
+
+**Vùng cách ly** giới hạn tài nguyên ứng dụng được dùng. **Bề mặt tấn công** gồm những phần hệ thống có thể tiếp nhận tác động từ bên ngoài.
+
+## Giới hạn mô hình
+
+Sơ đồ xen kẽ các tình huống độc lập. Mũi tên chỉ đường xử lý hoặc trao đổi thông tin, không xác nhận thiết bị nhiễm mã độc hay đo xác suất.

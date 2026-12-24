@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "load-balancing",
+  "questions": [
+    {
+      "id": "rotation",
+      "type": "single-choice",
+      "objectiveIds": [
+        "strategy"
+      ],
+      "prompt": {
+        "vi": "Sau A, B, C, A thì đến máy nào?",
+        "en": "Which server follows A, B, C, A in round robin?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "B",
+            "en": "B"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "A",
+            "en": "A"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "C",
+            "en": "C"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Mỗi chu kỳ bắt đầu lại theo thứ tự A, B, C.",
+        "en": "Each cycle repeats A, B, C."
+      }
+    },
+    {
+      "id": "counts",
+      "type": "single-choice",
+      "objectiveIds": [
+        "strategy"
+      ],
+      "prompt": {
+        "vi": "A, B, C có 8, 12, 3 kết nối. Máy nào ít nhất?",
+        "en": "A, B and C have 8, 12 and 3 connections. Which has the fewest?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "A",
+            "en": "A"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "C",
+            "en": "C"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "B",
+            "en": "B"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "C chỉ có ba kết nối nên được chọn.",
+        "en": "C wins with only three connections."
+      }
+    },
+    {
+      "id": "entry",
+      "type": "single-choice",
+      "objectiveIds": [
+        "failure"
+      ],
+      "prompt": {
+        "vi": "Khi cửa vào duy nhất hỏng, thành phần nào có thể tiếp quản IP ảo?",
+        "en": "If the active entry fails, what can take over its virtual IP?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Máy khách",
+            "en": "Client"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Hàng đợi",
+            "en": "Queue"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Bộ cân bằng tải dự phòng",
+            "en": "Standby balancer"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Bộ dự phòng phát hiện mất tín hiệu và tiếp quản địa chỉ.",
+        "en": "The standby detects missed heartbeats and claims the address."
+      }
+    }
+  ]
+}

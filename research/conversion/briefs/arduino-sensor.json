@@ -1,0 +1,176 @@
+{
+  "lessonId": "arduino-sensor",
+  "courseId": "arduino",
+  "moduleId": "inputs",
+  "order": 2,
+  "kind": "lesson",
+  "action": "new",
+  "family": "arduino",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "learn-arduino-red.vercel.app",
+      "sourceId": "sensor",
+      "url": "https://learn-arduino-red.vercel.app/#lesson-7"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://learn-arduino-red.vercel.app/#lesson-7",
+      "sourceUrl": "https://learn-arduino-red.vercel.app/",
+      "routeRevalidated": false,
+      "sourceFile": "original/assets/main-3CRPKzgL.js",
+      "data": {
+        "id": "sensor",
+        "title": "Read a sensor",
+        "cardTitle": "7. Read a sensor",
+        "thumb": "sensor",
+        "heading": "Read a sensor",
+        "lede": "The HC-SR04 sends out a burst of ultrasound and listens for the echo. Timing how long it takes tells you how far away the obstacle is — click it to swap it or drag it closer.",
+        "features": [
+          [
+            "wave",
+            "Trigger a ping, time the echo with <code>pulseIn()</code>"
+          ],
+          [
+            "ruler",
+            "Every 58 µs of echo is about 1 cm"
+          ],
+          [
+            "car",
+            "Swap the obstacle: some echo better than others"
+          ]
+        ],
+        "pinout": [
+          [
+            "5V",
+            "VCC",
+            "Powers the sensor.",
+            "#d64a3a"
+          ],
+          [
+            "GND",
+            "Gnd",
+            "Common ground.",
+            "#2f3547"
+          ],
+          [
+            "D9",
+            "Trig",
+            "A 10 µs HIGH pulse starts a ping.",
+            "#f0b53a"
+          ],
+          [
+            "D10",
+            "Echo",
+            "Stays HIGH for as long as the sound travels.",
+            "#3fae6a"
+          ]
+        ],
+        "example": [
+          "<code>Serial.begin(9600)</code> opens the serial monitor at 9600 baud.",
+          "A 10 µs pulse on <code>TRIG</code> fires eight 40 kHz pulses from the transmitter.",
+          "<code>pulseIn(ECHO, HIGH)</code> measures the echo time in microseconds.",
+          "Dividing by 58 converts it to centimetres (sound travels there and back)."
+        ],
+        "specs": [
+          [
+            "Range",
+            "2–400 cm"
+          ],
+          [
+            "Resolution",
+            "≈ 3 mm"
+          ],
+          [
+            "Frequency",
+            "40 kHz"
+          ],
+          [
+            "Beam angle",
+            "≈ 15°"
+          ],
+          [
+            "Supply",
+            "5 V, 15 mA"
+          ]
+        ],
+        "params": [
+          null,
+          {
+            "key": "interval",
+            "part": "sensor",
+            "label": "Read every",
+            "type": "range",
+            "min": 50,
+            "max": 1000,
+            "step": 50,
+            "value": 100,
+            "unit": "ms"
+          }
+        ],
+        "code": "const int TRIG = 9;\nconst int ECHO = 10;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(TRIG, OUTPUT);\n  pinMode(ECHO, INPUT);\n}\n\nvoid loop() {\n  digitalWrite(TRIG, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(TRIG, LOW);\n\n  long cm = pulseIn(ECHO, HIGH) / 58;\n  Serial.println(cm);\n  delay({{interval}});\n}",
+        "callouts": [
+          {
+            "anchor": "part:sensor",
+            "icon": "sensor",
+            "wide": true,
+            "title": "HC-SR04",
+            "body": "Pings at 40 kHz and times the echo.",
+            "x": 290,
+            "y": -350,
+            "w": 238,
+            "side": "bottom",
+            "at": 40,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "pin:D9",
+            "icon": "pins",
+            "title": "Trig · Echo",
+            "body": "Pin 9 fires the ping, pin 10 hears the echo.",
+            "x": -162,
+            "y": -350,
+            "w": 262,
+            "side": "bottom",
+            "at": 70,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "pin:5V",
+            "icon": "plug",
+            "title": "5V · GND",
+            "body": "Power for the sensor, straight from the board.",
+            "x": -498,
+            "y": 130,
+            "w": 250,
+            "side": "top",
+            "at": 150,
+            "leg": 40,
+            "ring": true
+          },
+          {
+            "anchor": "part:obstacle",
+            "icon": "car",
+            "wide": true,
+            "title": "Obstacle",
+            "body": "Click to swap it, drag to move it.",
+            "x": 270,
+            "y": 160,
+            "w": 238,
+            "side": "left",
+            "at": 46,
+            "leg": 40,
+            "ring": true
+          }
+        ],
+        "sim": "sensor"
+      },
+      "omittedExpressions": 1
+    }
+  ]
+}

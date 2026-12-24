@@ -1,0 +1,710 @@
+{
+  "referenceId": "cheatsheet-numbers",
+  "courseId": "system-design",
+  "kind": "cheatsheet",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. \"see\" values are \"<source lesson id>/<step number>\".",
+  "sources": [
+    {
+      "site": "designed-to-scale.vercel.app",
+      "sourceId": "numbers",
+      "url": "https://designed-to-scale.vercel.app/"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "numbers",
+        "icon": "sigma",
+        "title": "Numbers to know",
+        "summary": "The latencies, sizes, conversions and multipliers the course keeps coming back to. Learn the orders of magnitude, not the decimals.",
+        "sections": [
+          {
+            "kind": "numbers",
+            "title": "Eight to carry in your head",
+            "items": [
+              {
+                "n": "≈ 100,000 s",
+                "text": "in a day (86,400)"
+              },
+              {
+                "n": "≈ 12 / s",
+                "text": "is a million requests a day"
+              },
+              {
+                "n": "2–3×",
+                "text": "peak traffic over the daily average"
+              },
+              {
+                "n": "60–70%",
+                "text": "busy at peak: the rest is headroom"
+              },
+              {
+                "n": "1 · 20 ms",
+                "text": "a cache hit · a database read"
+              },
+              {
+                "n": "≈ 100 ms",
+                "text": "a round trip on mobile, or across an ocean"
+              },
+              {
+                "n": "8.8 hours",
+                "text": "down a year at 99.9%"
+              },
+              {
+                "n": "4×",
+                "text": "the load, from three immediate retries"
+              }
+            ]
+          },
+          {
+            "title": "Time",
+            "icon": "timer",
+            "tone": "blue",
+            "cards": [
+              {
+                "title": "How long things take",
+                "blocks": [
+                  {
+                    "kv": [
+                      [
+                        "Read from memory",
+                        "100 ns"
+                      ],
+                      [
+                        "Read from an SSD",
+                        "100 µs"
+                      ],
+                      [
+                        "Round trip, same data center",
+                        "0.5 ms"
+                      ],
+                      [
+                        "A cache hit",
+                        "≈ 1 ms"
+                      ],
+                      [
+                        "An indexed lookup",
+                        "≈ 2 ms"
+                      ],
+                      [
+                        "A file from a nearby CDN edge",
+                        "≈ 10 ms"
+                      ],
+                      [
+                        "A database read",
+                        "≈ 20 ms"
+                      ],
+                      [
+                        "Round trip on a mobile network",
+                        "≈ 100 ms"
+                      ],
+                      [
+                        "A full scan of 50 million rows",
+                        "≈ 2 s"
+                      ]
+                    ]
+                  }
+                ],
+                "see": [
+                  "napkin-math/8",
+                  "caching/3",
+                  "indexes/3",
+                  "apis/3"
+                ]
+              },
+              {
+                "title": "Distance",
+                "blocks": [
+                  {
+                    "kv": [
+                      [
+                        "Light in fibre",
+                        "≈ 200 km per ms"
+                      ],
+                      [
+                        "New York ↔ London",
+                        "≈ 75 ms"
+                      ],
+                      [
+                        "Virginia ↔ Sydney",
+                        "≈ 200 ms"
+                      ],
+                      [
+                        "Across an ocean, in general",
+                        "75–150 ms"
+                      ],
+                      [
+                        "Replication between regions",
+                        "≈ 100 ms behind"
+                      ],
+                      [
+                        "A majority vote across regions",
+                        "50–150 ms a write"
+                      ]
+                    ]
+                  },
+                  {
+                    "p": "Round-trip time is set by distance, not by how fast your server is. A page load needs several round trips."
+                  }
+                ],
+                "see": [
+                  "latency-throughput/6",
+                  "cdn/1",
+                  "redundancy/11",
+                  "consensus/10"
+                ]
+              },
+              {
+                "title": "One page load",
+                "blocks": [
+                  {
+                    "kv": [
+                      [
+                        "DNS lookup",
+                        "20 ms"
+                      ],
+                      [
+                        "TCP + TLS handshakes",
+                        "60 ms"
+                      ],
+                      [
+                        "Request + server work",
+                        "55 ms"
+                      ],
+                      [
+                        "Download",
+                        "20 ms"
+                      ],
+                      [
+                        "Total",
+                        "155 ms"
+                      ]
+                    ]
+                  },
+                  {
+                    "p": "Only about 25 ms of it was the server and database working. Then the page asks for about 40 more files."
+                  }
+                ],
+                "see": [
+                  "request-lifecycle/7",
+                  "request-lifecycle/10"
+                ]
+              },
+              {
+                "title": "Waits you choose",
+                "span": 2,
+                "blocks": [
+                  {
+                    "table": {
+                      "head": [
+                        "What",
+                        "How long",
+                        "Why"
+                      ],
+                      "rows": [
+                        [
+                          "A password hash",
+                          "≈ 100 ms",
+                          "Slow on purpose, so guessing is expensive"
+                        ],
+                        [
+                          "A call timeout",
+                          "A bit above the dependency’s p99",
+                          "Give up before your own caller does"
+                        ],
+                        [
+                          "Retry backoff",
+                          "100, 200, 400 ms, with jitter",
+                          "Room for the service to recover"
+                        ],
+                        [
+                          "A circuit breaker’s trial call",
+                          "Every 30 s",
+                          "Check without hammering"
+                        ],
+                        [
+                          "A long poll · a presence heartbeat",
+                          "≈ 30 s",
+                          "Hold the line open · prove you are alive"
+                        ],
+                        [
+                          "A queue’s ack timeout",
+                          "60 s",
+                          "Then the job is handed out again"
+                        ],
+                        [
+                          "A failover",
+                          "≈ 1 minute",
+                          "Detect 10 s, promote 20 s, reconnect 30 s"
+                        ],
+                        [
+                          "A new server",
+                          "≈ 3 minutes",
+                          "To boot and warm up, which is why autoscaling lags"
+                        ]
+                      ]
+                    }
+                  }
+                ],
+                "see": [
+                  "authentication/2",
+                  "timeouts-retries/2",
+                  "timeouts-retries/5",
+                  "timeouts-retries/6",
+                  "realtime/4",
+                  "queues/6",
+                  "redundancy/7",
+                  "vertical-horizontal/9"
+                ]
+              },
+              {
+                "title": "Under load",
+                "blocks": [
+                  {
+                    "kv": [
+                      [
+                        "Aim for, at peak",
+                        "60–70% busy"
+                      ],
+                      [
+                        "At 96% busy",
+                        "latency × 7"
+                      ],
+                      [
+                        "Average · p99",
+                        "180 ms · 600 ms"
+                      ],
+                      [
+                        "30 requests a page",
+                        "1 load in 4 meets a p99"
+                      ],
+                      [
+                        "100 parallel calls",
+                        "63% wait on a p99"
+                      ],
+                      [
+                        "In flight",
+                        "throughput × latency"
+                      ]
+                    ]
+                  }
+                ],
+                "see": [
+                  "latency-throughput/3",
+                  "latency-throughput/4",
+                  "latency-throughput/7",
+                  "latency-throughput/8"
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Volume",
+            "icon": "database",
+            "tone": "orange",
+            "cards": [
+              {
+                "title": "Quick conversions",
+                "blocks": [
+                  {
+                    "kv": [
+                      [
+                        "1 day",
+                        "86,400 s ≈ 100,000 s"
+                      ],
+                      [
+                        "1 million requests a day",
+                        "≈ 12 / s"
+                      ],
+                      [
+                        "1 KB × 1 million",
+                        "1 GB"
+                      ],
+                      [
+                        "1 MB × 1 million",
+                        "1 TB"
+                      ],
+                      [
+                        "30 days",
+                        "43,200 minutes"
+                      ],
+                      [
+                        "1 year",
+                        "8,760 hours"
+                      ]
+                    ]
+                  }
+                ],
+                "see": [
+                  "napkin-math/8"
+                ]
+              },
+              {
+                "title": "Sizing rules",
+                "blocks": [
+                  {
+                    "list": [
+                      "Requests per second = users × actions a day ÷ 100,000.",
+                      "Peak = 2–3× the average. Over a day, traffic swings 3–10× between peak and trough.",
+                      "Servers = peak ÷ what one server measured, plus about 30% headroom.",
+                      "Storage = items a day × size × 365 × 3 copies.",
+                      "Bytes out = views × size. Often the real limit."
+                    ]
+                  }
+                ],
+                "see": [
+                  "napkin-math/2",
+                  "napkin-math/3",
+                  "napkin-math/4",
+                  "napkin-math/5",
+                  "napkin-math/6"
+                ]
+              },
+              {
+                "title": "How big things are",
+                "blocks": [
+                  {
+                    "kv": [
+                      [
+                        "A photo · its thumbnail",
+                        "2 MB · 200 KB"
+                      ],
+                      [
+                        "A profile row",
+                        "2 KB"
+                      ],
+                      [
+                        "A short-link row",
+                        "≈ 500 bytes"
+                      ],
+                      [
+                        "A chat message",
+                        "≈ 200 bytes"
+                      ],
+                      [
+                        "A UUID",
+                        "16 bytes"
+                      ],
+                      [
+                        "A post id in a feed list",
+                        "8 bytes"
+                      ],
+                      [
+                        "A database page",
+                        "8 or 16 KB"
+                      ]
+                    ]
+                  }
+                ],
+                "see": [
+                  "napkin-math/5",
+                  "napkin-math/7",
+                  "design-url-shortener/2",
+                  "design-chat/2",
+                  "unique-ids/5",
+                  "design-news-feed/6",
+                  "storage-engines/1"
+                ]
+              },
+              {
+                "title": "The PhotoShare estimate",
+                "span": 2,
+                "blocks": [
+                  {
+                    "table": {
+                      "head": [
+                        "Step",
+                        "The sum",
+                        "Result"
+                      ],
+                      "rows": [
+                        [
+                          "Requests",
+                          "10M users × 20 a day ÷ 86,400",
+                          "≈ 2,300 / s"
+                        ],
+                        [
+                          "Peak",
+                          "× 3",
+                          "≈ 7,000 / s"
+                        ],
+                        [
+                          "Servers",
+                          "7,000 ÷ 1,000 each, plus 30%",
+                          "10"
+                        ],
+                        [
+                          "Storage",
+                          "1M photos × 2 MB × 365 × 3 copies",
+                          "≈ 2 PB in year one"
+                        ],
+                        [
+                          "Bytes out",
+                          "10M × 100 views × 200 KB",
+                          "≈ 2 GB / s: a job for a CDN"
+                        ],
+                        [
+                          "Hot data",
+                          "10M × 2 KB + 1M × 1 KB",
+                          "≈ 21 GB: one cache server"
+                        ]
+                      ]
+                    }
+                  }
+                ],
+                "see": [
+                  "napkin-math/2",
+                  "napkin-math/3",
+                  "napkin-math/4",
+                  "napkin-math/5",
+                  "napkin-math/6",
+                  "napkin-math/7"
+                ]
+              },
+              {
+                "title": "Bits, keys and sketches",
+                "blocks": [
+                  {
+                    "kv": [
+                      [
+                        "Snowflake id",
+                        "41 + 10 + 12 bits"
+                      ],
+                      [
+                        "… per machine",
+                        "4,096 ids per ms"
+                      ],
+                      [
+                        "UUID v4",
+                        "122 random bits"
+                      ],
+                      [
+                        "7 base-62 characters",
+                        "3.5 trillion codes"
+                      ],
+                      [
+                        "B-tree node",
+                        "≈ 500 keys"
+                      ],
+                      [
+                        "Bloom filter, 1% false positives",
+                        "10 bits per key"
+                      ],
+                      [
+                        "HyperLogLog, ≈ 1% error",
+                        "12 KB"
+                      ]
+                    ]
+                  }
+                ],
+                "see": [
+                  "unique-ids/8",
+                  "unique-ids/5",
+                  "design-url-shortener/5",
+                  "indexes/4",
+                  "caching/11",
+                  "batch-stream/12"
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Availability and multipliers",
+            "icon": "heartPulse",
+            "tone": "green",
+            "cards": [
+              {
+                "title": "The nines",
+                "blocks": [
+                  {
+                    "table": {
+                      "head": [
+                        "Availability",
+                        "Down a year",
+                        "Down in 30 days"
+                      ],
+                      "rows": [
+                        [
+                          "99%",
+                          "3.7 days",
+                          "7.2 hours"
+                        ],
+                        [
+                          "99.9%",
+                          "8.8 hours",
+                          "43 minutes"
+                        ],
+                        [
+                          "99.99%",
+                          "53 minutes",
+                          "4.3 minutes"
+                        ],
+                        [
+                          "99.999%",
+                          "5 minutes",
+                          "26 seconds"
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "p": "Each extra nine cuts the allowance by ten."
+                  }
+                ],
+                "see": [
+                  "redundancy/1"
+                ]
+              },
+              {
+                "title": "Combining parts",
+                "blocks": [
+                  {
+                    "list": [
+                      "<b>In a chain,</b> multiply the availabilities: 0.999³ ≈ 99.7%. Four services at 99.9% give about 99.6%.",
+                      "<b>In parallel,</b> multiply the downtimes: two 99.9% copies give 99.9999% on paper.",
+                      "<b>A majority</b> is ⌊N/2⌋ + 1: 2 of 3 survives one failure, 3 of 5 survives two. A fourth node buys nothing.",
+                      "<b>W + R &gt; N</b>, and a read always overlaps the latest write."
+                    ]
+                  }
+                ],
+                "see": [
+                  "redundancy/1",
+                  "redundancy/3",
+                  "pubsub/2",
+                  "consensus/7",
+                  "cap/8"
+                ]
+              },
+              {
+                "title": "Multipliers that bite",
+                "blocks": [
+                  {
+                    "kv": [
+                      [
+                        "3 immediate retries",
+                        "4× the load"
+                      ],
+                      [
+                        "… stacked over 3 layers",
+                        "up to 64×"
+                      ],
+                      [
+                        "10 gateways counting alone",
+                        "10× the limit"
+                      ],
+                      [
+                        "hash % 4 → % 5",
+                        "≈ 80% of keys move"
+                      ],
+                      [
+                        "The same, on a ring",
+                        "≈ 1/N of keys move"
+                      ],
+                      [
+                        "6 indexes on a table",
+                        "7 writes per insert"
+                      ],
+                      [
+                        "100 rows per INSERT",
+                        "25× the throughput"
+                      ]
+                    ]
+                  }
+                ],
+                "see": [
+                  "timeouts-retries/4",
+                  "rate-limiting/5",
+                  "sharding/8",
+                  "consistent-hashing/4",
+                  "indexes/5",
+                  "latency-throughput/9"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "lookup",
+            "title": "Three systems, side by side",
+            "table": {
+              "head": [
+                "Number",
+                "Link shortener",
+                "News feed",
+                "Chat"
+              ],
+              "rows": [
+                [
+                  "Per day",
+                  "≈ 3.3 million new links",
+                  "50 million posts, 2 billion feed loads",
+                  "2 billion messages",
+                  {
+                    "see": [
+                      "design-url-shortener/2",
+                      "design-news-feed/2",
+                      "design-chat/2"
+                    ]
+                  }
+                ],
+                [
+                  "Per second",
+                  "40 writes, 4,000 reads",
+                  "600 posts, 23,000 feeds",
+                  "23,000 messages",
+                  {
+                    "see": []
+                  }
+                ],
+                [
+                  "Reads per write",
+                  "100",
+                  "40",
+                  "Every message is both",
+                  {
+                    "see": []
+                  }
+                ],
+                [
+                  "Stored",
+                  "3 TB over five years",
+                  "1.3 TB of feed lists in memory",
+                  "400 GB a day, 150 TB a year",
+                  {
+                    "see": [
+                      "design-news-feed/6"
+                    ]
+                  }
+                ],
+                [
+                  "The awkward number",
+                  "12,000 reads a second at peak",
+                  "50 million followers of one account",
+                  "20 million open connections",
+                  {
+                    "see": [
+                      "design-news-feed/7",
+                      "design-chat/4"
+                    ]
+                  }
+                ],
+                [
+                  "So the design is built around",
+                  "A cache on the read path",
+                  "Fan-out on write, with pull for the famous",
+                  "Gateways, a registry, and store-then-deliver",
+                  {
+                    "see": [
+                      "design-url-shortener/12",
+                      "design-news-feed/12",
+                      "design-chat/12"
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

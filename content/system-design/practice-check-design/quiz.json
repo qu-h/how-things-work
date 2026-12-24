@@ -1,0 +1,486 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "practice-check-design",
+  "questions": [
+    {
+      "id": "boundary",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Đâu là quyết định ở mức thiết kế tổng thể?",
+        "en": "Which of these is a high-level design decision?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Chọn chỉ mục cho bảng đơn hàng",
+            "en": "Which index the orders table gets"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Đơn hàng gọi trực tiếp hay gửi sự kiện cho Giao hàng",
+            "en": "Whether Orders tells Couriers with a call or with an event"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Những trạng thái mà một đơn hàng được phép chuyển tới",
+            "en": "Which states an order may move between"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Đoạn mã xử lý khi yêu cầu thanh toán hết hạn chờ",
+            "en": "What the code does when a payment call times out"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Cách hai dịch vụ liên lạc định hình quan hệ phụ thuộc giữa chúng. Chỉ mục và chuyển trạng thái nằm bên trong từng dịch vụ. Xem bài Thiết kế tổng thể và thiết kế chi tiết, bước 2.",
+        "en": "High-level design decides what the parts are and how they connect. The other three are about the inside of one box: its tables, its states and its edge cases. See HLD & LLD, step 2."
+      },
+      "objectiveIds": [
+        "scope"
+      ]
+    },
+    {
+      "id": "requirements",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Khi thiết kế ứng dụng giao đồ ăn, nên bắt đầu từ đâu?",
+        "en": "You are asked to design a food-delivery app. What comes first?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Sơ đồ lớp của dịch vụ đơn hàng",
+            "en": "The class diagram of the order service"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Lược đồ cơ sở dữ liệu",
+            "en": "The database schema"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Yêu cầu và ước lượng sơ bộ quy mô",
+            "en": "Requirements and rough numbers"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Chọn hệ thống môi giới thông điệp",
+            "en": "The choice of message broker"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Trước khi chọn công nghệ, cần biết ai dùng hệ thống, thao tác nào quan trọng và giờ cao điểm có bao nhiêu yêu cầu. Xem bài Thiết kế tổng thể và thiết kế chi tiết, bước 7.",
+        "en": "Work top-down: what must it do, how much of it, and what matters most. The numbers choose the design, and they tell you which one or two places deserve a deep dive. See HLD & LLD, step 7."
+      },
+      "objectiveIds": [
+        "scope"
+      ]
+    },
+    {
+      "id": "cache",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Cứ tạo một liên kết lại có 100 lượt chuyển hướng. Đích của mỗi liên kết không đổi. Nên thử gì trước nếu nhiều mã được truy cập lặp lại?",
+        "en": "A shortener serves 100 redirects per link created. Destinations never change and popular codes recur. What should you try first?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Đặt bộ nhớ đệm trước nơi tra cứu",
+            "en": "A cache in front of the lookups"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Chia phân mảnh đường ghi",
+            "en": "Sharding the writes"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Tăng mức nhất quán khi đọc",
+            "en": "Stronger consistency for reads"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Đặt hàng đợi trước bước chuyển hướng",
+            "en": "A queue in front of the redirects"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Lưu ánh xạ mã đến địa chỉ đích trong bộ nhớ đệm giúp các lượt truy cập lặp lại tránh đọc cơ sở dữ liệu. Đích cố định giúp giảm nguy cơ dữ liệu cũ. Xem bài Thiết kế dịch vụ rút gọn URL, bước 7.",
+        "en": "Caching popular mappings avoids repeated database reads. Immutable destinations rarely need invalidation. See Design a URL Shortener, step 7."
+      },
+      "objectiveIds": [
+        "reads"
+      ]
+    },
+    {
+      "id": "collision",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Vì sao lấy bảy ký tự đầu của giá trị băm URL làm mã ngắn mà không kiểm tra trùng lại có rủi ro?",
+        "en": "Why is it risky to take seven characters of a URL hash as a short code without checking uniqueness?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Băm quá chậm với 40 lượt ghi mỗi giây",
+            "en": "Hashing is too slow for 40 writes a second"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Không thể dùng giá trị băm làm khóa chính",
+            "en": "A hash can’t be stored as a primary key"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Bảy ký tự quá dài",
+            "en": "Seven characters is too long for a short link"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Các URL khác nhau có thể trùng mã sớm hơn dự đoán",
+            "en": "Different URLs collide far sooner than intuition says"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": {
+        "vi": "Khi số liên kết tăng, số cặp có thể trùng tăng nhanh. Cần ràng buộc duy nhất và cách cấp mã khác nếu mã đã có chủ. Xem bài Thiết kế dịch vụ rút gọn URL, bước 4.",
+        "en": "The number of pairs grows rapidly with the number of links. Enforce uniqueness and allocate a different code on conflict. See Design a URL Shortener, step 4."
+      },
+      "objectiveIds": [
+        "reads"
+      ]
+    },
+    {
+      "id": "redirect",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Dịch vụ muốn ghi nhận từng lượt nhấp và có thể đổi đích. Vì sao nên cân nhắc 302 kèm chỉ thị không lưu đệm thay cho 301?",
+        "en": "A shortener needs to count clicks and edit destinations. Why choose a 302 with no-store over a 301?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Trình duyệt xử lý 302 nhanh hơn",
+            "en": "A 302 is faster for the browser"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "301 không thể lưu đệm",
+            "en": "A 301 can’t be cached"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Trình duyệt có thể nhớ 301 và bỏ qua dịch vụ trong những lần sau",
+            "en": "Browsers can reuse a cached 301, bypassing click tracking and later destination changes"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "302 an toàn hơn",
+            "en": "A 302 is more secure"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Nếu trình duyệt dùng lại đích đã lưu, dịch vụ không thấy lượt nhấp mới. Chuyển hướng tạm thời kèm chính sách bộ nhớ đệm phù hợp giúp yêu cầu quay lại dịch vụ. Xem bài Thiết kế dịch vụ rút gọn URL, bước 8.",
+        "en": "A browser may reuse a permanent redirect without contacting the shortener. A temporary redirect with no-store keeps subsequent requests visible to the service. See Design a URL Shortener, step 8."
+      },
+      "objectiveIds": [
+        "reads"
+      ]
+    },
+    {
+      "id": "push",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Cứ một bài đăng có 40 lượt mở bảng tin. Người dùng thường theo dõi 200 tài khoản. Với tác giả có lượng người theo dõi vừa phải, nên ghép bảng tin khi nào?",
+        "en": "Feeds are opened 40 times per post and a reader follows 200 accounts. For authors with modest followings, when should feeds be assembled?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Khi đọc để luôn có dữ liệu mới",
+            "en": "At read time, so nothing can go stale"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Khi ghi, thêm bài vào danh sách của từng người theo dõi",
+            "en": "At write time: add each new post to its followers’ lists"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Trong ứng dụng trên điện thoại",
+            "en": "In the app, on the phone"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Trong tác vụ chạy mỗi đêm",
+            "en": "In a nightly batch job"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Ghi trước mã bài đăng vào danh sách giúp nhiều lượt mở bảng tin tránh phải ghép lại dữ liệu từ hàng trăm nguồn. Xem bài Thiết kế bảng tin, bước 5.",
+        "en": "Adding a post ID to follower lists once saves repeated merges across hundreds of sources whenever a reader opens the feed. See Design a News Feed, step 5."
+      },
+      "objectiveIds": [
+        "reads"
+      ]
+    },
+    {
+      "id": "hybrid",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Một ngôi sao có 50 triệu người theo dõi. Phân phối một bài đăng mất hơn tám phút. Có thể điều chỉnh thế nào?",
+        "en": "A star with 50 million followers posts, and fan-out on write takes over eight minutes. What do large systems do?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Chỉ tăng số máy phân phối",
+            "en": "Add more fan-out workers"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Giới hạn số người theo dõi",
+            "en": "Cap the number of followers an account may have"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Chuyển mọi tài khoản sang ghép khi đọc",
+            "en": "Switch every account back to pull"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Bỏ qua bước phân phối trước với ngôi sao và ghép bài của họ khi đọc",
+            "en": "Skip fan-out for such accounts, and merge their posts in when a feed is read"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": {
+        "vi": "Cách kết hợp giữ đường đọc nhanh cho tài khoản thường và tránh tạo hàng triệu bản ghi cùng lúc khi ngôi sao đăng bài. Xem bài Thiết kế bảng tin, bước 8.",
+        "en": "A hybrid, split along the dimension that is skewed: push for ordinary accounts, pull for the few with millions of followers. A handful of extra lookups per read replaces 50 million writes per post. See Design a News Feed, step 8."
+      },
+      "objectiveIds": [
+        "reads"
+      ]
+    },
+    {
+      "id": "ack",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Khi nào máy chủ nên báo “đã gửi ✓” nếu dấu này cam kết tin nhắn sẽ còn sau sự cố máy chủ?",
+        "en": "If “sent ✓” promises survival across server crashes, when should the server acknowledge a chat message?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Sau khi lưu tin bền vững",
+            "en": "After it has stored the message durably"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Ngay khi nhận tin",
+            "en": "As soon as the message arrives"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Sau khi người nhận đọc",
+            "en": "After the recipient has read it"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Sau khi gửi thông báo đẩy",
+            "en": "After the push notification has gone out"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Tin mới nhận có thể mất khi máy chủ dừng. Ghi bền vững trước khi xác nhận cho phép chuyển tiếp sau khi phục hồi, kể cả khi người nhận đang ngoại tuyến. Xem bài Thiết kế hệ thống trò chuyện, bước 6.",
+        "en": "Store first, then deliver. A message that exists only in memory is gone if a server crashes mid-delivery. Live delivery is an optimisation on top of “store, then sync”. See Design a Chat System, step 6."
+      },
+      "objectiveIds": [
+        "chat"
+      ]
+    },
+    {
+      "id": "ordering",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Nên dùng gì để các thiết bị hiển thị cùng thứ tự tin nhắn trong một cuộc trò chuyện?",
+        "en": "What should decide the order of messages in a conversation?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Giờ trên điện thoại người gửi",
+            "en": "The timestamp from the sender’s phone"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Thứ tự các cổng kết nối chuyển tiếp",
+            "en": "The order in which gateways forward them"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Số thứ tự máy chủ cấp khi lưu từng tin trong cuộc trò chuyện",
+            "en": "A sequence number the server assigns when it stores each message"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Đồng hồ người nhận",
+            "en": "The recipient’s clock"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Đồng hồ thiết bị có thể lệch và gói tin có thể đến khác thứ tự. Số thứ tự chung còn giúp thiết bị nhận ra khoảng trống để tải bù. Xem bài Thiết kế hệ thống trò chuyện, bước 6.",
+        "en": "Phones’ clocks disagree. Order is decided once, by the server, as it stores the message. The same number is the cursor a device uses to sync: “I have conversation 88 up to #41”. See Design a Chat System, step 6."
+      },
+      "objectiveIds": [
+        "chat"
+      ]
+    },
+    {
+      "id": "reconnect",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Một cổng giữ 200.000 kết nối gặp sự cố. Tin nhắn đã được lưu trước khi chuyển. Cần chuẩn bị cho rủi ro tải nào?",
+        "en": "A gateway with 200,000 connections crashes. Messages were stored before delivery. Which load spike must the survivors handle?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Mất toàn bộ tin nhắn",
+            "en": "Lost messages"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Hàng loạt thiết bị cùng kết nối lại vào các cổng còn hoạt động",
+            "en": "A reconnect storm on the surviving gateways"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Tin đến sai thứ tự",
+            "en": "Messages delivered out of order"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Tài khoản bị nhân đôi",
+            "en": "Duplicate accounts"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Dữ liệu còn nguyên nhưng các kết nối đã mất. Tăng dần thời gian chờ và thêm độ trễ ngẫu nhiên giúp trải các lần thử lại ra theo thời gian. Xem bài Thiết kế hệ thống trò chuyện, bước 11.",
+        "en": "Clients lose their connections together. Exponential backoff with jitter spreads reconnections over time, and each device resumes from its last known sequence number. See Design a Chat System, step 11."
+      },
+      "objectiveIds": [
+        "chat"
+      ]
+    }
+  ]
+}

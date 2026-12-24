@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "passkeys",
+  "questions": [
+    {
+      "id": "register",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Sau đăng ký, ngân hàng dùng gì để kiểm tra chữ ký?",
+        "en": "What does the bank use to verify signatures after enrollment?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Khóa công khai",
+            "en": "Public key"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Mẫu vân tay",
+            "en": "Fingerprint template"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Mã mở máy",
+            "en": "Device PIN"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Khóa công khai tương ứng cho phép kiểm tra chữ ký.",
+        "en": "The matching public key verifies signatures."
+      }
+    },
+    {
+      "id": "challenge",
+      "type": "single-choice",
+      "objectiveIds": [
+        "defense"
+      ],
+      "prompt": {
+        "vi": "Vì sao phản hồi cũ không đủ cho lượt mới?",
+        "en": "Why is an old response insufficient for a new attempt?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Máy đổi màu",
+            "en": "The screen changes color"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Thử thách đã đổi",
+            "en": "The challenge changed"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Phải đổi vân tay",
+            "en": "A new fingerprint is required"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Chữ ký cũ gắn với thử thách trước.",
+        "en": "The old signature binds the previous challenge."
+      }
+    },
+    {
+      "id": "records",
+      "type": "single-choice",
+      "objectiveIds": [
+        "defense"
+      ],
+      "prompt": {
+        "vi": "Trước khi bỏ máy duy nhất giữ khóa, nên làm gì?",
+        "en": "Before retiring the only device holding a key, what should you do?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Chép khóa công khai",
+            "en": "Copy the public key"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Lưu ảnh hộp thoại",
+            "en": "Save a screenshot"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Thử cách đăng nhập dự phòng",
+            "en": "Test backup access"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Khóa gắn thiết bị có thể mất theo máy nên cần một đường vào khác đã xác minh.",
+        "en": "Device-bound credentials can be lost with the device, so verify another way in."
+      }
+    }
+  ]
+}

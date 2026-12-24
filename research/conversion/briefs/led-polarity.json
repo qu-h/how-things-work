@@ -1,0 +1,113 @@
+{
+  "lessonId": "led-polarity",
+  "courseId": "electronics",
+  "moduleId": "leds-diodes",
+  "order": 1,
+  "kind": "lesson",
+  "action": "new",
+  "family": "circuit",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "electronics-101-six.vercel.app",
+      "sourceId": "led-polarity",
+      "url": "https://electronics-101-six.vercel.app/led-polarity"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://electronics-101-six.vercel.app/led-polarity",
+      "sourceUrl": "https://electronics-101-six.vercel.app/",
+      "routeRevalidated": true,
+      "sourceFile": "original/assets/index-D5regKeS.js",
+      "data": {
+        "id": "led-polarity",
+        "title": "One way only",
+        "cardTitle": "1. One way<br />only",
+        "thumb": "led",
+        "heading": "One way only",
+        "lede": "An LED is a diode: it lets current through in one direction only. The long leg (the anode) goes towards +, the short leg (the cathode, by the flat edge of the rim) towards −. Turn it round and it blocks the current, and stays dark.",
+        "features": [
+          [
+            "led",
+            "Long leg to +, short leg to −"
+          ],
+          [
+            "flow",
+            "Backwards, no current flows at all"
+          ],
+          [
+            "bulb",
+            "Click the LED to turn it round"
+          ]
+        ],
+        "params": [
+          {
+            "key": "flip",
+            "part": "led-red",
+            "label": "Which way round",
+            "type": "choice",
+            "value": "forward",
+            "options": [
+              {
+                "value": "forward",
+                "label": "Long leg to +",
+                "note": "Current flows from the long leg (anode) to the short one (cathode): it lights."
+              },
+              {
+                "value": "reverse",
+                "label": "Long leg to −",
+                "note": "Backwards: the LED blocks the current and nothing flows."
+              }
+            ]
+          }
+        ],
+        "callouts": [
+          {
+            "anchor": "part:battery",
+            "icon": "battery",
+            "title": "Power Supply",
+            "body": "+ goes through the resistor<br />to the LED’s long leg.",
+            "x": -505,
+            "y": -372,
+            "w": 270,
+            "side": "bottom",
+            "at": 90,
+            "leg": 40,
+            "ring": true
+          },
+          {
+            "anchor": "part:led-red",
+            "icon": "led",
+            "title": "LED",
+            "body": "Click it to turn it<br />the other way round.",
+            "x": -160,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 150,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:r1",
+            "icon": "resistor",
+            "wide": true,
+            "title": "220 Ω",
+            "body": "Keeps the current<br />in check.",
+            "x": 210,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 50,
+            "leg": 30,
+            "ring": true
+          }
+        ]
+      },
+      "omittedExpressions": 4
+    }
+  ]
+}

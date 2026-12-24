@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "key-exchange",
+  "questions": [
+    {
+      "id": "compute",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Bob tính 4³ mod 23 được bao nhiêu?",
+        "en": "What does Bob get for 4³ mod 23?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "18",
+            "en": "18"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "10",
+            "en": "10"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "4",
+            "en": "4"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "64 = 2 × 23 + 18 nên phần dư là 18.",
+        "en": "64 = 2 × 23 + 18 so the remainder is 18."
+      }
+    },
+    {
+      "id": "compare",
+      "type": "single-choice",
+      "objectiveIds": [
+        "protection"
+      ],
+      "prompt": {
+        "vi": "Điều gì ràng buộc phiên với Bob?",
+        "en": "What binds the session to Bob?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Màu chung",
+            "en": "Shared color"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Chữ ký bản ghi và chứng thư đã kiểm tra",
+            "en": "Transcript signature and validated certificate"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Số 23",
+            "en": "The number 23"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Chữ ký gắn bản ghi với khóa được chứng thư xác nhận cho đúng máy chủ.",
+        "en": "The signature binds the transcript to the key certified for the expected host."
+      }
+    },
+    {
+      "id": "protect",
+      "type": "single-choice",
+      "objectiveIds": [
+        "protection"
+      ],
+      "prompt": {
+        "vi": "Điều gì giúp bảo vệ phiên cũ khi lộ khóa ký?",
+        "en": "What helps protect past sessions if the signing key leaks?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Lưu số mũ",
+            "en": "Saving exponents"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Dùng lại khóa phiên",
+            "en": "Reusing traffic keys"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Dùng bí mật tạm mới rồi xóa",
+            "en": "Using and erasing fresh ephemeral secrets"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Khóa ký riêng lẻ không tái tạo bí mật tạm đã xóa.",
+        "en": "The signing key alone cannot recreate erased ephemeral secrets."
+      }
+    }
+  ]
+}

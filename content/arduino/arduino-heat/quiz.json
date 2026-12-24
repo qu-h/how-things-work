@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "arduino-heat",
+  "questions": [
+    {
+      "id": "offset",
+      "type": "single-choice",
+      "objectiveIds": [
+        "sample"
+      ],
+      "prompt": {
+        "vi": "TMP36 cho 0,80 V. Nhiệt độ lý tưởng là bao nhiêu?",
+        "en": "The TMP36 outputs 0.80 V. What is the ideal temperature?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "80 °C",
+            "en": "80 °C"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "30 °C",
+            "en": "30 °C"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "8 °C",
+            "en": "8 °C"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Trừ 0,5 V rồi nhân 100 được 30 °C.",
+        "en": "Subtract 0.5 V and multiply by 100 to get 30 °C."
+      }
+    },
+    {
+      "id": "limit",
+      "type": "single-choice",
+      "objectiveIds": [
+        "compare"
+      ],
+      "prompt": {
+        "vi": "Nếu số đo đúng bằng ngưỡng, chế độ bật tắt chọn giá trị nào?",
+        "en": "If the reading equals the threshold, which drive does on/off mode choose?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "0",
+            "en": "0"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "128",
+            "en": "128"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "255",
+            "en": "255"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Quạt chỉ bật khi số đo cao hơn ngưỡng.",
+        "en": "The fan turns on only above the threshold."
+      }
+    },
+    {
+      "id": "ramp",
+      "type": "single-choice",
+      "objectiveIds": [
+        "compare"
+      ],
+      "prompt": {
+        "vi": "Vượt đúng 4 °C ở chế độ tăng dần cho mức nào?",
+        "en": "What drive does ramp mode give at exactly 4 °C above the limit?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "4",
+            "en": "4"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "32",
+            "en": "32"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "128",
+            "en": "128"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Bốn lần 32 bằng 128, chưa chạm giới hạn 255.",
+        "en": "Four times 32 is 128, below the cap of 255."
+      }
+    }
+  ]
+}

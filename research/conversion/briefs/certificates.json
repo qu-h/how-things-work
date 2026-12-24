@@ -1,0 +1,382 @@
+{
+  "lessonId": "certificates",
+  "courseId": "security",
+  "moduleId": "https-web",
+  "order": 2,
+  "kind": "lesson",
+  "action": "new",
+  "family": "scene",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "well-kept-secrets.vercel.app",
+      "sourceId": "certificates",
+      "url": "https://well-kept-secrets.vercel.app/#/certificates/1"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "certificates",
+        "title": "Certificates & Authorities",
+        "summary": "How your browser knows a public key really belongs to your bank.",
+        "minutes": 12,
+        "level": "intermediate",
+        "metrics": [
+          "authentic",
+          "signedBy",
+          "certLifetime"
+        ],
+        "legend": [
+          "key",
+          "cert"
+        ],
+        "goals": [
+          {
+            "text": "Why a public key needs a name attached",
+            "step": 1
+          },
+          {
+            "text": "What a certificate says, and who signs it",
+            "step": 2
+          },
+          {
+            "text": "The chain from your browser’s roots to a site",
+            "step": 4
+          },
+          {
+            "text": "DigiNotar, and how fake certificates get caught",
+            "step": 7
+          },
+          {
+            "text": "What the padlock proves, and what it doesn’t",
+            "step": 8
+          }
+        ],
+        "steps": [
+          {
+            "short": "A key",
+            "chapter": "setup",
+            "title": "The bank sends its public key",
+            "body": [
+              "Alice opens her bank’s website. To agree a key and seal the connection, her browser needs the bank’s public key, so the bank sends it.",
+              "A public key is just a long number. Nothing in it says “bank.example”. The last lesson ended on exactly this question: which key is really the bank’s?"
+            ],
+            "metrics": {
+              "authentic": "no",
+              "signedBy": "—",
+              "certLifetime": "—"
+            },
+            "scene": {
+              "flows": [
+                {
+                  "route": [
+                    "am",
+                    "mb"
+                  ],
+                  "kind": "letter",
+                  "caption": "hello",
+                  "rate": 0.5
+                },
+                null
+              ]
+            }
+          },
+          {
+            "short": "Mallory’s key",
+            "chapter": "problem",
+            "title": "Mallory sends her key instead",
+            "body": [
+              "Mallory runs the café’s Wi-Fi, or a hotspot with the same name. When the bank’s key comes past, she swaps in her own.",
+              "Alice’s browser seals everything to Mallory’s key. Mallory opens it, reads it, and seals it again to the real bank. Both sides see a working connection and neither notices. This is a <b>man-in-the-middle</b> attack."
+            ],
+            "changes": [
+              "~ Mallory swaps the key"
+            ],
+            "metrics": {
+              "authentic": "no",
+              "signedBy": "nobody"
+            },
+            "scene": {
+              "flows": [
+                {
+                  "route": [
+                    "am",
+                    "mb"
+                  ],
+                  "kind": "letter",
+                  "caption": "hello",
+                  "rate": 0.5
+                },
+                {
+                  "route": [
+                    "bm"
+                  ],
+                  "kind": "key",
+                  "caption": "bank’s key",
+                  "rate": 0.5
+                },
+                {
+                  "route": [
+                    "ma"
+                  ],
+                  "kind": "key",
+                  "caption": "Mallory’s key",
+                  "rate": 0.5
+                }
+              ]
+            }
+          },
+          {
+            "short": "Certificate",
+            "chapter": "technique",
+            "title": "A certificate: a name, a key, a signature",
+            "body": [
+              "So the bank sends a <b>certificate</b>: a short file that says “the public key of bank.example is this number, valid until this date”, signed by a <b>certificate authority</b> (CA).",
+              "Alice’s browser already holds the CA’s public key, so it can check the signature, as in the signatures lesson. If Mallory changes the key, the signature fails. To make her own certificate for bank.example she would need the CA’s private key."
+            ],
+            "changes": [
+              "+ a certificate authority",
+              "+ the bank’s certificate"
+            ],
+            "metrics": {
+              "authentic": "yes",
+              "signedBy": "a trusted CA",
+              "certLifetime": "200 days"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "am",
+                    "mb"
+                  ],
+                  "kind": "letter",
+                  "caption": "hello",
+                  "rate": 0.5
+                },
+                null
+              ]
+            }
+          },
+          {
+            "short": "Proving it",
+            "chapter": "technique",
+            "title": "How the CA checks the name",
+            "body": [
+              "Before signing, the CA has to be sure the bank controls bank.example. It sends a random token and asks for it to appear in a place only the site’s owner can change: a file on the website, or a record in the domain’s DNS.",
+              "Since 2019 this has a standard, <b>ACME</b> (RFC 8555). Software on the web server asks, proves and renews on its own, which is how Let’s Encrypt hands out free certificates without a person in the loop."
+            ],
+            "changes": [
+              "+ a domain check before signing"
+            ],
+            "metrics": {
+              "authentic": "yes"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "The chain",
+            "chapter": "technique",
+            "title": "Roots, intermediates and the chain",
+            "body": [
+              "Your browser or operating system ships with a <b>root store</b>: roughly 100 root certificates trusted for websites, from CAs that passed audits. Root private keys stay offline in vaults and are used only to sign <b>intermediate</b> certificates.",
+              "Intermediates sign the certificates of sites. Alice’s browser follows the chain: bank.example is signed by the intermediate, which is signed by a root it already trusts."
+            ],
+            "changes": [
+              "+ a chain of three signatures"
+            ],
+            "metrics": {
+              "authentic": "yes",
+              "signedBy": "a trusted CA"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Any CA",
+            "chapter": "problem",
+            "title": "Any CA can sign any name",
+            "body": [
+              "Here is the weak spot. A browser trusts every root in its store equally, and any of them can sign a certificate for any name. Alice’s bank may use one CA, but a certificate for bank.example from a different trusted CA passes just as well.",
+              "So the whole system is only as strong as the weakest CA among about 100. Mallory doesn’t need to beat the bank’s CA, only to fool or break into one of them."
+            ],
+            "changes": [
+              "~ a second, weaker CA"
+            ],
+            "metrics": {
+              "authentic": "yes"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "DigiNotar",
+            "chapter": "problem",
+            "title": "DigiNotar, 2011",
+            "body": [
+              "In the summer of 2011 an attacker broke into DigiNotar, a Dutch certificate authority, and had its systems sign hundreds of fake certificates. One, made on 10 July, was for every Google address.",
+              "It was used to sit between Gmail and about 300,000 internet addresses, almost all in Iran, reading people’s mail. Chrome caught it in late August: it had Google’s real keys built in and refused the fake one, and a user posted the warning online."
+            ],
+            "changes": [
+              "~ a CA is hacked"
+            ],
+            "metrics": {
+              "authentic": "no",
+              "signedBy": "DigiNotar (hacked)"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "am",
+                    "mb"
+                  ],
+                  "kind": "letter",
+                  "caption": "hello",
+                  "rate": 0.5
+                },
+                {
+                  "route": [
+                    "ma"
+                  ],
+                  "kind": "cert",
+                  "caption": "fake certificate",
+                  "rate": 0.5
+                }
+              ]
+            }
+          },
+          {
+            "short": "Distrust",
+            "chapter": "solution",
+            "title": "Caught in public: distrust and transparency",
+            "body": [
+              "Browsers began removing DigiNotar’s roots within days, and the company went bankrupt in September 2011. Browser makers now act as judges: a CA that breaks the rules gets dropped, as Symantec, once among the largest, was by 2018.",
+              "Today every certificate must also be written into public, append-only <b>Certificate Transparency</b> logs before browsers accept it. Anyone can watch them, so the bank learns within hours if a certificate for its name appears that it never asked for."
+            ],
+            "changes": [
+              "+ public Certificate Transparency logs",
+              "~ DigiNotar removed"
+            ],
+            "metrics": {
+              "authentic": "yes",
+              "signedBy": "a trusted CA"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Padlock",
+            "chapter": "insight",
+            "title": "What the padlock proves",
+            "body": [
+              "The padlock proves one thing: the browser is sealed to whoever controls that exact name. It says nothing about who they are or whether they are honest.",
+              "Mallory can register bank-verify.example and get a free certificate for it in a minute. By 2021 the Anti-Phishing Working Group found 82% of phishing sites used HTTPS, so “look for the padlock” is no longer useful advice. Check the name instead, or let a password manager or passkey do it."
+            ],
+            "changes": [
+              "~ Mallory gets her own name"
+            ],
+            "metrics": {
+              "authentic": "only the name",
+              "signedBy": "a trusted CA"
+            },
+            "scene": {
+              "entities": {},
+              "flows": [
+                {
+                  "route": [
+                    "am",
+                    "mb"
+                  ],
+                  "kind": "letter",
+                  "caption": "hello",
+                  "rate": 0.5
+                },
+                {
+                  "route": [
+                    "ma"
+                  ],
+                  "kind": "cert",
+                  "caption": "her certificate",
+                  "rate": 0.5
+                }
+              ]
+            }
+          },
+          {
+            "short": "Shorter lives",
+            "chapter": "solution",
+            "title": "Shorter lives",
+            "body": [
+              "Revoking a single certificate works badly: browsers often can’t check revocation lists in time. A certificate that simply expires is a check that always works.",
+              "So in 2025 CAs and browsers voted to shrink the maximum lifetime: 200 days from March 2026, 100 days from March 2027, and 47 days from March 2029. A stolen or wrong certificate dies sooner, and nobody can renew by hand any more, so everyone automates."
+            ],
+            "changes": [
+              "~ lifetimes shrink to 47 days"
+            ],
+            "metrics": {
+              "authentic": "yes",
+              "certLifetime": "47 days by 2029"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Recap",
+            "chapter": "recap",
+            "title": "Recap",
+            "body": [
+              "A certificate binds a name to a public key under a CA’s signature, and the browser checks the chain up to a root it ships with. Any trusted CA can sign any name, so hacked or careless CAs get removed, every certificate is logged in public, and lifetimes keep shrinking.",
+              "The scorecard: a quantum computer that can forge a CA’s signature could make certificates for any site, so CA keys must move to post-quantum signatures. Look-alike names still fool people, because the padlock proves the name, not the honesty."
+            ],
+            "metrics": {
+              "authentic": "yes",
+              "signedBy": "a trusted CA"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          }
+        ]
+      },
+      "omittedExpressions": 48
+    }
+  ]
+}

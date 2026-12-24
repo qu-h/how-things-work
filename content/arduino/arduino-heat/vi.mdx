@@ -1,0 +1,33 @@
+## Mục tiêu học tập
+
+Đổi điện áp TMP36 thành nhiệt độ. So sánh điều khiển bật tắt với tăng dần công suất quạt.
+
+## Kiến thức cần có
+
+Ôn lại cách chạy và tạm dừng bài LED nhấp nháy. Chỉ dùng nguồn USB 5 V và ngắt nguồn trước khi đổi dây.
+
+## Lý thuyết
+
+TMP36 cho 0,5 V ở 0 °C và tăng 0,01 V mỗi độ. Cứ 200 ms, Uno đọc mã từ bộ chuyển đổi tương tự sang số (ADC) tại A0. Sketch ước tính điện áp bằng mã nhân 5 rồi chia 1023. Trừ 0,5 V và nhân 100 để ra °C. Khi quạt làm mát cảm biến, lần đo sau thay đổi. Đó là phản hồi âm.
+
+## Từng bước thực hành
+
+1. Tìm A0 nhận tín hiệu TMP36. D6 điều khiển transistor TIP120 qua điện trở 1 kΩ. Không cấp dòng động cơ trực tiếp từ D6.
+2. Đặt lại và xem mẫu đầu. Tại 25 °C, điện áp 0,750 V cho mã 153 và kết quả khoảng 24,78 °C.
+3. Bật máy sấy ở 14 cm, chọn ngưỡng 30 °C và chạy. Khi số đo vượt ngưỡng, chế độ bật tắt đưa D6 lên 255. Thử lại với chế độ tăng dần.
+
+## Thí nghiệm
+
+Tắt máy sấy, đặt lại và hạ ngưỡng xuống 24 °C. So sánh 255 với 24 ở hai chế độ. Sau đó đưa máy sấy đang bật đến 5 cm và quan sát quạt đạt mức tối đa.
+
+## Ngộ nhận thường gặp
+
+Quạt bật không bảo đảm nhiệt độ bằng ngưỡng. Nếu nhiệt vào lớn hơn nhiệt thoát, cảm biến vẫn nóng lên.
+
+## Thuật ngữ
+
+Điều chế độ rộng xung (PWM) thay đổi tỷ lệ thời gian bật. Chế độ tăng dần nhân phần vượt ngưỡng với 32, bỏ phần lẻ rồi giới hạn trong khoảng 0–255.
+
+## Giới hạn mô hình
+
+Môi trường và cảm biến bắt đầu ở 25 °C. Mỗi bước 50 ms dùng tốc độ làm nóng 50/d °C/s khi bật máy sấy ở d cm. Tốc độ làm mát bằng chênh lệch so với môi trường nhân (0,15 + PWM/255) mỗi giây. Đây là giả định minh họa, bỏ qua quán tính quạt và sai số linh kiện. Đổi tham số sẽ tính lại từ đầu.

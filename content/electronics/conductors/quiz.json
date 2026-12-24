@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "conductors",
+  "questions": [
+    {
+      "id": "clip",
+      "type": "single-choice",
+      "objectiveIds": [
+        "classify"
+      ],
+      "prompt": {
+        "vi": "Thay đồng bằng kẹp giấy thép thì đèn thế nào?",
+        "en": "What happens when a steel clip replaces copper?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Tắt",
+            "en": "Goes out"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Gần như sáng như cũ",
+            "en": "Almost as bright"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Sáng gấp đôi",
+            "en": "Twice as bright"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Cả hai mẫu đều dẫn điện tốt. Điện trở của mỗi mẫu rất nhỏ so với 10 Ω của đèn.",
+        "en": "Both samples conduct well. Each resistance is tiny compared with the 10 Ω lamp."
+      }
+    },
+    {
+      "id": "carbon",
+      "type": "single-choice",
+      "objectiveIds": [
+        "compare"
+      ],
+      "prompt": {
+        "vi": "Mẫu than chì 5 Ω nối tiếp đèn 10 Ω với pin 3 V. Dòng điện là bao nhiêu?",
+        "en": "A 5 Ω graphite sample is in series with a 10 Ω lamp at 3 V. What current flows?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "200 mA",
+            "en": "200 mA"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "300 mA",
+            "en": "300 mA"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "600 mA",
+            "en": "600 mA"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Tổng điện trở là 15 Ω. Chia 3 V cho 15 Ω được 0,2 A, nên đèn sáng yếu hơn khi dùng đồng.",
+        "en": "The total is 15 Ω. Dividing 3 V by 15 Ω gives 0.2 A, so the lamp is dimmer than with copper."
+      }
+    },
+    {
+      "id": "dark",
+      "type": "single-choice",
+      "objectiveIds": [
+        "classify"
+      ],
+      "prompt": {
+        "vi": "Đèn tắt với cả gỗ khô và cao su. Bạn kết luận được gì?",
+        "en": "The lamp stays dark with both dry wood and rubber. What can you infer?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Điện trở hai mẫu bằng nhau",
+            "en": "Their resistances are equal"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Pin hết điện",
+            "en": "The battery is flat"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Dòng điện qua mỗi mẫu quá nhỏ để đèn sáng",
+            "en": "Neither passes enough current to light the lamp"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Gỗ khô cho khoảng 30 pA, cao su chỉ khoảng 0,03 pA. Đèn không cho thấy sự khác biệt nhỏ này.",
+        "en": "Dry wood passes about 30 pA and rubber about 0.03 pA. The lamp cannot show this small difference."
+      }
+    }
+  ]
+}

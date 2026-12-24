@@ -1,0 +1,299 @@
+{
+  "lessonId": "harvest-now",
+  "courseId": "security",
+  "moduleId": "quantum",
+  "order": 8,
+  "kind": "lesson",
+  "action": "new",
+  "family": "scene",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "well-kept-secrets.vercel.app",
+      "sourceId": "harvest-now",
+      "url": "https://well-kept-secrets.vercel.app/#/harvest-now/1"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "harvest-now",
+        "title": "Harvest Now, Decrypt Later",
+        "summary": "Why traffic encrypted today is at risk from a computer that doesn’t exist yet, and why key exchange has to change first.",
+        "minutes": 12,
+        "level": "beginner",
+        "metrics": [
+          "eveReads",
+          "year",
+          "shelfLife"
+        ],
+        "legend": [
+          "sealed",
+          "pq",
+          "letter",
+          "qubit"
+        ],
+        "goals": [
+          {
+            "text": "How recorded traffic can be opened years later",
+            "step": 2
+          },
+          {
+            "text": "Mosca’s rule: who is already late",
+            "step": 6
+          },
+          {
+            "text": "The fix that is already rolling out",
+            "step": 7
+          },
+          {
+            "text": "Why signatures run on a later clock",
+            "step": 9
+          }
+        ],
+        "steps": [
+          {
+            "short": "Recorded",
+            "chapter": "setup",
+            "title": "Eve can’t read it, so she keeps it",
+            "body": [
+              "Alice sends her medical records to her clinic over HTTPS. The connection is encrypted with a key agreed by elliptic-curve key exchange (module 03), so Eve, listening on the line, sees only scrambled bytes.",
+              "Eve can’t read them today. But nothing stops her copying every encrypted byte and putting it in storage, labelled and dated, to wait."
+            ],
+            "metrics": {
+              "eveReads": "no",
+              "year": 2026,
+              "shelfLife": "a lifetime"
+            },
+            "scene": {
+              "entities": {},
+              "links": {}
+            }
+          },
+          {
+            "short": "Decrypt later",
+            "chapter": "problem",
+            "title": "The attack starts now and finishes later",
+            "body": [
+              "Years later a big enough quantum computer exists. Eve feeds it her archive, Shor’s algorithm breaks each recorded key exchange, and every message from 2026 opens.",
+              "Alice’s records are still sensitive: diagnoses don’t expire. The encryption did its job on the day and failed years afterwards, and nobody noticed the theft when it happened."
+            ],
+            "changes": [
+              "~ years later: the archive opens"
+            ],
+            "metrics": {
+              "eveReads": "yes, later",
+              "year": "203?",
+              "shelfLife": "a lifetime"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Why it works",
+            "chapter": "insight",
+            "title": "Everything needed is in the recording",
+            "body": [
+              "The handshake travels in the open: both sides’ public keys are right there in Eve’s copy (module 04). Shor’s algorithm turns a public key back into its private key (lesson 3), and from that Eve recomputes the session key.",
+              "AES itself is not broken; Grover barely dents it (lesson 4). The weak link is the key exchange that produced the AES key. Break that once and the whole session decrypts."
+            ],
+            "metrics": {
+              "eveReads": "yes, later",
+              "year": "203?",
+              "shelfLife": "a lifetime"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Cheap storage",
+            "chapter": "insight",
+            "title": "Recording is cheap",
+            "body": [
+              "Storage costs little. In 2022 the cloud firm Backblaze was buying hard drives at about $14 a terabyte; prices rose in 2025 and 2026, but a terabyte still costs tens of dollars, trivial for an intelligence agency.",
+              "Keeping data for decades is not free, so the UK’s National Cyber Security Centre expects attackers to harvest only high-value traffic. That points at governments, defence, health and big companies, not holiday photos."
+            ],
+            "metrics": {
+              "eveReads": "yes, later",
+              "year": 2026,
+              "shelfLife": "a lifetime"
+            },
+            "scene": {
+              "entities": {},
+              "links": {}
+            }
+          },
+          {
+            "short": "Official",
+            "chapter": "problem",
+            "title": "Governments say it is happening",
+            "body": [
+              "This is not a fringe worry. In 2023 the US agencies CISA, NSA and NIST warned that attackers “could be targeting data today” in a “harvest now, decrypt later” operation. The UK’s NCSC and the EU’s 2025 post-quantum roadmap say the same.",
+              "On 2 December 2026 the NSA went further: “Adversaries are already collecting encrypted information to decrypt once the capabilities become available.”"
+            ],
+            "metrics": {
+              "eveReads": "yes, later",
+              "year": 2026,
+              "shelfLife": "a lifetime"
+            },
+            "scene": {
+              "entities": {},
+              "links": {}
+            }
+          },
+          {
+            "short": "What’s at risk",
+            "chapter": "insight",
+            "title": "Secrets with a long shelf life",
+            "body": [
+              "What matters is how long a secret must stay secret. Government and military secrets, medical records and trade secrets such as product designs or drug research stay valuable for decades.",
+              "A one-time login code or yesterday’s football score is worthless by the time any quantum computer exists. Harvesting only hurts when the secret outlives the wait."
+            ],
+            "metrics": {
+              "eveReads": "depends",
+              "year": 2026,
+              "shelfLife": "days to decades"
+            },
+            "scene": {
+              "entities": {},
+              "links": {}
+            }
+          },
+          {
+            "short": "Mosca’s rule",
+            "chapter": "technique",
+            "title": "If x + y > z, you are already late",
+            "body": [
+              "The cryptographer Michele Mosca put it in one line. Let x be how many years your data must stay secret, y how many years it takes you to switch to quantum-safe encryption, and z the years until a quantum computer can break today’s.",
+              "If x + y > z, data you send today will still matter when it can be read. Say x = 10 and y = 5: if the machine comes in 12 years, 15 > 12 and you are already three years late."
+            ],
+            "changes": [
+              "+ x + y > z: worry"
+            ],
+            "metrics": {
+              "eveReads": "yes, later",
+              "year": 2026,
+              "shelfLife": "x = 10 years"
+            },
+            "scene": {
+              "entities": {},
+              "links": {}
+            }
+          },
+          {
+            "short": "Hybrid fix",
+            "chapter": "solution",
+            "title": "Lock it twice: hybrid key exchange",
+            "body": [
+              "The fix is to agree keys in a way Shor can’t break. Browsers now combine classic X25519 with ML-KEM-768, a lattice-based method NIST standardised in August 2024 (FIPS 203). The pair is called X25519MLKEM768.",
+              "The session key mixes both, so Eve must break both. If ML-KEM turned out flawed, X25519 still protects today; when the quantum computer comes, ML-KEM still holds. Her archive of these sessions stays sealed."
+            ],
+            "changes": [
+              "~ key exchange: X25519 + ML-KEM"
+            ],
+            "metrics": {
+              "eveReads": "no",
+              "year": 2026,
+              "shelfLife": "a lifetime"
+            },
+            "scene": {
+              "entities": {},
+              "links": {
+                "crack": {
+                  "style": "off",
+                  "fail": 1
+                }
+              }
+            }
+          },
+          {
+            "short": "Rollout",
+            "chapter": "solution",
+            "title": "Already on by default",
+            "body": [
+              "Chrome switched hybrid key exchange on by default in April 2024, Firefox later that year, and Apple’s systems in September 2025. Cloudflare reported about 70% of browser traffic to its network protected this way by September 2026, up from under 3% at the start of 2024.",
+              "The lag is on the other side: in early 2026 only about 10% of the origin servers behind Cloudflare supported it, and many internal systems, VPNs and devices haven’t started."
+            ],
+            "metrics": {
+              "eveReads": "no (if both sides upgrade)",
+              "year": 2026,
+              "shelfLife": "a lifetime"
+            },
+            "scene": {
+              "entities": {},
+              "links": {}
+            }
+          },
+          {
+            "short": "Signatures",
+            "chapter": "tradeoff",
+            "title": "Signatures run on a later clock",
+            "body": [
+              "Signatures are different: a forged signature only works once the quantum computer exists, so there is nothing to harvest. That is why key exchange moves first.",
+              "They can’t wait long, though. Keys built into hardware and root certificates last for years, and swapping them is slow. The UK’s NCSC says long-lived signing keys must be handled before any such machine exists."
+            ],
+            "metrics": {
+              "eveReads": "no",
+              "year": 2026,
+              "shelfLife": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {}
+            }
+          },
+          {
+            "short": "Deadlines",
+            "chapter": "insight",
+            "title": "The deadlines are set",
+            "body": [
+              "NIST’s final guidance, October 2026, deprecates RSA and elliptic-curve cryptography after 2030 and disallows them after 2035. A June 2026 US executive order gives the most sensitive federal systems until the end of 2030 for key exchange and 2031 for signatures.",
+              "The UK’s NCSC asks organisations to finish migrating by 2035, and the EU’s roadmap wants high-risk systems done by the end of 2030. For long-lived secrets, Mosca’s rule says the real deadline has already passed."
+            ],
+            "metrics": {
+              "eveReads": "no",
+              "year": 2030,
+              "shelfLife": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {}
+            }
+          },
+          {
+            "short": "Recap",
+            "chapter": "recap",
+            "title": "Recap: harvest now, decrypt later",
+            "body": [
+              "Eve can record encrypted traffic today and decrypt it once a quantum computer breaks the key exchange. Governments say it is already happening, and Mosca’s rule shows long-lived secrets are already late.",
+              "Hybrid key exchange, X25519 plus ML-KEM, stops it and is on by default in browsers. Servers lag, and signatures follow on a slightly later clock."
+            ],
+            "metrics": {
+              "eveReads": "no (if upgraded)",
+              "year": 2026,
+              "shelfLife": "a lifetime"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": []
+            }
+          }
+        ]
+      },
+      "omittedExpressions": 70
+    }
+  ]
+}

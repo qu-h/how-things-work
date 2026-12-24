@@ -4,8 +4,8 @@
   "id": "tls-handshake",
   "slug": "tls-handshake",
   "courseId": "security",
-  "moduleId": "fundamentals",
-  "order": 2,
+  "moduleId": "https-web",
+  "order": 3,
   "title": {
     "vi": "Bắt tay TLS 1.3",
     "en": "TLS 1.3 handshake"
@@ -75,6 +75,12 @@
       "title": "RFC 5246 — The Transport Layer Security (TLS) Protocol Version 1.2 (§7.3)",
       "url": "https://www.rfc-editor.org/rfc/rfc5246.html",
       "accessed": "2026-12-24"
+    },
+    {
+      "title": "Well-Kept Secrets — The TLS 1.3 Handshake",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)",
+      "url": "https://well-kept-secrets.vercel.app/#/tls-handshake/1"
     }
   ],
   "reviewStatus": "draft"

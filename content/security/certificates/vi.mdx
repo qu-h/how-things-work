@@ -1,0 +1,47 @@
+## Mục tiêu học tập
+
+- Giải thích vì sao cần gắn khóa công khai với tên miền.
+- Lần theo chuỗi chứng chỉ tới gốc tin cậy.
+- Phân biệt xác thực tên miền với đánh giá uy tín.
+
+## Kiến thức cần có
+
+Bạn cần biết khóa công khai dùng để kiểm tra chữ ký do khóa riêng tương ứng tạo ra.
+
+## Lý thuyết
+
+Khi Alice gõ bank.example, trình duyệt đã có một tên để đối chiếu. Máy chủ gửi chứng chỉ chứa khóa công khai và danh sách tên được phép. Tên đã nhập phải khớp với một tên trong danh sách.
+
+Một chữ ký chỉ hữu ích khi biết có thể tin bên ký. Trình duyệt kiểm tra từng mắt xích tới một gốc mà trình duyệt hoặc hệ điều hành đã chọn tin cậy. Máy chủ không thể tự tạo niềm tin bằng cách gửi kèm một gốc lạ.
+
+## Từng bước thực hành
+
+1. Theo dõi khóa về trình duyệt. Tìm bằng chứng về tên miền còn thiếu.
+2. Đọc hai nhãn khóa và xác định điểm chúng khác nhau.
+3. Tìm bên ký và đọc thời hạn ví dụ. Dự đoán kết quả nếu khóa bị đổi.
+4. Lần theo lượt kiểm tra giữa CA và ngân hàng trước khi cấp.
+5. Lần ngược từ ngân hàng qua CA cấp phát đến gốc. Đếm số liên kết ký.
+6. So sánh bên ký với bước trước khi tên miền giữ nguyên.
+7. Quan sát chứng chỉ đến từ đâu và giải thích vì sao chữ ký thật vẫn có thể gây rủi ro.
+8. Trở về ngân hàng. Tìm nhánh giúp phát hiện một lần cấp ngoài dự kiến.
+9. Đọc kỹ hai tên miền rồi quyết định có nên đăng nhập không.
+10. So sánh với bước 3. Nếu quên gia hạn, điều gì xảy ra sau ngày hết hạn?
+11. Nêu lý do chỉ sao chép chứng chỉ công khai chưa đủ để chứng minh danh tính.
+
+## Thí nghiệm
+
+Dừng ở bước 5 và ghi tên đích. Sang bước 9, dự đoán chỉ số xác thực trước khi nhìn kết quả. Cả hai kết nối đều có thể qua kiểm tra tên. Chỉ kết nối đầu tới đúng địa chỉ ngân hàng Alice định mở.
+
+## Ngộ nhận thường gặp
+
+“Có trong nhật ký là đáng tin.” Nhật ký giúp người quản trị phát hiện việc cấp sai. Một mục nhật ký không tự thu hồi chứng chỉ và cũng không thẩm định hoạt động kinh doanh.
+
+## Thuật ngữ
+
+- CA là tổ chức ký và cấp chứng chỉ.
+- Gốc tin cậy là điểm bắt đầu mà bên kiểm tra đã chấp nhận.
+- Thu hồi là vô hiệu hóa chứng chỉ trước hạn.
+
+## Giới hạn mô hình
+
+Các mũi tên ký thể hiện quan hệ cấp phát. Trình duyệt không cần liên lạc trực tiếp với gốc mỗi lần truy cập. Hai thời hạn là ví dụ để so sánh. Cảnh DigiNotar tóm lược một sự kiện lịch sử riêng.

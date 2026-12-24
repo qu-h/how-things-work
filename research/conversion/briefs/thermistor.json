@@ -1,0 +1,108 @@
+{
+  "lessonId": "thermistor",
+  "courseId": "electronics",
+  "moduleId": "sensors",
+  "order": 3,
+  "kind": "lesson",
+  "action": "new",
+  "family": "circuit",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "electronics-101-six.vercel.app",
+      "sourceId": "thermistor",
+      "url": "https://electronics-101-six.vercel.app/thermistor"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://electronics-101-six.vercel.app/thermistor",
+      "sourceUrl": "https://electronics-101-six.vercel.app/",
+      "routeRevalidated": true,
+      "sourceFile": "original/assets/index-D5regKeS.js",
+      "data": {
+        "id": "thermistor",
+        "title": "Temperature sensor",
+        "cardTitle": "3. Temperature<br />sensor",
+        "thumb": "therm",
+        "heading": "Sensing temperature",
+        "lede": "A thermistor is a resistor that changes with temperature. This one (an NTC) has less resistance the warmer it gets. In a divider with a 10 kΩ resistor that becomes a voltage: hold your finger on it and watch the meter climb as it warms.",
+        "features": [
+          [
+            "button",
+            "Hold your finger on the thermistor"
+          ],
+          [
+            "meter",
+            "The meter reads the divider"
+          ],
+          [
+            "wave",
+            "Warmer, less resistance, more volts"
+          ]
+        ],
+        "params": [],
+        "live": true,
+        "chart": true,
+        "callouts": [
+          {
+            "anchor": "part:battery",
+            "icon": "battery",
+            "title": "Power Supply",
+            "body": "A steady 3 V.<br />Click it to switch on.",
+            "x": -505,
+            "y": -372,
+            "w": 250,
+            "side": "bottom",
+            "at": 90,
+            "leg": 40,
+            "ring": true
+          },
+          {
+            "anchor": "part:therm",
+            "icon": "button",
+            "title": "Thermistor",
+            "body": "Hold your finger<br />on it to warm it.",
+            "x": -160,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 150,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:meter",
+            "icon": "meter",
+            "title": "Voltmeter",
+            "body": "Reads the voltage<br />across the 10 kΩ.",
+            "x": 210,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 120,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:r1",
+            "icon": "resistor",
+            "wide": true,
+            "title": "10 kΩ",
+            "body": "The fixed half of<br />the divider.",
+            "x": -505,
+            "y": 0,
+            "w": 238,
+            "side": "right",
+            "at": 50,
+            "leg": 36,
+            "ring": true
+          }
+        ]
+      },
+      "omittedExpressions": 6
+    }
+  ]
+}

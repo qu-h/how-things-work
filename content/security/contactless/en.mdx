@@ -1,0 +1,42 @@
+## Learning objectives
+
+Distinguish a card number, a token and a transaction code. Explain the limits of short range and the role of phone verification.
+
+## Prerequisites
+
+A chip can generate a code for each purchase. PIN stands for personal identification number.
+
+## Theory
+
+Near-field communication (NFC) works across a few centimeters. A passive card draws power from the reader. A phone wallet can present a device-specific identifier in place of the original card number. That identifier can persist across purchases while the transaction code changes.
+
+## Step by step
+
+1. Find the device powering the card.
+2. Trace the code to its verifier.
+3. Predict whether the next tap is guaranteed to skip the PIN.
+4. Identify what the reader does not know about the holder.
+5. Compare the exchange range with step one.
+6. Look back from reader to card. Count the hops.
+7. Find the indicator that changes with timing checks.
+8. Identify the replacement device and its identifier.
+9. Compare the identifier with step two.
+10. Locate the face check.
+11. Name an action the holder can take after an alert.
+12. Match each protection to the data or person it protects.
+
+## Experiment
+
+Compare steps 2 and 9 at the same range. Record the identifier change. Then compare steps 5 and 7 to find a check for an extended path.
+
+## Common misconceptions
+
+A successful tap alone does not identify the cardholder. A token alone cannot verify who holds the phone either.
+
+## Glossary
+
+A token is a substitute identifier with restricted use. A relay forwards messages during a live exchange.
+
+## Model limitations
+
+The example uses one tokenized wallet and a card presenting its original number. PIN policies, transit modes and timing checks vary. Arrow speed does not represent actual latency.

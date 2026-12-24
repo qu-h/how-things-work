@@ -1,0 +1,238 @@
+{
+  "lessonId": "practice-spof",
+  "courseId": "system-design",
+  "moduleId": "practice-weak-points",
+  "order": 1,
+  "kind": "practice",
+  "practiceType": "spot",
+  "action": "new",
+  "family": "practice",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "designed-to-scale.vercel.app",
+      "sourceId": "spof",
+      "url": "https://designed-to-scale.vercel.app/#/practice/spof"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "spof",
+        "kind": "spot",
+        "title": "Find the single points of failure",
+        "blurb": "Tonight one machine in this system will fail. Which failures take the whole site down?",
+        "lesson": "redundancy",
+        "level": "beginner",
+        "minutes": 2,
+        "legend": [
+          "req",
+          "res",
+          "fail"
+        ],
+        "gauges": [
+          {
+            "key": "ok",
+            "label": "Requests answered",
+            "icon": "circleCheck"
+          },
+          {
+            "key": "servers",
+            "label": "App servers serving",
+            "icon": "server"
+          }
+        ],
+        "brief": [
+          "Tonight one machine in this system will fail. You don’t know which."
+        ],
+        "ask": "Click the parts whose failure would take the whole site down. There are two.",
+        "start": {
+          "scene": {
+            "entities": {},
+            "flows": [
+              {
+                "routes": [
+                  {
+                    "path": [
+                      "ul",
+                      "la",
+                      "ad"
+                    ]
+                  },
+                  {
+                    "path": [
+                      "ul",
+                      "lbb",
+                      "bd"
+                    ]
+                  }
+                ],
+                "rate": 2.8,
+                "bounce": true
+              }
+            ]
+          },
+          "values": {
+            "ok": [
+              "100%",
+              "good"
+            ],
+            "servers": [
+              "2 of 2",
+              "good"
+            ]
+          }
+        },
+        "targets": {
+          "lb": {
+            "name": "Load balancer",
+            "right": true,
+            "title": "A single point of failure",
+            "why": [
+              "Every request passes through this one box. With it gone, both app servers are perfectly healthy, and nobody can reach them.",
+              "The fix is a standby load balancer sharing a virtual IP with the active one. Cloud load balancers come redundant already."
+            ],
+            "scene": {
+              "entities": {},
+              "flows": [
+                {
+                  "route": [
+                    "ul"
+                  ],
+                  "rate": 2.8
+                }
+              ]
+            },
+            "values": {
+              "ok": [
+                "0%",
+                "bad"
+              ],
+              "servers": [
+                "0 of 2",
+                "bad"
+              ]
+            },
+            "see": "load-balancing/7"
+          },
+          "a": {
+            "name": "App server A",
+            "right": false,
+            "title": "The site survives this",
+            "why": [
+              "There are two of these. The load balancer’s health checks notice within seconds and send everything to server B, which runs hotter but copes.",
+              "Fine, as long as one server really can carry the whole load alone."
+            ],
+            "scene": {
+              "entities": {},
+              "flows": [
+                {
+                  "route": [
+                    "ul",
+                    "lbb",
+                    "bd"
+                  ],
+                  "rate": 2.8,
+                  "bounce": true
+                }
+              ]
+            },
+            "values": {
+              "ok": [
+                "100%",
+                "good"
+              ],
+              "servers": [
+                "1 of 2",
+                "warn"
+              ]
+            },
+            "see": "load-balancing/6"
+          },
+          "b": {
+            "name": "App server B",
+            "right": false,
+            "title": "The site survives this",
+            "why": [
+              "There are two of these. The load balancer’s health checks notice within seconds and send everything to server A, which runs hotter but copes.",
+              "Fine, as long as one server really can carry the whole load alone."
+            ],
+            "scene": {
+              "entities": {},
+              "flows": [
+                {
+                  "route": [
+                    "ul",
+                    "la",
+                    "ad"
+                  ],
+                  "rate": 2.8,
+                  "bounce": true
+                }
+              ]
+            },
+            "values": {
+              "ok": [
+                "100%",
+                "good"
+              ],
+              "servers": [
+                "1 of 2",
+                "warn"
+              ]
+            },
+            "see": "load-balancing/6"
+          },
+          "db": {
+            "name": "Database",
+            "right": true,
+            "title": "A single point of failure",
+            "why": [
+              "Both app servers depend on this one database. Without it nothing can be read or written: the site is up, and useless.",
+              "The fix is a second copy, kept up to date by replication and ready to take over."
+            ],
+            "scene": {
+              "entities": {},
+              "flows": [
+                {
+                  "routes": [
+                    {
+                      "path": [
+                        "ul",
+                        "la",
+                        "ad"
+                      ]
+                    },
+                    {
+                      "path": [
+                        "ul",
+                        "lbb",
+                        "bd"
+                      ]
+                    }
+                  ],
+                  "rate": 2.8
+                }
+              ]
+            },
+            "values": {
+              "ok": [
+                "0%",
+                "bad"
+              ],
+              "servers": [
+                "2 of 2",
+                "good"
+              ]
+            },
+            "see": "redundancy/3"
+          }
+        },
+        "takeaway": "Follow one request through the system and count the things there is only one of. Each is a single point of failure, however reliable it looks.",
+        "see": "redundancy/2"
+      }
+    }
+  ]
+}

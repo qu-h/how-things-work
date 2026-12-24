@@ -1,0 +1,37 @@
+## Learning objectives
+
+Trace a path through a three-terminal switch. Predict which light will be on after you let go or restore power.
+
+## Prerequisites
+
+You have seen a push button spring open on release. Each branch here contains a light-emitting diode (LED).
+
+## Theory
+
+Find the three dots in the diagram. The top dot represents the middle pin of the physical switch, called the common terminal. The slider joins it to one of the two outer pins. Both branches have a return wire to the battery, but only the selected branch forms a complete loop.
+
+The 220 Ω resistor sits before the split and limits current in either position. The simulated green LED has a higher forward voltage than the red one. That leaves less voltage across the resistor, so the green branch draws less current.
+
+## Step by step
+
+1. Select left and enable the 3 V supply. Trace the path from common through the red LED and back to the battery.
+2. Slide right and let go. Read both branch currents. Does the green light stay on?
+3. Turn power off and back on without touching the slider. Check which branch conducts again.
+
+## Experiment
+
+Turn off the supply with the slider on the right. Slide left while both meters read 0 mA. Predict the result before restoring power. Red lights up because the contact moved when you slid the switch.
+
+## Common misconceptions
+
+Sharing a return wire does not make both lights come on. Check the other end of each branch at the switch.
+
+## Glossary
+
+- The **common terminal** can connect to either output.
+- A **maintained switch** stays in position after release.
+- **Forward voltage** is the voltage drop across a conducting LED in its forward direction.
+
+## Model limitations
+
+The model shows only the two stable positions. It omits travel time and contact bounce. The glow identifies the conducting branch and does not measure actual brightness.

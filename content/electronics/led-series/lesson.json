@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "led-series",
+  "slug": "led-series",
+  "courseId": "electronics",
+  "moduleId": "leds-diodes",
+  "order": 7,
+  "title": {
+    "vi": "LED mắc nối tiếp",
+    "en": "LEDs in series"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 8,
+  "prerequisites": [
+    "closed-loop"
+  ],
+  "renderer": "2d",
+  "simulationId": "led-series",
+  "parameters": [
+    {
+      "id": "cells",
+      "label": {
+        "vi": "Số pin 1,5 V",
+        "en": "Number of 1.5 V cells"
+      },
+      "default": 2,
+      "type": "slider",
+      "min": 2,
+      "max": 3,
+      "step": 1
+    },
+    {
+      "id": "color2",
+      "label": {
+        "vi": "Màu LED thứ hai",
+        "en": "Second LED colour"
+      },
+      "default": "red",
+      "type": "select",
+      "options": [
+        {
+          "value": "red",
+          "label": {
+            "vi": "Đỏ",
+            "en": "Red"
+          }
+        },
+        {
+          "value": "orange",
+          "label": {
+            "vi": "Cam",
+            "en": "Orange"
+          }
+        },
+        {
+          "value": "yellow",
+          "label": {
+            "vi": "Vàng",
+            "en": "Yellow"
+          }
+        },
+        {
+          "value": "green",
+          "label": {
+            "vi": "Xanh lá",
+            "en": "Green"
+          }
+        },
+        {
+          "value": "blue",
+          "label": {
+            "vi": "Xanh lam",
+            "en": "Blue"
+          }
+        },
+        {
+          "value": "white",
+          "label": {
+            "vi": "Trắng",
+            "en": "White"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    "pair",
+    "supply",
+    "colour"
+  ],
+  "learningObjectives": [
+    {
+      "id": "current",
+      "text": {
+        "vi": "Dự đoán tác động của LED thứ hai lên dòng qua cả hai đèn.",
+        "en": "Predict how LED 2 affects current through both LEDs."
+      }
+    },
+    {
+      "id": "drops",
+      "text": {
+        "vi": "Tính điện áp trên điện trở từ các sụt áp của LED.",
+        "en": "Calculate the resistor voltage from the LED drops."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Electronics 101 — LEDs in series",
+      "url": "https://electronics-101-six.vercel.app/led-series",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "College Physics — Resistors in Series and Parallel",
+      "url": "https://pressbooks.bccampus.ca/collegephysics/chapter/resistors-in-series-and-parallel/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

@@ -1,0 +1,42 @@
+## Mục tiêu học tập
+
+Nhận ra khoảng trống trước khi kết nối HTTPS bắt đầu. Dự đoán yêu cầu đầu tiên khi trình duyệt có hoặc chưa có chính sách HSTS.
+
+## Kiến thức cần có
+
+Biết trình duyệt gửi yêu cầu đến máy chủ và nhận phản hồi. HTTPS dùng TLS để xác thực máy chủ và bảo vệ dữ liệu trên đường truyền.
+
+## Lý thuyết
+
+Hãy theo dõi lần đầu trình duyệt liên hệ với bank.example. Chuyển hướng là lời đề nghị của máy chủ sau khi nhận yêu cầu. Nếu yêu cầu đó đi qua HTTP, chỉ dẫn trả về cũng chưa được bảo vệ. Hiện tượng giữ người dùng trên HTTP thường được gọi là SSL stripping.
+
+HSTS là chính sách yêu cầu trình duyệt chỉ dùng HTTPS với tên miền thuộc phạm vi áp dụng. Trình duyệt học chính sách từ phản hồi HTTPS hợp lệ. Chẳng hạn, max-age bằng 31.536.000 giây tương ứng 365 ngày kể từ lần ghi nhận, nếu không được cập nhật.
+
+## Từng bước thực hành
+
+1. **Gõ tên ngân hàng** — Xem giao thức của yêu cầu rời máy trước tiên.
+2. **Chuyển hướng chưa được bảo vệ** — Tạm dừng trước lần kết nối thứ hai và xác định thông điệp dễ bị sửa.
+3. **Hai chặng khác nhau** — Đọc nhãn hai chặng từ trái sang phải.
+4. **Giới hạn của chặng an toàn** — Lần theo phản hồi và chỉ nơi lớp bảo vệ kết thúc.
+5. **Trang trông quen thuộc** — Đọc trạng thái kết nối thay vì dựa vào bố cục trang.
+6. **Ghi nhớ yêu cầu HTTPS** — Tìm nơi diễn ra việc nâng cấp trong lần quay lại.
+7. **Thiết bị mới** — Dự đoán tác động của việc đổi thiết bị rồi kiểm tra yêu cầu đầu.
+8. **Danh sách nạp sẵn** — So sánh với bước 7 khi cả hai thiết bị đều chưa ghé trang.
+9. **Ưu tiên HTTPS** — Tìm lý do trình duyệt thử HTTPS khi tên miền không nằm trong danh sách.
+10. **Trước khi gửi** — Quay lại bước 1 và đối chiếu thời điểm chuyển sang HTTPS.
+
+## Thí nghiệm
+
+Chọn bước 6, 7 rồi 8. Trước mỗi lần chuyển, dự đoán giao thức đầu tiên. Kết quả lần lượt là HTTPS, HTTP và HTTPS. Hãy giải thích vì sao thiết bị ở bước 8 không cần chờ phản hồi của ngân hàng để biết quy tắc.
+
+## Ngộ nhận thường gặp
+
+Chuyển hướng không bảo vệ yêu cầu đã gửi. Một chặng HTTPS ở phía ngân hàng cũng không đảm bảo trình duyệt đang dùng HTTPS. Trang giống thật chưa đủ để quyết định đăng nhập.
+
+## Thuật ngữ
+
+Chuyển hướng yêu cầu trình duyệt mở địa chỉ khác. Nạp sẵn nghĩa là trình duyệt đã có danh sách tên miền phải dùng HTTPS. TLS là giao thức bảo mật đường truyền.
+
+## Giới hạn mô hình
+
+Các bước là tình huống so sánh độc lập. Nhãn thanh địa chỉ được giản lược. Mô hình giả định trình duyệt cho phép HTTP ở bước 1 và 7, không mô phỏng mọi thiết lập hay giao diện cảnh báo.

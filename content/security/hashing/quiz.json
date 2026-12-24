@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "hashing",
+  "questions": [
+    {
+      "id": "width",
+      "type": "single-choice",
+      "objectiveIds": [
+        "width"
+      ],
+      "prompt": {
+        "vi": "SHA-256 cần bao nhiêu chữ số hệ 16?",
+        "en": "How many hex digits represent SHA-256?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "64",
+            "en": "64"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "32",
+            "en": "32"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "256",
+            "en": "256"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Mỗi chữ số hệ 16 biểu diễn bốn bit. Vì vậy 256 bit cần đúng 64 chữ số, kể cả các số 0 đầu tiên.",
+        "en": "Each hexadecimal digit represents four bits. Thus 256 bits take exactly 64 digits including leading zeros."
+      }
+    },
+    {
+      "id": "origin",
+      "type": "single-choice",
+      "objectiveIds": [
+        "origin"
+      ],
+      "prompt": {
+        "vi": "Tệp khớp bản băm từ nguồn chưa rõ thì sao?",
+        "en": "What if a file matches an untrusted digest?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Tin tên tệp",
+            "en": "Trust its name"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Tạm giữ để xác minh nguồn",
+            "en": "Hold pending source verification"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Chạy ngay",
+            "en": "Run it"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Nếu cả tệp và bản băm đến từ cùng nguồn chưa xác thực, chúng có thể khớp mà vẫn sai bản phát hành.",
+        "en": "A file and digest from the same unauthenticated source can agree yet describe the wrong release."
+      }
+    },
+    {
+      "id": "collision",
+      "type": "single-choice",
+      "objectiveIds": [
+        "collision"
+      ],
+      "prompt": {
+        "vi": "Trường hợp nào là va chạm?",
+        "en": "Which case is a collision?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Băm cùng tệp hai lần",
+            "en": "Hashing one file twice"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Hai tệp cùng tên",
+            "en": "Identical file names"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Hai tệp khác nhau có cùng bản băm",
+            "en": "Distinct files sharing a digest"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Đầu ra có độ dài cố định nên số giá trị hữu hạn. Khi số đầu vào khác nhau vượt số giá trị đó, ít nhất hai đầu vào phải chung kết quả.",
+        "en": "Fixed width gives a finite set of outputs. More distinct inputs than outputs force at least one shared result."
+      }
+    }
+  ]
+}

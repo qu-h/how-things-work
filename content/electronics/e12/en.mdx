@@ -1,0 +1,39 @@
+## Learning objectives
+
+Find the closest E12 resistor in the kit.
+
+Reduce equivalent resistance with a parallel pair.
+
+Make a missing value with a series pair.
+
+## Prerequisites
+
+Know that 1 kΩ equals 1000 Ω and identify both resistor terminals.
+
+## Theory
+
+From 1 kΩ up to but excluding 10 kΩ, E12 contains twelve values. Each is roughly a fifth larger than its predecessor. Multiply the list by ten for the next decade. The selector includes 10 kΩ as the first value of that next decade.
+
+Series wiring sends the same current through both resistors, giving R = R1 + R2. Parallel wiring provides two paths between the same terminals, giving R = R1 × R2 / (R1 + R2).
+
+## Step by step
+
+1. Target 5000 Ω. Compare the neighbouring single values 4700 and 5600 Ω. Which is closer?
+2. Put two 10000 Ω parts in parallel. The meter reads exactly 5000 Ω. Enable the breadboard to find the two shared groups of holes.
+3. Change the target to 3000 Ω. Connect two 1500 Ω resistors in series and check for zero error.
+
+## Experiment
+
+Make 9000 Ω using 6800 Ω and one other part. Then try 600 Ω. Why must the connection change if every part is at least 1000 Ω?
+
+## Common misconceptions
+
+E12 does not use equal ohm increments. The gap from 1000 to 1200 Ω is much smaller than the gap from 6800 to 8200 Ω.
+
+## Glossary
+
+**Equivalent resistance** is the single resistance that replaces the pair at the probes. **Error** here means reading minus target.
+
+## Model limitations
+
+The meter uses nominal values for a pair isolated from any supply. It ignores tolerance, contact resistance and meter error.

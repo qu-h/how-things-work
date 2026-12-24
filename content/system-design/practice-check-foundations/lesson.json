@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "practice-check-foundations",
+  "slug": "practice-check-foundations",
+  "courseId": "system-design",
+  "moduleId": "practice-checks",
+  "order": 2,
+  "kind": "practice",
+  "practiceType": "quiz",
+  "title": {
+    "vi": "Kiểm tra nhanh: Kiến thức nền tảng",
+    "en": "Quick check: Foundations"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 3,
+  "prerequisites": [],
+  "steps": [
+    "network",
+    "handshakes",
+    "bursts",
+    "percentiles",
+    "fan-out",
+    "average"
+  ],
+  "learningObjectives": [
+    {
+      "id": "timing",
+      "text": {
+        "vi": "Tách thời gian truyền tin khỏi thời gian xử lý.",
+        "en": "Separate communication time from processing time."
+      }
+    },
+    {
+      "id": "tail",
+      "text": {
+        "vi": "Giải thích độ trễ khi tải tăng và khi phải chờ nhiều máy.",
+        "en": "Explain latency under load and when waiting for many servers."
+      }
+    },
+    {
+      "id": "capacity",
+      "text": {
+        "vi": "Quy đổi lượng yêu cầu hằng ngày sang tốc độ trung bình.",
+        "en": "Convert daily request volume to an average rate."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — Quick check: Foundations",
+      "url": "https://designed-to-scale.vercel.app/#/practice/check-foundations",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "MDN — How browsers work",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Google SRE — Monitoring Distributed Systems",
+      "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Google SRE — Software Engineering in SRE",
+      "url": "https://sre.google/sre-book/software-engineering-in-sre/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

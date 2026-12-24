@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "ransomware",
+  "slug": "ransomware",
+  "courseId": "security",
+  "moduleId": "infrastructure",
+  "order": 6,
+  "title": {
+    "vi": "Khi mã độc tống tiền làm gián đoạn dịch vụ",
+    "en": "Ransomware Meets the Real World"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 13,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "ransomware",
+  "parameters": [],
+  "steps": [
+    "availability",
+    "worm",
+    "nhs",
+    "contain",
+    "pipeline",
+    "vpn",
+    "claims",
+    "double",
+    "online",
+    "offline",
+    "recover",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "impact",
+      "text": {
+        "vi": "Giải thích vì sao mất hồ sơ có thể làm dừng dịch vụ.",
+        "en": "Explain why unavailable records can halt a service."
+      }
+    },
+    {
+      "id": "defense",
+      "text": {
+        "vi": "Phân biệt phòng ngừa, phục hồi và bảo vệ bí mật dữ liệu.",
+        "en": "Distinguish prevention, recovery and confidentiality."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — Ransomware Meets the Real World",
+      "url": "https://well-kept-secrets.vercel.app/#/ransomware/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "NIST — Ransomware",
+      "url": "https://www.nist.gov/itl/smallbusinesscyber/guidance-topic/ransomware",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

@@ -1,0 +1,40 @@
+## Mục tiêu học tập
+
+Tính thời gian nhận HTML và phân biệt truy vấn chậm với đường truyền xa.
+
+## Kiến thức cần có
+
+Một giây có 1.000 mili giây (ms).
+
+## Lý thuyết
+
+Trình duyệt tra địa chỉ, mở kết nối bảo mật rồi yêu cầu tài liệu. Khi các pha nối tiếp nhau, tổng thời gian bằng tổng bốn cột thành phần. Thời gian yêu cầu đã gồm cả truy vấn.
+
+## Từng bước thực hành
+
+1. Tìm điểm xuất phát khi chưa có số đo.
+2. Xác định máy trả lời trước máy chủ web.
+3. Cộng hai vòng vào thời gian DNS.
+4. Tách 40 ms thành truyền tin và xử lý.
+5. Kiểm tra vì sao 40 ms trở thành 55 ms.
+6. Ghi tổng làm mốc so sánh.
+7. So sánh thời gian tải trước và sau khi thêm ảnh.
+8. Tìm chỉ số tăng 385 ms so với bước nhận HTML.
+9. Tìm hai khoản cùng tăng do khoảng cách.
+10. Trừ 25 ms để tìm phần còn lại.
+
+## Thí nghiệm
+
+Từ bước nhận HTML, dự đoán tác động nếu bỏ qua bắt tay. Trừ 60 ms còn 95 ms nếu vẫn tra DNS. Sau đó chuyển sang người dùng ở xa và tính lại khoản tiết kiệm.
+
+## Ngộ nhận thường gặp
+
+Nhận xong HTML chưa chắc đã thấy đủ ảnh. So sánh 155 ms với 275 ms khi tải thêm tệp.
+
+## Thuật ngữ
+
+DNS ánh xạ tên sang địa chỉ. RTT là thời gian đi và về. TTL là thời hạn dùng lại câu trả lời DNS.
+
+## Giới hạn mô hình
+
+Các số là ví dụ cho kết nối mới. Phiên bản giao thức, bộ nhớ đệm và truyền song song có thể thay đổi kết quả. Không tính công vẽ trang.

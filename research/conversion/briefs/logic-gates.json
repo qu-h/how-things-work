@@ -1,0 +1,133 @@
+{
+  "lessonId": "logic-gates",
+  "courseId": "electronics",
+  "moduleId": "digital-logic",
+  "order": 1,
+  "kind": "lesson",
+  "action": "enrich",
+  "family": "circuit",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "electronics-101-six.vercel.app",
+      "sourceId": "gates",
+      "url": "https://electronics-101-six.vercel.app/gates"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://electronics-101-six.vercel.app/gates",
+      "sourceUrl": "https://electronics-101-six.vercel.app/",
+      "routeRevalidated": true,
+      "sourceFile": "original/assets/index-D5regKeS.js",
+      "data": {
+        "id": "gates",
+        "title": "Logic gates",
+        "cardTitle": "1. Logic<br />gates",
+        "thumb": "gates",
+        "heading": "Logic gates: NOT, AND, OR, XOR",
+        "lede": "A logic gate is a tiny decision-maker on a chip. Everything it deals in is one of two values: 1, the wire at +3 V, or 0, the wire at 0 V.\n\nEach kind of gate has its own rule for turning its inputs into its output. There are four kinds to try in this lesson, listed below: switch between them under Build it in the Circuit tab.\n\nFlip switches A and B to set the inputs and watch the LED, the output. The table over the view shows every case, the one you are in lit up.",
+        "features": [
+          [
+            "logic",
+            "NOT: the output is the opposite of the input"
+          ],
+          [
+            "logic",
+            "AND: 1 only when both inputs are 1"
+          ],
+          [
+            "logic",
+            "OR: 1 when either input is 1"
+          ],
+          [
+            "logic",
+            "XOR: 1 when the two inputs differ"
+          ]
+        ],
+        "params": [
+          {
+            "key": "gate",
+            "part": "u1",
+            "label": "Gate type",
+            "type": "choice",
+            "value": "not",
+            "circuitTab": true
+          },
+          {
+            "key": "a",
+            "part": "s1",
+            "label": "A is 1",
+            "type": "toggle",
+            "value": false
+          },
+          {
+            "key": "b",
+            "part": "s2",
+            "label": "B is 1",
+            "type": "toggle",
+            "value": false
+          }
+        ],
+        "chart": true,
+        "callouts": [
+          {
+            "anchor": "part:s1",
+            "icon": "switch",
+            "title": "Switch A",
+            "body": "Click it to flip<br />it: 1 or 0.",
+            "x": -505,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 90,
+            "leg": 40,
+            "ring": true
+          },
+          {
+            "anchor": "part:u1",
+            "icon": "logic",
+            "title": "The Gate",
+            "body": "Pick its type in<br />the Circuit tab.",
+            "x": -160,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 150,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:led-red",
+            "icon": "led",
+            "title": "Output Y",
+            "body": "Lit for a 1,<br />dark for a 0.",
+            "x": 210,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 50,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:s2",
+            "icon": "switch",
+            "title": "Switch B",
+            "body": "Click it to flip<br />it: 1 or 0.",
+            "x": -505,
+            "y": 0,
+            "w": 238,
+            "side": "right",
+            "at": 50,
+            "leg": 36,
+            "ring": true
+          }
+        ]
+      },
+      "omittedExpressions": 5
+    }
+  ]
+}

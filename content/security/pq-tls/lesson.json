@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "pq-tls",
+  "slug": "pq-tls",
+  "courseId": "security",
+  "moduleId": "post-quantum",
+  "order": 3,
+  "title": {
+    "vi": "TLS hậu lượng tử với X25519MLKEM768",
+    "en": "X25519MLKEM768: Post-Quantum TLS"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 13,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "pq-tls",
+  "parameters": [],
+  "steps": [
+    "baseline",
+    "record",
+    "kem",
+    "choice",
+    "hybrid",
+    "name",
+    "size",
+    "blocked",
+    "rollout",
+    "scope",
+    "inspect",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "mechanism",
+      "text": {
+        "vi": "Tính kích thước phần khóa lai.",
+        "en": "Calculate the hybrid share size."
+      }
+    },
+    {
+      "id": "deployment",
+      "text": {
+        "vi": "Phân biệt hỗ trợ nhóm lai với thương lượng thành công.",
+        "en": "Distinguish support from successful negotiation."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — X25519MLKEM768: Post-Quantum TLS",
+      "url": "https://well-kept-secrets.vercel.app/#/pq-tls/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "IETF — RFC 10024",
+      "url": "https://datatracker.ietf.org/doc/rfc10024/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

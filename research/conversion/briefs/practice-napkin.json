@@ -1,0 +1,42 @@
+{
+  "lessonId": "practice-napkin",
+  "courseId": "system-design",
+  "moduleId": "practice-drills",
+  "order": 1,
+  "kind": "practice",
+  "practiceType": "drill",
+  "action": "new",
+  "family": "practice",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "designed-to-scale.vercel.app",
+      "sourceId": "napkin",
+      "url": "https://designed-to-scale.vercel.app/#/practice/napkin"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "napkin",
+        "kind": "drill",
+        "title": "Napkin math: five estimates",
+        "blurb": "Requests per second, servers, storage, bandwidth and memory. New numbers every round.",
+        "lesson": "napkin-math",
+        "level": "beginner",
+        "minutes": 4,
+        "rule": "Within a factor of two counts: it is the size of the number that matters.",
+        "handy": [
+          "1 day ≈ 100,000 s",
+          "1M requests a day ≈ 12 / s",
+          "1 KB × 1 million = 1 GB",
+          "1 MB × 1 million = 1 TB",
+          "peak ≈ 2–3× the average"
+        ],
+        "see": "napkin-math/2"
+      }
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "display",
+  "questions": [
+    {
+      "id": "five",
+      "type": "single-choice",
+      "objectiveIds": [
+        "decode"
+      ],
+      "prompt": {
+        "vi": "Mã BCD 0101 làm những đoạn nào tắt?",
+        "en": "Which segments stay dark for BCD 0101?"
+      },
+      "options": [
+        {
+          "id": "choice-0",
+          "label": {
+            "vi": "a, g",
+            "en": "a, g"
+          }
+        },
+        {
+          "id": "choice-1",
+          "label": {
+            "vi": "b, e",
+            "en": "b, e"
+          }
+        },
+        {
+          "id": "choice-2",
+          "label": {
+            "vi": "c, f",
+            "en": "c, f"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "choice-1"
+      ],
+      "explanation": {
+        "vi": "0101 biểu diễn 5. Các đoạn a, c, d, f và g sáng.",
+        "en": "0101 encodes 5. Segments a, c, d, f and g light up."
+      }
+    },
+    {
+      "id": "seven",
+      "type": "single-choice",
+      "objectiveIds": [
+        "predict"
+      ],
+      "prompt": {
+        "vi": "Để biến 1 thành 7, cần bật thêm đoạn nào?",
+        "en": "Which extra segment turns 1 into 7?"
+      },
+      "options": [
+        {
+          "id": "choice-0",
+          "label": {
+            "vi": "g",
+            "en": "g"
+          }
+        },
+        {
+          "id": "choice-1",
+          "label": {
+            "vi": "d",
+            "en": "d"
+          }
+        },
+        {
+          "id": "choice-2",
+          "label": {
+            "vi": "a",
+            "en": "a"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "choice-2"
+      ],
+      "explanation": {
+        "vi": "Cả hai dùng b và c ở bên phải. Số 7 có thêm thanh ngang trên a.",
+        "en": "Both use b and c on the right. The 7 adds the top bar a."
+      }
+    },
+    {
+      "id": "current",
+      "type": "single-choice",
+      "objectiveIds": [
+        "predict"
+      ],
+      "prompt": {
+        "vi": "Chữ số nào lấy dòng lớn nhất trong mô hình?",
+        "en": "Which digit draws the most current in the model?"
+      },
+      "options": [
+        {
+          "id": "choice-0",
+          "label": {
+            "vi": "8",
+            "en": "8"
+          }
+        },
+        {
+          "id": "choice-1",
+          "label": {
+            "vi": "0",
+            "en": "0"
+          }
+        },
+        {
+          "id": "choice-2",
+          "label": {
+            "vi": "1",
+            "en": "1"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "choice-0"
+      ],
+      "explanation": {
+        "vi": "Số 8 bật cả bảy nhánh giống nhau. Số 0 bật sáu nhánh và số 1 chỉ bật hai.",
+        "en": "The 8 activates all seven identical branches. The 0 uses six and the 1 only two."
+      }
+    }
+  ]
+}

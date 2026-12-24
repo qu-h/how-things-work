@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "practice-poison-message",
+  "questions": [
+    {
+      "id": "cause",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Vì sao tác vụ 7731 quay lại sau 60 giây?",
+        "en": "Why does job 7731 return after 60 seconds?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Có người tải lại tệp",
+            "en": "Someone uploads it again"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Máy đã xử lý xong",
+            "en": "Processing succeeded"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Máy dừng trước khi xác nhận",
+            "en": "The worker crashed before acknowledging"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Hết thời hạn chờ, hàng đợi cho phép giao lại tác vụ chưa xác nhận.",
+        "en": "The timeout makes an unacknowledged job eligible for delivery again."
+      },
+      "objectiveIds": [
+        "diagnose"
+      ]
+    },
+    {
+      "id": "compare",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Chỉ số nào cho thấy tác hại của việc xóa cả hàng đợi?",
+        "en": "Which gauge exposes the cost of purging?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "4.200 video mất",
+            "en": "4,200 videos lost"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Không còn tác vụ chờ",
+            "en": "Zero jobs waiting"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Bốn máy hoạt động",
+            "en": "Four workers up"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Xóa hàng đợi cũng loại bỏ công việc hợp lệ.",
+        "en": "Purging discards valid work too."
+      },
+      "objectiveIds": [
+        "mitigate"
+      ]
+    },
+    {
+      "id": "apply",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Sau lần lỗi thứ ba với DLQ, tác vụ ở đâu?",
+        "en": "Where is the job after its third failure under the DLQ policy?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Trong hàng đợi chính",
+            "en": "In the main queue"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Trong hàng đợi cách ly",
+            "en": "In the dead-letter queue"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Trong kho video đã xong",
+            "en": "In completed storage"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Có thể kiểm tra tác vụ mà không làm gián đoạn các máy còn lại.",
+        "en": "The job can be investigated without disrupting other workers."
+      },
+      "objectiveIds": [
+        "mitigate"
+      ]
+    }
+  ]
+}

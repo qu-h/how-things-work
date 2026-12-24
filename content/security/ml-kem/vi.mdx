@@ -1,0 +1,43 @@
+## Mục tiêu học tập
+
+- Theo dõi dữ liệu công khai và bí mật chung.
+- Phân biệt phép tính minh họa với cơ chế đóng gói khóa chuẩn.
+
+## Kiến thức cần có
+
+Học bài Mạng điểm (lattices) trước. Xem thêm bài pq-tls về ứng dụng trong kết nối.
+
+## Lý thuyết
+
+KEM là cơ chế đóng gói khóa. Alice tạo cặp khóa. Bob dùng khóa đóng gói đã được xác thực để tạo bản mã và bí mật chung. Alice dùng khóa giải đóng gói và bản mã để nhận cùng bí mật khi mọi việc diễn ra đúng. Phép tính một bit dưới đây không an toàn và chỉ minh họa việc khử một hạng tử.
+
+## Từng bước thực hành
+
+1. **Ai giữ khóa nào?** — Alice giữ khóa giải đóng gói. Bob nhận khóa đóng gói công khai qua kênh đã xác thực.
+2. **Ví dụ không an toàn** — Chọn a = 3, s = 2 và sai số 1. Alice công bố a và b = (3 × 2 + 1) mod 17 = 7, giữ s.
+3. **Biểu diễn một bit** — Bob dùng r = 2 và mã hóa bit 1 bằng 8. Tính u = 3r + 1 = 7 và v = (7r + 1 + 8) mod 17 = 6. Cặp gửi đi là (7,6).
+4. **Quay quanh vòng số** — Alice tính (v − su) mod 17. Vì 6 − 14 = −8, cộng 17 được 9. Tâm 8 gần hơn tâm 0 nên đọc được bit 1.
+5. **Sai số còn lại** — Hai tích asr triệt tiêu. Phần sai số là 1 × 2 + 1 − 2 × 1 = 1. Dịch một đơn vị chưa làm đổi tâm gần nhất.
+6. **Dữ liệu trên đường truyền** — Người quan sát thấy khóa công khai và bản mã. Số nhỏ ở đây không bảo mật được dữ liệu. Bí mật chung thật không được gửi trực tiếp.
+7. **Bí mật dài 32 byte** — ML-KEM dùng vectơ đa thức và hàm băm để tạo bí mật chung 256 bit. Lặp ví dụ nhỏ 256 lần không tạo ra ML-KEM.
+8. **Kiểm tra tính nhất quán** — Khi giải đóng gói, bên nhận tạo lại bản mã để so sánh. Với bản mã đúng độ dài nhưng không khớp, cơ chế dùng bí mật thay thế.
+9. **Chi phí ML-KEM-768** — Khóa đóng gói 1184 byte và bản mã 1088 byte đi theo hai chiều. Tổng 2272 byte chưa gồm tiêu đề giao thức.
+10. **Từ Kyber đến tiêu chuẩn** — ML-KEM phát triển từ Kyber. Khi kiểm tra tương thích, hai bên cần thống nhất phiên bản tiêu chuẩn và bộ tham số.
+11. **Giới hạn triển khai** — Giải đóng gói hợp lệ vẫn có xác suất sai rất nhỏ. Dùng thư viện được kiểm tra để hạn chế rò rỉ qua thời gian xử lý.
+12. **Hai đầu cùng giữ bí mật** — Bob giữ bí mật khi đóng gói. Alice nhận bí mật khi giải đóng gói thành công. Giao thức tiếp theo dẫn xuất khóa sử dụng riêng cho từng mục đích.
+
+## Thí nghiệm
+
+Ở bước 3, thay giá trị mã hóa 8 bằng 0 trên giấy. Khi đó v = 15 và v − 2u = 1. So với kết quả 9 ở bước 4, tâm nào gần hơn trên vòng 17 vị trí?
+
+## Ngộ nhận thường gặp
+
+Bí mật chung không tự xác nhận danh tính. Giao thức phải gắn khóa công khai với đúng đối tác.
+
+## Thuật ngữ
+
+Encaps tạo bản mã và bí mật. Decaps dùng bản mã cùng khóa riêng. Mod 17 lấy phần dư từ 0 đến 16.
+
+## Giới hạn mô hình
+
+Ví dụ vô hướng cố định không an toàn, bỏ qua đa thức, lấy mẫu, nén và hàm băm. Chỉ dùng thư viện đã thẩm định cho hệ thống thật.

@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "blueprint-realtime",
+  "slug": "blueprint-realtime",
+  "courseId": "system-design",
+  "moduleId": "blueprints",
+  "order": 6,
+  "title": {
+    "vi": "Thiết kế ứng dụng trò chuyện thời gian thực",
+    "en": "A real-time chat app"
+  },
+  "difficulty": "advanced",
+  "estimatedMinutes": 12,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "blueprint-realtime",
+  "parameters": [],
+  "steps": [
+    "socket",
+    "offline",
+    "routing",
+    "groups",
+    "shards",
+    "regions"
+  ],
+  "learningObjectives": [
+    {
+      "id": "path",
+      "text": {
+        "vi": "Theo dõi tin nhắn khi người nhận ngoại tuyến.",
+        "en": "Trace delivery to an offline recipient."
+      }
+    },
+    {
+      "id": "scale",
+      "text": {
+        "vi": "Ước tính số kết nối trên mỗi cổng.",
+        "en": "Estimate connections per gateway."
+      }
+    },
+    {
+      "id": "choice",
+      "text": {
+        "vi": "Chọn khóa phân mảnh cho lịch sử trò chuyện.",
+        "en": "Choose a shard key for chat history."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — A real-time app",
+      "url": "https://designed-to-scale.vercel.app/#/blueprints/realtime",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "RFC 6455 — The WebSocket Protocol",
+      "url": "https://www.rfc-editor.org/rfc/rfc6455.html",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Microsoft Azure Architecture Center — Sharding Pattern",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/sharding",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Amazon SQS visibility timeout",
+      "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

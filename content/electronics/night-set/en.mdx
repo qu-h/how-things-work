@@ -1,0 +1,37 @@
+## Learning objectives
+
+Predict how dimming affects photoresistor resistance. Set the turn-on threshold with the upper trimmer.
+
+## Prerequisites
+
+Know how two series resistors divide a voltage.
+
+## Theory
+
+The desk lamp illuminates a light-dependent resistor (LDR) in the lower arm. In darkness its resistance rises and it takes a larger share of the supply voltage. The upper arm combines a fixed 10 kΩ resistor with a 0 to 100 kΩ trimmer in series. Increasing the trim lowers the midpoint voltage at constant light.
+
+The graph shows the unloaded voltage, equal to 3 V times the lower resistance divided by the total. Above about 0.65 V at its base, the NPN transistor begins to conduct, completing the return path for the light-emitting diode (LED). Base current pulls the measured voltage below the unloaded prediction.
+
+## Step by step
+
+1. Switch on. Set light to 50% and trim to 0%. Both arms measure 10 kΩ, giving 1.5 V unloaded.
+2. Keep light at 50% and increase trim to 100%. The upper arm reaches 110 kΩ. Unloaded voltage falls to 0.25 V and the LED goes out.
+3. Dim the lamp in steps. When the night light comes on, record the lamp setting and lower resistance.
+
+## Experiment
+
+Start at full brightness. Decrease by one percentage point at a time and record the first setting that lights the LED. Repeat with trim at 20% and 80%. Which setting needs a darker room? Explain using the resistance ratio.
+
+## Common misconceptions
+
+- The desk lamp illuminates the sensor. The night light is the output, so the two lamps can change in opposite directions.
+- At zero trim the fixed 10 kΩ resistor remains in circuit.
+
+## Glossary
+
+- **Photoresistor** — a component whose resistance falls as illumination increases.
+- **Turn-on threshold** — the light level where the indicator first counts as on.
+
+## Model limitations
+
+The illustrative scale multiplies illuminance by ten every 25 percentage points, from 0.1 to 1000 lux. The LDR measures 10 kΩ at 10 lux with exponent 0.7. The display counts the LED as on from 0.1 mA. Light from the LED does not feed back into the sensor.

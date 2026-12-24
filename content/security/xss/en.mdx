@@ -1,0 +1,43 @@
+## Learning objectives
+
+- Explain when a comment can become code in a browser.
+- Choose safe text rendering and additional safeguards.
+
+## Prerequisites
+
+Know that browsers read HTML to build pages and use JavaScript for interaction.
+
+## Theory
+
+On a forum the publisher chooses the layout and readers supply comments. The browser sees the combined result. XSS occurs when untrusted data is interpreted as code in the page’s context. For plain text use a text-only interface such as textContent.
+
+## Step by step
+
+1. **Who wrote this page?** — Follow a comment to the browser. An ordinary comment does not reveal whether the page handles text safely.
+2. **When text becomes code** — The page inserts a comment into HTML without context-appropriate protection. The browser may interpret part of it as executable instructions.
+3. **Reader privileges** — Page code can send requests in Alice’s session. The server must still authorize each action.
+4. **Three data paths** — Stored XSS reappears when saved content loads. Reflected XSS travels in an immediate response. In DOM-based XSS client code handles data unsafely.
+5. **Samy in 2005** — On MySpace, viewing a profile could affect the viewer’s own profile. Each newly affected profile reached another audience.
+6. **TweetDeck in 2014** — TweetDeck once rendered posts in a way that let foreign code run and reshare a post. Like Samy, reading triggered an action.
+7. **Keep comments as text** — HTML output encoding displays special characters literally. Attributes and URLs need their own handling rules.
+8. **British Airways in 2018** — Here a checkout script was altered. This differs from comment XSS, so encoding comments could not prevent the incident.
+9. **Script policy** — A strict CSP blocks an unauthorized script in this new example. A modified trusted file still needs integrity checks.
+10. **Control HTML insertion** — With enforcement enabled, Trusted Types rejects plain strings at covered interfaces. Review the policy creating trusted values carefully.
+11. **Combine safeguards** — Safe text rendering handles the comment first. CSP limits execution and Trusted Types guards other paths that accept HTML.
+12. **Review the destination** — Ask whether the browser will read text, a URL or HTML. Choose handling for that destination and check the backup policy.
+
+## Experiment
+
+Compare steps 2 and 7 with the same comment. Read the execution status and advance to step 8. Why does comment rendering have no control over a page script file? Identify the new control in step 9.
+
+## Common misconceptions
+
+An HttpOnly cookie can still accompany eligible requests. Page code can cause harm without reading the cookie.
+
+## Glossary
+
+The DOM is the object tree representing the page. CSP means Content Security Policy. Trusted Types restricts the values accepted by selected sensitive DOM interfaces.
+
+## Model limitations
+
+Each scene follows one data path. No foreign code executes. Blocking assumes browser support and a correctly enforced policy.

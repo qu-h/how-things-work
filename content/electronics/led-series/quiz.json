@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "led-series",
+  "questions": [
+    {
+      "id": "low",
+      "type": "single-choice",
+      "objectiveIds": [
+        "current"
+      ],
+      "prompt": {
+        "vi": "Hai LED đỏ ở nguồn 3 V trông thế nào?",
+        "en": "How do two red LEDs look at 3 V?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Chỉ đèn đầu sáng",
+            "en": "Only the first lights"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Cả hai tối",
+            "en": "Both dark"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Cả hai sáng mạnh",
+            "en": "Both bright"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Dòng chung quá nhỏ để hình vẽ thể hiện ánh sáng ở 3 V.",
+        "en": "At 3 V the shared current is below the display threshold."
+      }
+    },
+    {
+      "id": "limit",
+      "type": "single-choice",
+      "objectiveIds": [
+        "drops"
+      ],
+      "prompt": {
+        "vi": "Nguồn 4,5 V, mỗi LED sụt 2 V. Điện trở nhận bao nhiêu?",
+        "en": "At 4.5 V each LED drops 2 V. What is left across the resistor?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "0,5 V",
+            "en": "0.5 V"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "2 V",
+            "en": "2 V"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "2,5 V",
+            "en": "2.5 V"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Lấy 4,5 V trừ cả hai sụt áp 2 V được 0,5 V.",
+        "en": "Subtract both 2 V drops from 4.5 V to get 0.5 V."
+      }
+    },
+    {
+      "id": "swap",
+      "type": "single-choice",
+      "objectiveIds": [
+        "current"
+      ],
+      "prompt": {
+        "vi": "Ở 4,5 V, thay LED đỏ thứ hai bằng LED xanh lam. Dòng qua LED đầu thay đổi thế nào?",
+        "en": "At 4.5 V replace the second red LED with blue. What happens to current in the first?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Tăng",
+            "en": "It rises"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Không đổi",
+            "en": "It stays constant"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Giảm",
+            "en": "It falls"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "LED xanh lam cần điện áp cao hơn ở cùng dòng. Dòng giảm trên toàn nhánh.",
+        "en": "Blue requires more voltage at the same current. Current falls throughout the branch."
+      }
+    }
+  ]
+}

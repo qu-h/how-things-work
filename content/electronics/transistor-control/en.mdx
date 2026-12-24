@@ -1,0 +1,36 @@
+## Learning objectives
+
+Predict LED current as you turn the knob. Explain the three terminals and the limit imposed by the LED branch.
+
+## Prerequisites
+
+Know how to trace a closed circuit. One milliampere (mA) equals 1,000 microamperes (µA).
+
+## Theory
+
+Trace the positive battery wire to the fork. One branch goes through the adjustable resistor and a fixed 100 kΩ resistor to the base B. The other runs through 220 Ω and a light-emitting diode (LED) to the collector C. Both currents return to the battery through the NPN transistor’s emitter E.
+
+In the active region the collector current IC is about 200 times the base current IB. Turning toward 100% reduces resistance and increases IB. Read IB horizontally and IC vertically on the graph.
+
+## Step by step
+
+1. **Trace the paths.** Turn on the 3 V supply and set the knob to 0%. The adjustable resistor still conducts through 1 MΩ, giving about 2.14 µA at the base.
+2. **Raise the current.** At 50% the adjustable part is about 91 kΩ. Convert 12.3 µA to mA and multiply by 200 to predict about 2.46 mA at the collector.
+3. **Find the limit.** At 100% the fixed 100 kΩ resistor remains. The dot sits on the flat section near 4.18 mA.
+
+## Experiment
+
+Back down from 100% in small steps until IC starts to fall. Record IB at the bend. Divide 4,180 µA by 200 to check your estimate of about 21 µA.
+
+## Common misconceptions
+
+**Does 0% disconnect the supply?** It selects maximum resistance. Turn off the supply and compare both readings with the 0% setting.
+
+## Glossary
+
+- **Variable resistor** means a resistance you can adjust with the knob.
+- **Saturation** is the region where extra base current barely changes LED current.
+
+## Model limitations
+
+The knob has a logarithmic taper, so half travel differs from half resistance. The model fixes active gain and shows relative brightness.

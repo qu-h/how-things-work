@@ -1,0 +1,339 @@
+{
+  "lessonId": "contactless",
+  "courseId": "security",
+  "moduleId": "money",
+  "order": 3,
+  "kind": "lesson",
+  "action": "new",
+  "family": "scene",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "well-kept-secrets.vercel.app",
+      "sourceId": "contactless",
+      "url": "https://well-kept-secrets.vercel.app/#/contactless/1"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "contactless",
+        "title": "Tap to Pay & Wallets",
+        "summary": "NFC, relay attacks and the tokens inside phone wallets.",
+        "minutes": 12,
+        "level": "intermediate",
+        "metrics": [
+          "readFrom",
+          "terminalGets"
+        ],
+        "legend": [
+          "card",
+          "tampered",
+          "letter"
+        ],
+        "goals": [
+          {
+            "text": "Why tapping is as safe as inserting, and where it isn’t",
+            "step": 2
+          },
+          {
+            "text": "How a relay attack stretches a few centimetres",
+            "step": 6
+          },
+          {
+            "text": "What a phone wallet sends instead of your card number",
+            "step": 9
+          }
+        ],
+        "steps": [
+          {
+            "short": "A tap",
+            "chapter": "setup",
+            "title": "Payment by radio",
+            "body": [
+              "Alice taps her card on the café’s terminal. The terminal gives off a weak radio field at 13.56 MHz, the frequency known as <b>NFC</b>, which reaches only a few centimetres.",
+              "The card has no battery. The field itself powers its chip for the moment it’s close enough, and the two talk by radio instead of through metal contacts."
+            ],
+            "metrics": {
+              "readFrom": "a few cm",
+              "terminalGets": "Alice’s real card number"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "The same chip",
+            "chapter": "technique",
+            "title": "The same one-time code",
+            "body": [
+              "A tap runs the same protocol as putting the card in the slot. The terminal sends its random number, the chip mixes it with the amount, its counter and its secret key, and the bank checks the resulting code.",
+              "So tapping inherits the chip’s strength: recording a tap gives Mallory a code that is useless for the next payment, exactly as in From Stripe to Chip."
+            ],
+            "metrics": {
+              "readFrom": "a few cm",
+              "terminalGets": "Alice’s real card number"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "No PIN",
+            "chapter": "tradeoff",
+            "title": "No PIN, up to a limit",
+            "body": [
+              "A tap skips the PIN to keep queues moving. In the UK the limit rose from £45 to £100 on 15 October 2021. Since March 2026 the regulator has let banks with strong fraud checks set their own limits, though most have kept £100. After a run of taps the card asks for its PIN anyway: the old rule was five taps in a row or £300 in total.",
+              "The limit is a deliberate trade: a little risk for a lot of speed, with the bank refunding fraud the cardholder didn’t cause."
+            ],
+            "metrics": {
+              "readFrom": "a few cm",
+              "terminalGets": "Alice’s real card number"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "A lost card",
+            "chapter": "problem",
+            "title": "Whoever holds it can tap",
+            "body": [
+              "If Alice drops her card, whoever picks it up can tap it for small amounts without knowing her PIN, until the card insists on the PIN or Alice reports it.",
+              "That’s why banking apps let you freeze a card in seconds, and why a card asks for its PIN after a run of taps. Neither stops the first few payments; both stop the hundredth."
+            ],
+            "changes": [
+              "~ the card in someone else’s hand"
+            ],
+            "metrics": {
+              "readFrom": "a few cm",
+              "terminalGets": "Alice’s real card number"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Relay",
+            "chapter": "problem",
+            "title": "Stretching a few centimetres",
+            "body": [
+              "Mallory can’t copy the chip, but she can borrow it. She stands next to Alice on a busy train with a reader close to Alice’s bag. An accomplice down the street holds a phone to a shop’s terminal, and the two devices forward every radio message between them over the internet.",
+              "The terminal thinks the card is in front of it. The card thinks it is talking to a terminal. It works out a genuine one-time code for the accomplice’s payment, and the bank approves it. This is a <b>relay attack</b>."
+            ],
+            "changes": [
+              "+ Mallory beside Alice",
+              "+ a relay phone at another shop"
+            ],
+            "metrics": {
+              "readFrom": "anywhere (relayed)",
+              "terminalGets": "Alice’s real card number"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Shown in 2007",
+            "chapter": "insight",
+            "title": "An old idea",
+            "body": [
+              "Relays aren’t new. In 2007 Saar Drimer and Steven Murdoch at Cambridge relayed a chip-and-PIN payment: a card in one place paid at a terminal somewhere else, with the cardholder none the wiser.",
+              "Copying a secret is hard, but carrying a conversation further than its designers expected is easy. Any protocol that trusts “close enough to talk” as proof of being close has the same problem."
+            ],
+            "metrics": {
+              "readFrom": "anywhere (relayed)",
+              "terminalGets": "Alice’s real card number"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Timing",
+            "chapter": "technique",
+            "title": "Timing the answer",
+            "body": [
+              "Radio travels about 30 centimetres in a nanosecond. A card a few centimetres away answers a quick challenge almost instantly; forwarding the challenge across a city and back adds delays a terminal can measure.",
+              "So newer protocols time a challenge and answer, a technique called <b>distance bounding</b>. If the reply is too slow, the terminal treats the card as too far away and refuses."
+            ],
+            "changes": [
+              "~ the terminal times the card’s reply"
+            ],
+            "metrics": {
+              "readFrom": "a few cm, timed",
+              "terminalGets": "Alice’s real card number"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                {
+                  "route": [
+                    "down2"
+                  ],
+                  "kind": "letter",
+                  "caption": "refused",
+                  "rate": 0.45
+                }
+              ]
+            }
+          },
+          {
+            "short": "Express Transit",
+            "chapter": "insight",
+            "title": "A locked phone, £1,000",
+            "body": [
+              "Phone wallets have an <b>Express Transit</b> mode, so you can pass a ticket barrier without unlocking your phone. In 2021 researchers at the Universities of Birmingham and Surrey showed that, with a Visa card in Apple Pay, a relay could pretend to be a barrier and then make a locked iPhone pay a shop.",
+              "They took £1,000 from their own locked phone in a demonstration. It needed the phone to be close to the attacker’s reader, as in any relay. Mastercard cards and Samsung Pay didn’t fall for the same trick; with Visa in Apple Pay, the shortcut for barriers had opened a gap for shops."
+            ],
+            "metrics": {
+              "readFrom": "anywhere (relayed)",
+              "terminalGets": "a token"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Tokens",
+            "chapter": "technique",
+            "title": "A phone doesn’t send your card number",
+            "body": [
+              "When Alice adds her card to a phone wallet, her bank and the card network issue a <b>token</b>: a different 16-digit number that stands in for her card on that phone only. Apple keeps it in a separate chip, the Secure Element; the real card number isn’t stored on the phone at all.",
+              "The terminal and the shop see only the token. If the shop is hacked, the stolen tokens don’t work on any other phone or in any online checkout. The network swaps the token back for the real number on its way to Alice’s bank."
+            ],
+            "changes": [
+              "~ Alice pays with her phone"
+            ],
+            "metrics": {
+              "readFrom": "a few cm",
+              "terminalGets": "a token"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Face or finger",
+            "chapter": "technique",
+            "title": "The phone checks who you are",
+            "body": [
+              "Before a phone wallet pays, it asks for Alice’s face, fingerprint or passcode. That check happens on the phone, and the phone tells the terminal it was done.",
+              "Because the phone has verified Alice, UK phone payments aren’t held to the £100 card limit. A thief who picks up Alice’s locked phone can’t tap it the way they could tap her lost card."
+            ],
+            "metrics": {
+              "readFrom": "a few cm",
+              "terminalGets": "a token"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "How much fraud",
+            "chapter": "insight",
+            "title": "Small, and watched",
+            "body": [
+              "Contactless fraud exists but is a small slice of contactless spending: in the first half of 2025 UK Finance put it at 1.2p in every £100. Much of it comes from lost and stolen cards used for small amounts before they’re blocked.",
+              "Relay attacks are real but awkward: the thief has to be within a few centimetres of the card at the same moment the accomplice is at a till. The protections stack up: one-time codes, limits, PIN checks after a run, tokens and the phone’s own lock."
+            ],
+            "metrics": {
+              "readFrom": "a few cm",
+              "terminalGets": "a token"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Recap",
+            "chapter": "recap",
+            "title": "Recap",
+            "body": [
+              "Tapping runs the chip’s one-time code over a radio field a few centimetres across, and skips the PIN up to a limit (£100 in the UK). Relays can stretch those centimetres anywhere, as shown in 2007 and against a locked iPhone in Express Transit mode in 2021; timing the reply is the fix. Phone wallets send a token instead of the card number and check the owner’s face or fingerprint first.",
+              "The scorecard: the key and tokens can’t be guessed, though the chip’s RSA certificates would need replacing against a quantum computer. The Express Transit gap was a real design bug. A found card still taps until the PIN check, and AI offers no shortcut to the key."
+            ],
+            "metrics": {
+              "readFrom": "a few cm",
+              "terminalGets": "a token"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null
+              ]
+            }
+          }
+        ]
+      },
+      "omittedExpressions": 102
+    }
+  ]
+}

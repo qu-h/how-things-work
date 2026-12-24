@@ -1,0 +1,20 @@
+## Scenario
+
+A shop adds a server. Customers sometimes have to sign in again, and the database still stalls whenever a popular price expires in the cache.
+
+## Your task
+
+Answer six questions. Trace two requests from one shopper. For every 100 reads, count database visits before and after the hit rate changes.
+
+## Takeaway
+
+A new server needs access to the shopper’s session to take over work. Track both cache misses and how many requests try to refill the same key together.
+
+## Review
+
+- [1. Vertical vs Horizontal · step 3](/en/lessons/vertical-horizontal/?step=upgrade)
+- [2. Load Balancing · step 5](/en/lessons/load-balancing/?step=least)
+- [3. Stateless Services · step 2](/en/lessons/stateless/?step=rotate)
+- [4. Caching · step 4](/en/lessons/caching/?step=hits)
+- [5. Caching · step 9](/en/lessons/caching/?step=merge)
+- [6. Content Delivery · step 6](/en/lessons/cdn/?step=version)

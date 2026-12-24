@@ -1,0 +1,323 @@
+{
+  "lessonId": "deepfakes",
+  "courseId": "security",
+  "moduleId": "ai-age",
+  "order": 3,
+  "kind": "lesson",
+  "action": "new",
+  "family": "scene",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "well-kept-secrets.vercel.app",
+      "sourceId": "deepfakes",
+      "url": "https://well-kept-secrets.vercel.app/#/deepfakes/1"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "deepfakes",
+        "title": "Deepfakes & AI Phishing",
+        "summary": "A cloned voice, a $25 million video call, AI-written phishing, and the checks that still work.",
+        "minutes": 13,
+        "level": "beginner",
+        "metrics": [
+          "callerIs",
+          "moneyMoved",
+          "verifiedBy"
+        ],
+        "legend": [
+          "voice",
+          "fakevoice",
+          "letter",
+          "prompt",
+          "cash"
+        ],
+        "goals": [
+          {
+            "text": "How little audio a voice clone needs",
+            "step": 1
+          },
+          {
+            "text": "How a whole video call was faked",
+            "step": 3
+          },
+          {
+            "text": "Why a question only they know beats spotting fakes",
+            "step": 6
+          },
+          {
+            "text": "How call-backs and two-person payments stop fraud",
+            "step": 9
+          }
+        ],
+        "steps": [
+          {
+            "short": "Trust",
+            "chapter": "setup",
+            "title": "A voice you know",
+            "body": [
+              "Alice works in finance. When her boss calls and asks for an urgent payment, she hears a voice she has known for years, and she acts. Most of us would.",
+              "For all of history, hearing someone’s voice or seeing their face was good evidence it was them. That evidence is now cheap to fake."
+            ],
+            "metrics": {
+              "callerIs": "the real boss",
+              "moneyMoved": "—",
+              "verifiedBy": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "3 seconds",
+            "chapter": "technique",
+            "title": "Three seconds of voice",
+            "body": [
+              "In January 2023 Microsoft researchers showed VALL-E, a system that could imitate someone’s voice from a three-second recording. Tools like it are now widely available.",
+              "A boss’s voice is easy to find: conference talks, interviews, results calls, social media videos. Mallory feeds a few clips to a voice-cloning model, then types what she wants the “boss” to say."
+            ],
+            "changes": [
+              "+ Mallory and a voice clone"
+            ],
+            "metrics": {
+              "callerIs": "—",
+              "moneyMoved": "—",
+              "verifiedBy": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "2019",
+            "chapter": "problem",
+            "title": "2019: “the boss” on the phone",
+            "body": [
+              "In 2019 the head of a UK energy company took a call from what sounded exactly like his boss at the German parent company, accent and all. He was asked to pay a supplier urgently.",
+              "He transferred €220,000, about $243,000, within the hour. The company’s insurer believed the criminals had used AI voice software. It was one of the first reported cases of its kind."
+            ],
+            "metrics": {
+              "callerIs": "a voice clone",
+              "moneyMoved": "€220,000",
+              "verifiedBy": "nothing"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Fake meeting",
+            "chapter": "problem",
+            "title": "A meeting full of fakes",
+            "body": [
+              "In early 2024 a finance employee at Arup, the British engineering firm, joined a video call with the company’s chief financial officer and several colleagues. Every one of them was a deepfake.",
+              "Convinced by the faces and voices of people they knew, the employee made 15 transfers totalling about US$25 million to the criminals. Arup confirmed the fraud in May 2024."
+            ],
+            "metrics": {
+              "callerIs": "all deepfakes",
+              "moneyMoved": "US$25 million",
+              "verifiedBy": "nothing"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "At scale",
+            "chapter": "problem",
+            "title": "Phishing written for you",
+            "body": [
+              "Text is even easier. In a 2024 study, phishing emails written entirely by AI, each tailored from public information about the recipient, got 54% of people to click. That matched emails written by human experts, and was over four times the 12% for a generic phishing email.",
+              "And it works at scale. The FBI says business email compromise, posing as a boss or supplier to redirect a payment, cost US victims about $3 billion in 2025, out of nearly $21 billion in reported losses."
+            ],
+            "metrics": {
+              "callerIs": "an AI-written email",
+              "moneyMoved": "~$3bn a year (US)",
+              "verifiedBy": "nothing"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Officials",
+            "chapter": "problem",
+            "title": "Voices of the powerful",
+            "body": [
+              "In January 2024 thousands of New Hampshire voters got a call in what sounded like President Biden’s voice, urging them not to vote in the primary. The FCC ruled that AI voices in robocalls fall under robocall law, and fined the consultant behind it $6 million, though a jury later acquitted him of criminal charges.",
+              "In May 2025 the FBI warned of AI voice messages posing as senior US officials. Weeks later an AI copy of Secretary of State Marco Rubio’s voice, sent over Signal, reached at least three foreign ministers, a governor and a member of Congress."
+            ],
+            "metrics": {
+              "callerIs": "a voice clone",
+              "moneyMoved": "—",
+              "verifiedBy": "nothing"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "The question",
+            "chapter": "solution",
+            "title": "Ask what only they would know",
+            "body": [
+              "In July 2024 a Ferrari executive got WhatsApp messages, then a call, from someone who sounded just like the CEO, Benedetto Vigna, asking for help with a confidential deal. Something felt slightly off.",
+              "So he asked a question only the real Vigna could answer: which book had he recommended a few days earlier? The caller hung up. That May a similar attempt on WPP, the advertising group, failed when a staff member grew suspicious."
+            ],
+            "metrics": {
+              "callerIs": "a voice clone",
+              "moneyMoved": "0",
+              "verifiedBy": "a question"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Call back",
+            "chapter": "solution",
+            "title": "Hang up and call back",
+            "body": [
+              "The most reliable check doesn’t try to spot the fake at all. Hang up, and call the person back on a number you already have, not one the caller gives you.",
+              "Mallory can clone a voice, but she can’t answer the real boss’s phone. If the real boss says “I never called”, the money stays put. It costs a minute and works however good the fake is."
+            ],
+            "metrics": {
+              "callerIs": "unknown until checked",
+              "moneyMoved": "0",
+              "verifiedBy": "call-back"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Code word",
+            "chapter": "solution",
+            "title": "A code word",
+            "body": [
+              "In December 2024 the FBI advised families to agree a secret word or phrase, so that a frantic call from a “relative” in trouble can be checked in seconds.",
+              "Teams can do the same for unusual requests. A clone trained on public videos knows how the boss sounds, not the word you agreed over coffee."
+            ],
+            "metrics": {
+              "callerIs": "unknown until checked",
+              "moneyMoved": "0",
+              "verifiedBy": "code word"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Two people",
+            "chapter": "solution",
+            "title": "Two people for big payments",
+            "body": [
+              "Companies can make the fraud fail even when someone is fooled. Any new payee, changed bank details or large transfer needs a second person to approve it, plus a call-back to a known number, and a short delay.",
+              "At Arup one person made 15 transfers. With a second approver who wasn’t on the call, the first one would have stopped."
+            ],
+            "metrics": {
+              "callerIs": "—",
+              "moneyMoved": "0",
+              "verifiedBy": "a second person"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Labels",
+            "chapter": "solution",
+            "title": "Logins that can’t be fooled, media with labels",
+            "body": [
+              "Passkeys (module 06) don’t care how convincing the email is: they only sign in to the real site. For pictures and video, the C2PA, founded in 2021 by Adobe, Microsoft, the BBC and others, created Content Credentials, a signed record of where media came from and how it was edited.",
+              "Some cameras add them automatically, as does every Google Pixel 10 phone from 2025. Missing credentials don’t prove a fake, and fake detectors keep losing to better fakes, so the checks in the last three steps still matter most."
+            ],
+            "metrics": {
+              "callerIs": "—",
+              "moneyMoved": "0",
+              "verifiedBy": "signatures"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Recap",
+            "chapter": "recap",
+            "title": "Recap: deepfakes and AI phishing",
+            "body": [
+              "A few seconds of public audio clone a voice, a whole video call can be faked, and AI writes phishing as well as experts. Real losses run from €220,000 in 2019 to US$25 million in one 2024 call.",
+              "Don’t rely on spotting the fake. Ask something only the real person knows, hang up and call back on a known number, agree code words, and require two people for big payments."
+            ],
+            "metrics": {
+              "callerIs": "—",
+              "moneyMoved": "—",
+              "verifiedBy": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": []
+            }
+          }
+        ]
+      },
+      "omittedExpressions": 74
+    }
+  ]
+}

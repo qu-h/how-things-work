@@ -1,0 +1,486 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "practice-check-architecture",
+  "questions": [
+    {
+      "id": "modules",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Năm người bắt đầu làm sản phẩm mới, chưa cần phát hành riêng từng phần. Nên chọn kiến trúc nào?",
+        "en": "A team of five is starting a new product. Which architecture makes the most sense?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Một ứng dụng nguyên khối có mô-đun rõ ràng",
+            "en": "A monolith, ideally with clear internal modules"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Dùng vi dịch vụ ngay để sau này mở rộng",
+            "en": "Microservices from day one, so it can scale later"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Mỗi bảng dữ liệu có một dịch vụ",
+            "en": "One service per database table"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Dựng lưới dịch vụ trước khi viết dịch vụ",
+            "en": "A service mesh first, then the services"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Một nhóm nhỏ có thể gọi hàm nội bộ, lần theo lỗi và triển khai một lần. Ranh giới mô-đun rõ ràng giúp tách riêng sau này. Xem bài Kiến trúc nguyên khối và vi dịch vụ, bước 10.",
+        "en": "Microservices solve an organisational problem: many teams waiting on each other. A small team gets function calls, one deploy and whole stack traces from a monolith, and can split a module out when someone clearly needs independence. See Monolith vs Microservices, step 10."
+      },
+      "objectiveIds": [
+        "boundaries"
+      ]
+    },
+    {
+      "id": "coupling",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Mười hai dịch vụ đọc trực tiếp bảng của nhau. Mỗi tính năng cần phát hành đồng thời năm dịch vụ. Đây là kiểu hệ thống nào?",
+        "en": "Twelve services read each other’s tables, and every feature needs five of them released together. What has been built?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Nguyên khối theo mô-đun",
+            "en": "A modular monolith"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Nguyên khối phân tán",
+            "en": "A distributed monolith"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Lưới dịch vụ",
+            "en": "A service mesh"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Saga điều phối bằng sự kiện",
+            "en": "A choreographed saga"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Các dịch vụ vẫn phải thay đổi cùng nhau vì phụ thuộc vào lược đồ chung, lại phải chịu thêm chi phí gọi qua mạng. Xem bài Kiến trúc nguyên khối và vi dịch vụ, bước 6.",
+        "en": "If services must be deployed together, they are one service: the network costs of microservices with the coupling of a monolith. Boundaries come first, the split second. See Monolith vs Microservices, step 6."
+      },
+      "objectiveIds": [
+        "boundaries"
+      ]
+    },
+    {
+      "id": "projection",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Trang lịch sử gọi Danh mục 20 lần để lấy tên sản phẩm cho 20 đơn hàng. Làm sao loại bỏ các cuộc gọi này mà vẫn giữ quyền sở hữu dữ liệu riêng?",
+        "en": "The order-history page asks Catalog for a product name once per order: 20 orders, 20 calls. What fixes it properly?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Kết bảng trực tiếp giữa hai cơ sở dữ liệu",
+            "en": "A join across the two services’ databases"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Tăng cấu hình máy chạy Danh mục",
+            "en": "A bigger Catalog service"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Lưu tên và ảnh ở Đơn hàng, cập nhật qua sự kiện",
+            "en": "A local copy of the name and photo inside Orders, kept fresh by events"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Tăng thời hạn chờ",
+            "en": "A longer timeout on the calls"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Đơn hàng đọc bản sao cục bộ trong một lượt. Đổi lại, tên mới có thể hiện chậm trong lúc sự kiện đang được chuyển. Xem bài Kiến trúc nguyên khối và vi dịch vụ, bước 8.",
+        "en": "Orders keeps the few catalog fields it displays and updates them from ProductUpdated events. The page is one local query again, and it keeps working when Catalog is down. See Monolith vs Microservices, step 8."
+      },
+      "objectiveIds": [
+        "boundaries"
+      ]
+    },
+    {
+      "id": "addresses",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Đơn hàng lưu cố định địa chỉ IP của các máy Thanh toán. Điều gì xảy ra khi hệ thống tự tăng giảm số máy?",
+        "en": "Orders has the IP addresses of the Payments instances written in its config file. What goes wrong in an autoscaled system?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Không sao nếu IP đúng lúc triển khai",
+            "en": "Nothing, as long as the file is correct at deploy time"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Mỗi lần gọi sẽ chậm dần",
+            "en": "Calls get slower over time"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Thanh toán nhận quá nhiều yêu cầu",
+            "en": "Payments gets too much traffic"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Danh sách IP lỗi thời khi máy được thay thế",
+            "en": "The addresses go stale as instances are replaced"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": {
+        "vi": "Máy mới có thể nhận IP khác. Tra cứu theo tên dịch vụ giúp bên gọi tìm các máy hiện còn phục vụ. Xem bài Khám phá dịch vụ và cổng API, bước 2.",
+        "en": "Autoscaling, deploys and crashes replace instances many times a day. A registry with heartbeats keeps the list current without anyone editing a file. See Service Discovery & Gateways, step 2."
+      },
+      "objectiveIds": [
+        "boundaries"
+      ]
+    },
+    {
+      "id": "ready",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Một máy đăng ký ngay khi tiến trình khởi động. Trong 30 giây đầu, một phần ba yêu cầu gửi tới máy hết hạn chờ. Thiếu bước nào?",
+        "en": "A new instance registers the moment its process starts, and for 30 seconds a third of the calls to it time out. What was missing?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Kiểm tra tiến trình còn sống",
+            "en": "A liveness check"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Gửi tín hiệu sống thường xuyên hơn",
+            "en": "More frequent heartbeats"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Kiểm tra máy đã sẵn sàng nhận tải",
+            "en": "A readiness check"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Dùng máy lớn hơn",
+            "en": "A bigger machine"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Tiến trình có thể còn đang nạp dữ liệu. Chỉ đưa máy vào nhóm nhận yêu cầu khi nó đã xử lý được công việc. Xem bài Khám phá dịch vụ và cổng API, bước 8.",
+        "en": "Alive is not ready: the instance had not opened its database connections or warmed its caches. List it only once it passes a readiness check, and ramp its share of traffic up gradually. See Service Discovery & Gateways, step 8."
+      },
+      "objectiveIds": [
+        "boundaries"
+      ]
+    },
+    {
+      "id": "compensate",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Đã đặt vé máy bay và khách sạn thì dịch vụ thuê xe từ chối. Saga hủy cả chuyến theo cách nào?",
+        "en": "A trip books a flight and a hotel, then the car service says no. With a saga, what happens next?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Cơ sở dữ liệu hoàn tác cả ba giao dịch",
+            "en": "The database rolls all three back"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Giữ vé và phòng",
+            "en": "The flight and the hotel stay booked"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Hủy phòng rồi hủy vé",
+            "en": "Compensations run in reverse: cancel the hotel, then the flight"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Khóa cả ba dịch vụ để chờ quyết định",
+            "en": "All three services stay locked until someone decides"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Hai lần đặt trước đã được ghi nhận riêng. Saga thực hiện các thao tác bù theo thứ tự ngược để giải phóng từng chỗ. Xem bài Saga và giao dịch phân tán, bước 4.",
+        "en": "Each step committed on its own, so there is nothing to roll back. Every step has a compensating action instead, and the saga runs them in reverse order. See Sagas and distributed transactions, step 4."
+      },
+      "objectiveIds": [
+        "recovery"
+      ]
+    },
+    {
+      "id": "sequence",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Khi không có ràng buộc phụ thuộc, nên xếp các bước của saga thế nào?",
+        "en": "When dependencies allow, how should a saga order its steps?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Làm việc khó hoàn tác nhất trước",
+            "en": "The hardest to undo first, to get it over with"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Làm việc rẻ nhất trước",
+            "en": "The cheapest first"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Thứ tự không quan trọng",
+            "en": "It makes no difference"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Làm việc dễ thất bại trước, việc khó hoàn tác sau",
+            "en": "The most likely to fail first, the hardest to undo last"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": {
+        "vi": "Nếu kiểm tra dễ thất bại được thực hiện sớm, nhóm có thể dừng trước khi phải hủy một giao dịch tốn kém. Xem bài Saga và giao dịch phân tán, bước 7.",
+        "en": "Check for a car before reserving anything, and charge the card and send the email last. A compensation is a new action, not a rollback: a refund is not the same as never having charged. See Sagas and distributed transactions, step 7."
+      },
+      "objectiveIds": [
+        "recovery"
+      ]
+    },
+    {
+      "id": "timeout",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Yêu cầu thuê xe hết hạn chờ. Saga biết gì về kết quả?",
+        "en": "A saga’s call to rent the car times out. What does the saga know?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Chắc chắn chưa đặt xe",
+            "en": "The car was not rented"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Chắc chắn đã đặt xe",
+            "en": "The car was rented"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Chưa rõ, cần hỏi lại hoặc thử lại với cùng khóa chống trùng",
+            "en": "Nothing yet: ask the car service, or retry with the same idempotency key"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Dịch vụ thuê xe đã ngừng hoạt động",
+            "en": "The car service is down"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Phản hồi có thể bị mất sau khi đặt thành công. Tra cứu trạng thái hoặc dùng lại khóa giúp tránh đặt hai xe. Xem bài Saga và giao dịch phân tán, bước 10.",
+        "en": "A timeout means the outcome is unknown. Compensating blindly could cancel a booking that never existed, or leave one that did. Every remote step has three outcomes: succeeded, failed, unknown. See Sagas and distributed transactions, step 10."
+      },
+      "objectiveIds": [
+        "recovery"
+      ]
+    },
+    {
+      "id": "skew",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Một tác vụ đếm lượt xem theo video. Có 99 máy tổng hợp xong sau năm phút, một máy mất ba giờ. Nếu các máy tương đương nhau, nguyên nhân nào đáng kiểm tra trước?",
+        "en": "A nightly job counts views per video. Ninety-nine reducers finish in five minutes; one runs for three hours. Why?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Một video lan truyền khiến phần lớn bản ghi dồn về một máy",
+            "en": "One viral video sends a huge share of the rows to that reducer"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Ổ đĩa của máy đó chậm hơn",
+            "en": "That machine has a slower disk"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Bước phân phối dữ liệu bị hỏng",
+            "en": "The shuffle step is broken"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Thiếu máy đọc dữ liệu đầu vào",
+            "en": "The job needs more mappers"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Mọi lượt xem cùng mã video về một máy tổng hợp. Đếm sơ bộ ở từng máy đầu vào giúp giảm lượng dữ liệu dồn về đó. Xem bài Xử lý theo lô và theo luồng, bước 4.",
+        "en": "Splitting work by key only balances it when the keys are balanced. Pre-aggregate on each mapper with a combiner, and salt the hot key so it spreads over several reducers. See Batch and stream processing, step 4."
+      },
+      "objectiveIds": [
+        "events"
+      ]
+    },
+    {
+      "id": "late",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Điện thoại ghi lượt xem ngoại tuyến lúc 12:04 và gửi lúc 14:10. Nếu còn nhận dữ liệu muộn và thống kê theo thời gian sự kiện, lượt xem thuộc cửa sổ nào?",
+        "en": "A phone records views offline at 12:04 and uploads them at 14:10. Which event-time window should receive them if late updates are allowed?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Cửa sổ chứa 14:10",
+            "en": "14:10, when they arrived"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Cửa sổ chứa 12:04",
+            "en": "12:04, when they happened"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Cả hai cửa sổ",
+            "en": "Both windows"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Không cửa sổ nào vì đã muộn",
+            "en": "Neither, because the upload was late"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Thời điểm xem quyết định cửa sổ. Khi dữ liệu tới, bộ xử lý cập nhật kết quả cũ thay vì tính thêm một lượt vào buổi chiều. Xem bài Xử lý theo lô và theo luồng, bước 9.",
+        "en": "The view happened at 12:04. A processor that accepts late data can revise the earlier result when the upload arrives. See Batch and stream processing, step 9."
+      },
+      "objectiveIds": [
+        "events"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+## Learning objectives
+
+- Recognize two bases for the same lattice.
+- Explain why rounding each coordinate can miss.
+
+## Prerequisites
+
+Review vectors, coordinates and the public-key lesson.
+
+## Theory
+
+Imagine an infinite orchard. From the origin each whole step along a basis arrow or its reverse lands on a tree. Changing the pair of arrows can preserve every tree while changing the directions to reach it.
+
+## Step by step
+
+1. **Infinite orchard** — Connect positions by whole steps. In post-quantum cryptography lattices offer a geometric language for algebraic structure.
+2. **Two basis steps** — Use (1,0) and (0,1). Two steps right and one down reach (2,−1).
+3. **Nonzero vector** — Every nonzero integer point has a coordinate of absolute value at least one. The vector (1,0) attains length one.
+4. **Change the map** — Keep (1,0) and replace the other arrow with (3,1). Subtract three horizontal steps from (3,1) to recover (0,1).
+5. **Between trees** — The nearest point to (0,0.8) is (0,1). The vertical gap is 0.2 and switching columns costs at least one unit.
+6. **Rounding in skew coordinates** — Coefficients (−2.4,0.8) round to (−2,1), giving (1,1). Distance grows to about 1.02.
+7. **More dimensions** — With two choices per coordinate a square has four corners and a cube has eight. Dimension changes how we visualize data.
+8. **Write an equation** — In the skew basis integer coefficients m and n give (m + 3n, n). Check with m = −3 and n = 1.
+9. **Observation error** — Adding error (0,−0.2) to (0,1) yields our target. Learning with errors (LWE) adds errors to modular linear relations.
+10. **Two descriptions** — Geometry shows displacement as distance. Equations record an additive error term. Our plane illustrates only that connection.
+11. **Different assumptions** — ML-KEM uses Module-LWE. Results about Shor’s algorithm for discrete logarithms do not automatically transfer to this assumption.
+12. **Scope of evidence** — Standardization aligns parameters and interoperability checks. It gives no unconditional security proof.
+13. **Back to the orchard** — Keep the target and switch bases. The nearest point stays (0,1) even when the rounded result changes.
+
+## Experiment
+
+Pause at step 5. Plot (0,1) and the target (0,0.8). Predict the rounded result in the skew basis and compare distances in step 6. Revisit step 4 to check the basis change.
+
+## Common misconceptions
+
+A skew basis leaves all distances between lattice points unchanged.
+
+## Glossary
+
+A basis is an independent set of vectors generating the lattice by integer combinations. Euclidean norm means straight-line length.
+
+## Model limitations
+
+This two-dimensional example is insecure for cryptography. The graph shows relationships and gives neither a scale drawing nor a security estimate.

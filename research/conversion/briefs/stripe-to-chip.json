@@ -1,0 +1,331 @@
+{
+  "lessonId": "stripe-to-chip",
+  "courseId": "security",
+  "moduleId": "money",
+  "order": 2,
+  "kind": "lesson",
+  "action": "new",
+  "family": "scene",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "well-kept-secrets.vercel.app",
+      "sourceId": "stripe-to-chip",
+      "url": "https://well-kept-secrets.vercel.app/#/stripe-to-chip/1"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "stripe-to-chip",
+        "title": "From Stripe to Chip",
+        "summary": "Skimmers, RAM scrapers and the one-time code that ended card cloning in shops.",
+        "minutes": 12,
+        "level": "intermediate",
+        "metrics": [
+          "cardSends",
+          "copyWorks"
+        ],
+        "legend": [
+          "card",
+          "tampered",
+          "letter"
+        ],
+        "goals": [
+          {
+            "text": "Why a magnetic stripe is easy to copy",
+            "step": 2
+          },
+          {
+            "text": "How a chip proves it is the real card",
+            "step": 5
+          },
+          {
+            "text": "Where the fraud went next",
+            "step": 7
+          },
+          {
+            "text": "The gaps researchers found in chips",
+            "step": 8
+          }
+        ],
+        "steps": [
+          {
+            "short": "The stripe",
+            "chapter": "setup",
+            "title": "A stripe says the same thing every time",
+            "body": [
+              "The black stripe on the back of a card is a strip of magnetic tape, like an old cassette. It holds the card number, the expiry date and a short check code, written once when the card was made.",
+              "Every swipe reads exactly the same bytes. The terminal sends them to Alice’s bank, the bank sees the right number and code, and says yes."
+            ],
+            "metrics": {
+              "cardSends": "the same data every time",
+              "copyWorks": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Skimmers",
+            "chapter": "problem",
+            "title": "A copy is as good as the card",
+            "body": [
+              "A <b>skimmer</b> is a fake card slot fitted over the real one. Alice’s card passes through it on the way in, and it records the stripe. A tiny camera or a fake keypad catches her PIN.",
+              "Mallory writes the recorded data onto a blank card. Because the stripe never changes, the copy is perfect: to the bank, Mallory’s card and Alice’s card are the same card."
+            ],
+            "changes": [
+              "+ a skimmer on the slot",
+              "+ Mallory, with a copy"
+            ],
+            "metrics": {
+              "cardSends": "the same data every time",
+              "copyWorks": "yes"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Target, 2013",
+            "chapter": "insight",
+            "title": "Skimming the tills themselves",
+            "body": [
+              "Criminals who get into a shop’s network don’t need a skimmer. In late 2013 attackers put malware on Target’s checkout tills in the US. It read card data from the tills’ memory in the moment before it was sent on, a <b>RAM scraper</b>. About 40 million cards were taken between 27 November and 15 December.",
+              "In 2014 Home Depot lost about 56 million cards the same way. Every copy worked, because a stripe carries nothing that changes."
+            ],
+            "metrics": {
+              "cardSends": "the same data every time",
+              "copyWorks": "yes"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null,
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "The chip",
+            "chapter": "technique",
+            "title": "A computer with a secret",
+            "body": [
+              "The gold square on a card is a tiny computer. When Alice’s bank made the card, it put a <b>secret key</b> inside that only the chip and the bank know.",
+              "The chip is built so the key can’t be read out: there is no command that returns it, and the hardware resists being opened. The chip only ever uses the key to work things out, which is the idea behind the whole design."
+            ],
+            "changes": [
+              "~ Alice’s card: the chip side"
+            ],
+            "metrics": {
+              "cardSends": "—",
+              "copyWorks": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": []
+            }
+          },
+          {
+            "short": "A one-time code",
+            "chapter": "technique",
+            "title": "A fresh code for every payment",
+            "body": [
+              "When Alice pays, the terminal sends the chip a random number it has just picked, called the <b>unpredictable number</b>. The chip mixes the amount, the date, that number and its own payment counter with the secret key, and produces a short code, the <b>cryptogram</b>.",
+              "Alice’s bank, which knows the key, does the same sum. If the codes match, the payment came from the real chip, for this amount, today."
+            ],
+            "changes": [
+              "+ a cryptogram with every payment"
+            ],
+            "metrics": {
+              "cardSends": "a one-time code",
+              "copyWorks": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Copies fail",
+            "chapter": "insight",
+            "title": "Why a copy is useless",
+            "body": [
+              "Suppose Mallory records everything Alice’s chip sent. Next time a terminal will pick a different random number and the counter will have moved on, so yesterday’s code is wrong for today’s payment. Without the key, Mallory can’t make a new one.",
+              "Copying a chip card’s data gets Mallory only the number and expiry date, and a chip transaction needs more than that."
+            ],
+            "metrics": {
+              "cardSends": "a one-time code",
+              "copyWorks": "no"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Fraud moves",
+            "chapter": "insight",
+            "title": "Fraud moves online",
+            "body": [
+              "The UK made chip and PIN the norm on 14 February 2006. Losses to counterfeit cards fell from their peak of £169.8 million in 2008 to £4.7 million in 2025.",
+              "Criminals moved to where no chip is asked for: online shops, where a card is just a number typed into a form. UK <b>card-not-present</b> fraud reached £423.5 million in 2025, the largest kind of card fraud. Paying Online covers how shops and banks fight back there."
+            ],
+            "metrics": {
+              "cardSends": "a one-time code",
+              "copyWorks": "no"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Pre-play",
+            "chapter": "problem",
+            "title": "When the random number isn’t",
+            "body": [
+              "The design relies on the terminal’s number being unpredictable. In 2012 researchers at Cambridge found ATMs and terminals whose “unpredictable” numbers were nothing of the sort: some simply counted up.",
+              "With a few moments’ access to a card, a crook could ask the chip for codes for the numbers that machine would pick later, and play them back in the right order. They called it the <b>pre-play attack</b>. The fix is a terminal with a real random number generator."
+            ],
+            "metrics": {
+              "cardSends": "a code for a guessed number",
+              "copyWorks": "on weak terminals"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "PIN bypass",
+            "chapter": "problem",
+            "title": "Telling each side a different story",
+            "body": [
+              "In 2010 the same Cambridge group showed a stolen card used without its PIN. A small device between the card and the terminal answered the PIN check itself: it told the terminal “PIN correct” and never asked the card.",
+              "The chip believed the payment had used a signature, the terminal believed the PIN was right, and the receipt said the PIN had been verified. The fix is for the bank to check the chip’s own report of how the payment was verified, which travels inside the cryptogram."
+            ],
+            "metrics": {
+              "cardSends": "a one-time code",
+              "copyWorks": "a stolen card, any PIN"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "In the wild",
+            "chapter": "insight",
+            "title": "A second chip, glued on",
+            "body": [
+              "Criminals in France did exactly this. They built about 40 forged cards from stolen ones, each with a second chip hidden under the first that answered “PIN correct” to any PIN. Banks spotted the fraud in May 2011, when the first arrest was made; more followed.",
+              "The cards were used for about 7,000 payments worth just under €600,000. Forensic experts later X-rayed them and published how they worked, by which time banks had added the check that catches them."
+            ],
+            "metrics": {
+              "cardSends": "a one-time code",
+              "copyWorks": "a stolen card, any PIN"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "The stripe lingers",
+            "chapter": "tradeoff",
+            "title": "The stripe that won’t go away",
+            "body": [
+              "A chip card still has a stripe, so it works in places that only take stripes. And if a chip “fails”, many terminals fall back to swiping. Each fallback is a door for a copied stripe, so skimmers kept working wherever stripes were accepted.",
+              "The stripe is finally going. Mastercard stopped requiring stripes on new cards in Europe from 2024, plans to issue no new striped cards from 2029, and to have none left by 2033."
+            ],
+            "metrics": {
+              "cardSends": "a one-time code, or a stripe",
+              "copyWorks": "where stripes still work"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Recap",
+            "chapter": "recap",
+            "title": "Recap",
+            "body": [
+              "A magnetic stripe sends the same data every time, so skimmers and RAM scrapers could copy cards by the million, as at Target in 2013. A chip keeps a key it never reveals and signs each payment with a one-time cryptogram over the amount, a counter and the terminal’s random number, so a copy fails. Fraud moved online, where no chip is asked for.",
+              "The scorecard: the chip’s key is far too long to guess, though its RSA certificates would need replacing against a quantum computer. Predictable terminal numbers and the PIN bypass were real bugs. A hidden camera still catches PINs, and nothing about AI gives a shortcut to the key."
+            ],
+            "metrics": {
+              "cardSends": "a one-time code",
+              "copyWorks": "no"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null
+              ]
+            }
+          }
+        ]
+      },
+      "omittedExpressions": 108
+    }
+  ]
+}

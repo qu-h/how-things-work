@@ -1,4 +1,4 @@
-## Mục tiêu
+## Mục tiêu học tập
 
 Tính thời gian để điện áp tụ đạt 63,2% điện áp nguồn khi nạp. Dùng cùng mốc thời gian để dự đoán điện áp còn lại khi xả.
 
@@ -6,13 +6,15 @@ Tính thời gian để điện áp tụ đạt 63,2% điện áp nguồn khi n�
 
 Ôn định luật Ohm và cách đổi đơn vị. Một kΩ bằng 1 000 Ω, một µF bằng một phần triệu F.
 
-## Vì sao đường cong thoải dần?
+## Lý thuyết
+
+Tụ có hai bản dẫn ngăn cách bởi lớp cách điện. Khi nạp, hai bản tích điện trái dấu. Độ lớn điện tích trên mỗi bản là Q = CV. Khi điện áp tụ tiến gần 5 V, dòng nạp tiến về 0.
 
 Khi nạp, nguồn 5 V nối với tụ chưa tích điện qua điện trở R. Ban đầu toàn bộ 5 V đặt lên R. Khi điện áp tụ tăng, điện áp trên R giảm nên dòng nạp giảm. Tụ vẫn nhận thêm điện tích, nhưng mỗi giây nhận ít hơn.
 
 Hằng số thời gian τ = RC tính bằng giây khi R tính bằng Ω và C bằng F. Với V₀ = 5 V, điện áp tụ lúc nạp là V(t) = V₀(1 − exp(−t/τ)). Khi xả, ngắt nguồn và nối R giữa hai cực của tụ đã nạp đến 5 V. Khi đó V(t) = V₀ exp(−t/τ).
 
-## Từng bước
+## Từng bước thực hành
 
 1. Chọn 5 kΩ và 200 µF, tắt chế độ xả. Nhấn Phát và quan sát độ dốc lúc đầu.
 2. Chọn Đến mốc τ. Tại 1 s, điện áp đạt khoảng 3,161 V. Tiến hoặc lùi một bước để so sánh hai số đo cách nhau 0,01 s.
@@ -20,9 +22,13 @@ Hằng số thời gian τ = RC tính bằng giây khi R tính bằng Ω và C b
 
 ## Thí nghiệm
 
+Bật xả từ 5 V để mô phỏng lúc ngắt nguồn nhưng vẫn còn tải. Giữ 5 kΩ, so sánh 100 và 400 µF. Đèn báo mờ dần theo điện áp tụ. Nhấn nút τ ở mỗi lần thử. Đèn đạt cùng mức sau 0,5 s và 2 s. Đèn minh họa điện áp, mô hình không tính ngưỡng dẫn của LED thật.
+
 Tắt chế độ xả. Tăng R lên 10 kΩ và giữ C ở 200 µF. Dự đoán thời gian để đạt 3,161 V rồi kiểm tra bằng nút τ. Thử lại với 5 kΩ và 400 µF. Cả hai lần đều cho 2 s vì tích RC bằng nhau. Đọc các số trên trục thời gian vì đồ thị luôn trải từ 0 đến 5τ.
 
-## Dễ nhầm
+## Ngộ nhận thường gặp
+
+Ngắt nguồn chưa chắc làm tụ hết điện. Tụ lý tưởng cô lập giữ điện tích. Khi còn đường qua R, năng lượng tích trữ cấp cho tải trong lúc điện áp giảm.
 
 Một τ chưa phải lúc tụ đầy. Sau mỗi τ, khoảng cách tới điện áp cuối còn khoảng 36,8% khoảng cách trước đó. Ngay cả sau 5τ, điện áp nạp vẫn thấp hơn 5 V khoảng 0,034 V.
 

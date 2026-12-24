@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "practice-db-melting",
+  "slug": "practice-db-melting",
+  "courseId": "system-design",
+  "moduleId": "practice-incidents",
+  "order": 1,
+  "kind": "practice",
+  "practiceType": "incident",
+  "title": {
+    "vi": "Cơ sở dữ liệu quá tải",
+    "en": "The database is melting"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 3,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "practice-db-melting",
+  "parameters": [],
+  "steps": [
+    "choose"
+  ],
+  "learningObjectives": [
+    {
+      "id": "locate",
+      "text": {
+        "vi": "Xác định nút thắt từ tải CPU và kiểu truy vấn.",
+        "en": "Locate a bottleneck using CPU load and query patterns."
+      }
+    },
+    {
+      "id": "cache",
+      "text": {
+        "vi": "Phân tích tác động của cache và cách hạn chế dữ liệu cũ.",
+        "en": "Explain cache effects and ways to limit stale data."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — The database is melting",
+      "url": "https://designed-to-scale.vercel.app/#/practice/db-melting",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Microsoft Azure Architecture Center — Cache-Aside Pattern",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

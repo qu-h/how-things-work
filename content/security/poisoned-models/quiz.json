@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "poisoned-models",
+  "questions": [
+    {
+      "id": "load",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Khi nào pickle có thể chạy mã?",
+        "en": "When can pickle execute code?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Ngay khi nạp",
+            "en": "During loading"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Chỉ khi trả lời",
+            "en": "Only when answering"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Chỉ khi học lại",
+            "en": "Only during retraining"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Khôi phục đối tượng có thể chạy mã trước suy luận.",
+        "en": "Object restoration can execute code before inference."
+      }
+    },
+    {
+      "id": "latent",
+      "type": "single-choice",
+      "objectiveIds": [
+        "defense"
+      ],
+      "prompt": {
+        "vi": "Điều gì còn cần kiểm tra ở bước 7?",
+        "en": "What still needs checking at step 7?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Màu biểu tượng kho",
+            "en": "Hub icon color"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Hành vi trong điều kiện hiếm",
+            "en": "Behavior in rare conditions"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Độ dài tên tệp",
+            "en": "Filename length"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Định dạng chỉ lưu trọng số vẫn giữ quy luật đã học.",
+        "en": "Weights alone still encode learned rules."
+      }
+    },
+    {
+      "id": "inventory",
+      "type": "single-choice",
+      "objectiveIds": [
+        "defense"
+      ],
+      "prompt": {
+        "vi": "Cách nào phát hiện dữ liệu tải lại đã đổi?",
+        "en": "Which check detects a changed download?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Đọc tên miền",
+            "en": "Read the domain"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Đếm số thư mục",
+            "en": "Count folders"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "So mã băm với bản chuẩn tin cậy",
+            "en": "Compare hashes with a trusted baseline"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Nội dung thay đổi làm mã băm khác đi dù địa chỉ giữ nguyên.",
+        "en": "A content change alters the fingerprint even at the same address."
+      }
+    }
+  ]
+}

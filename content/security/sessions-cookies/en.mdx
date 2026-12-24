@@ -1,0 +1,42 @@
+## Learning objectives
+
+Distinguish a cookie’s session ID from server-side session state. Choose a defense for each session risk.
+
+## Prerequisites
+
+Know that a browser sends HTTP requests and receives server responses.
+
+## Theory
+
+HTTP does not automatically associate a request with a prior login. In the bank example a cookie is a small value the browser stores and sends within its scope. Its ID lets the server locate Alice’s session. The cookie need not contain a password or a whole profile.
+
+## Step by step
+
+1. **The bank recognizes Alice** — Locate the issuer.
+2. **Possession matters** — Observe the effect of disclosure.
+3. **Unpredictable IDs** — Compare an unknown ID with a copy.
+4. **HTTPS only** — Find the transport restriction.
+5. **Restrict script access** — Check script access.
+6. **Compromised device** — Explore endpoint limits.
+7. **Rotate at login** — Trace ID rotation.
+8. **Cross-site request** — Identify the requesting browser.
+9. **Restrict cross-site use** — Check the legend for a missing cookie.
+10. **Signed tokens** — Compare token and initial session lifetimes.
+11. **Device binding** — Identify the renewal condition.
+12. **End sessions safely** — Describe both logout actions.
+
+## Experiment
+
+Compare steps 5 and 6. HttpOnly remains set but impersonation changes when the device is compromised. Switch between steps 8 and 9, predict whether the cookie travels and check the legend.
+
+## Common misconceptions
+
+HttpOnly limits script access but does not stop browser requests. SameSite=Strict can also affect legitimate visits from external links.
+
+## Glossary
+
+A session links requests through shared state. Secure restricts transmission to secure connections. CSRF means cross-site request forgery. A token is a time-limited credential in this example.
+
+## Model limitations
+
+Each step isolates a scenario. The 30-day and 15-minute lifetimes illustrate a comparison, not recommendations. No real cookies, network calls or signature checks are performed.

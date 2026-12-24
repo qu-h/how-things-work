@@ -1,0 +1,42 @@
+## Mục tiêu học tập
+
+Dự đoán đường đi của yêu cầu khi máy biên có hoặc thiếu tệp. Chọn cách cập nhật ảnh và bảo vệ nội dung riêng tư.
+
+## Kiến thức cần có
+
+Máy chủ gốc giữ tệp gốc. Cache là bộ nhớ đệm giữ bản sao để phục vụ các lượt sau. Độ trễ đo bằng mili giây (ms).
+
+## Lý thuyết
+
+Mạng phân phối nội dung (CDN) đưa yêu cầu tới máy biên có đường mạng thuận lợi. Nếu bản sao được phép dùng lại và còn hạn, biên có thể trả ngay. Khi trượt, biên hỏi tầng phía sau rồi lưu phản hồi nếu được phép.
+
+Thay ảnh tại gốc không tự báo cho mọi bản sao. Đặt tên tệp theo nội dung giúp mỗi phiên bản có địa chỉ riêng. Cần cập nhật trang HTML chứa liên kết để người xem biết tên mới.
+
+## Từng bước thực hành
+
+1. **Hai thành phố, một máy chủ gốc** — Tính chênh lệch độ trễ giữa hai thành phố.
+2. **Cùng một ảnh cho nhiều người** — Chọn giữa biểu trưng và giỏ hàng để lưu một bản dùng chung. Giải thích vì sao.
+3. **Đưa bản sao đến gần người xem** — So sánh 900 với 9.000 lượt mỗi giây. Bao nhiêu lượt đã tránh được đường dài?
+4. **Biên Sydney vừa khởi động** — Theo đường nạp ảnh ở Sydney. Vì sao Luân Đôn vẫn ở 12 ms?
+5. **Ảnh cũ vẫn còn hạn** — Xác định nơi có ảnh mới và nơi đang trả ảnh cũ.
+6. **Đổi tên theo nội dung** — Dự đoán ảnh hiển thị nếu trình duyệt vẫn dùng trang HTML cũ.
+7. **Lượt truy cập tăng gấp 20** — Đọc tải tại gốc và chỉ ra nhánh nào vẫn chạm gốc.
+8. **Giỏ hàng thuộc về từng người** — So sánh hai đường từ Luân Đôn. Vì sao giảm tỷ lệ trúng ở đây là hợp lý?
+9. **Gộp lượt lấy cùng một tệp** — Đếm số đường nạp vào lớp trung gian và số đường từ đó đến gốc.
+10. **Chọn đường theo nội dung** — Giải thích đường đi cho ba trường hợp gồm ảnh có sẵn, ảnh mới và giỏ riêng.
+
+## Thí nghiệm
+
+Dừng ở bước 3. Dự đoán thành phố nào chậm đi nếu chỉ xóa bộ đệm ở Úc. Sang bước 4, Sydney tăng từ 15 lên 95 ms còn Luân Đôn vẫn là 12 ms. Sang bước 5, tốc độ đã phục hồi. Liệu điều đó có chứng minh ảnh là bản mới nhất không?
+
+## Ngộ nhận thường gặp
+
+Tỷ lệ trúng cao không đảm bảo đúng người nhận. Chỉ thị `private` cấm bộ đệm dùng chung lưu phản hồi nhưng vẫn cho phép bộ đệm riêng lưu nếu đủ điều kiện. Dùng `no-store` khi cần yêu cầu mọi bộ đệm không lưu phản hồi.
+
+## Thuật ngữ
+
+**TTL** là khoảng thời gian bản sao được coi là còn mới. **Khóa bộ đệm** phân biệt các bản sao. **Origin shield** là lớp đệm giữa nhiều máy biên và máy chủ gốc.
+
+## Giới hạn mô hình
+
+Hai thành phố đại diện cho hai đường mạng. Số liệu từng cảnh lấy từ kịch bản minh họa, không phải phép đo. Tổng lưu lượng và phạm vi tính tỷ lệ trúng không được cố định giữa các cảnh. Không suy tải gốc từ một tỷ lệ duy nhất. Tốc độ hoạt ảnh không biểu thị thời gian thực.

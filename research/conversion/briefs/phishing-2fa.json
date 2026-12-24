@@ -1,0 +1,457 @@
+{
+  "lessonId": "phishing-2fa",
+  "courseId": "security",
+  "moduleId": "identity",
+  "order": 3,
+  "kind": "lesson",
+  "action": "new",
+  "family": "scene",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "well-kept-secrets.vercel.app",
+      "sourceId": "phishing-2fa",
+      "url": "https://well-kept-secrets.vercel.app/#/phishing-2fa/1"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "phishing-2fa",
+        "title": "Phishing & Two-Factor",
+        "summary": "SMS codes, SIM swaps, real-time phishing and the keys that stop it.",
+        "minutes": 14,
+        "level": "beginner",
+        "metrics": [
+          "secondFactor",
+          "phishable",
+          "actsAsAlice"
+        ],
+        "legend": [
+          "letter",
+          "sealed",
+          "tampered"
+        ],
+        "goals": [
+          {
+            "text": "Why a text message is the weakest second factor",
+            "step": 2
+          },
+          {
+            "text": "How a fake page beats codes in real time",
+            "step": 4
+          },
+          {
+            "text": "Why security keys can’t be phished",
+            "step": 8
+          },
+          {
+            "text": "The way around every factor: the help desk",
+            "step": 10
+          }
+        ],
+        "steps": [
+          {
+            "short": "Two factors",
+            "chapter": "setup",
+            "title": "A password isn’t enough",
+            "body": [
+              "Passwords leak from breaches, get guessed, and get typed into the wrong page. So banks ask for a second thing: something Alice <b>has</b>, usually her phone, on top of something she <b>knows</b>.",
+              "A stolen password alone should then get Mallory nowhere. This lesson is about how well each kind of second factor keeps that promise."
+            ],
+            "metrics": {
+              "secondFactor": "none",
+              "phishable": "yes",
+              "actsAsAlice": "with the password"
+            },
+            "scene": {
+              "links": {},
+              "flows": [
+                null,
+                {
+                  "route": [
+                    "down"
+                  ],
+                  "kind": "sealed",
+                  "rate": 0.6
+                }
+              ]
+            }
+          },
+          {
+            "short": "SMS codes",
+            "chapter": "solution",
+            "title": "A code by text message",
+            "body": [
+              "The simplest second factor: after the password, the bank texts Alice a 6-digit code to type in. A guess has a 1 in 1,000,000 chance, and the bank allows only a few tries.",
+              "Mallory with Alice’s password now also needs Alice’s phone, or at least her phone number. That turns out to be the weak spot."
+            ],
+            "changes": [
+              "+ a code by text message"
+            ],
+            "metrics": {
+              "secondFactor": "SMS code",
+              "actsAsAlice": "no"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                {
+                  "route": [
+                    "bc",
+                    "cp"
+                  ],
+                  "kind": "letter",
+                  "caption": "481 920",
+                  "rate": 0.6
+                }
+              ]
+            }
+          },
+          {
+            "short": "SIM swap",
+            "chapter": "problem",
+            "title": "Taking the phone number",
+            "body": [
+              "A phone number belongs to the mobile carrier, not the phone. Mallory calls the carrier, pretends to be Alice, and asks for her number on a new SIM card. Now Alice’s texts, codes included, arrive on Mallory’s phone.",
+              "On 30 August 2019 attackers hijacked the phone number linked to the Twitter account of Twitter’s own chief executive, Jack Dorsey, and used Twitter’s tweet-by-text feature to post offensive tweets from it."
+            ],
+            "changes": [
+              "~ Alice’s number, on Mallory’s SIM"
+            ],
+            "metrics": {
+              "actsAsAlice": "yes"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "bc",
+                    "cm"
+                  ],
+                  "kind": "letter",
+                  "caption": "481 920",
+                  "rate": 0.6
+                }
+              ]
+            }
+          },
+          {
+            "short": "Authenticator",
+            "chapter": "solution",
+            "title": "Codes made on the phone",
+            "body": [
+              "An <b>authenticator app</b> needs no phone network. When Alice sets it up, the bank and the app share a secret once, by QR code. After that, both compute the code from the secret and the clock.",
+              "Every 30 seconds: code = HMAC(secret, current 30-second count), usually 6 digits. Moving Alice’s number gets Mallory nothing, because the code never travels by text."
+            ],
+            "changes": [
+              "~ an authenticator app instead of texts"
+            ],
+            "metrics": {
+              "secondFactor": "app code",
+              "actsAsAlice": "no"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                {
+                  "route": [
+                    "down"
+                  ],
+                  "kind": "sealed",
+                  "rate": 0.6
+                }
+              ]
+            }
+          },
+          {
+            "short": "Real-time",
+            "chapter": "problem",
+            "title": "A fake page that passes it all on",
+            "body": [
+              "Mallory texts Alice a link to bank-login.example, a copy of the bank’s page, with a padlock of its own. Alice types her password and her code; Mallory’s server types them into the real bank within seconds, before the code expires, and keeps the session cookie.",
+              "In August 2022 this caught employees at Twilio and many other firms: Group-IB counted over 130 organisations hit by the same campaign."
+            ],
+            "changes": [
+              "+ Mallory’s fake login page"
+            ],
+            "metrics": {
+              "phishable": "yes",
+              "actsAsAlice": "yes"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Push",
+            "chapter": "technique",
+            "title": "Approve on the phone",
+            "body": [
+              "Typing codes is a chore, so many services send a <b>push prompt</b> instead: the bank’s app pops up “Sign in? Approve or Deny”, and one tap finishes the login.",
+              "It’s faster for Alice. It also means the decision is a single tap on whatever prompt arrives, whoever caused it."
+            ],
+            "changes": [
+              "~ a push prompt instead of a code"
+            ],
+            "metrics": {
+              "secondFactor": "push prompt",
+              "phishable": "yes",
+              "actsAsAlice": "no"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                {
+                  "route": [
+                    "bp"
+                  ],
+                  "kind": "ping",
+                  "caption": "approve?",
+                  "rate": 0.6,
+                  "bounce": true
+                }
+              ]
+            }
+          },
+          {
+            "short": "Push fatigue",
+            "chapter": "problem",
+            "title": "Ask until they say yes",
+            "body": [
+              "With the password, Mallory can trigger prompt after prompt, late at night. In September 2022 an attacker did this to an Uber contractor and, by the attacker’s own account, messaged them on WhatsApp posing as Uber IT, saying the prompts would stop once one was accepted.",
+              "The contractor eventually tapped Approve, and the attacker was inside Uber’s systems. Uber said it believed the attacker was linked to the Lapsus$ group."
+            ],
+            "changes": [
+              "+ prompt after prompt"
+            ],
+            "metrics": {
+              "actsAsAlice": "yes"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "mb"
+                  ],
+                  "kind": "tampered",
+                  "caption": "login again",
+                  "rate": 1.4
+                },
+                {
+                  "route": [
+                    "bp"
+                  ],
+                  "kind": "ping",
+                  "caption": "approve?",
+                  "rate": 1.4
+                }
+              ]
+            }
+          },
+          {
+            "short": "Number matching",
+            "chapter": "solution",
+            "title": "Type the number on the screen",
+            "body": [
+              "Number matching stops blind approvals: the login screen shows two digits, and the phone asks Alice to type them. A prompt she didn’t start has no number in front of her. Microsoft made it compulsory in its Authenticator app in May 2023.",
+              "It doesn’t stop a fake page that relays everything live: Mallory just shows Alice the number."
+            ],
+            "changes": [
+              "~ number matching"
+            ],
+            "metrics": {
+              "secondFactor": "push + number",
+              "actsAsAlice": "no"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                {
+                  "route": [
+                    "bp"
+                  ],
+                  "kind": "ping",
+                  "caption": "47?",
+                  "rate": 0.6,
+                  "bounce": true
+                }
+              ]
+            }
+          },
+          {
+            "short": "Security keys",
+            "chapter": "solution",
+            "title": "A key that checks the address",
+            "body": [
+              "A <b>security key</b> doesn’t show Alice anything to copy. The browser tells it which site is asking, and the key signs a fresh challenge together with that address, using a key pair it made just for that site.",
+              "On Mallory’s page the address is bank-login.example. The key has nothing for that site, and even a relayed signature names the wrong address, so the real bank rejects it."
+            ],
+            "changes": [
+              "~ a security key, bound to the site’s address"
+            ],
+            "metrics": {
+              "secondFactor": "security key",
+              "phishable": "no",
+              "actsAsAlice": "no"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "touch"
+                  ],
+                  "kind": "key",
+                  "rate": 0.6
+                },
+                null
+              ]
+            }
+          },
+          {
+            "short": "Cloudflare",
+            "chapter": "insight",
+            "title": "Same attack, same week",
+            "body": [
+              "The campaign that hit Twilio also targeted Cloudflare. Three Cloudflare employees typed their passwords into the fake page, but the company used security keys, and the attackers got no further.",
+              "Google had found the same: after requiring security keys for its 85,000-plus employees from early 2017, it had no reported takeovers of their work accounts."
+            ],
+            "changes": [],
+            "metrics": {
+              "phishable": "no"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Help desk",
+            "chapter": "problem",
+            "title": "The way around every factor",
+            "body": [
+              "Every factor has a reset: people lose phones and keys, and someone has to let them back in. In September 2023 attackers said they had found an MGM Resorts employee on LinkedIn, rung MGM’s IT help desk pretending to be them, and talked their way into the account.",
+              "Hotel systems went down across the company, and MGM told US regulators it expected a hit of about $100 million to its quarterly earnings. Recovery needs checks as strong as the login itself."
+            ],
+            "changes": [
+              "+ a call to the help desk"
+            ],
+            "metrics": {
+              "secondFactor": "reset by phone call",
+              "actsAsAlice": "yes"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "mb"
+                  ],
+                  "kind": "tampered",
+                  "caption": "reset my login",
+                  "rate": 0.6,
+                  "bounce": true
+                }
+              ]
+            }
+          },
+          {
+            "short": "Ranking",
+            "chapter": "tradeoff",
+            "title": "Not all second factors are equal",
+            "body": [
+              "Any second factor beats none: it stops the stolen-password attacks that are by far the most common. But only factors that check the site’s address stop a real-time fake page.",
+              "Text messages also fail to SIM swaps, codes and push prompts fail to relays, and every one of them is only as strong as its reset process."
+            ],
+            "changes": [],
+            "metrics": {
+              "secondFactor": "security key",
+              "phishable": "no"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "touch"
+                  ],
+                  "kind": "key",
+                  "rate": 0.6
+                },
+                null,
+                {
+                  "route": [
+                    "down"
+                  ],
+                  "kind": "sealed",
+                  "rate": 0.6
+                }
+              ]
+            }
+          },
+          {
+            "short": "Recap",
+            "chapter": "recap",
+            "title": "Recap",
+            "body": [
+              "A second factor turns a stolen password into a dead end, but texts can be redirected with a SIM swap, codes and prompts can be relayed by a fake page in real time, and push prompts can be approved out of tiredness. Security keys and passkeys check the site’s address, so a fake page gets nothing, and the help desk becomes the target instead.",
+              "The scorecard: brute force, quantum computers, bugs and AI barely touch it; people typing codes into fake pages, approving prompts and resetting accounts on the phone break it."
+            ],
+            "metrics": {
+              "secondFactor": "security key",
+              "phishable": "no",
+              "actsAsAlice": "no"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "touch"
+                  ],
+                  "kind": "key",
+                  "rate": 0.6
+                },
+                null,
+                {
+                  "route": [
+                    "down"
+                  ],
+                  "kind": "sealed",
+                  "rate": 0.6
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "omittedExpressions": 58
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "comparator",
+  "questions": [
+    {
+      "id": "reference",
+      "type": "single-choice",
+      "objectiveIds": [
+        "explain"
+      ],
+      "prompt": {
+        "vi": "Hai điện trở 10 kΩ chia đều nguồn 3 V. V+ bằng bao nhiêu?",
+        "en": "Two 10 kΩ resistors split 3 V equally. What is V+?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "3 V",
+            "en": "3 V"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "1,5 V",
+            "en": "1.5 V"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "0 V",
+            "en": "0 V"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Mỗi điện trở chịu một nửa điện áp nguồn.",
+        "en": "Each resistor drops half the supply voltage."
+      }
+    },
+    {
+      "id": "dim",
+      "type": "single-choice",
+      "objectiveIds": [
+        "predict"
+      ],
+      "prompt": {
+        "vi": "Giảm đèn bàn từ 60% xuống 10%. Đèn ngủ sẽ thế nào?",
+        "en": "Dim the desk lamp from 60% to 10%. What happens to the night light?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Bật sáng",
+            "en": "Turns on"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Vẫn tắt",
+            "en": "Stays off"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Sáng ở mức 10%",
+            "en": "Glows at 10%"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Điện trở quang tăng làm V− xuống dưới 1,5 V. Đầu ra lên 3 V.",
+        "en": "The LDR resistance rises, pushing V− below 1.5 V. Output rises to 3 V."
+      }
+    },
+    {
+      "id": "threshold",
+      "type": "single-choice",
+      "objectiveIds": [
+        "predict"
+      ],
+      "prompt": {
+        "vi": "Tăng độ sáng từ 33% lên 34%. Đầu ra thay đổi ra sao?",
+        "en": "Raise brightness from 33% to 34%. How does the output change?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "0 V → 3 V",
+            "en": "0 V → 3 V"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "3 V → 3 V",
+            "en": "3 V → 3 V"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "3 V → 0 V",
+            "en": "3 V → 0 V"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "V− vượt qua V+ nên đầu ra chuyển xuống mức thấp.",
+        "en": "V− crosses above V+, switching the output low."
+      }
+    }
+  ]
+}

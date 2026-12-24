@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "pot",
+  "questions": [
+    {
+      "id": "track",
+      "type": "single-choice",
+      "objectiveIds": [
+        "track"
+      ],
+      "prompt": {
+        "vi": "Ở 75%, đoạn dải đang dùng có điện trở bao nhiêu?",
+        "en": "How much track resistance is in use at 75%?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "7 500 Ω",
+            "en": "7 500 Ω"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "2 500 Ω",
+            "en": "2 500 Ω"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "220 Ω",
+            "en": "220 Ω"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Còn một phần tư dải 10 kΩ trên đường đi của dòng điện.",
+        "en": "A quarter of the 10 kΩ track remains in the current path."
+      }
+    },
+    {
+      "id": "dim",
+      "type": "single-choice",
+      "objectiveIds": [
+        "current"
+      ],
+      "prompt": {
+        "vi": "Xoay từ 50% về 0% thì đèn thế nào?",
+        "en": "What happens when turning from 50% to 0%?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Sáng hơn",
+            "en": "Brighter"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Không đổi",
+            "en": "Unchanged"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Mờ hơn",
+            "en": "Dimmer"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Đoạn dải tăng từ 5 lên 10 kΩ khiến dòng điện giảm.",
+        "en": "The active segment increases from 5 to 10 kΩ, reducing current."
+      }
+    },
+    {
+      "id": "limit",
+      "type": "single-choice",
+      "objectiveIds": [
+        "limit"
+      ],
+      "prompt": {
+        "vi": "Ở 100%, linh kiện nào vẫn hạn dòng cho LED?",
+        "en": "At 100%, what still limits LED current?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Điện trở 220 Ω",
+            "en": "The 220 Ω resistor"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Cả dải 10 kΩ",
+            "en": "The full 10 kΩ track"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Chân để hở",
+            "en": "The unused pin"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Điện trở cố định vẫn nối tiếp đèn khi con chạy đến cuối hành trình.",
+        "en": "The fixed resistor stays in series at the end of travel."
+      }
+    }
+  ]
+}

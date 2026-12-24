@@ -1,0 +1,43 @@
+## Learning objectives
+
+- Distinguish authorization codes, access tokens and ID tokens.
+- Explain code protection and spot excessive permissions.
+
+## Prerequisites
+
+You know a browser can move between sites and one account can connect to multiple apps.
+
+## Theory
+
+OAuth allows limited delegation. A Google sign-in button can hide two questions. Does the app need your identity to start a session or permission to read photos for printing? OpenID Connect adds identity information to OAuth. Both needs can coexist and require separate checks.
+
+## Step by step
+
+1. **An app asks for a password.** Locate the password recipient. Name an action beyond printing that you would prevent.
+2. **Google asks the user.** Compare where the password goes with step one. What new grant follows a refusal?
+3. **Code then token.** Trace the browser path and then the direct exchange. Which item travels through the browser?
+4. **Photo read access only.** Predict the result if the app tries to send mail under this grant.
+5. **Wrong return address.** Compare with step 3. Find the intended recipient.
+6. **Binding with PKCE.** Keep the code misdirected. Identify the extra proof needed for a token.
+7. **Exact registered address.** Which check governs delivery and which governs redemption?
+8. **Confirm identity.** Choose the token for starting a session and the one for calling the photo service.
+9. **Real screen, suspicious request.** Spot a permission unrelated to printing and decide whether to continue.
+10. **Protect access tokens.** If a photo token leaks, what remains outside its scope?
+11. **Review connected apps.** Name one future action revocation can prevent and one past action it cannot undo.
+12. **Enough access to print.** Retell the flow from approval to printing. Identify when the user can withhold consent.
+
+## Experiment
+
+Compare steps 5 and 6 assuming the same misdelivery. Record why no token is issued at step 6. At step 9 predict whether PKCE prevents voluntary mail consent and check the misuse indicator.
+
+## Common misconceptions
+
+“A Google dialog means the app is safe.” The provider displays the request. You still need to check the app name and whether the permissions fit your task.
+
+## Glossary
+
+A **scope** limits allowed actions. **PKCE** binds redemption to the initiating request. A **bearer token** allows its holder to exercise a valid grant.
+
+## Model limitations
+
+The printer and photo grants are illustrative. Step 5 uses a public client scenario. Token renewal, revocation delays and provider specifics are omitted.

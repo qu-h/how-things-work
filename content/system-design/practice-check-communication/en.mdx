@@ -1,0 +1,24 @@
+## Scenario
+
+A shopping app needs three calls to load a profile. On a weak connection, a shopper resends an order and receives two notifications. The team wants to know what each participant received and acknowledged.
+
+## Your task
+
+Answer ten questions. Trace one order ID from phone to database, queue and browser. At each hop, imagine a crash after processing but before acknowledgment.
+
+## Takeaway
+
+Missing acknowledgment leaves the outcome uncertain. Use stable identifiers to recognize retries. Distinguish a job for one worker from an event that several services need to receive.
+
+## Review
+
+- [1. REST, RPC & GraphQL · step 4](/en/lessons/apis/?step=graphql)
+- [2. REST, RPC & GraphQL · step 2](/en/lessons/apis/?step=rest)
+- [3. REST, RPC & GraphQL · step 8](/en/lessons/apis/?step=versions)
+- [4. Message Queues · step 6](/en/lessons/queues/?step=ack)
+- [5. Message Queues · step 10](/en/lessons/queues/?step=pressure)
+- [6. Message Queues · step 9](/en/lessons/queues/?step=partitions)
+- [7. Pub/Sub & Events · step 4](/en/lessons/pubsub/?step=queue)
+- [8. Pub/Sub & Events · step 8](/en/lessons/pubsub/?step=outbox)
+- [9. Real-time Updates · step 5](/en/lessons/realtime/?step=sse)
+- [10. Real-time Updates · step 7](/en/lessons/realtime/?step=relay)

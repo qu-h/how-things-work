@@ -1,0 +1,34 @@
+## Mục tiêu học tập
+
+- Liên hệ điện áp A0 với mã số đọc được.
+- Tính giá trị điều chế độ rộng xung (PWM) từ mã đầu vào.
+
+## Kiến thức cần có
+
+Biết chân vào, chân ra và cách mắc LED qua điện trở.
+
+## Lý thuyết
+
+Biến trở chia điện áp giữa 5 V và GND. Con chạy đưa một phần điện áp đến A0. Bộ chuyển đổi tương tự sang số (ADC) của Uno cho mã từ 0 đến 1023. Phép chia nguyên cho 4 ghép mỗi bốn mã thành một mức PWM từ 0 đến 255. D9 bật càng lâu trong mỗi chu kỳ, LED càng sáng.
+
+## Từng bước thực hành
+
+1. Ngắt nguồn USB 5 V trước khi đổi dây. Tìm con chạy A0 và đường D9 qua điện trở 220 Ω và LED về GND.
+2. Xoay núm từ 0 tới 1023. Đối chiếu điện áp với mã ADC trong bảng dữ liệu nối tiếp.
+3. Đặt núm ở 620. Dự đoán rồi kiểm tra D9 ở mức 155. Tiến một bước để xem mẫu tiếp theo.
+
+## Thí nghiệm
+
+Thử lần lượt 508, 511 và 512. Hai mã đầu cùng cho 127. Mã thứ ba cho 128. Tìm mã nhỏ nhất khiến LED sáng trong mô hình.
+
+## Ngộ nhận thường gặp
+
+Giá trị 128 không đặt D9 ở điện áp cố định 2,5 V. D9 chuyển nhanh giữa hai mức và ở mức cao khoảng nửa chu kỳ.
+
+## Thuật ngữ
+
+Con chạy là tiếp điểm di động. Hệ số lấp đầy là phần thời gian tín hiệu ở mức cao trong một chu kỳ.
+
+## Giới hạn mô hình
+
+Mô hình dùng biến trở tuyến tính lý tưởng và hiển thị PWM trung bình. Mẫu đầu ở 0 ms, sau đó cách nhau 50 ms. Đổi tham số sẽ tính lại lịch sử với vị trí mới.

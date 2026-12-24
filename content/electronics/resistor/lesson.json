@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "resistor",
+  "slug": "resistor",
+  "courseId": "electronics",
+  "moduleId": "resistors",
+  "order": 1,
+  "title": {
+    "vi": "Điện trở hoạt động thế nào?",
+    "en": "How a resistor works"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 8,
+  "prerequisites": [],
+  "renderer": "2d",
+  "simulationId": "resistor",
+  "parameters": [
+    {
+      "id": "power",
+      "label": {
+        "vi": "Bật nguồn 3 V",
+        "en": "Enable 3 V supply"
+      },
+      "default": false,
+      "type": "toggle"
+    },
+    {
+      "id": "resistance",
+      "label": {
+        "vi": "Điện trở nối tiếp",
+        "en": "Series resistance"
+      },
+      "default": "10",
+      "type": "select",
+      "options": [
+        {
+          "value": "10",
+          "label": {
+            "vi": "10 Ω",
+            "en": "10 Ω"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "vi": "20 Ω",
+            "en": "20 Ω"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "vi": "30 Ω",
+            "en": "30 Ω"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "vi": "50 Ω",
+            "en": "50 Ω"
+          }
+        },
+        {
+          "value": "90",
+          "label": {
+            "vi": "90 Ω",
+            "en": "90 Ω"
+          }
+        },
+        {
+          "value": "140",
+          "label": {
+            "vi": "140 Ω",
+            "en": "140 Ω"
+          }
+        }
+      ]
+    },
+    {
+      "id": "board",
+      "label": {
+        "vi": "Bảng cắm thử",
+        "en": "Breadboard"
+      },
+      "default": false,
+      "type": "toggle"
+    }
+  ],
+  "steps": [
+    "start",
+    "limit",
+    "stall"
+  ],
+  "learningObjectives": [
+    {
+      "id": "start",
+      "text": {
+        "vi": "Tính dòng qua quạt khi bật nguồn.",
+        "en": "Calculate fan current with the supply on."
+      }
+    },
+    {
+      "id": "limit",
+      "text": {
+        "vi": "Dự đoán tác dụng của điện trở nối tiếp.",
+        "en": "Predict the effect of series resistance."
+      }
+    },
+    {
+      "id": "stall",
+      "text": {
+        "vi": "Phân biệt quạt đứng yên với mạch mất điện.",
+        "en": "Distinguish a stalled fan from a circuit without power."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Electronics 101 — How a resistor works",
+      "url": "https://electronics-101-six.vercel.app/resistor",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "College Physics 20.2 — Ohm’s Law: Resistance and Simple Circuits",
+      "url": "https://pressbooks.bccampus.ca/collegephysics/chapter/ohms-law-resistance-and-simple-circuits/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

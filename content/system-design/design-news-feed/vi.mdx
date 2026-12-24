@@ -1,0 +1,42 @@
+## Mục tiêu học tập
+
+So sánh chi phí ghép bài lúc đọc và phân phối lúc đăng. Chọn cách phân trang và phục hồi danh sách khi dữ liệu thay đổi.
+
+## Kiến thức cần có
+
+Một tác giả có thể có nhiều người theo dõi. Bộ nhớ đệm (cache) giữ dữ liệu để dùng lại nhanh.
+
+## Lý thuyết
+
+Khi kéo dữ liệu (pull), mỗi lần mở đều phải ghép các nguồn. Khi đẩy dữ liệu (push), mỗi bài đăng tạo việc cho từng người theo dõi. Tỷ lệ đọc cao khiến việc chuẩn bị trước có lợi, nhưng số người theo dõi quyết định chi phí của từng bài.
+
+## Từng bước thực hành
+
+1. Chỉ vào đường đọc và nêu yêu cầu nào cho phép xử lý nền.
+2. Chia hai tổng theo ngày để kiểm tra tỷ lệ 40 lần.
+3. So sánh 600 ms với mục tiêu mở bảng tin.
+4. Nhân 23.000 với 200 rồi xem vì sao số nguồn mỗi lượt vẫn giữ nguyên.
+5. Theo đường ghi đến danh sách rồi so sánh hai chỉ số thời gian.
+6. Dự đoán điều gì xảy ra nếu Mai xóa bài sau khi mã đã được phát.
+7. Đổi 500 giây ra phút rồi kiểm tra xem chỉ số mở bảng tin có đổi không.
+8. Tìm nguồn tạo thêm 20 ms trong kịch bản kết hợp.
+9. Dự đoán cách phục vụ An sau 45 ngày vắng mặt.
+10. So sánh vị trí thứ 20 trước và sau khi có ba bài mới.
+11. Tìm hai loại dữ liệu cần giữ để phục hồi bảng tin.
+12. Giải thích vì sao bài của Mai và bài của ca sĩ đi hai đường khác nhau.
+
+## Thí nghiệm
+
+Dừng ở bước 7. Tính 50.000.000 ÷ 100.000 = 500 giây. Sang bước 8, kiểm tra số lượt ghi danh sách của ca sĩ giảm về 0 trong khi thời gian đọc tăng từ 40 lên 60 ms. Lùi lại để xác định ai chịu chi phí ở mỗi bước.
+
+## Ngộ nhận thường gặp
+
+Mở nhanh chưa chắc thấy bài mới nhất. Mất danh sách cũng chưa làm mất bài nếu dữ liệu gốc còn nguyên.
+
+## Thuật ngữ
+
+Fan-out là phân phối một bài đến nhiều danh sách. Con trỏ là mốc sắp xếp dùng để đọc tiếp. Nạp theo lô là lấy nội dung của nhiều mã trong một yêu cầu.
+
+## Giới hạn mô hình
+
+Các độ trễ và ngưỡng là giả định minh họa. Sơ đồ gộp quan hệ theo dõi và bài đăng vào một nút, không mô phỏng quyền xem hay thuật toán xếp hạng.

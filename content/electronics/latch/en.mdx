@@ -1,0 +1,36 @@
+## Learning objectives
+
+- Write a bit using Set and Reset.
+- Explain how feedback preserves Q after release.
+
+## Prerequisites
+
+You know that NAND produces a zero only when both inputs are high.
+
+## Theory
+
+Look at the control pins after releasing a button. Both read 1, yet the light can be on or off depending on the last press. Predicting Q requires a piece of history.
+
+The upper output Q feeds the lower gate. Its complementary output Q̅ returns to the upper gate. Bars over S̅ and R̅ mean that a low level asserts each command. Pressing Set takes S̅ low and forces Q high. The lower gate now sees two ones, driving Q̅ low. That zero keeps Q high when S̅ returns high.
+
+## Step by step
+
+1. Hold Set. Find S̅ = 0 and watch the light at Q turn on.
+2. Release the button. Trace Q̅ = 0 back to the upper gate. Both controls are high again and Q stays high.
+3. Press Reset and release. R̅ goes low, forcing Q̅ high. Both upper inputs are now high, so Q falls to zero and the light stays off after release.
+
+## Experiment
+
+Press Set twice, releasing it each time. Record Q after each release. Now press Reset followed by Set and compare. Set always writes 1 regardless of the previous value.
+
+## Common misconceptions
+
+Releasing a button does not erase the bit. The feedback paths still connect the two gates. The wires cross in the middle without making contact there.
+
+## Glossary
+
+A latch stores a bit while powered. Feedback routes an output back to an input. The two stable states correspond to Q being 0 or 1.
+
+## Model limitations
+
+The model starts with Q low and accepts one command at a time. Real hardware may power up in either state without initialization. Propagation delay, power loss and simultaneous release of two low controls are omitted.

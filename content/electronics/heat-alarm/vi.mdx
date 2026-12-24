@@ -1,0 +1,37 @@
+## Mục tiêu học tập
+
+Giải thích vì sao điện trở cảm biến giảm khi nóng lên. Dự đoán khi nào đèn báo sáng từ điện áp chia áp.
+
+## Kiến thức cần có
+
+Biết điện trở được đo bằng ôm (Ω) và 1 kΩ bằng 1000 Ω.
+
+## Lý thuyết
+
+Điện trở nhiệt có hệ số nhiệt âm (NTC) dẫn điện tốt hơn khi nóng lên vì vật liệu bán dẫn có thêm hạt tải điện tự do. Nó nằm trên điện trở cố định 2,4 kΩ. Khi chưa nối cực gốc, điện áp giữa hai điện trở bằng 3 V nhân với 2,4 kΩ rồi chia cho tổng điện trở. Vì vậy, khi nóng lên, điện áp này tăng.
+
+Transistor NPN là linh kiện dùng dòng nhỏ ở cực gốc để điều khiển dòng qua điốt phát quang (LED). Khi điện áp cực gốc vượt khoảng 0,65 V, dòng cực gốc bắt đầu tăng và kéo điện áp thực xuống so với đường cong không tải.
+
+## Từng bước thực hành
+
+1. Bật nguồn ở 20 °C. Điện áp không tải xấp xỉ 0,48 V và đèn tắt.
+2. Nhấn giữ để làm ấm đến 35 °C. So sánh số đo cực gốc với điện áp không tải khi đèn sáng.
+3. Thả nút. Khi cảm biến nguội, ghi nhiệt độ đầu tiên mà đèn tắt.
+
+## Thí nghiệm
+
+Đợi nhiệt độ về 20 °C. Dùng thanh trượt đặt lần lượt 25 °C và 30 °C. Ở 25 °C, điện trở là 10 kΩ. Dự đoán điện áp không tải ở 30 °C sẽ lớn hay nhỏ hơn trước khi đọc kết quả.
+
+## Ngộ nhận thường gặp
+
+- Điện trở giảm ở nhánh trên làm điện áp điểm giữa tăng. Đổi vị trí hai điện trở sẽ đảo chiều đáp ứng.
+- Đồ thị biểu diễn điện áp không tải theo nhiệt độ. Trục ngang không đo thời gian.
+
+## Thuật ngữ
+
+- **Không tải** — điểm giữa chưa cấp dòng cho cực gốc.
+- **Cực gốc** — đầu điều khiển của transistor.
+
+## Giới hạn mô hình
+
+Mô hình dùng NTC 10 kΩ ở 25 °C với hệ số B bằng 3950 K. Nhiệt độ thay đổi đều theo thao tác. Mốc hiển thị đèn sáng là 0,1 mA. Mạch minh họa không dùng để cảnh báo cháy.

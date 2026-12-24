@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "practice-spof",
+  "slug": "practice-spof",
+  "courseId": "system-design",
+  "moduleId": "practice-weak-points",
+  "order": 1,
+  "kind": "practice",
+  "practiceType": "spot",
+  "title": {
+    "vi": "Tìm điểm lỗi đơn",
+    "en": "Find the single points of failure"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 2,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "practice-spof",
+  "parameters": [],
+  "steps": [
+    "choose"
+  ],
+  "learningObjectives": [
+    {
+      "id": "path",
+      "text": {
+        "vi": "Nhận ra thành phần bắt buộc trên mọi tuyến.",
+        "en": "Identify components required on every path."
+      }
+    },
+    {
+      "id": "reserve",
+      "text": {
+        "vi": "Xác định điều kiện để máy còn lại tiếp quản.",
+        "en": "Identify when a surviving server can take over."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — Find the single points of failure",
+      "url": "https://designed-to-scale.vercel.app/#/practice/spof",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "AWS Well-Architected — REL10-BP01 Deploy the workload to multiple locations",
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_fault_isolation_multiaz_region_system.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

@@ -1,0 +1,41 @@
+## Learning objectives
+
+Distinguish upgrading a machine from adding replicas. Predict the effects of failure and startup delay.
+
+## Prerequisites
+
+A client sends a request to a server and may time out while waiting.
+
+## Theory
+
+Vertical scaling adds resources to one server. Horizontal scaling divides work across servers. When arrivals exceed capacity, queues grow until work is rejected or times out.
+
+## Step by step
+
+1. Trace a round trip between the users and A.
+2. Subtract 400 from 480 to estimate excess arrivals per second before drops.
+3. Compare p95 before and after the upgrade at 480 requests per second.
+4. Find evidence of overload despite a monthly cost of USD 7,200.
+5. Predict the error rate if A stops responding.
+6. Count the branches and divide 20,000 by that count.
+7. Check what happens to cost when demand falls by 90%.
+8. Calculate monthly savings from USD 14,400 down to 10,800.
+9. Choose a start time to have the servers ready at noon.
+10. Compare errors with the earlier single-server outage.
+11. Choose a strategy for a scheduled sale and explain when to act.
+
+## Experiment
+
+Toggle steps 7 and 8. At 2,000 requests per second p95 stays at 90 ms. Running fewer machines overnight saves USD 3,600 per month, or 25%.
+
+## Common misconceptions
+
+Adding replicas alone does not redirect clients. In step 10 three healthy machines never see B’s share.
+
+## Glossary
+
+CPU means central processing unit. At p95, 95% of successful responses complete within that duration. A single point of failure can take down the entire service.
+
+## Model limitations
+
+Prices, delays and errors are scenario values. Arrow speed does not measure throughput. Shared storage bottlenecks are omitted.

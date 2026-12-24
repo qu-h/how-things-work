@@ -1,0 +1,36 @@
+## Mục tiêu học tập
+
+Tính hệ số khuếch đại từ hai số đo dòng. Phân biệt vùng khuếch đại với vùng bão hòa khi đổi điện trở.
+
+## Kiến thức cần có
+
+Biết dùng định luật Ohm và đổi từ mA sang µA bằng cách nhân với 1 000.
+
+## Lý thuyết
+
+Giữ nguyên nguồn 3 V và nhánh đèn. Chỉ thay điện trở cực gốc RB. Vì điện áp giữa cực gốc và cực phát gần 0,65 V, dòng cực gốc IB xấp xỉ 2,35 V chia cho RB. Điện trở càng lớn thì dòng càng nhỏ.
+
+Trong vùng khuếch đại, hệ số β bằng dòng cực góp IC chia cho IB khi hai dòng cùng đơn vị. Trên đồ thị, mỗi khi IB tăng 1 µA, IC tăng khoảng 0,2 mA cho đến chỗ đường cong nằm ngang.
+
+## Từng bước thực hành
+
+1. **Đo tỉ số.** Bật nguồn và chọn 220 kΩ. Với IB khoảng 10,68 µA và IC khoảng 2,14 mA, lấy 2 140 chia cho 10,68 được gần 200.
+2. **Tăng điện trở.** Chạm vào điện trở hoặc chọn 470 kΩ. IB còn khoảng 5 µA và IC còn khoảng 1 mA. Hai dòng cùng giảm theo một tỉ lệ.
+3. **Thử bão hòa.** Chọn 47 kΩ. IB gần 50 µA nhưng IC chỉ khoảng 4,18 mA. Đèn và điện trở 220 Ω giới hạn dòng ở nguồn 3 V.
+
+## Thí nghiệm
+
+Trước khi chọn 1 MΩ, hãy tính IB rồi nhân với 200. So sánh dự đoán 0,47 mA với số đo IC. Đổi sang 47 kΩ và tìm xem phép tính nào không còn đúng.
+
+## Ngộ nhận thường gặp
+
+**Mọi transistor đều có β bằng 200?** Giá trị này được chọn để dễ quan sát. Linh kiện thật có hệ số khác nhau theo dòng điện và nhiệt độ. Khi bão hòa, tỉ số IC/IB đo được không còn cho biết β của vùng khuếch đại.
+
+## Thuật ngữ
+
+- **Hệ số khuếch đại dòng** là tỉ số giữa hai dòng cùng đơn vị, không có đơn vị.
+- **Điểm làm việc** là cặp giá trị IB và IC ứng với một cách mắc cụ thể.
+
+## Giới hạn mô hình
+
+Mô hình dùng β cố định trong vùng khuếch đại và điện trở vi sai 100 Ω ở đầu vào. Đồ thị thể hiện các trạng thái ổn định, không thể hiện tốc độ chuyển mạch.

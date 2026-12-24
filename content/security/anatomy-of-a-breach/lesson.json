@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "anatomy-of-a-breach",
+  "slug": "anatomy-of-a-breach",
+  "courseId": "security",
+  "moduleId": "whole-systems",
+  "order": 3,
+  "title": {
+    "vi": "Diễn biến một vụ xâm nhập",
+    "en": "Anatomy of a Breach"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 13,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "anatomy-of-a-breach",
+  "parameters": [],
+  "steps": [
+    "vendor",
+    "risk-mail",
+    "risk-portal",
+    "risk-scope",
+    "risk-tills",
+    "risk-loss",
+    "alert",
+    "notice",
+    "chain",
+    "limit",
+    "risk-cloud",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "observe",
+      "text": {
+        "vi": "Theo dõi phạm vi ảnh hưởng từ nhà thầu đến thanh toán.",
+        "en": "Trace impact from supplier to payments."
+      }
+    },
+    {
+      "id": "protect",
+      "text": {
+        "vi": "Chọn biện pháp giảm thiệt hại tại từng ranh giới.",
+        "en": "Choose safeguards at each boundary."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — Anatomy of a Breach",
+      "url": "https://well-kept-secrets.vercel.app/#/anatomy-of-a-breach/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "NIST SP 800-207 — Zero Trust Architecture",
+      "url": "https://csrc.nist.gov/pubs/sp/800/207/final",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

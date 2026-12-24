@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "contactless",
+  "slug": "contactless",
+  "courseId": "security",
+  "moduleId": "money",
+  "order": 3,
+  "title": {
+    "vi": "Chạm để trả và ví điện tử",
+    "en": "Tap to Pay & Wallets"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 12,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "contactless",
+  "parameters": [],
+  "steps": [
+    "field",
+    "code",
+    "limit",
+    "lost",
+    "relay",
+    "distance",
+    "timing",
+    "transit",
+    "token",
+    "unlock",
+    "monitor",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "mechanism",
+      "text": {
+        "vi": "Phân biệt số thẻ, mã thay thế và mã giao dịch.",
+        "en": "Distinguish a card number, a token and a transaction code."
+      }
+    },
+    {
+      "id": "tradeoffs",
+      "text": {
+        "vi": "Giải thích giới hạn của tầm đọc ngắn và vai trò xác minh trên điện thoại.",
+        "en": "Explain the limits of short range and the role of phone verification."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — Tap to Pay & Wallets",
+      "url": "https://well-kept-secrets.vercel.app/#/contactless/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "EMVCo — EMV Contactless Chip",
+      "url": "https://www.emvco.com/emv-technologies/emv-contactless-chip/",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Apple — Apple Pay security and privacy overview",
+      "url": "https://support.apple.com/en-us/101554",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

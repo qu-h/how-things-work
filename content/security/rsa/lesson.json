@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "rsa",
+  "slug": "rsa",
+  "courseId": "security",
+  "moduleId": "public-keys",
+  "order": 3,
+  "title": {
+    "vi": "RSA từng bước",
+    "en": "RSA Step by Step"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 14,
+  "prerequisites": [
+    "public-key"
+  ],
+  "renderer": "graph",
+  "simulationId": "rsa",
+  "parameters": [],
+  "steps": [
+    "padlock",
+    "primes",
+    "totient",
+    "publish",
+    "inverse",
+    "encrypt",
+    "decrypt",
+    "round-trip",
+    "repeat",
+    "oaep",
+    "hybrid",
+    "tls",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "mechanism",
+      "text": {
+        "vi": "Theo dõi một số qua hai phép toán RSA.",
+        "en": "Trace an integer through both RSA operations."
+      }
+    },
+    {
+      "id": "protection",
+      "text": {
+        "vi": "Phân biệt RSA thô, RSA-OAEP và chữ ký RSA-PSS.",
+        "en": "Distinguish raw RSA, RSA-OAEP and RSA-PSS signatures."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — RSA Step by Step",
+      "url": "https://well-kept-secrets.vercel.app/#/rsa/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "RFC 8017 — PKCS #1",
+      "url": "https://www.rfc-editor.org/rfc/rfc8017.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

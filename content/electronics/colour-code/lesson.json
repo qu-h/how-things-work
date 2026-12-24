@@ -1,0 +1,531 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "colour-code",
+  "slug": "colour-code",
+  "courseId": "electronics",
+  "moduleId": "resistors",
+  "order": 2,
+  "title": {
+    "vi": "Đọc mã màu điện trở",
+    "en": "Read the colour code"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 8,
+  "prerequisites": [],
+  "renderer": "2d",
+  "simulationId": "colour-code",
+  "parameters": [
+    {
+      "id": "bands",
+      "label": {
+        "vi": "Số vạch",
+        "en": "Bands"
+      },
+      "default": "four",
+      "type": "select",
+      "options": [
+        {
+          "value": "four",
+          "label": {
+            "vi": "4",
+            "en": "4"
+          }
+        },
+        {
+          "value": "five",
+          "label": {
+            "vi": "5",
+            "en": "5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "goal",
+      "label": {
+        "vi": "Thử thách",
+        "en": "Challenge"
+      },
+      "default": "free",
+      "type": "select",
+      "options": [
+        {
+          "value": "free",
+          "label": {
+            "vi": "Tự do",
+            "en": "Free painting"
+          }
+        },
+        {
+          "value": "g220",
+          "label": {
+            "vi": "220 Ω",
+            "en": "220 Ω"
+          }
+        },
+        {
+          "value": "g4700",
+          "label": {
+            "vi": "4700 Ω",
+            "en": "4700 Ω"
+          }
+        },
+        {
+          "value": "g47000",
+          "label": {
+            "vi": "47000 Ω",
+            "en": "47000 Ω"
+          }
+        },
+        {
+          "value": "g1000000",
+          "label": {
+            "vi": "1000000 Ω",
+            "en": "1000000 Ω"
+          }
+        }
+      ]
+    },
+    {
+      "id": "first",
+      "label": {
+        "vi": "Chữ số thứ nhất",
+        "en": "First digit"
+      },
+      "default": "c1",
+      "type": "select",
+      "options": [
+        {
+          "value": "c1",
+          "label": {
+            "vi": "Nâu",
+            "en": "Brown"
+          }
+        },
+        {
+          "value": "c2",
+          "label": {
+            "vi": "Đỏ",
+            "en": "Red"
+          }
+        },
+        {
+          "value": "c3",
+          "label": {
+            "vi": "Cam",
+            "en": "Orange"
+          }
+        },
+        {
+          "value": "c4",
+          "label": {
+            "vi": "Vàng",
+            "en": "Yellow"
+          }
+        },
+        {
+          "value": "c5",
+          "label": {
+            "vi": "Xanh lá",
+            "en": "Green"
+          }
+        },
+        {
+          "value": "c6",
+          "label": {
+            "vi": "Xanh lam",
+            "en": "Blue"
+          }
+        },
+        {
+          "value": "c7",
+          "label": {
+            "vi": "Tím",
+            "en": "Violet"
+          }
+        },
+        {
+          "value": "c8",
+          "label": {
+            "vi": "Xám",
+            "en": "Grey"
+          }
+        },
+        {
+          "value": "c9",
+          "label": {
+            "vi": "Trắng",
+            "en": "White"
+          }
+        }
+      ]
+    },
+    {
+      "id": "second",
+      "label": {
+        "vi": "Chữ số thứ hai",
+        "en": "Second digit"
+      },
+      "default": "c0",
+      "type": "select",
+      "options": [
+        {
+          "value": "c0",
+          "label": {
+            "vi": "Đen",
+            "en": "Black"
+          }
+        },
+        {
+          "value": "c1",
+          "label": {
+            "vi": "Nâu",
+            "en": "Brown"
+          }
+        },
+        {
+          "value": "c2",
+          "label": {
+            "vi": "Đỏ",
+            "en": "Red"
+          }
+        },
+        {
+          "value": "c3",
+          "label": {
+            "vi": "Cam",
+            "en": "Orange"
+          }
+        },
+        {
+          "value": "c4",
+          "label": {
+            "vi": "Vàng",
+            "en": "Yellow"
+          }
+        },
+        {
+          "value": "c5",
+          "label": {
+            "vi": "Xanh lá",
+            "en": "Green"
+          }
+        },
+        {
+          "value": "c6",
+          "label": {
+            "vi": "Xanh lam",
+            "en": "Blue"
+          }
+        },
+        {
+          "value": "c7",
+          "label": {
+            "vi": "Tím",
+            "en": "Violet"
+          }
+        },
+        {
+          "value": "c8",
+          "label": {
+            "vi": "Xám",
+            "en": "Grey"
+          }
+        },
+        {
+          "value": "c9",
+          "label": {
+            "vi": "Trắng",
+            "en": "White"
+          }
+        }
+      ]
+    },
+    {
+      "id": "third",
+      "label": {
+        "vi": "Chữ số thứ ba (5 vạch)",
+        "en": "Third digit (5 bands)"
+      },
+      "default": "c0",
+      "type": "select",
+      "options": [
+        {
+          "value": "c0",
+          "label": {
+            "vi": "Đen",
+            "en": "Black"
+          }
+        },
+        {
+          "value": "c1",
+          "label": {
+            "vi": "Nâu",
+            "en": "Brown"
+          }
+        },
+        {
+          "value": "c2",
+          "label": {
+            "vi": "Đỏ",
+            "en": "Red"
+          }
+        },
+        {
+          "value": "c3",
+          "label": {
+            "vi": "Cam",
+            "en": "Orange"
+          }
+        },
+        {
+          "value": "c4",
+          "label": {
+            "vi": "Vàng",
+            "en": "Yellow"
+          }
+        },
+        {
+          "value": "c5",
+          "label": {
+            "vi": "Xanh lá",
+            "en": "Green"
+          }
+        },
+        {
+          "value": "c6",
+          "label": {
+            "vi": "Xanh lam",
+            "en": "Blue"
+          }
+        },
+        {
+          "value": "c7",
+          "label": {
+            "vi": "Tím",
+            "en": "Violet"
+          }
+        },
+        {
+          "value": "c8",
+          "label": {
+            "vi": "Xám",
+            "en": "Grey"
+          }
+        },
+        {
+          "value": "c9",
+          "label": {
+            "vi": "Trắng",
+            "en": "White"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mult",
+      "label": {
+        "vi": "Hệ số nhân",
+        "en": "Multiplier"
+      },
+      "default": "c2",
+      "type": "select",
+      "options": [
+        {
+          "value": "c0",
+          "label": {
+            "vi": "Đen",
+            "en": "Black"
+          }
+        },
+        {
+          "value": "c1",
+          "label": {
+            "vi": "Nâu",
+            "en": "Brown"
+          }
+        },
+        {
+          "value": "c2",
+          "label": {
+            "vi": "Đỏ",
+            "en": "Red"
+          }
+        },
+        {
+          "value": "c3",
+          "label": {
+            "vi": "Cam",
+            "en": "Orange"
+          }
+        },
+        {
+          "value": "c4",
+          "label": {
+            "vi": "Vàng",
+            "en": "Yellow"
+          }
+        },
+        {
+          "value": "c5",
+          "label": {
+            "vi": "Xanh lá",
+            "en": "Green"
+          }
+        },
+        {
+          "value": "c6",
+          "label": {
+            "vi": "Xanh lam",
+            "en": "Blue"
+          }
+        },
+        {
+          "value": "c7",
+          "label": {
+            "vi": "Tím",
+            "en": "Violet"
+          }
+        },
+        {
+          "value": "c8",
+          "label": {
+            "vi": "Xám",
+            "en": "Grey"
+          }
+        },
+        {
+          "value": "c9",
+          "label": {
+            "vi": "Trắng",
+            "en": "White"
+          }
+        },
+        {
+          "value": "c10",
+          "label": {
+            "vi": "Nhũ vàng",
+            "en": "Gold"
+          }
+        },
+        {
+          "value": "c11",
+          "label": {
+            "vi": "Nhũ bạc",
+            "en": "Silver"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tol",
+      "label": {
+        "vi": "Dung sai",
+        "en": "Tolerance"
+      },
+      "default": "c10",
+      "type": "select",
+      "options": [
+        {
+          "value": "c1",
+          "label": {
+            "vi": "Nâu",
+            "en": "Brown"
+          }
+        },
+        {
+          "value": "c2",
+          "label": {
+            "vi": "Đỏ",
+            "en": "Red"
+          }
+        },
+        {
+          "value": "c5",
+          "label": {
+            "vi": "Xanh lá",
+            "en": "Green"
+          }
+        },
+        {
+          "value": "c6",
+          "label": {
+            "vi": "Xanh lam",
+            "en": "Blue"
+          }
+        },
+        {
+          "value": "c7",
+          "label": {
+            "vi": "Tím",
+            "en": "Violet"
+          }
+        },
+        {
+          "value": "c8",
+          "label": {
+            "vi": "Xám",
+            "en": "Grey"
+          }
+        },
+        {
+          "value": "c10",
+          "label": {
+            "vi": "Nhũ vàng",
+            "en": "Gold"
+          }
+        },
+        {
+          "value": "c11",
+          "label": {
+            "vi": "Nhũ bạc",
+            "en": "Silver"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    "digits",
+    "scale",
+    "range"
+  ],
+  "learningObjectives": [
+    {
+      "id": "digits",
+      "text": {
+        "vi": "Nhận ra các vạch chữ số trên điện trở bốn hoặc năm vạch.",
+        "en": "Identify the digits on four- and five-band resistors."
+      }
+    },
+    {
+      "id": "scale",
+      "text": {
+        "vi": "Chọn hệ số nhân để tạo giá trị yêu cầu.",
+        "en": "Choose a multiplier for a target resistance."
+      }
+    },
+    {
+      "id": "range",
+      "text": {
+        "vi": "Tính khoảng điện trở theo dung sai.",
+        "en": "Calculate the range allowed by tolerance."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Electronics 101 — Read the colour code",
+      "url": "https://electronics-101-six.vercel.app/colour-code",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Resistor Colour Code and Resistor Tolerances Explained",
+      "url": "https://www.electronics-tutorials.ws/resistor/res_2.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

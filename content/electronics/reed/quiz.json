@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "reed",
+  "questions": [
+    {
+      "id": "gap",
+      "type": "single-choice",
+      "objectiveIds": [
+        "sensor"
+      ],
+      "prompt": {
+        "vi": "Khi nam châm lại gần, điều gì khép mạch?",
+        "en": "What completes the loop as the magnet approaches?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Ống thủy tinh dẫn điện",
+            "en": "Glass conducts"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Hai lá chạm nhau",
+            "en": "The reeds touch"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Pin tăng điện áp",
+            "en": "Battery voltage rises"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Từ trường làm hai lá hút nhau qua khe hở.",
+        "en": "The field pulls the two reeds together across the gap."
+      }
+    },
+    {
+      "id": "near",
+      "type": "single-choice",
+      "objectiveIds": [
+        "output"
+      ],
+      "prompt": {
+        "vi": "Giữ nam châm ở gần rồi tắt nguồn thì sao?",
+        "en": "What happens with the magnet nearby and power off?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Đèn sáng hơn",
+            "en": "The LED brightens"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Hai lá tách ra",
+            "en": "The reeds separate"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Tiếp điểm đóng, đèn tắt",
+            "en": "Contacts closed, LED off"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Từ trường vẫn còn nhưng nguồn không cấp dòng.",
+        "en": "The field remains while the supply delivers no current."
+      }
+    },
+    {
+      "id": "power",
+      "type": "single-choice",
+      "objectiveIds": [
+        "output"
+      ],
+      "prompt": {
+        "vi": "Mở cửa đưa nam châm ra xa khi pin vẫn bật. Dòng điện bằng bao nhiêu?",
+        "en": "Opening the door moves the magnet away with power on. What current flows?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "0 mA",
+            "en": "0 mA"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "3 mA",
+            "en": "3 mA"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "220 mA",
+            "en": "220 mA"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Hai lá tách ra và ngắt đường dẫn duy nhất.",
+        "en": "The separated reeds break the only conducting path."
+      }
+    }
+  ]
+}

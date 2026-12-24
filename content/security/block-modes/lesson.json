@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "block-modes",
+  "slug": "block-modes",
+  "courseId": "security",
+  "moduleId": "secret-codes",
+  "order": 3,
+  "title": {
+    "vi": "Chim cánh cụt ECB",
+    "en": "The ECB penguin"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 12,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "block-modes",
+  "parameters": [],
+  "steps": [
+    "snow",
+    "blocks",
+    "ecb",
+    "records",
+    "order",
+    "cbc",
+    "ctr",
+    "nonce",
+    "integrity",
+    "aead",
+    "reject"
+  ],
+  "learningObjectives": [
+    {
+      "id": "ecb",
+      "text": {
+        "vi": "Nhận ra mẫu lặp trong ECB.",
+        "en": "Recognize repeated patterns in ECB."
+      }
+    },
+    {
+      "id": "ctr",
+      "text": {
+        "vi": "Giải thích yêu cầu bộ đếm CTR.",
+        "en": "Explain CTR counter requirements."
+      }
+    },
+    {
+      "id": "reject",
+      "text": {
+        "vi": "Xử lý lỗi xác thực.",
+        "en": "Handle authentication failure."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — The ECB Penguin",
+      "url": "https://well-kept-secrets.vercel.app/#/block-modes/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "RFC 5116",
+      "url": "https://www.rfc-editor.org/rfc/rfc5116.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

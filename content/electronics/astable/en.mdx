@@ -1,0 +1,37 @@
+## Learning objectives
+
+Explain why a light-emitting diode (LED) flashes on its own. Adjust the flash rate and the fraction of each cycle spent lit.
+
+## Prerequisites
+
+A monostable 555 waits for another trigger after discharge. In this astable circuit the capacitor voltage also feeds the trigger pin.
+
+## Theory
+
+On a 6 V supply the capacitor charges from 2 V to 4 V through R1 and R2 in series. The LED is on. At 4 V the discharge pin conducts and the LED goes out. The capacitor discharges through R2 alone to 2 V, triggering the next charge.
+
+The distance to the target voltage halves in each phase. High time is ln(2) × (R1 + R2) × C and low time is ln(2) × R2 × C. Use ohms and farads for seconds. Add the times to get the period T. Frequency is 1/T.
+
+## Step by step
+
+1. **Watch charging.** Set both resistors to 20 kΩ and C to 50 µF. Select Run three cycles. Each rise lasts about 1.386 s.
+2. **Watch discharge.** Pause on a falling segment. The LED stays off for about 0.693 s and lights again when the capacitor reaches 2 V.
+3. **Compare phases.** Select Change R2 to raise it to 30 kΩ. Both phases lengthen, yet the lit fraction falls from about 66.7% to 62.5%.
+
+## Experiment
+
+Restore both resistors to 20 kΩ and increase C from 50 to 100 µF. Predict the result before playing. Frequency falls from about 0.481 Hz to 0.240 Hz while the LED still spends two thirds of each cycle lit.
+
+## Common misconceptions
+
+- Equal resistors still give a longer high time because only charging uses both.
+- The capacitor need not empty. The lower threshold starts the next charge.
+
+## Glossary
+
+- **Astable** describes a circuit that switches repeatedly between two states on its own.
+- **Duty cycle** is high time divided by the period, usually expressed as a percentage.
+
+## Model limitations
+
+Playback starts at the lower threshold in steady operation and shows three cycles for inspection. A powered circuit keeps running. The model omits initial charging from zero, residual discharge pin voltage and component tolerances.

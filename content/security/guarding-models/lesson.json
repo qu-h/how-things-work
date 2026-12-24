@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "guarding-models",
+  "slug": "guarding-models",
+  "courseId": "security",
+  "moduleId": "ai-age",
+  "order": 7,
+  "title": {
+    "vi": "Bảo vệ trọng số mô hình",
+    "en": "Guarding the Models"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 13,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "guarding-models",
+  "parameters": [],
+  "steps": [
+    "size",
+    "release",
+    "partner",
+    "insider",
+    "forum",
+    "answers",
+    "levels",
+    "egress",
+    "compute",
+    "power",
+    "chips",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "mechanism",
+      "text": {
+        "vi": "Phân biệt lộ trọng số với lộ đầu ra.",
+        "en": "Distinguish weight disclosure from output exposure."
+      }
+    },
+    {
+      "id": "defense",
+      "text": {
+        "vi": "Ước tính thời gian truyền và chọn lớp bảo vệ phù hợp.",
+        "en": "Estimate transfer time and choose appropriate safeguards."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — Guarding the Models",
+      "url": "https://well-kept-secrets.vercel.app/#/guarding-models/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "RAND — Securing AI Model Weights",
+      "url": "https://www.rand.org/pubs/research_reports/RRA2849-1.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

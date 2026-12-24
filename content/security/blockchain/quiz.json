@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "blockchain",
+  "questions": [
+    {
+      "id": "parent",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Sau khi cập nhật khối 2, khối nào còn ghi mã cũ của nó?",
+        "en": "After block 2 changes, which block still records its old hash?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Khối 1",
+            "en": "Block 1"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Khối 3",
+            "en": "Block 3"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Khối 4",
+            "en": "Block 4"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Khối 3 là con trực tiếp của khối 2.",
+        "en": "Block 3 is the direct child of block 2."
+      }
+    },
+    {
+      "id": "fork",
+      "type": "single-choice",
+      "objectiveIds": [
+        "consensus"
+      ],
+      "prompt": {
+        "vi": "Ở bước 8, nhánh nào có nhiều công hơn?",
+        "en": "Which branch has more work at step 8?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Qua khối 4 đến 5",
+            "en": "Through 4 to 5"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Qua khối 4B",
+            "en": "Through 4B"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Hai nhánh bằng nhau",
+            "en": "They tie"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Với độ khó bằng nhau, nhánh qua khối 4 có thêm một khối hợp lệ.",
+        "en": "At equal difficulty the branch through 4 has one extra valid block."
+      }
+    },
+    {
+      "id": "depth",
+      "type": "single-choice",
+      "objectiveIds": [
+        "consensus"
+      ],
+      "prompt": {
+        "vi": "Khi đỉnh là khối 5, khoản trả trong khối 4 có mấy xác nhận?",
+        "en": "At tip 5 how many confirmations does a payment in block 4 have?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Một",
+            "en": "One"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Năm",
+            "en": "Five"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Hai",
+            "en": "Two"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Đếm cả khối 4 chứa giao dịch và khối 5 nối tiếp.",
+        "en": "Count both the containing block 4 and its successor 5."
+      }
+    }
+  ]
+}

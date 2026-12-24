@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "authorization",
+  "questions": [
+    {
+      "id": "owner",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Điều gì chặn Eve ở bước 2?",
+        "en": "What blocks Eve at step 2?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Lọc theo tổ chức",
+            "en": "Tenant filter"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Phiên hợp lệ",
+            "en": "Valid session"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Tên hiển thị",
+            "en": "Display name"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Hóa đơn thuộc tổ chức khác nên truy vấn không trả hàng nào.",
+        "en": "The invoice belongs to another tenant so the query returns no row."
+      }
+    },
+    {
+      "id": "report",
+      "type": "single-choice",
+      "objectiveIds": [
+        "risk"
+      ],
+      "prompt": {
+        "vi": "Vì sao bước 10 vẫn làm lộ dữ liệu?",
+        "en": "Why does step 10 still expose data?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Thiếu quyền ghi",
+            "en": "Missing write access"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Mất phạm vi người gọi",
+            "en": "Lost caller scope"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Thiếu tên hiển thị",
+            "en": "Missing display name"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Tài khoản chỉ đọc vẫn thấy hàng của nhiều tổ chức.",
+        "en": "Read-only access can still span multiple tenants."
+      }
+    },
+    {
+      "id": "audit",
+      "type": "single-choice",
+      "objectiveIds": [
+        "risk"
+      ],
+      "prompt": {
+        "vi": "Điều gì giúp điều tra lượt đọc cũ?",
+        "en": "What helps investigate a past read?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Ẩn nút",
+            "en": "Hide a button"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Đổi tên nhóm",
+            "en": "Rename a team"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Nhật ký chỉ ghi thêm",
+            "en": "Append-only log"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Nhật ký lưu ai đã đọc gì và khi nào.",
+        "en": "The log preserves who read what and when."
+      }
+    }
+  ]
+}

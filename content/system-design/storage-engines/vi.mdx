@@ -1,0 +1,43 @@
+## Mục tiêu học tập
+
+Xác định khi nào một lần ghi đã xác nhận có thể phục hồi. So sánh cây B, cây LSM và lưu theo cột cho từng kiểu tải.
+
+## Kiến thức cần có
+
+Một khóa nhận diện bản ghi. Bộ nhớ tạm mất nội dung khi mất điện.
+
+## Lý thuyết
+
+Một trang là khối dữ liệu được đọc hoặc ghi cùng nhau. Đưa từng trang đã sửa ra đĩa ngay có thể gây nhiều lần ghi rải rác. Ghi nối tiếp nhật ký cho phép xác nhận an toàn trước khi hoàn tất việc sắp xếp dữ liệu lâu dài.
+
+## Từng bước thực hành
+
+1. **Hai nơi giữ dữ liệu** — Lần theo đường đọc từ đĩa đến ứng dụng.
+2. **Xác nhận quá sớm** — Tìm đích ghi cuối ở mức 500.000 lượt mỗi giây.
+3. **Ghi nhật ký trước** — So độ an toàn và tốc độ với bước 2.
+4. **Gộp nhiều lần cam kết** — Tính hệ số tăng khi gộp cam kết.
+5. **Đặt mốc phục hồi** — Tìm nhánh ghi khác với nhánh nhật ký.
+6. **Tra theo cây B** — Đọc chi phí tra và dự đoán tác động của ghi rải rác.
+7. **Dòng sự kiện vượt tải** — Dự đoán số lượt tồn sau hai giây từ hàng đợi rỗng.
+8. **Ghi thành tệp đã sắp xếp** — Tìm thành phần vẫn bảo vệ dữ liệu trước khi có tệp.
+9. **Tìm phiên bản mới nhất** — Dự đoán có cần mở tệp khi bộ lọc báo chắc chắn vắng mặt.
+10. **Gộp tệp nền** — Theo hai chiều giữa tệp và bộ phận gộp.
+11. **Chọn theo tải** — So với bước 6 trước khi chọn cho tải chủ yếu đọc.
+12. **Chỉ đọc cột giá** — Đếm số cột bỏ qua và phân biệt với số hàng.
+13. **Từ ghi đến phục hồi** — Chỉ nơi chứa bằng chứng bền vững trước khi tạo tệp.
+
+## Thí nghiệm
+
+Dừng ngay sau xác nhận ở bước 2, 3 và 4. Giả sử mất điện trước khi trang được ghi xuống đĩa. Bước 2 mất thay đổi, hai bước sau có nhật ký để phát lại. Chia 40.000 cho 5.000 để thấy mức tăng tám lần trong kịch bản gộp.
+
+## Ngộ nhận thường gặp
+
+Ghi tuần tự không có nghĩa là chỉ ghi một lần. Gộp tệp có thể ghi lại cùng giá trị nhiều lần. Lưu theo cột cũng không loại bỏ nhu cầu phục hồi.
+
+## Thuật ngữ
+
+**WAL** là nhật ký ghi trước. **LSM** là cấu trúc gộp các dãy đã sắp xếp. **SSTable** là tệp bất biến có khóa theo thứ tự. **Mốc kiểm tra** giới hạn phần nhật ký cần phát lại.
+
+## Giới hạn mô hình
+
+Tốc độ và số trang hay tệp là giả định minh họa. Mũi tên biểu diễn đường dữ liệu, không mã hóa thời điểm xác nhận. Giả sử thiết bị thực hiện đúng yêu cầu đồng bộ và đĩa còn nguyên sau sự cố.

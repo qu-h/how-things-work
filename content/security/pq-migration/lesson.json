@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "pq-migration",
+  "slug": "pq-migration",
+  "courseId": "security",
+  "moduleId": "post-quantum",
+  "order": 6,
+  "title": {
+    "vi": "Chuyển đổi sang mật mã hậu lượng tử",
+    "en": "The Great Migration"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 13,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "pq-migration",
+  "parameters": [],
+  "steps": [
+    "scope",
+    "inventory",
+    "hidden",
+    "scan",
+    "agility",
+    "priority",
+    "dates",
+    "hardware",
+    "cost",
+    "accelerate",
+    "review"
+  ],
+  "learningObjectives": [
+    {
+      "id": "mechanism",
+      "text": {
+        "vi": "Nhận diện nơi dùng mật mã trong dịch vụ và thiết bị.",
+        "en": "Locate cryptography in services and equipment."
+      }
+    },
+    {
+      "id": "deployment",
+      "text": {
+        "vi": "Ưu tiên chuyển đổi theo thời hạn bảo mật và thời gian thay thế.",
+        "en": "Prioritize migration by confidentiality lifetime and replacement lead time."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — The Great Migration",
+      "url": "https://well-kept-secrets.vercel.app/#/pq-migration/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "NIST NCCoE — Migration to Post-Quantum Cryptography",
+      "url": "https://www.nccoe.nist.gov/applied-cryptography/migration-to-pqc",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

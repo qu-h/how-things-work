@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "smart-contracts",
+  "questions": [
+    {
+      "id": "trace",
+      "type": "single-choice",
+      "objectiveIds": [
+        "trace"
+      ],
+      "prompt": {
+        "vi": "Quỹ trả 10 ETH cho quyền rút 1 ETH. Phần vượt là bao nhiêu?",
+        "en": "The fund pays 10 ETH on a claim of 1 ETH. How much is excess?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "1 ETH",
+            "en": "1 ETH"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "9 ETH",
+            "en": "9 ETH"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "10 ETH",
+            "en": "10 ETH"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Trừ 1 ETH hợp lệ khỏi tổng chi 10 ETH.",
+        "en": "Subtract the legitimate 1 ETH from the 10 ETH paid."
+      }
+    },
+    {
+      "id": "compare",
+      "type": "single-choice",
+      "objectiveIds": [
+        "compare"
+      ],
+      "prompt": {
+        "vi": "Ở bước 5, quỹ còn bao nhiêu sau khi thanh toán thành công?",
+        "en": "At step 5 how much remains after successful payment?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "90 ETH",
+            "en": "90 ETH"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "100 ETH",
+            "en": "100 ETH"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "99 ETH",
+            "en": "99 ETH"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Sổ đã xóa quyền rút trước khi trả nên quỹ chỉ chi 1 ETH.",
+        "en": "Clearing the claim before payment limits the payout to 1 ETH."
+      }
+    },
+    {
+      "id": "protect",
+      "type": "single-choice",
+      "objectiveIds": [
+        "protect"
+      ],
+      "prompt": {
+        "vi": "Cầu nối cần kiểm tra gì trước khi phát hành tài sản đại diện?",
+        "en": "What should a bridge check before issuing tokens?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Bằng chứng khóa tài sản hợp lệ và chưa dùng",
+            "en": "Valid unused proof of locked assets"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Giá ETH vừa tăng",
+            "en": "ETH just rose in price"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Người gửi đã trả phí cao",
+            "en": "The sender paid a high fee"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Mỗi lần phát hành cần có bảo chứng tương ứng và không được dùng lại cùng một bằng chứng.",
+        "en": "Each issuance needs matching backing and must not reuse the same proof."
+      }
+    }
+  ]
+}

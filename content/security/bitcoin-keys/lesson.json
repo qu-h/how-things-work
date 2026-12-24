@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "bitcoin-keys",
+  "slug": "bitcoin-keys",
+  "courseId": "security",
+  "moduleId": "cryptocurrency",
+  "order": 3,
+  "title": {
+    "vi": "Khóa, ví và cụm từ khôi phục",
+    "en": "Keys, Wallets & Seed Phrases"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 12,
+  "prerequisites": [
+    "public-key",
+    "signatures"
+  ],
+  "renderer": "graph",
+  "simulationId": "bitcoin-keys",
+  "parameters": [],
+  "steps": [
+    "ledger-view",
+    "secret",
+    "public",
+    "address",
+    "sign",
+    "words",
+    "lost",
+    "randomness",
+    "phishing",
+    "device",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "receive",
+      "text": {
+        "vi": "Phân biệt địa chỉ nhận và khóa ký.",
+        "en": "Distinguish a receiving address from a signing key."
+      }
+    },
+    {
+      "id": "restore",
+      "text": {
+        "vi": "Dự đoán hậu quả khi mất bản sao.",
+        "en": "Predict the effect of losing a backup."
+      }
+    },
+    {
+      "id": "verify",
+      "text": {
+        "vi": "Chọn cách kiểm tra giao dịch trên thiết bị.",
+        "en": "Choose how to verify a payment on a device."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — Keys, Wallets & Seed Phrases",
+      "url": "https://well-kept-secrets.vercel.app/#/bitcoin-keys/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Bitcoin Developer Guide — Wallets",
+      "url": "https://developer.bitcoin.org/devguide/wallets.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

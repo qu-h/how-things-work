@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "bridge",
+  "slug": "bridge",
+  "courseId": "electronics",
+  "moduleId": "resistors",
+  "order": 9,
+  "title": {
+    "vi": "Cầu Wheatstone",
+    "en": "Wheatstone bridge"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 9,
+  "prerequisites": [
+    "ohms-law"
+  ],
+  "renderer": "2d",
+  "simulationId": "bridge",
+  "parameters": [
+    {
+      "id": "board",
+      "type": "toggle",
+      "default": false,
+      "label": {
+        "vi": "Xem cách nối trên bảng cắm",
+        "en": "Show breadboard connections"
+      }
+    },
+    {
+      "id": "pot",
+      "label": {
+        "vi": "Vị trí núm R3",
+        "en": "R3 knob position"
+      },
+      "default": 50,
+      "type": "slider",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%"
+    },
+    {
+      "id": "rx",
+      "label": {
+        "vi": "Điện trở cần đo",
+        "en": "Mystery resistor"
+      },
+      "default": "a",
+      "type": "select",
+      "options": [
+        {
+          "value": "a",
+          "label": {
+            "vi": "Mẫu A",
+            "en": "Sample A"
+          }
+        },
+        {
+          "value": "b",
+          "label": {
+            "vi": "Mẫu B",
+            "en": "Sample B"
+          }
+        },
+        {
+          "value": "c",
+          "label": {
+            "vi": "Mẫu C",
+            "en": "Sample C"
+          }
+        }
+      ]
+    },
+    {
+      "id": "voltage",
+      "label": {
+        "vi": "Điện áp nguồn",
+        "en": "Supply voltage"
+      },
+      "default": 3,
+      "type": "slider",
+      "min": 1.5,
+      "max": 4.5,
+      "step": 1.5,
+      "unit": "V"
+    }
+  ],
+  "steps": [
+    "reference",
+    "balance",
+    "source"
+  ],
+  "learningObjectives": [
+    {
+      "id": "compare",
+      "text": {
+        "vi": "Dùng dấu của hiệu điện áp để chọn chiều chỉnh biến trở.",
+        "en": "Use the sign of the voltage difference to adjust the variable resistor."
+      }
+    },
+    {
+      "id": "balance",
+      "text": {
+        "vi": "Tìm điện trở chưa biết khi cầu cân bằng và giải thích vai trò của nguồn.",
+        "en": "Find the unknown resistance at balance and explain the role of the supply."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Electronics 101 — Wheatstone bridge",
+      "url": "https://electronics-101-six.vercel.app/bridge",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "College Physics — Resistors in Series and Parallel",
+      "url": "https://pressbooks.bccampus.ca/collegephysics/chapter/resistors-in-series-and-parallel/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

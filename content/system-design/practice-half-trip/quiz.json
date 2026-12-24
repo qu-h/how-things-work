@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "practice-half-trip",
+  "questions": [
+    {
+      "id": "predict",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Nếu chỉ hoàn tác ở dịch vụ đặt chuyến, khách còn phải trả bao nhiêu?",
+        "en": "What remains charged after only a local rollback?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "0 USD",
+            "en": "$0"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "640 USD",
+            "en": "$640"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Chỉ tiền vé",
+            "en": "Airfare only"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Vé và phòng đã được ghi nhận độc lập.",
+        "en": "Flight and hotel committed independently."
+      },
+      "objectiveIds": [
+        "diagnose"
+      ]
+    },
+    {
+      "id": "compare",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Khi hết xe, saga hủy gì trước?",
+        "en": "What does the saga cancel first?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Xe",
+            "en": "Car"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Vé",
+            "en": "Flight"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Phòng",
+            "en": "Room"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Phòng là bước thành công gần nhất.",
+        "en": "The hotel was the last successful step."
+      },
+      "objectiveIds": [
+        "resolve"
+      ]
+    },
+    {
+      "id": "apply",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Điều phối viên ngừng hoạt động sau pha chuẩn bị có thể gây ra điều gì?",
+        "en": "What can happen if the coordinator stops after preparation?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Giữ khóa lâu hơn",
+            "en": "Longer locks"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Tự tạo thêm xe",
+            "en": "More cars appear"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Luôn hoàn tiền ngay",
+            "en": "Immediate refund guaranteed"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Các bên đã chuẩn bị có thể phải chờ quyết định cuối cùng.",
+        "en": "Prepared participants may wait for the final decision."
+      },
+      "objectiveIds": [
+        "resolve"
+      ]
+    }
+  ]
+}

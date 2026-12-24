@@ -1,0 +1,35 @@
+## Mục tiêu học tập
+
+Giải thích tác dụng của hồi tiếp âm. Tính độ sụt điện áp khi mắc tải. Xác định nguồn cấp dòng cho tải.
+
+## Kiến thức cần có
+
+Ôn định luật Ohm và cách mắc song song.
+
+## Lý thuyết
+
+Hai điện trở 10 kΩ chia đôi nguồn 3 V khi không tải. Nhìn từ điểm giữa, bộ chia tương đương nguồn 1,5 V nối tiếp 5 kΩ. Nối trực tiếp tải RL sẽ cho điện áp 1,5 V × RL / (5 kΩ + RL).
+
+Bộ khuếch đại thuật toán (op-amp) lấy tín hiệu ở chân + và đưa đầu ra về chân −. Nếu đầu ra giảm, chênh lệch giữa hai chân tăng và kéo đầu ra lên lại. Chân + hầu như không lấy dòng từ bộ chia. Tầng ra cấp dòng cho tải từ nguồn nuôi.
+
+## Từng bước thực hành
+
+1. Chọn bộ đệm và tải 1 kΩ. So sánh điểm giữa với đầu ra. Cả hai đều xấp xỉ 1,5 V.
+2. Nối trực tiếp tải 1 kΩ. Điện áp giảm còn 0,25 V vì tải mắc song song với điện trở dưới.
+3. Thêm lại bộ đệm. Đổi từ 1 kΩ sang 10 kΩ. Dòng tải giảm từ khoảng 1,5 mA xuống 0,15 mA.
+
+## Thí nghiệm
+
+Chọn tải 10 kΩ. Dự đoán điện áp khi bỏ bộ đệm rồi thử. Bạn sẽ thấy 1 V. Giảm tải xuống 4,7 kΩ và kiểm tra bằng công thức.
+
+## Ngộ nhận thường gặp
+
+Độ lợi điện áp bằng một vẫn hữu ích. Bộ đệm giúp tải lấy dòng mà ít làm thay đổi điện áp cần đo.
+
+## Thuật ngữ
+
+**Tải nặng** có điện trở nhỏ hơn và lấy dòng lớn hơn ở cùng điện áp. **Hồi tiếp âm** đưa tín hiệu trở lại để giảm sai lệch.
+
+## Giới hạn mô hình
+
+Mô hình một chiều bỏ qua dòng vào và giới hạn dòng ra. Độ lợi vòng hở là 100 000 nên đầu ra chỉ gần bằng điện áp ở chân +.

@@ -1,0 +1,197 @@
+{
+  "lessonId": "arduino-light",
+  "courseId": "arduino",
+  "moduleId": "inputs",
+  "order": 1,
+  "kind": "lesson",
+  "action": "new",
+  "family": "arduino",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "learn-arduino-red.vercel.app",
+      "sourceId": "light",
+      "url": "https://learn-arduino-red.vercel.app/#lesson-6"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://learn-arduino-red.vercel.app/#lesson-6",
+      "sourceUrl": "https://learn-arduino-red.vercel.app/",
+      "routeRevalidated": false,
+      "sourceFile": "original/assets/main-3CRPKzgL.js",
+      "data": {
+        "id": "light",
+        "title": "Sense light",
+        "cardTitle": "6. Sense light",
+        "thumb": "lamp",
+        "heading": "Sense light",
+        "lede": "A light-dependent resistor (LDR) conducts better the more light falls on it. Paired with a fixed resistor it turns brightness into a voltage — just right for a night light that comes on when it gets dark.",
+        "features": [
+          [
+            "wave",
+            "Read brightness with <code>analogRead()</code>"
+          ],
+          [
+            "lamp",
+            "Drag the lamp away, or switch it off"
+          ],
+          [
+            "logic",
+            "Switch the LED on below a threshold"
+          ]
+        ],
+        "pinout": [
+          [
+            "5V",
+            "LDR (left leg)",
+            "Top of the voltage divider.",
+            "#d64a3a"
+          ],
+          [
+            "A0",
+            "LDR + 10 kΩ",
+            "The middle of the divider: higher when brighter.",
+            "#3fae6a"
+          ],
+          [
+            "GND",
+            "10 kΩ",
+            "Bottom of the divider.",
+            "#2f3547"
+          ],
+          [
+            "~D9",
+            "220 Ω → LED",
+            "The night light.",
+            "#f0a53a"
+          ],
+          [
+            "GND",
+            "LED (−)",
+            "The LED’s return path.",
+            "#2f3547"
+          ]
+        ],
+        "example": [
+          "The LDR and the 10 kΩ resistor form a voltage divider: more light, lower LDR resistance, higher voltage on A0.",
+          "<code>analogRead(SENSOR)</code> turns that voltage into a number from 0 (dark) to 1023 (very bright).",
+          "If the reading drops below the threshold the sketch decides it is dark and switches the LED on.",
+          "Move the lamp and watch the reading in the serial monitor — light falls off quickly with distance."
+        ],
+        "specs": [
+          [
+            "LDR",
+            "GL5528 photoresistor"
+          ],
+          [
+            "In daylight",
+            "≈ 10–20 kΩ"
+          ],
+          [
+            "In the dark",
+            "≈ 1 MΩ"
+          ],
+          [
+            "Divider resistor",
+            "10 kΩ to GND"
+          ],
+          [
+            "Response time",
+            "≈ 20–30 ms"
+          ]
+        ],
+        "params": [
+          {
+            "key": "dist",
+            "part": "lamp",
+            "label": "Lamp distance",
+            "type": "range",
+            "min": 5,
+            "max": 50,
+            "step": 1,
+            "value": 18,
+            "unit": "cm"
+          },
+          {
+            "key": "lamp",
+            "part": "lamp",
+            "label": "Lamp switched on",
+            "type": "toggle",
+            "value": true
+          },
+          {
+            "key": "threshold",
+            "part": "ldr",
+            "label": "Dark below",
+            "type": "range",
+            "min": 50,
+            "max": 1000,
+            "step": 10,
+            "value": 400
+          }
+        ],
+        "code": "const int SENSOR = A0;\nconst int LED = 9;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(LED, OUTPUT);\n}\n\nvoid loop() {\n  int light = analogRead(SENSOR);  // more light = higher\n  Serial.println(light);\n\n  if (light < {{threshold}}) {\n    digitalWrite(LED, HIGH);  // dark: night light on\n  } else {\n    digitalWrite(LED, LOW);\n  }\n  delay(100);\n}",
+        "callouts": [
+          {
+            "anchor": "part:led",
+            "icon": "led",
+            "title": "Night Light",
+            "body": "Comes on when the reading says “dark”.",
+            "x": -162,
+            "y": -350,
+            "w": 252,
+            "side": "bottom",
+            "at": 200,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:ldr",
+            "icon": "sun",
+            "title": "Light Sensor",
+            "body": "Less resistance the more light it gets.",
+            "x": 290,
+            "y": -350,
+            "w": 238,
+            "side": "bottom",
+            "at": 40,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "pin:A0",
+            "icon": "wave",
+            "wide": true,
+            "title": "Pin A0",
+            "body": "Reads the divider as 0–1023.",
+            "x": -498,
+            "y": 130,
+            "w": 250,
+            "side": "top",
+            "at": 150,
+            "leg": 40,
+            "ring": true
+          },
+          {
+            "anchor": "part:lamp",
+            "icon": "lamp",
+            "title": "Desk Lamp",
+            "body": "Drag it away, or switch it off.",
+            "x": 250,
+            "y": 160,
+            "w": 238,
+            "side": "top",
+            "at": 72,
+            "leg": 40,
+            "ring": true
+          }
+        ],
+        "sim": "light"
+      },
+      "omittedExpressions": 0
+    }
+  ]
+}

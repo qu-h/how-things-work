@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "cap-smooth",
+  "questions": [
+    {
+      "id": "spacing",
+      "type": "single-choice",
+      "objectiveIds": [
+        "rectify"
+      ],
+      "prompt": {
+        "vi": "Hai đỉnh liên tiếp cách nhau bao lâu?",
+        "en": "How far apart are two consecutive peaks?"
+      },
+      "options": [
+        {
+          "id": "one",
+          "label": {
+            "vi": "20 ms",
+            "en": "20 ms"
+          }
+        },
+        {
+          "id": "two",
+          "label": {
+            "vi": "10 ms",
+            "en": "10 ms"
+          }
+        },
+        {
+          "id": "three",
+          "label": {
+            "vi": "50 ms",
+            "en": "50 ms"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "one"
+      ],
+      "explanation": {
+        "vi": "Mỗi chu kỳ 1/50 giây chỉ có một đỉnh dương.",
+        "en": "Each 1/50-second cycle has one positive peak."
+      }
+    },
+    {
+      "id": "valley",
+      "type": "single-choice",
+      "objectiveIds": [
+        "filter"
+      ],
+      "prompt": {
+        "vi": "Khi điốt chỉnh lưu ngừng dẫn, gì cấp dòng cho LED?",
+        "en": "What feeds the LED when the rectifier stops conducting?"
+      },
+      "options": [
+        {
+          "id": "one",
+          "label": {
+            "vi": "Điện trở hạn dòng tự phát điện",
+            "en": "The resistor generates power"
+          }
+        },
+        {
+          "id": "two",
+          "label": {
+            "vi": "Tụ đã nạp",
+            "en": "The charged capacitor"
+          }
+        },
+        {
+          "id": "three",
+          "label": {
+            "vi": "Nửa chu kỳ âm",
+            "en": "The negative half-cycle"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "two"
+      ],
+      "explanation": {
+        "vi": "Tụ xả qua điện trở và LED giữa hai lần nạp.",
+        "en": "The capacitor discharges through the resistor and LED between charges."
+      }
+    },
+    {
+      "id": "minimum",
+      "type": "single-choice",
+      "objectiveIds": [
+        "filter"
+      ],
+      "prompt": {
+        "vi": "Lựa chọn nào cho độ gợn nhỏ nhất?",
+        "en": "Which gives the least ripple?"
+      },
+      "options": [
+        {
+          "id": "one",
+          "label": {
+            "vi": "100 µF",
+            "en": "100 µF"
+          }
+        },
+        {
+          "id": "two",
+          "label": {
+            "vi": "Không mắc tụ",
+            "en": "No capacitor"
+          }
+        },
+        {
+          "id": "three",
+          "label": {
+            "vi": "2200 µF",
+            "en": "2200 µF"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "three"
+      ],
+      "explanation": {
+        "vi": "Điện dung lớn giúp điện áp giảm ít hơn giữa hai đỉnh.",
+        "en": "Greater capacitance limits the voltage drop between peaks."
+      }
+    }
+  ]
+}

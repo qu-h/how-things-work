@@ -1,0 +1,42 @@
+## Mục tiêu học tập
+
+Phân biệt số thẻ, mã thay thế và mã giao dịch. Giải thích giới hạn của tầm đọc ngắn và vai trò xác minh trên điện thoại.
+
+## Kiến thức cần có
+
+Chip có thể tạo mã riêng cho mỗi khoản mua. PIN là mã số cá nhân.
+
+## Lý thuyết
+
+Giao tiếp trường gần (NFC) cho phép trao đổi ở khoảng cách vài xentimét. Thẻ thụ động nhận điện từ máy đọc. Ví trên điện thoại có thể trình một định danh riêng của thiết bị thay cho số thẻ gốc. Định danh này có thể dùng qua nhiều lần mua, mỗi lần kèm mã giao dịch mới.
+
+## Từng bước thực hành
+
+1. Tìm thiết bị cấp năng lượng cho thẻ.
+2. Theo mã từ thẻ đến nơi kiểm tra.
+3. Dự đoán lần chạm tiếp theo có chắc được miễn PIN không.
+4. Chỉ ra điều máy đọc chưa biết về người cầm thẻ.
+5. So phạm vi trao đổi với bước đầu.
+6. Đảo chiều quan sát từ máy đọc về thẻ. Đếm số chặng.
+7. Tìm chỉ số đổi khi bật kiểm tra thời gian.
+8. Xác định thiết bị thay thẻ và định danh mới.
+9. So định danh máy đọc nhận với bước hai.
+10. Chỉ nơi thực hiện kiểm tra khuôn mặt.
+11. Nêu một việc chủ thẻ có thể làm sau khi nhận cảnh báo.
+12. Ghép mỗi lớp với dữ liệu hoặc người mà nó bảo vệ.
+
+## Thí nghiệm
+
+So bước 2 và 9 khi khoảng cách như nhau. Ghi lại định danh đổi thế nào. Sau đó so bước 5 và 7 để tìm biện pháp kiểm tra đường truyền kéo dài.
+
+## Ngộ nhận thường gặp
+
+Chạm thành công không chứng minh người cầm là chủ thẻ. Mã thay thế cũng không tự xác minh người cầm điện thoại.
+
+## Thuật ngữ
+
+Token là định danh thay thế có phạm vi sử dụng giới hạn. Chuyển tiếp là truyền thông điệp qua trung gian ngay trong phiên.
+
+## Giới hạn mô hình
+
+Ví dụ mô tả một ví dùng token và một thẻ gửi số gốc. Chính sách PIN, chế độ đi lại và kiểm tra thời gian tùy triển khai. Tốc độ mũi tên không biểu diễn độ trễ thực.

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "bgp",
+  "slug": "bgp",
+  "courseId": "security",
+  "moduleId": "infrastructure",
+  "order": 1,
+  "title": {
+    "vi": "Chiếm tuyến trên bản đồ Internet",
+    "en": "Hijacking the Internet’s Map"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 13,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "bgp",
+  "parameters": [],
+  "steps": [
+    "map",
+    "prefix",
+    "specific",
+    "drop",
+    "resolver",
+    "leak",
+    "withdraw",
+    "publish",
+    "validate",
+    "path",
+    "tls",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "mechanism",
+      "text": {
+        "vi": "Dự đoán đường chuyển tiếp và phân biệt chiếm tuyến, rò rỉ tuyến với rút tuyến.",
+        "en": "Predict forwarding and distinguish hijacks, leaks and withdrawals."
+      }
+    },
+    {
+      "id": "defense",
+      "text": {
+        "vi": "Phân biệt phạm vi bảo vệ của RPKI và TLS.",
+        "en": "Distinguish the protections offered by RPKI and TLS."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — Hijacking the Internet’s Map",
+      "url": "https://well-kept-secrets.vercel.app/#/bgp/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "RFC 6811 — BGP Prefix Origin Validation",
+      "url": "https://www.rfc-editor.org/rfc/rfc6811.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

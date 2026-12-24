@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "ac-dc",
+  "questions": [
+    {
+      "id": "first",
+      "type": "single-choice",
+      "objectiveIds": [
+        "identify"
+      ],
+      "prompt": {
+        "vi": "Ở đỉnh âm, đèn nào sáng?",
+        "en": "Which LED lights at the negative peak?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Xanh",
+            "en": "Green"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Đỏ",
+            "en": "Red"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Cả hai",
+            "en": "Both"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "LED xanh được phân cực thuận ở đỉnh âm.",
+        "en": "The negative peak forward biases green."
+      }
+    },
+    {
+      "id": "second",
+      "type": "single-choice",
+      "objectiveIds": [
+        "identify"
+      ],
+      "prompt": {
+        "vi": "Khi chọn DC, đồ thị có dạng gì?",
+        "en": "What trace does DC produce here?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Sóng sin",
+            "en": "Sine wave"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Đường ngang ở +3 V",
+            "en": "Flat at +3 V"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Đường ngang ở 0 V",
+            "en": "Flat at 0 V"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Nguồn một chiều giữ điện áp không đổi trong mô hình.",
+        "en": "The modeled DC source holds its voltage constant."
+      }
+    },
+    {
+      "id": "third",
+      "type": "single-choice",
+      "objectiveIds": [
+        "predict"
+      ],
+      "prompt": {
+        "vi": "Chu kỳ ở 10 Hz bằng bao nhiêu?",
+        "en": "What is the period at 10 Hz?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "10 s",
+            "en": "10 s"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "1 s",
+            "en": "1 s"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "0,1 s",
+            "en": "0.1 s"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Mười chu kỳ trong một giây nên mỗi chu kỳ kéo dài một phần mười giây.",
+        "en": "Ten cycles fit in one second, so each lasts a tenth of a second."
+      }
+    }
+  ]
+}

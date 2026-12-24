@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "transistor-not",
+  "slug": "transistor-not",
+  "courseId": "electronics",
+  "moduleId": "transistors",
+  "order": 6,
+  "title": {
+    "vi": "Cổng đảo NOT dùng transistor",
+    "en": "A transistor NOT gate"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 7,
+  "prerequisites": [],
+  "renderer": "2d",
+  "simulationId": "transistor-not",
+  "parameters": [
+    {
+      "id": "power",
+      "type": "toggle",
+      "default": true,
+      "label": {
+        "vi": "Bật nguồn",
+        "en": "Power on"
+      }
+    },
+    {
+      "id": "pressed",
+      "type": "toggle",
+      "default": false,
+      "label": {
+        "vi": "Giữ nút ở trạng thái nhấn",
+        "en": "Latch button down"
+      }
+    }
+  ],
+  "steps": [
+    "idle",
+    "press",
+    "release"
+  ],
+  "learningObjectives": [
+    {
+      "id": "idle",
+      "text": {
+        "vi": "Dự đoán trạng thái đèn khi thả nút.",
+        "en": "Predict the light state with the button released."
+      }
+    },
+    {
+      "id": "press",
+      "text": {
+        "vi": "Giải thích vì sao nhấn nút làm đèn tắt.",
+        "en": "Explain why pressing turns the LED off."
+      }
+    },
+    {
+      "id": "release",
+      "text": {
+        "vi": "Lập bảng chân trị của cổng đảo.",
+        "en": "Build the inverter truth table."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Electronics 101 — Turn it round: NOT",
+      "url": "https://electronics-101-six.vercel.app/transistor-not",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Logic NOT Gate",
+      "url": "https://www.electronics-tutorials.ws/logic/logic_4.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

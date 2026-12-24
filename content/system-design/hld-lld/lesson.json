@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "hld-lld",
+  "slug": "hld-lld",
+  "courseId": "system-design",
+  "moduleId": "whole-systems",
+  "order": 1,
+  "title": {
+    "vi": "Thiết kế tổng thể và thiết kế chi tiết",
+    "en": "HLD & LLD"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 8,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "hld-lld",
+  "parameters": [],
+  "steps": [
+    "zoom",
+    "map",
+    "events",
+    "inside",
+    "states",
+    "contract",
+    "risk",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "design",
+      "text": {
+        "vi": "Phân biệt thiết kế tổng thể (HLD) và thiết kế chi tiết (LLD).",
+        "en": "Distinguish high-level design (HLD) from low-level design (LLD)."
+      }
+    },
+    {
+      "id": "tradeoffs",
+      "text": {
+        "vi": "Đánh giá ảnh hưởng của thay đổi qua ranh giới dịch vụ.",
+        "en": "Assess how changes affect other services."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — HLD & LLD",
+      "url": "https://designed-to-scale.vercel.app/#/hld-lld/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Microsoft Azure Architecture Center — Microservices architecture style",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/microservices",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

@@ -1,0 +1,35 @@
+## Mục tiêu học tập
+
+Dự đoán LED nào sáng ở 3 V và kiểm tra bằng dòng điện thay vì chỉ nhìn màu.
+
+## Kiến thức cần có
+
+Nhận biết chiều thuận của LED. Nhớ rằng dòng qua điện trở bằng điện áp trên nó chia cho điện trở.
+
+## Lý thuyết
+
+Vật liệu phát sáng quyết định mức năng lượng cần để phát ra ánh sáng. Ở cùng dòng điện, LED lam thường cần điện áp thuận cao hơn LED đỏ. LED trắng thông dụng dùng nguồn sáng lam và lớp chuyển đổi màu.
+
+Trong vòng nối tiếp, điện áp nguồn bằng tổng điện áp trên LED và điện trở 100 Ω. Cứ thêm 0,1 V trên điện trở thì dòng tăng 1 mA. Hãy dùng số đo U(R) để kiểm tra.
+
+## Từng bước thực hành
+
+1. **Lấy mốc.** Chọn đỏ và 3 V. Điện trở nhận khoảng 1,14 V nên dòng khoảng 11,4 mA.
+2. **Đổi màu.** Chạm vào LED để lần lượt thử cam, vàng, lục rồi lam. Ở màu lam, dòng dưới 0,2 mA nên quầng sáng biến mất.
+3. **Tăng nguồn.** Chạm vào pin để chọn 4,5 V. Với màu lam, dòng tăng lên khoảng 12 mA. Thử tiếp màu trắng.
+
+## Thí nghiệm
+
+Giữ 3 V, xếp sáu màu theo dòng giảm dần. Sau đó chọn 4,5 V và kiểm tra lại thứ tự. So sánh đỏ với trắng bằng cách lấy hiệu hai số đo U(R) rồi chia cho 100 Ω.
+
+## Ngộ nhận thường gặp
+
+**Đạt đúng một điện áp thì LED bật ngay.** Dòng tăng liên tục. Đèn trông tối vẫn có thể dẫn một dòng nhỏ.
+
+## Thuật ngữ
+
+**Điện áp thuận** là độ sụt áp khi LED dẫn theo chiều thuận. **Miliampe** (mA) là một phần nghìn ampe.
+
+## Giới hạn mô hình
+
+Ở 10 mA, điện áp tiếp giáp giả định lần lượt là 1,8 đến 3,3 V tùy màu, cộng thêm 0,05 V trên điện trở nội. Quầng sáng không đo độ sáng thực. Mô hình không mô phỏng hỏng đèn dù một số lựa chọn vượt 20 mA. Hãy tra giới hạn của linh kiện thật.

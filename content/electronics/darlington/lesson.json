@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "darlington",
+  "slug": "darlington",
+  "courseId": "electronics",
+  "moduleId": "transistors",
+  "order": 5,
+  "title": {
+    "vi": "Công tắc cảm ứng Darlington",
+    "en": "Darlington touch switch"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 7,
+  "prerequisites": [],
+  "renderer": "2d",
+  "simulationId": "darlington",
+  "parameters": [
+    {
+      "id": "power",
+      "type": "toggle",
+      "default": true,
+      "label": {
+        "vi": "Bật nguồn",
+        "en": "Power on"
+      }
+    },
+    {
+      "id": "pressed",
+      "type": "toggle",
+      "default": false,
+      "label": {
+        "vi": "Duy trì tiếp xúc",
+        "en": "Keep touching"
+      }
+    },
+    {
+      "id": "pair",
+      "type": "select",
+      "default": "one",
+      "label": {
+        "vi": "Số transistor",
+        "en": "Transistor count"
+      },
+      "options": [
+        {
+          "value": "one",
+          "label": {
+            "vi": "Một",
+            "en": "One"
+          }
+        },
+        {
+          "value": "two",
+          "label": {
+            "vi": "Hai (Darlington)",
+            "en": "Two (Darlington)"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    "single",
+    "pair",
+    "release"
+  ],
+  "learningObjectives": [
+    {
+      "id": "single",
+      "text": {
+        "vi": "Ước lượng dòng tải của một transistor.",
+        "en": "Estimate load current for one transistor."
+      }
+    },
+    {
+      "id": "pair",
+      "text": {
+        "vi": "Giải thích cách cặp Darlington khuếch đại dòng.",
+        "en": "Explain how a Darlington pair amplifies current."
+      }
+    },
+    {
+      "id": "release",
+      "text": {
+        "vi": "Phân biệt tín hiệu điều khiển và nguồn cấp.",
+        "en": "Distinguish the control signal from the supply."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Electronics 101 — Touch switch",
+      "url": "https://electronics-101-six.vercel.app/darlington",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Darlington Transistors",
+      "url": "https://www.electronics-tutorials.ws/transistor/darlington-transistor.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

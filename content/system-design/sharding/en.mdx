@@ -1,0 +1,40 @@
+## Learning objectives
+
+- Route a row using the remainder of its hash.
+- Identify hotspots and the cost of resizing.
+
+## Prerequisites
+
+Know rows, user IDs and division with remainder.
+
+## Theory
+
+Horizontal sharding divides rows of one table across machines. A router uses the shard key to select a destination. Even with equal storage, one machine can receive most requests when a single row is updated repeatedly.
+
+## Step by step
+
+1. Record the storage and write rate on A.
+2. Divide the initial rate by four and check the diagram.
+3. Calculate how many writes reach D per second.
+4. Find the destination for hash 15.
+5. Compare C’s share with the even 25% baseline.
+6. Separate the remedy for reads from the one for writes.
+7. Count the replies needed before merging.
+8. Compare destinations for 14 and 2 before and after adding E.
+9. Compare this lookup with step 7.
+
+## Experiment
+
+Compare steps 3 and 4 at 40,000 writes per second. D receives 31,200 and then 10,000. At step 5 repeat the calculation for C when a celebrity key dominates. Expect 28,000.
+
+## Common misconceptions
+
+Adding a machine does not move rows automatically. After routing changes, existing rows must reach their new lookup destinations.
+
+## Glossary
+
+A shard key determines row placement. A hotspot concentrates load. Scatter–gather queries contact multiple shards and merge replies.
+
+## Model limitations
+
+Sizes are averages. Write shares are illustrative. Step 6 uses the mean as an approximation. Arrow speed suggests skew without measuring throughput.

@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "harvest-now",
+  "slug": "harvest-now",
+  "courseId": "security",
+  "moduleId": "quantum",
+  "order": 8,
+  "title": {
+    "vi": "Thu thập hôm nay, giải mã về sau",
+    "en": "Harvest Now, Decrypt Later"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 12,
+  "prerequisites": [
+    "tls-handshake"
+  ],
+  "renderer": "graph",
+  "simulationId": "harvest-now",
+  "parameters": [],
+  "steps": [
+    "copy",
+    "later",
+    "context",
+    "storage",
+    "policy",
+    "life",
+    "window",
+    "hybrid",
+    "verify",
+    "sign",
+    "deadline",
+    "review"
+  ],
+  "learningObjectives": [
+    {
+      "id": "compare",
+      "text": {
+        "vi": "So sánh thời hạn giữ bí mật với thời gian chuyển đổi.",
+        "en": "Compare confidentiality lifetime with migration time."
+      }
+    },
+    {
+      "id": "respond",
+      "text": {
+        "vi": "Phân biệt vai trò của trao đổi khóa và chữ ký.",
+        "en": "Distinguish key exchange from signatures."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — Harvest Now, Decrypt Later",
+      "url": "https://well-kept-secrets.vercel.app/#/harvest-now/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "NIST — What Is Post-Quantum Cryptography?",
+      "url": "https://www.nist.gov/cybersecurity-and-privacy/what-post-quantum-cryptography",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

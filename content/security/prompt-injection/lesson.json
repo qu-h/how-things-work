@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "prompt-injection",
+  "slug": "prompt-injection",
+  "courseId": "security",
+  "moduleId": "ai-age",
+  "order": 4,
+  "title": {
+    "vi": "Chèn chỉ dẫn vào ngữ cảnh AI",
+    "en": "Prompt Injection"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 13,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "prompt-injection",
+  "parameters": [],
+  "steps": [
+    "task",
+    "direct",
+    "rules",
+    "indirect",
+    "hidden",
+    "secret",
+    "browser",
+    "boundary",
+    "three",
+    "restrict",
+    "split",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "mechanism",
+      "text": {
+        "vi": "Phân biệt chỉ dẫn trực tiếp và chỉ dẫn lẫn trong tài liệu.",
+        "en": "Distinguish direct instructions from instructions embedded in documents."
+      }
+    },
+    {
+      "id": "defense",
+      "text": {
+        "vi": "Dự đoán tác động của việc giới hạn quyền gửi dữ liệu.",
+        "en": "Predict how restricting outbound access affects disclosure."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — Prompt Injection",
+      "url": "https://well-kept-secrets.vercel.app/#/prompt-injection/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "OWASP — LLM Prompt Injection Prevention Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "security-goals",
+  "questions": [
+    {
+      "id": "privacy",
+      "type": "single-choice",
+      "objectiveIds": [
+        "trace"
+      ],
+      "prompt": {
+        "vi": "Sau khi mã hóa ở bước 3, Eve thấy gì trên nhánh phụ?",
+        "en": "After encryption in step 3, what does Eve see on the branch?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Bản mã",
+            "en": "Ciphertext"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Tên Bob ở dạng rõ",
+            "en": "Bob’s name in plaintext"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Khóa bí mật",
+            "en": "Secret key"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Eve có bản sao nhưng không có khóa giải mã.",
+        "en": "Eve has a copy but lacks the decryption key."
+      }
+    },
+    {
+      "id": "repeat",
+      "type": "single-choice",
+      "objectiveIds": [
+        "protect"
+      ],
+      "prompt": {
+        "vi": "Hai bản lệnh 41 đến ở bước 9. Ngân hàng ghi nợ mấy lần?",
+        "en": "Two copies of order 41 arrive in step 9. How many debits occur?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Hai lần",
+            "en": "Twice"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Một lần",
+            "en": "Once"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Không lần nào",
+            "en": "None"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Ngân hàng lưu mã đã xử lý cùng lần ghi nợ đầu tiên.",
+        "en": "The bank records the processed ID with the first debit."
+      }
+    },
+    {
+      "id": "load",
+      "type": "single-choice",
+      "objectiveIds": [
+        "protect"
+      ],
+      "prompt": {
+        "vi": "Điều gì giúp lệnh qua được khi quá tải?",
+        "en": "What helps an order get through overload?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Chỉ đổi mã giao dịch",
+            "en": "Only changing the ID"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Ký lại cùng lệnh",
+            "en": "Signing the same order again"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Lọc và dự phòng năng lực",
+            "en": "Filtering and spare capacity"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Giảm tải trước ngân hàng giúp dành năng lực cho yêu cầu hợp lệ.",
+        "en": "Reducing upstream load leaves capacity for legitimate requests."
+      }
+    }
+  ]
+}

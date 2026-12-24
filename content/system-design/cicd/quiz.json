@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "cicd",
+  "questions": [
+    {
+      "id": "build",
+      "type": "single-choice",
+      "objectiveIds": [
+        "pipeline"
+      ],
+      "prompt": {
+        "vi": "Làm sao đưa đúng bản đã thử lên máy chủ?",
+        "en": "How can production get the exact tested build?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Dùng lại bản theo định danh nội dung",
+            "en": "Reuse the artifact by digest"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Dựng lại trên máy cá nhân",
+            "en": "Rebuild locally"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Lấy bản mới nhất bất kỳ",
+            "en": "Use any latest build"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Định danh nội dung chọn đúng gói đã kiểm tra.",
+        "en": "The digest identifies the checked package."
+      }
+    },
+    {
+      "id": "rollback",
+      "type": "single-choice",
+      "objectiveIds": [
+        "release"
+      ],
+      "prompt": {
+        "vi": "v41 vẫn đọc name. Nên làm gì trước?",
+        "en": "v41 still reads name. What comes first?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Xóa name",
+            "en": "Drop name"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Thêm full_name và giữ name",
+            "en": "Add full_name and retain name"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Chỉ đổi tên cột",
+            "en": "Just rename it"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Giữ cột cũ cho phép v41 tiếp tục đọc khi chuyển đổi.",
+        "en": "Keeping the old column allows v41 to read during migration."
+      }
+    },
+    {
+      "id": "rate",
+      "type": "single-choice",
+      "objectiveIds": [
+        "measure"
+      ],
+      "prompt": {
+        "vi": "Từ 30% xuống 3% giảm bao nhiêu điểm phần trăm?",
+        "en": "How many percentage points separate 30% and 3%?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "3",
+            "en": "3"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "10",
+            "en": "10"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "27",
+            "en": "27"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Hiệu bằng 30 trừ 3, tức 27 điểm phần trăm.",
+        "en": "Subtract 3 from 30 to get 27 percentage points."
+      }
+    }
+  ]
+}

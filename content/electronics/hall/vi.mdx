@@ -1,0 +1,41 @@
+## Mục tiêu học tập
+
+Dự đoán đèn LED sáng hay tắt khi lật nam châm. Giải thích vì sao đèn sáng lúc điện áp đầu ra giảm và vì sao cảm biến cần nguồn.
+
+## Kiến thức cần có
+
+Dòng điện chỉ chạy liên tục trong mạch kín. LED là điốt phát sáng khi có đủ dòng điện chạy theo chiều thuận.
+
+## Lý thuyết
+
+Bên trong cảm biến, dòng điện chạy dọc một lớp bán dẫn mỏng. Từ trường xuyên qua lớp này làm các hạt mang điện đang chuyển động lệch về một bên. Hai mép lớp bán dẫn xuất hiện một hiệu điện thế nhỏ gọi là **điện áp Hall**. Lật nam châm làm điện áp này đổi dấu.
+
+Mạch trong chip khuếch đại tín hiệu rồi so sánh với ngưỡng. Với công tắc đơn cực trong bài, chỉ cực Nam đủ gần mặt có chữ mới kích hoạt đầu ra. Chip dùng nguồn giữa chân VCC và chân GND. Khi kích hoạt, nó nối chân OUT xuống GND mà không cần tiếp điểm cơ khí.
+
+Hãy lần theo đường từ nguồn 3 V qua điện trở hạn dòng 330 Ω và LED đến OUT. Khi OUT xuống 0 V, dòng điện đi tiếp về GND nên đèn sáng. Khi chip ngừng dẫn, điện trở kéo lên 10 kΩ đưa OUT về 3 V. Hai đầu cả nhánh đèn lúc này cùng điện thế.
+
+## Từng bước thực hành
+
+1. **Đưa ra xa.** Bật nguồn và để nam châm ở xa. Đọc OUT bằng 3 V và dòng qua LED bằng 0 mA.
+2. **Đưa cực Nam lại gần.** Hướng đầu S về mặt in. OUT giảm xuống 0 V và đèn sáng.
+3. **Lật nam châm.** Chọn cực Bắc ở gần. Đầu N ở cùng khoảng cách nhưng đèn tắt và OUT trở lại 3 V.
+4. **Tắt nguồn.** Đưa cực Nam lại gần rồi tắt nguồn. Đèn tắt và đầu ra không còn tín hiệu hợp lệ.
+
+## Thí nghiệm
+
+Giữ cực Nam ở gần và bật lại nguồn. Đèn sáng trở lại. Bây giờ đưa nam châm ra xa. Cả khi mất nguồn lẫn khi nam châm ở xa, đèn đều tắt. Dựa vào chỉ báo OUT, bạn phân biệt hai trường hợp này thế nào?
+
+## Ngộ nhận thường gặp
+
+- **Cực nào cũng kích hoạt đèn.** Công tắc này chỉ đáp ứng một chiều từ trường. Loại khác có thể nhận cả hai cực.
+- **Nam châm cấp điện cho đèn.** Pin cung cấp năng lượng. Nam châm điều khiển đường dẫn dòng điện qua chip.
+
+## Thuật ngữ
+
+- **Đơn cực** nghĩa là chỉ một chiều từ trường có thể kích hoạt công tắc.
+- **Điện trở kéo lên** nối đầu ra với nguồn dương để xác lập mức cao khi chip ngừng dẫn.
+- **GND** là điểm chuẩn 0 V của mạch.
+
+## Giới hạn mô hình
+
+Ba vị trí thay cho từ trường biến thiên liên tục. Mô hình giả định cực Nam ở gần đã vượt ngưỡng, bỏ qua độ trễ từ, dòng nuôi chip và sụt áp của công tắc khi dẫn. Sơ đồ thể hiện chức năng các chân, không quy định thứ tự chân trên linh kiện thật.

@@ -1,0 +1,42 @@
+## Learning objectives
+
+Predict the request path when an edge has or lacks a file. Choose how to update images and protect private content.
+
+## Prerequisites
+
+An origin server holds the original file. A cache keeps a copy for later requests. Latency is measured in milliseconds (ms).
+
+## Theory
+
+A content delivery network (CDN) routes requests to an edge with a good network path. A fresh, reusable copy can answer immediately. On a miss, the edge asks an upstream server and stores the response if allowed.
+
+Replacing an image at the origin does not notify every copy. Naming files by content gives each version a separate address. Viewers need updated HTML to discover the new name.
+
+## Step by step
+
+1. **Two cities, one origin** — Calculate the latency gap between cities.
+2. **One image for many visitors** — Choose whether to share a copy of the logo or the cart and explain why.
+3. **Move copies closer** — Compare 900 with 9,000 requests per second. How many long trips were avoided?
+4. **Sydney starts cold** — Trace the Sydney fill. Why does London stay at 12 ms?
+5. **An old logo is still fresh** — Locate the new image and identify who serves the old one.
+6. **Name files by content** — Predict the logo seen by a browser still using old HTML.
+7. **Traffic surges twentyfold** — Read the origin load and identify which branch still reaches it.
+8. **Each cart belongs to one person** — Compare both London routes. Why accept a lower hit rate here?
+9. **Combine fetches for one file** — Count fill paths into the shield and paths from it to the origin.
+10. **Route by content** — Explain the paths for a cached image, a new image and a private cart.
+
+## Experiment
+
+Pause at step 3. Predict which city slows down if only the Australian cache is cleared. In step 4 Sydney rises from 15 to 95 ms while London stays at 12 ms. Speed recovers in step 5. Does that prove the logo is current?
+
+## Common misconceptions
+
+A high hit rate cannot guarantee the right recipient. The `private` directive prevents shared caches from storing a response but permits eligible private caching. Use `no-store` to instruct all caches to avoid storing the response.
+
+## Glossary
+
+**TTL** is a freshness lifetime. A **cache key** distinguishes stored copies. An **origin shield** is a cache between multiple edges and the origin.
+
+## Model limitations
+
+Two cities represent two network paths. Figures are illustrative scenario values, not measurements. Total traffic and hit-rate scope are not held constant across scenes. A hit percentage alone cannot determine origin load. Animation speed does not represent elapsed time.

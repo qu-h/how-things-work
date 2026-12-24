@@ -1,0 +1,33 @@
+## Learning objectives
+
+Calculate distance from echo pulse width. Distinguish current distance, the last sample and a missing echo.
+
+## Prerequisites
+
+Review running and pausing the Blink sketch. Use only 5 V USB power and disconnect it before rewiring.
+
+## Theory
+
+The Uno holds D9 high for 10 µs to trigger the HC-SR04. The module emits eight cycles at 40 kHz. The high pulse on D10 represents the round trip to the target. Each centimetre of separation adds about 58 µs to that trip. The sketch divides microseconds by 58 and drops the fraction.
+
+## Step by step
+
+1. Identify D9 connected to Trig, D10 to Echo and the 5 V and GND supply pins.
+2. Disable motion and choose a wall at 30 cm. Compare the 1740 µs pulse with 30 in the serial monitor.
+3. Enable motion with a 100 ms interval. Advance 50 ms and then another 50 ms. Watch when the reading catches up.
+
+## Experiment
+
+Reset, set the interval to 1000 ms and run from 30 cm. Just before one second the reading is still 30 even though the target is nearly 40 cm away. Then hold the target at 45 cm and swap the wall for a ball.
+
+## Common misconceptions
+
+Do not halve the result again after dividing by 58. The factor already accounts for both legs. Zero signals a missing echo.
+
+## Glossary
+
+Trig is the trigger input. Echo is the return output. The function `pulseIn` measures pulse width in microseconds.
+
+## Model limitations
+
+The target travels at 10 cm/s between 5 and 50 cm. The ball losing its echo beyond 40 cm is an illustrative rule. The model groups pulses into one tick, ignores timeout latency and uses fixed sampling intervals. The 50 ms setting is for simulation.

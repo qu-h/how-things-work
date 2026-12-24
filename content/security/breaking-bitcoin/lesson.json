@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "breaking-bitcoin",
+  "slug": "breaking-bitcoin",
+  "courseId": "security",
+  "moduleId": "cryptocurrency",
+  "order": 6,
+  "title": {
+    "vi": "Điều gì có thể khiến Bitcoin gặp sự cố?",
+    "en": "What Could Break Bitcoin"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 13,
+  "prerequisites": [
+    "blockchain",
+    "signatures"
+  ],
+  "renderer": "graph",
+  "simulationId": "breaking-bitcoin",
+  "parameters": [],
+  "steps": [
+    "layers",
+    "overflow",
+    "repair",
+    "unique",
+    "split",
+    "work",
+    "limits",
+    "isolation",
+    "diversity",
+    "rules",
+    "migration",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "validity",
+      "text": {
+        "vi": "Phân biệt tính hợp lệ và tổng công.",
+        "en": "Distinguish validity from cumulative work."
+      }
+    },
+    {
+      "id": "history",
+      "text": {
+        "vi": "Giải thích vì sao xác nhận có thể mất.",
+        "en": "Explain how confirmations can disappear."
+      }
+    },
+    {
+      "id": "peers",
+      "text": {
+        "vi": "Nhận ra nguy cơ phụ thuộc một nguồn dữ liệu.",
+        "en": "Identify the risk of a single data source."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — What Could Break Bitcoin",
+      "url": "https://well-kept-secrets.vercel.app/#/breaking-bitcoin/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Bitcoin Developer Guide — Block Chain",
+      "url": "https://developer.bitcoin.org/devguide/block_chain.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

@@ -1,0 +1,36 @@
+## Mục tiêu học tập
+
+- Tính điện áp tại con chạy từ vị trí phần trăm.
+- Phân biệt mức thấp, mức cao và vùng không xác định.
+
+## Kiến thức cần có
+
+Bạn biết điện áp được đo so với một điểm mốc và cổng AND chỉ cho 1 khi cả hai đầu vào đều là 1.
+
+## Lý thuyết
+
+Biến trở 10 kΩ nối giữa 0 V và 3 V. Con chạy lấy một phần điện áp nguồn theo vị trí của nó. Ở 40%, cả hai chân của cổng AND cùng nhận 3 × 0,40 = 1,20 V.
+
+Trong ví dụ 74HC08 này, điện áp từ 0 đến 0,9 V được đọc là 0. Từ 2,1 đến 3 V được đọc là 1. Ở giữa hai giới hạn, không thể đảm bảo cổng đọc mức nào. Khi mức vào rõ ràng, hai chân nối chung khiến đầu ra lặp lại mức đó.
+
+## Từng bước thực hành
+
+1. Chọn 30%. Đọc 0,90 V ở mép trên của miền thấp. Đèn tắt.
+2. Chọn 50%. Tại 1,50 V, dấu hỏi thay cho dự đoán đầu ra.
+3. Chọn 70%. Tại 2,10 V, cả hai chân đều ở mức cao và đèn sáng.
+
+## Thí nghiệm
+
+Giảm từ 70% xuống 69%. Mỗi nấc làm điện áp giảm 0,03 V. Ở 2,07 V, ta mất bảo đảm mức cao. Hãy thử tăng từ 30% lên 31% và giải thích điều tương tự ở phía thấp.
+
+## Ngộ nhận thường gặp
+
+Dấu hỏi không phải mức logic thứ ba. Một linh kiện cụ thể có thể đọc 0 hoặc 1 tại 1,50 V. Hai giới hạn trên không cho biết chính xác điểm chuyển của nó.
+
+## Thuật ngữ
+
+Con chạy là tiếp điểm di động trên biến trở. Ngưỡng thấp tối đa và ngưỡng cao tối thiểu giới hạn hai miền điện áp có kết quả được bảo đảm.
+
+## Giới hạn mô hình
+
+Ví dụ dùng các giới hạn 30% và 70% của nguồn 3 V, bỏ qua tải đầu vào và nhiễu. Đèn chỉ báo mức logic. Hãy tra bảng dữ liệu của linh kiện thực ở đúng điện áp nguồn.

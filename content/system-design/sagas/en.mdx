@@ -1,0 +1,44 @@
+## Learning objectives
+
+Compare 2PC and a saga when a trip lacks a car. Choose a recovery action for a missing reply or an interrupted cancellation.
+
+## Prerequisites
+
+A local transaction can commit several changes together in one database. Each service here owns a separate store.
+
+## Theory
+
+Look at the trip from the hotel’s perspective. With **two-phase commit (2PC)**, once the hotel votes yes it must remain able to honour that promise until it learns the decision. Releasing a room unilaterally could contradict a decision already sent to the airline.
+
+In a **saga**, the hotel commits a reservation immediately. If the trip falls through, a compensating transaction cancels it. Other guests may have seen the room as unavailable between writes. Even a full refund can leave two entries on a statement.
+
+## Step by step
+
+1. Count the services that have already charged the traveller when cars run out.
+2. Follow the rental rejection. The other two participants must release their locks.
+3. Switch to unanimous approval. Identify what stops a second guest from booking the room.
+4. Trace both cancellations. The room was booked last and is cancelled first.
+5. Locate the progress log beside the trip service.
+6. Trace the rental failure through the bus to both earlier services.
+7. Inspect the new order. If no car is available at the first check, is there a flight to cancel?
+8. Read the retry key 81-hotel. Predict how many rooms are held.
+9. Find the destination of a cancellation still unresolved after four hours.
+10. Check 81-car before deciding. The result lets the trip proceed.
+11. Identify the three results required before sending confirmation.
+
+## Experiment
+
+Compare steps 4 and 10. Cover the outcome and decide whether to cancel the room. At step 4 the rental service explicitly rejects the request, so cancellation is appropriate. At step 10 only the timer has expired. Cancelling immediately would leave the traveller with a car and no room.
+
+## Common misconceptions
+
+An orchestrator log alone cannot prevent double booking. Hotels must persist the key and result together with the reservation change and recognise that key on retry.
+
+## Glossary
+
+- **Idempotency** allows a repeated operation to have only one business effect.
+- **Orchestration** centralises the next decision. **Choreography** distributes it among event subscribers.
+
+## Model limitations
+
+The scenes show alternative cases. Arrows indicate communication direction and do not measure elapsed time. Four hours is an illustrative escalation policy. A saga reaches its intended business outcome only if outstanding compensation is resolved, potentially by a person.

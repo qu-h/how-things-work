@@ -1,0 +1,46 @@
+## Learning objectives
+
+- Explain how unilateral promotion can double-book a seat.
+- Calculate the votes needed to keep writing.
+- Use increasing tokens to fence stale writes.
+
+## Prerequisites
+
+Know how a server keeps a log and sends copies to peers.
+
+## Theory
+
+Consensus establishes command order. In Raft each node votes at most once per term. Two majorities intersect, preventing two winners in the same term. The log freshness rule protects committed entries across elections.
+
+For N nodes, round N/2 down and add one for a majority. Subtract that threshold from N to find tolerable failures if survivors can communicate.
+
+## Step by step
+
+1. **One write coordinator** — Find both recipients of A’s updates.
+2. **Split brain** — Find two write paths with no shared node.
+3. **Two of three required** — Count reachable nodes on each side including itself.
+4. **Elect B in term 2** — Add C’s vote to B’s own vote.
+5. **Commit a log entry** — Identify the acknowledgement enabling commitment.
+6. **A rejoins** — Trace the newer term to its recipient.
+7. **Size the cluster** — Remove A mentally and check whether B and C suffice.
+8. **B resumes after a pause** — Identify the destination shared by B and C.
+9. **Fence stale writes** — Compare the tokens at external storage.
+10. **Acknowledgement cost** — Trace a round trip between C and A.
+11. **What needs consensus?** — Distinguish the configuration record from the job using it.
+12. **Two enforcement points** — Locate the vote and token checks.
+
+## Experiment
+
+Compare steps 8 and 9. Keep arrival order fixed with C first and B second. Remembering the largest token excludes B. If B arrives before the store sees token 3, comparison alone cannot yet exclude B.
+
+## Common misconceptions
+
+A timeout only triggers an election. A candidate still needs votes. A local log entry may still be uncommitted.
+
+## Glossary
+
+A term numbers an election round. A committed entry records a decided command. A fencing token is an increasing number checked by the target resource.
+
+## Model limitations
+
+The fixed three-node cluster assumes crashes or lost communication. Only relevant paths appear. After election the write indicator describes the majority side. The external store checks and writes atomically.

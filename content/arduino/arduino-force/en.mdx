@@ -1,0 +1,35 @@
+## Learning objectives
+
+Explain why pressure moves the needle and predict when the bell can trigger again.
+
+## Prerequisites
+
+Know how the ratio of two series resistors sets their midpoint voltage.
+
+## Theory
+
+A force-sensitive resistor (FSR) connects 5 V to A0. A pull-down resistor connects A0 to ground. Pressing lowers FSR resistance and raises A0 voltage. Multiply 5 V by the pull-down resistance and divide by the sum of both resistances.
+
+Every 20 ms the sketch reads a code from 0 to 1023. An equal or higher sample updates the peak and its timestamp. A lower sample replaces the peak only after the hold time has elapsed. The D9 servo receives the integer part of peak times 180 divided by 1023. D8 signals for 400 ms above the threshold and rearms only when the peak drops more than 100 counts below it.
+
+## Step by step
+
+1. Select 10 kΩ and 100 g. Find code 640 and the estimated resistance of 5984 Ω in the serial log.
+2. Switch to 500 g. Compare code 870 with the 880 threshold and locate the mark on the arc.
+3. Remove the load, reset and press hard for 200 ms. Run to 400 ms to see A0 return to zero while the needle holds.
+
+## Experiment
+
+Keep 50 g on the pad and try 1, 10 and 100 kΩ. Record the three codes. Repeat with 500 g. At 100 kΩ both codes approach the top of the scale, making loads harder to distinguish. Set the hold to zero and press again.
+
+## Common misconceptions
+
+Doubling the load does not double the code. An unloaded pad produces no serial output because resistance is estimated only above code 10.
+
+## Glossary
+
+A voltage divider produces an intermediate voltage. Hysteresis separates the trigger and rearming levels.
+
+## Model limitations
+
+The illustrative resistances for 50, 100, 200 and 500 g are 12250, 6000, 3470 and 1770 Ω. A hard press substitutes 500 Ω. An unloaded pad is an open circuit. Each 50 ms frame groups 20 ms samples. The bell is visual and the needle ignores inertia. Parameter edits replay from the start and clear presses.

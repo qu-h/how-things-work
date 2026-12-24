@@ -1,0 +1,204 @@
+{
+  "lessonId": "practice-replica-lag",
+  "courseId": "system-design",
+  "moduleId": "practice-incidents",
+  "order": 3,
+  "kind": "practice",
+  "practiceType": "incident",
+  "action": "new",
+  "family": "practice",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "designed-to-scale.vercel.app",
+      "sourceId": "replica-lag",
+      "url": "https://designed-to-scale.vercel.app/#/practice/replica-lag"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "replica-lag",
+        "kind": "incident",
+        "title": "“I saved it, and it’s gone”",
+        "blurb": "People change their name, reload, and see the old one. Nothing is down. What do you change?",
+        "lesson": "replication",
+        "level": "intermediate",
+        "minutes": 3,
+        "legend": [
+          "req",
+          "res",
+          [
+            "mine",
+            "Alice’s requests"
+          ],
+          [
+            "write",
+            "replication"
+          ]
+        ],
+        "gauges": [
+          {
+            "key": "stale",
+            "label": "Stale after a save",
+            "icon": "eyeOff"
+          },
+          {
+            "key": "save",
+            "label": "Time to save",
+            "icon": "timer"
+          },
+          {
+            "key": "leader",
+            "label": "Leader CPU",
+            "icon": "cpu"
+          },
+          {
+            "key": "lost",
+            "label": "Writes lost",
+            "icon": "database"
+          }
+        ],
+        "brief": [
+          "Support keeps getting the same ticket: <b>“I changed my name, the page reloaded, and it changed back.”</b> A few seconds later the new name is there after all.",
+          "Writes go to the leader and reads go to two followers, which replicate asynchronously and run about <b>two seconds behind</b> at busy times."
+        ],
+        "ask": "What do you change?",
+        "start": {
+          "values": {
+            "stale": [
+              "up to 2 s",
+              "bad"
+            ],
+            "save": [
+              "20 ms",
+              "good"
+            ],
+            "leader": [
+              "30%",
+              "good"
+            ],
+            "lost": [
+              "none",
+              "good"
+            ]
+          }
+        },
+        "options": [
+          {
+            "text": "Send every read to the leader",
+            "verdict": "ok",
+            "title": "Fresh, and back where you started",
+            "why": [
+              "The leader always has the latest write, so nobody sees an old value again.",
+              "But the followers now sit idle while one machine does everything. It is back at 90%, the reason you added followers in the first place, and the next busy day tips it over."
+            ],
+            "values": {
+              "stale": [
+                "never",
+                "good"
+              ],
+              "save": [
+                "80 ms",
+                "warn"
+              ],
+              "leader": [
+                "90%",
+                "bad"
+              ],
+              "lost": [
+                "none",
+                "good"
+              ]
+            }
+          },
+          {
+            "text": "Make replication synchronous: wait for both followers before saying “saved”",
+            "verdict": "ok",
+            "title": "No lag, and every save waits for two machines",
+            "why": [
+              "The leader confirms a write only when both followers have it, so every copy is current.",
+              "Each save now takes as long as the slowest follower, and if either follower is down, saves stall altogether. One synchronous follower for safety is common; all of them is a lot to pay for a profile page."
+            ],
+            "values": {
+              "stale": [
+                "never",
+                "good"
+              ],
+              "save": [
+                "65 ms",
+                "warn"
+              ],
+              "leader": [
+                "30%",
+                "good"
+              ],
+              "lost": [
+                "none",
+                "good"
+              ]
+            }
+          },
+          {
+            "text": "For a few seconds after someone saves, send that person’s reads to the leader",
+            "verdict": "best",
+            "title": "That’s the fix",
+            "why": [
+              "Only the person who just wrote can notice the lag, and only for a moment. Their reads go to the leader for a few seconds; everyone else keeps reading from the followers.",
+              "The followers still do the heavy lifting and saves stay fast. The promise has a name: <b>read-your-writes</b>."
+            ],
+            "values": {
+              "stale": [
+                "not for the writer",
+                "good"
+              ],
+              "save": [
+                "20 ms",
+                "good"
+              ],
+              "leader": [
+                "32%",
+                "good"
+              ],
+              "lost": [
+                "none",
+                "good"
+              ]
+            }
+          },
+          {
+            "text": "The leader looks unreliable: fail over to a follower",
+            "verdict": "bad",
+            "title": "Now the change really is gone",
+            "why": [
+              "Nothing was wrong with the leader. It had the new name all along; the follower was simply two seconds behind.",
+              "Promote that follower, and whatever it hadn’t received yet is lost for good. Failover is for a leader that is dead, not for a read that was stale."
+            ],
+            "values": {
+              "stale": [
+                "up to 2 s",
+                "bad"
+              ],
+              "save": [
+                "20 ms",
+                "good"
+              ],
+              "leader": [
+                "30%",
+                "good"
+              ],
+              "lost": [
+                "the last 2 s",
+                "bad"
+              ]
+            }
+          }
+        ],
+        "takeaway": "Asynchronous followers are always a little behind. Decide who must not notice, and route just their reads to the leader.",
+        "see": "replication/5"
+      }
+    }
+  ]
+}

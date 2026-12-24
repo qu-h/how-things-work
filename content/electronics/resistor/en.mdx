@@ -1,0 +1,39 @@
+## Learning objectives
+
+Calculate fan current with the supply on.
+
+Predict the effect of series resistance.
+
+Distinguish a stalled fan from a circuit without power.
+
+## Prerequisites
+
+Recall closed circuits and the ohm (Ω).
+
+## Theory
+
+A resistor limits current and converts electrical energy to heat. In this loop the same current passes through the resistor and motor. We represent the motor by a 10 Ω load, so with power on I = 3/(R + 10) A.
+
+Increasing the series resistance leaves less voltage across the motor. The simulated fan starts at 50 mA.
+
+## Step by step
+
+1. Turn on the supply at 10 Ω. Check for 150 mA and 1.5 V across the motor.
+2. Choose 30 Ω. Read 75 mA and compare the speed indicator.
+3. Select 90 Ω, then turn off power. The fan stays still while current drops from 30 mA to zero.
+
+## Experiment
+
+Switch on at 50 Ω. The fan just starts. Switch to the breadboard and trace both supply rails. Why are the readings unchanged?
+
+## Common misconceptions
+
+A resistor does not consume charge. The outgoing current equals the incoming current despite the voltage drop.
+
+## Glossary
+
+**Voltage drop** is the potential difference across a component. **Starting threshold** is the minimum current for the simulated fan to turn.
+
+## Model limitations
+
+The 10 Ω load, 50 mA threshold and speed scale are illustrative assumptions. The model omits inertia, back EMF and heating. The board shows connections only.

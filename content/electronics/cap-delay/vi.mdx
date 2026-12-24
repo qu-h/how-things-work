@@ -1,0 +1,36 @@
+## Mục tiêu học tập
+
+- Phân biệt dòng điều khiển transistor với dòng cấp cho đèn.
+- Dự đoán thời gian duy trì ánh sáng khi thay đổi điện dung.
+
+## Kiến thức cần có
+
+Ôn lại cách tụ xả qua điện trở và cách transistor NPN điều khiển dòng điện bằng dòng vào cực gốc.
+
+## Lý thuyết
+
+Hãy hình dung đèn cầu thang vẫn sáng sau khi bạn rời tay khỏi nút. Khi nút đóng, nguồn 3 V nạp tụ. Khi nút mở, tụ xả qua điện trở 10 kΩ vào cực gốc. Transistor tiếp tục dẫn nên nguồn vẫn cấp dòng qua điện trở 150 Ω và điốt phát sáng (LED).
+
+Lúc đầu transistor có thể bão hòa. Dòng LED khi đó thay đổi ít dù điện áp tụ đã giảm. Khi dòng cực gốc yếu đi đủ nhiều, dòng LED giảm rõ rệt.
+
+## Từng bước thực hành
+
+1. Chọn 100 µF và đặt lại. Nút đang đóng và tụ đã nạp đến 3 V.
+2. Chọn Nhấn rồi thả. Tạm dừng khi đường điện áp tụ đang đi xuống và đọc dòng LED.
+3. Đổi sang 470 µF rồi 1000 µF. So sánh thời điểm dòng LED xuống dưới 1 mA.
+
+## Thí nghiệm
+
+Với tụ 100 µF, nhấn lại khi đèn đã mờ. Điện áp trở về 3 V và đồng hồ bắt đầu lại. Lặp lại với tụ 1000 µF. Nếu thấy dấu lớn hơn ở mốc 6 giây, dòng vẫn chưa xuống dưới ngưỡng trong khoảng quan sát.
+
+## Ngộ nhận thường gặp
+
+Tụ không phải nguồn chính nuôi đèn. Tụ chỉ duy trì dòng điều khiển. Tích RC cho biết thang thời gian xả, không ấn định lúc đèn tắt.
+
+## Thuật ngữ
+
+**Cực gốc** là chân nhận dòng điều khiển. **Bão hòa** là trạng thái mà tăng dòng cực gốc thêm cũng ít làm tăng dòng qua tải.
+
+## Giới hạn mô hình
+
+Mô hình giả định nạp tức thời, hệ số khuếch đại dòng 100 và có nhánh phụ 100 kΩ song song với LED không vẽ trên hình. Mốc 1 mA chỉ để so sánh. Độ sáng thực còn tùy loại đèn và môi trường.

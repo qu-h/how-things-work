@@ -1,0 +1,377 @@
+{
+  "lessonId": "online-payments",
+  "courseId": "security",
+  "moduleId": "money",
+  "order": 4,
+  "kind": "lesson",
+  "action": "new",
+  "family": "scene",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "well-kept-secrets.vercel.app",
+      "sourceId": "online-payments",
+      "url": "https://well-kept-secrets.vercel.app/#/online-payments/1"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "online-payments",
+        "title": "Paying Online",
+        "summary": "Card skimming scripts, hosted fields, guessing attacks and 3-D Secure.",
+        "minutes": 13,
+        "level": "intermediate",
+        "metrics": [
+          "shopHolds",
+          "checkedBy"
+        ],
+        "legend": [
+          "card",
+          "letter",
+          "tampered"
+        ],
+        "goals": [
+          {
+            "text": "Why a card online is just three things to know",
+            "step": 1
+          },
+          {
+            "text": "How shops keep card numbers off their servers",
+            "step": 3
+          },
+          {
+            "text": "How a script on the page can still steal them",
+            "step": 4
+          },
+          {
+            "text": "How the bank checks it’s really you",
+            "step": 9
+          }
+        ],
+        "steps": [
+          {
+            "short": "Card not present",
+            "chapter": "setup",
+            "title": "Three things to know",
+            "body": [
+              "Alice buys a £60 jacket online. There’s no chip to talk to and no PIN pad, so the shop asks for three things printed on the card: the number, the expiry date and the three-digit <b>security code</b> on the back.",
+              "Payments like this are called <b>card not present</b>. Anyone who knows those three things can try to pay, which is why this is where most card fraud now happens."
+            ],
+            "metrics": {
+              "shopHolds": "nothing yet",
+              "checkedBy": "nobody"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Stored cards",
+            "chapter": "problem",
+            "title": "A database full of cards",
+            "body": [
+              "The simple way to build a shop is to send the card details to the shop’s own server, which passes them on and keeps a copy so customers can pay faster next time.",
+              "Then every breach of the shop is a breach of every card it has kept. The card industry’s security standard, <b>PCI DSS</b>, forbids keeping the security code after a payment has been approved at all, and puts strict rules on anyone who stores card numbers."
+            ],
+            "metrics": {
+              "shopHolds": "every card number",
+              "checkedBy": "nobody"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Hosted fields",
+            "chapter": "technique",
+            "title": "Keep the card away from the shop",
+            "body": [
+              "Today most shops never touch the card. The boxes for number, expiry and code are served by the <b>payment provider</b> and dropped into the shop’s page, so what Alice types goes straight to the provider.",
+              "The provider checks the card with Alice’s bank and hands the shop a <b>token</b> that stands for the card. The shop can charge Alice again with it, but a thief who steals the shop’s database gets tokens that only work from that shop’s account."
+            ],
+            "changes": [
+              "~ the card goes straight to the payment provider"
+            ],
+            "metrics": {
+              "shopHolds": "a token",
+              "checkedBy": "nobody"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Skimming scripts",
+            "chapter": "problem",
+            "title": "Reading the page itself",
+            "body": [
+              "The boxes are the provider’s, but the page around them is the shop’s, and so are the scripts it loads: analytics, chat widgets, adverts. If Mallory changes one of those scripts, it can read the payment form as Alice types and send a copy to Mallory’s server.",
+              "This is <b>web skimming</b>, the online version of a fake card slot. It needs no break-in at the payment provider, and the payment still goes through, so nobody notices. British Airways lost card details this way in 2018, as Cross-Site Scripting showed."
+            ],
+            "changes": [
+              "+ Mallory, with a changed script on the page"
+            ],
+            "metrics": {
+              "shopHolds": "a token",
+              "checkedBy": "nobody"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Ticketmaster",
+            "chapter": "insight",
+            "title": "Ticketmaster, 2018",
+            "body": [
+              "Ticketmaster UK put a chatbot from another company on its payment pages. In 2018 attackers changed the chatbot’s script, and it read the card details of people buying tickets.",
+              "Up to 9.4 million customers across Europe may have been affected, 1.5 million of them in the UK. The UK regulator found 60,000 cards belonging to Barclays customers had been used for fraud, and in November 2020 fined Ticketmaster £1.25 million for failing to keep customers’ data secure."
+            ],
+            "metrics": {
+              "shopHolds": "a token",
+              "checkedBy": "nobody"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Locking the page",
+            "chapter": "technique",
+            "title": "Only the scripts you expect",
+            "body": [
+              "A payment page can tell the browser which sites it may load scripts from and send data to, with a <b>Content Security Policy</b>. It can also pin each script to a fingerprint, a hash, so the browser refuses a copy that has changed by even one character. That is <b>Subresource Integrity</b>.",
+              "Since 31 March 2025 the card industry’s standard, PCI DSS, has required most shops to keep a list of every script on a payment page, approve each one, and watch the page for changes."
+            ],
+            "changes": [
+              "+ the browser checks every script’s fingerprint"
+            ],
+            "metrics": {
+              "shopHolds": "a token",
+              "checkedBy": "nobody"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Guessing",
+            "chapter": "problem",
+            "title": "Guessing, one field at a time",
+            "body": [
+              "A crook with a card number but no expiry or code can guess. A card lasts a few years, so there are about 60 possible expiry dates and 1,000 codes: 60,000 pairs. One shop would block that many failures.",
+              "In 2016 researchers at Newcastle University found that shops check different fields, so a bot could guess the expiry at some sites and the code at others: about 60 + 1,000 tries, spread across many shops so none saw much. With a bot on 30 sites, it found full details in seconds. Visa’s network didn’t notice; Mastercard’s stopped it within 10 tries."
+            ],
+            "changes": [
+              "+ Mallory’s bots, guessing"
+            ],
+            "metrics": {
+              "shopHolds": "a token",
+              "checkedBy": "nobody"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Tesco Bank",
+            "chapter": "insight",
+            "title": "Tesco Bank, November 2016",
+            "body": [
+              "From 2 a.m. on Saturday 5 November 2016, attackers made thousands of payments with Tesco Bank debit cards they had never seen. They most likely generated the card numbers with an algorithm: the bank had issued cards with numbers in sequence, so one real number pointed to the next.",
+              "Many payments used an old, stripe-style contactless mode that Tesco Bank never meant its cards to support. In 48 hours the attackers took £2.26 million from 8,261 accounts. The bank refunded customers, and the regulator fined it £16.4 million in 2018."
+            ],
+            "metrics": {
+              "shopHolds": "a token",
+              "checkedBy": "nobody"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "3-D Secure",
+            "chapter": "technique",
+            "title": "Asking the bank to check",
+            "body": [
+              "<b>3-D Secure</b> puts Alice’s bank back in the loop. Before approving, the bank can ask Alice to confirm the payment in her banking app, with her fingerprint or face. A thief with her card details doesn’t have her phone.",
+              "Version 2, published in 2016, lets the shop send the bank far more detail, such as the device and the delivery address; Visa says about ten times as much. The aim is for most low-risk payments to pass without a question, and only odd ones to be challenged."
+            ],
+            "changes": [
+              "+ Alice’s banking app"
+            ],
+            "metrics": {
+              "shopHolds": "a token",
+              "checkedBy": "Alice’s bank, in its app"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                {
+                  "route": [
+                    "ask3ds"
+                  ],
+                  "kind": "letter",
+                  "caption": "confirm £60?",
+                  "rate": 0.45
+                },
+                {
+                  "route": [
+                    "ok3ds"
+                  ],
+                  "kind": "sealed",
+                  "caption": "yes, fingerprint",
+                  "rate": 0.4
+                }
+              ]
+            }
+          },
+          {
+            "short": "Two of three",
+            "chapter": "technique",
+            "title": "Strong customer authentication",
+            "body": [
+              "European rules now require <b>strong customer authentication</b> for most online card payments: two of three things, something you know (a PIN or password), something you have (your phone) and something you are (a fingerprint).",
+              "They applied from 14 September 2019, with online card shopping given until the end of 2020 in Europe and until 14 March 2022 in the UK. Small payments up to €30 can skip it, until five in a row or €100 in total, depending on the bank."
+            ],
+            "metrics": {
+              "shopHolds": "a token",
+              "checkedBy": "Alice’s bank, in its app"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                {
+                  "route": [
+                    "ask3ds"
+                  ],
+                  "kind": "letter",
+                  "caption": "confirm £60?",
+                  "rate": 0.45
+                },
+                {
+                  "route": [
+                    "ok3ds"
+                  ],
+                  "kind": "sealed",
+                  "caption": "yes, fingerprint",
+                  "rate": 0.4
+                }
+              ]
+            }
+          },
+          {
+            "short": "Who pays",
+            "chapter": "tradeoff",
+            "title": "Friction, and who pays for fraud",
+            "body": [
+              "Every extra question loses some customers at the checkout, so shops dislike friction. The rules balance it with money: when a payment was properly checked by the bank, the bank usually carries any fraud; when a shop skips the check, the shop usually does.",
+              "Criminals now aim at the person instead of the card, phoning Alice as “the bank’s fraud team” and asking her to approve a payment in her app. The app now says what she is approving and for how much, so read it."
+            ],
+            "metrics": {
+              "shopHolds": "a token",
+              "checkedBy": "Alice’s bank, in its app"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                {
+                  "route": [
+                    "ask3ds"
+                  ],
+                  "kind": "letter",
+                  "caption": "confirm £60?",
+                  "rate": 0.45
+                }
+              ]
+            }
+          },
+          {
+            "short": "Recap",
+            "chapter": "recap",
+            "title": "Recap",
+            "body": [
+              "Online, a card is three things to know. Shops that stored them were breached, so hosted fields send the card straight to a payment provider and give the shop a token. Skimming scripts read the page anyway, as at Ticketmaster in 2018, so payment pages now pin and watch their scripts. Guessing attacks like Tesco Bank’s in 2016 are stopped by networks spotting patterns, and 3-D Secure has the bank check the buyer in its app.",
+              "The scorecard: guessing the expiry and code one field at a time bends brute force. Recorded checkouts could be decrypted by a future quantum computer. One changed script reads every card. Scammers trick people into approving, and AI helps both the bots and the risk scores that stop them."
+            ],
+            "metrics": {
+              "shopHolds": "a token",
+              "checkedBy": "Alice’s bank, in its app"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null
+              ]
+            }
+          }
+        ]
+      },
+      "omittedExpressions": 93
+    }
+  ]
+}

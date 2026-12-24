@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "slide-switch",
+  "questions": [
+    {
+      "id": "left",
+      "type": "single-choice",
+      "objectiveIds": [
+        "route"
+      ],
+      "prompt": {
+        "vi": "Nguồn bật và con trượt ở bên trái. Nhánh nào có dòng điện?",
+        "en": "With power on and the slider on the left, which branch carries current?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Chỉ nhánh xanh lá",
+            "en": "Green only"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Chỉ nhánh đỏ",
+            "en": "Red only"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Cả hai nhánh",
+            "en": "Both branches"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Chân chung nối với chân trái. Nhánh xanh lá hở ở công tắc.",
+        "en": "The common terminal connects to the left contact. The green branch is open at the switch."
+      }
+    },
+    {
+      "id": "release",
+      "type": "single-choice",
+      "objectiveIds": [
+        "stay"
+      ],
+      "prompt": {
+        "vi": "Bạn gạt sang phải rồi thả tay khi nguồn bật. Điều gì xảy ra?",
+        "en": "You slide right and let go with power on. What happens?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Đèn xanh lá vẫn sáng",
+            "en": "Green stays on"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Đèn đỏ sáng trở lại",
+            "en": "Red comes back on"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Cả hai tắt",
+            "en": "Both go out"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Con trượt giữ nguyên vị trí nên vòng qua đèn xanh lá vẫn kín.",
+        "en": "The slider stays in place, keeping the green loop closed."
+      }
+    },
+    {
+      "id": "power-cycle",
+      "type": "single-choice",
+      "objectiveIds": [
+        "stay"
+      ],
+      "prompt": {
+        "vi": "Bạn tắt nguồn, gạt từ phải sang trái rồi bật lại. Đèn nào sáng?",
+        "en": "You turn power off, slide from right to left and restore power. Which light comes on?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Cả hai",
+            "en": "Both"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Xanh lá",
+            "en": "Green"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Đỏ",
+            "en": "Red"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Có thể đổi vị trí cơ học ngay cả khi không có dòng điện. Lúc bật lại, chân chung đã nối sang trái.",
+        "en": "You can move the mechanical contact without current. When power returns, the common terminal is connected to the left."
+      }
+    }
+  ]
+}

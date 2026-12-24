@@ -1,0 +1,1124 @@
+{
+  "schemaVersion": 1,
+  "id": "cheatsheet-security",
+  "courseId": "system-design",
+  "title": {
+    "vi": "Bảo mật",
+    "en": "Security"
+  },
+  "summary": {
+    "vi": "Xác minh danh tính, kiểm tra quyền trên từng đối tượng và bảo vệ dữ liệu khi truyền, khi lưu trữ và trong mã nguồn.",
+    "en": "Verify identity, enforce access per object and protect data in transit, in storage and in code."
+  },
+  "relatedModule": "security",
+  "sections": [
+    {
+      "kind": "path",
+      "title": {
+        "vi": "Phòng thủ nhiều lớp",
+        "en": "Defence in depth"
+      },
+      "note": {
+        "vi": "Thiết kế lớp dự phòng cho từng biện pháp có thể thất bại.",
+        "en": "Assume each layer will fail one day, and make sure another one is behind it."
+      },
+      "steps": [
+        {
+          "title": {
+            "vi": "Xác minh danh tính",
+            "en": "Prove identity"
+          },
+          "text": {
+            "vi": "Băm mật khẩu với muối riêng, thêm yếu tố thứ hai hoặc dùng passkey.",
+            "en": "Slow salted hashes, a second factor, passkeys."
+          },
+          "see": {
+            "lessonId": "authentication",
+            "step": "hash"
+          }
+        },
+        {
+          "title": {
+            "vi": "Giữ an toàn cho phiên",
+            "en": "Guard the session"
+          },
+          "text": {
+            "vi": "Bảo vệ cookie hoặc dùng token ngắn hạn.",
+            "en": "Protected cookies, or short-lived tokens."
+          },
+          "see": {
+            "lessonId": "authentication",
+            "step": "session"
+          }
+        },
+        {
+          "title": {
+            "vi": "Kiểm tra từng yêu cầu",
+            "en": "Check every request"
+          },
+          "text": {
+            "vi": "Người gọi có quyền với đúng đối tượng này không?",
+            "en": "Is this object really the caller’s?"
+          },
+          "see": {
+            "lessonId": "authorization",
+            "step": "owner"
+          }
+        },
+        {
+          "title": {
+            "vi": "Giới hạn quyền",
+            "en": "Least privilege"
+          },
+          "text": {
+            "vi": "Chỉ cấp quyền cần cho nhiệm vụ của dịch vụ.",
+            "en": "Each service gets only what its job needs."
+          },
+          "see": {
+            "lessonId": "authorization",
+            "step": "least"
+          }
+        },
+        {
+          "title": {
+            "vi": "Mã hóa đường truyền",
+            "en": "Encrypt the wire"
+          },
+          "text": {
+            "vi": "Dùng TLS bên ngoài và TLS xác thực hai chiều giữa các dịch vụ.",
+            "en": "TLS outside, mutual TLS inside."
+          },
+          "see": {
+            "lessonId": "encryption",
+            "step": "tls"
+          }
+        },
+        {
+          "title": {
+            "vi": "Mã hóa dữ liệu lưu trữ",
+            "en": "Encrypt at rest"
+          },
+          "text": {
+            "vi": "Quản lý khóa bằng KMS và cất bí mật trong kho chuyên dụng.",
+            "en": "Keys in a KMS, secrets in a manager."
+          },
+          "see": {
+            "lessonId": "encryption",
+            "step": "storage"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Xác thực danh tính · Lưu mật khẩu",
+        "en": "Authentication · Storing passwords"
+      },
+      "kind": "list",
+      "items": [
+        {
+          "text": {
+            "vi": "Lưu kết quả băm mật khẩu thay cho bản rõ. MD5 và SHA-256 dùng riêng quá nhanh cho mục đích này.",
+            "en": "Store password hashes. Fast general-purpose hashes such as MD5 or SHA-256 alone are unsuitable."
+          },
+          "see": {
+            "lessonId": "authentication",
+            "step": "plain"
+          }
+        },
+        {
+          "text": {
+            "vi": "Dùng Argon2id, scrypt hoặc bcrypt với muối ngẫu nhiên riêng. Ví dụ đặt chi phí khoảng 100 ms mỗi lần kiểm tra.",
+            "en": "Use Argon2id, scrypt or bcrypt with a unique random salt. The example budgets about 100 ms per verification."
+          },
+          "see": {
+            "lessonId": "authentication",
+            "step": "hash"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Xác thực danh tính · Rủi ro và biện pháp",
+        "en": "Authentication · Ways in, and how to close them"
+      },
+      "kind": "lookup",
+      "rows": [
+        {
+          "when": {
+            "vi": "Quên mật khẩu",
+            "en": "Password reset"
+          },
+          "use": {
+            "vi": "Token một lần",
+            "en": "Single-use token"
+          },
+          "why": {
+            "vi": "Token đặt lại mật khẩu dùng 32 byte ngẫu nhiên, dùng một lần trong 15 phút. Trả lời giống nhau cho mọi địa chỉ và thu hồi phiên sau khi đổi.",
+            "en": "Use 32 random bytes for a single-use 15-minute reset token. Return uniform responses and revoke sessions after reset."
+          },
+          "see": {
+            "lessonId": "authentication",
+            "step": "reset"
+          }
+        },
+        {
+          "when": {
+            "vi": "Mật khẩu dùng lại",
+            "en": "Password reuse"
+          },
+          "use": {
+            "vi": "Kiểm tra dữ liệu lộ",
+            "en": "Breach screening"
+          },
+          "why": {
+            "vi": "Trong ví dụ một tỷ cặp thông tin bị lộ, khoảng 0,5% còn dùng được do tái sử dụng mật khẩu.",
+            "en": "In the billion-pair scenario, password reuse leaves about 0.5% of exposed credentials valid."
+          },
+          "see": {
+            "lessonId": "authentication",
+            "step": "reuse"
+          }
+        },
+        {
+          "when": {
+            "vi": "Đăng nhập bất thường",
+            "en": "Unusual sign-in"
+          },
+          "use": {
+            "vi": "Giới hạn tốc độ",
+            "en": "Rate limits"
+          },
+          "why": {
+            "vi": "Giới hạn theo tài khoản và IP, chặn mật khẩu đã lộ và xác minh thiết bị lạ.",
+            "en": "Limit requests by account and IP, reject breached passwords and challenge unfamiliar devices."
+          },
+          "see": {
+            "lessonId": "authentication",
+            "step": "limit"
+          }
+        },
+        {
+          "when": {
+            "vi": "Trang giả",
+            "en": "Phishing"
+          },
+          "use": {
+            "vi": "Passkey",
+            "en": "Passkey"
+          },
+          "why": {
+            "vi": "Trang giả có thể chuyển tiếp mã trong vài giây. Passkey gắn xác thực với miền thật.",
+            "en": "A fake page can relay codes in seconds. Passkeys bind authentication to the legitimate domain."
+          },
+          "see": {
+            "lessonId": "authentication",
+            "step": "phishing"
+          }
+        },
+        {
+          "when": {
+            "vi": "Rò rỉ token",
+            "en": "Token leak"
+          },
+          "use": {
+            "vi": "Giới hạn thời hạn",
+            "en": "Limit lifetime"
+          },
+          "why": {
+            "vi": "Token truy cập chỉ có hiệu lực vài phút. Cho phép thu hồi token làm mới và loại cả hai khỏi nhật ký.",
+            "en": "Limit access tokens to minutes, allow refresh token revocation and keep both out of logs."
+          },
+          "see": {
+            "lessonId": "authentication",
+            "step": "token"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Xác thực danh tính · Sau đăng nhập",
+        "en": "Authentication · After login"
+      },
+      "note": {
+        "vi": "Đặt mã phiên dài và ngẫu nhiên trong cookie. HttpOnly chặn mã trang đọc cookie, Secure yêu cầu HTTPS, SameSite hạn chế gửi chéo trang. Không ghi mã vào URL hay nhật ký. Hủy phiên khi đăng xuất.",
+        "en": "Use a long random session cookie. HttpOnly blocks script reads, Secure requires HTTPS and SameSite limits cross-site sending. Keep IDs out of URLs and logs and invalidate sessions at logout."
+      },
+      "kind": "numbers",
+      "rows": [
+        {
+          "label": {
+            "vi": "HttpOnly",
+            "en": "HttpOnly"
+          },
+          "value": {
+            "vi": "Chặn đọc bằng mã trang",
+            "en": "Block script reads"
+          },
+          "see": {
+            "lessonId": "authentication",
+            "step": "session"
+          }
+        },
+        {
+          "label": {
+            "vi": "Secure",
+            "en": "Secure"
+          },
+          "value": {
+            "vi": "Chỉ HTTPS",
+            "en": "HTTPS only"
+          }
+        },
+        {
+          "label": {
+            "vi": "SameSite",
+            "en": "SameSite"
+          },
+          "value": {
+            "vi": "Hạn chế gửi chéo trang",
+            "en": "Limit cross-site sending"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Xác thực danh tính · Yếu tố thứ hai",
+        "en": "Authentication · A second factor"
+      },
+      "kind": "lookup",
+      "rows": [
+        {
+          "when": {
+            "vi": "Mất mật khẩu",
+            "en": "Password theft"
+          },
+          "use": {
+            "vi": "Mã SMS",
+            "en": "SMS code"
+          },
+          "why": {
+            "vi": "Mã SMS giúp khi lộ mật khẩu nhưng phụ thuộc vào quyền kiểm soát SIM.",
+            "en": "SMS helps after password theft but depends on control of the SIM."
+          },
+          "see": {
+            "lessonId": "authentication",
+            "step": "factor"
+          }
+        },
+        {
+          "when": {
+            "vi": "Cần yếu tố bổ sung",
+            "en": "Additional factor"
+          },
+          "use": {
+            "vi": "Ứng dụng xác thực",
+            "en": "Authenticator app"
+          },
+          "why": {
+            "vi": "Mã ứng dụng và yêu cầu xác nhận vẫn có thể bị lợi dụng khi người dùng bị lừa trực tiếp.",
+            "en": "App codes and push approvals remain vulnerable to live deception."
+          },
+          "see": {
+            "lessonId": "authentication",
+            "step": "phishing"
+          }
+        },
+        {
+          "when": {
+            "vi": "Ngăn lừa qua miền giả",
+            "en": "Resist phishing"
+          },
+          "use": {
+            "vi": "Passkey",
+            "en": "Passkey"
+          },
+          "why": {
+            "vi": "Với passkey, thiết bị ký thử thách. Máy chủ chỉ cần giữ khóa công khai để xác minh.",
+            "en": "With passkeys the authenticator signs a challenge. The server stores a public key for verification."
+          },
+          "see": {
+            "lessonId": "authentication",
+            "step": "passkey"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Xác thực danh tính · Đăng nhập qua nhà cung cấp",
+        "en": "Authentication · Or let a specialist do it"
+      },
+      "kind": "list",
+      "items": [
+        {
+          "text": {
+            "vi": "OpenID Connect dựa trên OAuth 2.0. Khi đăng nhập một lần qua nhà cung cấp, ứng dụng kiểm tra chữ ký, bên phát hành, đối tượng nhận và hạn của ID token mà không giữ mật khẩu.",
+            "en": "OpenID Connect builds on OAuth 2.0. For federated sign-in, validate the ID token signature, issuer, audience and expiry without handling the password."
+          },
+          "see": {
+            "lessonId": "authentication",
+            "step": "identity"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Kiểm tra quyền · Quyền trên từng yêu cầu",
+        "en": "Authorization · Check every request"
+      },
+      "kind": "list",
+      "items": [
+        {
+          "text": {
+            "vi": "Quyền xem hóa đơn 1042 không tự mở rộng sang 1043. Ẩn nút hay dùng mã ngẫu nhiên vẫn cần kiểm tra phía máy chủ.",
+            "en": "Access to invoice 1042 does not grant access to 1043. Hidden buttons and random IDs still require server checks."
+          },
+          "see": {
+            "lessonId": "authorization",
+            "step": "login"
+          }
+        },
+        {
+          "text": {
+            "vi": "Lọc theo cả mã hóa đơn và tổ chức của người gọi. Mặc định từ chối. Có thể trả 404 thay cho 403 để giấu sự tồn tại của tài nguyên.",
+            "en": "Scope queries by invoice and caller organization. Deny by default and consider 404 instead of 403 to conceal existence."
+          },
+          "see": {
+            "lessonId": "authorization",
+            "step": "owner"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Kiểm tra quyền · Lớp bảo vệ thứ hai",
+        "en": "Authorization · A second layer"
+      },
+      "kind": "list",
+      "items": [
+        {
+          "text": {
+            "vi": "Chỉ cho ghi các trường đã duyệt để người dùng không tự đổi vai trò.",
+            "en": "Allow only approved writable fields to prevent role changes."
+          },
+          "see": {
+            "lessonId": "authorization",
+            "step": "fields"
+          }
+        },
+        {
+          "text": {
+            "vi": "Áp chính sách theo hàng ở cơ sở dữ liệu để giới hạn tổ chức ngay cả khi truy vấn thiếu bộ lọc.",
+            "en": "Database row policies restrict each organization even if a query omits its filter."
+          },
+          "see": {
+            "lessonId": "authorization",
+            "step": "rows"
+          }
+        },
+        {
+          "text": {
+            "vi": "Ghi nối tiếp ai đã xem gì, lúc nào và từ đâu. Tách quyền sửa nhật ký khỏi người được giám sát.",
+            "en": "Append who accessed what, when and from where. Keep audit records beyond the audited party’s control."
+          },
+          "see": {
+            "lessonId": "authorization",
+            "step": "audit"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Kiểm tra quyền · Quyền tối thiểu",
+        "en": "Authorization · Least privilege"
+      },
+      "kind": "list",
+      "items": [
+        {
+          "text": {
+            "vi": "Quyền quản trị khiến một lỗi truy vấn ở dịch vụ báo cáo có thể làm lộ mọi bảng.",
+            "en": "Admin credentials can turn a reporting query bug into exposure of every table."
+          },
+          "see": {
+            "lessonId": "authorization",
+            "step": "admin"
+          }
+        },
+        {
+          "text": {
+            "vi": "Chỉ cho phép đọc khung nhìn hóa đơn. Thu hẹp tương tự quyền đám mây, phạm vi API và quyền nhân viên.",
+            "en": "Grant read-only access to the invoice view. Narrow cloud roles, API scopes and staff access too."
+          },
+          "see": {
+            "lessonId": "authorization",
+            "step": "least"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Kiểm tra quyền · Ba mô hình phân quyền",
+        "en": "Authorization · Three ways to describe who may do what"
+      },
+      "kind": "lookup",
+      "rows": [
+        {
+          "when": {
+            "vi": "Theo nhiệm vụ",
+            "en": "Job function"
+          },
+          "use": {
+            "vi": "RBAC",
+            "en": "RBAC"
+          },
+          "why": {
+            "vi": "RBAC gán quyền theo vai trò. Kế toán được sửa hóa đơn nhưng không được duyệt.",
+            "en": "RBAC lets accountants edit invoices while reserving approval for another role."
+          },
+          "see": {
+            "lessonId": "authorization",
+            "step": "roles"
+          }
+        },
+        {
+          "when": {
+            "vi": "Theo quan hệ",
+            "en": "Relationships"
+          },
+          "use": {
+            "vi": "ReBAC",
+            "en": "ReBAC"
+          },
+          "why": {
+            "vi": "ReBAC xét quan hệ. Alice thuộc nhóm Tài chính được chia sẻ thư mục Q3 chứa hóa đơn 1042.",
+            "en": "ReBAC traces Alice’s Finance membership to the shared Q3 folder containing invoice 1042."
+          },
+          "see": {
+            "lessonId": "authorization",
+            "step": "teams"
+          }
+        },
+        {
+          "when": {
+            "vi": "Nhiều dịch vụ",
+            "en": "Many services"
+          },
+          "use": {
+            "vi": "Chính sách tập trung",
+            "en": "Central policy"
+          },
+          "why": {
+            "vi": "Chính sách tập trung tránh để 20 dịch vụ tự diễn giải quy tắc khác nhau. Từng dịch vụ vẫn phải thi hành quyết định.",
+            "en": "Central policy avoids rule drift across 20 services. Each service still enforces the decision."
+          },
+          "see": {
+            "lessonId": "authorization",
+            "step": "policy"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Kiểm tra quyền · Dịch vụ làm thay người dùng",
+        "en": "Authorization · The confused deputy"
+      },
+      "kind": "list",
+      "items": [
+        {
+          "text": {
+            "vi": "Dịch vụ làm thay người dùng có thể vô tình trả dữ liệu tổ chức khác nếu dùng quyền riêng rộng hơn.",
+            "en": "A deputy using its broader permissions can return another tenant’s rows."
+          },
+          "see": {
+            "lessonId": "authorization",
+            "step": "deputy"
+          }
+        },
+        {
+          "text": {
+            "vi": "Ủy quyền bằng token đúng đối tượng nhận và phạm vi hẹp. Dành danh tính riêng của dịch vụ cho việc nền như bảo trì ban đêm.",
+            "en": "Delegate with a narrowly scoped token for the intended audience. Reserve service credentials for background maintenance."
+          },
+          "see": {
+            "lessonId": "authorization",
+            "step": "delegate"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Mã hóa và quản lý bí mật · Phạm vi mã hóa",
+        "en": "Encryption & secrets · Where to encrypt"
+      },
+      "kind": "lookup",
+      "rows": [
+        {
+          "when": {
+            "vi": "Mạng công cộng",
+            "en": "Public network"
+          },
+          "use": {
+            "vi": "Tránh HTTP thuần",
+            "en": "Avoid plaintext HTTP"
+          },
+          "why": {
+            "vi": "HTTP thuần để lộ dữ liệu trên đường truyền.",
+            "en": "Plain HTTP exposes data along the route."
+          },
+          "see": {
+            "lessonId": "encryption",
+            "step": "http"
+          }
+        },
+        {
+          "when": {
+            "vi": "Trình duyệt",
+            "en": "Browser"
+          },
+          "use": {
+            "vi": "HTTPS và HSTS",
+            "en": "HTTPS and HSTS"
+          },
+          "why": {
+            "vi": "Dùng HTTPS và HSTS để trình duyệt duy trì kết nối bảo mật.",
+            "en": "Use HTTPS and HSTS to keep browsers on secure connections."
+          },
+          "see": {
+            "lessonId": "encryption",
+            "step": "tls"
+          }
+        },
+        {
+          "when": {
+            "vi": "Giữa dịch vụ",
+            "en": "Between services"
+          },
+          "use": {
+            "vi": "mTLS",
+            "en": "mTLS"
+          },
+          "why": {
+            "vi": "Trong mạng nội bộ, mTLS xác thực chứng chỉ của cả hai phía.",
+            "en": "Internal mTLS authenticates both peers with certificates."
+          },
+          "see": {
+            "lessonId": "encryption",
+            "step": "internal"
+          }
+        },
+        {
+          "when": {
+            "vi": "Bản lưu",
+            "en": "Stored copies"
+          },
+          "use": {
+            "vi": "Mã hóa khi lưu",
+            "en": "At-rest encryption"
+          },
+          "why": {
+            "vi": "Mã hóa ổ đĩa, tệp cơ sở dữ liệu và bản sao lưu. Cất khóa riêng.",
+            "en": "Encrypt disks, database files and backups with separately protected keys."
+          },
+          "see": {
+            "lessonId": "encryption",
+            "step": "backup"
+          }
+        },
+        {
+          "when": {
+            "vi": "Máy chủ trung gian",
+            "en": "Relay server"
+          },
+          "use": {
+            "vi": "Mã hóa đầu cuối",
+            "en": "End-to-end encryption"
+          },
+          "why": {
+            "vi": "Mã hóa đầu cuối giữ nội dung ở dạng mã hóa ngay cả trên máy chủ chuyển tiếp.",
+            "en": "End-to-end encryption keeps content encrypted even on relay servers."
+          },
+          "see": {
+            "lessonId": "encryption",
+            "step": "private"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Mã hóa và quản lý bí mật · Bắt tay TLS",
+        "en": "Encryption & secrets · The TLS handshake"
+      },
+      "kind": "path",
+      "steps": [
+        {
+          "title": {
+            "vi": "Xác thực và lập khóa",
+            "en": "Authenticate and establish keys"
+          },
+          "text": {
+            "vi": "Trình duyệt xác minh chuỗi chứng chỉ và tên máy chủ. Hai bên thiết lập khóa phiên mới để bảo mật và phát hiện sửa đổi.",
+            "en": "The browser validates the certificate chain and hostname. Fresh session keys protect confidentiality and integrity."
+          },
+          "see": {
+            "lessonId": "encryption",
+            "step": "tls"
+          }
+        },
+        {
+          "title": {
+            "vi": "Duy trì chứng chỉ",
+            "en": "Renew certificates"
+          },
+          "text": {
+            "vi": "Tự gia hạn qua ACME và cảnh báo trước 30 ngày trên từng điểm cuối. Ví dụ dùng hạn tối đa 90 ngày để thúc đẩy tự động hóa.",
+            "en": "Automate renewal with ACME and alert 30 days before expiry on each endpoint. The example caps validity at 90 days to encourage automation."
+          },
+          "see": {
+            "lessonId": "encryption",
+            "step": "expiry"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Mã hóa và quản lý bí mật · Mã hóa phong bì",
+        "en": "Encryption & secrets · Envelope encryption"
+      },
+      "kind": "list",
+      "items": [
+        {
+          "text": {
+            "vi": "Khóa dữ liệu mã hóa nội dung. Hệ thống quản lý khóa KMS dùng khóa chính để bọc khóa dữ liệu.",
+            "en": "A data key encrypts content. A key management service (KMS) wraps that key under a master key."
+          },
+          "see": {
+            "lessonId": "encryption",
+            "step": "storage"
+          }
+        },
+        {
+          "text": {
+            "vi": "Khi đổi khóa chính, chỉ bọc lại khóa dữ liệu. Ghi nhật ký sử dụng khóa và cho phép thu hồi quyền.",
+            "en": "Rotate by rewrapping data keys. Record key use and support access revocation."
+          },
+          "see": {
+            "lessonId": "encryption",
+            "step": "rotate"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Mã hóa và quản lý bí mật · Bí mật ứng dụng",
+        "en": "Encryption & secrets · Secrets"
+      },
+      "kind": "list",
+      "items": [
+        {
+          "text": {
+            "vi": "Khóa công khai nhầm trong kho mã có thể bị phát hiện sau vài phút. Thu hồi và cấp lại vì xóa dòng mã vẫn còn lịch sử Git.",
+            "en": "An exposed key can be discovered within minutes. Revoke and replace it because Git history survives line deletion."
+          },
+          "see": {
+            "lessonId": "encryption",
+            "step": "source"
+          }
+        },
+        {
+          "text": {
+            "vi": "Kho bí mật xác minh ứng dụng trước khi cấp đúng bí mật cần dùng. Đổi định kỳ, quét trong CI và tránh ghi vào nhật ký.",
+            "en": "Authenticate applications to a secrets manager and grant only required values. Rotate, scan commits in CI and avoid logging secrets."
+          },
+          "see": {
+            "lessonId": "encryption",
+            "step": "vault"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Mã hóa và quản lý bí mật · Giảm dữ liệu nhạy cảm",
+        "en": "Encryption & secrets · Better still, don’t hold it"
+      },
+      "kind": "list",
+      "items": [
+        {
+          "text": {
+            "vi": "Để bên thanh toán giữ số thẻ. Ứng dụng chỉ lưu mã thay thế như tok_4f2c.",
+            "en": "Leave card numbers with the payment provider and store a token such as tok_4f2c."
+          },
+          "see": {
+            "lessonId": "encryption",
+            "step": "token"
+          }
+        },
+        {
+          "text": {
+            "vi": "Khi chỉ thiết bị đầu cuối đọc được tin, máy chủ cũng mất khả năng tìm kiếm, lọc và sao lưu bản rõ.",
+            "en": "When only endpoints read messages, servers cannot search, filter or back up plaintext."
+          },
+          "see": {
+            "lessonId": "encryption",
+            "step": "private"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "numbers",
+      "title": {
+        "vi": "Các con số cần nhớ",
+        "en": "Numbers to remember"
+      },
+      "note": {
+        "vi": "Các giá trị minh họa cho tình huống trong bài.",
+        "en": "These figures illustrate the lesson scenarios."
+      },
+      "rows": [
+        {
+          "label": {
+            "vi": "Mỗi lần kiểm tra mật khẩu",
+            "en": "per password guess, on purpose"
+          },
+          "value": {
+            "vi": "≈ 100 ms",
+            "en": "≈ 100 ms"
+          }
+        },
+        {
+          "label": {
+            "vi": "Tỷ lệ thông tin đăng nhập bị lộ còn dùng được trong ví dụ",
+            "en": "of stuffed credentials work"
+          },
+          "value": {
+            "vi": "≈ 0,5%",
+            "en": "≈ 0.5%"
+          }
+        },
+        {
+          "label": {
+            "vi": "Token đặt lại ngẫu nhiên, dùng một lần",
+            "en": "a reset token: random, single use"
+          },
+          "value": {
+            "vi": "32 byte · 15 phút",
+            "en": "32 bytes · 15 min"
+          }
+        },
+        {
+          "label": {
+            "vi": "Tuổi thọ token truy cập",
+            "en": "an access token should live"
+          },
+          "value": {
+            "vi": "Vài phút",
+            "en": "minutes"
+          }
+        },
+        {
+          "label": {
+            "vi": "Thay cho 403 khi cần giấu tài nguyên",
+            "en": "not 403, for someone else’s object"
+          },
+          "value": {
+            "vi": "404",
+            "en": "404"
+          }
+        },
+        {
+          "label": {
+            "vi": "Thời gian cảnh báo trước khi chứng chỉ hết hạn",
+            "en": "of warning before a certificate expires"
+          },
+          "value": {
+            "vi": "30 ngày",
+            "en": "30 days"
+          }
+        },
+        {
+          "label": {
+            "vi": "Hạn chứng chỉ theo chính sách ví dụ",
+            "en": "certificate lifetime, to force automation"
+          },
+          "value": {
+            "vi": "≤ 90 ngày",
+            "en": "≤ 90 days"
+          }
+        },
+        {
+          "label": {
+            "vi": "Thời gian khóa lộ trong kho mã công khai có thể bị phát hiện",
+            "en": "until bots find a key in a public repo"
+          },
+          "value": {
+            "vi": "Vài phút",
+            "en": "minutes"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "lookup",
+      "title": {
+        "vi": "Tra nhanh theo dấu hiệu",
+        "en": "If you see this"
+      },
+      "rows": [
+        {
+          "when": {
+            "vi": "Lộ bản sao lưu khiến mật khẩu bị lộ",
+            "en": "A leaked backup exposes every password"
+          },
+          "why": {
+            "vi": "Lưu bản rõ hoặc băm quá nhanh",
+            "en": "Passwords stored as text, or with a fast hash"
+          },
+          "use": {
+            "vi": "Dùng Argon2id hoặc bcrypt với muối riêng",
+            "en": "argon2id or bcrypt, salted"
+          },
+          "see": {
+            "lessonId": "authentication",
+            "step": "plain"
+          }
+        },
+        {
+          "when": {
+            "vi": "Hàng nghìn tài khoản bị chiếm dù mã không có lỗi",
+            "en": "Thousands of accounts taken over, with no flaw in your code"
+          },
+          "why": {
+            "vi": "Mật khẩu được dùng lại",
+            "en": "Credential stuffing with reused passwords"
+          },
+          "use": {
+            "vi": "Giới hạn tốc độ, kiểm tra mật khẩu lộ và thêm yếu tố xác thực",
+            "en": "Rate limits, breach checks, a second factor"
+          },
+          "see": {
+            "lessonId": "authentication",
+            "step": "reuse"
+          }
+        },
+        {
+          "when": {
+            "vi": "Có mã một lần vẫn bị lừa",
+            "en": "People with one-time codes still get phished"
+          },
+          "why": {
+            "vi": "Trang giả chuyển tiếp mã ngay",
+            "en": "A fake page relays the code in real time"
+          },
+          "use": {
+            "vi": "Dùng passkey",
+            "en": "Passkeys"
+          },
+          "see": {
+            "lessonId": "authentication",
+            "step": "phishing"
+          }
+        },
+        {
+          "when": {
+            "vi": "Phiên trái phép tồn tại nhiều tuần",
+            "en": "An attacker is still signed in weeks after a leak"
+          },
+          "why": {
+            "vi": "Token không hết hạn",
+            "en": "Tokens that never expire"
+          },
+          "use": {
+            "vi": "Rút ngắn hạn truy cập và cho thu hồi token làm mới",
+            "en": "Short-lived access tokens; revocable refresh tokens"
+          },
+          "see": {
+            "lessonId": "authentication",
+            "step": "token"
+          }
+        },
+        {
+          "when": {
+            "vi": "Đổi mã trong URL thấy dữ liệu người khác",
+            "en": "Changing an id in the URL shows someone else’s data"
+          },
+          "why": {
+            "vi": "Thiếu kiểm tra quyền sở hữu",
+            "en": "No ownership check"
+          },
+          "use": {
+            "vi": "Giới hạn truy vấn theo người gọi và mặc định từ chối",
+            "en": "Scope every query to the caller; deny by default"
+          },
+          "see": {
+            "lessonId": "authorization",
+            "step": "login"
+          }
+        },
+        {
+          "when": {
+            "vi": "Người dùng tự nâng quyền quản trị",
+            "en": "A user made themselves an admin"
+          },
+          "why": {
+            "vi": "Ghi mọi trường gửi lên",
+            "en": "Mass assignment"
+          },
+          "use": {
+            "vi": "Chỉ nhận trường cho phép",
+            "en": "An allow-list of writable fields"
+          },
+          "see": {
+            "lessonId": "authorization",
+            "step": "fields"
+          }
+        },
+        {
+          "when": {
+            "vi": "Một lỗi truy vấn làm lộ mọi bảng",
+            "en": "One injection bug dumped every table"
+          },
+          "why": {
+            "vi": "Dịch vụ có quyền quản trị",
+            "en": "A service running with admin credentials"
+          },
+          "use": {
+            "vi": "Cấp quyền tối thiểu",
+            "en": "Least privilege"
+          },
+          "see": {
+            "lessonId": "authorization",
+            "step": "admin"
+          }
+        },
+        {
+          "when": {
+            "vi": "Báo cáo lẫn dữ liệu tổ chức khác",
+            "en": "A report includes another tenant’s rows"
+          },
+          "why": {
+            "vi": "Dịch vụ dùng quyền riêng quá rộng",
+            "en": "A confused deputy"
+          },
+          "use": {
+            "vi": "Dùng quyền người gọi và chính sách theo hàng",
+            "en": "Act as the user; row-level security"
+          },
+          "see": {
+            "lessonId": "authorization",
+            "step": "deputy"
+          }
+        },
+        {
+          "when": {
+            "vi": "Mật khẩu bị đọc trên Wi-Fi quán cà phê",
+            "en": "A password read on café Wi-Fi"
+          },
+          "why": {
+            "vi": "HTTP thuần",
+            "en": "Plain HTTP"
+          },
+          "use": {
+            "vi": "Dùng TLS và HSTS",
+            "en": "TLS everywhere, with HSTS"
+          },
+          "see": {
+            "lessonId": "encryption",
+            "step": "http"
+          }
+        },
+        {
+          "when": {
+            "vi": "Trình duyệt cảnh báo toàn trang lúc 3 giờ sáng",
+            "en": "A full-page browser warning at 3 a.m."
+          },
+          "why": {
+            "vi": "Chứng chỉ hết hạn",
+            "en": "An expired certificate"
+          },
+          "use": {
+            "vi": "Tự gia hạn và cảnh báo sớm",
+            "en": "Automatic renewal; expiry alerts"
+          },
+          "see": {
+            "lessonId": "encryption",
+            "step": "expiry"
+          }
+        },
+        {
+          "when": {
+            "vi": "Kho lưu trữ công khai làm lộ dữ liệu",
+            "en": "A public bucket leaked customer data"
+          },
+          "why": {
+            "vi": "Bản sao lưu chưa mã hóa",
+            "en": "Unencrypted backups"
+          },
+          "use": {
+            "vi": "Mã hóa khi lưu và quản lý khóa bằng KMS",
+            "en": "Encryption at rest, with keys in a KMS"
+          },
+          "see": {
+            "lessonId": "encryption",
+            "step": "backup"
+          }
+        },
+        {
+          "when": {
+            "vi": "Khóa API bị dùng trái phép ít phút sau commit",
+            "en": "An API key abused minutes after a commit"
+          },
+          "why": {
+            "vi": "Bí mật nằm trong mã",
+            "en": "A secret in the code"
+          },
+          "use": {
+            "vi": "Thu hồi, dùng kho bí mật và quét trong CI",
+            "en": "Revoke it; a secrets manager; scanners in CI"
+          },
+          "see": {
+            "lessonId": "encryption",
+            "step": "source"
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — Security",
+      "url": "https://designed-to-scale.vercel.app/",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "OWASP — Authentication Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "OWASP — Authorization Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "OWASP — Cryptographic Storage Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

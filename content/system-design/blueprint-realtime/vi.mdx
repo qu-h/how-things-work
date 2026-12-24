@@ -1,0 +1,38 @@
+## Mục tiêu học tập
+
+- Theo dõi tin nhắn khi người nhận ngoại tuyến.
+- Ước tính số kết nối trên mỗi cổng.
+- Chọn khóa phân mảnh cho lịch sử trò chuyện.
+
+## Kiến thức cần có
+
+Biết máy khách mở kết nối với máy chủ và có thể mất mạng giữa chừng.
+
+## Lý thuyết
+
+Kết nối chiếm bộ nhớ ngay cả khi không có tin mới. Tốc độ ghi lại phụ thuộc số tin gửi. Một nhóm đông còn tạo nhiều lượt giao cho mỗi lần ghi. Vì thế cần theo dõi riêng số kết nối, số lần ghi và số lượt giao.
+
+## Từng bước thực hành
+
+1. **100** — Xác định bản ghi còn lại khi kết nối đóng. [Thiết kế hệ thống trò chuyện](/vi/lessons/design-chat/?step=commit)
+2. **1K** — Tìm nơi lấy lại tin nếu thông báo bị mất. [Cập nhật theo thời gian thực](/vi/lessons/realtime/?step=offline)
+3. **10K** — Theo dõi tin vào cổng A và ra cổng B. [Thiết kế hệ thống trò chuyện](/vi/lessons/design-chat/?step=registry)
+4. **100K** — So sánh tuyến ảnh với tuyến chứa mã ảnh. [Thiết kế hệ thống trò chuyện](/vi/lessons/design-chat/?step=group)
+5. **1M** — Kiểm tra ba tuyến ứng với ba cuộc trò chuyện khác nhau. [Phân mảnh dữ liệu](/vi/lessons/sharding/?step=hash)
+6. **10M** — Tìm điểm tin có thể bị chậm dù kết nối cục bộ còn tốt. [Dự phòng và chuyển đổi khi gặp sự cố](/vi/lessons/redundancy/?step=regions)
+
+## Thí nghiệm
+
+Ở 1M, chia một triệu kết nối cho tám cổng. Sang 10M và chia cho 80. Mỗi lần được 125 000 nếu chia đều. So với sức chứa 200 000, tính phần còn trống và dự đoán điều gì xảy ra nếu người dùng dồn vào một cổng.
+
+## Ngộ nhận thường gặp
+
+Thông báo đẩy có thể đến muộn hoặc bị bỏ lỡ. Máy khách phải đồng bộ lịch sử ngay cả khi không nhận thông báo.
+
+## Thuật ngữ
+
+WebSocket giữ kênh hai chiều. Sổ phiên ánh xạ người dùng tới cổng. Phân mảnh chia các cuộc trò chuyện giữa nhiều kho.
+
+## Giới hạn mô hình
+
+Mỗi người trực tuyến tương ứng khoảng mười người đã dùng rồi đóng ứng dụng trong ngày. Giờ cao điểm mỗi người trực tuyến gửi khoảng một tin mỗi ba phút, mỗi tin lưu khoảng 200 byte. Cổng có sức chứa giả định 200 000 kết nối và chạy hơn nửa tải. Dung lượng năm là ước lượng riêng vì chưa biết phân bố tải cả ngày. Mỗi cảnh chỉ hiện các tuyến đang xét. Chi phí tháng là ước lượng theo giá niêm yết, không phải báo giá.

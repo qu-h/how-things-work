@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "consensus",
+  "questions": [
+    {
+      "id": "timeout",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "B không nghe thấy A. B biết chắc điều gì?",
+        "en": "B cannot hear A. What is certain?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "B thiếu thông báo từ A",
+            "en": "B lacks messages from A"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "A đã hỏng",
+            "en": "A crashed"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "B đã thắng",
+            "en": "B won"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Mạng bị chia cắt cũng gây im lặng.",
+        "en": "A partition can also cause silence."
+      }
+    },
+    {
+      "id": "votes",
+      "type": "single-choice",
+      "objectiveIds": [
+        "tradeoffs"
+      ],
+      "prompt": {
+        "vi": "Bốn nút cần bao nhiêu phiếu để bầu lãnh đạo?",
+        "en": "How many votes elect a leader among four nodes?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "2",
+            "en": "2"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "3",
+            "en": "3"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "4",
+            "en": "4"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Ba là số nhỏ nhất lớn hơn một nửa của bốn.",
+        "en": "Three is the smallest number exceeding half of four."
+      }
+    },
+    {
+      "id": "token",
+      "type": "single-choice",
+      "objectiveIds": [
+        "application"
+      ],
+      "prompt": {
+        "vi": "Kho đã nhận mã 3. Lệnh mang mã 2 sẽ ra sao?",
+        "en": "The store accepted token 3. What happens to token 2?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Ghi đè",
+            "en": "Overwrite"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Đặt lại mốc",
+            "en": "Reset the mark"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Bị từ chối",
+            "en": "Rejected"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Mã 2 thấp hơn mốc đã lưu nên lệnh đến muộn không thể ghi.",
+        "en": "Token 2 is below the saved mark so the delayed operation cannot write."
+      }
+    }
+  ]
+}

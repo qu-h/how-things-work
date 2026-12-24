@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "conductors",
+  "slug": "conductors",
+  "courseId": "electronics",
+  "moduleId": "basics",
+  "order": 2,
+  "title": {
+    "vi": "Chất dẫn điện và chất cách điện",
+    "en": "Conductors & insulators"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 7,
+  "prerequisites": [
+    "closed-loop"
+  ],
+  "renderer": "2d",
+  "simulationId": "conductors",
+  "parameters": [
+    {
+      "id": "material",
+      "type": "select",
+      "default": "copper",
+      "label": {
+        "vi": "Mẫu giữa hai tiếp điểm",
+        "en": "Sample across the contacts"
+      },
+      "options": [
+        {
+          "value": "copper",
+          "label": {
+            "vi": "Đồng",
+            "en": "Copper"
+          }
+        },
+        {
+          "value": "clip",
+          "label": {
+            "vi": "Kẹp giấy thép",
+            "en": "Steel paper clip"
+          }
+        },
+        {
+          "value": "graphite",
+          "label": {
+            "vi": "Than chì",
+            "en": "Graphite"
+          }
+        },
+        {
+          "value": "wood",
+          "label": {
+            "vi": "Gỗ khô",
+            "en": "Dry wood"
+          }
+        },
+        {
+          "value": "rubber",
+          "label": {
+            "vi": "Cao su",
+            "en": "Rubber"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    "metals",
+    "graphite",
+    "insulators"
+  ],
+  "learningObjectives": [
+    {
+      "id": "classify",
+      "text": {
+        "vi": "Phân loại mẫu theo dòng điện qua đèn.",
+        "en": "Classify samples by the current through the lamp."
+      }
+    },
+    {
+      "id": "compare",
+      "text": {
+        "vi": "Dự đoán độ sáng khi điện trở mẫu tăng.",
+        "en": "Predict how increasing sample resistance affects brightness."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Electronics 101 — Conductors & insulators",
+      "url": "https://electronics-101-six.vercel.app/conductors",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "College Physics 20.2 — Ohm’s Law: Resistance and Simple Circuits",
+      "url": "https://pressbooks.bccampus.ca/collegephysics/chapter/ohms-law-resistance-and-simple-circuits/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

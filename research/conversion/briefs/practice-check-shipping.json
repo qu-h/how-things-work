@@ -1,0 +1,143 @@
+{
+  "lessonId": "practice-check-shipping",
+  "courseId": "system-design",
+  "moduleId": "practice-checks",
+  "order": 8,
+  "kind": "practice",
+  "practiceType": "quiz",
+  "action": "new",
+  "family": "practice-quiz",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "designed-to-scale.vercel.app",
+      "sourceId": "check-shipping",
+      "url": "https://designed-to-scale.vercel.app/#/practice/check-shipping"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "check-shipping",
+        "kind": "quiz",
+        "title": "Quick check: Shipping",
+        "blurb": "Nine questions on tests worth having and deploys you can take back.",
+        "module": "shipping",
+        "level": "intermediate",
+        "minutes": 4,
+        "questions": [
+          {
+            "q": "Where should most of your tests live?",
+            "options": [
+              "End-to-end, because they are closest to what users do",
+              "Unit tests, with fewer integration tests and a handful end-to-end",
+              "Manual checks before each release",
+              "The same number at every level"
+            ],
+            "answer": 1,
+            "why": "Lower layers are fast, precise and cheap to run on every change. Push each check as low as it can go; an upside-down pyramid is slow, flaky and soon ignored.",
+            "see": "testing/8"
+          },
+          {
+            "q": "Every unit test passes, yet checkout breaks in production because the payment provider renamed a field. Why did the tests miss it?",
+            "options": [
+              "They were flaky",
+              "They ran too fast to notice",
+              "The stub only knows what it was told",
+              "They used the wrong test data"
+            ],
+            "answer": 2,
+            "why": "Doubles make tests fast and repeatable, and they can quietly drift from reality. Something has to run against the real thing too: an integration test, or the provider’s sandbox.",
+            "see": "testing/4"
+          },
+          {
+            "q": "Checkout depends on Inventory, which another team owns. What catches Inventory renaming in_stock before it ships?",
+            "options": [
+              "A contract test run in Inventory’s own pipeline",
+              "Checkout’s unit tests",
+              "A load test",
+              "A code review in the Checkout team"
+            ],
+            "answer": 0,
+            "why": "Checkout writes down what it expects, and Inventory’s build checks every change against it. The breaking change fails there, in their build, before it reaches anyone.",
+            "see": "testing/6"
+          },
+          {
+            "q": "A test fails about one run in twenty, and the team has learned to press “re-run”. What is the real cost?",
+            "options": [
+              "Wasted compute",
+              "Slower builds",
+              "Nothing, since it usually passes",
+              "A real failure gets re-run too, and ignored"
+            ],
+            "answer": 3,
+            "why": "A flaky test is worse than no test: it trains people to disbelieve red. Fix the cause, such as waiting for a condition instead of a fixed time, or delete the test.",
+            "see": "testing/9"
+          },
+          {
+            "q": "Staging has tested the image checkout:3f9c2a1. What should go to production?",
+            "options": [
+              "A fresh build of the same commit",
+              "That exact image, with production’s configuration",
+              "The latest commit on main",
+              "A build made on the release manager’s machine"
+            ],
+            "answer": 1,
+            "why": "A rebuild can pull different dependencies and produce a different program. Build once and promote the same artifact: what you tested is what you ship.",
+            "see": "cicd/4"
+          },
+          {
+            "q": "v42 renames the column name to full_name in a single migration. What happens during the rollout?",
+            "options": [
+              "Nothing: the migration is atomic",
+              "v42 fails to start",
+              "Servers still running v41 ask for name and fail",
+              "The database rejects the migration"
+            ],
+            "answer": 2,
+            "why": "During any deploy, old and new code run side by side against the same database. Expand first (add the column, write both, backfill, switch reads) and contract only when nothing uses the old one.",
+            "see": "cicd/8"
+          },
+          {
+            "q": "A new version gets 5% of traffic, its error rate is compared with the old version’s, and it is rolled back automatically if it is worse. What is that?",
+            "options": [
+              "A canary release",
+              "A blue-green deployment",
+              "A feature flag",
+              "A rolling deploy"
+            ],
+            "answer": 0,
+            "why": "A canary limits the damage to a few users and lets production itself do the testing. Blue-green switches everyone at once, with a very fast way back.",
+            "see": "cicd/7"
+          },
+          {
+            "q": "The new checkout page has been running in production for two weeks, and no user has seen it. How?",
+            "options": [
+              "It is only on the staging servers",
+              "It failed its canary",
+              "It is waiting on the green servers",
+              "It was deployed behind a feature flag that is off"
+            ],
+            "answer": 3,
+            "why": "Deploying moves code to servers; releasing shows it to users. A flag separates the two decisions, and turning a feature off becomes a setting instead of a deploy.",
+            "see": "cicd/9"
+          },
+          {
+            "q": "Which teams tend to break production least?",
+            "options": [
+              "Those that release rarely and carefully",
+              "Those that ship small changes most often",
+              "Those with the most manual testing",
+              "Those with the longest pipelines"
+            ],
+            "answer": 1,
+            "why": "Research across thousands of teams found that speed and safety go together: when every change is small, it is easy to review, easy to blame and quick to undo.",
+            "see": "cicd/10"
+          }
+        ]
+      }
+    }
+  ]
+}

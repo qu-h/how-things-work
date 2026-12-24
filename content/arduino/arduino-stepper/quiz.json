@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "arduino-stepper",
+  "questions": [
+    {
+      "id": "drive",
+      "type": "single-choice",
+      "objectiveIds": [
+        "drive"
+      ],
+      "prompt": {
+        "vi": "Bộ phận nào đóng cắt dòng qua cuộn dây?",
+        "en": "Which part switches the coil current?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "D2",
+            "en": "D2"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "ULN2003",
+            "en": "ULN2003"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "A0",
+            "en": "A0"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "D8–D11 gửi tín hiệu cho ULN2003 điều khiển các cuộn dây.",
+        "en": "D8–D11 signal the ULN2003 to switch the coils."
+      }
+    },
+    {
+      "id": "distance",
+      "type": "single-choice",
+      "objectiveIds": [
+        "distance"
+      ],
+      "prompt": {
+        "vi": "Đi thuận từ ô 0 đến ô 3 sau một vòng trọn vẹn mất bao nhiêu bước?",
+        "en": "How many clockwise steps take you from sector 0 to sector 3 after one full turn?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "768",
+            "en": "768"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "2048",
+            "en": "2048"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "2816",
+            "en": "2816"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Cộng 2048 bước với 3 lần 256 bước.",
+        "en": "Add 2048 steps to three groups of 256."
+      }
+    },
+    {
+      "id": "ramp",
+      "type": "single-choice",
+      "objectiveIds": [
+        "ramp"
+      ],
+      "prompt": {
+        "vi": "Giữ nguyên đích và tăng gia tốc. Đại lượng nào giữ nguyên?",
+        "en": "With the same route and higher acceleration, what stays constant?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Số bước",
+            "en": "Step count"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Thời gian tăng tốc",
+            "en": "Ramp time"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Thời gian quay",
+            "en": "Spin duration"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Khoảng cách do ô đích, chiều quay và số vòng quyết định.",
+        "en": "Target, direction and full turns determine the distance."
+      }
+    }
+  ]
+}

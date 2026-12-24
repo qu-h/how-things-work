@@ -1,0 +1,39 @@
+## Mục tiêu học tập
+
+Từ độ rộng xung Echo, tính khoảng cách đến vật cản rồi dự đoán đèn nào sáng. Giải thích vì sao ba phép so sánh chỉ chọn một đèn, kể cả khi số đo bằng ngưỡng.
+
+## Kiến thức cần có
+
+Ôn bài đo khoảng cách bằng siêu âm và cách đặt chân đầu ra ở mức HIGH hoặc LOW. Chỉ dùng nguồn USB 5 V. Ngắt nguồn trước khi đổi dây. Mỗi LED rời cần một điện trở nối tiếp riêng.
+
+## Lý thuyết
+
+Khi lùi xe, bạn muốn biết lúc nào cần đi chậm và lúc nào cần dừng. Uno phát xung Trig dài 10 µs trên D9 để yêu cầu HC-SR04 đo. Độ rộng xung Echo trên D10 biểu thị thời gian âm đi tới vật cản rồi trở về. Chia số microgiây cho 58 và lấy phần nguyên để ước tính khoảng cách theo cm.
+
+Với hai ngưỡng 15 và 30 cm, D4 báo đỏ từ 15 cm trở xuống. D3 báo vàng khi số đo lớn hơn 15 nhưng không vượt 30 cm. D2 báo xanh khi vượt 30 cm. Mỗi phép so sánh cho kết quả đúng hoặc sai. Truyền thẳng kết quả vào `digitalWrite` sẽ đặt chân tương ứng ở mức HIGH hoặc LOW. Hai điều kiện nối bằng `&&` phải cùng đúng để bật đèn vàng.
+
+## Từng bước thực hành
+
+1. **Lần theo dây.** Tìm D9 và D10 trên Uno. Cảm biến nhận 5 V và dùng chung GND với cụm đèn. Đối chiếu D4, D3 và D2 với tên màu trên từng nút.
+2. **Đo khoảng cách.** Tắt chế độ di chuyển và đặt vật cản ở 30 cm. Xung Echo dài 1740 µs. Chia cho 58 rồi so kết quả với số đo bên dưới thanh kéo.
+3. **Kiểm tra quyết định.** Giữ ngưỡng mặc định. Chọn nút đỏ, vàng rồi xanh để thử lần lượt 15, 30 và 31 cm. Quan sát chân HIGH và dòng lệnh được tô. Bật lại chế độ di chuyển, chạy rồi tạm dừng để đọc một mẫu.
+
+## Thí nghiệm
+
+Giữ vật cản ở 16 cm. Trước khi tăng ngưỡng đỏ từ 15 lên 16 cm, hãy đoán D3 sẽ đổi thế nào. D3 xuống LOW và D4 lên HIGH dù xung Echo vẫn dài 928 µs. Tiếp tục tăng ngưỡng đỏ lên 32 cm. Ngưỡng xanh tự tăng lên 33 cm. Thử 32, 33 và 34 cm để tìm giá trị duy nhất làm đèn vàng sáng.
+
+## Ngộ nhận thường gặp
+
+- Bằng ngưỡng xanh chưa đủ để bật D2. Phép so sánh dùng dấu lớn hơn nghiêm ngặt.
+- Không cần chia đôi lần nữa sau khi chia cho 58. Hệ số này đã tính đường đi hai chiều.
+- Ba lệnh ghi chân chạy nối tiếp. Kết luận chỉ một đèn sáng áp dụng sau khi ghi đủ ba chân.
+
+## Thuật ngữ
+
+- **Ngưỡng** là giá trị phân chia hai vùng báo hiệu.
+- **Echo** là xung phản hồi mà Uno đo độ rộng bằng `pulseIn`.
+- **GND** là mốc điện áp chung của bo mạch và các mô-đun.
+
+## Giới hạn mô hình
+
+Mỗi bước dài 50 ms. Mô hình gộp xung kích và xung phản hồi trong một lần đo, cộng thời gian chờ 60 ms để xác định lần tiếp theo. Dòng tô sáng chỉ lệnh bật đèn của mẫu gần nhất. Khi di chuyển, vật cản đi qua lại từ 5 đến 50 cm với tốc độ 10 cm/s. Mọi vật đều phản xạ lý tưởng. Thực tế có thể mất tín hiệu, khi đó cần xử lý riêng kết quả 0 của `pulseIn`. Đây là bài thực hành trên bàn, không dùng để hướng dẫn đỗ xe thật.

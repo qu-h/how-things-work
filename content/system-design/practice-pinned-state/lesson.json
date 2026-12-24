@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "practice-pinned-state",
+  "slug": "practice-pinned-state",
+  "courseId": "system-design",
+  "moduleId": "practice-weak-points",
+  "order": 3,
+  "kind": "practice",
+  "practiceType": "spot",
+  "title": {
+    "vi": "Điều gì cản trở tự động co giãn?",
+    "en": "What stops this from autoscaling?"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 2,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "practice-pinned-state",
+  "parameters": [],
+  "steps": [
+    "choose"
+  ],
+  "learningObjectives": [
+    {
+      "id": "local",
+      "text": {
+        "vi": "Nhận diện dữ liệu gắn người dùng với một máy.",
+        "en": "Identify data that ties users to one server."
+      }
+    },
+    {
+      "id": "shared",
+      "text": {
+        "vi": "Chọn nơi lưu dữ liệu để các máy thay thế được nhau.",
+        "en": "Choose storage that lets servers replace one another."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — What stops this from autoscaling?",
+      "url": "https://designed-to-scale.vercel.app/#/practice/pinned-state",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "The Twelve-Factor App — VI. Processes",
+      "url": "https://12factor.net/processes",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

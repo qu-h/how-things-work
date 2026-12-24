@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "practice-invoice-1043",
+  "slug": "practice-invoice-1043",
+  "courseId": "system-design",
+  "moduleId": "practice-incidents",
+  "order": 8,
+  "kind": "practice",
+  "practiceType": "incident",
+  "title": {
+    "vi": "Hóa đơn 1043",
+    "en": "Invoice 1043"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 3,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "practice-invoice-1043",
+  "parameters": [],
+  "steps": [
+    "choose"
+  ],
+  "learningObjectives": [
+    {
+      "id": "diagnose",
+      "text": {
+        "vi": "Phân biệt xác thực với phân quyền.",
+        "en": "Distinguish authentication from authorization."
+      }
+    },
+    {
+      "id": "resolve",
+      "text": {
+        "vi": "Giới hạn truy vấn theo tổ chức đã xác minh.",
+        "en": "Scope lookups to verified organisations."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — Invoice 1043",
+      "url": "https://designed-to-scale.vercel.app/#/practice/invoice-1043",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "OWASP — Authorization Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

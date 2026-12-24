@@ -1,0 +1,47 @@
+## Learning objectives
+
+- Explain why a public key needs a domain binding.
+- Trace a certificate chain to a trusted root.
+- Distinguish domain authentication from reputation.
+
+## Prerequisites
+
+You should know that a public key verifies signatures made with the corresponding private key.
+
+## Theory
+
+When Alice types bank.example the browser has a reference name. The server presents a certificate containing a public key and a list of authorized names. The typed name must match an entry.
+
+A signature is useful only if the verifier can trust the signer. The browser checks each link to a root trusted by the browser or operating system. A server cannot establish trust just by including an unfamiliar root.
+
+## Step by step
+
+1. Follow the key back to the browser. Identify the missing evidence about the domain.
+2. Read both key labels and locate the point of divergence.
+3. Find the signer and read the example lifetime. Predict what happens if the key changes.
+4. Trace the check between the CA and bank before issuance.
+5. Trace back from the bank through the issuing CA to the root. Count the signing links.
+6. Compare the signer with the previous step while the domain stays fixed.
+7. Observe where the certificate comes from and explain how a genuine signature can still pose a risk.
+8. Return to the bank. Find the branch that helps reveal unexpected issuance.
+9. Read the two domains carefully and decide whether to sign in.
+10. Compare with step 3. What happens after expiry if renewal is missed?
+11. Explain why copying a public certificate alone cannot prove identity.
+
+## Experiment
+
+Pause at step 5 and record the destination. At step 9 predict the verification result before looking. Both connections can pass name checks. Only the first reaches the bank address Alice intended.
+
+## Common misconceptions
+
+“Logged means trustworthy.” Logs help administrators detect misissuance. A log entry neither revokes a certificate automatically nor evaluates business practices.
+
+## Glossary
+
+- A CA signs and issues certificates.
+- A trust anchor is a starting point already accepted by the verifier.
+- Revocation invalidates a certificate before expiry.
+
+## Model limitations
+
+Signing arrows represent issuance relationships. Browsers need no direct contact with the root on each visit. The two lifetimes are comparison examples. The DigiNotar scene summarizes a separate historical event.

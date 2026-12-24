@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "diode",
+  "slug": "diode",
+  "courseId": "electronics",
+  "moduleId": "leds-diodes",
+  "order": 4,
+  "title": {
+    "vi": "Điốt thường",
+    "en": "The plain diode"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 8,
+  "prerequisites": [],
+  "renderer": "2d",
+  "simulationId": "diode",
+  "parameters": [
+    {
+      "id": "dir",
+      "label": {
+        "vi": "Chiều điốt",
+        "en": "Diode orientation"
+      },
+      "type": "select",
+      "default": "forward",
+      "options": [
+        {
+          "value": "forward",
+          "label": {
+            "vi": "Vạch về phía LED",
+            "en": "Band toward LED"
+          }
+        },
+        {
+          "value": "reverse",
+          "label": {
+            "vi": "Vạch về phía cực dương",
+            "en": "Band toward positive"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    "band",
+    "budget",
+    "reverse"
+  ],
+  "learningObjectives": [
+    {
+      "id": "band",
+      "text": {
+        "vi": "Nhận biết catốt qua vạch trên điốt.",
+        "en": "Identify the cathode by its band."
+      }
+    },
+    {
+      "id": "budget",
+      "text": {
+        "vi": "Ước tính dòng điện từ phần điện áp còn lại trên điện trở.",
+        "en": "Estimate current from the voltage left across the resistor."
+      }
+    },
+    {
+      "id": "reverse",
+      "text": {
+        "vi": "Dự đoán trạng thái đèn khi đảo điốt.",
+        "en": "Predict what happens to the light when the diode is reversed."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Electronics 101 — The plain diode",
+      "url": "https://electronics-101-six.vercel.app/diode",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "All About Circuits — Introduction to Diodes and Rectifiers",
+      "url": "https://www.allaboutcircuits.com/textbook/semiconductors/chpt-3/introduction-to-diodes-and-rectifiers/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

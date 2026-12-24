@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "rate-limiting",
+  "slug": "rate-limiting",
+  "courseId": "system-design",
+  "moduleId": "reliability",
+  "order": 2,
+  "title": {
+    "vi": "Giới hạn tốc độ yêu cầu",
+    "en": "Rate Limiting"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 10,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "rate-limiting",
+  "parameters": [],
+  "steps": [
+    "loop",
+    "gate",
+    "bucket",
+    "windows",
+    "shared",
+    "wait",
+    "tenant",
+    "shed",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "quota",
+      "text": {
+        "vi": "Tính số lượt được phép qua cổng theo số thẻ còn lại.",
+        "en": "Calculate admissions from the available tokens."
+      }
+    },
+    {
+      "id": "load",
+      "text": {
+        "vi": "Phân biệt hạn mức từng khách với giảm tải toàn hệ thống.",
+        "en": "Distinguish per-client quotas from system-wide load shedding."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — Rate Limiting",
+      "url": "https://designed-to-scale.vercel.app/#/rate-limiting/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "RFC 6585 — Additional HTTP Status Codes, §4",
+      "url": "https://www.rfc-editor.org/rfc/rfc6585.html",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Amazon API Gateway — Throttle requests to your REST APIs for better throughput",
+      "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "bank-heists",
+  "questions": [
+    {
+      "id": "sender",
+      "type": "single-choice",
+      "objectiveIds": [
+        "trust"
+      ],
+      "prompt": {
+        "vi": "Bước 2 còn thiếu bằng chứng gì dù đúng máy gửi?",
+        "en": "What evidence is missing at step 2 despite a genuine sender?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Đúng người đã duyệt lệnh",
+            "en": "An authorized person approved the order"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Máy có kết nối",
+            "en": "The machine is online"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Có bên nhận",
+            "en": "A recipient exists"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Nguồn thông điệp không tự chứng minh ý định người duyệt.",
+        "en": "Message origin alone cannot establish approver intent."
+      }
+    },
+    {
+      "id": "recovery",
+      "type": "single-choice",
+      "objectiveIds": [
+        "defense"
+      ],
+      "prompt": {
+        "vi": "Bước 7 báo cáo thu hồi bao nhiêu?",
+        "en": "How much recovery does step 7 report?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "13 triệu euro",
+            "en": "€13 million"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "9 triệu USD",
+            "en": "$9 million"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Khoảng 10 triệu euro",
+            "en": "About €10 million"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "13 triệu euro là tổng lệnh. Số thu hồi được báo cáo thấp hơn.",
+        "en": "The €13 million figure covers all orders. Reported recovery was lower."
+      }
+    },
+    {
+      "id": "logs",
+      "type": "single-choice",
+      "objectiveIds": [
+        "defense"
+      ],
+      "prompt": {
+        "vi": "Nếu mất nhật ký tại chỗ, bước 9 còn bằng chứng nào?",
+        "en": "If local logs disappear what remains at step 9?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Mọi sự kiện chưa gửi",
+            "en": "All unsent events"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Bản ghi đã chuyển sang kho riêng",
+            "en": "Entries already sent to separate storage"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Mã PIN rõ",
+            "en": "Plaintext PINs"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Kho riêng chỉ bảo vệ các bản ghi đã nhận.",
+        "en": "Separate storage can preserve only the entries it received."
+      }
+    }
+  ]
+}

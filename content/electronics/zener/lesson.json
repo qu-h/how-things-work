@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "zener",
+  "slug": "zener",
+  "courseId": "electronics",
+  "moduleId": "leds-diodes",
+  "order": 5,
+  "title": {
+    "vi": "Điốt ổn áp Zener",
+    "en": "Zener diode"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 8,
+  "prerequisites": [],
+  "renderer": "2d",
+  "simulationId": "zener",
+  "parameters": [
+    {
+      "id": "volts",
+      "label": {
+        "vi": "Điện áp nguồn",
+        "en": "Supply voltage"
+      },
+      "type": "slider",
+      "unit": "V",
+      "default": 6,
+      "min": 3,
+      "max": 9,
+      "step": 1
+    },
+    {
+      "id": "dir",
+      "label": {
+        "vi": "Chiều điốt",
+        "en": "Diode orientation"
+      },
+      "type": "select",
+      "default": "reverse",
+      "options": [
+        {
+          "value": "reverse",
+          "label": {
+            "vi": "Vạch về cực dương",
+            "en": "Band toward positive"
+          }
+        },
+        {
+          "value": "forward",
+          "label": {
+            "vi": "Vạch về cực âm",
+            "en": "Band toward negative"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    "below",
+    "clamp",
+    "flip"
+  ],
+  "learningObjectives": [
+    {
+      "id": "below",
+      "text": {
+        "vi": "Dự đoán điện áp khi nguồn thấp hơn ngưỡng Zener.",
+        "en": "Predict the reading below the Zener voltage."
+      }
+    },
+    {
+      "id": "clamp",
+      "text": {
+        "vi": "Giải thích vai trò của điện trở khi điốt ổn áp.",
+        "en": "Explain the resistor’s role during regulation."
+      }
+    },
+    {
+      "id": "flip",
+      "text": {
+        "vi": "Phân biệt dẫn thuận với đánh thủng ngược.",
+        "en": "Distinguish forward conduction from reverse breakdown."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Electronics 101 — Zener diode",
+      "url": "https://electronics-101-six.vercel.app/zener",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "All About Circuits — What Are Zener Diodes?",
+      "url": "https://www.allaboutcircuits.com/textbook/semiconductors/chpt-3/zener-diodes/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

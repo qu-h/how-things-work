@@ -1,0 +1,115 @@
+{
+  "lessonId": "tone",
+  "courseId": "electronics",
+  "moduleId": "timer-555",
+  "order": 3,
+  "kind": "lesson",
+  "action": "new",
+  "family": "circuit",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "electronics-101-six.vercel.app",
+      "sourceId": "tone",
+      "url": "https://electronics-101-six.vercel.app/tone"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://electronics-101-six.vercel.app/tone",
+      "sourceUrl": "https://electronics-101-six.vercel.app/",
+      "routeRevalidated": true,
+      "sourceFile": "original/assets/index-D5regKeS.js",
+      "data": {
+        "id": "tone",
+        "title": "Tone generator",
+        "cardTitle": "3. Tone<br />generator",
+        "thumb": "tone",
+        "heading": "A 555 tone generator",
+        "lede": "Make the capacitor small and the 555 switches thousands of times a second: far too fast to see, but just right to hear. Its output drives a piezo buzzer, a thin disc that bends a little with each pulse and pushes on the air. Turn the knob to change R2 and the pitch follows. Switch on Play to hear it.",
+        "features": [
+          [
+            "clock",
+            "A flasher thousands of times a second"
+          ],
+          [
+            "knob",
+            "The knob sets the pitch"
+          ],
+          [
+            "speaker",
+            "Switch on Play to hear it"
+          ]
+        ],
+        "params": [
+          {
+            "key": "pot",
+            "part": "pot",
+            "label": "Pitch knob",
+            "type": "range",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "value": 50,
+            "unit": "%"
+          },
+          {
+            "key": "sound",
+            "part": "buzzer",
+            "also": [
+              "circuit"
+            ],
+            "label": "Play the sound",
+            "type": "toggle",
+            "value": false
+          }
+        ],
+        "chart": true,
+        "callouts": [
+          {
+            "anchor": "part:pot",
+            "icon": "knob",
+            "title": "Pitch Knob",
+            "body": "Drag round it to<br />change the pitch.",
+            "x": -505,
+            "y": -372,
+            "w": 250,
+            "side": "bottom",
+            "at": 90,
+            "leg": 40,
+            "ring": true
+          },
+          {
+            "anchor": "part:buzzer",
+            "icon": "speaker",
+            "title": "Piezo Buzzer",
+            "body": "Click it to hear<br />the tone.",
+            "x": 210,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 50,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:u1",
+            "icon": "clock",
+            "title": "555 Timer",
+            "body": "Switching thousands<br />of times a second.",
+            "x": -160,
+            "y": -372,
+            "w": 250,
+            "side": "bottom",
+            "at": 150,
+            "leg": 30,
+            "ring": true
+          }
+        ]
+      },
+      "omittedExpressions": 4
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "led-polarity",
+  "questions": [
+    {
+      "id": "pins",
+      "type": "single-choice",
+      "objectiveIds": [
+        "pins"
+      ],
+      "prompt": {
+        "vi": "Chân nào hướng về cực dương để LED sáng?",
+        "en": "Which lead should face positive for light?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "K",
+            "en": "K"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "A",
+            "en": "A"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "Chân nào cũng được",
+            "en": "Either"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "second"
+      ],
+      "explanation": {
+        "vi": "Chân A là anốt, thường dài hơn khi chưa cắt.",
+        "en": "A is the anode, usually longer before trimming."
+      }
+    },
+    {
+      "id": "flip",
+      "type": "single-choice",
+      "objectiveIds": [
+        "flip"
+      ],
+      "prompt": {
+        "vi": "Mắc ngược thì điện áp A−K gần bao nhiêu?",
+        "en": "With the LED reversed, what is A−K close to?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "3 V",
+            "en": "3 V"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "0 V",
+            "en": "0 V"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "−3 V",
+            "en": "−3 V"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "third"
+      ],
+      "explanation": {
+        "vi": "Dòng rất nhỏ nên điện trở gần như không sụt áp. K ở gần 3 V còn A ở 0 V.",
+        "en": "Almost no current means almost no resistor drop. K is near 3 V and A is at 0 V."
+      }
+    },
+    {
+      "id": "restore",
+      "type": "single-choice",
+      "objectiveIds": [
+        "restore"
+      ],
+      "prompt": {
+        "vi": "Đảo lại chiều thuận thì sao?",
+        "en": "What happens when you flip back?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "Đèn sáng lại",
+            "en": "It lights again"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "Đèn vẫn tắt",
+            "en": "It stays dark"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "Điện trở bị nối tắt",
+            "en": "The resistor is bypassed"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "first"
+      ],
+      "explanation": {
+        "vi": "Mô hình chặn dòng ngược mà không làm hỏng LED.",
+        "en": "The model blocks reverse current without damaging the LED."
+      }
+    }
+  ]
+}

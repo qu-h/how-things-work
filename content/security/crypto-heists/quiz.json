@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "crypto-heists",
+  "questions": [
+    {
+      "id": "threshold",
+      "type": "single-choice",
+      "objectiveIds": [
+        "threshold"
+      ],
+      "prompt": {
+        "vi": "Một người vắng trong nhóm hai trên ba. Có thể duyệt không?",
+        "en": "One signer is absent in a two-of-three group. Can approval proceed?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Có, nếu cả hai người còn lại ký",
+            "en": "Yes, if both remaining signers sign"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Không, cần cả ba",
+            "en": "No, all three are needed"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Có, chỉ cần một người",
+            "en": "Yes, one suffices"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Hai chữ ký đáp ứng đúng ngưỡng đã đặt.",
+        "en": "Two signatures meet the configured minimum."
+      }
+    },
+    {
+      "id": "independence",
+      "type": "single-choice",
+      "objectiveIds": [
+        "independence"
+      ],
+      "prompt": {
+        "vi": "Vì sao thêm người ký ở bước 9 chưa đủ?",
+        "en": "Why might adding signers at step 9 fail?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Sổ cái ngừng ghi",
+            "en": "The ledger stops recording"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Ngưỡng tự giảm",
+            "en": "The threshold drops automatically"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Họ cùng tin một giao diện sai",
+            "en": "They trust the same faulty display"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Các khóa riêng biệt vẫn có thể dựa trên một nguồn thông tin sai.",
+        "en": "Separate keys can still rely on one misleading source."
+      }
+    },
+    {
+      "id": "intent",
+      "type": "single-choice",
+      "objectiveIds": [
+        "intent"
+      ],
+      "prompt": {
+        "vi": "Số tiền đúng nhưng lệnh đổi quyền quản trị ngoài dự kiến. Nên làm gì?",
+        "en": "The amount matches but the instruction unexpectedly changes control. What now?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Chỉ kiểm tra sau khi gửi",
+            "en": "Check only after broadcast"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Dừng và xác minh lại lệnh",
+            "en": "Stop and reverify the instruction"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Duyệt vì đúng số tiền",
+            "en": "Approve based on amount"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Thay đổi quyền có thể ảnh hưởng cả các lần chuyển sau.",
+        "en": "A permission change may affect future transfers too."
+      }
+    }
+  ]
+}

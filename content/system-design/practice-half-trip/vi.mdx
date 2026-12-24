@@ -1,0 +1,15 @@
+## Tình huống
+
+Ba dịch vụ dùng ba cơ sở dữ liệu riêng. Khách đã trả 640 USD cho vé máy bay và phòng khách sạn thì hãng xe báo hết xe. Khách chỉ muốn mua trọn gói.
+
+## Nhiệm vụ
+
+Dự đoán khách còn giữ gì sau mỗi cách xử lý. Thử lại để so sánh số tiền khách phải trả và thời gian khóa ghế, phòng khi dùng cam kết hai pha và saga.
+
+## Bài học rút ra
+
+Saga ghi nhận từng bước riêng. Trong ví dụ này, việc hủy phòng rồi hủy vé đều thành công và khách được hoàn đủ 640 USD. Trước khi bù trừ xong, khách vẫn có thể thấy một phần chuyến đi. Sơ đồ chỉ minh họa thứ tự, không mô phỏng phí hủy.
+
+## Xem lại
+
+[Saga và giao dịch phân tán · bước 4](/vi/lessons/sagas/?step=compensate)

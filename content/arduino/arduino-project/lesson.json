@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "arduino-project",
+  "slug": "arduino-project",
+  "courseId": "arduino",
+  "moduleId": "projects",
+  "order": 1,
+  "title": {
+    "vi": "Lắp cảm biến đỗ xe với ba đèn báo",
+    "en": "Build a three-light parking sensor"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 12,
+  "prerequisites": [
+    "arduino-sensor"
+  ],
+  "renderer": "2d",
+  "simulationId": "arduino-project",
+  "parameters": [
+    {
+      "id": "obstacle",
+      "label": {
+        "vi": "Vật cản",
+        "en": "Obstacle"
+      },
+      "default": "car",
+      "type": "select",
+      "options": [
+        {
+          "value": "car",
+          "label": {
+            "vi": "Ô tô",
+            "en": "Car"
+          }
+        },
+        {
+          "value": "box",
+          "label": {
+            "vi": "Hộp",
+            "en": "Box"
+          }
+        },
+        {
+          "value": "ball",
+          "label": {
+            "vi": "Bóng",
+            "en": "Ball"
+          }
+        },
+        {
+          "value": "wall",
+          "label": {
+            "vi": "Tường",
+            "en": "Wall"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gap",
+      "label": {
+        "vi": "Khoảng cách ban đầu",
+        "en": "Starting distance"
+      },
+      "default": 30,
+      "type": "slider",
+      "min": 5,
+      "max": 50,
+      "step": 1,
+      "unit": "cm"
+    },
+    {
+      "id": "sweep",
+      "label": {
+        "vi": "Di chuyển qua lại",
+        "en": "Move back and forth"
+      },
+      "default": true,
+      "type": "toggle"
+    },
+    {
+      "id": "far",
+      "type": "slider",
+      "label": {
+        "vi": "Xanh khi vượt",
+        "en": "Green beyond"
+      },
+      "min": 10,
+      "max": 50,
+      "default": 30,
+      "step": 1,
+      "unit": "cm"
+    },
+    {
+      "id": "near",
+      "type": "slider",
+      "label": {
+        "vi": "Đỏ đến hết",
+        "en": "Red up to"
+      },
+      "min": 3,
+      "max": 45,
+      "default": 15,
+      "step": 1,
+      "unit": "cm"
+    }
+  ],
+  "steps": [
+    "wire",
+    "measure",
+    "decide"
+  ],
+  "learningObjectives": [
+    {
+      "id": "measure",
+      "text": {
+        "vi": "Tính khoảng cách từ thời gian phản hồi siêu âm.",
+        "en": "Convert echo time to distance."
+      }
+    },
+    {
+      "id": "decide",
+      "text": {
+        "vi": "Dự đoán chân nào ở mức HIGH tại hai ngưỡng và giải thích vì sao chỉ một đèn sáng.",
+        "en": "Predict which pin is HIGH at each threshold and explain why only one lamp lights."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Learn Arduino — Build a project",
+      "url": "https://learn-arduino-red.vercel.app/#lesson-16",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "ElecFreaks — Ultrasonic Ranging Module HC-SR04",
+      "url": "https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

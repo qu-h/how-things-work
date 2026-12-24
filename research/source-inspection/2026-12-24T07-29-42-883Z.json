@@ -1,0 +1,361 @@
+{
+  "schemaVersion": 1,
+  "scope": "Public document and declared entrypoint structure; no original source or lesson bodies",
+  "reports": [
+    {
+      "root": "https://well-kept-secrets.vercel.app/",
+      "observedAt": "2026-12-24T07:29:32.402Z",
+      "licenseStatus": "authorized",
+      "decision": "full_access",
+      "bodySaved": true,
+      "sourceRecovered": true,
+      "events": [
+        {
+          "url": "https://well-kept-secrets.vercel.app/robots.txt",
+          "result": 200
+        },
+        {
+          "url": "https://well-kept-secrets.vercel.app/",
+          "result": 200
+        },
+        {
+          "url": "https://well-kept-secrets.vercel.app/assets/index-BOXfxVzk.js",
+          "result": 200
+        }
+      ],
+      "resources": [
+        {
+          "url": "https://well-kept-secrets.vercel.app/",
+          "bytes": 7222,
+          "sha256": "2f6929db9ea4e9ecace23b56e810e7fed23b7fc1160f024053ec6de81063c83e"
+        },
+        {
+          "url": "https://well-kept-secrets.vercel.app/assets/index-BOXfxVzk.js",
+          "bytes": 1520634,
+          "sha256": "fb5a4c93853f1991669c46d841bf2f0582b30455463326594ba6c048f01d73a9",
+          "markers": {
+            "vitePreload": true,
+            "modulePreload": true,
+            "three": false,
+            "hashRouting": true,
+            "reducedMotion": true
+          },
+          "fieldOccurrences": {
+            "id": 210,
+            "title": 1184,
+            "chapters": 0,
+            "lessons": 18,
+            "steps": 94,
+            "quiz": 0
+          },
+          "declaredSourceMap": null,
+          "sourceMapFetched": false
+        }
+      ],
+      "html": {
+        "title": "Well-Kept Secrets",
+        "author": "Dilum Sanjaya",
+        "scripts": [
+          "https://well-kept-secrets.vercel.app/assets/index-BOXfxVzk.js"
+        ],
+        "stylesheets": [
+          "https://well-kept-secrets.vercel.app/assets/index-6jFTgAKq.css"
+        ],
+        "modulePreloads": [],
+        "licenseLinks": [],
+        "repositoryLinks": [],
+        "routes": []
+      },
+      "robots": {
+        "status": 200,
+        "delayMs": 1000,
+        "rootAllowed": true
+      },
+      "stopped": false
+    },
+    {
+      "root": "https://electronics-101-six.vercel.app/",
+      "observedAt": "2026-12-24T07:29:34.998Z",
+      "licenseStatus": "unknown",
+      "decision": "reference",
+      "bodySaved": false,
+      "sourceRecovered": false,
+      "events": [
+        {
+          "url": "https://electronics-101-six.vercel.app/robots.txt",
+          "result": 200
+        },
+        {
+          "url": "https://electronics-101-six.vercel.app/",
+          "result": 200
+        },
+        {
+          "url": "https://electronics-101-six.vercel.app/assets/index-D5regKeS.js",
+          "result": 200
+        }
+      ],
+      "resources": [
+        {
+          "url": "https://electronics-101-six.vercel.app/",
+          "bytes": 118813,
+          "sha256": "7245da5f812a3b7396c32adc95e15e45059f2b018725c0e09c61191420dfe1c7"
+        },
+        {
+          "url": "https://electronics-101-six.vercel.app/assets/index-D5regKeS.js",
+          "bytes": 699141,
+          "sha256": "30f93b003d72a4bb531aac05c275c95a56b4a77b48fcf91a6b357b2ab1222463",
+          "markers": {
+            "vitePreload": true,
+            "modulePreload": true,
+            "three": false,
+            "hashRouting": true,
+            "reducedMotion": true
+          },
+          "fieldOccurrences": {
+            "id": 131,
+            "title": 319,
+            "chapters": 0,
+            "lessons": 0,
+            "steps": 0,
+            "quiz": 0
+          },
+          "declaredSourceMap": null,
+          "sourceMapFetched": false
+        }
+      ],
+      "html": {
+        "title": "Electronics 101 — hands-on 3D lessons for beginners",
+        "author": "Dilum Sanjaya",
+        "scripts": [
+          "https://electronics-101-six.vercel.app/assets/index-D5regKeS.js"
+        ],
+        "stylesheets": [
+          "https://electronics-101-six.vercel.app/assets/fonts-latin-D09RdYjp.css"
+        ],
+        "modulePreloads": [
+          "https://electronics-101-six.vercel.app/assets/three-D4ynir_D.js"
+        ],
+        "licenseLinks": [],
+        "repositoryLinks": [],
+        "routes": [
+          "https://electronics-101-six.vercel.app/closed-loop",
+          "https://electronics-101-six.vercel.app/conductors",
+          "https://electronics-101-six.vercel.app/ohms-law",
+          "https://electronics-101-six.vercel.app/circuit-types",
+          "https://electronics-101-six.vercel.app/cells",
+          "https://electronics-101-six.vercel.app/ac-dc",
+          "https://electronics-101-six.vercel.app/breadboard",
+          "https://electronics-101-six.vercel.app/multimeter",
+          "https://electronics-101-six.vercel.app/kirchhoff",
+          "https://electronics-101-six.vercel.app/resistor",
+          "https://electronics-101-six.vercel.app/colour-code",
+          "https://electronics-101-six.vercel.app/series",
+          "https://electronics-101-six.vercel.app/parallel",
+          "https://electronics-101-six.vercel.app/e12",
+          "https://electronics-101-six.vercel.app/divider",
+          "https://electronics-101-six.vercel.app/pot",
+          "https://electronics-101-six.vercel.app/pullup",
+          "https://electronics-101-six.vercel.app/power",
+          "https://electronics-101-six.vercel.app/bridge",
+          "https://electronics-101-six.vercel.app/led-polarity",
+          "https://electronics-101-six.vercel.app/led-colours",
+          "https://electronics-101-six.vercel.app/led-burn",
+          "https://electronics-101-six.vercel.app/diode",
+          "https://electronics-101-six.vercel.app/zener",
+          "https://electronics-101-six.vercel.app/rectifier",
+          "https://electronics-101-six.vercel.app/led-series",
+          "https://electronics-101-six.vercel.app/rgb",
+          "https://electronics-101-six.vercel.app/cap-tank",
+          "https://electronics-101-six.vercel.app/cap-charge",
+          "https://electronics-101-six.vercel.app/cap-fade",
+          "https://electronics-101-six.vercel.app/cap-flash",
+          "https://electronics-101-six.vercel.app/cap-pair",
+          "https://electronics-101-six.vercel.app/cap-smooth",
+          "https://electronics-101-six.vercel.app/cap-delay",
+          "https://electronics-101-six.vercel.app/cap-code",
+          "https://electronics-101-six.vercel.app/flasher",
+          "https://electronics-101-six.vercel.app/push-button",
+          "https://electronics-101-six.vercel.app/slide-switch",
+          "https://electronics-101-six.vercel.app/and-or",
+          "https://electronics-101-six.vercel.app/two-way",
+          "https://electronics-101-six.vercel.app/transistor-control",
+          "https://electronics-101-six.vercel.app/transistor-switch",
+          "https://electronics-101-six.vercel.app/transistor-gain",
+          "https://electronics-101-six.vercel.app/npn-pnp",
+          "https://electronics-101-six.vercel.app/darlington",
+          "https://electronics-101-six.vercel.app/transistor-not",
+          "https://electronics-101-six.vercel.app/ldr-meter",
+          "https://electronics-101-six.vercel.app/night-light",
+          "https://electronics-101-six.vercel.app/thermistor",
+          "https://electronics-101-six.vercel.app/reed",
+          "https://electronics-101-six.vercel.app/heat-alarm",
+          "https://electronics-101-six.vercel.app/night-set",
+          "https://electronics-101-six.vercel.app/hall",
+          "https://electronics-101-six.vercel.app/opamp-compare",
+          "https://electronics-101-six.vercel.app/follower",
+          "https://electronics-101-six.vercel.app/amplifier",
+          "https://electronics-101-six.vercel.app/comparator",
+          "https://electronics-101-six.vercel.app/schmitt",
+          "https://electronics-101-six.vercel.app/monostable",
+          "https://electronics-101-six.vercel.app/astable",
+          "https://electronics-101-six.vercel.app/tone",
+          "https://electronics-101-six.vercel.app/pwm",
+          "https://electronics-101-six.vercel.app/gates",
+          "https://electronics-101-six.vercel.app/nand",
+          "https://electronics-101-six.vercel.app/logic-levels",
+          "https://electronics-101-six.vercel.app/latch",
+          "https://electronics-101-six.vercel.app/counter",
+          "https://electronics-101-six.vercel.app/display"
+        ]
+      },
+      "robots": {
+        "status": 200,
+        "delayMs": 1000,
+        "rootAllowed": true
+      },
+      "stopped": false
+    },
+    {
+      "root": "https://designed-to-scale.vercel.app/",
+      "observedAt": "2026-12-24T07:29:38.175Z",
+      "licenseStatus": "unknown",
+      "decision": "reference",
+      "bodySaved": false,
+      "sourceRecovered": false,
+      "events": [
+        {
+          "url": "https://designed-to-scale.vercel.app/robots.txt",
+          "result": 200
+        },
+        {
+          "url": "https://designed-to-scale.vercel.app/",
+          "result": 200
+        },
+        {
+          "url": "https://designed-to-scale.vercel.app/assets/index-CYJ8TvT2.js",
+          "result": 200
+        }
+      ],
+      "resources": [
+        {
+          "url": "https://designed-to-scale.vercel.app/",
+          "bytes": 7157,
+          "sha256": "118c40abc279c0441955434aabce2fa9f53f1e091808dd273a6ab68e5bcd0488"
+        },
+        {
+          "url": "https://designed-to-scale.vercel.app/assets/index-CYJ8TvT2.js",
+          "bytes": 792070,
+          "sha256": "773a4351de951c8cf1c9f609a8b4039692bc33662d2aa86d4e31482601733d6b",
+          "markers": {
+            "vitePreload": true,
+            "modulePreload": true,
+            "three": false,
+            "hashRouting": true,
+            "reducedMotion": true
+          },
+          "fieldOccurrences": {
+            "id": 135,
+            "title": 552,
+            "chapters": 0,
+            "lessons": 13,
+            "steps": 45,
+            "quiz": 0
+          },
+          "declaredSourceMap": null,
+          "sourceMapFetched": false
+        }
+      ],
+      "html": {
+        "title": "System Design — an interactive course",
+        "author": "Dilum Sanjaya",
+        "scripts": [
+          "https://designed-to-scale.vercel.app/assets/index-CYJ8TvT2.js"
+        ],
+        "stylesheets": [
+          "https://designed-to-scale.vercel.app/assets/index-0cmmf6ek.css"
+        ],
+        "modulePreloads": [],
+        "licenseLinks": [],
+        "repositoryLinks": [],
+        "routes": []
+      },
+      "robots": {
+        "status": 200,
+        "delayMs": 1000,
+        "rootAllowed": true
+      },
+      "stopped": false
+    },
+    {
+      "root": "https://learn-arduino-red.vercel.app/",
+      "observedAt": "2026-12-24T07:29:40.638Z",
+      "licenseStatus": "unknown",
+      "decision": "reference",
+      "bodySaved": false,
+      "sourceRecovered": false,
+      "events": [
+        {
+          "url": "https://learn-arduino-red.vercel.app/robots.txt",
+          "result": 200
+        },
+        {
+          "url": "https://learn-arduino-red.vercel.app/",
+          "result": 200
+        },
+        {
+          "url": "https://learn-arduino-red.vercel.app/assets/index-DWuxqWiy.js",
+          "result": 200
+        }
+      ],
+      "resources": [
+        {
+          "url": "https://learn-arduino-red.vercel.app/",
+          "bytes": 22119,
+          "sha256": "362f489f5b61210c52c798c7abbeaf65f14c635a9ed044e0c7343749848e4f0c"
+        },
+        {
+          "url": "https://learn-arduino-red.vercel.app/assets/index-DWuxqWiy.js",
+          "bytes": 7169,
+          "sha256": "6ce5ca0cf2306210ba9d71eb1cf7a6b2c634e838a52460470cfbbdf775b51912",
+          "markers": {
+            "vitePreload": true,
+            "modulePreload": true,
+            "three": false,
+            "hashRouting": true,
+            "reducedMotion": false
+          },
+          "fieldOccurrences": {
+            "id": 0,
+            "title": 0,
+            "chapters": 0,
+            "lessons": 0,
+            "steps": 0,
+            "quiz": 0
+          },
+          "declaredSourceMap": null,
+          "sourceMapFetched": false
+        }
+      ],
+      "html": {
+        "title": "Learn Arduino — interactive 3D lessons for beginners",
+        "author": "Dilum Sanjaya",
+        "scripts": [
+          "https://learn-arduino-red.vercel.app/assets/index-DWuxqWiy.js"
+        ],
+        "stylesheets": [
+          "https://learn-arduino-red.vercel.app/assets/index-CPglI-7n.css"
+        ],
+        "modulePreloads": [],
+        "licenseLinks": [],
+        "repositoryLinks": [],
+        "routes": []
+      },
+      "robots": {
+        "status": 200,
+        "delayMs": 1000,
+        "rootAllowed": true
+      },
+      "stopped": false
+    }
+  ]
+}

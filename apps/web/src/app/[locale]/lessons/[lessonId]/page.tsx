@@ -1,6 +1,7 @@
 import "katex/dist/katex.min.css";
 import { courseOutline, lessonNeighbors } from "@htw/learning-engine";
 import { Badge } from "@htw/ui";
+import { PracticeLabel } from "@/components/practice-label";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Lesson } from "@/components/lesson";
@@ -36,7 +37,7 @@ export default async function LessonPage(props: Props) {
   const manifests = lessons.map(item => item.manifest);
   const outline = courseOutline(course, manifests).map(module => ({
     title: module.title[locale], id: module.id,
-    lessons: module.lessons.map(({ id, slug, title }) => ({ id, slug, title: title[locale] })),
+    lessons: module.lessons.map(({ id, slug, title, practiceType }) => ({ id, slug, practiceType, title: title[locale] })),
   }));
   const prerequisites = manifests.filter(m => manifest.prerequisites.includes(m.id))
     .map(({ id, slug, title }) => ({ id, slug, title: title[locale] }));
@@ -47,6 +48,7 @@ export default async function LessonPage(props: Props) {
       </Link>
       <div className="my-4 flex flex-wrap items-center gap-3">
         <h1 className="text-4xl font-bold tracking-tight">{manifest.title[locale]}</h1>
+        <PracticeLabel type={manifest.practiceType} locale={locale} />
         {manifest.reviewStatus === "draft" && <Badge>{locale === "vi" ? "Bản nháp" : "Draft"}</Badge>}
       </div>
       <Lesson key={manifest.id} locale={locale} manifest={manifest} quiz={quiz} outline={outline}

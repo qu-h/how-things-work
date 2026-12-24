@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "wpa2",
+  "questions": [
+    {
+      "id": "one",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Ai gửi ANonce đầu tiên?",
+        "en": "Who sends ANonce first?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Điểm truy cập",
+            "en": "Access point"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Điện thoại",
+            "en": "Phone"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Máy chủ web",
+            "en": "Web server"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Trạm khởi đầu bằng bản tin 1.",
+        "en": "The AP initiates message 1."
+      }
+    },
+    {
+      "id": "two",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Bản tin 2 mang gì?",
+        "en": "What travels in message 2?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "PMK",
+            "en": "PMK"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "SNonce và MIC",
+            "en": "SNonce and MIC"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Mật khẩu",
+            "en": "Passphrase"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Trạm dùng SNonce để dẫn xuất PTK và kiểm tra MIC.",
+        "en": "The AP uses SNonce to derive the PTK and check the MIC."
+      }
+    },
+    {
+      "id": "three",
+      "type": "single-choice",
+      "objectiveIds": [
+        "defense"
+      ],
+      "prompt": {
+        "vi": "Khi nhận lại bản tin 3 hợp lệ của cùng phiên, cần làm gì?",
+        "en": "How should a valid retry of message 3 in the same session be handled?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Đặt lại bộ đếm",
+            "en": "Reset counters"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Gửi PMK",
+            "en": "Send PMK"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Xác nhận lại và giữ bộ đếm",
+            "en": "Acknowledge again and preserve counters"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Cài lại cùng khóa có thể làm lặp giá trị đã dùng.",
+        "en": "Reinstalling the same key can cause value reuse."
+      }
+    }
+  ]
+}

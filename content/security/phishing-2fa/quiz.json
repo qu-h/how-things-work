@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "phishing-2fa",
+  "questions": [
+    {
+      "id": "sms",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Khi số bị chuyển nhầm, phương án nào vẫn tạo mã trên máy cũ?",
+        "en": "Which option still generates codes on the old phone after a number transfer?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Ứng dụng đã đăng ký",
+            "en": "Enrolled app"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Tin nhắn tới số đó",
+            "en": "Text to that number"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Cuộc gọi tới số đó",
+            "en": "Call to that number"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Bí mật của ứng dụng vẫn ở máy cũ khi chỉ chuyển số.",
+        "en": "Moving only the number leaves the app secret on the old phone."
+      }
+    },
+    {
+      "id": "number",
+      "type": "single-choice",
+      "objectiveIds": [
+        "defense"
+      ],
+      "prompt": {
+        "vi": "Điều gì ngăn trang giả khác miền dùng khóa ngân hàng?",
+        "en": "What prevents an unrelated fake site from using the bank key?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Mã dài hơn",
+            "en": "Longer codes"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Kiểm tra miền",
+            "en": "Domain check"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Sóng mạnh hơn",
+            "en": "Better reception"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Trình duyệt giới hạn miền được phép yêu cầu khóa.",
+        "en": "The browser restricts which domains may request the key."
+      }
+    },
+    {
+      "id": "app",
+      "type": "single-choice",
+      "objectiveIds": [
+        "defense"
+      ],
+      "prompt": {
+        "vi": "Sau khi bật khóa, nhánh nào vẫn cần bảo vệ?",
+        "en": "Which path still needs protection after enabling keys?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Độ sáng màn hình",
+            "en": "Screen brightness"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Âm báo",
+            "en": "Alert sound"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Đặt lại qua hỗ trợ",
+            "en": "Help desk reset"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Đặt lại yếu có thể thay thế yếu tố mạnh.",
+        "en": "Weak recovery can replace a strong factor."
+      }
+    }
+  ]
+}

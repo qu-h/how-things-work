@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "nand",
+  "slug": "nand",
+  "courseId": "electronics",
+  "moduleId": "digital-logic",
+  "order": 2,
+  "title": {
+    "vi": "Dựng các cổng logic từ NAND",
+    "en": "Building logic gates with NAND"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 8,
+  "prerequisites": [
+    "logic-gates"
+  ],
+  "renderer": "2d",
+  "simulationId": "nand",
+  "parameters": [
+    {
+      "id": "a",
+      "type": "toggle",
+      "default": true,
+      "label": {
+        "vi": "Đặt A ở mức 1",
+        "en": "A is high"
+      }
+    },
+    {
+      "id": "b",
+      "type": "toggle",
+      "default": false,
+      "label": {
+        "vi": "Đặt B ở mức 1",
+        "en": "B is high"
+      }
+    },
+    {
+      "id": "build",
+      "type": "select",
+      "default": "nand",
+      "label": {
+        "vi": "Cổng cần dựng",
+        "en": "Gate to build"
+      },
+      "options": [
+        {
+          "value": "nand",
+          "label": {
+            "vi": "NAND",
+            "en": "NAND"
+          }
+        },
+        {
+          "value": "not",
+          "label": {
+            "vi": "NOT",
+            "en": "NOT"
+          }
+        },
+        {
+          "value": "and",
+          "label": {
+            "vi": "AND",
+            "en": "AND"
+          }
+        },
+        {
+          "value": "or",
+          "label": {
+            "vi": "OR",
+            "en": "OR"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    "nand",
+    "not",
+    "and",
+    "or"
+  ],
+  "learningObjectives": [
+    {
+      "id": "predict",
+      "text": {
+        "vi": "Dự đoán đầu ra của NAND cho từng cặp đầu vào.",
+        "en": "Predict the NAND output for every input pair."
+      }
+    },
+    {
+      "id": "build",
+      "text": {
+        "vi": "Dùng riêng cổng NAND để dựng NOT, AND và OR.",
+        "en": "Construct NOT, AND and OR using only NAND gates."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Electronics 101 — NAND builds everything",
+      "url": "https://electronics-101-six.vercel.app/nand",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "All About Circuits — Gate Universality",
+      "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-3/gate-universality/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

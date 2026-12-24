@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "request-lifecycle",
+  "slug": "request-lifecycle",
+  "courseId": "system-design",
+  "moduleId": "foundations",
+  "order": 1,
+  "title": {
+    "vi": "Hành trình của một yêu cầu",
+    "en": "How a Request Travels"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 10,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "request-lifecycle",
+  "parameters": [],
+  "steps": [
+    "start",
+    "resolve",
+    "connect",
+    "get",
+    "query",
+    "html",
+    "assets",
+    "slow",
+    "far",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "estimate",
+      "text": {
+        "vi": "Tính thời gian nhận HTML và phân biệt truy vấn chậm với đường truyền xa.",
+        "en": "Compute HTML load time and distinguish a slow query from a distant server."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — How a Request Travels",
+      "url": "https://designed-to-scale.vercel.app/#/request-lifecycle/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "MDN — How browsers work",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

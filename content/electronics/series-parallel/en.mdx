@@ -8,6 +8,8 @@ Review Ohm’s law, I = V/R. With volts and ohms, the result is in amperes. Mult
 
 ## Theory
 
+On a breadboard, each connected strip of holes forms one electrical node. Trace the nodes at each resistor end to identify the connection. Even side-by-side parts can be in series.
+
 **Series.** Charge has only one path, so every resistor carries the same current. Kirchhoff’s voltage law (KVL) says the drops around this loop add up to the supply voltage. Adding the I × R terms gives Req = R1 + R2, plus R3 when enabled.
 
 **Parallel.** Each branch connects to the same two nodes and sees the full supply voltage. Kirchhoff’s current law (KCL) says the current entering a junction equals the sum leaving it. Adding the V/R terms gives 1/Req = 1/R1 + 1/R2, plus 1/R3 when enabled.
@@ -20,9 +22,13 @@ Review Ohm’s law, I = V/R. With volts and ohms, the result is in amperes. Mult
 
 ## Experiment
 
+Disable R3 and set 6 V, R1 = 100 Ω and R2 = 200 Ω. Series gives 20 mA through each. Switch to parallel for 60 and 30 mA. Change R2 to 100 Ω. R1 still carries 60 mA while the total reaches 120 mA. Compare the brightness of the total-current indicator.
+
 Keep the source at 6 V. In parallel, R3 adds 20 mA, bringing the total to 110 mA. R1 still carries 60 mA because its voltage hasn’t changed. Leave R3 enabled and turn off **Connect in parallel**. All three resistors now carry 10 mA each. Increase only R3 and explain why the current through R1 changes in just one arrangement.
 
 ## Common misconceptions
+
+Current takes both paths. Even the 200 Ω branch carries 30 mA at 6 V. The indicator illustrates total current without adding an LED voltage drop to the calculation.
 
 Current does not get used up as it passes through successive resistors. The resistors convert electrical energy to heat. Parallel branches share current equally only when their resistances match or the voltage is zero.
 

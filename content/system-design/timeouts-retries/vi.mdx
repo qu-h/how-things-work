@@ -1,0 +1,48 @@
+## Mục tiêu học tập
+
+- Dự đoán số luồng bị giữ khi thanh toán chậm và tính thời gian còn lại.
+- So sánh tải khi thử lại tức thì và khi giãn cách có giới hạn.
+- Giải thích cách ngắt cuộc gọi và tránh thu tiền hai lần.
+
+## Kiến thức cần có
+
+Bạn cần biết máy khách gửi yêu cầu và máy chủ có thể gọi tiếp dịch vụ khác trước khi trả lời.
+
+## Lý thuyết
+
+Một luồng xử lý đang chờ thanh toán vẫn chiếm chỗ trong nhóm 200 luồng. Giới hạn chờ (timeout) giúp thu hồi chỗ đó. Hạn chót áp dụng cho cả chuỗi, kể cả thời gian nghỉ giữa các lần thử. Mốc p99 cho biết 99% yêu cầu hoàn tất trong khoảng thời gian đó hoặc nhanh hơn.
+
+Với thao tác thu tiền, mất phản hồi khiến kết quả chưa rõ. Mỗi ý định thu tiền cần một khóa riêng. Dịch vụ phải ghi nhận khóa và kết quả một cách nhất quán, kể cả khi hai bản sao đến cùng lúc.
+
+## Từng bước thực hành
+
+1. Xác định vì sao xem đơn cũng bị chậm dù không cần thu tiền.
+2. Tính số luồng được giải phóng so với bước đầu. Phân biệt 800 ms chờ với 820 ms toàn yêu cầu ở p99.
+3. So sánh tỷ lệ thành công và p99. Vì sao cả hai cùng tăng?
+4. Dự đoán tải trước khi xem chỉ số. Đếm cả lượt gọi đầu tiên.
+5. Đối chiếu tải 1,2× với 4× và đếm số luồng còn rảnh.
+6. Theo dõi điểm dừng của cuộc gọi thường và đích đến của lượt thăm dò.
+7. Quan sát đường đi qua bộ ngắt sau khi dịch vụ hồi phục.
+8. Dự đoán điều gì xảy ra nếu mỗi lần thử dùng khóa mới.
+9. So sánh phần thời gian còn lại với giới hạn riêng 800 ms.
+10. Kiểm tra mẫu số của chỉ số luồng. Có bao nhiêu luồng nằm ngoài nhóm thanh toán?
+11. Chọn biện pháp cho ba trường hợp: mất phản hồi, quá tải kéo dài và hết luồng.
+
+## Thí nghiệm
+
+Tạm dừng ở bước 4. Ghi tải và số luồng rảnh. Tiến một bước rồi tính lại bằng cách lấy 200 trừ số luồng bận. Số luồng rảnh tăng từ 0 lên 155. Quay lại bước 3 để xem vì sao kết quả thử lại phụ thuộc loại lỗi.
+
+## Ngộ nhận thường gặp
+
+Bộ ngắt mở nghĩa là đường gọi bị chặn. Độ trễ thấp ở bước 6 có thể do trả lỗi nhanh. Hãy đọc cả tỷ lệ thành công.
+
+## Thuật ngữ
+
+- Backoff là tăng thời gian nghỉ giữa các lượt thử.
+- Jitter là độ lệch ngẫu nhiên của khoảng nghỉ.
+- Tính lũy đẳng nghĩa là lặp thao tác vẫn giữ cùng hiệu ứng.
+- Bulkhead là cách cô lập tài nguyên theo nhóm.
+
+## Giới hạn mô hình
+
+Các bước là ảnh chụp tình huống giả định. Tải so với mức bình thường và ngân sách thử lại có mẫu số khác nhau. Không suy ra tải 1,2× từ mục tiêu 10%. Tốc độ mũi tên chỉ minh họa.

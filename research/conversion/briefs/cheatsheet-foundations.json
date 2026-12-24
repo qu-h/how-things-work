@@ -1,0 +1,580 @@
+{
+  "referenceId": "cheatsheet-foundations",
+  "courseId": "system-design",
+  "kind": "cheatsheet",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. \"see\" values are \"<source lesson id>/<step number>\".",
+  "sources": [
+    {
+      "site": "designed-to-scale.vercel.app",
+      "sourceId": "foundations",
+      "url": "https://designed-to-scale.vercel.app/"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "foundations",
+        "module": "foundations",
+        "title": "Foundations",
+        "summary": "Where the time goes in one request, what happens to it under load, and how to size a system on a napkin before building anything.",
+        "sections": [
+          {
+            "kind": "path",
+            "title": "An estimate in six steps",
+            "note": "From a product idea to servers and terabytes. Aim for the right order of magnitude, not the digits.",
+            "steps": [
+              {
+                "title": "Requests a day",
+                "text": "Users × what each does in a day.",
+                "see": "napkin-math/2"
+              },
+              {
+                "title": "Per second",
+                "text": "Divide by 86,400. Call it 100,000.",
+                "see": "napkin-math/2"
+              },
+              {
+                "title": "The peak",
+                "text": "Two to three times the average.",
+                "see": "napkin-math/3"
+              },
+              {
+                "title": "Servers",
+                "text": "Peak ÷ what one server handles, plus headroom.",
+                "see": "napkin-math/4"
+              },
+              {
+                "title": "Storage",
+                "text": "Items a day × size × 365 × copies.",
+                "see": "napkin-math/5"
+              },
+              {
+                "title": "Bytes out",
+                "text": "Views × size. Often the real limit.",
+                "see": "napkin-math/6"
+              }
+            ]
+          },
+          {
+            "title": "How a request travels",
+            "lesson": "request-lifecycle",
+            "icon": "route",
+            "tone": "blue",
+            "cards": [
+              {
+                "title": "The hops of one page load",
+                "blocks": [
+                  {
+                    "steps": [
+                      "<b>DNS:</b> the name becomes an IP address. The answer is cached for its TTL.",
+                      "<b>TCP handshake:</b> one round trip to agree to talk.",
+                      "<b>TLS handshake:</b> one more to set up encryption.",
+                      "<b>The request:</b> another round trip, plus the server’s own work.",
+                      "<b>The database:</b> the server queries it and waits for the rows.",
+                      "<b>The rest:</b> the page names about 40 more files, and the browser fetches them all."
+                    ]
+                  }
+                ],
+                "see": [
+                  "request-lifecycle/2",
+                  "request-lifecycle/3",
+                  "request-lifecycle/5",
+                  "request-lifecycle/7"
+                ]
+              },
+              {
+                "title": "Where 155 ms went",
+                "blocks": [
+                  {
+                    "kv": [
+                      [
+                        "DNS lookup",
+                        "20 ms"
+                      ],
+                      [
+                        "TCP + TLS handshakes",
+                        "60 ms"
+                      ],
+                      [
+                        "Request + server work",
+                        "55 ms"
+                      ],
+                      [
+                        "Download",
+                        "20 ms"
+                      ],
+                      [
+                        "Total",
+                        "155 ms"
+                      ]
+                    ]
+                  },
+                  {
+                    "p": "Only about 25 ms of that was the server and the database working. The other 130 ms was messages crossing the network."
+                  },
+                  {
+                    "tip": "Round-trip time is set by distance and the network, not by how fast your server is."
+                  }
+                ],
+                "see": [
+                  "request-lifecycle/10"
+                ]
+              },
+              {
+                "title": "Making it faster",
+                "blocks": [
+                  {
+                    "list": [
+                      "<b>Reuse connections:</b> later requests skip both handshakes.",
+                      "<b>Fewer round trips:</b> TLS 1.3 and HTTP/3 need fewer; HTTP/2 sends many requests at once over one connection.",
+                      "<b>Fewer, smaller files:</b> bundle scripts, compress text, use modern image formats, lazy-load what is off screen.",
+                      "<b>Distance multiplies every round trip:</b> 30 ms nearby is about 200 ms from Virginia to Sydney. Move content closer."
+                    ]
+                  },
+                  {
+                    "warn": "Measure before optimising. One query that takes 400 ms outweighs everything above."
+                  }
+                ],
+                "see": [
+                  "request-lifecycle/7",
+                  "request-lifecycle/8",
+                  "request-lifecycle/9"
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Latency and throughput",
+            "lesson": "latency-throughput",
+            "icon": "gauge",
+            "tone": "orange",
+            "cards": [
+              {
+                "title": "The words",
+                "blocks": [
+                  {
+                    "table": {
+                      "head": [
+                        "Term",
+                        "Means"
+                      ],
+                      "rows": [
+                        [
+                          "Latency",
+                          "How long one request takes, there and back"
+                        ],
+                        [
+                          "Throughput",
+                          "How many requests finish per second"
+                        ],
+                        [
+                          "Utilization",
+                          "The fraction of time a server is busy"
+                        ],
+                        [
+                          "p50",
+                          "Half of all requests are faster than this"
+                        ],
+                        [
+                          "p99",
+                          "Only 1 request in 100 is slower than this"
+                        ],
+                        [
+                          "Headroom",
+                          "Spare capacity, there to absorb bursts"
+                        ]
+                      ]
+                    }
+                  }
+                ],
+                "see": [
+                  "latency-throughput/1",
+                  "latency-throughput/2",
+                  "latency-throughput/4"
+                ]
+              },
+              {
+                "title": "Busy servers slow down before they are full",
+                "blocks": [
+                  {
+                    "kv": [
+                      [
+                        "70% busy",
+                        "requests sometimes wait"
+                      ],
+                      [
+                        "96% busy",
+                        "latency up sevenfold"
+                      ]
+                    ]
+                  },
+                  {
+                    "p": "Requests don’t arrive evenly spaced. With 30% spare a burst is absorbed quickly; with 4% spare each burst piles up behind the last one."
+                  },
+                  {
+                    "tip": "Plan to run at 60–70% busy at peak. To lower latency under load, lower utilization: more capacity, or less work per request."
+                  }
+                ],
+                "see": [
+                  "latency-throughput/3",
+                  "latency-throughput/5"
+                ]
+              },
+              {
+                "title": "The tail is what users feel",
+                "blocks": [
+                  {
+                    "kv": [
+                      [
+                        "Average",
+                        "180 ms"
+                      ],
+                      [
+                        "p50",
+                        "160 ms"
+                      ],
+                      [
+                        "p99",
+                        "600 ms"
+                      ]
+                    ]
+                  },
+                  {
+                    "list": [
+                      "The average blends the slow few away. Watch percentiles.",
+                      "A page that makes 30 requests hits a p99 on about 1 load in 4.",
+                      "Ask 100 servers and wait for the slowest: 63% of pages wait on somebody’s p99.",
+                      "<b>Hedged requests:</b> no answer by the p95? Ask a replica too and take whichever comes first."
+                    ]
+                  }
+                ],
+                "see": [
+                  "latency-throughput/4",
+                  "latency-throughput/8"
+                ]
+              },
+              {
+                "title": "Little’s Law",
+                "blocks": [
+                  {
+                    "p": "<b>In flight = throughput × latency</b>"
+                  },
+                  {
+                    "kv": [
+                      [
+                        "350 req/s × 0.12 s",
+                        "≈ 42 in flight"
+                      ],
+                      [
+                        "350 req/s × 1 s",
+                        "350 in flight"
+                      ]
+                    ]
+                  },
+                  {
+                    "p": "Each request in flight holds a thread, a connection or some memory. Use the law to size pools, and to see why one slow dependency runs them dry."
+                  }
+                ],
+                "see": [
+                  "latency-throughput/7"
+                ]
+              },
+              {
+                "title": "Batching",
+                "blocks": [
+                  {
+                    "kv": [
+                      [
+                        "1 row per INSERT",
+                        "2,000 rows / s"
+                      ],
+                      [
+                        "100 rows per INSERT",
+                        "50,000 rows / s"
+                      ]
+                    ]
+                  },
+                  {
+                    "p": "Each row waits up to 50 ms for its batch. Batching trades latency for throughput: right for logs, analytics and imports, wrong for someone waiting on a click."
+                  }
+                ],
+                "see": [
+                  "latency-throughput/9"
+                ]
+              },
+              {
+                "title": "Distance",
+                "blocks": [
+                  {
+                    "kv": [
+                      [
+                        "Light in fibre",
+                        "≈ 200 km per ms"
+                      ],
+                      [
+                        "New York ⇄ London",
+                        "≈ 75 ms a round trip"
+                      ],
+                      [
+                        "Virginia ⇄ Sydney",
+                        "≈ 200 ms a round trip"
+                      ]
+                    ]
+                  },
+                  {
+                    "p": "No server upgrade beats physics. To cut this latency, move the data closer to the user: caches, CDNs, regions."
+                  }
+                ],
+                "see": [
+                  "latency-throughput/6"
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Napkin math",
+            "lesson": "napkin-math",
+            "icon": "sigma",
+            "tone": "green",
+            "cards": [
+              {
+                "title": "Requests and servers",
+                "blocks": [
+                  {
+                    "kv": [
+                      [
+                        "10M users × 20 requests",
+                        "200M a day"
+                      ],
+                      [
+                        "÷ 86,400 s",
+                        "≈ 2,300 / s"
+                      ],
+                      [
+                        "× 3 for the evening peak",
+                        "≈ 7,000 / s"
+                      ],
+                      [
+                        "÷ 1,000 / s per server",
+                        "7 servers"
+                      ],
+                      [
+                        "+ about 30% headroom",
+                        "10 servers"
+                      ]
+                    ]
+                  },
+                  {
+                    "tip": "Size for the peak, not the average. And use a measured number for what one server can do, not a guess."
+                  }
+                ],
+                "see": [
+                  "napkin-math/2",
+                  "napkin-math/3",
+                  "napkin-math/4"
+                ]
+              },
+              {
+                "title": "Bytes: stored, sent, held in memory",
+                "blocks": [
+                  {
+                    "kv": [
+                      [
+                        "1M photos × 2 MB",
+                        "2 TB a day"
+                      ],
+                      [
+                        "× 365 days",
+                        "≈ 730 TB a year"
+                      ],
+                      [
+                        "× 3 copies",
+                        "≈ 2.2 PB"
+                      ],
+                      [
+                        "10M users × 100 views × 200 KB",
+                        "200 TB out a day"
+                      ],
+                      [
+                        "÷ 100,000 s",
+                        "≈ 2 GB/s ≈ 16 Gbit/s"
+                      ],
+                      [
+                        "10M profiles × 2 KB",
+                        "20 GB of memory"
+                      ]
+                    ]
+                  },
+                  {
+                    "p": "Storage grows every day and never resets. Media apps usually run out of bandwidth before CPU."
+                  }
+                ],
+                "see": [
+                  "napkin-math/5",
+                  "napkin-math/6",
+                  "napkin-math/7"
+                ]
+              },
+              {
+                "title": "Shortcuts",
+                "blocks": [
+                  {
+                    "kv": [
+                      [
+                        "1 day",
+                        "≈ 100,000 s"
+                      ],
+                      [
+                        "1M requests a day",
+                        "≈ 12 / s"
+                      ],
+                      [
+                        "1 KB × 1 million",
+                        "1 GB"
+                      ],
+                      [
+                        "1 MB × 1 million",
+                        "1 TB"
+                      ],
+                      [
+                        "Peak",
+                        "2–3× the average"
+                      ]
+                    ]
+                  },
+                  {
+                    "p": "Napkin math often says “this is smaller than you think”. That is as useful as finding something big."
+                  }
+                ],
+                "see": [
+                  "napkin-math/8"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "numbers",
+            "title": "Numbers to remember",
+            "items": [
+              {
+                "n": "100 ns",
+                "text": "to read from memory"
+              },
+              {
+                "n": "100 µs",
+                "text": "to read from an SSD"
+              },
+              {
+                "n": "0.5 ms",
+                "text": "a round trip inside one data centre"
+              },
+              {
+                "n": "75–150 ms",
+                "text": "a round trip across an ocean"
+              },
+              {
+                "n": "≈ 100,000 s",
+                "text": "in a day"
+              },
+              {
+                "n": "60–70%",
+                "text": "busy at peak: the rest is headroom"
+              },
+              {
+                "n": "2–3×",
+                "text": "peak traffic over the daily average"
+              },
+              {
+                "n": "1 in 4",
+                "text": "page loads hit a p99, at 30 requests a page"
+              }
+            ]
+          },
+          {
+            "kind": "lookup",
+            "title": "If you see this",
+            "table": {
+              "head": [
+                "You see",
+                "Likely cause",
+                "Reach for"
+              ],
+              "rows": [
+                [
+                  "A slow page while the server sits idle",
+                  "The time is in round trips, or in one slow query",
+                  "Measure each hop, then fix the biggest",
+                  {
+                    "see": [
+                      "request-lifecycle/8"
+                    ]
+                  }
+                ],
+                [
+                  "Fast nearby, slow far away",
+                  "Every round trip pays for the distance",
+                  "Fewer round trips; content closer to users",
+                  {
+                    "see": [
+                      "request-lifecycle/9"
+                    ]
+                  }
+                ],
+                [
+                  "Latency jumps while throughput barely moves",
+                  "Utilization is close to 100%",
+                  "More capacity or less work per request",
+                  {
+                    "see": [
+                      "latency-throughput/3"
+                    ]
+                  }
+                ],
+                [
+                  "The average looks fine, users complain",
+                  "The slow tail is hidden in the average",
+                  "Percentiles: watch the p99",
+                  {
+                    "see": [
+                      "latency-throughput/4"
+                    ]
+                  }
+                ],
+                [
+                  "A thread or connection pool runs dry",
+                  "Latency rose, so more requests are in flight",
+                  "Little’s Law for the pool size; fix the slow dependency",
+                  {
+                    "see": [
+                      "latency-throughput/7"
+                    ]
+                  }
+                ],
+                [
+                  "A page is slow though every server is fast",
+                  "It waits for the slowest of many servers",
+                  "Hedged requests",
+                  {
+                    "see": [
+                      "latency-throughput/8"
+                    ]
+                  }
+                ],
+                [
+                  "Single-row inserts can’t keep up",
+                  "Most of the cost is per statement",
+                  "Write in batches",
+                  {
+                    "see": [
+                      "latency-throughput/9"
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

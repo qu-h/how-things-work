@@ -1,0 +1,44 @@
+## Learning objectives
+
+Trace a hash commitment from a transaction to the next block. Explain branch selection and count confirmations.
+
+## Prerequisites
+
+A ledger records transactions. A hash function maps data to a fixed-length value.
+
+## Theory
+
+Check a payment at two levels. Inside a block, transaction IDs are paired and hashed repeatedly up to the Merkle root. Across blocks, each new header records the previous header’s hash. A changed payment can therefore be detected even when the transaction count stays constant.
+
+Proof of work requires the numeric header hash to be at or below a target. A lower target admits fewer results. Nodes compare cumulative work only among valid branches.
+
+## Step by step
+
+1. Identify the newest of the four blocks.
+2. Follow the arrow from block 4 and name its three predecessors.
+3. Locate the first mismatch and count affected blocks.
+4. If A changes, predict which pair keeps its hash.
+5. Explain why block 5 appears while the counter still reads 4.
+6. Advance from the candidate scene and record the counter change.
+7. Predict how the target moves if blocks arrive too slowly.
+8. Find the common parent and compare both paths back to block 3.
+9. Compare the count from block 2 onward with step 3.
+10. Count back from block 5 to block 2 inclusive.
+11. Compare the miner’s task with the node in step 6.
+12. Trace back to block 1 and explain each link.
+
+## Experiment
+
+At step 3 suppose Bob was paid in the original block 2. Count blocks 2, 3 and 4 before the edit. Jump to step 10 and count again. Block 5 raises the count from three to four. A payment in block 4 would have only two confirmations.
+
+## Common misconceptions
+
+Six confirmations give no absolute guarantee. Ten minutes is a target average, so six blocks need not take exactly an hour.
+
+## Glossary
+
+A **nonce** is a variable header field. A **branch** is a path through blocks sharing some history. **Confirmations** count blocks from inclusion through the selected tip.
+
+## Model limitations
+
+The five blocks use local numbering. The fork assumes equal difficulty. Four zeros illustrate a target. The model does no mining, power measurement or branch-change probability estimation.

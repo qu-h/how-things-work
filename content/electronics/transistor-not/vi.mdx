@@ -1,0 +1,35 @@
+## Mục tiêu học tập
+
+Dự đoán trạng thái đèn khi thả nút. Giải thích vì sao nhấn nút làm đèn tắt. Lập bảng chân trị của cổng đảo.
+
+## Kiến thức cần có
+
+Bạn đã biết hai nhánh song song có cùng điện áp và transistor NPN có thể đóng vai trò công tắc.
+
+## Lý thuyết
+
+Từ nguồn 3 V, dòng điện đi qua điện trở 220 Ω đến một nút rẽ. Từ đây có hai đường về 0 V, một qua đèn LED đỏ và một qua transistor. Khi thả nút, NPN ngắt nên dòng đi qua LED.
+
+Nhấn nút đưa dòng qua điện trở 10 kΩ vào cực gốc. NPN dẫn mạnh, kéo điện áp chung xuống khoảng 0,21 V. Điện áp này quá thấp để LED đỏ phát sáng rõ. Dòng vẫn chạy qua điện trở 220 Ω và NPN.
+
+## Từng bước thực hành
+
+1. Bật nguồn, bỏ chế độ giữ nút và đọc dòng LED. Ghi số 0 cho đầu vào đang thả.
+2. Nhấn giữ. Đọc điện áp ở nút rẽ và so sánh dòng qua hai nhánh.
+3. Thả nút. Ghi số 1 khi đèn sáng, số 0 khi đèn tắt rồi ghép từng đầu vào với đầu ra.
+
+## Thí nghiệm
+
+Đo dòng qua NPN khi nhấn. Dùng điện áp nút rẽ để tính dòng qua điện trở bằng cách lấy 3 V trừ điện áp đó rồi chia cho 220 Ω. Kết quả gần 13 mA dù đèn tắt. Thử tắt nguồn và so sánh.
+
+## Ngộ nhận thường gặp
+
+Đèn tắt không chứng minh mạch đã ngừng tiêu thụ điện. Khi nhấn, điện áp trên điện trở lớn hơn nên dòng qua nó còn tăng.
+
+## Thuật ngữ
+
+**Cổng đảo NOT** biến 0 thành 1 và 1 thành 0. **Bảng chân trị** liệt kê đầu ra tương ứng với từng đầu vào.
+
+## Giới hạn mô hình
+
+Đèn sáng được quy ước là 1 khi mạch có nguồn. Điện áp mức sáng bị LED giới hạn nên không thể mặc nhiên dùng nó làm mức cao cho mọi họ vi mạch. Mô hình bỏ qua độ trễ chuyển mạch.

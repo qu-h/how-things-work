@@ -1,0 +1,42 @@
+{
+  "lessonId": "practice-latency-math",
+  "courseId": "system-design",
+  "moduleId": "practice-drills",
+  "order": 2,
+  "kind": "practice",
+  "practiceType": "drill",
+  "action": "new",
+  "family": "practice",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "designed-to-scale.vercel.app",
+      "sourceId": "latency-math",
+      "url": "https://designed-to-scale.vercel.app/#/practice/latency-math"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "latency-math",
+        "kind": "drill",
+        "title": "Latency math: five sums",
+        "blurb": "Requests in flight, headroom, tails, cache hit rates and the speed of light.",
+        "lesson": "latency-throughput",
+        "level": "intermediate",
+        "minutes": 4,
+        "rule": "These are sums, not estimates: within about 25% counts.",
+        "handy": [
+          "in flight = throughput × latency",
+          "average = hits × 1 ms + misses × 20 ms",
+          "at least one slow = 1 − 0.99ⁿ",
+          "light in fibre ≈ 200 km per ms",
+          "aim for 60–70% busy at peak"
+        ],
+        "see": "latency-throughput/7"
+      }
+    }
+  ]
+}

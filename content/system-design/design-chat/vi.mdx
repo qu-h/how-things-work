@@ -1,0 +1,42 @@
+## Mục tiêu học tập
+
+Lần theo đường giao tin qua nhiều cổng kết nối. Phân biệt vai trò của mã tin, số thứ tự và con trỏ khi khôi phục hội thoại.
+
+## Kiến thức cần có
+
+Một kết nối hai chiều cho phép cả máy chủ lẫn thiết bị chủ động gửi dữ liệu. Dữ liệu chỉ nằm trong bộ nhớ có thể mất khi tiến trình dừng.
+
+## Lý thuyết
+
+Cổng giữ kết nối với thiết bị. Dịch vụ trò chuyện lưu nội dung và cấp số thứ tự riêng cho từng hội thoại. Thiết bị nhớ số cuối cùng đã nhận liên tục. Nếu có tin 43 nhưng thiếu 42, mốc vẫn là 41 để lần đồng bộ sau có thể lấp khoảng trống.
+
+## Từng bước thực hành
+
+1. Nêu điều Bob cần thấy sau khi đổi điện thoại.
+2. Phân biệt số kết nối đồng thời với số tin gửi mỗi giây.
+3. Theo tin từ Alice sang Bob và tìm nơi có thể đọc lại sau sự cố.
+4. Tìm điểm luồng tin dừng và giải thích vì sao chưa có thời gian giao.
+5. Theo đường tra cứu rồi dự đoán khi nào địa chỉ cũ hết hiệu lực.
+6. So sánh 90 và 110 ms. Chỉ ra dữ liệu nào tồn tại nếu cổng 2 tắt.
+7. Tìm luồng bù tin và nêu vì sao 110 ms không tính thời gian trong hầm.
+8. Dự đoán số bản ghi nếu Alice đổi mã khi thử lại.
+9. Đếm số lần lưu và số nhánh giao cho người nhận.
+10. Kiểm tra xem luồng đang nhập có đi qua kho tin không.
+11. Lần theo đường mới của Bob. Dự đoán tải nếu mọi máy cùng thử lại ngay.
+12. Chọn một điểm mất kết nối và giải thích cách Bob khôi phục tin.
+
+## Thí nghiệm
+
+Dừng ở bước 6 và giả sử tin 42 đã lưu nhưng xác nhận bị mất. Sang bước 8, thử dự đoán kết quả của hai lần gửi cùng mã. Quay lại bước 7 với mốc 41. Bob lấy lại tin 42 và lọc bản trùng nếu đã nhận qua đường trực tuyến.
+
+## Ngộ nhận thường gặp
+
+Một lần hiển thị có thể cần nhiều lần truyền. Đồng hồ điện thoại có thể lệch nhau nên thứ tự hiển thị dựa vào số do máy chủ cấp.
+
+## Thuật ngữ
+
+WebSocket là kênh hai chiều duy trì trên một kết nối. Nhịp báo là tín hiệu định kỳ gia hạn bản ghi. Con trỏ đánh dấu phần lịch sử đã đồng bộ liên tục.
+
+## Giới hạn mô hình
+
+Độ trễ minh họa áp dụng cho tin trực tuyến. Con số 20 triệu là nhu cầu cao điểm. Mô hình giả định kho bền vững còn hoạt động và chỉ vẽ một số cổng, không mô phỏng hỏng toàn bộ kho hay mã hóa đầu cuối.

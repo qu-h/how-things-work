@@ -1,0 +1,1195 @@
+{
+  "schemaVersion": 1,
+  "id": "cheatsheet-foundations",
+  "courseId": "system-design",
+  "title": {
+    "vi": "Kiến thức nền tảng",
+    "en": "Foundations"
+  },
+  "summary": {
+    "vi": "Lần theo thời gian của một yêu cầu, tìm nguyên nhân chậm khi tải tăng và ước tính số máy, dung lượng lưu trữ cùng băng thông.",
+    "en": "Trace request time, diagnose slowdowns under load and estimate servers, storage and bandwidth."
+  },
+  "relatedModule": "foundations",
+  "sections": [
+    {
+      "kind": "path",
+      "title": {
+        "vi": "Ước tính qua sáu bước",
+        "en": "An estimate in six steps"
+      },
+      "note": {
+        "vi": "Dùng số tròn để tìm bậc độ lớn, rồi kiểm tra lại bằng số đo.",
+        "en": "Use rounded numbers to estimate scale, then check against measurements."
+      },
+      "steps": [
+        {
+          "title": {
+            "vi": "Yêu cầu mỗi ngày",
+            "en": "Daily requests"
+          },
+          "text": {
+            "vi": "Nhân số người dùng với số yêu cầu mỗi người gửi trong ngày.",
+            "en": "Multiply daily users by requests per user per day."
+          },
+          "see": {
+            "lessonId": "napkin-math",
+            "step": "average"
+          }
+        },
+        {
+          "title": {
+            "vi": "Tốc độ trung bình",
+            "en": "Average rate"
+          },
+          "text": {
+            "vi": "Chia cho 86.400 giây. Có thể làm tròn thành 100.000 khi tính nhẩm.",
+            "en": "Divide by 86,400 seconds. Use 100,000 for mental arithmetic."
+          },
+          "see": {
+            "lessonId": "napkin-math",
+            "step": "average"
+          }
+        },
+        {
+          "title": {
+            "vi": "Giờ cao điểm",
+            "en": "Peak demand"
+          },
+          "text": {
+            "vi": "Thử tải gấp hai đến ba lần trung bình và đối chiếu với lưu lượng thực.",
+            "en": "Try two to three times the average and compare with real traffic."
+          },
+          "see": {
+            "lessonId": "napkin-math",
+            "step": "peak"
+          }
+        },
+        {
+          "title": {
+            "vi": "Số máy chủ",
+            "en": "Server count"
+          },
+          "text": {
+            "vi": "Chia tải đỉnh cho năng lực đo được của một máy, cộng dự phòng rồi làm tròn lên.",
+            "en": "Divide peak rate by measured per-server capacity, add headroom and round up."
+          },
+          "see": {
+            "lessonId": "napkin-math",
+            "step": "fleet"
+          }
+        },
+        {
+          "title": {
+            "vi": "Dung lượng một năm",
+            "en": "Annual storage"
+          },
+          "text": {
+            "vi": "Nhân số mục mới mỗi ngày với kích thước, 365 ngày và số bản sao.",
+            "en": "Multiply daily items by size, 365 days and copy count."
+          },
+          "see": {
+            "lessonId": "napkin-math",
+            "step": "storage"
+          }
+        },
+        {
+          "title": {
+            "vi": "Dữ liệu gửi đi",
+            "en": "Outbound traffic"
+          },
+          "text": {
+            "vi": "Nhân lượt xem với số byte mỗi lượt rồi chia cho thời gian để tính băng thông trung bình.",
+            "en": "Multiply views by bytes per view and divide by time for average bandwidth."
+          },
+          "see": {
+            "lessonId": "napkin-math",
+            "step": "traffic"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "path",
+      "title": {
+        "vi": "Hành trình của một trang",
+        "en": "How a page loads"
+      },
+      "note": {
+        "vi": "Ví dụ dùng kết nối TCP mới và TLS 1.3 đầy đủ.",
+        "en": "This example uses new TCP and a full TLS 1.3 handshake."
+      },
+      "steps": [
+        {
+          "title": {
+            "vi": "DNS",
+            "en": "DNS"
+          },
+          "text": {
+            "vi": "Tra địa chỉ IP theo tên miền. Có thể dùng lại kết quả trong thời hạn TTL.",
+            "en": "Resolve the name to an IP address. Cache the answer for its TTL."
+          },
+          "see": {
+            "lessonId": "request-lifecycle",
+            "step": "resolve"
+          }
+        },
+        {
+          "title": {
+            "vi": "TCP",
+            "en": "TCP"
+          },
+          "text": {
+            "vi": "Thiết lập kết nối mất một lượt khứ hồi.",
+            "en": "Spend one round trip establishing the connection."
+          },
+          "see": {
+            "lessonId": "request-lifecycle",
+            "step": "connect"
+          }
+        },
+        {
+          "title": {
+            "vi": "TLS",
+            "en": "TLS"
+          },
+          "text": {
+            "vi": "Thêm một lượt khứ hồi để thiết lập mã hóa.",
+            "en": "Spend another round trip setting up encryption."
+          },
+          "see": {
+            "lessonId": "request-lifecycle",
+            "step": "connect"
+          }
+        },
+        {
+          "title": {
+            "vi": "HTTP",
+            "en": "HTTP"
+          },
+          "text": {
+            "vi": "Gửi yêu cầu và chờ máy chủ xử lý.",
+            "en": "Send the request and wait for server processing."
+          },
+          "see": {
+            "lessonId": "request-lifecycle",
+            "step": "get"
+          }
+        },
+        {
+          "title": {
+            "vi": "Cơ sở dữ liệu",
+            "en": "Database"
+          },
+          "text": {
+            "vi": "Máy chủ chờ kết quả truy vấn trong giai đoạn xử lý.",
+            "en": "The server waits for query results during processing."
+          },
+          "see": {
+            "lessonId": "request-lifecycle",
+            "step": "query"
+          }
+        },
+        {
+          "title": {
+            "vi": "Tài nguyên",
+            "en": "Assets"
+          },
+          "text": {
+            "vi": "Trình duyệt đọc HTML rồi lấy khoảng 40 tệp nữa trong ví dụ này.",
+            "en": "The browser reads the HTML and fetches about 40 more files in this example."
+          },
+          "see": {
+            "lessonId": "request-lifecycle",
+            "step": "assets"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "numbers",
+      "title": {
+        "vi": "Phân bổ 155 ms",
+        "en": "Where 155 ms went"
+      },
+      "note": {
+        "vi": "Chỉ 25 ms dành cho xử lý, 130 ms còn lại dành cho truyền tin.",
+        "en": "Processing takes 25 ms and communication accounts for the remaining 130 ms."
+      },
+      "rows": [
+        {
+          "label": {
+            "vi": "DNS",
+            "en": "DNS"
+          },
+          "value": {
+            "vi": "20 ms",
+            "en": "20 ms"
+          },
+          "see": {
+            "lessonId": "request-lifecycle",
+            "step": "recap"
+          }
+        },
+        {
+          "label": {
+            "vi": "TCP + TLS",
+            "en": "TCP + TLS"
+          },
+          "value": {
+            "vi": "60 ms",
+            "en": "60 ms"
+          },
+          "see": {
+            "lessonId": "request-lifecycle",
+            "step": "connect"
+          }
+        },
+        {
+          "label": {
+            "vi": "Yêu cầu và xử lý",
+            "en": "Request and processing"
+          },
+          "value": {
+            "vi": "55 ms",
+            "en": "55 ms"
+          },
+          "see": {
+            "lessonId": "request-lifecycle",
+            "step": "query"
+          }
+        },
+        {
+          "label": {
+            "vi": "Tải xuống",
+            "en": "Download"
+          },
+          "value": {
+            "vi": "20 ms",
+            "en": "20 ms"
+          },
+          "see": {
+            "lessonId": "request-lifecycle",
+            "step": "recap"
+          }
+        },
+        {
+          "label": {
+            "vi": "Tổng",
+            "en": "Total"
+          },
+          "value": {
+            "vi": "155 ms",
+            "en": "155 ms"
+          },
+          "see": {
+            "lessonId": "request-lifecycle",
+            "step": "recap"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Giảm thời gian tải",
+        "en": "Reducing load time"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Dùng lại kết nối để bỏ qua hai lần bắt tay. HTTP/2 cho phép gửi đồng thời nhiều yêu cầu trên một kết nối.",
+            "en": "Reuse connections to skip both handshakes. HTTP/2 multiplexes requests on one connection."
+          },
+          "see": {
+            "lessonId": "request-lifecycle",
+            "step": "assets"
+          }
+        },
+        {
+          "text": {
+            "vi": "Nén văn bản, gộp tệp khi có lợi và trì hoãn tải ảnh ngoài màn hình.",
+            "en": "Compress text, bundle files where useful and defer offscreen images."
+          },
+          "see": {
+            "lessonId": "request-lifecycle",
+            "step": "assets"
+          }
+        },
+        {
+          "text": {
+            "vi": "Đo trước khi tối ưu. Một truy vấn 400 ms có thể chiếm phần lớn thời gian.",
+            "en": "Measure first. One 400 ms query can dominate the load."
+          },
+          "see": {
+            "lessonId": "request-lifecycle",
+            "step": "slow"
+          }
+        },
+        {
+          "text": {
+            "vi": "Đặt nội dung gần người dùng để giảm chi phí của mỗi lượt khứ hồi.",
+            "en": "Place content closer to users to shorten every round trip."
+          },
+          "see": {
+            "lessonId": "request-lifecycle",
+            "step": "far"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "lookup",
+      "title": {
+        "vi": "Đọc các chỉ số",
+        "en": "Reading metrics"
+      },
+      "rows": [
+        {
+          "when": {
+            "vi": "Độ trễ",
+            "en": "Latency"
+          },
+          "use": {
+            "vi": "Thời gian từ lúc gửi đến khi nhận phản hồi.",
+            "en": "Time from request to response."
+          },
+          "see": {
+            "lessonId": "latency-throughput",
+            "step": "light"
+          }
+        },
+        {
+          "when": {
+            "vi": "Thông lượng",
+            "en": "Throughput"
+          },
+          "use": {
+            "vi": "Số yêu cầu hoàn tất mỗi giây.",
+            "en": "Requests completed per second."
+          },
+          "see": {
+            "lessonId": "latency-throughput",
+            "step": "light"
+          }
+        },
+        {
+          "when": {
+            "vi": "Mức sử dụng",
+            "en": "Utilization"
+          },
+          "use": {
+            "vi": "Tỷ lệ thời gian máy bận.",
+            "en": "Fraction of time a server is busy."
+          },
+          "see": {
+            "lessonId": "latency-throughput",
+            "step": "busy"
+          }
+        },
+        {
+          "when": {
+            "vi": "p50",
+            "en": "p50"
+          },
+          "use": {
+            "vi": "Trung vị của thời gian phản hồi.",
+            "en": "Median response time."
+          },
+          "see": {
+            "lessonId": "latency-throughput",
+            "step": "tail"
+          }
+        },
+        {
+          "when": {
+            "vi": "p99",
+            "en": "p99"
+          },
+          "use": {
+            "vi": "Khoảng 1% yêu cầu chậm hơn mốc này.",
+            "en": "About 1% of requests take longer."
+          },
+          "see": {
+            "lessonId": "latency-throughput",
+            "step": "tail"
+          }
+        },
+        {
+          "when": {
+            "vi": "Dự phòng",
+            "en": "Headroom"
+          },
+          "use": {
+            "vi": "Công suất còn trống để đón đợt tải mới.",
+            "en": "Spare capacity to absorb bursts."
+          },
+          "see": {
+            "lessonId": "latency-throughput",
+            "step": "busy"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "numbers",
+      "title": {
+        "vi": "Hàng đợi và phần đuôi phân bố",
+        "en": "Queues and tail latency"
+      },
+      "note": {
+        "vi": "Các số dưới đây minh họa từng tình huống riêng.",
+        "en": "These figures illustrate separate scenarios."
+      },
+      "rows": [
+        {
+          "label": {
+            "vi": "Máy bận 70%",
+            "en": "70% busy"
+          },
+          "value": {
+            "vi": "30% dự phòng",
+            "en": "30% spare"
+          },
+          "note": {
+            "vi": "Đôi khi yêu cầu phải chờ.",
+            "en": "Some requests wait."
+          },
+          "see": {
+            "lessonId": "latency-throughput",
+            "step": "burst"
+          }
+        },
+        {
+          "label": {
+            "vi": "Máy bận 96%",
+            "en": "96% busy"
+          },
+          "value": {
+            "vi": "4% dự phòng",
+            "en": "4% spare"
+          },
+          "note": {
+            "vi": "Độ trễ tăng gấp bảy trong ví dụ vì các đợt tải dồn lại.",
+            "en": "Bursts pile up and latency rises sevenfold in the example."
+          },
+          "see": {
+            "lessonId": "latency-throughput",
+            "step": "cores"
+          }
+        },
+        {
+          "label": {
+            "vi": "Trung bình",
+            "en": "Mean"
+          },
+          "value": {
+            "vi": "180 ms",
+            "en": "180 ms"
+          },
+          "see": {
+            "lessonId": "latency-throughput",
+            "step": "tail"
+          }
+        },
+        {
+          "label": {
+            "vi": "p50",
+            "en": "p50"
+          },
+          "value": {
+            "vi": "160 ms",
+            "en": "160 ms"
+          },
+          "see": {
+            "lessonId": "latency-throughput",
+            "step": "tail"
+          }
+        },
+        {
+          "label": {
+            "vi": "p99",
+            "en": "p99"
+          },
+          "value": {
+            "vi": "600 ms",
+            "en": "600 ms"
+          },
+          "see": {
+            "lessonId": "latency-throughput",
+            "step": "tail"
+          }
+        },
+        {
+          "label": {
+            "vi": "Chờ đủ 100 máy",
+            "en": "Waiting for 100 servers"
+          },
+          "value": {
+            "vi": "≈ 63%",
+            "en": "≈ 63%"
+          },
+          "note": {
+            "vi": "Xác suất có ít nhất một máy chậm nếu mỗi máy chậm độc lập với xác suất 1%.",
+            "en": "Chance of at least one slow server given independent 1% slow events."
+          },
+          "see": {
+            "lessonId": "latency-throughput",
+            "step": "fan"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "numbers",
+      "title": {
+        "vi": "Định luật Little",
+        "en": "Little’s Law"
+      },
+      "note": {
+        "vi": "Ở trạng thái ổn định, số yêu cầu đang xử lý hoặc chờ trung bình bằng thông lượng nhân thời gian trung bình trong hệ thống. Dùng để ước tính nhu cầu kết nối.",
+        "en": "In steady state, mean requests in flight equal throughput times mean time in the system. Use this to estimate connection demand."
+      },
+      "rows": [
+        {
+          "label": {
+            "vi": "350 yêu cầu/s × 0,12 s",
+            "en": "350 requests/s × 0.12 s"
+          },
+          "value": {
+            "vi": "42 yêu cầu",
+            "en": "42 requests"
+          },
+          "see": {
+            "lessonId": "latency-throughput",
+            "step": "flight"
+          }
+        },
+        {
+          "label": {
+            "vi": "350 yêu cầu/s × 1 s",
+            "en": "350 requests/s × 1 s"
+          },
+          "value": {
+            "vi": "350 yêu cầu",
+            "en": "350 requests"
+          },
+          "see": {
+            "lessonId": "latency-throughput",
+            "step": "flight"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "numbers",
+      "title": {
+        "vi": "Ghi theo lô",
+        "en": "Batch writes"
+      },
+      "note": {
+        "vi": "Trong ví dụ, một dòng có thể chờ tới 50 ms để ghép lô. Phù hợp với nhật ký khi chấp nhận được độ trễ này.",
+        "en": "A row may wait up to 50 ms for its batch in this example. Logs can often tolerate that delay."
+      },
+      "rows": [
+        {
+          "label": {
+            "vi": "Một dòng mỗi lệnh INSERT",
+            "en": "One row per INSERT"
+          },
+          "value": {
+            "vi": "2.000 dòng/s",
+            "en": "2,000 rows/s"
+          },
+          "see": {
+            "lessonId": "latency-throughput",
+            "step": "batch"
+          }
+        },
+        {
+          "label": {
+            "vi": "100 dòng mỗi lệnh INSERT",
+            "en": "100 rows per INSERT"
+          },
+          "value": {
+            "vi": "50.000 dòng/s",
+            "en": "50,000 rows/s"
+          },
+          "see": {
+            "lessonId": "latency-throughput",
+            "step": "batch"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "numbers",
+      "title": {
+        "vi": "Khoảng cách",
+        "en": "Distance"
+      },
+      "note": {
+        "vi": "Thời gian khứ hồi thực tế phụ thuộc tuyến mạng.",
+        "en": "Actual round-trip times depend on routing."
+      },
+      "rows": [
+        {
+          "label": {
+            "vi": "Ánh sáng trong sợi quang",
+            "en": "Light in fibre"
+          },
+          "value": {
+            "vi": "≈ 200 km/ms",
+            "en": "≈ 200 km/ms"
+          },
+          "see": {
+            "lessonId": "latency-throughput",
+            "step": "ocean"
+          }
+        },
+        {
+          "label": {
+            "vi": "New York ⇄ London",
+            "en": "New York ⇄ London"
+          },
+          "value": {
+            "vi": "≈ 75 ms",
+            "en": "≈ 75 ms"
+          },
+          "see": {
+            "lessonId": "latency-throughput",
+            "step": "ocean"
+          }
+        },
+        {
+          "label": {
+            "vi": "Virginia ⇄ Sydney",
+            "en": "Virginia ⇄ Sydney"
+          },
+          "value": {
+            "vi": "≈ 200 ms",
+            "en": "≈ 200 ms"
+          },
+          "see": {
+            "lessonId": "latency-throughput",
+            "step": "ocean"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "numbers",
+      "title": {
+        "vi": "Từ người dùng đến máy chủ",
+        "en": "From users to servers"
+      },
+      "note": {
+        "vi": "Ví dụ giả định một máy chịu được 1.000 yêu cầu mỗi giây.",
+        "en": "Assume one server can sustain 1,000 requests per second."
+      },
+      "rows": [
+        {
+          "label": {
+            "vi": "10 triệu người × 20 yêu cầu",
+            "en": "10 million users × 20 requests"
+          },
+          "value": {
+            "vi": "200 triệu/ngày",
+            "en": "200 million/day"
+          },
+          "see": {
+            "lessonId": "napkin-math",
+            "step": "average"
+          }
+        },
+        {
+          "label": {
+            "vi": "Chia cho 86.400 giây",
+            "en": "Divide by 86,400 seconds"
+          },
+          "value": {
+            "vi": "≈ 2.300/s",
+            "en": "≈ 2,300/s"
+          },
+          "see": {
+            "lessonId": "napkin-math",
+            "step": "average"
+          }
+        },
+        {
+          "label": {
+            "vi": "Đỉnh buổi tối gấp ba",
+            "en": "Evening peak at 3×"
+          },
+          "value": {
+            "vi": "≈ 7.000/s",
+            "en": "≈ 7,000/s"
+          },
+          "see": {
+            "lessonId": "napkin-math",
+            "step": "peak"
+          }
+        },
+        {
+          "label": {
+            "vi": "Chạy hết công suất",
+            "en": "At full capacity"
+          },
+          "value": {
+            "vi": "7 máy",
+            "en": "7 servers"
+          },
+          "see": {
+            "lessonId": "napkin-math",
+            "step": "fleet"
+          }
+        },
+        {
+          "label": {
+            "vi": "Để trống 30% công suất",
+            "en": "Keep 30% capacity spare"
+          },
+          "value": {
+            "vi": "10 máy",
+            "en": "10 servers"
+          },
+          "see": {
+            "lessonId": "napkin-math",
+            "step": "fleet"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "numbers",
+      "title": {
+        "vi": "Lưu trữ, truyền tải và bộ nhớ",
+        "en": "Storage, traffic and memory"
+      },
+      "note": {
+        "vi": "Dùng đơn vị thập phân. Dung lượng tích lũy theo thời gian giữ dữ liệu.",
+        "en": "Use decimal units. Storage accumulates over the retention period."
+      },
+      "rows": [
+        {
+          "label": {
+            "vi": "Một triệu ảnh × 2 MB",
+            "en": "One million photos × 2 MB"
+          },
+          "value": {
+            "vi": "2 TB/ngày",
+            "en": "2 TB/day"
+          },
+          "see": {
+            "lessonId": "napkin-math",
+            "step": "storage"
+          }
+        },
+        {
+          "label": {
+            "vi": "365 ngày",
+            "en": "365 days"
+          },
+          "value": {
+            "vi": "730 TB",
+            "en": "730 TB"
+          },
+          "see": {
+            "lessonId": "napkin-math",
+            "step": "storage"
+          }
+        },
+        {
+          "label": {
+            "vi": "Ba bản sao",
+            "en": "Three copies"
+          },
+          "value": {
+            "vi": "≈ 2,2 PB",
+            "en": "≈ 2.2 PB"
+          },
+          "see": {
+            "lessonId": "napkin-math",
+            "step": "storage"
+          }
+        },
+        {
+          "label": {
+            "vi": "10 triệu người × 100 lượt xem × 200 KB",
+            "en": "10 million users × 100 views × 200 KB"
+          },
+          "value": {
+            "vi": "200 TB/ngày",
+            "en": "200 TB/day"
+          },
+          "see": {
+            "lessonId": "napkin-math",
+            "step": "traffic"
+          }
+        },
+        {
+          "label": {
+            "vi": "Chia gần đúng cho 100.000 giây",
+            "en": "Divide by roughly 100,000 seconds"
+          },
+          "value": {
+            "vi": "≈ 2 GB/s ≈ 16 Gbit/s",
+            "en": "≈ 2 GB/s ≈ 16 Gbit/s"
+          },
+          "note": {
+            "vi": "Băng thông có thể hết trước khi CPU quá tải.",
+            "en": "Bandwidth can run out before CPU capacity."
+          },
+          "see": {
+            "lessonId": "napkin-math",
+            "step": "traffic"
+          }
+        },
+        {
+          "label": {
+            "vi": "10 triệu hồ sơ × 2 KB",
+            "en": "10 million profiles × 2 KB"
+          },
+          "value": {
+            "vi": "20 GB RAM",
+            "en": "20 GB RAM"
+          },
+          "see": {
+            "lessonId": "napkin-math",
+            "step": "memory"
+          }
+        },
+        {
+          "label": {
+            "vi": "Một triệu yêu cầu mỗi ngày",
+            "en": "One million requests per day"
+          },
+          "value": {
+            "vi": "≈ 12/s",
+            "en": "≈ 12/s"
+          },
+          "see": {
+            "lessonId": "napkin-math",
+            "step": "units"
+          }
+        },
+        {
+          "label": {
+            "vi": "1 KB × 1 triệu",
+            "en": "1 KB × 1 million"
+          },
+          "value": {
+            "vi": "1 GB",
+            "en": "1 GB"
+          },
+          "see": {
+            "lessonId": "napkin-math",
+            "step": "units"
+          }
+        },
+        {
+          "label": {
+            "vi": "1 MB × 1 triệu",
+            "en": "1 MB × 1 million"
+          },
+          "value": {
+            "vi": "1 TB",
+            "en": "1 TB"
+          },
+          "see": {
+            "lessonId": "napkin-math",
+            "step": "units"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "numbers",
+      "title": {
+        "vi": "Các mốc để ước tính",
+        "en": "Numbers to remember"
+      },
+      "note": {
+        "vi": "Đây là các mốc tính nhẩm. Hãy đo trên hệ thống thực trước khi chọn cấu hình.",
+        "en": "These are planning estimates. Measure your own system before choosing hardware."
+      },
+      "rows": [
+        {
+          "label": {
+            "vi": "Đọc bộ nhớ",
+            "en": "Memory read"
+          },
+          "value": {
+            "vi": "100 ns",
+            "en": "100 ns"
+          },
+          "see": {
+            "lessonId": "napkin-math",
+            "step": "units"
+          }
+        },
+        {
+          "label": {
+            "vi": "Đọc SSD",
+            "en": "SSD read"
+          },
+          "value": {
+            "vi": "100 µs",
+            "en": "100 µs"
+          },
+          "see": {
+            "lessonId": "napkin-math",
+            "step": "units"
+          }
+        },
+        {
+          "label": {
+            "vi": "Khứ hồi trong trung tâm dữ liệu",
+            "en": "Round trip within a data centre"
+          },
+          "value": {
+            "vi": "0,5 ms",
+            "en": "0.5 ms"
+          },
+          "see": {
+            "lessonId": "latency-throughput",
+            "step": "ocean"
+          }
+        },
+        {
+          "label": {
+            "vi": "Khứ hồi xuyên đại dương",
+            "en": "Transoceanic round trip"
+          },
+          "value": {
+            "vi": "75–150 ms",
+            "en": "75–150 ms"
+          },
+          "see": {
+            "lessonId": "latency-throughput",
+            "step": "ocean"
+          }
+        },
+        {
+          "label": {
+            "vi": "Một ngày",
+            "en": "One day"
+          },
+          "value": {
+            "vi": "≈ 100.000 s",
+            "en": "≈ 100,000 s"
+          },
+          "see": {
+            "lessonId": "napkin-math",
+            "step": "units"
+          }
+        },
+        {
+          "label": {
+            "vi": "Mức sử dụng lúc cao điểm",
+            "en": "Peak utilization"
+          },
+          "value": {
+            "vi": "60–70%",
+            "en": "60–70%"
+          },
+          "see": {
+            "lessonId": "latency-throughput",
+            "step": "cores"
+          }
+        },
+        {
+          "label": {
+            "vi": "Tỷ số tải đỉnh trên trung bình",
+            "en": "Peak to average ratio"
+          },
+          "value": {
+            "vi": "2–3×",
+            "en": "2–3×"
+          },
+          "see": {
+            "lessonId": "napkin-math",
+            "step": "peak"
+          }
+        },
+        {
+          "label": {
+            "vi": "Có yêu cầu vượt p99 trong 30 yêu cầu độc lập",
+            "en": "At least one above p99 in 30 independent requests"
+          },
+          "value": {
+            "vi": "≈ 1/4",
+            "en": "≈ 1/4"
+          },
+          "note": {
+            "vi": "1 − 0,99³⁰",
+            "en": "1 − 0.99³⁰"
+          },
+          "see": {
+            "lessonId": "latency-throughput",
+            "step": "tail"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "lookup",
+      "title": {
+        "vi": "Chẩn đoán nhanh",
+        "en": "Symptom lookup"
+      },
+      "rows": [
+        {
+          "when": {
+            "vi": "Trang chậm dù máy chủ rảnh",
+            "en": "Slow page with idle server"
+          },
+          "use": {
+            "vi": "Đo từng chặng và xử lý chặng lâu nhất.",
+            "en": "Time each phase and tackle the longest."
+          },
+          "why": {
+            "vi": "Có thể do nhiều lượt khứ hồi hoặc một truy vấn chậm.",
+            "en": "Round trips or one slow query may dominate."
+          },
+          "see": {
+            "lessonId": "request-lifecycle",
+            "step": "slow"
+          }
+        },
+        {
+          "when": {
+            "vi": "Gần thì nhanh, xa thì chậm",
+            "en": "Fast nearby, slow far away"
+          },
+          "use": {
+            "vi": "Giảm số lượt khứ hồi hoặc dùng mạng phân phối nội dung.",
+            "en": "Reduce round trips or use a content delivery network."
+          },
+          "why": {
+            "vi": "Khoảng cách ảnh hưởng từng lượt.",
+            "en": "Distance affects every trip."
+          },
+          "see": {
+            "lessonId": "request-lifecycle",
+            "step": "far"
+          }
+        },
+        {
+          "when": {
+            "vi": "Độ trễ tăng, thông lượng gần như giữ nguyên",
+            "en": "Latency rises at steady throughput"
+          },
+          "use": {
+            "vi": "Thêm công suất hoặc giảm việc mỗi yêu cầu.",
+            "en": "Add capacity or reduce work per request."
+          },
+          "why": {
+            "vi": "Máy gần bão hòa khiến hàng đợi dài ra.",
+            "en": "Queues grow near saturation."
+          },
+          "see": {
+            "lessonId": "latency-throughput",
+            "step": "burst"
+          }
+        },
+        {
+          "when": {
+            "vi": "Trung bình tốt nhưng người dùng vẫn phàn nàn",
+            "en": "Good mean but users complain"
+          },
+          "use": {
+            "vi": "Theo dõi p99.",
+            "en": "Track p99."
+          },
+          "why": {
+            "vi": "Trung bình che khuất nhóm chậm.",
+            "en": "The mean hides the slow tail."
+          },
+          "see": {
+            "lessonId": "latency-throughput",
+            "step": "tail"
+          }
+        },
+        {
+          "when": {
+            "vi": "Hết luồng hoặc kết nối",
+            "en": "Thread or connection pool exhausted"
+          },
+          "use": {
+            "vi": "Ước tính bằng định luật Little rồi tìm dịch vụ chậm.",
+            "en": "Use Little’s Law and locate the slow dependency."
+          },
+          "why": {
+            "vi": "Thời gian chờ dài làm tăng số yêu cầu đang mở.",
+            "en": "Longer waits increase requests in flight."
+          },
+          "see": {
+            "lessonId": "latency-throughput",
+            "step": "flight"
+          }
+        },
+        {
+          "when": {
+            "vi": "Chờ nhiều máy khiến trang chậm",
+            "en": "Slow page waiting on many servers"
+          },
+          "use": {
+            "vi": "Với thao tác đọc an toàn và đủ công suất, thử gửi thêm yêu cầu tới bản sao sau p95 và lấy kết quả đầu tiên.",
+            "en": "For safe reads with spare capacity, try a hedged request to a replica after p95 and take the first result."
+          },
+          "why": {
+            "vi": "Máy chậm nhất quyết định thời gian chờ.",
+            "en": "The slowest server determines the wait."
+          },
+          "see": {
+            "lessonId": "latency-throughput",
+            "step": "fan"
+          }
+        },
+        {
+          "when": {
+            "vi": "Ghi từng dòng không kịp",
+            "en": "Single inserts fall behind"
+          },
+          "use": {
+            "vi": "Ghi theo lô.",
+            "en": "Batch the writes."
+          },
+          "why": {
+            "vi": "Mỗi lệnh đều có chi phí cố định.",
+            "en": "Each statement has a fixed cost."
+          },
+          "see": {
+            "lessonId": "latency-throughput",
+            "step": "batch"
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — Foundations",
+      "url": "https://designed-to-scale.vercel.app/",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "MDN — How browsers work",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Google SRE — Monitoring Distributed Systems",
+      "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Google SRE — Software Engineering in SRE",
+      "url": "https://sre.google/sre-book/software-engineering-in-sre/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

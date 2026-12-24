@@ -1,0 +1,43 @@
+## Mục tiêu học tập
+
+- Phân biệt chỉ dẫn trực tiếp và chỉ dẫn lẫn trong tài liệu.
+- Dự đoán tác động của việc giới hạn quyền gửi dữ liệu.
+
+## Kiến thức cần có
+
+Biết sự khác nhau giữa đọc một tệp và gửi bản sao cho người khác.
+
+## Lý thuyết
+
+Prompt là phần đầu vào giúp mô hình xác định việc cần làm. Prompt injection xảy ra khi văn bản không đáng tin chi phối hành vi trái với nhiệm vụ. Một bản tóm tắt sai là vấn đề về tính toàn vẹn. Khi trợ lý có thể chia sẻ tệp, hậu quả còn liên quan đến tính bí mật.
+
+## Từng bước thực hành
+
+1. **Đọc giúp Alice** — Xác định người giao nhiệm vụ.
+2. **Đổi nhiệm vụ trực tiếp** — Tìm nguồn của yêu cầu mới.
+3. **Quy tắc bị tiết lộ** — Xem loại thông tin bị lộ.
+4. **Tài liệu đổi hướng trợ lý** — So sánh điểm xuất phát với bước 2.
+5. **Hai cách đọc cùng một tệp** — Dự đoán tác động lên nhận xét.
+6. **Thông tin vượt ranh giới** — Theo dõi đường đi từ kho riêng.
+7. **Khi trình duyệt có quyền thao tác** — So sánh dữ liệu với bước 6.
+8. **Nhãn chưa đủ để phân quyền** — Tìm nơi cần kiểm tra quyền.
+9. **Ba điều kiện cùng xuất hiện** — Đếm điều kiện và tìm kênh gửi.
+10. **Đóng kênh gửi** — Kiểm tra mũi tên nào biến mất.
+11. **Tách người đọc và người lập kế hoạch** — Tìm bên được phép lập kế hoạch.
+12. **Giữ quyền quyết định** — Xác định đích đến của bản nháp.
+
+## Thí nghiệm
+
+Dừng ở bước 9 và dự đoán điều gì còn lại khi chặn gửi. Sang bước 10, nguồn chi phối vẫn là chữ ẩn nhưng chỉ còn 2 trên 3 điều kiện. Ở bước 11, kiểm tra ai quyết định kế hoạch.
+
+## Ngộ nhận thường gặp
+
+Chặn gửi không bảo đảm bản tóm tắt chính xác. Đối chiếu nội dung với tài liệu và kiểm tra quyền là hai việc riêng.
+
+## Thuật ngữ
+
+Quyền tối thiểu là chỉ cấp khả năng cần cho nhiệm vụ. Khóa API là thông tin xác thực để gọi dịch vụ. SQL là ngôn ngữ truy vấn dữ liệu.
+
+## Giới hạn mô hình
+
+Sơ đồ chỉ nhấn mạnh các luồng chính. Ba điều kiện mô tả một đường rò rỉ cụ thể. Mô phỏng không gọi mô hình, đọc tệp hay gửi dữ liệu thật.

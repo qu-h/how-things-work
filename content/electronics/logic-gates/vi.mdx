@@ -1,4 +1,4 @@
-## Mục tiêu
+## Mục tiêu học tập
 
 Dự đoán đầu ra Y của sáu cổng logic và dùng một hàng trong bảng chân trị để phân biệt OR với XOR.
 
@@ -6,7 +6,9 @@ Dự đoán đầu ra Y của sáu cổng logic và dùng một hàng trong bả
 
 Chỉ cần biết đọc công tắc ở hai trạng thái. Trong bài này, tắt ứng với 0 và bật ứng với 1. Cặp 10 nghĩa là A bật, B tắt.
 
-## Nguyên lý
+## Lý thuyết
+
+Hãy quy ước 0 V là 0 và +3 V là 1 trong ví dụ này. Đèn LED ở Y sáng khi Y = 1. Hàng được tô trong bảng cho biết tổ hợp đang cấp cho cổng.
 
 Hãy tưởng tượng một đèn báo có hai cảm biến A và B. Khi nào đèn Y nên sáng?
 
@@ -15,7 +17,7 @@ Hãy tưởng tượng một đèn báo có hai cảm biến A và B. Khi nào �
 - NAND đảo kết quả AND. NOR đảo kết quả OR. Nếu cổng gốc cho 1 thì cổng đảo cho 0 và ngược lại.
 - NOT chỉ nhận A và đảo giá trị đó. Vì A chỉ có hai trạng thái, bảng của NOT chỉ có hai hàng.
 
-## Từng bước
+## Từng bước thực hành
 
 1. Chọn AND, tắt cả A và B. Đọc hàng đang chọn và giá trị Y ở bên phải cổng.
 2. Bật A rồi bật B. Y chỉ lên 1 ở lần bật thứ hai.
@@ -24,9 +26,13 @@ Hãy tưởng tượng một đèn báo có hai cảm biến A và B. Khi nào �
 
 ## Thí nghiệm
 
+Chọn XOR và giữ A ở 1. Bật rồi tắt B. Đèn tắt ở 11 và sáng ở 10. Giữ A ở 0 rồi lặp lại. Lúc này Y đi theo B. Một đầu vào có thể quyết định đầu kia có bị đảo hay không.
+
 Đèn cần báo khi hai cảm biến không đồng ý. Hãy dự đoán cổng phù hợp, rồi ghi Y của OR và XOR theo thứ tự 00, 01, 10, 11. Ba hàng đầu trùng nhau. Ở hàng cuối, OR vẫn cho 1 còn XOR cho 0. Vì vậy XOR phát hiện đúng hai trường hợp bất đồng.
 
 ## Ngộ nhận thường gặp
+
+Mức 1 không luôn là 3 V. Mỗi họ linh kiện quy định khoảng điện áp nhận là cao hoặc thấp.
 
 OR vẫn đúng khi cả hai đầu vào đều đúng. NAND cũng không có nghĩa là cả hai đầu vào đều tắt. Chẳng hạn, ở hàng 10, NAND cho 1 nhưng NOR cho 0.
 

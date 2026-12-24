@@ -1,0 +1,46 @@
+## Learning objectives
+
+- Explain how two counters can collide.
+- Compare UUID and Snowflake size and order.
+- Choose a response to clock rollback.
+
+## Prerequisites
+
+Know how a primary key identifies a row and an index speeds up lookup.
+
+## Theory
+
+Sharding divides rows among stores. Local uniqueness is insufficient when links share one namespace. Coordination can happen per number, per range or when assigning worker IDs. A UUID is a 128-bit identifier that can be generated independently.
+
+Allocation order differs from commit order. Two transactions can receive consecutive numbers and finish in reverse.
+
+## Step by step
+
+1. **One counter** — Locate the store holding the new number.
+2. **Two counters** — Predict a lookup of 1004 without the shard name.
+3. **Shared allocator** — Count requests for two orders.
+4. **Reserve ranges** — Identify unused numbers if A stops after 1500.
+5. **UUID version 4** — Check whether the workers still need to communicate.
+6. **Scattered keys** — Predict which page may need reloading.
+7. **Time first** — Compare the width with version 4.
+8. **Pack three fields** — Identify the field separating workers in one millisecond.
+9. **Clock rollback** — Track which worker can still write.
+10. **Information in IDs** — Identify what a prefix reveals.
+11. **Choose by workload** — Compare the bit count with step 7.
+12. **Check before issuing** — Name two reasons to wait for a new tick.
+
+## Experiment
+
+Switch from step 3 to 4. For 1,000 orders on A starting empty, predict the allocator calls. One reservation replaces 1,000 requests, but B can spend larger numbers first.
+
+## Common misconceptions
+
+An unpredictable ID does not grant access. The service must still check permission to view the order.
+
+## Glossary
+
+A collision assigns one ID to two objects. A range reserves consecutive values for one worker. A tick is the smallest time unit the generator distinguishes.
+
+## Model limitations
+
+Final steps retain Snowflake metrics. Scenes show example allocations without measuring collision probability or index speed.

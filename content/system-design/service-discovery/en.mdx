@@ -1,0 +1,46 @@
+## Learning objectives
+
+- Explain how fixed addresses go stale and how to resolve a service name.
+- Distinguish running from ready instances and decide where to route traffic.
+
+## Prerequisites
+
+Know that an IP address identifies a network destination and a service may have several running instances.
+
+## Theory
+
+Service discovery maps a stable business name to current destinations. A registry tracks membership and receives heartbeats. A caller can pick a destination or delegate selection to a load balancer. The Domain Name System (DNS) provides address lookup, though cached answers may be stale. Even a current address can fail if its instance is unready.
+
+## Step by step
+
+1. Trace alternating calls from Orders.
+2. Find the running instance receiving no traffic.
+3. Distinguish a heartbeat from a charge request.
+4. Count instances after replacing the hung machine with C.
+5. Identify the node now choosing on behalf of Orders.
+6. Predict the effect of an unexpired stale DNS answer.
+7. Estimate failures with one unready instance out of three.
+8. Identify when C can begin taking traffic.
+9. Separate lookup failures from payment failures.
+10. Describe the risk of simultaneous retries.
+11. Count intermediary proxies on the route to A.
+12. Identify where external requests are rate limited.
+13. Trace an order to A and predict what must change when A stops.
+
+## Experiment
+
+Compare steps 2 and 7. Of six evenly distributed requests, stale configuration loses three and premature registration loses two. In step 8 all three instances can serve. Would refreshing IP addresses alone solve both problems?
+
+## Common misconceptions
+
+A heartbeat shows recent activity. A database connection may still be missing. An edge API gateway does not automatically update every internal address.
+
+## Glossary
+
+- An instance is a running copy of a service.
+- A proxy forwards requests. A companion proxy is also called a sidecar.
+- Draining stops new traffic while in-flight requests finish.
+
+## Model limitations
+
+Failure rates count business requests only. One third rounds to 33%. Independent scenes omit DNS propagation timing and consensus simulation. The proxy route illustrates branch A only.

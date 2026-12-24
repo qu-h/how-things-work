@@ -1,0 +1,49 @@
+## Learning objectives
+
+- Explain why the wallet selects two inputs.
+- Calculate fees and change as the fee rate varies.
+- Distinguish a pending transaction from a confirmed one.
+
+## Prerequisites
+
+Know decimal arithmetic and how digital signatures demonstrate spending authority.
+
+## Theory
+
+Try paying 0.6 BTC from coins worth 0.3 and 0.5 BTC. Each input references a particular unspent transaction output (UTXO). Confirmation consumes the old outputs in full and creates new ones for later use.
+
+Total input equals Bob’s payment plus change plus the fee. One BTC equals 100 million satoshis (sat). Fees per virtual byte let us compare transactions of different sizes.
+
+## Step by step
+
+1. **Two coins in the wallet.** Alice’s wallet adds two unspent transaction outputs (UTXOs) from earlier payments. The wallet computes the 0.8 BTC total.
+2. **Select inputs.** Bob needs 0.6 BTC. Even the larger coin is only 0.5 BTC, so Alice must consume both outputs in full.
+3. **Separate the change.** Read the two new outputs. Bob gets 0.6 BTC and Alice reserves 0.19998 BTC for an address she controls.
+4. **Find the difference.** Subtract 0.6 and 0.19998 from 0.8. The remaining 0.00002 BTC is 2,000 sat. A miner can claim this fee when including the transaction.
+5. **Price the block space.** Assume a size of 200 virtual bytes (vB). Dividing 2,000 sat by 200 gives 10 sat/vB. Sending more BTC need not increase size.
+6. **Spending conditions.** Bob’s output sets conditions for a future spend. In this example a node will check for a matching public key and a valid signature.
+7. **Broadcast.** The wallet sends the signed transaction. Each node checks it before local storage and relay. Bob sees the payment before any block includes it.
+8. **When demand rises.** Compare 10 with the 50 sat/vB offered by competing transactions. Alice may wait if miners favor higher rates.
+9. **Raise the fee by replacement.** Keep 200 vB and Bob’s amount fixed. At 60 sat/vB change falls to 0.19988 BTC. In this branch a node accepts the replacement and a miner includes it.
+10. **Return to the original.** Consider another branch before the fee bump. Bob sees the original in a mempool. A conflicting transaction could still confirm instead.
+11. **Count confirmations.** Here the original enters a block followed by five more blocks. Bob counts six confirmations. Reversal risk generally falls with depth.
+
+## Experiment
+
+Pause at step 8. Predict change if the rate rises from 10 to 60 sat/vB. The increase of 50 times 200 costs 10,000 sat or 0.0001 BTC. Check step 9, then compare the outcomes at steps 10 and 11.
+
+## Common misconceptions
+
+Seeing a wallet notification cannot establish settlement. A fee bump also cannot guarantee inclusion in the next block.
+
+## Glossary
+
+- UTXO means unspent transaction output.
+
+- A mempool is one node’s set of unconfirmed transactions.
+
+- RBF means replacement by fee, subject to node policy.
+
+## Model limitations
+
+The diagram collapses nodes into one queue and assumes a fixed size. Paths associate inputs with the transaction without assigning individual coins to recipients. Six confirmations is an example.

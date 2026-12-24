@@ -172,6 +172,47 @@
         "vi": "OR chỉ cho 0 ở hàng 00. NOR đảo OR ở từng hàng.",
         "en": "OR gives 0 only in row 00. NOR inverts OR in every row."
       }
+    },
+    {
+      "id": "predict-trial",
+      "type": "single-choice",
+      "objectiveIds": [
+        "predict"
+      ],
+      "prompt": {
+        "vi": "Với XOR và A = 1, đèn thay đổi thế nào khi B chuyển từ 0 sang 1?",
+        "en": "With XOR and A = 1, what happens as B goes from 0 to 1?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "Tắt rồi sáng",
+            "en": "Off to on"
+          }
+        },
+        {
+          "id": "match",
+          "label": {
+            "vi": "Sáng rồi tắt",
+            "en": "On to off"
+          }
+        },
+        {
+          "id": "last",
+          "label": {
+            "vi": "Luôn sáng",
+            "en": "Always on"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "match"
+      ],
+      "explanation": {
+        "vi": "Ở 10 hai bit khác nhau. Ở 11 chúng giống nhau nên Y về 0.",
+        "en": "The bits differ at 10 and match at 11, so Y falls to 0."
+      }
     }
   ]
 }

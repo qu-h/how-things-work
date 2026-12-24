@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "cap-flash",
+  "slug": "cap-flash",
+  "courseId": "electronics",
+  "moduleId": "capacitors",
+  "order": 3,
+  "title": {
+    "vi": "Vì sao đèn chỉ lóe lên khi nạp tụ?",
+    "en": "Why does the LED flash during charging?"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 7,
+  "prerequisites": [],
+  "renderer": "2d",
+  "simulationId": "cap-flash",
+  "parameters": [
+    {
+      "id": "size",
+      "label": {
+        "vi": "Điện dung",
+        "en": "Capacitance"
+      },
+      "default": "large",
+      "type": "select",
+      "options": [
+        {
+          "value": "small",
+          "label": {
+            "vi": "2 200 µF",
+            "en": "2 200 µF"
+          }
+        },
+        {
+          "value": "large",
+          "label": {
+            "vi": "4 700 µF",
+            "en": "4 700 µF"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    "flash",
+    "fade",
+    "repeat"
+  ],
+  "learningObjectives": [
+    {
+      "id": "flash",
+      "text": {
+        "vi": "Liên hệ ánh sáng với dòng nạp.",
+        "en": "Connect light output to charging current."
+      }
+    },
+    {
+      "id": "fade",
+      "text": {
+        "vi": "Giải thích vì sao đèn mờ dần khi nguồn vẫn bật.",
+        "en": "Explain why the LED fades with power still on."
+      }
+    },
+    {
+      "id": "repeat",
+      "text": {
+        "vi": "Dự đoán cách tạo lại chớp sáng.",
+        "en": "Predict how to produce another flash."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Electronics 101 — Only while charging",
+      "url": "https://electronics-101-six.vercel.app/cap-flash",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "OpenStax College Physics 21.6 — DC Circuits Containing Resistors and Capacitors",
+      "url": "https://pressbooks.bccampus.ca/collegephysics/chapter/dc-circuits-containing-resistors-and-capacitors/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

@@ -1,0 +1,46 @@
+## Mục tiêu học tập
+
+- Dự đoán đường chuyển tiếp và phân biệt chiếm tuyến, rò rỉ tuyến với rút tuyến.
+- Phân biệt phạm vi bảo vệ của RPKI và TLS.
+
+## Kiến thức cần có
+
+Biết địa chỉ IPv4 có 32 bit và DNS giúp tra địa chỉ từ tên miền.
+
+## Lý thuyết
+
+BGP là giao thức trao đổi thông tin định tuyến giữa các mạng. Mỗi mạng áp dụng chính sách để chọn tuyến cho từng tiền tố. Khi chuyển gói, bộ định tuyến dùng tiền tố khớp dài nhất trong bảng chuyển tiếp. Một /22 chứa bốn khối /24 nên hai người cùng truy cập một dịch vụ có thể gặp kết quả khác nhau.
+
+## Từng bước thực hành
+
+1. Lần theo gói tin và tìm mạng quyết định chặng kế tiếp.
+2. So chiều mũi tên với bước trước. Bên nào phát thông báo?
+3. Dự đoán đường đi của địa chỉ trong /22 nhưng ngoài /24.
+4. Xác định nơi gói tin dừng dù nhà mạng vẫn có tuyến.
+5. Tìm truy vấn bị chuyển hướng trước khi trình duyệt tải trang.
+6. Theo chiều thông báo và chỉ ra mạng trung gian quá tải.
+7. So điểm dừng này với nơi loại gói ở bước 4.
+8. Tìm hai điều kiện cần so với thông báo ngoài dải quyền.
+9. Dự đoán tuyến còn lại khi /24 không hợp lệ bị loại.
+10. Tìm phần của đường đi mà ROA không xác nhận.
+11. Giải thích vì sao phải dừng khi thấy cảnh báo chứng chỉ.
+12. Nêu bên chịu trách nhiệm cho từng lần kiểm tra.
+
+## Thí nghiệm
+
+Giữ một địa chỉ thuộc /24 trong đầu. So bước 3 với bước 9 rồi quay lại bước 8. Chỉ công bố ROA chưa thay đổi quyết định của nhà mạng. Khi lọc bỏ /24 sai và còn /22, gói tin lại đi theo /22.
+
+## Ngộ nhận thường gặp
+
+Tuyến có nguồn hợp lệ vẫn có thể bị xuất sai phạm vi. TLS có thể chặn kết nối tới máy giả nhưng không khôi phục tuyến bị mất.
+
+## Thuật ngữ
+
+- Tiền tố là phần đầu chung của các địa chỉ.
+- ROA là bản ghi cho phép AS khởi tạo tuyến.
+- RPKI là hạ tầng chứng thực tài nguyên Internet.
+- TLS bảo vệ kết nối và xác thực máy chủ trong ví dụ này.
+
+## Giới hạn mô hình
+
+Mỗi cảnh chỉ theo một nhánh. Nút mạng khác thay vai theo sự cố. Sơ đồ bỏ qua thời gian hội tụ và các chính sách chọn tuyến chi tiết.

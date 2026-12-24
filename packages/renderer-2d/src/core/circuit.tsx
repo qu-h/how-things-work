@@ -50,13 +50,13 @@ export function Wire({
   );
 }
 
-interface SymbolProps extends Omit<ComponentPropsWithoutRef<'g'>, 'children'> {
+export interface SymbolProps extends Omit<ComponentPropsWithoutRef<'g'>, 'children'> {
   readonly x?: number;
   readonly y?: number;
   readonly rotation?: number;
 }
 
-function Symbol({
+export function Symbol({
   x = 0,
   y = 0,
   rotation = 0,
@@ -117,10 +117,11 @@ export function Lamp({ lit = false, ...props }: SymbolProps & { readonly lit?: b
   );
 }
 
-export function Capacitor(props: SymbolProps) {
+export function Capacitor({ polarised = false, ...props }: SymbolProps & { polarised?: boolean }) {
   return (
     <Symbol {...props}>
       <path d="M-24 0H-4 M-4 -10V10 M4 -10V10 M4 0H24" />
+      {polarised && <path d="M-17 -9h8 M-13 -13v8" />}
     </Symbol>
   );
 }

@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "dns-spoofing",
+  "questions": [
+    {
+      "id": "reuse",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Ai có thể nhận lại bản ghi sai còn hạn?",
+        "en": "Who can receive the still-cached false answer?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Chỉ người hỏi đầu tiên",
+            "en": "Only the first user"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Người khác dùng cùng bộ phân giải",
+            "en": "Another user of the same resolver"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Chỉ quản trị viên",
+            "en": "Only administrators"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Bộ phân giải có thể dùng chung bản lưu cho nhiều máy khách.",
+        "en": "The resolver can reuse one cached entry for multiple clients."
+      }
+    },
+    {
+      "id": "privacy",
+      "type": "single-choice",
+      "objectiveIds": [
+        "defense"
+      ],
+      "prompt": {
+        "vi": "Bước 8 che tên miền trước ai?",
+        "en": "Who loses sight of the name at step 8?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Người quan sát mạng cục bộ",
+            "en": "A local network observer"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Bộ phân giải",
+            "en": "The resolver"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Trình duyệt",
+            "en": "The browser"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "DoH mã hóa chặng từ trình duyệt đến bộ phân giải.",
+        "en": "DoH encrypts the browser-to-resolver hop."
+      }
+    },
+    {
+      "id": "certificate",
+      "type": "single-choice",
+      "objectiveIds": [
+        "defense"
+      ],
+      "prompt": {
+        "vi": "Khi máy đích thiếu chứng chỉ hợp lệ, trình duyệt ở bước 6 làm gì?",
+        "en": "What happens at step 6 when the destination lacks a valid certificate?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Sửa DNS",
+            "en": "Repairs DNS"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Chuyển sang HTTP",
+            "en": "Switches to HTTP"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Dừng kết nối",
+            "en": "Stops the connection"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "TLS kiểm tra danh tính theo tên đã yêu cầu dù địa chỉ bị sai.",
+        "en": "TLS checks identity against the requested name even when DNS is wrong."
+      }
+    }
+  ]
+}

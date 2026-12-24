@@ -1,0 +1,146 @@
+{
+  "lessonId": "cap-smooth",
+  "courseId": "electronics",
+  "moduleId": "capacitors",
+  "order": 5,
+  "kind": "lesson",
+  "action": "new",
+  "family": "circuit",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "electronics-101-six.vercel.app",
+      "sourceId": "cap-smooth",
+      "url": "https://electronics-101-six.vercel.app/cap-smooth"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://electronics-101-six.vercel.app/cap-smooth",
+      "sourceUrl": "https://electronics-101-six.vercel.app/",
+      "routeRevalidated": true,
+      "sourceFile": "original/assets/index-D5regKeS.js",
+      "data": {
+        "id": "cap-smooth",
+        "title": "Smoothing",
+        "cardTitle": "6. Smoothing<br />AC to DC",
+        "thumb": "smooth",
+        "heading": "Smoothing: from AC to steady DC",
+        "lede": "A diode lets an AC supply through one way only: what comes out is DC, but in bumps — on for half of each cycle, off for the other half. A capacitor across the output fills up at the top of each bump and keeps the current going in between. A bigger one sags less between bumps: the ripple gets smaller, and the LED shines steadily.",
+        "features": [
+          [
+            "wave",
+            "The chart: bumps, and how much the capacitor fills in"
+          ],
+          [
+            "cap",
+            "Click the capacitor to change its size"
+          ],
+          [
+            "diode",
+            "The diode lets only one way through"
+          ]
+        ],
+        "params": [
+          {
+            "key": "smooth",
+            "part": "circuit",
+            "also": [
+              "c1"
+            ],
+            "label": "Smoothing capacitor",
+            "type": "choice",
+            "value": 470,
+            "options": [
+              {
+                "value": 0,
+                "label": "None",
+                "note": "Only the bumps: the LED is dark for more than half of each cycle."
+              },
+              {
+                "value": 100,
+                "label": "100 µF",
+                "note": "It sags well over a volt between bumps."
+              },
+              {
+                "value": 470,
+                "label": "470 µF",
+                "note": "A ripple of about a third of a volt."
+              },
+              {
+                "value": 2200,
+                "label": "2200 µF",
+                "note": "Hardly any ripple: nearly steady DC."
+              }
+            ]
+          },
+          {
+            "key": "speed",
+            "part": "circuit",
+            "label": "Speed",
+            "type": "choice",
+            "value": "slow",
+            "options": [
+              {
+                "value": "slow",
+                "label": "25 × slower",
+                "note": "Two cycles a second, slow enough to watch the LED."
+              },
+              {
+                "value": "real",
+                "label": "Real speed",
+                "note": "50 cycles a second: too fast for your eye, which sees the average."
+              }
+            ]
+          }
+        ],
+        "live": true,
+        "chart": true,
+        "callouts": [
+          {
+            "anchor": "part:battery",
+            "icon": "wave",
+            "title": "AC Adapter",
+            "body": "6 V peaks, 50 times<br />a second. Click to switch on.",
+            "x": -505,
+            "y": -372,
+            "w": 260,
+            "side": "bottom",
+            "at": 90,
+            "leg": 40,
+            "ring": true
+          },
+          {
+            "anchor": "part:d1",
+            "icon": "diode",
+            "title": "Diode",
+            "body": "Lets the current<br />through one way.",
+            "x": -160,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 150,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:c1",
+            "icon": "cap",
+            "title": "Capacitor",
+            "body": "Fills at each peak,<br />feeds the LED between.",
+            "x": 210,
+            "y": -372,
+            "w": 260,
+            "side": "bottom",
+            "at": 50,
+            "leg": 30,
+            "ring": true
+          }
+        ]
+      },
+      "omittedExpressions": 7
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+## Learning objectives
+
+Predict the last PWM value and ramp duration from the limit and increment.
+
+## Prerequisites
+
+Review counting loops and current-limiting resistors.
+
+## Theory
+
+Pulse width modulation (PWM) changes the on fraction of each cycle. D6 drives the TIP120 transistor base through a 1 kΩ resistor. Motor current passes through the transistor. A diode across the motor, cathode toward 5 V, provides a current path at switch-off.
+
+## Step by step
+
+1. Trace the two paths from D6 to the base and from the motor to the collector.
+2. Set the limit to 50 and increment to 25, then reset. Advance twice to see 50.
+3. Advance once more to see the hold. After holding for 1500 ms the sketch writes zero and waits another 1500 ms.
+
+## Experiment
+
+Keep the increment at 25 and raise the limit to 255. Predict the value at 450 ms. The loop stops before 275, leaving 250. There are eleven 40 ms waits including the one after the initial zero.
+
+## Common misconceptions
+
+Writing zero cuts drive. Inertia can keep the shaft moving. Never power a motor directly from D6.
+
+## Glossary
+
+Duty cycle is the on fraction, equal to the PWM value divided by 255. Collector and emitter carry the load current.
+
+## Model limitations
+
+The functional diagram models drive only. Samples taken every 50 ms can skip intermediate levels. The meter cannot predict shaft speed, starting current or USB supply capacity.

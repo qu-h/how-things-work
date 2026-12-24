@@ -1,0 +1,545 @@
+{
+  "lessonId": "sql-nosql",
+  "courseId": "system-design",
+  "moduleId": "data-storage",
+  "order": 1,
+  "kind": "lesson",
+  "action": "new",
+  "family": "scene",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "designed-to-scale.vercel.app",
+      "sourceId": "sql-nosql",
+      "url": "https://designed-to-scale.vercel.app/#/sql-nosql/1"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://designed-to-scale.vercel.app/#/sql-nosql/1",
+      "sourceUrl": "https://designed-to-scale.vercel.app/",
+      "routeRevalidated": false,
+      "sourceFile": "original/assets/index-CYJ8TvT2.js",
+      "data": {
+        "id": "sql-nosql",
+        "title": "SQL vs NoSQL",
+        "summary": "Tables, documents or plain keys — what each kind of database is good at, and what it gives up.",
+        "minutes": 11,
+        "level": "beginner",
+        "metrics": [
+          "joins",
+          "tx",
+          "schema",
+          "scaleOut"
+        ],
+        "legend": [
+          "req",
+          "res",
+          "write"
+        ],
+        "goals": [
+          {
+            "text": "Tables, joins and transactions",
+            "step": 1
+          },
+          {
+            "text": "Where relational databases strain",
+            "step": 2
+          },
+          {
+            "text": "Document and key-value stores",
+            "step": 4
+          },
+          {
+            "text": "Choosing per kind of data",
+            "step": 6
+          },
+          {
+            "text": "Search engines and other specialists",
+            "step": 7
+          }
+        ],
+        "steps": [
+          {
+            "short": "Tables",
+            "chapter": "setup",
+            "title": "Data in tables",
+            "body": [
+              "Most apps start with a <span class=\"term\">relational</span> (SQL) database such as PostgreSQL or MySQL. Data lives in tables with a fixed set of columns — a <span class=\"term\">schema</span>.",
+              "Tables point at each other with keys, and a <b>join</b> combines them in one query: “every order with its customer’s name”."
+            ],
+            "callout": {
+              "kind": "insight",
+              "text": "SQL databases have decades of tooling behind them. When unsure, they’re a very safe default."
+            },
+            "metrics": {
+              "joins": "yes",
+              "tx": "yes",
+              "schema": "fixed",
+              "scaleOut": "hard"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Transactions",
+            "chapter": "technique",
+            "title": "All or nothing: transactions",
+            "body": [
+              "Moving $50 from Ana to Ben is two updates. If the server crashes between them, money disappears.",
+              "A <span class=\"term\">transaction</span> groups them: both happen, or neither does. Relational databases guarantee this (the <b>ACID</b> properties), which is why they hold payments, orders and inventory."
+            ],
+            "callout": {
+              "kind": "tip",
+              "text": "ACID: Atomic (all or nothing), Consistent (rules hold), Isolated (no half-done views), Durable (committed means saved)."
+            },
+            "changes": [
+              "+ Two writes, one transaction"
+            ],
+            "metrics": {
+              "joins": "yes",
+              "tx": "yes",
+              "schema": "fixed",
+              "scaleOut": "hard"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                {
+                  "route": [
+                    "as"
+                  ],
+                  "kind": "write",
+                  "rate": 1.2
+                }
+              ]
+            }
+          },
+          {
+            "short": "Growing pains",
+            "chapter": "problem",
+            "title": "Growing pains",
+            "body": [
+              "Your product catalog lands in the same database. Shoes have sizes, laptops have CPUs, books have authors — so the products table sprouts hundreds of mostly-empty columns, and every new product type means another migration on a 400-million-row table. Some of those rewrite or lock the whole table for hours.",
+              "Meanwhile all writes still go through one database server."
+            ],
+            "callout": {
+              "kind": "warn",
+              "text": "Rigid schemas and a single write server are the two classic pain points of relational databases at scale."
+            },
+            "changes": [
+              "+ Product catalog in the SQL database",
+              "~ Products table: 300 columns, mostly empty"
+            ],
+            "metrics": {
+              "joins": "yes",
+              "tx": "yes",
+              "schema": "fixed",
+              "scaleOut": "hard"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Documents",
+            "chapter": "solution",
+            "title": "Documents: each record its own shape",
+            "body": [
+              "A <span class=\"term\">document store</span> (such as MongoDB) keeps each record as a self-contained document. A shoe and a laptop can have completely different fields, with no migration to run — though your code must now cope with every shape it has ever written.",
+              "Everything about one product lives together, so reading it is a single fetch, and documents spread naturally across many servers."
+            ],
+            "callout": {
+              "kind": "tip",
+              "text": "Documents shine when you read and write whole objects at once — catalogs, profiles, content."
+            },
+            "changes": [
+              "+ Document store for the catalog",
+              "~ SQL database back to orders & users"
+            ],
+            "metrics": {
+              "joins": "limited",
+              "tx": "per doc",
+              "schema": "flexible",
+              "scaleOut": "easy"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "routes": [
+                    {
+                      "path": [
+                        "ua",
+                        "as"
+                      ]
+                    },
+                    {
+                      "path": [
+                        "ua",
+                        "ad"
+                      ]
+                    }
+                  ],
+                  "rate": 3,
+                  "bounce": true
+                }
+              ]
+            }
+          },
+          {
+            "short": "Key–value",
+            "chapter": "technique",
+            "title": "Key–value: just look it up",
+            "body": [
+              "The simplest store of all: a <span class=\"term\">key–value</span> store (Redis, DynamoDB) maps a key to a value. No queries, no joins — get and set by key, in about a millisecond.",
+              "Because each key stands alone, the data splits across many nodes almost for free."
+            ],
+            "callout": {
+              "kind": "tip",
+              "text": "Perfect for sessions, carts, feature flags and counters — anything you always fetch by one id."
+            },
+            "changes": [
+              "+ Key–value cluster for sessions"
+            ],
+            "metrics": {
+              "joins": "no",
+              "tx": "limited",
+              "schema": "none",
+              "scaleOut": "easy"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "routes": [
+                    {
+                      "path": [
+                        "ua",
+                        "ak"
+                      ],
+                      "weight": 2
+                    },
+                    {
+                      "path": [
+                        "ua",
+                        "as"
+                      ]
+                    },
+                    {
+                      "path": [
+                        "ua",
+                        "ad"
+                      ]
+                    }
+                  ],
+                  "pick": "weights",
+                  "rate": 3.4,
+                  "bounce": true
+                }
+              ]
+            }
+          },
+          {
+            "short": "Trade-offs",
+            "chapter": "tradeoff",
+            "title": "What NoSQL gives up",
+            "body": [
+              "NoSQL stores scale out easily largely <em>because</em> they give things up: joins across records, multi-record transactions, and often strict consistency.",
+              "<table class=\"compare\">\n          <thead><tr><th></th><th>SQL</th><th>NoSQL</th></tr></thead>\n          <tbody>\n            <tr><td>Data shape</td><td>Fixed tables</td><td>Flexible</td></tr>\n            <tr><td>Joins</td><td>Yes</td><td>In your code</td></tr>\n            <tr><td>Transactions</td><td>Across rows</td><td>Usually one record</td></tr>\n            <tr><td>Scaling writes</td><td>Hard</td><td>Built in</td></tr>\n          </tbody>\n        </table>",
+              "These are defaults, not laws, and the lines keep blurring: PostgreSQL stores JSON documents, MongoDB and DynamoDB offer multi-record transactions, and distributed SQL databases (Spanner, CockroachDB) scale writes out while keeping joins and transactions — paying for it in latency and complexity."
+            ],
+            "callout": {
+              "kind": "warn",
+              "text": "Picking NoSQL “for scale” you don’t have yet often means rebuilding joins and transactions by hand."
+            },
+            "metrics": {
+              "joins": "limited",
+              "tx": "limited",
+              "schema": "flexible",
+              "scaleOut": "easy"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "routes": [
+                    {
+                      "path": [
+                        "ua",
+                        "ak"
+                      ],
+                      "weight": 2
+                    },
+                    {
+                      "path": [
+                        "ua",
+                        "as"
+                      ]
+                    },
+                    {
+                      "path": [
+                        "ua",
+                        "ad"
+                      ]
+                    }
+                  ],
+                  "pick": "weights",
+                  "rate": 3.4,
+                  "bounce": true
+                }
+              ]
+            }
+          },
+          {
+            "short": "Use both",
+            "chapter": "solution",
+            "title": "Use each where it fits",
+            "body": [
+              "Real systems mix them — <span class=\"term\">polyglot persistence</span>. Money and orders stay relational for transactions; the catalog lives in documents; sessions go to a key–value store.",
+              "Start with one database, and add another only when a kind of data clearly wants it."
+            ],
+            "callout": {
+              "kind": "insight",
+              "text": "The question isn’t “SQL or NoSQL?” but “what does this data need: relations, flexibility, or raw lookup speed?”"
+            },
+            "changes": [
+              "~ Orders & payments → SQL",
+              "~ Catalog → documents",
+              "~ Sessions → key–value"
+            ],
+            "metrics": {
+              "joins": "yes",
+              "tx": "yes",
+              "schema": "flexible",
+              "scaleOut": "easy"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "routes": [
+                    {
+                      "path": [
+                        "ua",
+                        "ak"
+                      ],
+                      "weight": 2
+                    },
+                    {
+                      "path": [
+                        "ua",
+                        "as"
+                      ]
+                    },
+                    {
+                      "path": [
+                        "ua",
+                        "ad"
+                      ]
+                    }
+                  ],
+                  "pick": "weights",
+                  "rate": 3.4,
+                  "bounce": true
+                }
+              ]
+            }
+          },
+          {
+            "short": "Search",
+            "chapter": "problem",
+            "title": "Case: “red running shoes”",
+            "body": [
+              "Shoppers type free text into a search box. In SQL that becomes <code>WHERE name LIKE '%red%'</code> on millions of rows — slow, and it can’t rank results, handle typos or match “shoe” to “shoes”.",
+              "A <span class=\"term\">search engine</span> (Elasticsearch, OpenSearch) builds an inverted index: for every word, the list of documents containing it. It’s fed from the main database by a stream of changes."
+            ],
+            "callout": {
+              "kind": "tip",
+              "text": "The search index is a copy, not the source of truth — it can always be rebuilt from the main database."
+            },
+            "changes": [
+              "+ Search engine for the catalog",
+              "+ Change stream: SQL → search index"
+            ],
+            "metrics": {
+              "joins": "yes",
+              "tx": "yes",
+              "schema": "flexible",
+              "scaleOut": "easy"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "routes": [
+                    {
+                      "path": [
+                        "ua",
+                        "sx"
+                      ],
+                      "weight": 2
+                    },
+                    {
+                      "path": [
+                        "ua",
+                        "as"
+                      ]
+                    },
+                    {
+                      "path": [
+                        "ua",
+                        "ak"
+                      ]
+                    }
+                  ],
+                  "pick": "weights",
+                  "rate": 3.4,
+                  "bounce": true
+                },
+                {
+                  "route": [
+                    "cs"
+                  ],
+                  "kind": "write",
+                  "rate": 0.6
+                }
+              ]
+            }
+          },
+          {
+            "short": "Specialists",
+            "chapter": "insight",
+            "title": "More specialised stores",
+            "body": [
+              "Search is one example of a store built for one access pattern. There are others, each much better than a general database at its job — and worse at everything else.",
+              "Reach for them when a workload clearly doesn’t fit, not by default: every extra store is more to run, secure, back up and keep in sync."
+            ],
+            "callout": {
+              "kind": "insight",
+              "text": "Most systems run fine on one relational database for years. Add specialists one at a time, for a measured need."
+            },
+            "metrics": {
+              "joins": "yes",
+              "tx": "yes",
+              "schema": "flexible",
+              "scaleOut": "easy"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "routes": [
+                    {
+                      "path": [
+                        "ua",
+                        "sx"
+                      ]
+                    },
+                    {
+                      "path": [
+                        "ua",
+                        "as"
+                      ]
+                    },
+                    {
+                      "path": [
+                        "ua",
+                        "ad"
+                      ]
+                    },
+                    {
+                      "path": [
+                        "ua",
+                        "ak"
+                      ]
+                    }
+                  ],
+                  "rate": 3.4,
+                  "bounce": true
+                },
+                {
+                  "route": [
+                    "cs"
+                  ],
+                  "kind": "write",
+                  "rate": 0.6
+                }
+              ]
+            }
+          },
+          {
+            "short": "Recap",
+            "chapter": "recap",
+            "title": "Recap",
+            "body": [
+              "<ul class=\"takeaways\">\n          <li><b>SQL</b>: tables, joins and transactions — a safe default.</li>\n          <li><b>Documents</b>: flexible, self-contained records that scale out.</li>\n          <li><b>Key–value</b>: fastest and simplest, lookup by id only.</li>\n          <li>Choose per kind of data; many systems use <b>several</b>.</li>\n          <li>Specialists like <b>search</b> are copies fed from the source of truth.</li>\n        </ul>"
+            ],
+            "callout": {
+              "kind": "next",
+              "text": "Next up: <b>Indexes</b> — why the same query can take 2 seconds or 2 milliseconds."
+            },
+            "metrics": {
+              "joins": "yes",
+              "tx": "yes",
+              "schema": "flexible",
+              "scaleOut": "easy"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "routes": [
+                    {
+                      "path": [
+                        "ua",
+                        "ak"
+                      ],
+                      "weight": 2
+                    },
+                    {
+                      "path": [
+                        "ua",
+                        "as"
+                      ]
+                    },
+                    {
+                      "path": [
+                        "ua",
+                        "ad"
+                      ]
+                    }
+                  ],
+                  "pick": "weights",
+                  "rate": 3.4,
+                  "bounce": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "omittedExpressions": 90
+    }
+  ]
+}

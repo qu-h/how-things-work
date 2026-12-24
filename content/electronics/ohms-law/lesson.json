@@ -4,9 +4,12 @@
   "id": "ohms-law",
   "slug": "ohms-law",
   "courseId": "electronics",
-  "moduleId": "fundamentals",
-  "order": 1,
-  "title": { "vi": "Định luật Ohm", "en": "Ohm's Law" },
+  "moduleId": "basics",
+  "order": 3,
+  "title": {
+    "vi": "Định luật Ohm",
+    "en": "Ohm's Law"
+  },
   "difficulty": "beginner",
   "estimatedMinutes": 10,
   "prerequisites": [],
@@ -14,29 +17,61 @@
   "simulationId": "ohms-law",
   "parameters": [
     {
-      "id": "voltage", "type": "slider", "unit": "V",
-      "label": { "vi": "Điện áp nguồn", "en": "Source voltage" },
-      "min": 0, "max": 24, "step": 1, "default": 5
+      "id": "voltage",
+      "type": "slider",
+      "unit": "V",
+      "label": {
+        "vi": "Điện áp nguồn",
+        "en": "Source voltage"
+      },
+      "min": 0,
+      "max": 24,
+      "step": 1,
+      "default": 5
     },
     {
-      "id": "resistance", "type": "slider", "unit": "Ω",
-      "label": { "vi": "Điện trở", "en": "Resistance" },
-      "min": 10, "max": 1000, "step": 10, "default": 100
+      "id": "resistance",
+      "type": "slider",
+      "unit": "Ω",
+      "label": {
+        "vi": "Điện trở",
+        "en": "Resistance"
+      },
+      "min": 10,
+      "max": 1000,
+      "step": 10,
+      "default": 100
     },
     {
-      "id": "closed", "type": "toggle", "default": true,
-      "label": { "vi": "Đóng công tắc", "en": "Close switch" }
+      "id": "closed",
+      "type": "toggle",
+      "default": true,
+      "label": {
+        "vi": "Đóng công tắc",
+        "en": "Close switch"
+      }
     }
   ],
-  "steps": ["intro", "voltage", "resistance", "experiment"],
+  "steps": [
+    "intro",
+    "voltage",
+    "resistance",
+    "experiment"
+  ],
   "learningObjectives": [
     {
       "id": "calculate",
-      "text": { "vi": "Tính dòng điện và công suất trong mạch kín.", "en": "Calculate current and power in a closed circuit." }
+      "text": {
+        "vi": "Tính dòng điện và công suất trong mạch kín.",
+        "en": "Calculate current and power in a closed circuit."
+      }
     },
     {
       "id": "predict",
-      "text": { "vi": "Dự đoán tác động của điện áp, điện trở và công tắc lên dòng điện.", "en": "Predict how voltage, resistance and switch position affect current." }
+      "text": {
+        "vi": "Dự đoán tác động của điện áp, điện trở và công tắc lên dòng điện.",
+        "en": "Predict how voltage, resistance and switch position affect current."
+      }
     }
   ],
   "sources": [
@@ -49,6 +84,12 @@
       "title": "College Physics 20.4 — Electric Power and Energy",
       "url": "https://pressbooks.online.ucf.edu/phy2053bc/chapter/electric-power-and-energy/",
       "accessed": "2026-12-24"
+    },
+    {
+      "title": "Electronics 101 — Volts, amps & ohms",
+      "url": "https://electronics-101-six.vercel.app/ohms-law",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
     }
   ],
   "reviewStatus": "draft"

@@ -1,0 +1,15 @@
+## Scenario
+
+Eve signs in with her Globex account. Invoice 1042 belongs to Globex and 1043 to Acme. Changing the number in the address returns Acme’s invoice because the API only checks login.
+
+## Your task
+
+Assume Eve already knows the invoice ID from a shared link. Pick a safeguard and check whether the API returns Acme data. Try again and compare with Alice at Acme reading her own company’s invoice.
+
+## Takeaway
+
+Authentication identifies the caller. Authorization decides which invoices they may read. Here the API takes the organisation from a verified session and returns the same 404 for out-of-scope and missing invoices. The model assumes one company per person.
+
+## Review
+
+[Authorization · step 2](/en/lessons/authorization/?step=owner)

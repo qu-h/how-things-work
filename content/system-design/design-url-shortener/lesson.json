@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "design-url-shortener",
+  "slug": "design-url-shortener",
+  "courseId": "system-design",
+  "moduleId": "whole-systems",
+  "order": 2,
+  "title": {
+    "vi": "Thiết kế dịch vụ rút gọn URL",
+    "en": "Design a URL Shortener"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 14,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "design-url-shortener",
+  "parameters": [],
+  "steps": [
+    "brief",
+    "volume",
+    "baseline",
+    "collision",
+    "counter",
+    "permute",
+    "cache",
+    "redirect",
+    "partition",
+    "clicks",
+    "abuse",
+    "review"
+  ],
+  "learningObjectives": [
+    {
+      "id": "design",
+      "text": {
+        "vi": "Thiết kế đường tạo mã duy nhất và đường chuyển hướng.",
+        "en": "Design a unique code allocation path and a redirect path."
+      }
+    },
+    {
+      "id": "tradeoffs",
+      "text": {
+        "vi": "Ước tính tải kho và giải thích cách đếm lượt mở.",
+        "en": "Estimate store load and explain click counting."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — Design a URL Shortener",
+      "url": "https://designed-to-scale.vercel.app/#/design-url-shortener/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Microsoft Azure Architecture Center — Cache-Aside Pattern",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

@@ -1,0 +1,262 @@
+{
+  "lessonId": "arduino-force",
+  "courseId": "arduino",
+  "moduleId": "inputs",
+  "order": 5,
+  "kind": "lesson",
+  "action": "new",
+  "family": "arduino",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "learn-arduino-red.vercel.app",
+      "sourceId": "force",
+      "url": "https://learn-arduino-red.vercel.app/#lesson-15"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://learn-arduino-red.vercel.app/#lesson-15",
+      "sourceUrl": "https://learn-arduino-red.vercel.app/",
+      "routeRevalidated": false,
+      "sourceFile": "original/assets/main-3CRPKzgL.js",
+      "data": {
+        "id": "force",
+        "title": "Feel the force",
+        "cardTitle": "15. Feel the force",
+        "thumb": "meter",
+        "heading": "Test your strength",
+        "lede": "A force-sensing resistor (FSR) is a thin pad whose resistance falls from millions of ohms to a few hundred as you press it. In a voltage divider, <code>analogRead()</code> measures how hard you push: a servo swings the needle, and a hard enough press rings the bell.",
+        "features": [
+          [
+            "press",
+            "Press the pad, then drag down to push harder"
+          ],
+          [
+            "gauge",
+            "<code>map()</code> turns the reading into the needle’s angle"
+          ],
+          [
+            "bell",
+            "Reach the mark and the bell rings"
+          ],
+          [
+            "weight",
+            "Or put a weight on it: heavier ones add less and less"
+          ]
+        ],
+        "pinout": [
+          [
+            "5V",
+            "Force sensor",
+            "One side of the pad (and the servo’s power).",
+            "#d64a3a"
+          ],
+          [
+            "A0",
+            "Force sensor + pull-down",
+            "The divider: higher the harder you press.",
+            "#3fae6a"
+          ],
+          [
+            "GND",
+            "Pull-down",
+            "Holds A0 at 0 V while nobody presses.",
+            "#2f3547"
+          ],
+          [
+            "D9",
+            "Servo signal",
+            "Sets the needle’s angle.",
+            "#f0a53a"
+          ],
+          [
+            "D8",
+            "Buzzer",
+            "Rings the bell.",
+            "#8a63c9"
+          ]
+        ],
+        "example": [
+          "Untouched, the sensor is almost an open circuit and the pull-down holds A0 at 0. Press it and its resistance falls, so the divider’s voltage, and the reading, rise.",
+          "The reading is no scale: it climbs fast for a light touch and slowly for a hard one. <code>PULLDOWN * (1023 - force) / force</code> works back to the sensor’s own resistance.",
+          "The weights show it: with the 10 kΩ pull-down, 50 g reads about 460, 100 g about 640, 200 g about 760 and 500 g only about 870. Ten times the weight, not even twice the reading.",
+          "<code>best</code> keeps the hardest press and <code>bestAt</code> when it happened, so the needle holds your record for a moment before it lets go, like a fairground strength tester.",
+          "<code>map(best, 0, 1023, 0, 180)</code> turns the reading into an angle for the servo, and <code>tone()</code> rings the bell once when <code>best</code> passes the mark."
+        ],
+        "specs": [
+          [
+            "Sensor",
+            "FSR 402, 18 mm round pad"
+          ],
+          [
+            "Force range",
+            "About 0.2–20 N (20 g to 2 kg)"
+          ],
+          [
+            "Resistance",
+            "Over 1 MΩ untouched, a few hundred Ω pressed hard"
+          ],
+          [
+            "Accuracy",
+            "Good for “how hard”, not for weighing things"
+          ],
+          [
+            "Needle",
+            "SG90 servo, 0–180°"
+          ]
+        ],
+        "params": [
+          {
+            "key": "ohms",
+            "part": "pulldown",
+            "label": "Pull-down",
+            "type": "choice",
+            "value": 10000,
+            "options": [
+              {
+                "value": 1000,
+                "label": "1 kΩ",
+                "note": "Only a hard press moves the needle far."
+              },
+              {
+                "value": 10000,
+                "label": "10 kΩ",
+                "note": "A good spread, from a light touch to a firm press."
+              },
+              {
+                "value": 100000,
+                "label": "100 kΩ",
+                "note": "A light touch already reads high; hard presses all look the same."
+              }
+            ]
+          },
+          {
+            "key": "weight",
+            "part": "weights",
+            "label": "On the pad",
+            "type": "choice",
+            "value": 0,
+            "options": [
+              {
+                "value": 0,
+                "label": "None"
+              },
+              {
+                "value": 50,
+                "label": "50 g"
+              },
+              {
+                "value": 100,
+                "label": "100 g"
+              },
+              {
+                "value": 200,
+                "label": "200 g"
+              },
+              {
+                "value": 500,
+                "label": "500 g"
+              }
+            ]
+          },
+          {
+            "key": "bell",
+            "part": "meter",
+            "label": "Bell rings above",
+            "type": "range",
+            "min": 500,
+            "max": 1000,
+            "step": 10,
+            "value": 880
+          },
+          {
+            "key": "hold",
+            "part": "meter",
+            "label": "Hold the best for",
+            "type": "range",
+            "min": 0,
+            "max": 3000,
+            "step": 250,
+            "value": 1500,
+            "unit": "ms"
+          }
+        ],
+        "code": "#include <Servo.h>\n\nconst int FSR = A0;\nconst int BELL = 8;\nconst long PULLDOWN = {{ohms}};  // ohms, from A0 to GND\nServo needle;\n\nint best = 0;              // the hardest press lately\nunsigned long bestAt = 0;  // when it happened\nbool rung = false;\n\nvoid setup() {\n  needle.attach(9);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int force = analogRead(FSR);  // higher the harder you press\n\n  // a harder press takes over; after a while the needle lets go\n  if (force >= best || millis() - bestAt > {{hold}}) {\n    best = force;\n    bestAt = millis();\n  }\n  needle.write(map(best, 0, 1023, 0, 180));\n\n  if (best > {{bell}} && !rung) {\n    tone(BELL, 1568, 400);  // ding!\n    rung = true;\n  } else if (best < {{bell}} - 100) {\n    rung = false;\n  }\n\n  if (force > 10) {\n    // the sensor's resistance, worked out from the divider\n    long ohms = PULLDOWN * (1023L - force) / force;\n    Serial.print(force);\n    Serial.print(\"  \");\n    Serial.print(ohms);\n    Serial.println(\" ohms\");\n  }\n  delay(20);\n}",
+        "callouts": [
+          {
+            "anchor": "part:meter",
+            "icon": "gauge",
+            "wide": true,
+            "title": "Strength meter",
+            "body": "The needle swings to your best press.",
+            "x": -530,
+            "y": -330,
+            "w": 220,
+            "side": "right",
+            "at": 40,
+            "leg": 24,
+            "ring": true
+          },
+          {
+            "anchor": "part:buzzer",
+            "icon": "bell",
+            "title": "The bell",
+            "body": "Rings when the needle passes the mark.",
+            "x": 290,
+            "y": -350,
+            "w": 238,
+            "side": "bottom",
+            "at": 40,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:fsr",
+            "icon": "press",
+            "wide": true,
+            "title": "Force sensor",
+            "body": "Press it, then drag down to push harder.",
+            "x": -236,
+            "y": 176,
+            "w": 236,
+            "side": "right",
+            "at": 30,
+            "leg": 22,
+            "ring": true
+          },
+          {
+            "anchor": "part:weights",
+            "icon": "weight",
+            "title": "Weights",
+            "body": "Click one to put it on the pad, and again to take it off.",
+            "x": 300,
+            "y": -215,
+            "w": 238,
+            "side": "bottom",
+            "at": 60,
+            "leg": 26,
+            "ring": true
+          },
+          {
+            "anchor": "pin:A0",
+            "icon": "wave",
+            "title": "Pin A0",
+            "body": "Reads the divider: higher the harder you press.",
+            "x": -498,
+            "y": 130,
+            "w": 250,
+            "side": "top",
+            "at": 150,
+            "leg": 40,
+            "ring": true
+          }
+        ],
+        "sim": "force"
+      },
+      "omittedExpressions": 0
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "ssl-stripping",
+  "questions": [
+    {
+      "id": "hop",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Bước 3 để lộ chặng nào?",
+        "en": "Which hop is exposed in step 3?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Trình duyệt đến trung gian",
+            "en": "Browser to intermediary"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Trung gian đến ngân hàng",
+            "en": "Intermediary to bank"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Cả hai đều kín",
+            "en": "Both are private"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Chặng đầu vẫn dùng HTTP dù chặng sau dùng HTTPS.",
+        "en": "The first hop uses HTTP even though the second uses HTTPS."
+      }
+    },
+    {
+      "id": "fresh",
+      "type": "single-choice",
+      "objectiveIds": [
+        "defense"
+      ],
+      "prompt": {
+        "vi": "Vì sao bước 7 bắt đầu bằng HTTP?",
+        "en": "Why does step 7 begin over HTTP?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Chứng chỉ hết hạn",
+            "en": "The certificate expired"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "HSTS bắt buộc dùng HTTP",
+            "en": "HSTS requires HTTP"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Thiết bị chưa có quy tắc nâng cấp",
+            "en": "The device lacks an upgrade rule"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Thiết bị mới chưa học HSTS và không có cơ chế nâng cấp khác trong cảnh này.",
+        "en": "The new device has no learned HSTS policy or other upgrade mechanism in this scene."
+      }
+    },
+    {
+      "id": "listed",
+      "type": "single-choice",
+      "objectiveIds": [
+        "defense"
+      ],
+      "prompt": {
+        "vi": "Với tên miền nạp sẵn ở bước 8, khi nào địa chỉ được nâng cấp?",
+        "en": "When is the preloaded address upgraded at step 8?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Sau phản hồi HTTP",
+            "en": "After an HTTP response"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Trước yêu cầu mạng đầu tiên",
+            "en": "Before the first network request"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Sau khi đăng nhập",
+            "en": "After sign-in"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Trình duyệt đã có quy tắc nên tự nâng cấp tại máy.",
+        "en": "The browser already has the policy and upgrades locally."
+      }
+    }
+  ]
+}

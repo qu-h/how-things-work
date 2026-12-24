@@ -1,0 +1,106 @@
+{
+  "lessonId": "pwm",
+  "courseId": "electronics",
+  "moduleId": "timer-555",
+  "order": 4,
+  "kind": "lesson",
+  "action": "new",
+  "family": "circuit",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "electronics-101-six.vercel.app",
+      "sourceId": "pwm",
+      "url": "https://electronics-101-six.vercel.app/pwm"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://electronics-101-six.vercel.app/pwm",
+      "sourceUrl": "https://electronics-101-six.vercel.app/",
+      "routeRevalidated": true,
+      "sourceFile": "original/assets/index-D5regKeS.js",
+      "data": {
+        "id": "pwm",
+        "title": "PWM dimmer",
+        "cardTitle": "4. PWM<br />dimmer",
+        "thumb": "pwm",
+        "heading": "Dimming by switching: PWM",
+        "lede": "A resistor dims an LED by turning power into heat. PWM — pulse-width modulation — dims it by switching it fully on and fully off, hundreds of times a second, too fast to see. Your eye averages the flashes, so the LED looks as bright as the share of the time it is on: the duty cycle. Here the knob steers the 555’s filling and emptying through two diodes, changing that share while the frequency stays the same.",
+        "features": [
+          [
+            "knob",
+            "The knob sets the duty cycle"
+          ],
+          [
+            "diode",
+            "Two diodes split the pot in two"
+          ],
+          [
+            "led",
+            "The LED looks as bright as its share of on"
+          ]
+        ],
+        "params": [
+          {
+            "key": "pot",
+            "part": "pot",
+            "label": "Brightness knob",
+            "type": "range",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "value": 40,
+            "unit": "%"
+          }
+        ],
+        "chart": true,
+        "callouts": [
+          {
+            "anchor": "part:pot",
+            "icon": "knob",
+            "title": "Brightness Knob",
+            "body": "Sets the share of<br />the time it is on.",
+            "x": -505,
+            "y": -372,
+            "w": 270,
+            "side": "bottom",
+            "at": 90,
+            "leg": 40,
+            "ring": true
+          },
+          {
+            "anchor": "part:led-red",
+            "icon": "led",
+            "title": "LED",
+            "body": "Flashing too fast<br />to see.",
+            "x": 210,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 50,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:d1",
+            "icon": "diode",
+            "wide": true,
+            "title": "Diodes",
+            "body": "Fill through one side,<br />empty through the other.",
+            "x": -160,
+            "y": -372,
+            "w": 270,
+            "side": "bottom",
+            "at": 150,
+            "leg": 30,
+            "ring": true
+          }
+        ]
+      },
+      "omittedExpressions": 4
+    }
+  ]
+}

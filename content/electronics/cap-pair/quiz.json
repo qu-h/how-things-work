@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "cap-pair",
+  "questions": [
+    {
+      "id": "one",
+      "type": "single-choice",
+      "objectiveIds": [
+        "one"
+      ],
+      "prompt": {
+        "vi": "Một tụ 1 000 µF qua 1 kΩ có hằng số thời gian bao nhiêu?",
+        "en": "What is the time constant for 1 000 µF through 1 kΩ?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "1 s",
+            "en": "1 s"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "2 s",
+            "en": "2 s"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "5 s",
+            "en": "5 s"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "first"
+      ],
+      "explanation": {
+        "vi": "Nhân 1 000 Ω với 0,001 F được 1 s.",
+        "en": "Multiplying 1 000 Ω by 0.001 F gives 1 s."
+      }
+    },
+    {
+      "id": "series",
+      "type": "single-choice",
+      "objectiveIds": [
+        "series"
+      ],
+      "prompt": {
+        "vi": "Bộ hai tụ giống nhau nối tiếp đạt 4 V. Mỗi tụ có điện áp bao nhiêu?",
+        "en": "The identical series pair reaches 4 V in total. What is the voltage on each?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "4 V",
+            "en": "4 V"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "2 V",
+            "en": "2 V"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "8 V",
+            "en": "8 V"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "second"
+      ],
+      "explanation": {
+        "vi": "Cùng điện tích và điện dung nên hai điện áp bằng nhau và cộng lại thành 4 V.",
+        "en": "Equal charges and capacitances give equal voltages that sum to 4 V."
+      }
+    },
+    {
+      "id": "parallel",
+      "type": "single-choice",
+      "objectiveIds": [
+        "parallel"
+      ],
+      "prompt": {
+        "vi": "Cách mắc nào đạt 63% điện áp nguồn chậm nhất?",
+        "en": "Which connection takes longest to reach 63% of supply voltage?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "Một tụ",
+            "en": "One capacitor"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "Nối tiếp",
+            "en": "Series"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "Song song",
+            "en": "Parallel"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "third"
+      ],
+      "explanation": {
+        "vi": "Hai tụ song song cho 2 000 µF nên tích RC lớn nhất.",
+        "en": "The parallel pair gives 2 000 µF and the largest RC product."
+      }
+    }
+  ]
+}

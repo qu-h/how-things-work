@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "sharding",
+  "questions": [
+    {
+      "id": "route",
+      "type": "single-choice",
+      "objectiveIds": [
+        "routing"
+      ],
+      "prompt": {
+        "vi": "Giá trị băm 14 đến đâu với bốn mảnh?",
+        "en": "Where does hash 14 go with four shards?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "C",
+            "en": "C"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "A",
+            "en": "A"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "D",
+            "en": "D"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Phần dư 2 ứng với C khi đánh số từ 0.",
+        "en": "Remainder 2 maps to C with zero-based indexing."
+      }
+    },
+    {
+      "id": "hot",
+      "type": "single-choice",
+      "objectiveIds": [
+        "tradeoffs"
+      ],
+      "prompt": {
+        "vi": "D nhận 78% của 40.000 lượt ghi mỗi giây. Đó là bao nhiêu?",
+        "en": "D gets 78% of 40,000 writes per second. How many is that?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "10000",
+            "en": "10000"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "31200",
+            "en": "31200"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "28000",
+            "en": "28000"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Nhân 40.000 với 0,78 được 31.200.",
+        "en": "Multiplying 40,000 by 0.78 gives 31,200."
+      }
+    },
+    {
+      "id": "resize",
+      "type": "single-choice",
+      "objectiveIds": [
+        "tradeoffs"
+      ],
+      "prompt": {
+        "vi": "Điều gì xảy ra với giá trị băm 14 khi thêm E?",
+        "en": "What happens to hash 14 when E joins?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Vẫn đến C",
+            "en": "Stays on C"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Đến A",
+            "en": "Goes to A"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Đến E",
+            "en": "Goes to E"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Chia 14 cho 5 dư 4, ứng với mảnh thứ năm.",
+        "en": "14 modulo 5 is 4, the fifth shard."
+      }
+    }
+  ]
+}

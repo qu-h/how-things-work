@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "practice-poison-message",
+  "slug": "practice-poison-message",
+  "courseId": "system-design",
+  "moduleId": "practice-incidents",
+  "order": 5,
+  "kind": "practice",
+  "practiceType": "incident",
+  "title": {
+    "vi": "Tác vụ khiến máy xử lý liên tục gặp sự cố",
+    "en": "The job that kills its workers"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 3,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "practice-poison-message",
+  "parameters": [],
+  "steps": [
+    "choose"
+  ],
+  "learningObjectives": [
+    {
+      "id": "diagnose",
+      "text": {
+        "vi": "Nhận ra tác vụ lỗi được giao lại sau khi hết hạn xác nhận.",
+        "en": "Identify repeated delivery after an acknowledgement timeout."
+      }
+    },
+    {
+      "id": "mitigate",
+      "text": {
+        "vi": "Cô lập tác vụ lỗi và bảo toàn công việc hợp lệ.",
+        "en": "Isolate a failing job while preserving valid work."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — The job that kills its workers",
+      "url": "https://designed-to-scale.vercel.app/#/practice/poison-message",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Amazon SQS visibility timeout",
+      "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

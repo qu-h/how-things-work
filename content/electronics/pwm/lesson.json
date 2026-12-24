@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "pwm",
+  "slug": "pwm",
+  "courseId": "electronics",
+  "moduleId": "timer-555",
+  "order": 4,
+  "title": {
+    "vi": "Điều chỉnh độ sáng bằng PWM",
+    "en": "PWM dimmer"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 6,
+  "prerequisites": [
+    "tone"
+  ],
+  "renderer": "2d",
+  "simulationId": "pwm",
+  "parameters": [
+    {
+      "id": "pot",
+      "type": "slider",
+      "label": {
+        "vi": "Núm chỉnh độ sáng",
+        "en": "Brightness knob"
+      },
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 40
+    }
+  ],
+  "steps": [
+    "width",
+    "paths",
+    "current"
+  ],
+  "learningObjectives": [
+    {
+      "id": "ratio",
+      "text": {
+        "vi": "Tính hệ số lấp đầy từ hai đường dẫn.",
+        "en": "Calculate duty cycle from the two paths."
+      }
+    },
+    {
+      "id": "mean",
+      "text": {
+        "vi": "Dự đoán dòng trung bình qua LED.",
+        "en": "Predict mean LED current."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Electronics 101 — PWM dimmer",
+      "url": "https://electronics-101-six.vercel.app/pwm",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Texas Instruments — TLC555",
+      "url": "https://www.ti.com/product/TLC555",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

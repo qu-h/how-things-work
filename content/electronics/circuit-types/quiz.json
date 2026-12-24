@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "circuit-types",
+  "questions": [
+    {
+      "id": "first",
+      "type": "single-choice",
+      "objectiveIds": [
+        "identify"
+      ],
+      "prompt": {
+        "vi": "Khi mở công tắc, dòng nguồn bằng bao nhiêu?",
+        "en": "What supply current flows with the switch open?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "0 A",
+            "en": "0 A"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "0.3 A",
+            "en": "0.3 A"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "3 A",
+            "en": "3 A"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Vòng bị ngắt nên không có dòng ổn định.",
+        "en": "The broken loop cannot sustain current."
+      }
+    },
+    {
+      "id": "second",
+      "type": "single-choice",
+      "objectiveIds": [
+        "identify"
+      ],
+      "prompt": {
+        "vi": "Khi ngắn mạch, nhánh nào nhận dòng lớn hơn?",
+        "en": "Which branch carries more current during a short?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Đèn A",
+            "en": "Lamp A"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Dây tắt",
+            "en": "Bypass"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Bằng nhau",
+            "en": "Equal currents"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Dây tắt có điện trở chỉ bằng một phần trăm điện trở đèn.",
+        "en": "The bypass has just one hundredth of the lamp resistance."
+      }
+    },
+    {
+      "id": "third",
+      "type": "single-choice",
+      "objectiveIds": [
+        "predict"
+      ],
+      "prompt": {
+        "vi": "Ở mạch hỗn hợp, dòng qua B so với A thế nào?",
+        "en": "In the mixed circuit, how does B’s current compare with A’s?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Bằng nhau",
+            "en": "Equal"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Bằng một nửa",
+            "en": "Half"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Gấp đôi",
+            "en": "Double"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "B cấp dòng cho hai nhánh giống nhau nên dòng qua B gấp đôi dòng qua A.",
+        "en": "B feeds two identical branches and carries twice A’s current."
+      }
+    }
+  ]
+}

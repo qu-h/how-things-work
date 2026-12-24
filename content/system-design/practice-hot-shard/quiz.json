@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "practice-hot-shard",
+  "questions": [
+    {
+      "id": "cause",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Vì sao riêng C quá tải?",
+        "en": "Why is only C overloaded?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "C có nhiều người dùng hơn",
+            "en": "C has more users"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Một khóa nhận rất nhiều yêu cầu",
+            "en": "One key attracts heavy traffic"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "A đã ngừng chạy",
+            "en": "A is offline"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Số người dùng bằng nhau nhưng mức độ hoạt động khác nhau.",
+        "en": "Equal user counts hide different activity levels."
+      },
+      "objectiveIds": [
+        "diagnose"
+      ]
+    },
+    {
+      "id": "compare",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Đổi từ chia dư cho 4 sang 5 có tác động gì trong mô phỏng?",
+        "en": "What happens when switching from modulo 4 to 5 here?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Khoảng 80% khóa chuyển chỗ",
+            "en": "About 80% of keys move"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Khóa nóng tự tách đôi",
+            "en": "The hot key splits automatically"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Không khóa nào di chuyển",
+            "en": "No keys move"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Trong 20 số dư liên tiếp, chỉ bốn số cho cùng kết quả ở cả hai phép chia.",
+        "en": "In 20 consecutive integers only four have matching remainders under both moduli."
+      },
+      "objectiveIds": [
+        "mitigate"
+      ]
+    },
+    {
+      "id": "apply",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Sau khi tách, làm sao đọc tổng lượt thích?",
+        "en": "How do you read the split like count?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Đọc riêng C",
+            "en": "Read C alone"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Lấy số lớn nhất",
+            "en": "Take the maximum"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Cộng tám bộ đếm",
+            "en": "Sum eight counters"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Mỗi lượt thích chỉ tăng một bộ đếm phụ.",
+        "en": "Each like increments just one sub-counter."
+      },
+      "objectiveIds": [
+        "mitigate"
+      ]
+    }
+  ]
+}

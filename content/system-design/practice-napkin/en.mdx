@@ -1,0 +1,17 @@
+## Scenario
+
+You are sketching a photo service. The team needs rough estimates for request rate, server count, photo storage, bandwidth and RAM. Each question has independent inputs.
+
+## Your task
+
+Enter the number in the displayed unit and select **Check**. Adjust a miss or open the worked solution. Anything from half to twice the reference value counts. Select **New round** for fresh inputs.
+
+A day has 86,400 seconds. Round to 100,000 for mental math. A million requests per day is about 12 per second. In decimal units, a million KB is 1 GB and a million MB is 1 TB.
+
+## Takeaway
+
+Carry units through each calculation. For server count, apply the given peak multiplier, add headroom and then round up. Real deployments need measured peaks and allowances for replicas and memory overhead.
+
+## Review
+
+[Napkin Math · step 2](/en/lessons/napkin-math/?step=average)

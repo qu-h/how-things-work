@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "apis",
+  "slug": "apis",
+  "courseId": "system-design",
+  "moduleId": "communication",
+  "order": 1,
+  "title": {
+    "vi": "API với REST, RPC và GraphQL",
+    "en": "REST, RPC & GraphQL"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 11,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "apis",
+  "parameters": [],
+  "steps": [
+    "contract",
+    "rest",
+    "mobile",
+    "graphql",
+    "nested",
+    "rpc",
+    "cursor",
+    "versions",
+    "choose",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "contract",
+      "text": {
+        "vi": "Phân biệt tài nguyên REST, trường GraphQL và phương thức RPC trong hợp đồng API.",
+        "en": "Distinguish REST resources, GraphQL fields and RPC methods in an API contract."
+      }
+    },
+    {
+      "id": "cost",
+      "text": {
+        "vi": "So sánh số lượt khứ hồi, dung lượng và thời gian mở hồ sơ.",
+        "en": "Compare round trips, bytes and profile load time."
+      }
+    },
+    {
+      "id": "evolution",
+      "text": {
+        "vi": "Chọn cách phân trang và thay đổi trường tương thích với ứng dụng cũ.",
+        "en": "Choose pagination and field changes that support older clients."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — REST, RPC & GraphQL",
+      "url": "https://designed-to-scale.vercel.app/#/apis/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Introduction to gRPC",
+      "url": "https://grpc.io/docs/what-is-grpc/introduction/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

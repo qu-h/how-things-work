@@ -1,0 +1,50 @@
+## Learning objectives
+
+Follow Bob’s release to predict when Alice’s computer will reject a file. Explain how a verifier identifies the publisher and how trust can survive a key change.
+
+## Prerequisites
+
+A key pair consists of a private key kept by the signer and a public key that can be shared. A hash function maps a file to a fixed-length digest. The same function always gives the same result for identical input.
+
+## Theory
+
+Alice downloads software from a mirror. If the file and its digest both come from that mirror, a match only tells her they are consistent. She needs an independent starting point, such as a trusted copy of Bob’s public key already on her computer.
+
+In the miniature RSA example Bob signs the assumed digest 123 and obtains signature 2746. Alice’s computer uses the public key to calculate 2746¹⁷ mod 3233, the remainder after dividing the power by 3233. The result, 123, must match the digest calculated from the downloaded file. Real signature schemes also specify encoding and verification rules.
+
+## Step by step
+
+1. Trace the route from Bob to Alice. Identify who hosts a copy for distribution.
+2. Imagine both the file and its posted digest change. Predict whether comparing them alone would reveal the replacement.
+3. Record the number 2746 traveling with the file. The private key stays with Bob.
+4. Find the path from the trust store to Alice’s computer. Compare the two results of 123.
+5. Keep the signature and change one byte. Compare 124 with 123 before reading the status.
+6. Read the signing key label. Explain why the key Mallory supplies cannot establish Bob’s identity.
+7. Imagine using a message authentication code (MAC) instead. Count how many holders of the shared secret could create the tag.
+8. Read the verification result alongside the file change indicator. How can both be true?
+9. Follow the arrow out of the vault. Identify what leaves the device.
+10. Substitute passport chip data for the file. Who plays Bob’s role?
+11. Choose a device that needs updates for years. How could it receive a new verification key?
+
+## Experiment — same signature or same key?
+
+Pause at step 4 and advance to step 5. Record the signing key and verification result. The key still belongs to Bob but the file changed, so verification fails. Jump to step 8. This replacement carries a signature made with the compromised key and verification succeeds. Explain why both replacements should be blocked despite the different results.
+
+## Common misconceptions
+
+- Signed files remain readable. Confidentiality requires a separate mechanism such as encryption.
+- A matching signature cannot guarantee harmless software. Check release authorization and key status too.
+- Moving an exposed key into a vault leaves existing copies usable. Replace the key and announce revocation of the old certificate.
+
+## Glossary
+
+- A **digital certificate** binds a public key to an identity as asserted by an issuer.
+- A **hardware security module (HSM)** can sign internally without exporting the private key.
+- A **trusted timestamp** provides evidence that a signature existed at a given time. Acceptance of older signatures still depends on policy.
+- **ML-DSA** is a post-quantum signature scheme.
+
+## Model limitations
+
+The small numbers illustrate comparison only. The scene does not hash real files, validate certificate chains or query revocation records. Arrows represent data flow without measuring time.
+
+Encrypted data stored today may need to remain confidential for years, so key exchange often gets early migration priority. Signature planning depends on future verification needs. Devices with hard-to-replace root keys also need an early migration plan.

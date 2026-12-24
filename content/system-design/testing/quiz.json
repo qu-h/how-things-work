@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "testing",
+  "questions": [
+    {
+      "id": "round",
+      "type": "single-choice",
+      "objectiveIds": [
+        "scope"
+      ],
+      "prompt": {
+        "vi": "Làm tròn từng món theo quy định cho tổng nào?",
+        "en": "Which total follows per-item rounding?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "26,97 €",
+            "en": "€26.97"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "26,98 €",
+            "en": "€26.98"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "29,97 €",
+            "en": "€29.97"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Mỗi món còn 8,99 €. Nhân ba được 26,97 €.",
+        "en": "Each item rounds to €8.99. Three cost €26.97."
+      }
+    },
+    {
+      "id": "field",
+      "type": "single-choice",
+      "objectiveIds": [
+        "scope"
+      ],
+      "prompt": {
+        "vi": "Phép thử nào ở phía kho phát hiện việc bỏ in_stock?",
+        "en": "Which provider check detects removal of in_stock?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Tính giá",
+            "en": "Pricing"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Hợp đồng API",
+            "en": "API contract"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Đo tải",
+            "en": "Load measurement"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Hợp đồng ghi rõ trường mà bên mua cần.",
+        "en": "The contract specifies the field the consumer requires."
+      }
+    },
+    {
+      "id": "wait",
+      "type": "single-choice",
+      "objectiveIds": [
+        "signal"
+      ],
+      "prompt": {
+        "vi": "Thư đến sau ba giây. Nên thay khoảng chờ cố định hai giây thế nào?",
+        "en": "Mail takes three seconds. What should replace a fixed two-second sleep?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Luôn bỏ qua lỗi",
+            "en": "Ignore failures"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Chạy đến khi đạt",
+            "en": "Rerun until green"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Chờ thư với hạn năm giây",
+            "en": "Wait for mail with a five-second deadline"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Phép thử kết thúc khi thư đến và vẫn báo lỗi nếu quá hạn.",
+        "en": "The check finishes on arrival and still fails if the deadline expires."
+      }
+    }
+  ]
+}

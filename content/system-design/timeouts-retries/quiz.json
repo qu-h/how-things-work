@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "timeouts-retries",
+  "questions": [
+    {
+      "id": "attempts",
+      "type": "single-choice",
+      "objectiveIds": [
+        "retry"
+      ],
+      "prompt": {
+        "vi": "Ba lần thử lại sau lần đầu tạo tối đa bao nhiêu lượt gọi?",
+        "en": "How many calls can three retries after the initial call produce?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "3",
+            "en": "3"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "4",
+            "en": "4"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "6",
+            "en": "6"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Một lượt ban đầu cộng ba lượt thử lại bằng bốn.",
+        "en": "One initial call plus three retries makes four."
+      }
+    },
+    {
+      "id": "time",
+      "type": "single-choice",
+      "objectiveIds": [
+        "limits"
+      ],
+      "prompt": {
+        "vi": "Đã dùng 1.800 ms trong 2.000 ms. Còn tối đa bao lâu?",
+        "en": "After 1,800 ms out of 2,000 ms, how much remains at most?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "200 ms",
+            "en": "200 ms"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "800 ms",
+            "en": "800 ms"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "2 000 ms",
+            "en": "2 000 ms"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Trừ thời gian đã dùng trước khi áp dụng giới hạn riêng.",
+        "en": "Subtract elapsed time before applying the local limit."
+      }
+    },
+    {
+      "id": "duplicate",
+      "type": "single-choice",
+      "objectiveIds": [
+        "safe"
+      ],
+      "prompt": {
+        "vi": "Đã thu tiền nhưng mất phản hồi. Khi thử lại nên dùng gì?",
+        "en": "The charge succeeded but its reply was lost. What should a retry use?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Khóa mới",
+            "en": "A fresh key"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Không cần khóa",
+            "en": "No key"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Cùng khóa giao dịch",
+            "en": "The same operation key"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Khóa cũ giúp dịch vụ tìm kết quả đã lưu và tránh thu thêm.",
+        "en": "Reusing the key lets the service retrieve the saved result and avoid another charge."
+      }
+    }
+  ]
+}

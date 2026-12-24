@@ -1,0 +1,400 @@
+{
+  "lessonId": "oauth",
+  "courseId": "security",
+  "moduleId": "identity",
+  "order": 5,
+  "kind": "lesson",
+  "action": "new",
+  "family": "scene",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "well-kept-secrets.vercel.app",
+      "sourceId": "oauth",
+      "url": "https://well-kept-secrets.vercel.app/#/oauth/1"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "oauth",
+        "title": "Log in with Google",
+        "summary": "OAuth and OpenID Connect, and the redirect bugs that leak accounts.",
+        "minutes": 13,
+        "level": "intermediate",
+        "metrics": [
+          "appGets",
+          "phishable",
+          "actsAsAlice"
+        ],
+        "legend": [
+          "letter",
+          "key",
+          "tampered"
+        ],
+        "goals": [
+          {
+            "text": "Why apps stopped asking for your password",
+            "step": 1
+          },
+          {
+            "text": "The redirect, the code and the token",
+            "step": 2
+          },
+          {
+            "text": "How a loose redirect leaks the code, and how PKCE stops it",
+            "step": 4
+          },
+          {
+            "text": "The consent screen as a phishing page",
+            "step": 8
+          }
+        ],
+        "steps": [
+          {
+            "short": "The old way",
+            "chapter": "problem",
+            "title": "Give the app your password?",
+            "body": [
+              "Alice wants a photo printing app to fetch her pictures from her Google account. Early apps simply asked for the account password and logged in as her.",
+              "Then the app could read her mail, change her password and keep doing so for ever. The only way to cut it off was to change the password, which cut off every other app too."
+            ],
+            "metrics": {
+              "appGets": "your password",
+              "phishable": "yes",
+              "actsAsAlice": "if the app leaks"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "up"
+                  ],
+                  "kind": "letter",
+                  "caption": "Google password",
+                  "rate": 0.6
+                },
+                {
+                  "route": [
+                    "back"
+                  ],
+                  "kind": "tampered",
+                  "caption": "log in as Alice",
+                  "rate": 0.6
+                }
+              ]
+            }
+          },
+          {
+            "short": "Ask Google",
+            "chapter": "solution",
+            "title": "Let Google ask Alice",
+            "body": [
+              "<b>OAuth 2.0</b>, published in 2012, turns this round. The app sends Alice to Google, where she is already logged in, and Google asks her: “Photo printer wants to see your photos. Allow?”",
+              "If she allows it, Google gives the app a <b>token</b> that can do that one thing. Her password never goes near the app."
+            ],
+            "changes": [
+              "~ Google asks; the app gets a limited token"
+            ],
+            "metrics": {
+              "appGets": "a limited token",
+              "actsAsAlice": "no"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "down"
+                  ],
+                  "kind": "letter",
+                  "caption": "go to Google",
+                  "rate": 0.6
+                },
+                null
+              ]
+            }
+          },
+          {
+            "short": "The code",
+            "chapter": "technique",
+            "title": "A code in the browser, a token behind it",
+            "body": [
+              "Google sends Alice’s browser back to an address the app registered in advance, carrying a one-time <b>code</b> that expires in minutes.",
+              "The app swaps the code, plus its own secret, for the token over a direct connection to Google. The token itself never passes through Alice’s browser."
+            ],
+            "changes": [
+              "+ the one-time code"
+            ],
+            "metrics": {},
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "up"
+                  ],
+                  "kind": "letter",
+                  "caption": "code=Q3x…",
+                  "rate": 0.6
+                },
+                null
+              ]
+            }
+          },
+          {
+            "short": "Scopes",
+            "chapter": "technique",
+            "title": "Only what was allowed",
+            "body": [
+              "The token carries its <b>scopes</b>: read photos, not read mail, not change settings. Google refuses anything outside them, and the token expires after an hour or so.",
+              "Alice can revoke one app from her Google account settings at any time, without changing her password or touching any other app."
+            ],
+            "changes": [
+              "~ scopes: photos, read only"
+            ],
+            "metrics": {
+              "appGets": "photos only"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "back"
+                  ],
+                  "kind": "key",
+                  "caption": "photos, please",
+                  "rate": 0.6,
+                  "bounce": true
+                }
+              ]
+            }
+          },
+          {
+            "short": "Redirects",
+            "chapter": "problem",
+            "title": "A code sent to the wrong address",
+            "body": [
+              "Everything depends on Google sending the code to the app’s real address. If it only checks that the address starts with the right site, Mallory can craft a sign-in link that bounces the code to a page she controls.",
+              "It has happened to big sites. In February 2014 Egor Homakov showed that GitHub’s check could be fooled by adding “/../” to the return address; chained with a second bug, it let him steal sign-in codes and reach private code. GitHub fixed it and paid him $4,000."
+            ],
+            "changes": [
+              "~ a loose check on the return address"
+            ],
+            "metrics": {
+              "actsAsAlice": "with the code"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                {
+                  "route": [
+                    "leak"
+                  ],
+                  "kind": "tampered",
+                  "caption": "code=Q3x…",
+                  "rate": 0.6
+                }
+              ]
+            }
+          },
+          {
+            "short": "PKCE",
+            "chapter": "solution",
+            "title": "A secret only the real app knows",
+            "body": [
+              "<b>PKCE</b> (2015) makes a stolen code useless. For each sign-in the app makes a random secret, sends only its SHA-256 hash at the start, and must show the secret itself to swap the code for a token.",
+              "Mallory has the code but not the secret, and the hash can’t be run backwards. Phone apps and web pages, which can’t keep a fixed secret hidden, depend on it."
+            ],
+            "changes": [
+              "~ PKCE: a fresh secret per sign-in"
+            ],
+            "metrics": {
+              "actsAsAlice": "no"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                {
+                  "route": [
+                    "use"
+                  ],
+                  "kind": "tampered",
+                  "caption": "code, no secret",
+                  "rate": 0.6
+                }
+              ]
+            }
+          },
+          {
+            "short": "Exact match",
+            "chapter": "solution",
+            "title": "Exactly this address",
+            "body": [
+              "The other half of the fix is strictness: the return address must match the registered one character for character, with no wildcards and no “starts with”.",
+              "The current best-practice rules for OAuth, published in January 2025, require both: exact matching and PKCE."
+            ],
+            "changes": [
+              "~ exact match on the return address"
+            ],
+            "metrics": {},
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Log in with",
+            "chapter": "technique",
+            "title": "Who Alice is: OpenID Connect",
+            "body": [
+              "OAuth hands out access; it doesn’t say who the user is. “Log in with Google” uses <b>OpenID Connect</b> (2014), which adds an <b>ID token</b>: a statement signed by Google saying who signed in, for which app, and until when.",
+              "The app must check all three: Google’s signature, that the token was made for this app and not another, and that it hasn’t expired."
+            ],
+            "changes": [
+              "+ an ID token"
+            ],
+            "metrics": {
+              "appGets": "who Alice is + photos"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                {
+                  "route": [
+                    "down"
+                  ],
+                  "kind": "sealed",
+                  "caption": "welcome, Alice",
+                  "rate": 0.6
+                }
+              ]
+            }
+          },
+          {
+            "short": "Consent phishing",
+            "chapter": "problem",
+            "title": "A real consent screen for a fake app",
+            "body": [
+              "On 3 May 2017 emails invited people to open a shared “Google Docs” file. The link led to Google’s real consent screen, for an app someone had simply named Google Docs, asking to read and send their email.",
+              "People who allowed it emailed the same invitation to all their contacts. Google stopped it within about an hour and said fewer than 0.1% of Gmail users were affected, up to about a million accounts."
+            ],
+            "changes": [
+              "~ the app is Mallory’s, named “Google Docs”"
+            ],
+            "metrics": {
+              "appGets": "read and send email",
+              "phishable": "yes",
+              "actsAsAlice": "yes"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Stolen tokens",
+            "chapter": "problem",
+            "title": "Tokens are passwords too",
+            "body": [
+              "A token skips the password and the second factor, so tokens stored by an app are a target in themselves. In August 2025 attackers took the tokens that the Drift chat tool, owned by Salesloft, held for its customers’ Salesforce accounts.",
+              "From 8 to 18 August they used them to copy data out of customers’ Salesforce systems, no logins required. Google’s threat intelligence team said more than 700 organisations were potentially affected."
+            ],
+            "changes": [
+              "+ Mallory, with stolen tokens"
+            ],
+            "metrics": {
+              "appGets": "photos only",
+              "actsAsAlice": "with a stolen token"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "use"
+                  ],
+                  "kind": "tampered",
+                  "caption": "token",
+                  "rate": 0.7,
+                  "bounce": true
+                }
+              ]
+            }
+          },
+          {
+            "short": "The fixes",
+            "chapter": "solution",
+            "title": "Read the screen, prune the list",
+            "body": [
+              "For Alice: read what the consent screen asks for (a photo app has no reason to send email) and remove apps she no longer uses from her account settings. For companies: allow only approved apps.",
+              "For the people building apps: PKCE, exact return addresses, short-lived tokens, and stored tokens protected as carefully as passwords."
+            ],
+            "changes": [
+              "~ fewer apps, narrower scopes"
+            ],
+            "metrics": {
+              "appGets": "photos only",
+              "phishable": "only if Alice allows it",
+              "actsAsAlice": "no"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Recap",
+            "chapter": "recap",
+            "title": "Recap",
+            "body": [
+              "OAuth lets an app into one part of Alice’s account without her password: Google asks her, sends a one-time code back to the app’s exact address, and the app swaps it, with PKCE, for a limited token. OpenID Connect adds a signed ID token saying who she is. Attackers go for loose redirects, stored tokens, and consent screens for fake apps.",
+              "The scorecard: brute force gets nowhere, the signed tokens will need new algorithms before a large quantum computer arrives, redirect bugs bend it, and people allowing a fake app break it."
+            ],
+            "metrics": {
+              "appGets": "photos only",
+              "phishable": "only if Alice allows it",
+              "actsAsAlice": "no"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          }
+        ]
+      },
+      "omittedExpressions": 66
+    }
+  ]
+}

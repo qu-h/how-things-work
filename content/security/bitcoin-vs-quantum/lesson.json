@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "bitcoin-vs-quantum",
+  "slug": "bitcoin-vs-quantum",
+  "courseId": "security",
+  "moduleId": "quantum",
+  "order": 9,
+  "title": {
+    "vi": "Bitcoin trước máy tính lượng tử",
+    "en": "Bitcoin vs Quantum"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 13,
+  "prerequisites": [
+    "signatures",
+    "qubits"
+  ],
+  "renderer": "graph",
+  "simulationId": "bitcoin-vs-quantum",
+  "parameters": [],
+  "steps": [
+    "lock",
+    "hash",
+    "inventory",
+    "early",
+    "taproot",
+    "broadcast",
+    "size",
+    "commit",
+    "freeze",
+    "compare",
+    "plan",
+    "review"
+  ],
+  "learningObjectives": [
+    {
+      "id": "mechanism",
+      "text": {
+        "vi": "Xác định khi nào khóa công khai xuất hiện trên chuỗi.",
+        "en": "Identify when a public key appears on chain."
+      }
+    },
+    {
+      "id": "tradeoffs",
+      "text": {
+        "vi": "Đánh giá chi phí và giới hạn của việc đổi chữ ký.",
+        "en": "Assess costs and limits of replacing signatures."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — Bitcoin vs Quantum",
+      "url": "https://well-kept-secrets.vercel.app/#/bitcoin-vs-quantum/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Bitcoin Developer Guide — Transactions",
+      "url": "https://developer.bitcoin.org/devguide/transactions.html",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "BIP 341 — Taproot",
+      "url": "https://bips.dev/341/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

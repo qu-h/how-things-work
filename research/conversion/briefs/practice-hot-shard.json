@@ -1,0 +1,198 @@
+{
+  "lessonId": "practice-hot-shard",
+  "courseId": "system-design",
+  "moduleId": "practice-incidents",
+  "order": 4,
+  "kind": "practice",
+  "practiceType": "incident",
+  "action": "new",
+  "family": "practice",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "designed-to-scale.vercel.app",
+      "sourceId": "hot-shard",
+      "url": "https://designed-to-scale.vercel.app/#/practice/hot-shard"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "hot-shard",
+        "kind": "incident",
+        "title": "One shard is melting",
+        "blurb": "Four shards with the same number of users, and one of them is at 98%. A fifth shard won’t save it.",
+        "lesson": "sharding",
+        "level": "intermediate",
+        "minutes": 3,
+        "legend": [
+          [
+            "write",
+            "reads and writes"
+          ]
+        ],
+        "gauges": [
+          {
+            "key": "hot",
+            "label": "Busiest shard",
+            "icon": "flame"
+          },
+          {
+            "key": "rest",
+            "label": "The other shards",
+            "icon": "database"
+          },
+          {
+            "key": "err",
+            "label": "Failed requests",
+            "icon": "alert"
+          },
+          {
+            "key": "moved",
+            "label": "Data to move",
+            "icon": "replay"
+          }
+        ],
+        "brief": [
+          "A pop star with 50 million followers has just announced a tour. Their profile, and every like on their posts, live on <b>shard C</b>, which is at 98% and dropping requests.",
+          "Users are spread by <code>hash(user_id) % 4</code>, and every shard holds the same number of them. Shards A, B and D sit at 20%."
+        ],
+        "ask": "What do you do?",
+        "start": {
+          "values": {
+            "hot": [
+              "98%",
+              "bad"
+            ],
+            "rest": [
+              "20%",
+              "good"
+            ],
+            "err": [
+              "1 in 5",
+              "bad"
+            ],
+            "moved": [
+              "—",
+              "none"
+            ]
+          }
+        },
+        "options": [
+          {
+            "text": "Add a fifth shard",
+            "verdict": "bad",
+            "title": "A lot of data moves, and the star doesn’t",
+            "why": [
+              "With <code>hash % 5</code> about 80% of all keys change shard, so terabytes are now on the move during an incident.",
+              "And user 42 is one key: wherever it lands, that shard gets all of its traffic. More shards spread users, not one user."
+            ],
+            "values": {
+              "hot": [
+                "98%",
+                "bad"
+              ],
+              "rest": [
+                "30%",
+                "warn"
+              ],
+              "err": [
+                "1 in 5",
+                "bad"
+              ],
+              "moved": [
+                "≈ 80% of keys",
+                "bad"
+              ]
+            }
+          },
+          {
+            "text": "Move shard C to a machine twice the size",
+            "verdict": "ok",
+            "title": "It holds, until the next announcement",
+            "why": [
+              "Twice the machine roughly halves the load on C, and the errors stop. Moving a shard is a known, if slow, operation.",
+              "But one key is still tied to one machine. A bigger star, or the day tickets go on sale, brings you straight back, one step closer to the biggest machine there is."
+            ],
+            "values": {
+              "hot": [
+                "55%",
+                "warn"
+              ],
+              "rest": [
+                "20%",
+                "good"
+              ],
+              "err": [
+                "none",
+                "good"
+              ],
+              "moved": [
+                "1 shard",
+                "warn"
+              ]
+            }
+          },
+          {
+            "text": "Cache the star’s profile, and split their like counter across sub-keys",
+            "verdict": "best",
+            "title": "That’s the fix",
+            "why": [
+              "Profile views are reads of the same data over and over: a cache in front of the shard answers most of them.",
+              "Likes are writes, so split the counter: write to <code>likes:42#0</code> … <code>#7</code> at random, which land on different shards, and add them up when reading. No single machine carries the star any more."
+            ],
+            "values": {
+              "hot": [
+                "27%",
+                "good"
+              ],
+              "rest": [
+                "25%",
+                "good"
+              ],
+              "err": [
+                "none",
+                "good"
+              ],
+              "moved": [
+                "none",
+                "good"
+              ]
+            }
+          },
+          {
+            "text": "Switch from hashing to ranges of user ids",
+            "verdict": "bad",
+            "title": "Same hot key, plus a new hot spot",
+            "why": [
+              "A range keeps user 42 on one shard exactly as a hash did. No shard key can spread a single key.",
+              "Ranges also bring back the problem hashing solved: ids grow over time, so every new signup lands on the last shard. And every row has to move to get there."
+            ],
+            "values": {
+              "hot": [
+                "98%",
+                "bad"
+              ],
+              "rest": [
+                "uneven",
+                "warn"
+              ],
+              "err": [
+                "1 in 5",
+                "bad"
+              ],
+              "moved": [
+                "everything",
+                "bad"
+              ]
+            }
+          }
+        ],
+        "takeaway": "A shard key spreads keys, not traffic. A key hotter than one machine needs its own treatment: cache its reads, split its writes.",
+        "see": "sharding/6"
+      }
+    }
+  ]
+}

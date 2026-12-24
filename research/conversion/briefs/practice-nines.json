@@ -1,0 +1,42 @@
+{
+  "lessonId": "practice-nines",
+  "courseId": "system-design",
+  "moduleId": "practice-drills",
+  "order": 3,
+  "kind": "practice",
+  "practiceType": "drill",
+  "action": "new",
+  "family": "practice",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "designed-to-scale.vercel.app",
+      "sourceId": "nines",
+      "url": "https://designed-to-scale.vercel.app/#/practice/nines"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "nines",
+        "kind": "drill",
+        "title": "Nines and downtime",
+        "blurb": "What 99.9% allows, what a chain costs, what a spare buys, and how fast a budget burns.",
+        "lesson": "redundancy",
+        "level": "intermediate",
+        "minutes": 4,
+        "rule": "These are sums, not estimates: within about 25% counts.",
+        "handy": [
+          "30 days = 43,200 minutes",
+          "1 year = 8,760 hours",
+          "in a chain: multiply the availabilities",
+          "in parallel: multiply the downtimes",
+          "99.9% → 43 min a month, 8.8 h a year"
+        ],
+        "see": "redundancy/1"
+      }
+    }
+  ]
+}

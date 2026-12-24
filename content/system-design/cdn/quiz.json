@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "cdn",
+  "questions": [
+    {
+      "id": "cold",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Biên Sydney thiếu ảnh, biên Luân Đôn có ảnh. Nơi nào phải hỏi gốc ở bước 4?",
+        "en": "Sydney lacks an image and London has it. Which edge must contact the origin in step 4?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Luân Đôn",
+            "en": "London"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Sydney",
+            "en": "Sydney"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Cả hai",
+            "en": "Both"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Mỗi biên có bộ đệm riêng. Chỉ Sydney phải nạp ảnh.",
+        "en": "Each edge has its own cache. Only Sydney needs a fill."
+      }
+    },
+    {
+      "id": "logo",
+      "type": "single-choice",
+      "objectiveIds": [
+        "tradeoffs"
+      ],
+      "prompt": {
+        "vi": "Làm sao để trang mới dùng ảnh mới khi ảnh cũ còn hạn?",
+        "en": "How can an updated page show a new logo while the old copy is fresh?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Đổi tên ảnh và cập nhật liên kết",
+            "en": "Rename the image and update its link"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Tăng thời hạn ảnh cũ",
+            "en": "Extend the old lifetime"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Giữ nguyên mọi địa chỉ",
+            "en": "Keep all URLs unchanged"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Địa chỉ mới tạo khóa riêng nên không trúng bản cũ.",
+        "en": "A new URL creates a distinct key that cannot match the old copy."
+      }
+    },
+    {
+      "id": "cart",
+      "type": "single-choice",
+      "objectiveIds": [
+        "tradeoffs"
+      ],
+      "prompt": {
+        "vi": "Chỉ thị nào cấm lưu giỏ ở bộ đệm chung nhưng vẫn cho phép lưu riêng?",
+        "en": "Which directive forbids shared storage of a cart response while allowing private caching?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "public",
+            "en": "public"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "no-store",
+            "en": "no-store"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "private",
+            "en": "private"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Chỉ thị private dành phản hồi cho bộ đệm riêng. Chỉ thị no-store ngăn cả hai loại lưu.",
+        "en": "Private restricts storage to private caches. No-store prevents both kinds of storage."
+      }
+    }
+  ]
+}

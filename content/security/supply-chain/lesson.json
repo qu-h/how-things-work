@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "supply-chain",
+  "slug": "supply-chain",
+  "courseId": "security",
+  "moduleId": "breaking-software",
+  "order": 5,
+  "title": {
+    "vi": "Tấn công chuỗi cung ứng phần mềm",
+    "en": "Supply-Chain Attacks"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 13,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "supply-chain",
+  "parameters": [],
+  "steps": [
+    "delivery",
+    "shared",
+    "orion",
+    "selection",
+    "signature",
+    "indirect",
+    "log",
+    "inventory",
+    "xz",
+    "withdraw",
+    "cascade",
+    "compare",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "mechanism",
+      "text": {
+        "vi": "Giải thích vì sao gói đã ký vẫn có thể chứa cửa hậu.",
+        "en": "Explain why a signed package can contain a backdoor."
+      }
+    },
+    {
+      "id": "defense",
+      "text": {
+        "vi": "Chọn cách kiểm kê hoặc đối chiếu bản dựng theo tình huống.",
+        "en": "Choose when to use an inventory or compare builds."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — Supply-Chain Attacks",
+      "url": "https://well-kept-secrets.vercel.app/#/supply-chain/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "NIST SP 800-218 — Secure Software Development Framework",
+      "url": "https://csrc.nist.gov/pubs/sp/800/218/final",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

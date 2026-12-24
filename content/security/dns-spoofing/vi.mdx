@@ -1,0 +1,43 @@
+## Mục tiêu học tập
+
+Giải thích vì sao nhiều người có thể nhận cùng địa chỉ sai từ bộ nhớ đệm DNS. Phân biệt vai trò của DNSSEC, DNS mã hóa và HTTPS.
+
+## Kiến thức cần có
+
+Biết trình duyệt dùng tên miền và máy tính kết nối qua địa chỉ IP.
+
+## Lý thuyết
+
+DNS là hệ thống phân giải tên miền. Hãy hình dung hai thiết bị cùng tra bank.example. Bộ phân giải lưu câu trả lời trong bộ nhớ đệm (cache) đến khi hết thời hạn TTL. Nếu câu trả lời sai được lưu, cả hai thiết bị có thể đi nhầm dù đều gõ đúng tên.
+
+Ba câu hỏi cần tách riêng. Ai thấy tên đang tra? Bản ghi có đúng như vùng đã ký? Máy đích có chứng minh được danh tính của trang qua TLS, giao thức bảo mật đường truyền? Mỗi câu hỏi cần một phép kiểm tra khác nhau.
+
+## Từng bước thực hành
+
+1. **Từ tên đến số** — Tìm nút nhận câu hỏi đầu tiên của trình duyệt.
+2. **Tra cứu theo cấp** — Ghi lại địa chỉ đúng rồi dự đoán lần tra tiếp theo khi bản lưu còn hạn.
+3. **Tên miền lộ trên mạng** — Phân biệt tên miền quan sát được với nội dung trang.
+4. **Hai phản hồi trái ngược** — Dừng cảnh và chỉ ra nơi quyết định lưu phản hồi nào.
+5. **Bản lưu sai lan rộng** — Dự đoán điều người thứ hai dùng chung bộ phân giải sẽ thấy.
+6. **Kiểm tra danh tính** — Kiểm tra xem địa chỉ trong DNS đã được sửa chưa.
+7. **Xác thực bản ghi** — Đọc chỉ số về tên miền sau khi bật xác thực.
+8. **Che truy vấn** — So sánh người quan sát trên mạng với chính bộ phân giải.
+9. **Chọn nơi gửi câu hỏi** — Xác định bên vẫn đọc được tên và kiểm tra cấu hình DNS của mô hình.
+10. **Quyền quản trị vùng** — Tìm điểm dữ liệu sai xuất hiện trước khi ký.
+11. **Các lớp bảo vệ** — Ghép từng rủi ro với lớp bảo vệ tương ứng.
+
+## Thí nghiệm
+
+Chọn bước 7 và ghi lại hai chỉ số về xác thực và khả năng quan sát. Sang bước 8, chỉ khả năng quan sát thay đổi. Sang bước 9, tên vẫn được che trên mạng cục bộ nhưng địa chỉ lại sai. Giải thích vì sao cần chọn bộ phân giải đáng tin.
+
+## Ngộ nhận thường gặp
+
+Chữ ký DNSSEC không che tên miền. Cảnh báo chứng chỉ cũng không xóa bản lưu DNS sai. Đừng bỏ qua cảnh báo để tiếp tục đăng nhập.
+
+## Thuật ngữ
+
+Bộ phân giải tìm địa chỉ thay máy khách. DNSSEC xác thực nguồn gốc và tính toàn vẹn của dữ liệu DNS. DoH là DNS qua HTTPS.
+
+## Giới hạn mô hình
+
+Tên bank.example và địa chỉ 203.0.113.7 chỉ để minh họa. Sơ đồ gộp các lượt hỏi đáp, không đo xác suất giả mạo hay thời gian hết hạn. Bước 6 giả định máy giả không có chứng chỉ hợp lệ.

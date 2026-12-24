@@ -1,0 +1,193 @@
+{
+  "lessonId": "arduino-project",
+  "courseId": "arduino",
+  "moduleId": "projects",
+  "order": 1,
+  "kind": "lesson",
+  "action": "new",
+  "family": "arduino",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "learn-arduino-red.vercel.app",
+      "sourceId": "project",
+      "url": "https://learn-arduino-red.vercel.app/#lesson-16"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://learn-arduino-red.vercel.app/#lesson-16",
+      "sourceUrl": "https://learn-arduino-red.vercel.app/",
+      "routeRevalidated": false,
+      "sourceFile": "original/assets/main-3CRPKzgL.js",
+      "data": {
+        "id": "project",
+        "title": "Build a project",
+        "cardTitle": "16. Build a project",
+        "thumb": "gears",
+        "heading": "Parking sensor",
+        "lede": "Put it all together: the distance sensor watches the obstacle and a traffic light tells the driver when to stop. Click the lights to move the thresholds.",
+        "features": [
+          [
+            "logic",
+            "Decisions with comparisons"
+          ],
+          [
+            "lights",
+            "Three outputs, one for each colour"
+          ],
+          [
+            "sensor",
+            "Reuses the distance code from lesson 7"
+          ]
+        ],
+        "pinout": [
+          [
+            "5V · GND",
+            "Sensor power",
+            "GND is bridged to the light module.",
+            "#d64a3a"
+          ],
+          [
+            "D9 · D10",
+            "Trig · Echo",
+            "Same as lesson 7.",
+            "#3d6fc4"
+          ],
+          [
+            "D4",
+            "Red",
+            "On when the obstacle is close.",
+            "#ee7f62"
+          ],
+          [
+            "D3",
+            "Yellow",
+            "On in between.",
+            "#f0b53a"
+          ],
+          [
+            "D2",
+            "Green",
+            "On when it is far away.",
+            "#3fae6a"
+          ]
+        ],
+        "example": [
+          "The loop measures distance exactly as in lesson 7.",
+          "A comparison like <code>cm &gt; 30</code> is either true (1) or false (0).",
+          "Writing it straight to a pin turns that LED on or off — no <code>if</code> needed.",
+          "Only one condition can be true at a time, so exactly one light is lit."
+        ],
+        "specs": [
+          [
+            "Parts",
+            "Uno, HC-SR04, traffic light module"
+          ],
+          [
+            "Wires",
+            "8 jumpers"
+          ],
+          [
+            "Thresholds",
+            "Adjustable"
+          ],
+          [
+            "Update rate",
+            "≈ 15 times a second"
+          ],
+          [
+            "Next step",
+            "Add a buzzer from lesson 8"
+          ]
+        ],
+        "params": [
+          null,
+          {
+            "key": "far",
+            "part": "lights",
+            "label": "Green beyond",
+            "type": "range",
+            "min": 10,
+            "max": 50,
+            "step": 1,
+            "value": 30,
+            "unit": "cm"
+          },
+          {
+            "key": "near",
+            "part": "lights",
+            "label": "Red within",
+            "type": "range",
+            "min": 3,
+            "max": 45,
+            "step": 1,
+            "value": 15,
+            "unit": "cm"
+          }
+        ],
+        "code": "const int TRIG = 9, ECHO = 10;\nconst int RED = 4, YLW = 3, GRN = 2;\n\nvoid setup() {\n  pinMode(TRIG, OUTPUT);\n  pinMode(ECHO, INPUT);\n  for (int p = 2; p <= 4; p++)\n    pinMode(p, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(TRIG, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(TRIG, LOW);\n  long cm = pulseIn(ECHO, HIGH) / 58;\n\n  digitalWrite(GRN, cm > {{far}});\n  digitalWrite(YLW, cm > {{near}} && cm <= {{far}});\n  digitalWrite(RED, cm <= {{near}});\n  delay(60);\n}",
+        "callouts": [
+          {
+            "anchor": "part:sensor",
+            "icon": "sensor",
+            "wide": true,
+            "title": "Distance Sensor",
+            "body": "Keeps an eye on the obstacle.",
+            "x": 0,
+            "y": -350,
+            "w": 250,
+            "side": "bottom",
+            "at": 200,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:lights",
+            "icon": "lights",
+            "title": "Traffic Light",
+            "body": "Click it to change the thresholds.",
+            "x": 290,
+            "y": -350,
+            "w": 238,
+            "side": "bottom",
+            "at": 40,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "mcu",
+            "icon": "logic",
+            "title": "Your Logic",
+            "body": "Comparisons choose which light is on.",
+            "x": -498,
+            "y": 130,
+            "w": 250,
+            "side": "top",
+            "at": 150,
+            "leg": 40,
+            "ring": true
+          },
+          {
+            "anchor": "part:obstacle",
+            "icon": "car",
+            "wide": true,
+            "title": "Obstacle",
+            "body": "Drag it closer and watch the lights.",
+            "x": 270,
+            "y": 160,
+            "w": 238,
+            "side": "left",
+            "at": 46,
+            "leg": 40,
+            "ring": true
+          }
+        ],
+        "sim": "project"
+      },
+      "omittedExpressions": 2
+    }
+  ]
+}

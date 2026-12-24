@@ -1,0 +1,1756 @@
+{
+  "schemaVersion": 1,
+  "id": "cheatsheet-reliability",
+  "courseId": "system-design",
+  "title": {
+    "vi": "Độ tin cậy",
+    "en": "Reliability"
+  },
+  "summary": {
+    "vi": "Duy trì dịch vụ khi một thành phần hỏng, giới hạn tác động của máy khách hoặc dịch vụ chậm và lần tìm nguyên nhân sự cố.",
+    "en": "Everything fails eventually. How to survive one failure, stop one bad client or one slow dependency from taking the rest down, and find out what broke."
+  },
+  "relatedModule": "reliability",
+  "sections": [
+    {
+      "kind": "path",
+      "title": {
+        "vi": "Các lớp bảo vệ",
+        "en": "Lines of defence"
+      },
+      "note": {
+        "vi": "Mỗi lớp xử lý phần rủi ro còn lọt qua lớp trước.",
+        "en": "Each one catches what the one before lets through."
+      },
+      "steps": [
+        {
+          "title": {
+            "vi": "Dự phòng",
+            "en": "Duplicate"
+          },
+          "text": {
+            "vi": "Đặt hai bản ở các vùng sẵn sàng khác nhau.",
+            "en": "Two of everything, in different zones."
+          },
+          "see": {
+            "lessonId": "redundancy",
+            "step": "zones"
+          }
+        },
+        {
+          "title": {
+            "vi": "Giới hạn",
+            "en": "Limit"
+          },
+          "text": {
+            "vi": "Cấp hạn mức cho từng máy khách và từ chối sớm phần vượt mức.",
+            "en": "A budget per client. Reject the excess early."
+          },
+          "see": {
+            "lessonId": "rate-limiting",
+            "step": "gate"
+          }
+        },
+        {
+          "title": {
+            "vi": "Đặt thời hạn",
+            "en": "Time out"
+          },
+          "text": {
+            "vi": "Dừng chờ kịp lúc và có phương án thay thế.",
+            "en": "Give up in time, and have a fallback."
+          },
+          "see": {
+            "lessonId": "timeouts-retries",
+            "step": "timeout"
+          }
+        },
+        {
+          "title": {
+            "vi": "Thử lại có kiểm soát",
+            "en": "Retry with care"
+          },
+          "text": {
+            "vi": "Tăng dần khoảng nghỉ, thêm độ lệch ngẫu nhiên và giới hạn số lần.",
+            "en": "Back off, add jitter, cap the attempts."
+          },
+          "see": {
+            "lessonId": "timeouts-retries",
+            "step": "backoff"
+          }
+        },
+        {
+          "title": {
+            "vi": "Ngắt mạch",
+            "en": "Break the circuit"
+          },
+          "text": {
+            "vi": "Tạm ngừng gọi dịch vụ đã ngừng hoạt động.",
+            "en": "Stop calling what is down."
+          },
+          "see": {
+            "lessonId": "timeouts-retries",
+            "step": "open"
+          }
+        },
+        {
+          "title": {
+            "vi": "Quan sát",
+            "en": "Observe"
+          },
+          "text": {
+            "vi": "Dùng chỉ số, nhật ký và dấu vết để cảnh báo theo ảnh hưởng đến người dùng.",
+            "en": "Metrics, logs, traces. Alert on what users feel."
+          },
+          "see": {
+            "lessonId": "observability",
+            "step": "metrics"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "numbers",
+      "title": {
+        "vi": "Dự phòng và chuyển đổi khi lỗi — Thời gian ngừng mỗi năm",
+        "en": "Redundancy & failover — Annual downtime by availability"
+      },
+      "rows": [
+        {
+          "label": {
+            "vi": "99%",
+            "en": "99%"
+          },
+          "value": {
+            "vi": "ngừng khoảng 3,7 ngày mỗi năm",
+            "en": "3.7 days down a year"
+          },
+          "see": {
+            "lessonId": "redundancy",
+            "step": "chain"
+          }
+        },
+        {
+          "label": {
+            "vi": "99,9%",
+            "en": "99.9%"
+          },
+          "value": {
+            "vi": "8,8 giờ",
+            "en": "8.8 hours"
+          },
+          "see": {
+            "lessonId": "redundancy",
+            "step": "chain"
+          }
+        },
+        {
+          "label": {
+            "vi": "99,99%",
+            "en": "99.99%"
+          },
+          "value": {
+            "vi": "53 phút",
+            "en": "53 minutes"
+          },
+          "see": {
+            "lessonId": "redundancy",
+            "step": "chain"
+          }
+        },
+        {
+          "label": {
+            "vi": "99,999%",
+            "en": "99.999%"
+          },
+          "value": {
+            "vi": "5 phút",
+            "en": "5 minutes"
+          },
+          "see": {
+            "lessonId": "redundancy",
+            "step": "chain"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Dự phòng và chuyển đổi khi lỗi — Các mức sẵn sàng · Lưu ý",
+        "en": "Redundancy & failover — The nines · Notes"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Ba thành phần độc lập nối tiếp đạt 0,999 × 0,999 × 0,999 ≈ 99,7%, tương đương khoảng 26 giờ ngừng mỗi năm.",
+            "en": "When all three independent components must work, availability is 0.999 × 0.999 × 0.999 ≈ 99.7%, about 26 hours down per year."
+          },
+          "see": {
+            "lessonId": "redundancy",
+            "step": "chain"
+          }
+        },
+        {
+          "text": {
+            "vi": "Nếu sự cố độc lập và chuyển đổi tức thì, hai bản song song cùng đạt 99,9% cho kết quả 99,9999%. Thực tế còn thời gian chuyển đổi và rủi ro chung về địa điểm, mạng và mã.",
+            "en": "With independent failures and instant failover, two parallel 99.9% copies give 99.9999%. Shared facilities, networks, code and failover delays reduce real availability."
+          },
+          "see": {
+            "lessonId": "redundancy",
+            "step": "spares"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Dự phòng và chuyển đổi khi lỗi — Để các bản không cùng hỏng",
+        "en": "Redundancy & failover — Copies must fail independently"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Điểm lỗi duy nhất là thành phần mà chỉ cần nó hỏng, toàn hệ thống sẽ dừng.",
+            "en": "A single point of failure is anything whose failure alone takes the system down."
+          },
+          "see": {
+            "lessonId": "redundancy",
+            "step": "break"
+          }
+        },
+        {
+          "text": {
+            "vi": "Nguồn điện, mạng, giá máy, phiên bản phần mềm hoặc cấu hình chung có thể làm nhiều bản hỏng cùng lúc.",
+            "en": "Correlated failures hit many copies at once: shared power, network, racks, software version, or the same bad config push."
+          },
+          "see": {
+            "lessonId": "redundancy",
+            "step": "power"
+          }
+        },
+        {
+          "text": {
+            "vi": "Phân tán bản sao qua các vùng sẵn sàng có nguồn điện và mạng độc lập.",
+            "en": "Spread copies across availability zones: separate data centers with their own power and network."
+          },
+          "see": {
+            "lessonId": "redundancy",
+            "step": "zones"
+          }
+        },
+        {
+          "text": {
+            "vi": "Vùng còn lại phải đủ sức gánh toàn bộ tải.",
+            "en": "The surviving zone must be able to carry all the traffic alone."
+          },
+          "see": {
+            "lessonId": "redundancy",
+            "step": "switch"
+          }
+        },
+        {
+          "text": {
+            "vi": "Cả khu vực cũng có thể hỏng. Dùng hai khu vực tốn kém, bản sao qua đại dương có thể trễ khoảng 100 ms.",
+            "en": "Regions fail too, but two regions are expensive: across an ocean, data replicates about 100 ms behind."
+          },
+          "see": {
+            "lessonId": "redundancy",
+            "step": "regions"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "numbers",
+      "title": {
+        "vi": "Dự phòng và chuyển đổi khi lỗi — Một lần chuyển đổi",
+        "en": "Redundancy & failover — A failover in numbers"
+      },
+      "rows": [
+        {
+          "label": {
+            "vi": "Phát hiện sau 3 lần kiểm tra không phản hồi",
+            "en": "Detect: 3 missed health checks"
+          },
+          "value": {
+            "vi": "10 giây",
+            "en": "10 s"
+          },
+          "see": {
+            "lessonId": "redundancy",
+            "step": "targets"
+          }
+        },
+        {
+          "label": {
+            "vi": "Nâng bản phụ lên làm bản chính",
+            "en": "Promote the follower"
+          },
+          "value": {
+            "vi": "20 giây",
+            "en": "20 s"
+          },
+          "see": {
+            "lessonId": "redundancy",
+            "step": "targets"
+          }
+        },
+        {
+          "label": {
+            "vi": "Kết nối lại ứng dụng",
+            "en": "Reconnect the apps"
+          },
+          "value": {
+            "vi": "30 giây",
+            "en": "30 s"
+          },
+          "see": {
+            "lessonId": "redundancy",
+            "step": "targets"
+          }
+        }
+      ],
+      "note": {
+        "vi": "RTO là mục tiêu thời gian phục hồi. Ví dụ này cần khoảng một phút. RPO là mức mất dữ liệu có thể chấp nhận. Ví dụ có thể mất khoảng 2 giây ghi bất đồng bộ. Sao chép đồng bộ có thể đưa mức mất về 0 với lỗi này nhưng làm chậm ghi.",
+        "en": "RTO sets the recovery time objective. The example takes about a minute. RPO sets the acceptable data loss window, about 2 s of asynchronous writes here. Synchronous replication can bring that loss to zero for this failure at the cost of slower writes."
+      }
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Dự phòng và chuyển đổi khi lỗi — Khi thay đổi gây sự cố",
+        "en": "Redundancy & failover — Most outages are changes"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Nếu đồng loạt cập nhật cả hai vùng, cùng một yêu cầu có thể làm mọi bản gặp lỗi.",
+            "en": "A release with a bug goes to every server in both zones at once, and every copy crashes on the same request. Identical copies fail identically."
+          },
+          "see": {
+            "lessonId": "redundancy",
+            "step": "release"
+          }
+        },
+        {
+          "text": {
+            "vi": "Thử bản mới trên một máy hoặc 1% lưu lượng rồi so tỷ lệ lỗi và độ trễ với phần còn lại.",
+            "en": "Canary: one server, or 1% of traffic, gets the new version first. Compare its error rate and latency with the rest."
+          },
+          "see": {
+            "lessonId": "redundancy",
+            "step": "canary"
+          }
+        },
+        {
+          "text": {
+            "vi": "Nếu xấu đi, quay lại ngay để chỉ khoảng 1% người dùng bị ảnh hưởng ngắn hạn. Nếu ổn, tăng lên 10%, 50%, 100% lần lượt từng vùng.",
+            "en": "Looks worse? Roll back: 1% of users were affected, briefly. Looks good? Continue to 10%, 50%, 100%, one zone at a time."
+          },
+          "see": {
+            "lessonId": "redundancy",
+            "step": "canary"
+          }
+        },
+        {
+          "text": {
+            "vi": "Cờ tính năng cho phép đưa mã lên khi còn tắt, bật dần và tắt nhanh khi cần.",
+            "en": "Feature flags: ship the code turned off, turn it on gradually, and off instantly if needed."
+          },
+          "see": {
+            "lessonId": "redundancy",
+            "step": "canary"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Dự phòng và chuyển đổi khi lỗi — Diễn tập chuyển đổi",
+        "en": "Redundancy & failover — Untested failover doesn’t work"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Cấu hình có thể lệch, máy dự phòng quá nhỏ hoặc tập lệnh có lỗi nếu lâu không chạy.",
+            "en": "A path that never runs quietly rots: a config drifts, the spare is too small, a script has a typo."
+          },
+          "see": {
+            "lessonId": "redundancy",
+            "step": "drill"
+          }
+        },
+        {
+          "text": {
+            "vi": "Chủ động tạo lỗi có kiểm soát trong giờ làm việc và theo dõi phản ứng.",
+            "en": "Chaos engineering: break things on purpose, in working hours, and watch the system cope."
+          },
+          "see": {
+            "lessonId": "redundancy",
+            "step": "drill"
+          }
+        },
+        {
+          "text": {
+            "vi": "Lên lịch diễn tập nhỏ, mỗi lần một lỗi.",
+            "en": "Start small: a planned game day, one failure at a time."
+          },
+          "see": {
+            "lessonId": "redundancy",
+            "step": "drill"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Giới hạn tốc độ — Chặn ngay tại cổng",
+        "en": "Rate limiting — A limiter at the front door"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Một tập lệnh lỗi gửi 5.000 yêu cầu/giây có thể chiếm hết công suất chung.",
+            "en": "One buggy script at 5,000 requests a second starves everyone else. Shared capacity needs a fairness rule."
+          },
+          "see": {
+            "lessonId": "rate-limiting",
+            "step": "loop"
+          }
+        },
+        {
+          "text": {
+            "vi": "Tại cổng API, cấp hạn mức theo khóa API, mã người dùng hoặc địa chỉ IP.",
+            "en": "Put the limiter in the gateway. Each client (API key, user id or IP address) gets a budget."
+          },
+          "see": {
+            "lessonId": "rate-limiting",
+            "step": "gate"
+          }
+        },
+        {
+          "text": {
+            "vi": "Vượt mức thì trả 429 Too Many Requests trước khi gọi dịch vụ phía sau.",
+            "en": "Over budget: an immediate 429 Too Many Requests, before it costs the API anything."
+          },
+          "see": {
+            "lessonId": "rate-limiting",
+            "step": "wait"
+          }
+        },
+        {
+          "text": {
+            "vi": "Gửi Retry-After: 30 để hẹn thử lại sau 30 giây, kèm hạn mức và phần còn lại.",
+            "en": "Say when to come back: Retry-After: 30, plus headers with the limit and what is left."
+          },
+          "see": {
+            "lessonId": "rate-limiting",
+            "step": "wait"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "lookup",
+      "title": {
+        "vi": "Giới hạn tốc độ — Các cách đếm",
+        "en": "Rate limiting — How it counts"
+      },
+      "rows": [
+        {
+          "when": {
+            "vi": "Cửa sổ cố định",
+            "en": "Fixed window"
+          },
+          "use": {
+            "vi": "Cửa sổ cố định đặt lại ở giây 00. Nhận 100 lượt lúc 0:59 và 100 lượt lúc 1:00 thành 200 lượt trong hai giây.",
+            "en": "Count per calendar minute, reset at :00 · Leaks at the edge: 100 at 0:59 and 100 at 1:00 is 200 in two seconds"
+          },
+          "see": {
+            "lessonId": "rate-limiting",
+            "step": "windows"
+          }
+        },
+        {
+          "when": {
+            "vi": "Cửa sổ trượt",
+            "en": "Sliding window"
+          },
+          "use": {
+            "vi": "Cửa sổ trượt đếm 60 giây gần nhất để tránh dồn ở ranh giới.",
+            "en": "Count the rolling last 60 seconds · Smooths that edge"
+          },
+          "see": {
+            "lessonId": "rate-limiting",
+            "step": "windows"
+          }
+        },
+        {
+          "when": {
+            "vi": "Thùng token",
+            "en": "Token bucket"
+          },
+          "use": {
+            "vi": "Thùng token được nạp đều, mỗi yêu cầu lấy một token. Dung lượng thùng giới hạn đợt tăng ngắn, tốc độ nạp giới hạn mức trung bình.",
+            "en": "A bucket refilled at a steady rate. Each request takes a token · The bucket size allows short bursts, the refill rate caps the average"
+          },
+          "see": {
+            "lessonId": "rate-limiting",
+            "step": "bucket"
+          }
+        },
+        {
+          "when": {
+            "vi": "Thùng rò",
+            "en": "Leaky bucket"
+          },
+          "use": {
+            "vi": "Thùng rò xếp hàng và nhả đều để bảo vệ API đối tác nhạy với tải.",
+            "en": "Queue requests and release them at a fixed pace · A steady outflow, for a fragile partner API"
+          },
+          "see": {
+            "lessonId": "rate-limiting",
+            "step": "bucket"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Giới hạn tốc độ — Nhiều cổng dùng chung hạn mức",
+        "en": "Rate limiting — Many gateways, one budget"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Mười cổng đếm riêng có thể cho phép gấp mười lần hạn mức.",
+            "en": "Ten gateways that each count alone give a client ten times its limit."
+          },
+          "see": {
+            "lessonId": "rate-limiting",
+            "step": "shared"
+          }
+        },
+        {
+          "text": {
+            "vi": "Dùng kho chung nhanh như Redis, mỗi yêu cầu tăng bộ đếm nguyên tử một lần, khoảng 1 ms.",
+            "en": "Keep the counters in a shared, fast store, often Redis: one atomic increment per request, about 1 ms."
+          },
+          "see": {
+            "lessonId": "rate-limiting",
+            "step": "shared"
+          }
+        },
+        {
+          "text": {
+            "vi": "Có thể đếm cục bộ và đồng bộ mỗi giây để đổi một phần độ chính xác lấy tốc độ.",
+            "en": "Or trade a little accuracy for speed: count locally and sync every second."
+          },
+          "see": {
+            "lessonId": "rate-limiting",
+            "step": "shared"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "numbers",
+      "title": {
+        "vi": "Giới hạn tốc độ — Nhiều lớp hạn mức",
+        "en": "Rate limiting — Layer the limits"
+      },
+      "rows": [
+        {
+          "label": {
+            "vi": "Người dùng",
+            "en": "Per user"
+          },
+          "value": {
+            "vi": "Theo người dùng để chặn tập lệnh mất kiểm soát.",
+            "en": "stops one runaway script"
+          },
+          "see": {
+            "lessonId": "rate-limiting",
+            "step": "tenant"
+          }
+        },
+        {
+          "label": {
+            "vi": "Tổ chức",
+            "en": "Per tenant"
+          },
+          "value": {
+            "vi": "Theo khách hàng tổ chức dựa trên gói dịch vụ.",
+            "en": "sized by the customer’s plan"
+          },
+          "see": {
+            "lessonId": "rate-limiting",
+            "step": "tenant"
+          }
+        },
+        {
+          "label": {
+            "vi": "Điểm cuối",
+            "en": "Per endpoint"
+          },
+          "value": {
+            "vi": "Theo điểm cuối, giảm hạn mức với thao tác tốn tài nguyên.",
+            "en": "lower for expensive ones"
+          },
+          "see": {
+            "lessonId": "rate-limiting",
+            "step": "tenant"
+          }
+        },
+        {
+          "label": {
+            "vi": "Toàn hệ thống",
+            "en": "Global"
+          },
+          "value": {
+            "vi": "Toàn hệ thống để chặn tổng tải vượt trần.",
+            "en": "a ceiling for everything"
+          },
+          "see": {
+            "lessonId": "rate-limiting",
+            "step": "tenant"
+          }
+        }
+      ],
+      "note": {
+        "vi": "10.000 người của một khách hàng đều trong hạn mức riêng vẫn có thể chiếm 70% công suất.",
+        "en": "Per-user limits can’t see 10,000 well-behaved users of one customer who together take 70% of your capacity."
+      }
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Giới hạn tốc độ — Giảm tải có chọn lọc",
+        "en": "Rate limiting — Shedding load"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Ngày ra mắt, tổng nhu cầu có thể quá lớn dù từng máy khách đều tuân thủ hạn mức.",
+            "en": "Limits stop one client hogging capacity. On launch day everyone arrives at once, and the total is still too much."
+          },
+          "see": {
+            "lessonId": "rate-limiting",
+            "step": "shed"
+          }
+        },
+        {
+          "text": {
+            "vi": "Tạm dừng tải trước, gợi ý và phân tích nền.",
+            "en": "Drop background work first: prefetching, recommendations, analytics."
+          },
+          "see": {
+            "lessonId": "rate-limiting",
+            "step": "shed"
+          }
+        },
+        {
+          "text": {
+            "vi": "Giữ đăng nhập và thanh toán hoạt động.",
+            "en": "Keep logins and checkouts working."
+          },
+          "see": {
+            "lessonId": "rate-limiting",
+            "step": "shed"
+          }
+        },
+        {
+          "text": {
+            "vi": "Chủ động từ chối một phần yêu cầu để tránh làm hỏng tất cả.",
+            "en": "Failing some requests on purpose beats failing all of them by accident."
+          },
+          "see": {
+            "lessonId": "rate-limiting",
+            "step": "shed"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Thời hạn và thử lại — Giới hạn thời gian chờ",
+        "en": "Timeouts & retries — Timeouts"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Một dịch vụ chậm từ 50 ms lên 30 giây có thể giữ hết 200 luồng trong vòng một phút và gây lỗi dây chuyền.",
+            "en": "A call with no limit holds a thread while it waits. A dependency that answers in 30 s instead of 50 ms ties up all 200 threads within a minute: a cascading failure."
+          },
+          "see": {
+            "lessonId": "timeouts-retries",
+            "step": "slow"
+          }
+        },
+        {
+          "text": {
+            "vi": "Đặt thời hạn mỗi lần gọi nhỉnh hơn p99 của dịch vụ đích nếu còn đủ thời gian, luôn chừa thời gian trả lời bên gọi.",
+            "en": "Give every outgoing call a timeout: a bit above the dependency’s p99, and shorter than your own caller’s."
+          },
+          "see": {
+            "lessonId": "timeouts-retries",
+            "step": "timeout"
+          }
+        },
+        {
+          "text": {
+            "vi": "Có thể nhận đơn ở trạng thái chờ thanh toán và thu tiền sau.",
+            "en": "Degrade gracefully: take the order as “payment pending” and charge it shortly after."
+          },
+          "see": {
+            "lessonId": "timeouts-retries",
+            "step": "timeout"
+          }
+        },
+        {
+          "text": {
+            "vi": "Truyền tiếp thời gian còn lại theo yêu cầu. Hết thời gian thì dừng ngay.",
+            "en": "Deadlines: pass the time that is left along with the request. With none left, stop at once."
+          },
+          "see": {
+            "lessonId": "timeouts-retries",
+            "step": "deadline"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Thời hạn và thử lại — Thử lại",
+        "en": "Timeouts & retries — Retries"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Chỉ thử lại lỗi tạm thời như hết hạn hoặc 503 khi thao tác an toàn. Lỗi 400 cần sửa yêu cầu.",
+            "en": "Retry what might work next time: timeouts and 503s. A 400 just fails again."
+          },
+          "see": {
+            "lessonId": "timeouts-retries",
+            "step": "retry"
+          }
+        },
+        {
+          "text": {
+            "vi": "Tăng thời gian chờ theo cấp số nhân từ 100 ms lên 200 rồi 400 ms.",
+            "en": "Exponential backoff: wait 100 ms, then 200, then 400."
+          },
+          "see": {
+            "lessonId": "timeouts-retries",
+            "step": "backoff"
+          }
+        },
+        {
+          "text": {
+            "vi": "Thêm độ lệch ngẫu nhiên để hàng nghìn máy không thử lại cùng lúc.",
+            "en": "Jitter: add randomness, so thousands of clients don’t retry in the same instant."
+          },
+          "see": {
+            "lessonId": "timeouts-retries",
+            "step": "backoff"
+          }
+        },
+        {
+          "text": {
+            "vi": "Giới hạn số lần và dành khoảng 10% lưu lượng cho việc thử lại.",
+            "en": "Cap the attempts, and cap retries at about 10% of traffic: a retry budget."
+          },
+          "see": {
+            "lessonId": "timeouts-retries",
+            "step": "backoff"
+          }
+        },
+        {
+          "text": {
+            "vi": "Ba lần thử lại ngay tạo bốn yêu cầu. Qua ba tầng có thể thành 64 lượt gọi cho một lần nhấp.",
+            "en": "Three immediate retries turn every failure into four requests. Stacked across three layers, that is up to 64 calls for one click."
+          },
+          "see": {
+            "lessonId": "timeouts-retries",
+            "step": "storm"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "lookup",
+      "title": {
+        "vi": "Thời hạn và thử lại — Bộ ngắt mạch",
+        "en": "Timeouts & retries — Circuit breaker"
+      },
+      "rows": [
+        {
+          "when": {
+            "vi": "Đóng",
+            "en": "Closed"
+          },
+          "use": {
+            "vi": "cho gọi và đếm lỗi.",
+            "en": "Calls pass through, and failures are counted"
+          },
+          "see": {
+            "lessonId": "timeouts-retries",
+            "step": "closed"
+          }
+        },
+        {
+          "when": {
+            "vi": "Mở",
+            "en": "Open"
+          },
+          "use": {
+            "vi": "khi vượt ngưỡng, báo lỗi ngay mà không gọi.",
+            "en": "Past a threshold: fail instantly, without trying"
+          },
+          "see": {
+            "lessonId": "timeouts-retries",
+            "step": "open"
+          }
+        },
+        {
+          "when": {
+            "vi": "Hé mở",
+            "en": "Half-open"
+          },
+          "use": {
+            "vi": "mỗi 30 giây cho thử một lượt, thành công thì đóng lại.",
+            "en": "Every 30 s, one trial call. A success closes it again"
+          },
+          "see": {
+            "lessonId": "timeouts-retries",
+            "step": "closed"
+          }
+        }
+      ],
+      "note": {
+        "vi": "Mỗi lần chờ dịch vụ hỏng có thể tốn 800 ms. Ngắt mạch giúp dừng gọi rồi khôi phục lưu lượng dần.",
+        "en": "Even with timeouts, every call to a dead service wastes 800 ms finding out. The breaker stops asking, and lets traffic back gradually."
+      }
+    },
+    {
+      "kind": "path",
+      "title": {
+        "vi": "Thời hạn và thử lại — Khóa lũy đẳng",
+        "en": "Timeouts & retries — Idempotency keys"
+      },
+      "steps": [
+        {
+          "title": {
+            "vi": "Gửi khóa",
+            "en": "Send key"
+          },
+          "text": {
+            "vi": "Tạo khóa riêng cho từng đơn và dùng lại khóa đó ở mọi lần thử.",
+            "en": "Send a unique key per order with every attempt."
+          },
+          "see": {
+            "lessonId": "timeouts-retries",
+            "step": "key"
+          }
+        },
+        {
+          "title": {
+            "vi": "Lưu kết quả",
+            "en": "Store result"
+          },
+          "text": {
+            "vi": "Dịch vụ lưu kết quả theo khóa.",
+            "en": "The service stores the result under that key."
+          },
+          "see": {
+            "lessonId": "timeouts-retries",
+            "step": "key"
+          }
+        },
+        {
+          "title": {
+            "vi": "Dùng lại",
+            "en": "Reuse"
+          },
+          "text": {
+            "vi": "Nếu khóa trùng, trả kết quả đã lưu mà không thu thêm.",
+            "en": "A duplicate gets the stored result back, not a second charge."
+          },
+          "see": {
+            "lessonId": "timeouts-retries",
+            "step": "key"
+          }
+        }
+      ],
+      "note": {
+        "vi": "Thẻ đã bị trừ tiền nhưng phản hồi thất lạc. Thử lại có thể trừ tiền lần hai. Thao tác lũy đẳng có cùng tác động dù thực hiện một hay hai lần.",
+        "en": "The card is charged, the response is lost on the way back, the caller retries: charged twice. Anything that may be retried must be idempotent: twice has the same effect as once."
+      }
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Thời hạn và thử lại — Cô lập tài nguyên",
+        "en": "Timeouts & retries — Bulkheads"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Chia riêng 40 luồng cho thanh toán, 40 cho tồn kho và phần còn lại cho việc khác.",
+            "en": "Give each dependency its own pool: 40 threads for payments, 40 for inventory, the rest for everything else."
+          },
+          "see": {
+            "lessonId": "timeouts-retries",
+            "step": "pools"
+          }
+        },
+        {
+          "text": {
+            "vi": "Khi thanh toán chậm, chỉ 40 luồng của nó bị giữ. Duyệt hàng, tìm kiếm và giỏ hàng vẫn chạy.",
+            "en": "When payments is slow, only its 40 fill up. Browsing, search and the cart keep working."
+          },
+          "see": {
+            "lessonId": "timeouts-retries",
+            "step": "pools"
+          }
+        },
+        {
+          "text": {
+            "vi": "Thời hạn giới hạn thời gian một cuộc gọi chiếm chỗ. Chia nhóm luồng giới hạn số cuộc gọi có thể chiếm chỗ.",
+            "en": "Timeouts limit how long one call can hurt you. Bulkheads limit how many calls can."
+          },
+          "see": {
+            "lessonId": "timeouts-retries",
+            "step": "pools"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "lookup",
+      "title": {
+        "vi": "Thời hạn và thử lại — Chọn biện pháp theo sự cố",
+        "en": "Timeouts & retries — Which tool for which trouble"
+      },
+      "rows": [
+        {
+          "when": {
+            "vi": "Chậm",
+            "en": "Slow"
+          },
+          "use": {
+            "vi": "thời hạn và phương án thay thế.",
+            "en": "A timeout and a fallback"
+          },
+          "see": {
+            "lessonId": "timeouts-retries",
+            "step": "timeout"
+          }
+        },
+        {
+          "when": {
+            "vi": "Chập chờn",
+            "en": "Flaky for a moment"
+          },
+          "use": {
+            "vi": "thử lại sau khoảng nghỉ tăng dần có độ lệch ngẫu nhiên.",
+            "en": "A retry with backoff and jitter"
+          },
+          "see": {
+            "lessonId": "timeouts-retries",
+            "step": "backoff"
+          }
+        },
+        {
+          "when": {
+            "vi": "Quá tải",
+            "en": "Overloaded"
+          },
+          "use": {
+            "vi": "giãn lần gọi và giới hạn lượng thử lại.",
+            "en": "Backing off. A retry budget"
+          },
+          "see": {
+            "lessonId": "timeouts-retries",
+            "step": "backoff"
+          }
+        },
+        {
+          "when": {
+            "vi": "Ngừng hoạt động",
+            "en": "Down"
+          },
+          "use": {
+            "vi": "ngắt mạch.",
+            "en": "A circuit breaker"
+          },
+          "see": {
+            "lessonId": "timeouts-retries",
+            "step": "open"
+          }
+        },
+        {
+          "when": {
+            "vi": "Thu tiền",
+            "en": "Taking money"
+          },
+          "use": {
+            "vi": "khóa lũy đẳng.",
+            "en": "An idempotency key"
+          },
+          "see": {
+            "lessonId": "timeouts-retries",
+            "step": "key"
+          }
+        },
+        {
+          "when": {
+            "vi": "Nhiều dịch vụ phụ thuộc",
+            "en": "One of many"
+          },
+          "use": {
+            "vi": "nhóm tài nguyên riêng cho từng dịch vụ.",
+            "en": "A bulkhead each"
+          },
+          "see": {
+            "lessonId": "timeouts-retries",
+            "step": "pools"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "lookup",
+      "title": {
+        "vi": "Khả năng quan sát — Ba tín hiệu",
+        "en": "Observability — Three signals"
+      },
+      "rows": [
+        {
+          "when": {
+            "vi": "Chỉ số",
+            "en": "Metrics"
+          },
+          "use": {
+            "vi": "Chỉ số cho biết có bất thường ở đâu qua chuỗi số liệu theo thời gian trên bảng theo dõi.",
+            "en": "Is something wrong, and where? · Numbers over time, in a time-series store with dashboards"
+          },
+          "see": {
+            "lessonId": "observability",
+            "step": "metrics"
+          }
+        },
+        {
+          "when": {
+            "vi": "Dấu vết",
+            "en": "Traces"
+          },
+          "use": {
+            "vi": "Dấu vết cho biết thời gian nằm ở chặng nào. Mỗi chặng là một span, cùng dùng một mã truy vết.",
+            "en": "Where does the time go? · Every hop of one request as a span, all joined by one trace id"
+          },
+          "see": {
+            "lessonId": "observability",
+            "step": "trace"
+          }
+        },
+        {
+          "when": {
+            "vi": "Nhật ký",
+            "en": "Logs"
+          },
+          "use": {
+            "vi": "Nhật ký ghi sự kiện, thời điểm và nguyên nhân dưới dạng JSON có cấu trúc.",
+            "en": "What happened, and why? · Timestamped events, written as structured JSON"
+          },
+          "see": {
+            "lessonId": "observability",
+            "step": "logs"
+          }
+        }
+      ],
+      "note": {
+        "vi": "Gắn mã yêu cầu tại cổng, truyền qua mọi dịch vụ và ghi vào từng dòng nhật ký để lọc được toàn bộ hành trình.",
+        "en": "Give every request an id at the gateway, pass it along, and put it in every log line. Filter by one id and you get one request’s story."
+      }
+    },
+    {
+      "kind": "numbers",
+      "title": {
+        "vi": "Khả năng quan sát — Các đại lượng nên đo",
+        "en": "Observability — What to measure"
+      },
+      "rows": [
+        {
+          "label": {
+            "vi": "Rate",
+            "en": "Rate"
+          },
+          "value": {
+            "vi": "số yêu cầu mỗi giây",
+            "en": "requests per second"
+          },
+          "see": {
+            "lessonId": "observability",
+            "step": "metrics"
+          }
+        },
+        {
+          "label": {
+            "vi": "Errors",
+            "en": "Errors"
+          },
+          "value": {
+            "vi": "tỷ lệ thất bại",
+            "en": "the share that fail"
+          },
+          "see": {
+            "lessonId": "observability",
+            "step": "metrics"
+          }
+        },
+        {
+          "label": {
+            "vi": "Duration",
+            "en": "Duration"
+          },
+          "value": {
+            "vi": "theo dõi p99 thay vì chỉ xem trung bình",
+            "en": "p99, not the average"
+          },
+          "see": {
+            "lessonId": "observability",
+            "step": "metrics"
+          }
+        }
+      ],
+      "note": {
+        "vi": "Dùng RED cho yêu cầu. Dùng USE cho máy chủ, gồm mức sử dụng, độ bão hòa và lỗi.",
+        "en": "Use RED for requests and USE for machines. USE tracks utilization, saturation and errors."
+      }
+    },
+    {
+      "kind": "numbers",
+      "title": {
+        "vi": "Khả năng quan sát — Cảnh báo theo trải nghiệm",
+        "en": "Observability — Alert on what users feel"
+      },
+      "rows": [
+        {
+          "label": {
+            "vi": "SLI",
+            "en": "SLI"
+          },
+          "value": {
+            "vi": "tỷ lệ lượt thanh toán dưới 1 giây",
+            "en": "checkouts faster than 1 s"
+          },
+          "see": {
+            "lessonId": "observability",
+            "step": "alert"
+          }
+        },
+        {
+          "label": {
+            "vi": "SLO",
+            "en": "SLO"
+          },
+          "value": {
+            "vi": "99,9% trong 30 ngày",
+            "en": "99.9% over 30 days"
+          },
+          "see": {
+            "lessonId": "observability",
+            "step": "alert"
+          }
+        },
+        {
+          "label": {
+            "vi": "Ngân sách lỗi",
+            "en": "Error budget"
+          },
+          "value": {
+            "vi": "cho phép 0,1% lượt chậm",
+            "en": "0.1% may be slow"
+          },
+          "see": {
+            "lessonId": "observability",
+            "step": "alert"
+          }
+        },
+        {
+          "label": {
+            "vi": "Giờ vừa qua",
+            "en": "Last hour"
+          },
+          "value": {
+            "vi": "1,4% chậm, gấp 14 lần mức cho phép, cần báo trực",
+            "en": "1.4% slow = 14× → page the on-call engineer"
+          },
+          "see": {
+            "lessonId": "observability",
+            "step": "alert"
+          }
+        }
+      ],
+      "note": {
+        "vi": "CPU trên 80% chưa đủ để gọi người trực. Khi còn ngân sách có thể ra tính năng, khi hết cần ưu tiên độ tin cậy.",
+        "en": "Don’t page for “CPU above 80%”: it fires constantly and often means nothing. While the budget lasts, ship features. When it is gone, fix reliability first."
+      }
+    },
+    {
+      "kind": "path",
+      "title": {
+        "vi": "Khả năng quan sát — Khi có sự cố",
+        "en": "Observability — In an incident"
+      },
+      "steps": [
+        {
+          "title": {
+            "vi": "Giảm tác động",
+            "en": "Mitigate"
+          },
+          "text": {
+            "vi": "Giảm thiệt hại trước bằng cách quay lại bản cũ và khôi phục dịch vụ.",
+            "en": "Mitigate first: roll back and restore service."
+          },
+          "see": {
+            "lessonId": "observability",
+            "step": "incident"
+          }
+        },
+        {
+          "title": {
+            "vi": "Xem thay đổi",
+            "en": "Check changes"
+          },
+          "text": {
+            "vi": "Xem thay đổi gần nhất, đánh dấu các lần triển khai và đổi cấu hình trên bảng theo dõi.",
+            "en": "Ask “what changed?” Keep deploys and config changes on the dashboards as markers."
+          },
+          "see": {
+            "lessonId": "observability",
+            "step": "incident"
+          }
+        },
+        {
+          "title": {
+            "vi": "Điều tra",
+            "en": "Investigate"
+          },
+          "text": {
+            "vi": "Tìm nguyên nhân gốc sau khi dịch vụ ổn định.",
+            "en": "Find the root cause afterwards."
+          },
+          "see": {
+            "lessonId": "observability",
+            "step": "incident"
+          }
+        },
+        {
+          "title": {
+            "vi": "Tổng kết",
+            "en": "Review"
+          },
+          "text": {
+            "vi": "Tổng kết không đổ lỗi, ghi diễn biến, tác động, nguyên nhân và việc cần làm để tránh tái diễn.",
+            "en": "Write a blameless post-mortem: timeline, impact, root cause, and the actions that stop it happening again."
+          },
+          "see": {
+            "lessonId": "observability",
+            "step": "review"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Khả năng quan sát — Từ cảnh báo đến nguyên nhân",
+        "en": "Observability — From page to cause"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Chỉ số cho thấy kho hàng và cơ sở dữ liệu nhanh, điểm chậm nằm trên đường thanh toán.",
+            "en": "Metrics: inventory and the database are fast. The slowness is on the payments path."
+          },
+          "see": {
+            "lessonId": "observability",
+            "step": "slow"
+          }
+        },
+        {
+          "text": {
+            "vi": "Dấu vết cho thấy 2,1 trong 2,4 giây dùng để chờ API chống gian lận bên ngoài.",
+            "en": "A trace: 2.1 of 2.4 seconds are spent waiting for a third-party fraud API."
+          },
+          "see": {
+            "lessonId": "observability",
+            "step": "trace"
+          }
+        },
+        {
+          "text": {
+            "vi": "Đặt thời hạn 300 ms và lưu đệm điểm đánh giá. Bảng theo dõi cho thấy p99 giảm từ 2,4 giây xuống 310 ms.",
+            "en": "The fix: a 300 ms timeout and cached scores. p99 drops from 2.4 s to 310 ms, and the same dashboard proves it."
+          },
+          "see": {
+            "lessonId": "observability",
+            "step": "fix"
+          }
+        },
+        {
+          "text": {
+            "vi": "Thiết lập đo đạc trước khi xảy ra sự cố.",
+            "en": "Instrument before you need it. The outage is the wrong time to add logging."
+          },
+          "see": {
+            "lessonId": "observability",
+            "step": "slow"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "numbers",
+      "title": {
+        "vi": "Các con số cần nhớ",
+        "en": "Numbers to remember"
+      },
+      "note": {
+        "vi": "Các mốc minh họa của bảng tra có thể khác tình huống trong mô phỏng.",
+        "en": "These reference examples may use different assumptions from the simulations."
+      },
+      "rows": [
+        {
+          "label": {
+            "vi": "Ngừng 8,8 giờ mỗi năm hoặc 43 phút mỗi tháng",
+            "en": "8.8 hours down a year, 43 minutes a month"
+          },
+          "value": {
+            "vi": "99,9%",
+            "en": "99.9%"
+          },
+          "see": {
+            "lessonId": "redundancy",
+            "step": "chain"
+          }
+        },
+        {
+          "label": {
+            "vi": "Ngừng 53 phút mỗi năm",
+            "en": "53 minutes down a year"
+          },
+          "value": {
+            "vi": "99,99%",
+            "en": "99.99%"
+          },
+          "see": {
+            "lessonId": "redundancy",
+            "step": "chain"
+          }
+        },
+        {
+          "label": {
+            "vi": "Ba thành phần độc lập nối tiếp cùng đạt 99,9%",
+            "en": "three independent 99.9% parts in a chain"
+          },
+          "value": {
+            "vi": "≈ 99,7%",
+            "en": "≈ 99.7%"
+          },
+          "see": {
+            "lessonId": "redundancy",
+            "step": "chain"
+          }
+        },
+        {
+          "label": {
+            "vi": "RTO và RPO trong ví dụ chuyển đổi",
+            "en": "RTO and RPO in the failover example"
+          },
+          "value": {
+            "vi": "1 phút · 2 s",
+            "en": "1 min · 2 s"
+          },
+          "see": {
+            "lessonId": "redundancy",
+            "step": "targets"
+          }
+        },
+        {
+          "label": {
+            "vi": "Lưu lượng thử bản mới",
+            "en": "of traffic for a canary"
+          },
+          "value": {
+            "vi": "1%",
+            "en": "1%"
+          },
+          "see": {
+            "lessonId": "redundancy",
+            "step": "canary"
+          }
+        },
+        {
+          "label": {
+            "vi": "Quá nhiều yêu cầu, kèm Retry-After",
+            "en": "Too Many Requests, with Retry-After"
+          },
+          "value": {
+            "vi": "429",
+            "en": "429"
+          },
+          "see": {
+            "lessonId": "rate-limiting",
+            "step": "wait"
+          }
+        },
+        {
+          "label": {
+            "vi": "Tải khi thử lại 3 lần và khi lặp qua 3 tầng",
+            "en": "load from 3 retries · across 3 layers"
+          },
+          "value": {
+            "vi": "4× · 64×",
+            "en": "4× · 64×"
+          },
+          "see": {
+            "lessonId": "timeouts-retries",
+            "step": "storm"
+          }
+        },
+        {
+          "label": {
+            "vi": "Phần lưu lượng dành cho thử lại",
+            "en": "of traffic may be retries"
+          },
+          "value": {
+            "vi": "≈ 10%",
+            "en": "≈ 10%"
+          },
+          "see": {
+            "lessonId": "timeouts-retries",
+            "step": "backoff"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "lookup",
+      "title": {
+        "vi": "Tra cứu theo dấu hiệu",
+        "en": "If you see this"
+      },
+      "rows": [
+        {
+          "when": {
+            "vi": "Mọi bản dự phòng cùng hỏng",
+            "en": "Every “redundant” copy went down together"
+          },
+          "why": {
+            "vi": "Cùng một trung tâm dữ liệu",
+            "en": "All of them in one data center"
+          },
+          "use": {
+            "vi": "Phân tán qua nhiều vùng",
+            "en": "Copies spread across zones"
+          },
+          "see": {
+            "lessonId": "redundancy",
+            "step": "power"
+          }
+        },
+        {
+          "when": {
+            "vi": "Chuyển đổi không thành công khi cần",
+            "en": "The failover didn’t work when it mattered"
+          },
+          "why": {
+            "vi": "Chưa từng diễn tập",
+            "en": "It had never been run"
+          },
+          "use": {
+            "vi": "Lên lịch diễn tập và tạo lỗi có kiểm soát",
+            "en": "Game days and chaos tests"
+          },
+          "see": {
+            "lessonId": "redundancy",
+            "step": "drill"
+          }
+        },
+        {
+          "when": {
+            "vi": "Mọi bản lỗi vài phút sau phát hành",
+            "en": "Every copy crashes minutes after a release"
+          },
+          "why": {
+            "vi": "Phát hành bản lỗi đồng loạt",
+            "en": "A bad change, everywhere at once"
+          },
+          "use": {
+            "vi": "Thử trên nhóm nhỏ và dùng cờ tính năng",
+            "en": "Canary releases. Feature flags"
+          },
+          "see": {
+            "lessonId": "redundancy",
+            "step": "release"
+          }
+        },
+        {
+          "when": {
+            "vi": "Vòng lặp của một khách hàng làm chậm API",
+            "en": "One customer’s loop slows the API for everyone"
+          },
+          "why": {
+            "vi": "Thiếu quy tắc chia công suất",
+            "en": "No fairness rule"
+          },
+          "use": {
+            "vi": "Giới hạn tốc độ tại cổng",
+            "en": "A rate limiter at the gateway"
+          },
+          "see": {
+            "lessonId": "rate-limiting",
+            "step": "loop"
+          }
+        },
+        {
+          "when": {
+            "vi": "Máy khách vượt nhiều lần hạn mức",
+            "en": "A client gets several times its limit"
+          },
+          "why": {
+            "vi": "Các cổng đếm riêng hoặc dồn lượt ở ranh giới cửa sổ",
+            "en": "Each gateway counts alone, or a fixed window leaks at its edge"
+          },
+          "use": {
+            "vi": "Dùng bộ đếm chung, cửa sổ trượt hoặc thùng token",
+            "en": "Shared counters. A sliding window or token bucket"
+          },
+          "see": {
+            "lessonId": "rate-limiting",
+            "step": "windows"
+          }
+        },
+        {
+          "when": {
+            "vi": "Hạn mức tăng theo số cổng",
+            "en": "Allowance grows with gateway count"
+          },
+          "why": {
+            "vi": "Mỗi cổng đếm riêng",
+            "en": "Gateways count independently"
+          },
+          "use": {
+            "vi": "Dùng bộ đếm nguyên tử chung",
+            "en": "Share an atomic counter"
+          },
+          "see": {
+            "lessonId": "rate-limiting",
+            "step": "shared"
+          }
+        },
+        {
+          "when": {
+            "vi": "Chậm mỗi tối dù từng người trong hạn mức",
+            "en": "Slow every night, though every user is within limits"
+          },
+          "why": {
+            "vi": "Tải cộng dồn của một tổ chức",
+            "en": "One tenant’s users add up"
+          },
+          "use": {
+            "vi": "Giới hạn theo tổ chức",
+            "en": "Limits per tenant"
+          },
+          "see": {
+            "lessonId": "rate-limiting",
+            "step": "tenant"
+          }
+        },
+        {
+          "when": {
+            "vi": "Ngày ra mắt mọi dịch vụ cùng lỗi",
+            "en": "Launch day: everything fails together"
+          },
+          "why": {
+            "vi": "Tổng cầu vượt công suất",
+            "en": "Total demand above capacity"
+          },
+          "use": {
+            "vi": "Bỏ việc ưu tiên thấp trước",
+            "en": "Shed low-priority work first"
+          },
+          "see": {
+            "lessonId": "rate-limiting",
+            "step": "shed"
+          }
+        },
+        {
+          "when": {
+            "vi": "Một dịch vụ chậm kéo sập cả trang không dùng nó",
+            "en": "One slow dependency takes down pages that don’t use it"
+          },
+          "why": {
+            "vi": "Chờ vô hạn làm cạn nhóm luồng chung",
+            "en": "Calls without timeouts fill the thread pool"
+          },
+          "use": {
+            "vi": "Đặt thời hạn, dùng phương án dự phòng và cô lập luồng",
+            "en": "Timeouts, fallbacks and bulkheads"
+          },
+          "see": {
+            "lessonId": "timeouts-retries",
+            "step": "slow"
+          }
+        },
+        {
+          "when": {
+            "vi": "Thanh toán chậm làm tê liệt tìm kiếm",
+            "en": "Slow payments stall search"
+          },
+          "why": {
+            "vi": "Dùng chung nhóm luồng",
+            "en": "Shared thread pool"
+          },
+          "use": {
+            "vi": "Cấp nhóm riêng cho mỗi dịch vụ",
+            "en": "Isolate dependency pools"
+          },
+          "see": {
+            "lessonId": "timeouts-retries",
+            "step": "pools"
+          }
+        },
+        {
+          "when": {
+            "vi": "Dịch vụ quá tải mãi không hồi phục",
+            "en": "A struggling service never recovers"
+          },
+          "why": {
+            "vi": "Thử lại ngay làm tăng tải",
+            "en": "Immediate retries multiply its load"
+          },
+          "use": {
+            "vi": "Giãn lần thử có độ lệch ngẫu nhiên, giới hạn thử lại và ngắt mạch",
+            "en": "Backoff with jitter, a retry budget, a circuit breaker"
+          },
+          "see": {
+            "lessonId": "timeouts-retries",
+            "step": "storm"
+          }
+        },
+        {
+          "when": {
+            "vi": "Khách bị thu tiền hai lần",
+            "en": "Customers charged twice"
+          },
+          "why": {
+            "vi": "Thử lại sau khi mất phản hồi",
+            "en": "A retry after a lost response"
+          },
+          "use": {
+            "vi": "Dùng khóa lũy đẳng",
+            "en": "Idempotency keys"
+          },
+          "see": {
+            "lessonId": "timeouts-retries",
+            "step": "key"
+          }
+        },
+        {
+          "when": {
+            "vi": "Trang chậm dù CPU bình thường",
+            "en": "“It’s slow”, and every CPU looks fine"
+          },
+          "why": {
+            "vi": "Chưa biết yêu cầu chờ ở đâu",
+            "en": "No view of where a request waits"
+          },
+          "use": {
+            "vi": "Xem RED rồi truy vết",
+            "en": "RED metrics, then a trace"
+          },
+          "see": {
+            "lessonId": "observability",
+            "step": "slow"
+          }
+        },
+        {
+          "when": {
+            "vi": "Báo trực suốt đêm mà không có sự cố",
+            "en": "The pager fires all night for nothing"
+          },
+          "why": {
+            "vi": "Chỉ dựa vào chỉ số như CPU",
+            "en": "Alerts on causes, such as CPU"
+          },
+          "use": {
+            "vi": "Cảnh báo theo tốc độ tiêu hao ngân sách lỗi của SLO",
+            "en": "SLO alerts on error-budget burn"
+          },
+          "see": {
+            "lessonId": "observability",
+            "step": "alert"
+          }
+        },
+        {
+          "when": {
+            "vi": "Lỗi tăng hai phút sau khi đổi cấu hình",
+            "en": "Errors spiked two minutes after a config change"
+          },
+          "why": {
+            "vi": "Cấu hình vừa đổi có thể gây lỗi",
+            "en": "The change"
+          },
+          "use": {
+            "vi": "Quay lại trước rồi điều tra",
+            "en": "Roll back first, investigate after"
+          },
+          "see": {
+            "lessonId": "observability",
+            "step": "incident"
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — Reliability",
+      "url": "https://designed-to-scale.vercel.app/",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "AWS Well-Architected — REL10-BP01 Deploy the workload to multiple locations",
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_fault_isolation_multiaz_region_system.html",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "RFC 6585 — Additional HTTP Status Codes, §4",
+      "url": "https://www.rfc-editor.org/rfc/rfc6585.html",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "AWS — Timeouts, retries, and backoff with jitter",
+      "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "OpenTelemetry — Signals",
+      "url": "https://opentelemetry.io/docs/concepts/signals/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

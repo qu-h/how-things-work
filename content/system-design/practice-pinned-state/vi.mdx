@@ -1,0 +1,18 @@
+## Tình huống
+
+Lưu lượng tăng gấp ba vào buổi tối. Lúc 18 giờ hệ thống thêm máy B. Đến nửa đêm hệ thống có thể thu hồi máy A cùng ổ đĩa tạm. Trước đó, An đã đăng nhập, thêm hàng vào giỏ và tải ảnh đại diện lên A.
+
+## Nhiệm vụ
+
+Giả sử yêu cầu tiếp theo của An đến B. Chọn từng thành phần và đọc hai chỉ số. B thấy gì khi vừa khởi động? Điều gì mất khi A bị thu hồi? Dùng **Thử lại** để tìm cả hai dữ liệu khiến An phải quay về A.
+
+## Bài học rút ra
+
+Máy ứng dụng không trạng thái có thể thay thế nhau vì dữ liệu cần cho lần sau nằm bên ngoài máy. Lưu phiên trong kho dùng chung và ảnh trong kho đối tượng. Khi đó B có thể tiếp tục phiên và lấy ảnh dù A đã biến mất.
+
+## Xem lại
+
+- [Đổi máy giữa phiên](/vi/lessons/stateless/?step=failover)
+- [Kho phiên chung](/vi/lessons/stateless/?step=shared)
+- [Kho đối tượng](/vi/lessons/stateless/?step=objects)
+- [Một địa chỉ vào chung](/vi/lessons/load-balancing/?step=front)

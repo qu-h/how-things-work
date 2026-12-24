@@ -1,0 +1,36 @@
+## Learning objectives
+
+- Distinguish transistor drive current from the current supplying the lamp.
+- Predict how capacitance changes how long the light lasts.
+
+## Prerequisites
+
+Recall how a capacitor discharges through a resistor and how base current controls an NPN transistor.
+
+## Theory
+
+Picture a stair light that stays on after you let go. Closing the button charges the capacitor to 3 V. Once the button opens, the capacitor discharges through 10 kΩ into the base. The transistor keeps conducting, so the supply continues to drive the light-emitting diode (LED) through 150 Ω.
+
+Initially the transistor can be saturated. LED current then changes little even as capacitor voltage falls. Once base current becomes sufficiently small, LED current drops noticeably.
+
+## Step by step
+
+1. Choose 100 µF and reset. The button is closed and the capacitor is charged to 3 V.
+2. Choose Press and release. Pause on the falling capacitor voltage curve and read LED current.
+3. Try 470 µF and 1000 µF. Compare when LED current falls below 1 mA.
+
+## Experiment
+
+With 100 µF, press again once the light dims. Voltage returns to 3 V and timing starts over. Repeat with 1000 µF. A greater-than sign at six seconds means the current has yet to cross the threshold within the viewing window.
+
+## Common misconceptions
+
+The capacitor supplies the control current. The main supply still powers the lamp. The RC product indicates a discharge timescale without fixing an exact switch-off time.
+
+## Glossary
+
+The **base** receives control current. In **saturation**, increasing base current further has little effect on load current.
+
+## Model limitations
+
+Charging is instantaneous in this model. Current gain is 100 and an unshown 100 kΩ shunt runs across the LED. The 1 mA mark is a comparison point. Actual visibility depends on the lamp and surroundings.

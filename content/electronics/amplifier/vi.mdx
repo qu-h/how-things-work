@@ -1,0 +1,35 @@
+## Mục tiêu học tập
+
+Tính độ lợi vòng kín. Dự đoán điện áp ra trong vùng tuyến tính. Nhận biết bão hòa.
+
+## Kiến thức cần có
+
+Ôn mạch chia áp và hồi tiếp âm.
+
+## Lý thuyết
+
+Biến trở 10 kΩ mắc dưới điện trở 22 kΩ nên mức vào tối đa là 3 × 10/32 = 0,9375 V. Bộ khuếch đại thuật toán (op-amp) nhận điện áp này qua con chạy ở chân +.
+
+Rf nối đầu ra với chân −, còn Rg nối chân − xuống mốc 0 V. Chân − nhận phần Rg / (Rf + Rg) của điện áp ra. Trong vùng tuyến tính, hồi tiếp âm giữ hai chân gần bằng nhau. Vì vậy Vout ≈ Vin × (1 + Rf/Rg).
+
+## Từng bước thực hành
+
+1. Chọn Rf bằng 22 kΩ. Với Rg bằng 10 kΩ, độ lợi đặt là 1 + 22/10 = 3,2.
+2. Giữ Rf ở 22 kΩ. Tăng núm chỉnh từ 30% lên 60%. Đầu ra tăng từ khoảng 0,9 V lên 1,8 V.
+3. Giữ mức 60% và chọn Rf bằng 100 kΩ. Độ lợi 11 đòi hỏi hơn 6 V. Đầu ra dừng ở 3 V và chân − thấp hơn chân +.
+
+## Thí nghiệm
+
+Chọn 100 kΩ rồi thử 29% và 30%. Ở 29%, đầu ra khoảng 2,99 V. Thêm một điểm phần trăm là đủ để chạm giới hạn. Thử lại với 10 kΩ và mức 100%.
+
+## Ngộ nhận thường gặp
+
+Độ lợi đặt 11 không bảo đảm đầu ra luôn gấp 11 lần đầu vào. Khi đã bão hòa, tăng đầu vào không làm tăng đầu ra.
+
+## Thuật ngữ
+
+**Không đảo** nghĩa là đầu ra tăng theo đầu vào trong vùng tuyến tính. **Bão hòa** xảy ra khi đầu ra chạm giới hạn.
+
+## Giới hạn mô hình
+
+Mô hình một chiều dùng độ lợi vòng hở 100 000 và giới hạn 0–3 V. Linh kiện thật có thể không đạt sát nguồn. Mô hình bỏ qua tốc độ thay đổi điện áp.

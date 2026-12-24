@@ -1,0 +1,41 @@
+## Learning objectives
+
+- Locate a key’s owner by walking clockwise.
+- Estimate remapping and distinguish virtual nodes from replicas.
+
+## Prerequisites
+
+Know remainders and how to convert angles to fractions of a circle.
+
+## Theory
+
+Consistent hashing places keys and servers on one ring. Each server owns keys after the preceding position up to and including its own. Inserting a position changes ownership only within the split interval.
+
+## Step by step
+
+1. Compare the remainders of 14 divided by 4 and 5.
+2. Start at A and name the servers clockwise.
+3. Predict where a 350° key lands across the zero boundary.
+4. Subtract 90 from 162 and divide by 360.
+5. Start from step 3 and skip C to find the new owner.
+6. Compare D’s span with A’s.
+7. Count physical servers separately from virtual labels.
+8. Follow both copy arrows across zero.
+9. Compare the remapped fraction with step 1.
+10. Compare steps 5 and 8 to locate a surviving copy.
+
+## Experiment
+
+At step 3 record the owners of 160° and 170°. At step 4 only the first moves to E. Return to step 3 and jump to step 5. Both now reach D because this time C leaves the original ring.
+
+## Common misconceptions
+
+Virtual positions on one host fail together. Fault tolerance requires copies on distinct hosts.
+
+## Glossary
+
+A virtual node represents a physical server at one position. The successor is the first server encountered clockwise from a key.
+
+## Model limitations
+
+Angles are illustrative and the drawing is schematic. Shares assume uniform hashes and count primary ownership only. Step 7 shows virtual-to-host mappings without assigning angles or shares.

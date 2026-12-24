@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "arduino-sound",
+  "slug": "arduino-sound",
+  "courseId": "arduino",
+  "moduleId": "sound-motion",
+  "order": 1,
+  "title": {
+    "vi": "Điều khiển còi thụ động",
+    "en": "Make a sound"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 10,
+  "prerequisites": [
+    "arduino-blink"
+  ],
+  "renderer": "2d",
+  "simulationId": "arduino-sound",
+  "parameters": [
+    {
+      "id": "melody",
+      "label": {
+        "vi": "Giai điệu",
+        "en": "Tune"
+      },
+      "default": "twinkle",
+      "type": "select",
+      "options": [
+        {
+          "value": "scale",
+          "label": {
+            "vi": "Âm giai",
+            "en": "Scale"
+          }
+        },
+        {
+          "value": "twinkle",
+          "label": {
+            "vi": "Ngôi sao nhỏ",
+            "en": "Twinkle"
+          }
+        },
+        {
+          "value": "ode",
+          "label": {
+            "vi": "Khúc ca niềm vui",
+            "en": "Ode to Joy"
+          }
+        }
+      ]
+    },
+    {
+      "id": "note",
+      "label": {
+        "vi": "Độ dài nốt",
+        "en": "Note duration"
+      },
+      "default": 220,
+      "type": "slider",
+      "min": 80,
+      "max": 500,
+      "step": 10,
+      "unit": "ms"
+    },
+    {
+      "id": "volume",
+      "label": {
+        "vi": "Mức hiển thị loa",
+        "en": "Speaker display level"
+      },
+      "default": 40,
+      "type": "slider",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%"
+    }
+  ],
+  "steps": [
+    "wire",
+    "observe",
+    "compare"
+  ],
+  "learningObjectives": [
+    {
+      "id": "predict",
+      "text": {
+        "vi": "Dự đoán tần số và thời điểm bắt đầu nốt tiếp theo trên D8.",
+        "en": "Predict the frequency and start time of the next note on D8."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Learn Arduino — Make a sound",
+      "url": "https://learn-arduino-red.vercel.app/#lesson-8",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Arduino — toneMelody",
+      "url": "https://docs.arduino.cc/built-in-examples/digital/toneMelody/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

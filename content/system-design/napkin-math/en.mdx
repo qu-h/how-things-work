@@ -1,0 +1,39 @@
+## Learning objectives
+
+Estimate peak traffic, server count and photo storage from daily activity.
+
+## Prerequisites
+
+Use decimal units. Each step from KB to MB, GB, TB and PB multiplies by 1,000.
+
+## Theory
+
+Multiply users by actions and divide by the observation period. Size servers for peak demand. Estimate retained and transmitted bytes separately because one photo can be viewed many times.
+
+## Step by step
+
+1. Identify the missing input for the load estimate.
+2. Check the division with the actual seconds in a day.
+3. Triple the unrounded mean.
+4. Calculate per-server load if one stops.
+5. Read the storage gauge before tripling it.
+6. Divide by 86,400 instead to get about 18.5 Gbit/s.
+7. Separate metadata from original image bytes.
+8. Convert both read times to nanoseconds and compare.
+9. Predict which gauge changes if original size doubles.
+
+## Experiment
+
+Compare peak and fleet scenes. Losing one server leaves about 778 requests per second on each of nine servers. Try losing four and compare with the 1,000 limit.
+
+## Common misconceptions
+
+The 730 TB figure counts one copy. Replication increases storage even when users see the same number of photos.
+
+## Glossary
+
+DAU means daily active users. Bandwidth measures data transferred per second. A byte contains eight bits.
+
+## Model limitations
+
+Peak factor, capacity and read times are illustrative assumptions. App requests exclude image downloads. Memory overhead, deletions and compression are omitted.

@@ -1,0 +1,38 @@
+## Mục tiêu học tập
+
+Phân biệt thiết kế tổng thể (HLD) và thiết kế chi tiết (LLD). Đánh giá ảnh hưởng của thay đổi qua ranh giới dịch vụ.
+
+## Kiến thức cần có
+
+Biết ứng dụng gửi yêu cầu HTTP và lưu dữ liệu trong bảng.
+
+## Lý thuyết
+
+HLD mô tả trách nhiệm và luồng giữa dịch vụ. LLD mô tả thuật toán và dữ liệu bên trong một dịch vụ. API là giao diện quy định cách gọi và kết quả. Sự kiện ghi nhận việc đã xảy ra để bên khác xử lý sau.
+
+## Từng bước thực hành
+
+1. **Một đơn ăn, hai góc nhìn** — Tìm nơi tiếp nhận đơn sau cổng API.
+2. **Ai giữ dữ liệu nào?** — Lần theo hai đường ghi đến hai kho.
+3. **Tìm tài xế sau khi nhận đơn** — Dự đoán nơi tích tụ thông báo nếu Giao hàng chậm.
+4. **Mở dịch vụ Đơn hàng** — Xác định lớp nào phải biết cách ghi bảng.
+5. **Khi nào được hủy đơn?** — Thử lý giải vì sao chỉ mục (user_id, created_at) giúp xem lịch sử nhưng không ngăn hủy muộn.
+6. **Giữ lời hứa với bên gọi** — Tìm bên bị ảnh hưởng nếu đổi nghĩa OrderPlaced.
+7. **Chọn chỗ cần đi sâu** — Phân loại hai rủi ro theo phạm vi quyết định.
+8. **Ghi quyết định đúng chỗ** — Tóm tắt đơn đi đâu và ai cho phép hủy.
+
+## Thí nghiệm
+
+So sánh bước 3 và 5. Giả sử Giao hàng dừng đọc tin trong khi bếp bắt đầu nấu. Tin vẫn có thể chờ ở hàng đợi nhưng đơn đã chuyển trạng thái nên khách không thể hủy theo quy tắc mẫu.
+
+## Ngộ nhận thường gặp
+
+Hết thời gian chờ không chứng minh thu tiền thất bại. Phản hồi có thể bị mất sau khi giao dịch đã ghi sổ.
+
+## Thuật ngữ
+
+Hợp đồng là cam kết về dữ liệu và hành vi. Tính lũy đẳng nghĩa là gửi lại cùng thao tác có cùng hiệu lực như thực hiện một lần.
+
+## Giới hạn mô hình
+
+Các bước đổi góc nhìn của cùng ứng dụng. Con số 40.000 là giả định tải. Cảnh không mô phỏng giao dịch đồng thời hay hoàn tiền.

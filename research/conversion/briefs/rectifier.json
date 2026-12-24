@@ -1,0 +1,133 @@
+{
+  "lessonId": "rectifier",
+  "courseId": "electronics",
+  "moduleId": "leds-diodes",
+  "order": 6,
+  "kind": "lesson",
+  "action": "new",
+  "family": "circuit",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "electronics-101-six.vercel.app",
+      "sourceId": "rectifier",
+      "url": "https://electronics-101-six.vercel.app/rectifier"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://electronics-101-six.vercel.app/rectifier",
+      "sourceUrl": "https://electronics-101-six.vercel.app/",
+      "routeRevalidated": true,
+      "sourceFile": "original/assets/index-D5regKeS.js",
+      "data": {
+        "id": "rectifier",
+        "title": "Bridge rectifier",
+        "cardTitle": "6. Bridge<br />rectifier",
+        "thumb": "rectifier",
+        "heading": "The bridge rectifier: AC in, DC out",
+        "lede": "An AC supply pushes one way, then the other: its voltage swings to + and then to −, fifty times a second. An LED, like most electronics, wants DC: current one way only.\n\nA diode is a one-way valve, so a single diode lets only the + half through, and the LED gets bumps of current with gaps between them. Four diodes in a diamond, a bridge, do better: whichever way the AC pushes, two of them steer it the same way through the LED, so both halves are used.\n\nThere are two ways to build it, listed below: switch between them under Build it in the Circuit tab. It runs 25 times slower, so you can watch the LED and the current; real speed is there too.",
+        "features": [
+          [
+            "diode",
+            "One diode: only the + half gets through"
+          ],
+          [
+            "diode",
+            "Bridge, four diodes: both halves get through"
+          ],
+          [
+            "wave",
+            "The chart: the AC faint, what reaches the LED bold"
+          ]
+        ],
+        "params": [
+          {
+            "key": "build",
+            "part": "circuit",
+            "label": "Rectifier",
+            "type": "choice",
+            "value": "bridge",
+            "options": [
+              {
+                "value": "bridge",
+                "label": "Bridge: four diodes",
+                "note": "Both halves of the wave get through: the LED gets a bump 100 times a second."
+              },
+              {
+                "value": "one",
+                "label": "One diode",
+                "note": "Only the + half gets through: the LED is dark for the whole − half."
+              }
+            ]
+          },
+          {
+            "key": "speed",
+            "part": "circuit",
+            "label": "Speed",
+            "type": "choice",
+            "value": "slow",
+            "options": [
+              {
+                "value": "slow",
+                "label": "25 × slower",
+                "note": "Two cycles a second, slow enough to watch the LED and the current."
+              },
+              {
+                "value": "real",
+                "label": "Real speed",
+                "note": "50 cycles a second: too fast for your eye, which sees the average."
+              }
+            ]
+          }
+        ],
+        "live": true,
+        "chart": true,
+        "callouts": [
+          {
+            "anchor": "part:battery",
+            "icon": "wave",
+            "title": "AC Adapter",
+            "body": "6 V peaks, one way<br />then the other.",
+            "x": -505,
+            "y": -372,
+            "w": 250,
+            "side": "bottom",
+            "at": 90,
+            "leg": 40,
+            "ring": true
+          },
+          {
+            "anchor": "part:d1",
+            "icon": "diode",
+            "title": "Diodes",
+            "body": "Steer the current<br />one way.",
+            "x": -160,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 150,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:led-red",
+            "icon": "led",
+            "title": "Red LED",
+            "body": "Lit by the bumps<br />that get through.",
+            "x": 210,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 50,
+            "leg": 30,
+            "ring": true
+          }
+        ]
+      },
+      "omittedExpressions": 7
+    }
+  ]
+}

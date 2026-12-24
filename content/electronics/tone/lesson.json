@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "tone",
+  "slug": "tone",
+  "courseId": "electronics",
+  "moduleId": "timer-555",
+  "order": 3,
+  "title": {
+    "vi": "Mạch tạo âm dùng 555",
+    "en": "555 tone generator"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 6,
+  "prerequisites": [
+    "astable"
+  ],
+  "renderer": "2d",
+  "simulationId": "tone",
+  "parameters": [
+    {
+      "id": "pot",
+      "type": "slider",
+      "label": {
+        "vi": "Núm chỉnh cao độ",
+        "en": "Pitch knob"
+      },
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 50
+    },
+    {
+      "id": "sound",
+      "type": "toggle",
+      "label": {
+        "vi": "Phát âm thanh",
+        "en": "Play sound"
+      },
+      "default": false
+    }
+  ],
+  "steps": [
+    "tune",
+    "listen",
+    "compare"
+  ],
+  "learningObjectives": [
+    {
+      "id": "timing",
+      "text": {
+        "vi": "Dự đoán tần số khi thay đổi R2.",
+        "en": "Predict how R2 affects frequency."
+      }
+    },
+    {
+      "id": "pitch",
+      "text": {
+        "vi": "Liên hệ chu kỳ xung với cao độ nghe được.",
+        "en": "Relate pulse period to audible pitch."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Electronics 101 — Tone generator",
+      "url": "https://electronics-101-six.vercel.app/tone",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Texas Instruments — TLC555",
+      "url": "https://www.ti.com/product/TLC555",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

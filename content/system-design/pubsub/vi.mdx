@@ -1,0 +1,48 @@
+## Mục tiêu học tập
+
+Phân biệt chủ đề với hàng đợi. Dự đoán ảnh hưởng của lỗi gửi thư đến việc đặt hàng. Giải thích cách khôi phục sau lỗi phát tin và tránh cộng điểm hai lần.
+
+## Kiến thức cần có
+
+Bạn cần biết một dịch vụ có thể gửi yêu cầu cho dịch vụ khác và chờ phản hồi.
+
+## Lý thuyết
+
+Khi bạn mua sách, hóa đơn có thể đến sau vài phút. Nếu trang bán hàng buộc phải gửi thư xong mới báo thành công, sự cố thư sẽ chặn cả đơn hàng.
+
+Trong mô hình **phát và đăng ký** (pub/sub), bên phát thông báo một sự việc đã xảy ra. Chủ đề OrderPlaced tập hợp thông báo về đơn đã đặt. Mỗi đăng ký nhận một bản riêng. Các tiến trình cùng phục vụ một đăng ký có thể chia việc qua hàng đợi.
+
+Phải quyết định rõ điều gì được phép chậm. Nếu cửa hàng cam kết còn sách ngay khi nhận đơn, cần kiểm tra hoặc giữ hàng trước khi cam kết. Trong ví dụ này việc giữ hàng diễn ra sau.
+
+## Từng bước thực hành
+
+1. Theo dõi bốn cuộc gọi từ dịch vụ đơn hàng và ghi thời gian trả lời.
+2. Chọn cảnh lỗi thư. Xác định ai nhận thông báo lỗi cuối cùng.
+3. Tìm chủ đề mới và đếm số nhánh đi ra.
+4. Thử thêm một tiến trình gửi thư trên giấy. Giải thích vì sao số đăng ký vẫn là bốn.
+5. So sánh số đích bên phát phải biết trước và sau khi thêm nhóm rủi ro.
+6. Tìm nhánh tạm ngừng và dự đoán nội dung còn chờ khi dịch vụ phục hồi.
+7. Theo dõi lần giao thứ hai đến nhóm tích điểm. Chọn dữ liệu cần lưu để nhận ra bản trùng.
+8. Dừng ở hộp đi. Nếu máy dừng sau khi giao dịch hoàn tất, tìm nơi còn giữ sự kiện.
+9. Lùi vị trí đọc của riêng nhóm thống kê trong ví dụ. Kiểm tra nhánh nào đọc lại 30 ngày.
+10. Đếm năm bên nhận và nêu một việc từng bên có thể làm sau khi khách nhận phản hồi.
+
+## Thí nghiệm
+
+Chuyển qua lại giữa bước 2 và 6. Cùng một sự cố thư, lần đầu khách nhận lỗi, lần sau đơn vẫn được nhận. So sánh tiếp bước 1 và 3. Thời gian chờ giảm từ 920 xuống 140 ms, tức 780 ms. Công việc gửi thư vẫn cần thời gian riêng.
+
+## Ngộ nhận thường gặp
+
+**Có hộp đi thì không còn bản trùng?** Tiến trình chuyển tiếp có thể gửi thành công rồi dừng trước khi đánh dấu đã gửi. Lần thử tiếp theo có thể phát lại cùng mã.
+
+**Đọc lại luôn an toàn?** Tính lại báo cáo vào bảng mới khác với phát lại lệnh gửi thư cho khách.
+
+## Thuật ngữ
+
+- **Hộp đi giao dịch** là bảng lưu sự kiện cùng giao dịch với đơn hàng.
+- **Tính lũy đẳng** nghĩa là xử lý lại cùng sự kiện vẫn cho cùng kết quả cuối.
+- **Nhất quán cuối cùng** nghĩa là các bản dữ liệu có thể tạm khác nhau rồi hội tụ khi xử lý xong.
+
+## Giới hạn mô hình
+
+Các thời gian là số minh họa. Bước 8 dùng 145 ms cho phương án có hộp đi. Bước 9 quay về sơ đồ giản lược. Các mũi tên lặp để chỉ đường truyền, không biểu diễn lịch gọi chính xác. Khả năng đọc lại phụ thuộc thời hạn lưu và quyền truy cập.

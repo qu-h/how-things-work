@@ -1,0 +1,107 @@
+{
+  "lessonId": "cells",
+  "courseId": "electronics",
+  "moduleId": "basics",
+  "order": 5,
+  "kind": "lesson",
+  "action": "new",
+  "family": "circuit",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "electronics-101-six.vercel.app",
+      "sourceId": "cells",
+      "url": "https://electronics-101-six.vercel.app/cells"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://electronics-101-six.vercel.app/cells",
+      "sourceUrl": "https://electronics-101-six.vercel.app/",
+      "routeRevalidated": true,
+      "sourceFile": "original/assets/index-D5regKeS.js",
+      "data": {
+        "id": "cells",
+        "title": "Batteries: series & parallel",
+        "cardTitle": "5. Series &<br />parallel cells",
+        "thumb": "cells",
+        "heading": "Batteries in series and in parallel",
+        "lede": "One AA cell gives 1.5 V. Put two end to end — in series — and their voltages add: 3 V, and the bulb shines brightly. Put them side by side — in parallel — and you still get 1.5 V, so the bulb is no brighter than with one, but each cell gives only half the current, so together they last twice as long. The clock runs an hour every second: watch the strips on the cells.",
+        "features": [
+          [
+            "battery",
+            "Series: the voltages add"
+          ],
+          [
+            "parallel",
+            "Parallel: the same voltage, twice as long"
+          ],
+          [
+            "clock",
+            "An hour of use every second"
+          ]
+        ],
+        "params": [
+          {
+            "key": "cells",
+            "part": "circuit",
+            "also": [
+              "cell1",
+              "cell2"
+            ],
+            "label": "Batteries",
+            "type": "choice",
+            "value": "series",
+            "options": [
+              {
+                "value": "one",
+                "label": "One cell"
+              },
+              {
+                "value": "series",
+                "label": "Two in series"
+              },
+              {
+                "value": "parallel",
+                "label": "Two in parallel"
+              }
+            ]
+          }
+        ],
+        "live": true,
+        "chart": true,
+        "callouts": [
+          {
+            "anchor": "part:cell1",
+            "icon": "battery",
+            "title": "AA Cell",
+            "body": "1.5 V. Click it to<br />switch on.",
+            "x": -505,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 90,
+            "leg": 40,
+            "ring": true
+          },
+          {
+            "anchor": "part:bulb1",
+            "icon": "bulb",
+            "title": "Bulb",
+            "body": "Bright on 3 V,<br />dim on 1.5 V.",
+            "x": -160,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 150,
+            "leg": 30,
+            "ring": true
+          }
+        ]
+      },
+      "omittedExpressions": 9
+    }
+  ]
+}

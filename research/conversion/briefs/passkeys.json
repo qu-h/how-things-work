@@ -1,0 +1,427 @@
+{
+  "lessonId": "passkeys",
+  "courseId": "security",
+  "moduleId": "identity",
+  "order": 4,
+  "kind": "lesson",
+  "action": "new",
+  "family": "scene",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "well-kept-secrets.vercel.app",
+      "sourceId": "passkeys",
+      "url": "https://well-kept-secrets.vercel.app/#/passkeys/1"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "passkeys",
+        "title": "Passkeys",
+        "summary": "A key pair per site: nothing to steal from the server and nothing to phish.",
+        "minutes": 11,
+        "level": "beginner",
+        "metrics": [
+          "stored",
+          "phishable",
+          "actsAsAlice"
+        ],
+        "legend": [
+          "letter",
+          "key",
+          "tampered"
+        ],
+        "goals": [
+          {
+            "text": "What a passkey is, and what the site keeps",
+            "step": 1
+          },
+          {
+            "text": "Why a stolen database and a fake page both get nothing",
+            "step": 3
+          },
+          {
+            "text": "Synced passkeys and signing in on another device",
+            "step": 7
+          },
+          {
+            "text": "Where the weak spot moved to",
+            "step": 9
+          }
+        ],
+        "steps": [
+          {
+            "short": "Shared secrets",
+            "chapter": "setup",
+            "title": "Passwords are shared secrets",
+            "body": [
+              "A password, and a code too, is a secret both sides know. The bank stores something that can check it, and Alice types it into whatever page asks.",
+              "So it can leak from the bank’s side, as RockYou and LinkedIn showed, or be typed into Mallory’s page, as the last lesson showed. A <b>passkey</b> removes the shared secret altogether."
+            ],
+            "metrics": {
+              "stored": "a password hash",
+              "phishable": "yes",
+              "actsAsAlice": "with the password"
+            },
+            "scene": {
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "up"
+                  ],
+                  "kind": "letter",
+                  "caption": "password",
+                  "rate": 0.6
+                },
+                {
+                  "route": [
+                    "down"
+                  ],
+                  "kind": "sealed",
+                  "rate": 0.6
+                }
+              ]
+            }
+          },
+          {
+            "short": "Key pair",
+            "chapter": "solution",
+            "title": "A key pair for one site",
+            "body": [
+              "When Alice creates a passkey, her phone makes a brand-new key pair just for bank.example, the signatures of module 03. The bank receives only the public key.",
+              "The private key stays in the phone’s security chip and never leaves it. Another site gets a different pair, so nothing is reused anywhere."
+            ],
+            "changes": [
+              "+ a key pair for bank.example"
+            ],
+            "metrics": {
+              "stored": "a public key",
+              "phishable": "—",
+              "actsAsAlice": "no"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "pb"
+                  ],
+                  "kind": "key",
+                  "caption": "public key",
+                  "rate": 0.6
+                }
+              ]
+            }
+          },
+          {
+            "short": "Signing in",
+            "chapter": "technique",
+            "title": "Sign a fresh challenge",
+            "body": [
+              "To log in, the bank sends a random challenge. The phone asks for Alice’s fingerprint, then signs the challenge together with the address of the page that asked, bank.example.",
+              "The bank checks the signature with the public key it stored. A new challenge every time means an old signature is worthless."
+            ],
+            "changes": [
+              "~ challenge, fingerprint, signature"
+            ],
+            "metrics": {
+              "phishable": "no"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "down"
+                  ],
+                  "kind": "letter",
+                  "caption": "challenge 8c41e7…",
+                  "rate": 0.6
+                },
+                {
+                  "route": [
+                    "touch"
+                  ],
+                  "kind": "ping",
+                  "caption": "fingerprint",
+                  "rate": 0.6
+                },
+                {
+                  "route": [
+                    "pb"
+                  ],
+                  "kind": "key",
+                  "caption": "signed",
+                  "rate": 0.6
+                }
+              ]
+            }
+          },
+          {
+            "short": "Nothing to steal",
+            "chapter": "insight",
+            "title": "A stolen database is useless",
+            "body": [
+              "Suppose Mallory copies the bank’s whole login table. It holds public keys: they can check signatures, not make them. There is nothing to crack and nothing to try on other sites.",
+              "Compare the first lesson of this module, where a stolen table was the start of everything."
+            ],
+            "changes": [
+              "+ Mallory, with a copy of the table"
+            ],
+            "metrics": {
+              "stored": "a public key",
+              "actsAsAlice": "no"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "leak"
+                  ],
+                  "kind": "malware",
+                  "caption": "the login table",
+                  "rate": 0.6
+                }
+              ]
+            }
+          },
+          {
+            "short": "Nothing to phish",
+            "chapter": "insight",
+            "title": "A fake page gets nothing",
+            "body": [
+              "Alice follows a link to bank-login.example. Her phone has no passkey for that address, so it offers none. There’s no password for her to type in by mistake.",
+              "Even if Mallory relays the bank’s challenge, the browser puts the page’s real address in what gets signed, so the bank rejects it. The check is done by software, not by Alice’s eyes."
+            ],
+            "changes": [
+              "+ Mallory’s fake page"
+            ],
+            "metrics": {
+              "phishable": "no",
+              "actsAsAlice": "no"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "af",
+                    "fb"
+                  ],
+                  "kind": "tampered",
+                  "caption": "challenge?",
+                  "rate": 0.6
+                }
+              ]
+            }
+          },
+          {
+            "short": "Fingerprint",
+            "chapter": "technique",
+            "title": "The fingerprint stays on the phone",
+            "body": [
+              "The fingerprint or face scan never goes to the bank. It only unlocks the private key inside the phone, the way a PIN would.",
+              "So a thief with Alice’s phone still needs her finger, face or PIN, and the bank never holds anything biometric that could leak."
+            ],
+            "changes": [],
+            "metrics": {},
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "down"
+                  ],
+                  "kind": "letter",
+                  "caption": "challenge 8c41e7…",
+                  "rate": 0.6
+                },
+                {
+                  "route": [
+                    "pb"
+                  ],
+                  "kind": "key",
+                  "caption": "signed",
+                  "rate": 0.6
+                }
+              ]
+            }
+          },
+          {
+            "short": "Arrival",
+            "chapter": "technique",
+            "title": "From standard to everyday",
+            "body": [
+              "Passkeys are built on the FIDO and WebAuthn standards behind security keys. On 5 May 2022 Apple, Google and Microsoft committed to supporting them; Apple shipped them in iOS 16 that September, and Google offered them for Google accounts from May 2023.",
+              "By May 2024 Google said over 400 million Google accounts had used them, and in October 2026 the FIDO Alliance estimated 7 billion passkeys in use worldwide."
+            ],
+            "changes": [],
+            "metrics": {},
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "down"
+                  ],
+                  "kind": "letter",
+                  "caption": "challenge 8c41e7…",
+                  "rate": 0.6
+                },
+                {
+                  "route": [
+                    "pb"
+                  ],
+                  "kind": "key",
+                  "caption": "signed",
+                  "rate": 0.6
+                }
+              ]
+            }
+          },
+          {
+            "short": "Synced",
+            "chapter": "tradeoff",
+            "title": "Synced or kept on one device",
+            "body": [
+              "Most passkeys sync through Apple’s or Google’s password manager, encrypted end to end, so a new phone has them all. Losing a phone no longer means losing the account.",
+              "The price: the account that syncs them becomes the key to everything, so it needs the strongest protection Alice has. Passkeys on a security key never leave it, but then she needs a spare key."
+            ],
+            "changes": [
+              "~ synced to Alice’s other devices"
+            ],
+            "metrics": {},
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "pb"
+                  ],
+                  "kind": "key",
+                  "caption": "signed",
+                  "rate": 0.6
+                }
+              ]
+            }
+          },
+          {
+            "short": "Another device",
+            "chapter": "technique",
+            "title": "Signing in on someone else’s computer",
+            "body": [
+              "On a library computer with no passkey, the login page shows a QR code. Alice scans it with her phone, which signs in for that computer.",
+              "Before it does, the phone checks over Bluetooth that the computer is physically nearby. A fake page on the other side of the world can show a QR code, but it can’t be within a few metres."
+            ],
+            "changes": [
+              "~ a QR code and a Bluetooth check"
+            ],
+            "metrics": {},
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "near"
+                  ],
+                  "kind": "ping",
+                  "caption": "Bluetooth",
+                  "rate": 0.8,
+                  "bounce": true
+                },
+                {
+                  "route": [
+                    "pb"
+                  ],
+                  "kind": "key",
+                  "caption": "signed",
+                  "rate": 0.6
+                }
+              ]
+            }
+          },
+          {
+            "short": "Recovery",
+            "chapter": "problem",
+            "title": "The weak spot moves to recovery",
+            "body": [
+              "If Alice loses every device, she has to get back in some other way: an email link, a text code, a call to support. Those are the old weak points, and attackers go straight for them, as the MGM help desk call showed.",
+              "A passkey is only as strong as the way back in. Two devices, or a spare security key, mean she rarely needs that route."
+            ],
+            "changes": [
+              "+ “I’ve lost my phone”"
+            ],
+            "metrics": {
+              "actsAsAlice": "via recovery"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "leak"
+                  ],
+                  "kind": "tampered",
+                  "caption": "reset my passkey",
+                  "rate": 0.6,
+                  "bounce": true
+                }
+              ]
+            }
+          },
+          {
+            "short": "Recap",
+            "chapter": "recap",
+            "title": "Recap",
+            "body": [
+              "A passkey is a key pair made for one site. The site keeps only the public key, and the phone signs a fresh challenge together with the page’s real address, unlocked by a fingerprint that never leaves it. A stolen database and a fake page both get nothing; recovery is where attackers go next.",
+              "The scorecard: brute force and bugs get nowhere, a large quantum computer would break today’s signatures so the algorithms will need replacing, and account recovery bends it."
+            ],
+            "metrics": {
+              "stored": "a public key",
+              "phishable": "no",
+              "actsAsAlice": "no"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "down"
+                  ],
+                  "kind": "letter",
+                  "caption": "challenge 8c41e7…",
+                  "rate": 0.6
+                },
+                {
+                  "route": [
+                    "pb"
+                  ],
+                  "kind": "key",
+                  "caption": "signed",
+                  "rate": 0.6
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "omittedExpressions": 45
+    }
+  ]
+}

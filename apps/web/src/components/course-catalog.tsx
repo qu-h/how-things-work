@@ -1,6 +1,7 @@
 "use client";
 
 import { Card } from "@htw/ui";
+import { PracticeLabel } from "@/components/practice-label";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -14,15 +15,21 @@ export function CourseCatalog({ courses, locale, index }: {
   const [query, setQuery] = useState("");
   const vi = locale === "vi";
   const progress = useProgress();
-  const completed = index.filter(item => progress.lessons[item.id]?.completed);
-  const bookmarks = index.filter(item => progress.bookmarks.includes(item.id));
+  const lessons = index.filter(item => item.kind !== "cheatsheet");
+  const completed = lessons.filter(item => progress.lessons[item.id]?.completed);
+  const bookmarks = lessons.filter(item => progress.bookmarks.includes(item.id));
   const term = normalizeSearch(query);
   const results = searchLessons(index, query);
   const matches = courses.filter(c => normalizeSearch(c.title).includes(term) || results.some(r => r.courseId === c.id));
   const lessonLink = (item: typeof index[number]) => (
-    <li key={item.id}><Link className="inline-block py-2 text-accent underline" href={`/${locale}/lessons/${item.slug}/`}>
+    item.kind === "cheatsheet" ? <li key={item.id}>
+      <Link className="inline-block py-2 text-accent underline"
+        href={`/${locale}/courses/${courses.find(c => c.id === item.courseId)?.slug}/cheatsheets/${item.id}/`}>
+        {vi ? "Bảng tra cứu" : "Cheatsheet"} · {item.title}
+      </Link>
+    </li> : <li key={item.id}><Link className="inline-block py-2 text-accent underline" href={`/${locale}/lessons/${item.slug}/`}>
       {item.title} {progress.lessons[item.id]?.completed && "✓"}
-    </Link></li>
+    </Link> <PracticeLabel type={item.practiceType} locale={locale} /></li>
   );
 
   return (
@@ -30,8 +37,8 @@ export function CourseCatalog({ courses, locale, index }: {
       <div className="mb-10 grid gap-4 sm:grid-cols-2">
         <Card>
           <h2 className="text-xl font-bold">{vi ? "Tiến độ học tập" : "Learning progress"}</h2>
-          <p>{completed.length}/{index.length} {vi ? "bài đã hoàn thành" : "lessons completed"}</p>
-          <progress className="mt-3 w-full accent-accent" aria-label={vi ? "Tiến độ" : "Progress"} max={index.length || 1} value={completed.length} />
+          <p>{completed.length}/{lessons.length} {vi ? "bài đã hoàn thành" : "lessons completed"}</p>
+          <progress className="mt-3 w-full accent-accent" aria-label={vi ? "Tiến độ" : "Progress"} max={lessons.length || 1} value={completed.length} />
         </Card>
         <Card>
           <h2 className="text-xl font-bold">{vi ? "Bài đã lưu" : "Bookmarks"}</h2>
@@ -44,7 +51,7 @@ export function CourseCatalog({ courses, locale, index }: {
         </h2>
         <div role="search" className="w-full sm:w-80">
           <label htmlFor="catalog-search" className="mb-1 block font-medium">
-            {vi ? "Tìm khóa học hoặc bài học" : "Find a course or lesson"}
+            {vi ? "Tìm khóa học, bài học hoặc bảng tra cứu" : "Find a course, lesson or cheatsheet"}
           </label>
           <input
             id="catalog-search"

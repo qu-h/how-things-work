@@ -1,0 +1,46 @@
+## Mục tiêu học tập
+
+- Giải thích vì sao tự đổi lãnh đạo có thể gây bán trùng.
+- Tính số phiếu cần để tiếp tục ghi.
+- Dùng mã tăng dần để chặn lệnh cũ.
+
+## Kiến thức cần có
+
+Biết một máy có thể lưu nhật ký và gửi bản sao cho máy khác.
+
+## Lý thuyết
+
+Đồng thuận giúp các máy thống nhất thứ tự lệnh. Trong Raft, mỗi nút chỉ bỏ tối đa một phiếu mỗi nhiệm kỳ. Hai đa số luôn có nút chung, nên không thể có hai người thắng cùng nhiệm kỳ. Điều kiện về độ mới của nhật ký bảo vệ các mục đã chốt qua bầu cử.
+
+Với N nút, lấy phần nguyên của N/2 rồi cộng một để tìm đa số. Số nút có thể mất bằng N trừ ngưỡng này nếu các nút còn lại liên lạc được.
+
+## Từng bước thực hành
+
+1. **Một đầu mối ghi** — Tìm hai nút nhận bản sao từ A.
+2. **Hai bên tự quyết** — Tìm hai đường ghi không có nút chung.
+3. **Cần hai trong ba** — Đếm số nút mỗi bên liên lạc được, kể cả chính nó.
+4. **Bầu B ở nhiệm kỳ 2** — Cộng phiếu của C với phiếu tự bầu.
+5. **Chốt một mục nhật ký** — Xác định phản hồi nào cho phép B chốt.
+6. **A trở lại** — Theo dõi chiều truyền nhiệm kỳ mới.
+7. **Chọn số nút** — Thử bỏ A và kiểm tra B cùng C có đủ không.
+8. **B tỉnh lại sau khi tạm dừng** — Tìm nơi nhận lệnh từ cả B và C.
+9. **Chặn lệnh cũ** — So sánh hai mã tại kho ngoài.
+10. **Chi phí xác nhận** — Lần theo một vòng đi và về giữa C và A.
+11. **Chọn dữ liệu cần đồng thuận** — Phân biệt bản ghi cấu hình với tác vụ sử dụng nó.
+12. **Hai nơi kiểm tra** — Chỉ ra nơi kiểm phiếu và nơi kiểm mã.
+
+## Thí nghiệm
+
+So sánh bước 8 và 9. Giữ nguyên thứ tự đến, C trước rồi B. Khi kho nhớ mã lớn nhất, lệnh của B bị loại. Nếu B đến trước khi kho thấy mã 3, chỉ phép so sánh này chưa chặn được B.
+
+## Ngộ nhận thường gặp
+
+Hết thời gian chờ chỉ khởi động bầu cử. Một ứng viên vẫn cần đủ phiếu. Một bản ghi cục bộ cũng chưa chắc đã được chốt.
+
+## Thuật ngữ
+
+Nhiệm kỳ đánh số vòng bầu cử. Mục đã chốt là lệnh đã được quyết định. Mã rào chắn là số tăng dần mà tài nguyên đích kiểm tra.
+
+## Giới hạn mô hình
+
+Cụm cố định ba nút, giả định lỗi dừng hoặc mất liên lạc. Cảnh chỉ vẽ các đường liên quan. Chỉ số ghi phản ánh phía đa số sau bầu cử. Kho ngoài kiểm tra mã và ghi nguyên tử.

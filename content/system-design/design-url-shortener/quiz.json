@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "design-url-shortener",
+  "questions": [
+    {
+      "id": "ranges",
+      "type": "single-choice",
+      "objectiveIds": [
+        "design"
+      ],
+      "prompt": {
+        "vi": "Điều gì giữ mã duy nhất khi nhiều máy cùng cấp số?",
+        "en": "What keeps codes unique across servers?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Dải số không giao nhau và ánh xạ một-một",
+            "en": "Disjoint ranges and a one-to-one mapping"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Phản hồi 302",
+            "en": "A 302 response"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Lưu ba bản",
+            "en": "Three copies"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Hai đầu vào khác nhau vẫn cho hai mã khác nhau sau hoán vị và đổi cơ số.",
+        "en": "Distinct inputs remain distinct through permutation and base conversion."
+      }
+    },
+    {
+      "id": "peak",
+      "type": "single-choice",
+      "objectiveIds": [
+        "tradeoffs"
+      ],
+      "prompt": {
+        "vi": "Cao điểm 12.000 lượt mở mỗi giây, trúng 90%. Kho nhận bao nhiêu lượt đọc mỗi giây?",
+        "en": "At 12,000 opens per second and 90% hits, how many store reads per second?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "400",
+            "en": "400"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "1.200",
+            "en": "1,200"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "10.800",
+            "en": "10,800"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "10% của 12.000 là 1.200 lượt trượt.",
+        "en": "Ten percent of 12,000 gives 1,200 misses."
+      }
+    },
+    {
+      "id": "lag",
+      "type": "single-choice",
+      "objectiveIds": [
+        "tradeoffs"
+      ],
+      "prompt": {
+        "vi": "Tiến trình cộng lượt mở tạm chậm, hàng đợi còn chỗ. Điều gì xảy ra?",
+        "en": "The counting worker slows while the queue has space. What happens?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Mọi mã hết hạn",
+            "en": "All codes expire"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Mọi yêu cầu chờ cộng xong",
+            "en": "All requests wait for totals"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Số liệu hiển thị trễ",
+            "en": "Displayed counts lag"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "API có thể trả 302 trước khi tiến trình nền xử lý sự kiện.",
+        "en": "The API can return 302 before the worker processes the event."
+      }
+    }
+  ]
+}

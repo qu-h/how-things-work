@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "reed",
+  "slug": "reed",
+  "courseId": "electronics",
+  "moduleId": "sensors",
+  "order": 4,
+  "title": {
+    "vi": "Công tắc từ lá sậy",
+    "en": "Reed switch"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 8,
+  "prerequisites": [],
+  "renderer": "2d",
+  "simulationId": "reed",
+  "parameters": [
+    {
+      "id": "power",
+      "label": {
+        "vi": "Bật nguồn",
+        "en": "Power on"
+      },
+      "default": true,
+      "type": "toggle"
+    },
+    {
+      "id": "magnet",
+      "label": {
+        "vi": "Nam châm ở gần",
+        "en": "Magnet nearby"
+      },
+      "default": false,
+      "type": "toggle"
+    }
+  ],
+  "steps": [
+    "gap",
+    "near",
+    "power"
+  ],
+  "learningObjectives": [
+    {
+      "id": "sensor",
+      "text": {
+        "vi": "Mô tả cách từ trường đóng tiếp điểm.",
+        "en": "Describe how a magnetic field closes the contacts."
+      }
+    },
+    {
+      "id": "output",
+      "text": {
+        "vi": "Dự đoán trạng thái đèn khi thay đổi nguồn và vị trí nam châm.",
+        "en": "Predict the lamp state from the supply and magnet position."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Electronics 101 — Reed switch",
+      "url": "https://electronics-101-six.vercel.app/reed",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Standex Electronics — Reed Technology",
+      "url": "https://standexelectronics.com/wp-content/uploads/SME_Reed_Technology_Databook_EN.pdf?ver=5c96f70a2db2c#page=10",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

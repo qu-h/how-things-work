@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "contactless",
+  "questions": [
+    {
+      "id": "token",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Ví trong bài gửi định danh nào cho quán?",
+        "en": "Which identifier does the example wallet present?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Mã thay thế",
+            "en": "A token"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Số thẻ gốc",
+            "en": "Original card number"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Mẫu vân tay",
+            "en": "Fingerprint template"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Mã thay thế đại diện cho thẻ trên thiết bị.",
+        "en": "The token represents the card on this device."
+      }
+    },
+    {
+      "id": "code",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Hai lần chạm bằng cùng ví thì dữ liệu nào cần tạo mới?",
+        "en": "What must be fresh across two taps with the same wallet?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Tên cửa hàng",
+            "en": "Shop name"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Mã giao dịch",
+            "en": "Transaction code"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Định danh thiết bị",
+            "en": "Device identifier"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Mỗi khoản mua cần mã riêng dù token giữ nguyên.",
+        "en": "Each purchase needs its own code even if the token persists."
+      }
+    },
+    {
+      "id": "timing",
+      "type": "single-choice",
+      "objectiveIds": [
+        "tradeoffs"
+      ],
+      "prompt": {
+        "vi": "Phép đo nào giúp phát hiện phản hồi chậm bất thường?",
+        "en": "Which check helps detect unusually slow replies?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Độ dài số thẻ",
+            "en": "Card number length"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Giá món hàng",
+            "en": "Item price"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Thời gian hỏi đáp",
+            "en": "Round-trip timing"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Đường vòng có thể làm tăng thời gian phản hồi.",
+        "en": "An indirect path can add delay."
+      }
+    }
+  ]
+}

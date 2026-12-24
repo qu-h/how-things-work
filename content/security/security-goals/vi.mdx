@@ -1,0 +1,42 @@
+## Mục tiêu học tập
+
+Phân biệt năm mục tiêu bảo vệ một khoản thanh toán. Chọn cách xử lý lệnh bị sửa, bị lặp hoặc bị trì hoãn.
+
+## Kiến thức cần có
+
+Cần biết một yêu cầu có thể qua nhiều mạng trước khi tới ngân hàng.
+
+## Lý thuyết
+
+Tính bí mật giới hạn người đọc. Tính toàn vẹn giúp phát hiện thay đổi. Tính xác thực gắn đối tác với danh tính mong đợi. Tính mới giúp phân biệt lệnh mới với lệnh đã dùng. Tính sẵn sàng cho phép xử lý đúng lúc. Hãy thử bỏ từng điều kiện khỏi một khoản thanh toán.
+
+## Từng bước thực hành
+
+1. **Một lệnh thanh toán.** Ghi số tiền và người nhận dự kiến.
+2. **Ai đọc được?.** Tìm thông tin riêng tư trên nhánh của Eve.
+3. **Giữ kín nội dung.** Đối chiếu hai bản sao trước và sau mã hóa.
+4. **Số tiền không khớp.** Đọc hai mức tiền trên đường truyền.
+5. **Kiểm tra toàn vẹn.** Dự đoán ngân hàng có ghi nợ 90 đô la không.
+6. **Đang nói chuyện với ai?.** Xác định nơi kênh kết thúc trong hình.
+7. **Xác minh ngân hàng.** So sánh điểm cuối với bước 6.
+8. **Lệnh cũ vẫn hợp lệ.** Đếm số lần yêu cầu tới ngân hàng.
+9. **Mã giao dịch 41.** Đối chiếu hai kết quả xử lý cùng mã 41.
+10. **Ngân hàng quá tải.** Tìm nơi lệnh hợp lệ dừng lại.
+11. **Lọc trước khi xử lý.** So sánh đích của hai mũi tên.
+12. **Năm câu hỏi.** Ghép từng câu hỏi với một biện pháp trong bài.
+
+## Thí nghiệm
+
+Ở bước 8, dự đoán số lần ghi nợ nếu hai bản hợp lệ đều được xử lý. Sang bước 9, mã 41 chỉ cho phép ghi nợ một lần. Tới bước 10, giải thích vì sao lưu mã giao dịch vẫn chưa giải quyết được hàng chờ.
+
+## Ngộ nhận thường gặp
+
+Một lệnh thật vẫn có thể là bản trùng. Chứng chỉ máy chủ cũng không cho biết lệnh đã được xử lý hay chưa.
+
+## Thuật ngữ
+
+Thẻ xác thực là giá trị kiểm tra có khóa gắn với dữ liệu. Chứng chỉ liên kết danh tính với khóa công khai. Mã giao dịch phân biệt các lệnh thanh toán.
+
+## Giới hạn mô hình
+
+Bộ đếm ghi số biện pháp đã thêm theo kịch bản. Eve chỉ quan sát. Chỉ số can thiệp gồm cả mạo danh và lặp lệnh. Mô hình tách các lớp để học và xét bản trùng ở tầng ứng dụng. Bộ lọc không bảo đảm chống mọi mức tải.

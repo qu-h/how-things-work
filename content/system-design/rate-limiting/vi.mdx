@@ -1,0 +1,43 @@
+## Mục tiêu học tập
+
+Tính số lượt được phép qua cổng theo số thẻ còn lại. Phân biệt hạn mức từng khách với giảm tải toàn hệ thống.
+
+## Kiến thức cần có
+
+API là giao diện để phần mềm gửi yêu cầu đến dịch vụ. Cổng tiếp nhận yêu cầu trước máy chủ xử lý.
+
+## Lý thuyết
+
+Mỗi khách có một xô thẻ riêng. Dung lượng xô quyết định số lượt có thể đến cùng lúc sau khi nghỉ. Tốc độ nạp quyết định mức trung bình duy trì được. Khi xô đầy, thẻ nạp thêm không tích lũy.
+
+Cửa sổ trượt đếm các lượt gần đây để tránh hiệu ứng đặt lại ở ranh giới. Nếu bên nhận cần nhịp đều, có thể dùng hàng đợi xả đều với dung lượng hữu hạn. Bộ đếm chung giúp giữ một hạn mức qua nhiều cổng nhưng thêm chi phí liên lạc.
+
+## Từng bước thực hành
+
+1. Ghi tỷ lệ thành công khi CPU đạt 99%.
+2. Lấy số lượt gửi trừ số lượt bị chặn để tìm số lượt tác vụ đi qua.
+3. Dự đoán kết quả nếu 12 lượt đến cùng lúc khi xô đầy.
+4. Thử tính tổng khi gửi 10 lượt ngay trước và 10 lượt ngay sau mốc đổi giây.
+5. So sánh tổng hạn mức nếu mỗi cổng tự cấp 10 lượt với khi dùng chung.
+6. Kiểm tra số lượt bị loại khi tác vụ tự giảm tốc.
+7. Giải thích vì sao một người còn lượt vẫn có thể nhận 429.
+8. Tìm luồng còn tới API khi việc nền bị loại.
+9. Đối chiếu CPU và tỷ lệ thành công với vòng lặp ban đầu.
+
+## Thí nghiệm
+
+So sánh bước 1 và 2 khi tác vụ vẫn gửi 5.000 lượt mỗi giây. Tỷ lệ thành công của người dùng tăng từ 61% lên 99%, tức 38 điểm phần trăm. Chuyển sang bước 6 và tìm nguyên nhân số lượt bị loại về 0.
+
+## Ngộ nhận thường gặp
+
+Không có lượt bị chặn không đồng nghĩa mọi yêu cầu thành công. Ở bước đầu, người dùng vẫn hết thời gian chờ. Hạn mức cá nhân cũng không bảo đảm tổng tải an toàn.
+
+## Thuật ngữ
+
+- HTTP 429 báo khách đã gửi quá nhiều yêu cầu.
+- Retry-After là trường phản hồi gợi ý lúc thử lại.
+- Giảm tải là chủ động bỏ bớt công việc để bảo vệ phần quan trọng.
+
+## Giới hạn mô hình
+
+Chỉ số là ví dụ ở trạng thái ổn định, không phải phép đo máy chủ. Các bước 3–5 giữ cùng tải để so sánh cơ chế. Hai cổng minh họa hai đường có thể đi. Khi xét nhiều khách, tốc độ của một tác vụ không còn áp dụng.

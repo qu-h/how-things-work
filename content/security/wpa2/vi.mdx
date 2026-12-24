@@ -1,0 +1,42 @@
+## Mục tiêu học tập
+
+- Theo dõi chiều và mục đích của bốn bản tin.
+- Giải thích cách xử lý an toàn bản tin gửi lại.
+
+## Kiến thức cần có
+
+Ôn bài WEP và phân biệt kiểm tra lỗi với xác thực có khóa.
+
+## Lý thuyết
+
+PMK là bí mật gốc. Hai nonce mới cùng địa chỉ của hai bên gắn PTK với lần kết nối này. PTK gồm các phần có nhiệm vụ riêng như xác thực bản tin, bọc khóa và bảo vệ dữ liệu.
+
+## Từng bước thực hành
+
+1. **Một mật khẩu gia đình** — Xác định hai bên đã biết mật khẩu trước bản tin đầu.
+2. **Tạo khóa gốc tại chỗ** — Dự đoán kết quả nếu điện thoại lưu sai mật khẩu.
+3. **Trạm gửi số mới** — Theo chiều mũi tên và đọc tên số được gửi.
+4. **Điện thoại chứng minh có khóa** — Tìm dữ liệu trạm còn thiếu trước bản tin 2.
+5. **Trạm xác nhận** — Dừng ở đây nếu MIC của bản tin 2 sai. Giải thích lý do.
+6. **Xác nhận cuối** — Đếm số bản tin theo từng chiều.
+7. **Điều không được gửi** — So sánh GTK ở bước 5 với PTK ở bước 4.
+8. **Mật khẩu vẫn quan trọng** — Giải thích vì sao giới hạn đăng nhập trực tuyến chưa đủ.
+9. **Bản tin 3 đến lần nữa** — Phân biệt gửi lại xác nhận với cài lại khóa.
+10. **Thay cách thiết lập PMK** — Xác định giai đoạn thay đổi khi chuyển sang SAE.
+11. **Bảo vệ cả hai đầu** — Chọn biện pháp riêng cho lỗi cài khóa và mật khẩu yếu.
+
+## Thí nghiệm
+
+Phát bước 5 và 6, rồi chọn bước 9. Giả sử xác nhận cuối bị mất. Trạm cần một xác nhận mới, còn điện thoại phải giữ bộ đếm hiện tại. So sánh với một phiên mới dùng nonce mới.
+
+## Ngộ nhận thường gặp
+
+Không gửi mật khẩu chưa đủ để bảo vệ mật khẩu dễ đoán. Đổi mật khẩu cũng không sửa lỗi xử lý bản tin lặp.
+
+## Thuật ngữ
+
+Nonce là giá trị mới cho một lần trao đổi. MIC là mã kiểm tra tính toàn vẹn có khóa. PTK là bộ khóa tạm thời cho một cặp thiết bị. GTK bảo vệ lưu lượng nhóm.
+
+## Giới hạn mô hình
+
+Mô hình chỉ xét WPA2-Personal dùng mật khẩu. Các nút khóa biểu thị bộ nhớ cục bộ. Chỉ các mũi tên giữa hai thiết bị ở bước 3–6 biểu diễn bốn bản tin chính.

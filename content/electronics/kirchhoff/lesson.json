@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "kirchhoff",
+  "slug": "kirchhoff",
+  "courseId": "electronics",
+  "moduleId": "basics",
+  "order": 9,
+  "title": {
+    "vi": "Hai định luật Kirchhoff",
+    "en": "Kirchhoff’s two rules"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 8,
+  "prerequisites": [
+    "closed-loop"
+  ],
+  "renderer": "2d",
+  "simulationId": "kirchhoff",
+  "parameters": [
+    {
+      "id": "show",
+      "label": {
+        "vi": "Hiển thị",
+        "en": "Display"
+      },
+      "type": "select",
+      "default": "currents",
+      "options": [
+        {
+          "value": "currents",
+          "label": {
+            "vi": "Dòng điện",
+            "en": "Currents"
+          }
+        },
+        {
+          "value": "voltages",
+          "label": {
+            "vi": "Điện áp",
+            "en": "Voltages"
+          }
+        }
+      ]
+    },
+    {
+      "id": "on",
+      "label": {
+        "vi": "Bật nguồn",
+        "en": "Power on"
+      },
+      "type": "toggle",
+      "default": true
+    },
+    {
+      "id": "r1",
+      "label": {
+        "vi": "R1",
+        "en": "R1"
+      },
+      "type": "slider",
+      "unit": "Ω",
+      "min": 100,
+      "max": 1000,
+      "step": 10,
+      "default": 100
+    },
+    {
+      "id": "r2",
+      "label": {
+        "vi": "R2",
+        "en": "R2"
+      },
+      "type": "slider",
+      "unit": "Ω",
+      "min": 220,
+      "max": 1000,
+      "step": 10,
+      "default": 220
+    },
+    {
+      "id": "r3",
+      "label": {
+        "vi": "R3",
+        "en": "R3"
+      },
+      "type": "slider",
+      "unit": "Ω",
+      "min": 220,
+      "max": 1000,
+      "step": 10,
+      "default": 470
+    }
+  ],
+  "steps": [
+    "junction",
+    "loops",
+    "balance"
+  ],
+  "learningObjectives": [
+    {
+      "id": "junction",
+      "text": {
+        "vi": "Kiểm tra tổng dòng tại nút.",
+        "en": "Check current balance at a junction."
+      }
+    },
+    {
+      "id": "loops",
+      "text": {
+        "vi": "Cộng điện áp theo vòng kín.",
+        "en": "Sum voltages around a loop."
+      }
+    },
+    {
+      "id": "balance",
+      "text": {
+        "vi": "Dự đoán cách chia dòng.",
+        "en": "Predict how current divides."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Electronics 101 — Kirchhoff’s two rules",
+      "url": "https://electronics-101-six.vercel.app/kirchhoff",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "OpenStax College Physics 21.3 — Kirchhoff’s Rules",
+      "url": "https://pressbooks.bccampus.ca/collegephysics/chapter/kirchhoffs-rules/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

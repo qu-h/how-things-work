@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "e2e-encryption",
+  "questions": [
+    {
+      "id": "risk-storage",
+      "type": "single-choice",
+      "objectiveIds": [
+        "observe"
+      ],
+      "prompt": {
+        "vi": "Khi chuyển sang bước 3, máy chủ nhận gì?",
+        "en": "What reaches the server at step 3?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Bản mã",
+            "en": "Ciphertext"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Bản rõ",
+            "en": "Plaintext"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Khóa riêng của Bob",
+            "en": "Bob’s private key"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Điện thoại Alice mã hóa trước khi gửi.",
+        "en": "Alice’s phone encrypts before sending."
+      }
+    },
+    {
+      "id": "phones",
+      "type": "single-choice",
+      "objectiveIds": [
+        "protect"
+      ],
+      "prompt": {
+        "vi": "Nếu mã an toàn lệch thì nên làm gì?",
+        "en": "What should you do if safety numbers differ?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Tắt khóa màn hình",
+            "en": "Disable screen lock"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Dừng và xác minh lại",
+            "en": "Pause and verify again"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Gửi ngay",
+            "en": "Send immediately"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Mã khác nhau có thể do đổi thiết bị và cần được kiểm tra.",
+        "en": "Different numbers can reflect a device change and warrant checking."
+      }
+    },
+    {
+      "id": "risk-identity",
+      "type": "single-choice",
+      "objectiveIds": [
+        "protect"
+      ],
+      "prompt": {
+        "vi": "Điều gì hạn chế lộ tin ở bước 10?",
+        "en": "What limits exposure at step 10?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Tăng tốc gửi",
+            "en": "Send faster"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Thêm thành viên",
+            "en": "Invite others"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Ẩn nội dung thông báo",
+            "en": "Hide previews"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Thông báo có thể hiện bản rõ sau giải mã.",
+        "en": "Notifications may show plaintext after decryption."
+      }
+    }
+  ]
+}

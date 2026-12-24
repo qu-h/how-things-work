@@ -1,0 +1,155 @@
+{
+  "lessonId": "practice-check-communication",
+  "courseId": "system-design",
+  "moduleId": "practice-checks",
+  "order": 4,
+  "kind": "practice",
+  "practiceType": "quiz",
+  "action": "new",
+  "family": "practice-quiz",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "designed-to-scale.vercel.app",
+      "sourceId": "check-communication",
+      "url": "https://designed-to-scale.vercel.app/#/practice/check-communication"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "check-communication",
+        "kind": "quiz",
+        "title": "Quick check: Communication",
+        "blurb": "Ten questions on APIs, queues, events and getting news to a screen.",
+        "module": "communication",
+        "level": "intermediate",
+        "minutes": 5,
+        "questions": [
+          {
+            "q": "A profile screen makes three REST calls one after another and downloads 48 KB to show about 3 KB. What fixes both problems at once?",
+            "options": [
+              "Calling the services over gRPC from the phone",
+              "One GraphQL query that asks for exactly the fields on the screen",
+              "A bigger API server",
+              "Compressing the three responses"
+            ],
+            "answer": 1,
+            "why": "Several calls for one screen is under-fetching; whole objects for a few fields is over-fetching. One query that names the exact shape costs one round trip and returns only what is shown.",
+            "see": "apis/4"
+          },
+          {
+            "q": "A client’s request times out and it sends the same request again. Which of these is not safe to repeat as it stands?",
+            "options": [
+              "GET /users/42",
+              "PUT /users/42",
+              "DELETE /users/42",
+              "POST /orders"
+            ],
+            "answer": 3,
+            "why": "GET, PUT and DELETE are idempotent: doing them twice leaves things as doing them once. POST creates something each time, so a retried order becomes two orders unless the server recognises the repeat.",
+            "see": "apis/2"
+          },
+          {
+            "q": "You want to rename the field name to display_name. Millions of phones still run last year’s app. What do you do?",
+            "options": [
+              "Add display_name, keep name, and remove it only once almost nobody calls it",
+              "Rename it: people will update",
+              "Rename it at night, when traffic is low",
+              "Return an error telling old apps to update"
+            ],
+            "answer": 0,
+            "why": "Mobile apps can’t be forced to update, so APIs evolve additively. Adding a field breaks nothing; removing one breaks every client that still reads it. A truly breaking change gets a /v2 alongside /v1.",
+            "see": "apis/8"
+          },
+          {
+            "q": "A worker finishes transcoding a video and crashes just before it acknowledges the job. What happens next?",
+            "options": [
+              "The job is lost",
+              "The job goes straight to the dead-letter queue",
+              "After the timeout the queue hands the job out again, so it runs twice",
+              "The queue stops until the worker is back"
+            ],
+            "answer": 2,
+            "why": "A job is only hidden while a worker has it; with no ack it reappears. That is at-least-once delivery, and it is why jobs must be idempotent: safe to run again.",
+            "see": "queues/6"
+          },
+          {
+            "q": "A queue has grown steadily for six hours, and its oldest job is four hours old. What does that tell you?",
+            "options": [
+              "The queue is doing its job: it is absorbing a spike",
+              "Jobs arrive faster than workers finish them: add capacity or push back",
+              "Messages are being delivered out of order",
+              "A poison message is blocking the queue"
+            ],
+            "answer": 1,
+            "why": "A queue buys time, not capacity. A spike drains again afterwards; a backlog that only grows means throughput is below the arrival rate. Watch the age of the oldest job, not just the length.",
+            "see": "queues/10"
+          },
+          {
+            "q": "Account events must be handled in order for each account, yet you want many workers. How?",
+            "options": [
+              "Use a single worker for everything",
+              "Sort the messages by timestamp inside each worker",
+              "Make the queue bigger",
+              "Partition by account id, with one reader per partition"
+            ],
+            "answer": 3,
+            "why": "Messages with the same key always land in the same partition, which one worker reads in order. Different accounts are still processed in parallel. Order is per key, never global.",
+            "see": "queues/9"
+          },
+          {
+            "q": "When an order is placed, five services must react, and a sixth team is building another. What should the order service do?",
+            "options": [
+              "Call each of them in turn and wait for the answers",
+              "Put one job on a queue that all of them share",
+              "Publish OrderPlaced to a topic that each service subscribes to",
+              "Write straight into each service’s database"
+            ],
+            "answer": 2,
+            "why": "A queue hands each message to one consumer; a topic gives every subscriber its own copy. With an event, checkout answers at once, a broken subscriber delays only itself, and the sixth team just subscribes.",
+            "see": "pubsub/4"
+          },
+          {
+            "q": "The order service saves an order, then crashes before publishing OrderPlaced. How do you make sure that can never leave an order nobody heard about?",
+            "options": [
+              "Write the event to an outbox table in the same transaction as the order, and let a relay publish it",
+              "Publish first, then save",
+              "Retry the publish three times",
+              "Switch to a faster broker"
+            ],
+            "answer": 0,
+            "why": "Two systems can’t be updated atomically, but two rows in one database can. Either the order and its event are both saved or neither is, and the relay retries until the bus accepts the event.",
+            "see": "pubsub/8"
+          },
+          {
+            "q": "A live scoreboard only ever sends updates from the server to the browser. What is the simplest fit?",
+            "options": [
+              "Polling every 100 ms",
+              "Server-Sent Events",
+              "A WebSocket",
+              "gRPC"
+            ],
+            "answer": 1,
+            "why": "SSE is one ordinary HTTP response that never ends: one-way, and the browser reconnects by itself. A WebSocket earns its keep when the client talks back often, as in chat or games.",
+            "see": "realtime/5"
+          },
+          {
+            "q": "Bob’s socket is on chat server 2 and Alice’s is on server 1. How does Bob’s message reach her?",
+            "options": [
+              "Server 2 opens a connection to Alice’s phone",
+              "The load balancer moves Alice over to server 2",
+              "Server 2 publishes to Alice’s channel; server 1 is subscribed and forwards it",
+              "It waits until Alice’s phone polls"
+            ],
+            "answer": 2,
+            "why": "A server can only write to the sockets it holds. Pub/sub joins the fleet together: whichever server has Alice’s connection hears the message and passes it on.",
+            "see": "realtime/7"
+          }
+        ]
+      }
+    }
+  ]
+}

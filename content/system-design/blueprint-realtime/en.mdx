@@ -1,0 +1,38 @@
+## Learning objectives
+
+- Trace delivery to an offline recipient.
+- Estimate connections per gateway.
+- Choose a shard key for chat history.
+
+## Prerequisites
+
+Know that clients open connections to servers and can disconnect unexpectedly.
+
+## Theory
+
+An idle connection still consumes memory. Writes depend on messages sent. A large group adds many deliveries per write. Track open sockets, writes and deliveries separately.
+
+## Step by step
+
+1. **100** — Find what survives a closed connection. [Design a Chat System](/en/lessons/design-chat/?step=commit)
+2. **1K** — Locate the recovery source if a notification is lost. [Real-time Updates](/en/lessons/realtime/?step=offline)
+3. **10K** — Trace a message entering A and leaving B. [Design a Chat System](/en/lessons/design-chat/?step=registry)
+4. **100K** — Compare photo delivery with the route carrying its ID. [Design a Chat System](/en/lessons/design-chat/?step=group)
+5. **1M** — Inspect three paths for three different conversations. [Sharding](/en/lessons/sharding/?step=hash)
+6. **10M** — Locate a delay that can occur despite healthy local sockets. [Redundancy & Failover](/en/lessons/redundancy/?step=regions)
+
+## Experiment
+
+At 1M divide one million connections by eight gateways. At 10M divide by 80. Both give 125,000 if balanced. Compare with capacity of 200,000, calculate spare room and predict the effect of uneven routing.
+
+## Common misconceptions
+
+Push notifications can arrive late or disappear. Clients should catch up even without a notification.
+
+## Glossary
+
+WebSocket keeps a two-way channel open. A registry maps users to gateways. Sharding distributes conversations across stores.
+
+## Model limitations
+
+For each online person about ten others used the app today and closed it. At peak each online person sends roughly one message every three minutes at about 200 bytes stored. A gateway holds an assumed 200,000 connections and runs a little over half full. Annual storage is a separate estimate because the daily traffic profile is unspecified. Each scene shows selected paths. Monthly costs are rough list-price estimates, not quotes.

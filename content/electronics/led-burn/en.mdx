@@ -1,0 +1,35 @@
+## Learning objectives
+
+Choose a current-limiting resistor and distinguish the initial current from the reading after an LED fails.
+
+## Prerequisites
+
+Review forward voltage and current through series components.
+
+## Theory
+
+Once an LED conducts, a small rise in junction voltage can cause a large rise in current. A series resistor limits that rise. Excess current heats the device and can destroy it.
+
+This exercise uses a 3 V supply and a 20 mA warning level. Each resistance setting represents a fresh LED trial. Select an observation time to compare two readings from the same trial.
+
+## Step by step
+
+1. **Limit current.** At zero seconds try 220 Ω and then 100 Ω. Current rises from about 5 mA to nearly 11 mA.
+2. **Find the boundary.** Select 47 Ω. Current just exceeds 20 mA. Notice the warning while the LED is still lit.
+3. **Remove resistance in simulation.** Choose the wire at zero seconds. Record almost 100 mA, then inspect after one second. The failed LED opens the loop.
+
+## Experiment
+
+After failure compare U(A−K) with the supply voltage. Why do both read 3 V? Choose a new LED, switch to 220 Ω and inspect again after one second. The resistor takes a share of the voltage when current flows. Try the bypass only in simulation.
+
+## Common misconceptions
+
+**Brighter is always better.** Initial brightness tells you little about lifetime. The current warning reveals overload even when the glow has reached its maximum.
+
+## Glossary
+
+**Overcurrent** means current above an allowed limit. **Open-circuit failure** means the conducting path inside a device breaks.
+
+## Model limitations
+
+The LED has 11 Ω internal resistance and a junction drop of 1.8 V at 10 mA. Only the wire trial assumes failure after one second. There is no thermal calculation. Actual failure time and current limits depend on the device, supply and cooling.

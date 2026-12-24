@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "vpn-tor",
+  "slug": "vpn-tor",
+  "courseId": "security",
+  "moduleId": "whole-systems",
+  "order": 2,
+  "title": {
+    "vi": "VPN và Tor",
+    "en": "VPNs & Tor"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 13,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "vpn-tor",
+  "parameters": [],
+  "steps": [
+    "direct",
+    "tunnel",
+    "trust",
+    "risk-logs",
+    "risk-gateway",
+    "risk-bypass",
+    "circuit",
+    "layers",
+    "risk-exit",
+    "risk-timing",
+    "risk-login",
+    "onion",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "observe",
+      "text": {
+        "vi": "Xác định bên quan sát được địa chỉ trên từng tuyến.",
+        "en": "Identify address visibility along each route."
+      }
+    },
+    {
+      "id": "protect",
+      "text": {
+        "vi": "Phân biệt bảo vệ nội dung và bảo vệ danh tính.",
+        "en": "Distinguish content privacy from identity protection."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — VPNs & Tor",
+      "url": "https://well-kept-secrets.vercel.app/#/vpn-tor/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Tor Project — How Tor works",
+      "url": "https://support.torproject.org/about-tor/how-tor-works/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

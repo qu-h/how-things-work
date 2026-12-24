@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "wep",
+  "questions": [
+    {
+      "id": "iv",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "IV dài 24 bit có bao nhiêu giá trị?",
+        "en": "How many values fit a 24-bit IV?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "16 777 216",
+            "en": "16 777 216"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "24",
+            "en": "24"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "256",
+            "en": "256"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Mỗi bit làm số tổ hợp tăng gấp đôi.",
+        "en": "Each bit doubles the combinations."
+      }
+    },
+    {
+      "id": "repeat",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "CRC hợp lệ cho biết điều gì?",
+        "en": "What does a valid CRC tell us?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Đúng danh tính",
+            "en": "Identity verified"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Phép kiểm tra lỗi đã qua",
+            "en": "Error check passed"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Khung mới",
+            "en": "Fresh frame"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "CRC không có khóa xác thực.",
+        "en": "CRC has no authentication key."
+      }
+    },
+    {
+      "id": "integrity",
+      "type": "single-choice",
+      "objectiveIds": [
+        "defense"
+      ],
+      "prompt": {
+        "vi": "Thiết bị chỉ dùng WEP nên được xử lý thế nào?",
+        "en": "What should happen to a WEP-only device?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Đổi tên mạng",
+            "en": "Rename network"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Giữ WEP với khóa dài",
+            "en": "Keep WEP with a long key"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Thay thiết bị và tắt WEP",
+            "en": "Replace it and disable WEP"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Khóa dài hơn không mở rộng IV hay thay CRC.",
+        "en": "A longer key neither expands the IV nor replaces CRC."
+      }
+    }
+  ]
+}

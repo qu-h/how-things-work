@@ -1,0 +1,46 @@
+## Mục tiêu học tập
+
+- Giải thích vì sao hai bộ đếm có thể trùng mã.
+- So sánh độ dài và thứ tự của UUID với Snowflake.
+- Chọn cách xử lý khi đồng hồ lùi.
+
+## Kiến thức cần có
+
+Biết khóa chính dùng để tìm một hàng và chỉ mục giúp tra khóa nhanh.
+
+## Lý thuyết
+
+Phân mảnh chia các hàng lên nhiều kho. Tính duy nhất trong một kho chưa đủ khi liên kết dùng chung một không gian mã. Có thể phối hợp lúc cấp từng số, lúc giữ cả dải hoặc lúc phân mã máy. UUID là mã định danh 128 bit có thể sinh độc lập.
+
+Thứ tự cấp mã khác thứ tự hoàn tất giao dịch. Hai giao dịch có thể nhận số theo thứ tự rồi hoàn tất theo chiều ngược lại.
+
+## Từng bước thực hành
+
+1. **Một bộ đếm** — Tìm nơi lưu số vừa cấp.
+2. **Hai bộ đếm** — Dự đoán kết quả tra 1004 khi bỏ tên phân mảnh.
+3. **Cấp số tập trung** — Đếm số lần xin số cho hai đơn.
+4. **Chia dải số** — Tìm các số bỏ trống nếu A dừng sau 1500.
+5. **UUID phiên bản 4** — Kiểm tra xem hai máy còn phải liên lạc không.
+6. **Khóa rải rác** — Dự đoán trang nào có thể phải nạp lại.
+7. **Đưa thời gian lên đầu** — So độ dài với phiên bản 4.
+8. **Ghép ba trường** — Chỉ ra trường phân biệt hai máy trong cùng mili giây.
+9. **Đồng hồ lùi** — Theo dõi máy nào vẫn ghi được.
+10. **Dấu vết trong mã** — Tìm thông tin có thể suy ra từ tiền tố.
+11. **Chọn theo yêu cầu** — Đối chiếu số bit với bước 7.
+12. **Kiểm tra trước khi cấp** — Nêu hai lý do phải chờ nhịp mới.
+
+## Thí nghiệm
+
+Chuyển từ bước 3 sang 4. Với 1000 đơn trên A, dự đoán số lần xin cấp nếu bắt đầu với dải rỗng. Một lần giữ trọn dải thay cho 1000 lần xin riêng. Đổi lại, B có thể dùng số lớn hơn trước A.
+
+## Ngộ nhận thường gặp
+
+Mã khó đoán không cấp quyền truy cập. Dịch vụ vẫn phải kiểm tra người yêu cầu có quyền xem đơn hay không.
+
+## Thuật ngữ
+
+Va chạm là hai đối tượng nhận cùng mã. Dải số là khoảng dành riêng cho một máy. Nhịp là đơn vị thời gian mà bộ sinh phân biệt được.
+
+## Giới hạn mô hình
+
+Các bước cuối giữ chỉ số Snowflake. Cảnh chỉ minh họa lần cấp cụ thể, không đo xác suất trùng hay tốc độ chỉ mục.

@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "arduino-heat",
+  "slug": "arduino-heat",
+  "courseId": "arduino",
+  "moduleId": "inputs",
+  "order": 3,
+  "title": {
+    "vi": "Đo nhiệt độ và điều khiển quạt",
+    "en": "Measure temperature and control a fan"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 12,
+  "prerequisites": [
+    "arduino-blink"
+  ],
+  "renderer": "2d",
+  "simulationId": "arduino-heat",
+  "parameters": [
+    {
+      "id": "dist",
+      "label": {
+        "vi": "Khoảng cách máy sấy",
+        "en": "Dryer distance"
+      },
+      "default": 14,
+      "type": "slider",
+      "min": 5,
+      "max": 40,
+      "step": 1,
+      "unit": "cm"
+    },
+    {
+      "id": "dryer",
+      "label": {
+        "vi": "Bật máy sấy",
+        "en": "Dryer on"
+      },
+      "default": true,
+      "type": "toggle"
+    },
+    {
+      "id": "threshold",
+      "label": {
+        "vi": "Ngưỡng bật quạt",
+        "en": "Fan threshold"
+      },
+      "default": 30,
+      "type": "slider",
+      "min": 24,
+      "max": 45,
+      "step": 1,
+      "unit": "°C"
+    },
+    {
+      "id": "fan",
+      "label": {
+        "vi": "Chế độ quạt",
+        "en": "Fan mode"
+      },
+      "default": "switch",
+      "type": "select",
+      "options": [
+        {
+          "value": "switch",
+          "label": {
+            "vi": "Bật hoặc tắt",
+            "en": "On or off"
+          }
+        },
+        {
+          "value": "ramp",
+          "label": {
+            "vi": "Tăng dần",
+            "en": "Ramp"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    "wire",
+    "sample",
+    "compare"
+  ],
+  "learningObjectives": [
+    {
+      "id": "sample",
+      "text": {
+        "vi": "Đổi điện áp TMP36 thành nhiệt độ.",
+        "en": "Convert TMP36 voltage to temperature."
+      }
+    },
+    {
+      "id": "compare",
+      "text": {
+        "vi": "So sánh điều khiển bật tắt với tăng dần công suất quạt.",
+        "en": "Compare on/off control with a gradual increase in fan drive."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Learn Arduino — Sense heat",
+      "url": "https://learn-arduino-red.vercel.app/#lesson-11",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Analog Devices — TMP36",
+      "url": "https://www.analog.com/en/products/tmp36.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

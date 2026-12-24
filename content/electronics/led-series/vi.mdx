@@ -1,0 +1,38 @@
+## Mục tiêu học tập
+
+Dự đoán khi nào hai LED cùng sáng và kiểm tra tổng sụt áp trong một vòng kín.
+
+## Kiến thức cần có
+
+Bạn đã biết dòng điện cần một đường kín. Mỗi viên pin trong bài cung cấp 1,5 V.
+
+## Lý thuyết
+
+LED là điốt phát sáng. Hai LED mắc nối tiếp chỉ có một đường cho điện tích đi qua. Vì vậy dòng qua hai đèn và điện trở 50 Ω luôn bằng nhau.
+
+Muốn có dòng 10 mA, mỗi LED đỏ trong bài cần 2 V. Cả cặp cần 4 V, còn điện trở cần 0,01 A × 50 Ω = 0,5 V. Khi dòng giảm, sụt áp trên LED cũng giảm. Con số 2 V gắn với một dòng cụ thể.
+
+## Từng bước thực hành
+
+1. **Quan sát cặp đèn.** Chọn hai pin và hai LED đỏ. Với 3 V, mỗi đèn nhận gần 1,5 V và cả hai trông tối.
+2. **Thêm một pin.** Đổi sang ba pin. Ở 4,5 V, cả hai sáng. Kiểm tra dòng 10 mA và cộng ba sụt áp trên hình.
+3. **Đổi màu.** Giữ ba pin và chọn LED thứ hai màu xanh lam. Quan sát cả LED đỏ vì dòng qua nó cũng giảm.
+
+## Thí nghiệm
+
+Giữ 4,5 V. Lần lượt thử đỏ, xanh lá và xanh lam ở vị trí thứ hai. Ghi sụt áp trên điện trở theo từng màu. Chia mỗi số đo cho 50 Ω rồi nhân 1 000 để đối chiếu với dòng tính bằng mA. Số đo rất nhỏ có thể bị làm tròn.
+
+## Ngộ nhận thường gặp
+
+- **LED đầu dùng hết dòng.** Điện tích đi qua cả hai đèn với cùng tốc độ dòng điện.
+- **LED đỏ luôn sụt đúng 2 V.** Hãy so sánh số đo ở hai mức nguồn để thấy sụt áp phụ thuộc dòng.
+
+## Thuật ngữ
+
+- **Nối tiếp** là cách mắc các linh kiện liên tiếp trên cùng một nhánh.
+- **Sụt áp thuận** là điện áp từ anốt đến catốt khi điốt dẫn theo chiều thuận.
+- **Điện trở hạn dòng** giúp kiềm chế dòng khi tăng điện áp nguồn.
+
+## Giới hạn mô hình
+
+Mô hình dùng pin lý tưởng và đặc tuyến điốt ở nhiệt độ cố định. Hình vẽ ẩn ánh sáng dưới 0,1 mA dù vẫn có thể có dòng nhỏ. Độ sáng thực còn tùy linh kiện và môi trường.

@@ -1,0 +1,130 @@
+{
+  "lessonId": "hall",
+  "courseId": "electronics",
+  "moduleId": "sensors",
+  "order": 7,
+  "kind": "lesson",
+  "action": "new",
+  "family": "circuit",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "electronics-101-six.vercel.app",
+      "sourceId": "hall",
+      "url": "https://electronics-101-six.vercel.app/hall"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://electronics-101-six.vercel.app/hall",
+      "sourceUrl": "https://electronics-101-six.vercel.app/",
+      "routeRevalidated": true,
+      "sourceFile": "original/assets/index-D5regKeS.js",
+      "data": {
+        "id": "hall",
+        "title": "Hall-effect sensor",
+        "cardTitle": "7. Hall<br />sensor",
+        "thumb": "hall",
+        "heading": "Sensing a magnet with no moving parts",
+        "lede": "A Hall-effect sensor is a chip with a thin slice of semiconductor inside. A current flows through the slice; a magnetic field across it pushes the moving charges to one side, making a tiny voltage, the Hall voltage. The chip amplifies that and, when it is big enough, switches its output on. Unlike the reed switch nothing moves, the chip needs power — and this kind only answers a south pole.",
+        "features": [
+          [
+            "bolt",
+            "Click the magnet: away, south or north towards the chip"
+          ],
+          [
+            "chip",
+            "Three legs: power, ground and output"
+          ],
+          [
+            "led",
+            "South pole at its printed face: the LED lights"
+          ]
+        ],
+        "params": [
+          {
+            "key": "magnet",
+            "part": "magnet",
+            "label": "Magnet",
+            "type": "choice",
+            "value": "away",
+            "options": [
+              {
+                "value": "away",
+                "label": "Away",
+                "note": "No field at the chip: its output is off."
+              },
+              {
+                "value": "south",
+                "label": "South pole close",
+                "note": "The south pole faces the chip’s printed face: the output switches on."
+              },
+              {
+                "value": "north",
+                "label": "North pole close",
+                "note": "The field goes through the chip the other way: this kind ignores it."
+              }
+            ]
+          }
+        ],
+        "callouts": [
+          {
+            "anchor": "part:battery",
+            "icon": "battery",
+            "title": "Power Supply",
+            "body": "A steady 3 V.<br />Click it to switch on.",
+            "x": -505,
+            "y": -372,
+            "w": 250,
+            "side": "bottom",
+            "at": 90,
+            "leg": 40,
+            "ring": true
+          },
+          {
+            "anchor": "part:hall",
+            "icon": "chip",
+            "title": "Hall Sensor",
+            "body": "Printed face to the<br />back, to the magnet.",
+            "x": -160,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 150,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:led-red",
+            "icon": "led",
+            "title": "LED",
+            "body": "Lights when the<br />output switches on.",
+            "x": 210,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 50,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:magnet",
+            "icon": "bolt",
+            "title": "Magnet",
+            "body": "Click it: away, south<br />or north pole close.",
+            "x": -505,
+            "y": 0,
+            "w": 238,
+            "side": "right",
+            "at": 50,
+            "leg": 36,
+            "ring": true
+          }
+        ]
+      },
+      "omittedExpressions": 4
+    }
+  ]
+}

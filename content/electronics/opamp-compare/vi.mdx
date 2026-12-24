@@ -1,0 +1,33 @@
+## Mục tiêu học tập
+
+Đổi vị trí núm chỉnh thành điện áp. Dự đoán trạng thái đèn. Xác định ngưỡng chuyển mức.
+
+## Kiến thức cần có
+
+Biết đọc điện áp so với mốc 0 V.
+
+## Lý thuyết
+
+Mỗi biến trở 10 kΩ chia nguồn 3 V. Điện áp ở con chạy bằng 3 V nhân với tỉ lệ đã chọn. Bộ khuếch đại thuật toán (op-amp) ở đây không có đường hồi tiếp. Độ lợi rất lớn khiến đầu ra nhanh chóng chạm giới hạn nguồn. Mô hình chọn 3 V khi V+ lớn hơn V− và 0 V trong các trường hợp còn lại. Điện trở 220 Ω hạn dòng qua đèn LED đỏ.
+
+## Từng bước thực hành
+
+1. Đặt chân + ở 60% và chân − ở 40%. Hai điện áp lần lượt là 1,8 V và 1,2 V.
+2. Đổi chỗ hai đầu vào. Chân + giờ thấp hơn chân − nên đầu ra từ 3 V xuống 0 V và đèn tắt.
+3. Đặt hai mức bằng nhau rồi tăng chân + thêm một điểm phần trăm. Chỉ 0,03 V chênh lệch đã đủ bật đèn.
+
+## Thí nghiệm
+
+Giữ chân − ở 75%. Thử chân + ở 74%, 75% và 76%. Đèn chỉ sáng ở lần cuối. Tăng lên 90% rồi so sánh dòng qua đèn.
+
+## Ngộ nhận thường gặp
+
+Dấu − chỉ chân đảo. Điện áp ở chân này vẫn có thể dương.
+
+## Thuật ngữ
+
+**Ngưỡng** là mức điện áp dùng làm chuẩn so sánh. **Vòng hở** nghĩa là đầu ra không được đưa trở lại đầu vào.
+
+## Giới hạn mô hình
+
+Mô hình quy ước mức thấp khi hai đầu vào bằng nhau. Nhiễu và điện áp lệch có thể làm linh kiện thật chuyển mức khác đi. Mô hình bỏ qua độ trễ.

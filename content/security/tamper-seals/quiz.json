@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "tamper-seals",
+  "questions": [
+    {
+      "id": "digest",
+      "type": "single-choice",
+      "objectiveIds": [
+        "seal"
+      ],
+      "prompt": {
+        "vi": "Vì sao ngân hàng chưa tin lệnh kèm giá trị băm?",
+        "en": "Why distrust the order with a digest?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Thiếu mốc đối chiếu tin cậy",
+            "en": "No trusted reference"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Số tiền quá nhỏ",
+            "en": "The amount is too small"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Bản rõ luôn bị từ chối",
+            "en": "Plaintext always fails"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Cả hai giá trị cùng đến qua kênh chưa xác thực.",
+        "en": "Both values arrive over the same unauthenticated channel."
+      }
+    },
+    {
+      "id": "repeat",
+      "type": "single-choice",
+      "objectiveIds": [
+        "decision"
+      ],
+      "prompt": {
+        "vi": "Sổ đã ghi số 41. Bản sao có thẻ đúng sẽ ra sao?",
+        "en": "The ledger shows 41. What happens to a correctly tagged copy of 41?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Trả thêm một lần",
+            "en": "Pay again"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Từ chối vì trùng số",
+            "en": "Reject the duplicate"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Đổi số thành 42",
+            "en": "Renumber it as 42"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Thẻ xác thực cả số 41. Sổ cho biết lệnh đã được xử lý.",
+        "en": "The tag covers 41. The ledger shows it was already processed."
+      }
+    },
+    {
+      "id": "key",
+      "type": "single-choice",
+      "objectiveIds": [
+        "decision"
+      ],
+      "prompt": {
+        "vi": "Ai có thể tạo thẻ bằng khóa chung?",
+        "en": "Who can create a tag with the shared key?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Chỉ Alice",
+            "en": "Only Alice"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Chỉ ngân hàng",
+            "en": "Only the bank"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Cả hai bên",
+            "en": "Both parties"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Mỗi bên giữ cùng một bí mật nên thẻ không phân biệt được hai bên.",
+        "en": "Each holds the same secret, so the tag cannot distinguish them."
+      }
+    },
+    {
+      "id": "privacy",
+      "type": "single-choice",
+      "objectiveIds": [
+        "seal"
+      ],
+      "prompt": {
+        "vi": "Khi chuyển từ HMAC trên bản rõ sang AEAD, điều gì thay đổi?",
+        "en": "What changes from HMAC on plaintext to AEAD?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Số tiền được giữ kín",
+            "en": "The amount becomes private"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Mọi tiêu đề đều bị ẩn",
+            "en": "All headers are hidden"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Có thể bỏ sổ giao dịch",
+            "en": "The ledger becomes unnecessary"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "AEAD mã hóa nội dung. Dữ liệu liên kết vẫn có thể công khai.",
+        "en": "AEAD encrypts the payload. Associated data can remain visible."
+      }
+    }
+  ]
+}

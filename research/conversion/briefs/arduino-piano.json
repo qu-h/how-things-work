@@ -1,0 +1,234 @@
+{
+  "lessonId": "arduino-piano",
+  "courseId": "arduino",
+  "moduleId": "sound-motion",
+  "order": 2,
+  "kind": "lesson",
+  "action": "new",
+  "family": "arduino",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "learn-arduino-red.vercel.app",
+      "sourceId": "piano",
+      "url": "https://learn-arduino-red.vercel.app/#lesson-9"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://learn-arduino-red.vercel.app/#lesson-9",
+      "sourceUrl": "https://learn-arduino-red.vercel.app/",
+      "routeRevalidated": false,
+      "sourceFile": "original/assets/main-3CRPKzgL.js",
+      "data": {
+        "id": "piano",
+        "title": "Mini piano",
+        "cardTitle": "9. Mini piano",
+        "thumb": "piano",
+        "heading": "Build a mini piano",
+        "lede": "Eight keys and a buzzer make a piano you can play. Each key connects its pin to ground, so the Uno’s own pull-up resistors do the rest — no resistors on the breadboard — and <code>tone()</code> plays the note of whichever key is down.",
+        "features": [
+          [
+            "piano",
+            "Eight keys, one note each, Do to Do"
+          ],
+          [
+            "pin",
+            "<code>INPUT_PULLUP</code>: no resistors needed"
+          ],
+          [
+            "note",
+            "Press the keys, or let it play a tune"
+          ]
+        ],
+        "pinout": [
+          [
+            "D2–D9",
+            "Keys, Do to high Do",
+            "Pulled up inside the Uno: LOW while the key is down.",
+            "#3fae6a"
+          ],
+          [
+            "D10",
+            "Buzzer (+)",
+            "<code>tone()</code> plays the note here.",
+            "#7a5034"
+          ],
+          [
+            "GND",
+            "Back − rail",
+            "The other leg of every key, and the buzzer’s (−).",
+            "#2f3547"
+          ]
+        ],
+        "example": [
+          "<code>INPUT_PULLUP</code> switches on a resistor inside the chip from the pin to 5 V, so the pin reads HIGH until a key connects it straight to ground. That is why a pressed key reads LOW.",
+          "The pins and their notes sit in two arrays in the same order, so key <code>i</code> plays <code>NOTES[i]</code>.",
+          "The loop only calls <code>tone()</code> or <code>noTone()</code> when the key changes, so a held note stays steady and the serial monitor shows each note once.",
+          "A note is a frequency: middle C is 262 Hz, and each octave up doubles it."
+        ],
+        "specs": [
+          [
+            "Keys",
+            "8 tactile switches, 6 mm"
+          ],
+          [
+            "Notes",
+            "C4–C5 (or C5–C6)"
+          ],
+          [
+            "Pull-ups",
+            "Built in, about 20–50 kΩ"
+          ],
+          [
+            "Buzzer",
+            "Passive piezo on D10"
+          ],
+          [
+            "Breadboard",
+            "Full size, with power rails"
+          ]
+        ],
+        "params": [
+          {
+            "key": "tune",
+            "part": "buzzer",
+            "label": "Play by itself",
+            "type": "choice",
+            "value": "off",
+            "options": [
+              {
+                "value": "off",
+                "label": "No, I play",
+                "note": "Press and hold the keys in the scene."
+              },
+              {
+                "value": "scale",
+                "label": "Scale",
+                "note": "Up the keys and back down."
+              },
+              {
+                "value": "twinkle",
+                "label": "Twinkle",
+                "note": "Twinkle, twinkle, little star."
+              },
+              {
+                "value": "ode",
+                "label": "Ode to Joy",
+                "note": "Beethoven, on eight keys."
+              }
+            ]
+          },
+          {
+            "key": "octave",
+            "part": "buzzer",
+            "label": "Octave",
+            "type": "choice",
+            "value": "low",
+            "options": [
+              {
+                "value": "low",
+                "label": "C4–C5",
+                "code": {
+                  "notes": "const int NOTES[] = {262, 294, 330, 349, 392, 440, 494, 523};  // C4 to C5"
+                }
+              },
+              {
+                "value": "high",
+                "label": "C5–C6",
+                "note": "Every frequency doubled.",
+                "code": {
+                  "notes": "const int NOTES[] = {523, 587, 659, 698, 784, 880, 988, 1047};  // C5 to C6"
+                }
+              }
+            ]
+          },
+          {
+            "key": "names",
+            "part": "buzzer",
+            "label": "Note names",
+            "type": "choice",
+            "value": "solfege",
+            "options": [
+              {
+                "value": "solfege",
+                "label": "Do Re Mi",
+                "code": {
+                  "names": "const char* NAMES[] = {\"Do\", \"Re\", \"Mi\", \"Fa\", \"Sol\", \"La\", \"Si\", \"Do\"};"
+                }
+              },
+              {
+                "value": "letters",
+                "label": "C D E",
+                "code": {
+                  "names": "const char* NAMES[] = {\"C\", \"D\", \"E\", \"F\", \"G\", \"A\", \"B\", \"C\"};"
+                }
+              }
+            ]
+          }
+        ],
+        "code": "const int BUZZER = 10;\nconst int KEYS[] = {2, 3, 4, 5, 6, 7, 8, 9};\n{{octave.notes}}\n{{names.names}}\nint playing = -1;  // the key sounding now, or -1\n\nvoid setup() {\n  Serial.begin(9600);\n  for (int i = 0; i < 8; i++) {\n    pinMode(KEYS[i], INPUT_PULLUP);  // HIGH until pressed\n  }\n}\n\nvoid loop() {\n  int pressed = -1;\n  for (int i = 0; i < 8; i++) {\n    if (digitalRead(KEYS[i]) == LOW) pressed = i;  // LOW: key down\n  }\n  if (pressed != playing) {\n    playing = pressed;\n    if (playing >= 0) {\n      tone(BUZZER, NOTES[playing]);\n      Serial.println(NAMES[playing]);\n    } else {\n      noTone(BUZZER);\n    }\n  }\n}",
+        "callouts": [
+          {
+            "anchor": "part:breadboard",
+            "icon": "ground",
+            "title": "The − rail",
+            "body": "One long ground strip for every key.",
+            "x": -162,
+            "y": -350,
+            "w": 250,
+            "side": "bottom",
+            "at": 200,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:buzzer",
+            "icon": "speaker",
+            "wide": true,
+            "title": "Passive buzzer",
+            "body": "<code>tone()</code> sets the note it plays.",
+            "x": 290,
+            "y": -350,
+            "w": 238,
+            "side": "bottom",
+            "at": 40,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:key6",
+            "icon": "piano",
+            "wide": true,
+            "title": "Keys",
+            "body": "Hold one down to play its note.",
+            "x": 270,
+            "y": 160,
+            "w": 238,
+            "side": "left",
+            "at": 46,
+            "leg": 40,
+            "ring": true
+          },
+          {
+            "anchor": "pin:D2",
+            "icon": "pin",
+            "title": "Pins 2–9",
+            "body": "<code>INPUT_PULLUP</code>: HIGH until pressed.",
+            "x": -498,
+            "y": 130,
+            "w": 250,
+            "side": "top",
+            "at": 150,
+            "leg": 40,
+            "ring": true
+          }
+        ],
+        "sim": "piano"
+      },
+      "omittedExpressions": 0
+    }
+  ]
+}

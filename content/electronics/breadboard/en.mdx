@@ -1,0 +1,35 @@
+## Learning objectives
+
+Identify connected holes. Trace current through the LED. Diagnose a bypassed LED.
+
+## Prerequisites
+
+Recall what closes a circuit.
+
+## Theory
+
+A solderless breadboard grips component leads with metal clips. Here each vertical group of five holes shares a clip. Each horizontal supply rail has its own separate clip.
+
+A red light-emitting diode (LED) needs forward voltage to glow. A series resistor of 220 Ω limits its current.
+
+## Step by step
+
+1. Connect only the battery. Look inside for two rails 3 V apart. With no return path the current is zero.
+2. Complete the loop. Trace the positive rail to column 8, through the resistor to 12, through the LED to 13 and back to the negative rail.
+3. Put both legs in one column. Both legs and the return now share clip 12. It bypasses the LED, leaving zero volts across it.
+
+## Experiment
+
+Predict battery current with the LED bypassed. Compare with the battery alone. This time the resistor completes the path, so current reaches 3/220 A, about 13.64 mA.
+
+## Common misconceptions
+
+Different holes can be at the same potential. Move the second leg and return to column 13 to fix the fault.
+
+## Glossary
+
+A **rail** distributes supply voltage. A **jumper** links groups of holes. A **short** provides a very low resistance path between points.
+
+## Model limitations
+
+Only part of a board is shown, with continuous rails and ideal contacts. Real rails may split halfway. The glow is a state indicator.

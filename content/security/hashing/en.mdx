@@ -1,0 +1,43 @@
+## Learning objectives
+
+Calculate digest length. Evaluate the reference source. Recognize a collision.
+
+## Prerequisites
+
+A file is a sequence of bytes. Each hexadecimal digit represents four bits.
+
+## Theory
+
+A publisher supplies a package digest through an authenticated channel. Your machine hashes the exact bytes it received. Different outputs from the same algorithm prove the byte sequences differ. A match gives assurance only to the extent that you trust the algorithm and the reference.
+
+See [digital signatures](/en/lessons/signatures) for how a publisher authenticates a manifest. Choose the manifest for the exact version downloaded.
+
+## Step by step
+
+1. **Fingerprint** — Predict output length if the file doubles in size.
+2. **Edit one letter** — Trace the edited file’s branch.
+3. **One way** — Identify what to keep for later reading.
+4. **Expected release** — Locate the reference source.
+5. **Unknown source** — Identify missing evidence despite the match.
+6. **Collisions** — Place five cards in four bins and locate a shared bin.
+7. **MD5 in 2004** — Flag an MD5 manifest for replacement.
+8. **SHA-1 in 2017** — Compare the decision with MD5.
+9. **Reading SHA-256** — Divide 256 by four and retain leading zeros.
+10. **Signed manifest** — Name both checks before acceptance.
+11. **Decision** — Contrast the hold reason with step 5.
+
+## Experiment
+
+At step 4 record the reference source and the machine’s decision. Keep the match and advance to step 5. Explain the hold. Repeat the decision with a manifest bearing a valid signature from a known publisher.
+
+## Common misconceptions
+
+A long digest cannot identify the sender. Anyone with the file can compute its public digest.
+
+## Glossary
+
+A digest is a hash output. A collision means distinct inputs share one output. A manifest lists files and their digests.
+
+## Model limitations
+
+Branches illustrate integrity decisions. The scene does not hash real files, generate collisions or scan for malware.

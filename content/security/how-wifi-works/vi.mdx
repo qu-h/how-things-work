@@ -1,0 +1,52 @@
+## Mục tiêu học tập
+
+Giải thích vì sao máy ngoài quán có thể thu sóng khi chưa vào mạng. Dự đoán khi nào người nghe đọc được đơn hàng và khi nào họ có thể nhận ra một thiết bị quay lại.
+
+## Kiến thức cần có
+
+Không cần học bài nào trước. Điểm truy cập là bộ phận phát Wi-Fi, thường nằm trong bộ định tuyến của quán. Mỗi lần trao đổi trên sóng có thể mang một đơn vị dữ liệu gọi là khung.
+
+## Lý thuyết
+
+Alice ngồi cạnh cửa kính và gọi cà phê bằng điện thoại. Địa chỉ đích trong khung cho biết máy nào cần xử lý đơn. Sóng mang khung vẫn lan ra nhiều hướng. Nếu tín hiệu đủ rõ, máy ở ghế đá bên ngoài cũng có thể thu được.
+
+Việc tìm mạng có hai chiều. Điểm phát định kỳ gửi khung thông báo (beacon). Điện thoại cũng có thể chủ động gửi yêu cầu dò tìm (probe request). Nếu yêu cầu nêu tên mạng quen thuộc và luôn mang cùng địa chỉ nguồn MAC, người quan sát có hai manh mối để liên hệ các lần xuất hiện.
+
+Bảo vệ nội dung là chuyện riêng. Trên mạng mở truyền thống, đơn gửi qua HTTP thuần có thể lộ trên sóng. Enhanced Open dùng OWE để mã hóa chặng từ máy đến điểm phát mà không đòi mật khẩu. HTTPS bảo vệ nội dung từ ứng dụng đến máy chủ web, kể cả khi dữ liệu rời quán.
+
+## Từng bước thực hành
+
+1. Theo mũi tên từ điện thoại. Dự đoán sóng có dừng ở điểm phát không.
+2. Bước tiếp và tìm nơi xuất phát của tên mạng. Alice đã phải chọn mạng chưa?
+3. Quan sát chiều đi và về của yêu cầu liên kết. Đọc trạng thái mã hóa sau khi được chấp nhận.
+4. Đếm số nơi nhận cùng một đơn hàng. Tìm xem Eve có gửi yêu cầu nào về quán không.
+5. Thay ghế đá bằng xe Street View đang chạy. Giải thích vì sao xe có thể chỉ nhận được một đoạn.
+6. Trở về lúc dò mạng. Đọc tên riêng trong câu hỏi của máy và đoán thông tin nào có thể bị lộ.
+7. Ghi lại phần đầu địa chỉ MAC. Nếu đổi tên mạng được hỏi, dấu hiệu nào vẫn còn?
+8. Tìm lại phần đầu địa chỉ ở cảm biến trên thùng rác. Phân biệt nhận ra máy và biết tên người.
+9. So sánh câu hỏi chung với bước 6. Đối chiếu địa chỉ tạm khi quét với địa chỉ riêng khi kết nối.
+10. Tìm Eve ở vị trí cũ. Đọc chú giải để xem đơn hàng đến ghế đá dưới dạng nào.
+11. Dừng ở điểm phát được tô sáng. Nêu lớp bảo vệ còn hiệu lực khi đơn hàng đi tiếp đến máy chủ.
+
+## Thí nghiệm
+
+Tạm dừng và dùng thanh bước chuyển qua lại giữa bước 4 và 10. Trước mỗi lần chuyển, dự đoán hai điều riêng biệt. Eve còn nhận được sóng không? Eve đọc được món Alice đặt không?
+
+Ở cả hai bước đều có đường đến Eve. Chỉ bước 4 cho thấy bản rõ. Bước 10 vẫn dùng đơn HTTP để cô lập tác dụng của OWE. Sang bước 11, thêm HTTPS và giải thích vì sao chính điểm phát cũng không đọc được nội dung đơn.
+
+## Ngộ nhận thường gặp
+
+- **Không cần mật khẩu thì dữ liệu luôn để trần.** Enhanced Open cho phép hai bên thiết lập khóa liên kết mà không cần mật khẩu chung.
+- **Tên quán đúng thì điểm phát đáng tin.** Tên mạng có thể trùng. OWE không xác nhận ai vận hành điểm phát.
+- **Đổi địa chỉ là ẩn danh hoàn toàn.** Một địa chỉ riêng có thể được dùng lại trên cùng mạng. Các đặc điểm khác của khung cũng có thể lặp lại.
+
+## Thuật ngữ
+
+- **SSID** là tên nhận diện mạng Wi-Fi, chẳng hạn tên quán trong danh sách mạng.
+- **MAC** là địa chỉ ở tầng liên kết. Địa chỉ nguồn trong khung dò tìm có thể là địa chỉ tạm.
+- **OWE** là cơ chế thiết lập liên kết vô tuyến mã hóa không xác thực danh tính điểm phát.
+- **HTTPS** là HTTP được bảo vệ bằng TLS, giao thức mã hóa và xác thực máy chủ khi chứng chỉ được kiểm tra đúng.
+
+## Giới hạn mô hình
+
+Hai mũi tên ở bước 4 biểu diễn hai nơi thu cùng một lần phát. Mô hình không tính suy hao qua tường, nhiễu hay mất khung. Tốc độ chỉ để minh họa. Các chỉ số giữ lại bối cảnh mạng và dấu vết đã học khi đổi cảnh. Cách đổi địa chỉ tùy thiết bị, phiên bản và cài đặt. Ví dụ xe và cảm biến tóm lược sự kiện lịch sử, không tái hiện dữ liệu cá nhân.

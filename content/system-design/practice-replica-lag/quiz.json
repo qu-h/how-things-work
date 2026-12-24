@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "practice-replica-lag",
+  "questions": [
+    {
+      "id": "cause",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Tên mới tự xuất hiện sau hai giây gợi ý điều gì?",
+        "en": "What explains the new name appearing two seconds later?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Bản sao trễ",
+            "en": "Replica lag"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Lệnh ghi bị xóa",
+            "en": "A deleted write"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Máy chính quá tải ở 30%",
+            "en": "Leader overload at 30%"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Bản sao nhận thay đổi sau khi máy chính xác nhận.",
+        "en": "The replica catches up after the leader confirms."
+      },
+      "objectiveIds": [
+        "diagnose"
+      ]
+    },
+    {
+      "id": "compare",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Cách nào giữ thời gian lưu 20 ms và cho An thấy tên mới ngay?",
+        "en": "Which policy keeps 20 ms saves and gives An fresh reads?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Chờ cả hai bản sao",
+            "en": "Wait for both replicas"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Đọc tất cả từ máy chính",
+            "en": "All reads on the leader"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Chỉ chuyển lượt đọc của An",
+            "en": "Redirect An’s reads only"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Các lượt đọc khác vẫn phân tán nên CPU máy chính chỉ lên 32%.",
+        "en": "Other reads stay distributed so leader CPU reaches only 32%."
+      },
+      "objectiveIds": [
+        "mitigate"
+      ]
+    },
+    {
+      "id": "apply",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Nếu bản sao trễ hơn khoảng chờ thì sao?",
+        "en": "What if lag exceeds the routing window?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Mọi dữ liệu biến mất",
+            "en": "All data disappears"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "An có thể lại thấy tên cũ",
+            "en": "An might see the old name again"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Máy chính tự đổi",
+            "en": "Leadership changes automatically"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Cần kiểm tra phiên bản nếu muốn bảo đảm đọc được dữ liệu vừa ghi.",
+        "en": "Check the applied version to guarantee read-your-writes."
+      },
+      "objectiveIds": [
+        "mitigate"
+      ]
+    }
+  ]
+}

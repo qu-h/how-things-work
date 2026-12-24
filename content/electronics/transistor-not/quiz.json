@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "transistor-not",
+  "questions": [
+    {
+      "id": "idle",
+      "type": "single-choice",
+      "objectiveIds": [
+        "idle"
+      ],
+      "prompt": {
+        "vi": "Có nguồn và chưa nhấn. Nhánh nào dẫn dòng tải?",
+        "en": "Powered and released, which branch carries load current?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "NPN",
+            "en": "NPN"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "LED",
+            "en": "LED"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "Không nhánh nào",
+            "en": "Neither"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "second"
+      ],
+      "explanation": {
+        "vi": "Cực gốc ở 0 V nên NPN ngắt. LED có đường dẫn về cực âm.",
+        "en": "The base is at 0 V so the NPN is off. The LED provides a return path."
+      }
+    },
+    {
+      "id": "press",
+      "type": "single-choice",
+      "objectiveIds": [
+        "press"
+      ],
+      "prompt": {
+        "vi": "Vì sao LED tắt khi nhấn?",
+        "en": "Why does pressing extinguish the LED?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "Pin đảo cực",
+            "en": "Supply reverses"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "Điện trở bị ngắt",
+            "en": "Resistor disconnects"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "NPN kéo điện áp LED xuống thấp",
+            "en": "NPN pulls LED voltage low"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "third"
+      ],
+      "explanation": {
+        "vi": "Hai nhánh song song cùng có khoảng 0,21 V khi NPN dẫn mạnh.",
+        "en": "Both parallel branches see about 0.21 V when the NPN conducts strongly."
+      }
+    },
+    {
+      "id": "release",
+      "type": "single-choice",
+      "objectiveIds": [
+        "release"
+      ],
+      "prompt": {
+        "vi": "Bảng nào đúng khi có nguồn?",
+        "en": "Which table applies with power on?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "0 → 1, 1 → 0",
+            "en": "0 → 1, 1 → 0"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "0 → 0, 1 → 1",
+            "en": "0 → 0, 1 → 1"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "0 → 1, 1 → 1",
+            "en": "0 → 1, 1 → 1"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "first"
+      ],
+      "explanation": {
+        "vi": "Thả nút thì đèn sáng. Nhấn thì đèn tắt. Đầu ra đảo đầu vào.",
+        "en": "Release gives light and pressing gives darkness. Output inverts input."
+      }
+    }
+  ]
+}

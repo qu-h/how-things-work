@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "logic-levels",
+  "slug": "logic-levels",
+  "courseId": "electronics",
+  "moduleId": "digital-logic",
+  "order": 3,
+  "title": {
+    "vi": "Điện áp nào được đọc là 1?",
+    "en": "Which voltages count as 1?"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 8,
+  "prerequisites": [
+    "logic-gates"
+  ],
+  "renderer": "2d",
+  "simulationId": "logic-levels",
+  "parameters": [
+    {
+      "id": "vin",
+      "type": "slider",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 40,
+      "unit": "%",
+      "label": {
+        "vi": "Vị trí con chạy",
+        "en": "Wiper position"
+      }
+    }
+  ],
+  "steps": [
+    "low",
+    "gap",
+    "high"
+  ],
+  "learningObjectives": [
+    {
+      "id": "voltage",
+      "text": {
+        "vi": "Tính điện áp tại con chạy từ vị trí phần trăm.",
+        "en": "Calculate wiper voltage from its percentage position."
+      }
+    },
+    {
+      "id": "bands",
+      "text": {
+        "vi": "Phân biệt mức thấp, mức cao và vùng không xác định.",
+        "en": "Identify low, high and indeterminate input ranges."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Electronics 101 — What counts as a 1",
+      "url": "https://electronics-101-six.vercel.app/logic-levels",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "All About Circuits — Logic Signal Voltage Levels",
+      "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-3/logic-signal-voltage-levels/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

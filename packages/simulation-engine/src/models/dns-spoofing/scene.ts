@@ -1,0 +1,162 @@
+import type { SceneLesson } from "../../core/scene";
+
+const t = (vi: string, en: string) => ({ vi, en });
+
+export const scene: SceneLesson = {
+  id: "dns-spoofing",
+  entities: [
+    { id: "browser", kind: "client", label: t("Trình duyệt", "Browser"), x: 85, y: 160 },
+    { id: "resolver", kind: "server", label: t("Bộ phân giải", "Resolver"), x: 335, y: 160 },
+    { id: "root", kind: "server", label: t("Gốc DNS", "DNS root"), x: 610, y: 50 },
+    { id: "tld", kind: "server", label: t(".example", ".example"), x: 610, y: 160 },
+    { id: "zone", kind: "server", label: t("Máy chủ vùng", "Zone server"), x: 610, y: 270 },
+    { id: "false", kind: "attacker", label: t("Nguồn giả", "False source"), x: 335, y: 270 },
+    { id: "admin", kind: "generic", label: t("Quản trị", "Admin"), x: 610, y: 70 },
+  ],
+  links: [["browser","resolver"],["resolver","root"],["resolver","tld"],["zone","resolver"],["false","resolver"],["browser","false"],["admin","zone"]],
+  legend: { plain: t("Bản rõ", "Cleartext"), safe: t("Có bảo vệ", "Protected"), risk: t("Rủi ro", "Risk") },
+  metrics: [
+    { id: "dnsAnswer", label: t("Kết quả DNS", "DNS result"), direction: "neutral" },
+    { id: "eveReads", label: t("Mạng cục bộ thấy", "Local network sees"), direction: "neutral" },
+    { id: "malloryChanges", label: t("Nguy cơ bị sửa đổi", "Can data be altered?"), direction: "neutral" },
+  ],
+  steps: [
+    {
+      id: "names", chapter: t("Bối cảnh", "Setup"),
+      title: t("Từ tên đến số", "From names to numbers"),
+      body: [t("Trình duyệt cần một địa chỉ IP để kết nối. Nó hỏi bộ phân giải DNS thay vì tự tìm từng máy chủ tên miền.", "The browser needs an IP address to connect. It asks a DNS resolver to locate the relevant name servers for it.")],
+      changes: [t("~ Đang tra", "~ Pending")],
+      metrics: { dnsAnswer: t("Đang tra", "Pending"), eveReads: t("Tên miền", "Domain name"), malloryChanges: t("—", "—") },
+      visible: ["browser","resolver"], highlighted: ["resolver"],
+      flows: [
+        { route: ["browser","resolver"], kind: "plain", caption: t("Hỏi địa chỉ bank.example", "Ask for the address of bank.example") },
+      ],
+    },
+    {
+      id: "lookup", chapter: t("Bối cảnh", "Setup"),
+      title: t("Tra cứu theo cấp", "Following referrals"),
+      body: [t("Khi chưa có bản lưu, bộ phân giải lần lượt nhận chỉ dẫn từ gốc và miền cấp cao. Máy chủ có thẩm quyền trả về địa chỉ được lưu tạm.", "On a cache miss the resolver follows referrals from the root and top-level domain. It caches the address returned by the authoritative server.")],
+      changes: [t("~ 203.0.113.7", "~ 203.0.113.7")],
+      metrics: { dnsAnswer: t("203.0.113.7", "203.0.113.7"), eveReads: t("Tên miền", "Domain name"), malloryChanges: t("—", "—") },
+      visible: ["browser","resolver","root","tld","zone"], highlighted: ["zone"],
+      flows: [
+        { route: ["browser","resolver"], kind: "plain", caption: t("Hỏi địa chỉ bank.example", "Ask for the address of bank.example") },
+        { route: ["resolver","root"], kind: "plain", caption: t("Tìm miền cấp cao", "Find the top-level domain") },
+        { route: ["resolver","tld"], kind: "plain", caption: t("Tìm máy chủ vùng", "Locate the zone server") },
+        { route: ["zone","resolver"], kind: "plain", caption: t("203.0.113.7", "203.0.113.7") },
+      ],
+    },
+    {
+      id: "clear", chapter: t("Rủi ro", "Risk"),
+      title: t("Tên miền lộ trên mạng", "Visible names"),
+      body: [t("Với DNS truyền thống, người quan sát trên đường truyền đọc được tên truy vấn ngay cả khi trang web dùng HTTPS.", "With conventional DNS an observer along the path can read the requested name even when the web page uses HTTPS.")],
+      changes: [t("~ 203.0.113.7", "~ 203.0.113.7")],
+      metrics: { dnsAnswer: t("203.0.113.7", "203.0.113.7"), eveReads: t("Tên miền", "Domain name"), malloryChanges: t("Có thể", "Possible") },
+      visible: ["browser","resolver","zone"], highlighted: ["zone"],
+      flows: [
+        { route: ["browser","resolver"], kind: "plain", caption: t("Hỏi địa chỉ bank.example", "Ask for the address of bank.example") },
+        { route: ["zone","resolver"], kind: "plain", caption: t("203.0.113.7", "203.0.113.7") },
+      ],
+    },
+    {
+      id: "race", chapter: t("Rủi ro", "Risk"),
+      title: t("Hai phản hồi trái ngược", "Conflicting replies"),
+      body: [t("Một phản hồi giả cạnh tranh với phản hồi thật. Nếu bộ phân giải chấp nhận dữ liệu giả, bản lưu sẽ dẫn người dùng đi sai địa chỉ.", "A forged reply competes with the genuine one. If the resolver accepts the false data, the cached result misdirects users.")],
+      changes: [t("~ Chưa xác định", "~ Undecided")],
+      metrics: { dnsAnswer: t("Chưa xác định", "Undecided"), eveReads: t("Tên miền", "Domain name"), malloryChanges: t("Có thể", "Possible") },
+      visible: ["browser","resolver","zone","false"], highlighted: ["false"],
+      flows: [
+        { route: ["browser","resolver"], kind: "plain", caption: t("Hỏi địa chỉ bank.example", "Ask for the address of bank.example") },
+        { route: ["zone","resolver"], kind: "plain", caption: t("203.0.113.7", "203.0.113.7") },
+        { route: ["false","resolver"], kind: "risk", caption: t("Phản hồi giả", "Forged reply") },
+      ],
+    },
+    {
+      id: "cache", chapter: t("Rủi ro", "Risk"),
+      title: t("Bản lưu sai lan rộng", "A shared error"),
+      body: [t("Sự cố Kaminsky năm 2008 cho thấy hậu quả của chỉ dẫn sai trong bộ nhớ đệm. Nhiều tên cùng vùng có thể chịu ảnh hưởng.", "The Kaminsky disclosure in 2008 highlighted the impact of cached false referrals. Several names in one zone can be affected.")],
+      changes: [t("~ Địa chỉ sai", "~ Wrong address")],
+      metrics: { dnsAnswer: t("Địa chỉ sai", "Wrong address"), eveReads: t("Tên miền", "Domain name"), malloryChanges: t("Có thể", "Possible") },
+      visible: ["false","resolver","browser"], highlighted: ["browser"],
+      flows: [
+        { route: ["false","resolver"], kind: "risk", caption: t("Phản hồi giả", "Forged reply") },
+        { route: ["resolver","browser"], kind: "risk", caption: t("Dùng lại kết quả sai", "Reuse wrong result") },
+      ],
+    },
+    {
+      id: "https", chapter: t("Phòng vệ", "Defense"),
+      title: t("Kiểm tra danh tính", "Checking identity"),
+      body: [t("Máy đích không có chứng chỉ hợp lệ cho bank.example. Trình duyệt dừng kết nối TLS dù DNS đã cung cấp địa chỉ.", "The destination lacks a valid certificate for bank.example. The browser stops the TLS connection despite having an address.")],
+      changes: [t("~ Địa chỉ sai", "~ Wrong address")],
+      callout: { kind: "tip", text: t("Dừng lại khi gặp lỗi chứng chỉ.", "Stop on a certificate error.") },
+      metrics: { dnsAnswer: t("Địa chỉ sai", "Wrong address"), eveReads: t("Tên miền", "Domain name"), malloryChanges: t("TLS phát hiện", "Detected by TLS") },
+      visible: ["resolver","browser","false"], highlighted: ["false"],
+      flows: [
+        { route: ["resolver","browser"], kind: "risk", caption: t("Địa chỉ sai", "Wrong address") },
+        { route: ["browser","false"], kind: "risk", caption: t("Lỗi chứng chỉ", "Certificate error") },
+      ],
+    },
+    {
+      id: "dnssec", chapter: t("Phòng vệ", "Defense"),
+      title: t("Xác thực bản ghi", "Validating records"),
+      body: [t("Với vùng đã ký và chuỗi tin cậy đầy đủ, bộ phân giải kiểm tra chữ ký DNSSEC. Dữ liệu giả không qua kiểm tra bị loại.", "For a signed zone with a complete chain of trust, the resolver checks DNSSEC signatures and rejects forged data that fails validation.")],
+      changes: [t("~ Đã xác thực", "~ Validated")],
+      metrics: { dnsAnswer: t("Đã xác thực", "Validated"), eveReads: t("Tên miền", "Domain name"), malloryChanges: t("Bị chặn", "Blocked") },
+      visible: ["browser","resolver","zone","false"], highlighted: ["false"],
+      flows: [
+        { route: ["browser","resolver"], kind: "plain", caption: t("Hỏi địa chỉ bank.example", "Ask for the address of bank.example") },
+        { route: ["zone","resolver"], kind: "safe", caption: t("Bản ghi có chữ ký", "Signed record") },
+        { route: ["false","resolver"], kind: "risk", caption: t("Bị loại", "Rejected") },
+      ],
+    },
+    {
+      id: "encrypted", chapter: t("Phòng vệ", "Defense"),
+      title: t("Che truy vấn", "Private queries"),
+      body: [t("DNS qua HTTPS bảo vệ chặng đến bộ phân giải. Bộ phân giải vẫn đọc được câu hỏi và tiếp tục xác thực DNSSEC trong cảnh này.", "DNS over HTTPS protects the path to the resolver. The resolver still reads the question and continues DNSSEC validation here.")],
+      changes: [t("~ Đã xác thực", "~ Validated")],
+      metrics: { dnsAnswer: t("Đã xác thực", "Validated"), eveReads: t("Ẩn trên chặng đầu", "Hidden on first hop"), malloryChanges: t("Bị chặn", "Blocked") },
+      visible: ["browser","resolver","zone"], highlighted: ["zone"],
+      flows: [
+        { route: ["browser","resolver"], kind: "safe", caption: t("Truy vấn qua HTTPS", "Query over HTTPS") },
+        { route: ["zone","resolver"], kind: "safe", caption: t("Bản ghi có chữ ký", "Signed record") },
+      ],
+    },
+    {
+      id: "resolver", chapter: t("Phòng vệ", "Defense"),
+      title: t("Chọn nơi gửi câu hỏi", "Choosing a resolver"),
+      body: [t("Nếu cấu hình bị đổi sang bộ phân giải không đáng tin, kênh mã hóa có thể chuyển nguyên vẹn một câu trả lời sai đến máy không tự xác thực.", "If settings point to an untrusted resolver, encryption can faithfully deliver a false answer to a client without local validation.")],
+      changes: [t("~ Địa chỉ sai", "~ Wrong address")],
+      metrics: { dnsAnswer: t("Địa chỉ sai", "Wrong address"), eveReads: t("Ẩn trên chặng đầu", "Hidden on first hop"), malloryChanges: t("Có thể", "Possible") },
+      visible: ["browser","resolver"], highlighted: ["resolver"],
+      flows: [
+        { route: ["browser","resolver"], kind: "safe", caption: t("Truy vấn qua HTTPS", "Query over HTTPS") },
+        { route: ["resolver","browser"], kind: "risk", caption: t("Nguồn không đáng tin", "Untrusted source") },
+      ],
+    },
+    {
+      id: "account", chapter: t("Phòng vệ", "Defense"),
+      title: t("Quyền quản trị vùng", "Zone administration"),
+      body: [t("Nếu tài khoản quản trị bị chiếm, thay đổi trái phép có thể được hệ thống ký tự động. Hãy bảo vệ tài khoản bằng xác thực đa yếu tố và theo dõi thay đổi.", "A compromised admin account can introduce unauthorized changes that are automatically signed. Use multifactor authentication and monitor changes.")],
+      changes: [t("~ Đã ký nhưng sai", "~ Signed but wrong")],
+      metrics: { dnsAnswer: t("Đã ký nhưng sai", "Signed but wrong"), eveReads: t("Ẩn trên chặng đầu", "Hidden on first hop"), malloryChanges: t("Có thể", "Possible") },
+      visible: ["browser","resolver","admin","zone"], highlighted: ["zone"],
+      flows: [
+        { route: ["browser","resolver"], kind: "safe", caption: t("Truy vấn qua HTTPS", "Query over HTTPS") },
+        { route: ["admin","zone"], kind: "risk", caption: t("Thay đổi trái phép", "Unauthorized edit") },
+        { route: ["zone","resolver"], kind: "safe", caption: t("Bản ghi có chữ ký", "Signed record") },
+      ],
+    },
+    {
+      id: "recap", chapter: t("Tổng kết", "Recap"),
+      title: t("Các lớp bảo vệ", "Layers of protection"),
+      body: [t("Khi quyền quản trị được bảo vệ, bản ghi đúng được ký và kiểm tra. Kênh mã hóa giữ kín truy vấn trên mạng cục bộ. HTTPS còn kiểm tra danh tính trang.", "With administration secured, correct records are signed and verified. Encryption hides local queries. HTTPS also checks the site’s identity.")],
+      changes: [t("~ 203.0.113.7", "~ 203.0.113.7")],
+      metrics: { dnsAnswer: t("203.0.113.7", "203.0.113.7"), eveReads: t("Ẩn trên chặng đầu", "Hidden on first hop"), malloryChanges: t("Bị chặn", "Blocked") },
+      visible: ["browser","resolver","zone"], highlighted: ["zone"],
+      flows: [
+        { route: ["browser","resolver"], kind: "safe", caption: t("Truy vấn qua HTTPS", "Query over HTTPS") },
+        { route: ["zone","resolver"], kind: "safe", caption: t("Bản ghi có chữ ký", "Signed record") },
+      ],
+    },
+  ],
+};

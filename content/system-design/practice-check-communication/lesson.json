@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "practice-check-communication",
+  "slug": "practice-check-communication",
+  "courseId": "system-design",
+  "moduleId": "practice-checks",
+  "order": 4,
+  "kind": "practice",
+  "practiceType": "quiz",
+  "title": {
+    "vi": "Kiểm tra nhanh: Giao tiếp giữa các dịch vụ",
+    "en": "Quick check: Communication"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 5,
+  "prerequisites": [],
+  "steps": [
+    "fields",
+    "repeat",
+    "versions",
+    "ack",
+    "backlog",
+    "partitions",
+    "topic",
+    "outbox",
+    "stream",
+    "relay"
+  ],
+  "learningObjectives": [
+    {
+      "id": "api",
+      "text": {
+        "vi": "Chọn giao diện phù hợp với ứng dụng khách và các lần thử lại.",
+        "en": "Choose API behavior for clients and retries."
+      }
+    },
+    {
+      "id": "queue",
+      "text": {
+        "vi": "Dự đoán việc giao lại, tồn đọng và thứ tự xử lý.",
+        "en": "Predict redelivery, backlog and processing order."
+      }
+    },
+    {
+      "id": "events",
+      "text": {
+        "vi": "Định tuyến sự kiện đến dịch vụ và trình duyệt.",
+        "en": "Route events to services and browsers."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — Quick check: Communication",
+      "url": "https://designed-to-scale.vercel.app/#/practice/check-communication",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Introduction to gRPC",
+      "url": "https://grpc.io/docs/what-is-grpc/introduction/",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Amazon SQS visibility timeout",
+      "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Microsoft Azure Architecture Center — Publisher-Subscriber Pattern",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/publisher-subscriber",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "IETF — RFC 6455, The WebSocket Protocol",
+      "url": "https://www.rfc-editor.org/rfc/rfc6455.html",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "WHATWG HTML — Server-sent events",
+      "url": "https://html.spec.whatwg.org/multipage/server-sent-events.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

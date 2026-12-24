@@ -1,0 +1,43 @@
+## Learning objectives
+
+- Distinguish transport encryption from end-to-end encryption.
+- Choose safeguards for recipients and devices.
+
+## Prerequisites
+
+Know what a relay server and a public key do.
+
+## Theory
+
+Consider a message arranging a meeting. HTTPS protects each connection. End-to-end encryption also seals the content before it leaves the phone. The server can queue it while Bob is offline without learning the meeting place.
+
+## Step by step
+
+1. **Two connections** — Locate the end of the first HTTPS connection.
+2. **Message archive** — Pause at the server and predict the impact of an archive leak.
+3. **Device keys** — Compare read access with the first step on the same route.
+4. **Right recipient?** — Identify the missing evidence linking the key to Bob.
+5. **Safety number** — Imagine a mismatch. Decide whether to send a private message.
+6. **Key history** — Distinguish history checks from recognizing a person.
+7. **Per-message keys** — Watch the past-message indicator change.
+8. **Group chat** — Follow one branch and identify who needs new keys after a membership change.
+9. **Delivery traces** — Name two visible traces of an encrypted delivery.
+10. **Unlocked screen** — Choose a phone setting that limits disclosure.
+11. **Wrong invitation** — Explain why checking keys alone cannot select the right group.
+12. **Protection boundary** — Trace a message from typing to reading and mark both plaintext locations.
+
+## Experiment
+
+Compare steps 1 and 3. Keep the route fixed and record who can read the venue. At step 9, try to infer the sending time without opening the message.
+
+## Common misconceptions
+
+Encrypted messages can still appear on lock screens. Forward secrecy cannot erase screenshots of earlier messages.
+
+## Glossary
+
+Ciphertext is encrypted content. Metadata describes delivery. Forward secrecy limits the impact of current key exposure on earlier messages.
+
+## Model limitations
+
+The diagram models access without performing cryptography. It shows one group branch and assumes secure deletion of old keys.

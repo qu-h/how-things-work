@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "thermistor",
+  "questions": [
+    {
+      "id": "equal",
+      "type": "single-choice",
+      "objectiveIds": [
+        "voltage"
+      ],
+      "prompt": {
+        "vi": "Ở 25 °C với nguồn 3 V, vôn kế chỉ bao nhiêu?",
+        "en": "At 25 °C with a 3 V supply, what does the meter read?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "0 V",
+            "en": "0 V"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "1,5 V",
+            "en": "1.5 V"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "3 V",
+            "en": "3 V"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "second"
+      ],
+      "explanation": {
+        "vi": "Hai điện trở 10 kΩ chia đôi điện áp nguồn.",
+        "en": "Two equal 10 kΩ resistors split the supply equally."
+      }
+    },
+    {
+      "id": "warming",
+      "type": "single-choice",
+      "objectiveIds": [
+        "ntc"
+      ],
+      "prompt": {
+        "vi": "Khi giữ đến 35 °C, điện trở NTC gần bao nhiêu?",
+        "en": "At 35 °C, which value is closest to the NTC resistance?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "6,51 kΩ",
+            "en": "6.51 kΩ"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "10 kΩ",
+            "en": "10 kΩ"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "15 kΩ",
+            "en": "15 kΩ"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "first"
+      ],
+      "explanation": {
+        "vi": "NTC nóng lên nên điện trở giảm từ 10 kΩ xuống khoảng 6,51 kΩ.",
+        "en": "Warming lowers NTC resistance from 10 kΩ to about 6.51 kΩ."
+      }
+    },
+    {
+      "id": "other-drop",
+      "type": "single-choice",
+      "objectiveIds": [
+        "voltage"
+      ],
+      "prompt": {
+        "vi": "Nguồn 3 V, vôn kế chỉ 1,82 V. Điện áp trên NTC là bao nhiêu?",
+        "en": "The supply is 3 V and the meter reads 1.82 V. What is the NTC drop?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "3 V",
+            "en": "3 V"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "1,82 V",
+            "en": "1.82 V"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "1,18 V",
+            "en": "1.18 V"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "third"
+      ],
+      "explanation": {
+        "vi": "Tổng hai điện áp bằng 3 V nên phần còn lại là 1,18 V.",
+        "en": "The two drops sum to 3 V, leaving 1.18 V."
+      }
+    }
+  ]
+}

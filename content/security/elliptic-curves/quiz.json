@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "elliptic-curves",
+  "questions": [
+    {
+      "id": "add",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Điểm đối của (5, 1) modulo 17 là gì?",
+        "en": "What is the opposite of (5, 1) modulo 17?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "(5, 16)",
+            "en": "(5, 16)"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "(16, 5)",
+            "en": "(16, 5)"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "(5, 0)",
+            "en": "(5, 0)"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Giữ nguyên x và lấy −1 modulo 17 được 16.",
+        "en": "Keep x and reduce −1 modulo 17 to get 16."
+      }
+    },
+    {
+      "id": "multiply",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Với B = bG, aB bằng gì?",
+        "en": "Given B = bG, what is aB?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "(a + b)G",
+            "en": "(a + b)G"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "(ab)G",
+            "en": "(ab)G"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "bG",
+            "en": "bG"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Mỗi bản sao B chứa b lần G.",
+        "en": "Each copy of B contributes b copies of G."
+      }
+    },
+    {
+      "id": "private",
+      "type": "single-choice",
+      "objectiveIds": [
+        "defense"
+      ],
+      "prompt": {
+        "vi": "Điều gì gắn khóa với đúng máy chủ?",
+        "en": "What binds the key to the intended server?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Tăng số bit",
+            "en": "More bits"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Gửi G",
+            "en": "Sending G"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Kiểm tra chứng thư và tên máy chủ",
+            "en": "Validate certificate and hostname"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Phép nhân điểm không kiểm tra danh tính.",
+        "en": "Point multiplication does not check identity."
+      }
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "bank-heists",
+  "slug": "bank-heists",
+  "courseId": "security",
+  "moduleId": "money",
+  "order": 5,
+  "title": {
+    "vi": "Những vụ trộm tiền ngân hàng",
+    "en": "Bank Heists"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 13,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "bank-heists",
+  "parameters": [],
+  "steps": [
+    "message",
+    "origin",
+    "mail",
+    "carbanak",
+    "spain",
+    "valletta",
+    "contain",
+    "worldpay",
+    "archive",
+    "controls",
+    "pin",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "trust",
+      "text": {
+        "vi": "Phân biệt nguồn gửi lệnh với ý định của người duyệt.",
+        "en": "Distinguish message origin from approver intent."
+      }
+    },
+    {
+      "id": "defense",
+      "text": {
+        "vi": "Chọn cách phát hiện, hạn chế và điều tra giao dịch bất thường.",
+        "en": "Select ways to detect, contain and investigate unusual transactions."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — Bank Heists",
+      "url": "https://well-kept-secrets.vercel.app/#/bank-heists/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "NIST SP 800-92 — Guide to Computer Security Log Management",
+      "url": "https://csrc.nist.gov/pubs/sp/800/92/final",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

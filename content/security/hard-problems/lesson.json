@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "hard-problems",
+  "slug": "hard-problems",
+  "courseId": "security",
+  "moduleId": "stakes",
+  "order": 4,
+  "title": {
+    "vi": "Những giả định đằng sau mật mã",
+    "en": "The Math the World Bets On"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 11,
+  "prerequisites": [
+    "public-key"
+  ],
+  "renderer": "graph",
+  "simulationId": "hard-problems",
+  "parameters": [],
+  "steps": [
+    "forward",
+    "product",
+    "assumption",
+    "scale",
+    "group",
+    "digest",
+    "secret",
+    "proof",
+    "retire",
+    "migration",
+    "review"
+  ],
+  "learningObjectives": [
+    {
+      "id": "concept",
+      "text": {
+        "vi": "Phân biệt giả định toán học với bảo đảm của giao thức.",
+        "en": "Separate a mathematical assumption from a protocol guarantee."
+      }
+    },
+    {
+      "id": "practice",
+      "text": {
+        "vi": "Chọn biện pháp bảo vệ hồ sơ lưu trữ lâu dài.",
+        "en": "Choose safeguards for long-lived records."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — The Math the World Bets On",
+      "url": "https://well-kept-secrets.vercel.app/#/hard-problems/1",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "RFC 8017 — PKCS #1",
+      "url": "https://www.rfc-editor.org/rfc/rfc8017.html",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "NIST — Migration to Post-Quantum Cryptography",
+      "url": "https://www.nccoe.nist.gov/applied-cryptography/migration-to-pqc",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

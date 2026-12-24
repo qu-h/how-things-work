@@ -1,0 +1,35 @@
+## Mục tiêu học tập
+
+Dự đoán cao độ từ điện trở R2 và kiểm tra bằng cách đếm xung trên đồ thị.
+
+## Kiến thức cần có
+
+Bạn đã biết tụ điện nạp và xả luân phiên trong mạch đa hài 555.
+
+## Lý thuyết
+
+Đĩa áp điện uốn nhẹ mỗi khi điện áp thay đổi. Khi chuyển động lặp lại đủ nhanh, đĩa đẩy không khí tạo thành âm. Tần số càng cao, âm càng bổng.
+
+Với nguồn 3 V, tụ 100 nF nạp từ 1 V đến 2 V qua R1 và R2 rồi xả về 1 V qua R2. Vì thế R2 xuất hiện hai lần trong công thức chu kỳ T = ln(2) × (R1 + 2 × R2) × C. Tần số f = 1/T. R1 bằng 1 kΩ. R2 gồm 1 kΩ cố định và phần biến trở giảm từ 10 kΩ về 0 khi tăng cao độ.
+
+## Từng bước thực hành
+
+1. Đặt núm ở 50%. Đọc R2 bằng 6 kΩ và tìm hai cạnh lên liên tiếp cách nhau khoảng 0,90 ms.
+2. Giảm âm lượng thiết bị rồi bật âm. Kéo núm xuống 0% và nghe âm trầm dần.
+3. Tắt âm rồi kéo lên 100%. Đếm số chu kỳ trong cùng cửa sổ 4 ms.
+
+## Thí nghiệm
+
+Từ 50%, thử tăng lên 82% để tìm âm cao hơn gần một quãng tám. R2 giảm còn 2,8 kΩ. Tần số tăng từ khoảng 1 110 Hz lên 2 186 Hz, gần gấp đôi.
+
+## Ngộ nhận thường gặp
+
+Núm cao độ không điều chỉnh biên độ. Đỉnh xung vẫn ở 3 V dù các xung sát nhau hơn.
+
+## Thuật ngữ
+
+**Cao độ** là cảm giác trầm hay bổng. **Hertz (Hz)** là số chu kỳ mỗi giây. **Quãng tám** ứng với tỉ số tần số 2 trên 1.
+
+## Giới hạn mô hình
+
+Mô hình xét dao động ổn định. Trình duyệt phát sóng vuông cùng tần số cơ bản, bỏ qua cộng hưởng của đĩa và độ rộng xung thực. Tên nốt chỉ nốt đàn gần nhất đến C8.

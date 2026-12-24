@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "blueprint-realtime",
+  "questions": [
+    {
+      "id": "path",
+      "type": "single-choice",
+      "objectiveIds": [
+        "path"
+      ],
+      "prompt": {
+        "vi": "Thông báo bị mất. Khi mở lại nên đọc gì?",
+        "en": "A push is lost. What should the app read on return?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Lịch sử sau mốc đã nhận",
+            "en": "History after its cursor"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Danh sách cổng",
+            "en": "Gateway list"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Hàng đợi thông báo",
+            "en": "Push queue"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Tin được lưu trước khi gửi thông báo.",
+        "en": "Persistence precedes notification."
+      }
+    },
+    {
+      "id": "scale",
+      "type": "single-choice",
+      "objectiveIds": [
+        "scale"
+      ],
+      "prompt": {
+        "vi": "Một triệu kết nối chia đều cho tám cổng thì mỗi cổng giữ bao nhiêu?",
+        "en": "How many connections per gateway for one million evenly spread across eight?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "5 000",
+            "en": "5,000"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "125 000",
+            "en": "125,000"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "200 000",
+            "en": "200,000"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Một triệu chia tám bằng 125 000. Tốc độ tin nhắn là chỉ số khác.",
+        "en": "One million divided by eight gives 125,000. Message rate is a separate measure."
+      }
+    },
+    {
+      "id": "choice",
+      "type": "single-choice",
+      "objectiveIds": [
+        "choice"
+      ],
+      "prompt": {
+        "vi": "Khóa nào giữ toàn bộ lịch sử nhóm trên một mảnh?",
+        "en": "Which key keeps a group history together?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Mã người gửi",
+            "en": "Sender ID"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Mã cổng",
+            "en": "Gateway ID"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Mã cuộc trò chuyện",
+            "en": "Conversation ID"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Mọi tin cùng nhóm có chung mã cuộc trò chuyện dù người gửi và cổng thay đổi.",
+        "en": "All messages in a group share its conversation ID across senders and gateways."
+      }
+    }
+  ]
+}

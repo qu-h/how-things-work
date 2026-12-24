@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "stripe-to-chip",
+  "slug": "stripe-to-chip",
+  "courseId": "security",
+  "moduleId": "money",
+  "order": 2,
+  "title": {
+    "vi": "Từ dải từ đến chip",
+    "en": "From Stripe to Chip"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 12,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "stripe-to-chip",
+  "parameters": [],
+  "steps": [
+    "swipe",
+    "copy",
+    "checkout",
+    "key",
+    "fresh",
+    "replay",
+    "remote",
+    "random",
+    "pin",
+    "tamper",
+    "fallback",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "mechanism",
+      "text": {
+        "vi": "So sánh dữ liệu cố định với mã gắn từng giao dịch.",
+        "en": "Compare static records with transaction-specific codes."
+      }
+    },
+    {
+      "id": "tradeoffs",
+      "text": {
+        "vi": "Phân biệt xác thực thẻ và xác minh chủ thẻ.",
+        "en": "Distinguish card authentication from cardholder verification."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — From Stripe to Chip",
+      "url": "https://well-kept-secrets.vercel.app/#/stripe-to-chip/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "EMVCo — EMV Contact Chip",
+      "url": "https://www.emvco.com/emv-technologies/emv-contact-chip/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

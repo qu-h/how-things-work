@@ -4,8 +4,8 @@
   "id": "logic-gates",
   "slug": "logic-gates",
   "courseId": "electronics",
-  "moduleId": "fundamentals",
-  "order": 4,
+  "moduleId": "digital-logic",
+  "order": 1,
   "title": {
     "vi": "Cổng logic",
     "en": "Logic gates"
@@ -119,6 +119,12 @@
       "title": "All About Circuits — The NOT Gate",
       "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-3/not-gate/",
       "accessed": "2026-12-24"
+    },
+    {
+      "title": "Electronics 101 — Logic gates",
+      "url": "https://electronics-101-six.vercel.app/gates",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
     }
   ],
   "reviewStatus": "draft"

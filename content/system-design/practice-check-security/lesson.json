@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "practice-check-security",
+  "slug": "practice-check-security",
+  "courseId": "system-design",
+  "moduleId": "practice-checks",
+  "order": 7,
+  "kind": "practice",
+  "practiceType": "quiz",
+  "title": {
+    "vi": "Kiểm tra nhanh: Bảo mật",
+    "en": "Quick check: Security"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 5,
+  "prerequisites": [],
+  "steps": [
+    "password",
+    "reuse",
+    "phishing",
+    "passkey",
+    "owner",
+    "conceal",
+    "privilege",
+    "backup",
+    "revoke",
+    "rotate"
+  ],
+  "learningObjectives": [
+    {
+      "id": "identity",
+      "text": {
+        "vi": "Phân biệt cách bảo vệ mật khẩu và cách chống giả mạo trang đăng nhập.",
+        "en": "Distinguish password storage safeguards from phishing protection."
+      }
+    },
+    {
+      "id": "access",
+      "text": {
+        "vi": "Áp dụng kiểm tra quyền theo tài nguyên và nguyên tắc quyền tối thiểu.",
+        "en": "Apply object-level authorization and least privilege."
+      }
+    },
+    {
+      "id": "keys",
+      "text": {
+        "vi": "Chọn cách bảo vệ bản sao lưu và thay khóa.",
+        "en": "Choose safeguards for backups and rotate keys."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — Quick check: Security",
+      "url": "https://designed-to-scale.vercel.app/#/practice/check-security",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "OWASP — Authentication Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "OWASP — Authorization Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "OWASP — Cryptographic Storage Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

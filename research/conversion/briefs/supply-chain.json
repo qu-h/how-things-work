@@ -1,0 +1,365 @@
+{
+  "lessonId": "supply-chain",
+  "courseId": "security",
+  "moduleId": "breaking-software",
+  "order": 5,
+  "kind": "lesson",
+  "action": "new",
+  "family": "scene",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "well-kept-secrets.vercel.app",
+      "sourceId": "supply-chain",
+      "url": "https://well-kept-secrets.vercel.app/#/supply-chain/1"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "supply-chain",
+        "title": "Supply-Chain Attacks",
+        "summary": "Attacking everyone at once through the software they trust.",
+        "minutes": 13,
+        "level": "intermediate",
+        "metrics": [
+          "poisoned",
+          "reach"
+        ],
+        "legend": [
+          "sealed",
+          "malware",
+          "letter"
+        ],
+        "goals": [
+          {
+            "text": "Why attacking a supplier reaches all its customers",
+            "step": 1
+          },
+          {
+            "text": "Why a valid signature didn’t help at SolarWinds",
+            "step": 4
+          },
+          {
+            "text": "Log4Shell and the xz backdoor: risks in shared libraries",
+            "step": 6
+          },
+          {
+            "text": "Reproducible builds, provenance and SBOMs",
+            "step": 11
+          }
+        ],
+        "steps": [
+          {
+            "short": "Trusting updates",
+            "chapter": "setup",
+            "title": "Software arrives already built",
+            "body": [
+              "A software company writes its own code, pulls in open-source libraries, compiles it all on a <b>build server</b>, and signs the result. Its customers’ computers check the signature and install the update automatically.",
+              "Each step trusts the one before it. Customers are told, rightly, to keep up to date."
+            ],
+            "metrics": {
+              "poisoned": "only the vendor’s code",
+              "reach": "every customer"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "One supplier",
+            "chapter": "problem",
+            "title": "Break in once, reach everyone",
+            "body": [
+              "Breaking into one bank is hard work for one bank. Breaking into a supplier that thousands of organisations update from reaches all of them at once, through a channel they trust.",
+              "That is a <b>supply-chain attack</b>: poison something upstream and let normal updates carry it down."
+            ],
+            "changes": [
+              "+ Mallory, inside the build server"
+            ],
+            "metrics": {
+              "poisoned": "a backdoor",
+              "reach": "every customer"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "inject"
+                  ],
+                  "kind": "malware",
+                  "caption": "a backdoor",
+                  "rate": 0.6
+                },
+                null
+              ]
+            }
+          },
+          {
+            "short": "SolarWinds",
+            "chapter": "insight",
+            "title": "SolarWinds, 2020",
+            "body": [
+              "SolarWinds makes Orion, software that large companies and governments use to manage their networks. From March to June 2020 Orion updates came out of its build system with a backdoor added during the build, then signed by SolarWinds as usual.",
+              "Fewer than 18,000 customers installed one. Nobody noticed until the security firm FireEye, investigating a break-in of its own, traced it back and published on 13 December 2020."
+            ],
+            "metrics": {
+              "poisoned": "a backdoor",
+              "reach": "fewer than 18,000"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "inject"
+                  ],
+                  "kind": "malware",
+                  "caption": "added at build time",
+                  "rate": 0.6
+                },
+                null
+              ]
+            }
+          },
+          {
+            "short": "Selective",
+            "chapter": "insight",
+            "title": "Quiet, and choosy",
+            "body": [
+              "Most of those customers were never touched again: the backdoor waited, and the attackers chose whom to use it on. According to the White House in February 2021, about nine US federal agencies and about 100 companies were compromised.",
+              "On 15 April 2021 the US government attributed the operation to Russia’s foreign intelligence service, the SVR."
+            ],
+            "metrics": {
+              "poisoned": "a backdoor",
+              "reach": "fewer than 18,000; ~110 used"
+            },
+            "scene": {
+              "entities": {},
+              "links": {}
+            }
+          },
+          {
+            "short": "Signed ≠ safe",
+            "chapter": "tradeoff",
+            "title": "A signature vouches for the backdoor",
+            "body": [
+              "Every one of those updates was correctly signed, so every check passed. A signature proves who shipped a file and that it wasn’t changed afterwards. It says nothing about what went in before signing.",
+              "If the build itself is poisoned, the signature faithfully vouches for the backdoor. Protecting the build, and proving what it did, is a separate problem."
+            ],
+            "metrics": {
+              "poisoned": "a backdoor, signed",
+              "reach": "fewer than 18,000"
+            },
+            "scene": {
+              "entities": {},
+              "links": {}
+            }
+          },
+          {
+            "short": "Libraries",
+            "chapter": "setup",
+            "title": "Most of an app is other people’s code",
+            "body": [
+              "Most of an application isn’t written by the company that ships it. It pulls in open-source libraries, which pull in others, often maintained by a handful of volunteers.",
+              "That sharing is why software is cheap to build. It also means one bug, or one backdoor, in one small library flows into every product built on it."
+            ],
+            "metrics": {
+              "poisoned": "whatever the library holds",
+              "reach": "every product using it"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Log4Shell",
+            "chapter": "insight",
+            "title": "Log4Shell, December 2021",
+            "body": [
+              "Log4j is a Java library for writing log messages, used in a huge number of products. On 9 December 2021 the world learned that logging one particular kind of text made it look up and load code from a server that the text named. Anyone who could get words into a log, a chat message or a username, could take over the machine.",
+              "It was rated 10.0, the maximum. Jen Easterly, head of CISA, called it “one of the most serious I’ve seen in my entire career, if not the most serious”. The first fix, 2.15.0, came on 10 December and was incomplete; 2.16.0 and 2.17.0 followed within a week."
+            ],
+            "changes": [
+              "~ a hole in the library"
+            ],
+            "metrics": {
+              "poisoned": "a hole (Log4j)",
+              "reach": "every product using it"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Where is it?",
+            "chapter": "solution",
+            "title": "Knowing what’s inside",
+            "body": [
+              "The hardest part of Log4Shell was finding it. Log4j sat inside other libraries inside products, and many organisations simply didn’t know where they were running it.",
+              "A <b>software bill of materials</b> (SBOM) lists every component in a product, so the question becomes a search. A 2021 US executive order pushed SBOMs into government software buying, though it stopped short of requiring them."
+            ],
+            "changes": [
+              "~ an SBOM for each product"
+            ],
+            "metrics": {
+              "poisoned": "a hole (Log4j), now found",
+              "reach": "every product using it"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "xz",
+            "chapter": "insight",
+            "title": "The xz backdoor, 2024",
+            "body": [
+              "xz is a compression library on almost every Linux system. Someone calling themselves Jia Tan began sending it patches in late 2021, spent more than two years earning the trust of its maintainer, and gained the right to publish releases.",
+              "Versions 5.6.0 (24 February 2024) and 5.6.1 (9 March 2024) carried a backdoor, hidden in test files and the build scripts, aimed at the SSH service that lets administrators log in remotely."
+            ],
+            "changes": [
+              "~ a trusted contributor, gone rogue"
+            ],
+            "metrics": {
+              "poisoned": "a backdoor (xz)",
+              "reach": "Linux test releases"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "contrib"
+                  ],
+                  "kind": "malware",
+                  "caption": "helpful patches",
+                  "rate": 0.6
+                },
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Half a second",
+            "chapter": "insight",
+            "title": "Caught by half a second",
+            "body": [
+              "Andres Freund, an engineer at Microsoft, noticed that SSH logins on his test machine were using too much CPU and taking about 0.8 seconds instead of 0.3, and a memory checker was reporting errors.",
+              "He dug in, found the backdoor, and posted his findings on 29 March 2024, before it reached most stable Linux releases. One curious engineer and 500 milliseconds stopped it."
+            ],
+            "changes": [
+              "~ found and pulled"
+            ],
+            "metrics": {
+              "poisoned": "nothing (pulled)",
+              "reach": "caught early"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "3CX",
+            "chapter": "insight",
+            "title": "One supply chain into another",
+            "body": [
+              "In March 2023 the 3CX desktop phone app was found shipping malware to its customers. Mandiant traced how: a 3CX employee had installed a trading app, X_TRADER, that had itself been poisoned in an earlier supply-chain attack.",
+              "From that one computer the attackers reached 3CX’s build environment. Mandiant called it the first known case of one supply-chain attack leading to another, and linked it to a North Korea-linked group."
+            ],
+            "metrics": {
+              "poisoned": "a backdoor (3CX)",
+              "reach": "3CX customers"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Proof",
+            "chapter": "solution",
+            "title": "Prove how it was built",
+            "body": [
+              "<b>Reproducible builds</b> let anyone rebuild from the published source and get exactly the same bytes, so a poisoned build server stands out. Sigstore, launched in March 2021, and npm’s build provenance (April 2023) publish a signed record, in a public log, of which source and which build produced each package.",
+              "SBOMs say what’s inside. None of this stops a trusted maintainer going rogue; reviewing changes, and funding the volunteers who keep key libraries alive, is the defence there."
+            ],
+            "changes": [
+              "~ reproducible builds, provenance, SBOMs"
+            ],
+            "metrics": {
+              "poisoned": "only checked code",
+              "reach": "every customer"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Recap",
+            "chapter": "recap",
+            "title": "Recap",
+            "body": [
+              "A supply-chain attack poisons something upstream, a build server, a library or a contributor, and lets normal, signed updates carry it to everyone. SolarWinds poisoned a build; Log4Shell was a hole in a library everyone used; xz was a backdoor from a trusted contributor, caught by half a second; 3CX was one supply chain feeding another. Reproducible builds, provenance and SBOMs make what went in checkable.",
+              "The scorecard: no maths is broken. A bug in a shared library breaks it, and so does trust in the wrong person."
+            ],
+            "metrics": {
+              "poisoned": "only checked code",
+              "reach": "every customer"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          }
+        ]
+      },
+      "omittedExpressions": 90
+    }
+  ]
+}

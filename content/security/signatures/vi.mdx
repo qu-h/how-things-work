@@ -1,0 +1,50 @@
+## Mục tiêu học tập
+
+Theo dấu bản cập nhật của Bob để dự đoán khi nào máy Alice sẽ từ chối tệp. Giải thích vì sao cần biết khóa thuộc về ai và cách duy trì niềm tin khi thay khóa.
+
+## Kiến thức cần có
+
+Một cặp khóa gồm khóa riêng do người ký giữ và khóa công khai có thể chia sẻ. Hàm băm biến nội dung tệp thành một giá trị có độ dài cố định. Cùng dữ liệu và cùng hàm luôn cho cùng kết quả.
+
+## Lý thuyết
+
+Alice tải phần mềm từ máy chủ trung gian. Nếu cả tệp lẫn mã băm đều lấy từ máy đó, việc chúng khớp nhau chỉ cho biết hai thứ nhất quán. Alice cần một điểm tựa độc lập, chẳng hạn khóa công khai của Bob đã có sẵn trong máy.
+
+Trong ví dụ RSA thu nhỏ, Bob ký giá trị giả định 123 và nhận chữ ký 2746. Máy Alice dùng khóa công khai để tính 2746¹⁷ mod 3233, tức phần dư khi chia lũy thừa cho 3233. Kết quả 123 phải khớp với giá trị tính từ chính tệp vừa tải. Các lược đồ ký thực tế còn quy định cách mã hóa dữ liệu trước khi ký và cách kiểm tra.
+
+## Từng bước thực hành
+
+1. Lần theo đường từ Bob đến Alice. Xác định bên giữ bản sao để phân phối.
+2. Giả sử mã băm và tệp cùng bị thay. Dự đoán liệu chỉ so sánh hai thứ có phát hiện được không.
+3. Ghi lại số 2746 đi cùng tệp. Khóa riêng vẫn ở phía Bob.
+4. Tìm đường từ kho tin cậy đến máy Alice. Đối chiếu hai kết quả 123.
+5. Giữ nguyên chữ ký và đổi một byte. So sánh 124 với 123 trước khi đọc trạng thái.
+6. Xem tên khóa ký. Giải thích vì sao khóa Mallory gửi kèm không đủ để xác nhận Bob.
+7. Thử thay chữ ký bằng mã xác thực thông điệp (MAC). Đếm xem bao nhiêu bên biết bí mật chung có thể tạo mã.
+8. Quan sát đồng thời kết quả kiểm tra và việc Mallory sửa tệp. Vì sao cả hai cùng xảy ra được?
+9. Lần theo mũi tên ra khỏi két khóa. Xác định dữ liệu nào rời thiết bị.
+10. Hình dung dữ liệu trên chip hộ chiếu thay cho tệp. Ai đóng vai trò của Bob?
+11. Chọn một thiết bị cần nhận cập nhật nhiều năm. Nghĩ xem nó sẽ nhận khóa xác minh mới bằng cách nào.
+
+## Thí nghiệm — cùng chữ ký hay cùng khóa?
+
+Dừng ở bước 4 rồi chuyển sang bước 5. Ghi tên khóa ký và kết quả kiểm tra. Khóa vẫn là của Bob nhưng tệp đã đổi nên phép kiểm tra thất bại. Chuyển sang bước 8. Lần này tệp thay thế có chữ ký tạo bằng khóa đã lộ nên phép kiểm tra thành công. Hãy giải thích vì sao cả hai bản thay thế đều cần bị chặn dù kết quả khác nhau.
+
+## Ngộ nhận thường gặp
+
+- Tệp đã ký vẫn đọc được. Muốn giữ kín nội dung cần thêm cơ chế mã hóa.
+- Chữ ký khớp không chứng minh phần mềm vô hại. Còn phải kiểm tra quyền phát hành và tình trạng khóa.
+- Đưa khóa đã lộ vào két không vô hiệu hóa các bản sao. Cần thay khóa và thông báo thu hồi chứng thư cũ.
+
+## Thuật ngữ
+
+- **Chứng thư số** gắn khóa công khai với danh tính theo xác nhận của bên cấp.
+- **HSM** là mô-đun bảo mật phần cứng có thể ký bên trong thiết bị mà không xuất khóa riêng.
+- **Dấu thời gian tin cậy** cung cấp bằng chứng chữ ký đã tồn tại tại một thời điểm. Việc chấp nhận chữ ký cũ còn tùy chính sách.
+- **ML-DSA** là một lược đồ chữ ký hậu lượng tử.
+
+## Giới hạn mô hình
+
+Các số nhỏ chỉ minh họa phép đối chiếu. Cảnh không băm tệp thật, kiểm tra chuỗi chứng thư hay tra cứu thu hồi. Mũi tên diễn tả luồng dữ liệu, không đo thời gian.
+
+Dữ liệu mã hóa lưu hôm nay có thể cần giữ kín nhiều năm nên việc chuyển đổi trao đổi khóa thường được ưu tiên sớm. Với chữ ký, cần tính đến những lần xác minh trong tương lai. Thiết bị khó cập nhật khóa gốc cũng cần kế hoạch chuyển đổi sớm.

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "blueprint-marketplace",
+  "slug": "blueprint-marketplace",
+  "courseId": "system-design",
+  "moduleId": "blueprints",
+  "order": 3,
+  "title": {
+    "vi": "Sàn giao dịch trực tuyến",
+    "en": "A marketplace"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 12,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "blueprint-marketplace",
+  "parameters": [],
+  "steps": [
+    "owners",
+    "uploads",
+    "find",
+    "popular",
+    "money",
+    "local"
+  ],
+  "learningObjectives": [
+    {
+      "id": "paths",
+      "text": {
+        "vi": "Lần theo luồng ảnh và tìm kiếm theo vùng.",
+        "en": "Trace photo processing and regional search."
+      }
+    },
+    {
+      "id": "tradeoffs",
+      "text": {
+        "vi": "Phân biệt lỗi thanh toán xác định với kết quả chưa rõ.",
+        "en": "Distinguish payment failure from an unknown outcome."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — A marketplace",
+      "url": "https://designed-to-scale.vercel.app/#/blueprints/marketplace",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Microsoft Azure Architecture Center — Saga distributed transactions pattern",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/saga",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Amazon S3 — Presigned URLs",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

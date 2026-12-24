@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "interference",
+  "questions": [
+    {
+      "id": "question-1",
+      "type": "single-choice",
+      "objectiveIds": [
+        "goal-1"
+      ],
+      "prompt": {
+        "vi": "Hai đường +½ và −½ cho xác suất nào tại cùng đầu ra?",
+        "en": "What probability do +½ and −½ give at the same output?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "0",
+            "en": "0"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "½",
+            "en": "½"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "1",
+            "en": "1"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Tổng bằng 0 nên bình phương cũng bằng 0.",
+        "en": "The sum is zero and so is its square."
+      }
+    },
+    {
+      "id": "question-2",
+      "type": "single-choice",
+      "objectiveIds": [
+        "goal-2"
+      ],
+      "prompt": {
+        "vi": "Bắt đầu từ 0, qua hai H lý tưởng không đo giữa chừng, xác suất ra 0 là bao nhiêu?",
+        "en": "Starting from 0 with two ideal H gates and no middle measurement, what is the chance of 0?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "0%",
+            "en": "0%"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "100%",
+            "en": "100%"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "50%",
+            "en": "50%"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Hai đóng góp cho 0 cộng thành 1.",
+        "en": "The contributions to 0 add to 1."
+      }
+    },
+    {
+      "id": "question-3",
+      "type": "single-choice",
+      "objectiveIds": [
+        "goal-3"
+      ],
+      "prompt": {
+        "vi": "Nếu mục tiêu chiếm 90%, suy ra điều gì?",
+        "en": "If the target has 90%, what follows?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Nhanh gấp 9 lần",
+            "en": "Nine times faster"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Luôn đúng",
+            "en": "Always correct"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Các đầu ra khác có tổng 10%",
+            "en": "Other outputs total 10%"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Tổng xác suất bằng 100%. Chưa có số liệu thời gian.",
+        "en": "Total probability is 100%. No timing data is given."
+      }
+    }
+  ]
+}

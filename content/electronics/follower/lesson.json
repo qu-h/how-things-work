@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "follower",
+  "slug": "follower",
+  "courseId": "electronics",
+  "moduleId": "op-amps",
+  "order": 2,
+  "title": {
+    "vi": "Mạch theo điện áp",
+    "en": "Voltage follower"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 8,
+  "prerequisites": [],
+  "renderer": "2d",
+  "simulationId": "follower",
+  "parameters": [
+    {
+      "id": "buffer",
+      "label": {
+        "vi": "Cách nối tải",
+        "en": "Load connection"
+      },
+      "default": "with",
+      "type": "select",
+      "options": [
+        {
+          "value": "with",
+          "label": {
+            "vi": "Qua bộ đệm",
+            "en": "Through buffer"
+          }
+        },
+        {
+          "value": "without",
+          "label": {
+            "vi": "Nối trực tiếp",
+            "en": "Direct"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rl",
+      "label": {
+        "vi": "Điện trở tải",
+        "en": "Load resistance"
+      },
+      "default": "r1k",
+      "type": "select",
+      "options": [
+        {
+          "value": "r1k",
+          "label": {
+            "vi": "1 kΩ",
+            "en": "1 kΩ"
+          }
+        },
+        {
+          "value": "r4k7",
+          "label": {
+            "vi": "4,7 kΩ",
+            "en": "4.7 kΩ"
+          }
+        },
+        {
+          "value": "r10k",
+          "label": {
+            "vi": "10 kΩ",
+            "en": "10 kΩ"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    "feedback",
+    "sag",
+    "current"
+  ],
+  "learningObjectives": [
+    {
+      "id": "feedback",
+      "text": {
+        "vi": "Giải thích tác dụng của hồi tiếp âm.",
+        "en": "Explain how negative feedback works."
+      }
+    },
+    {
+      "id": "sag",
+      "text": {
+        "vi": "Tính độ sụt điện áp khi mắc tải.",
+        "en": "Calculate voltage sag under load."
+      }
+    },
+    {
+      "id": "current",
+      "text": {
+        "vi": "Xác định nguồn cấp dòng cho tải.",
+        "en": "Identify what supplies the load current."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Electronics 101 — Voltage follower",
+      "url": "https://electronics-101-six.vercel.app/follower",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "All About Circuits — Negative Feedback",
+      "url": "https://www.allaboutcircuits.com/textbook/semiconductors/chpt-8/negative-feedback/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

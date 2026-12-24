@@ -1,0 +1,37 @@
+## Learning objectives
+
+Explain why a wider pulse brightens an LED and use on time to predict average current.
+
+## Prerequisites
+
+You know how a 555 oscillates and why a diode conducts mainly in one direction.
+
+## Theory
+
+Pulse-width modulation (PWM) changes the fraction of time the LED spends on. At 3 V the output drives a red LED through 220 Ω. At 0 V the LED is off. At this switching rate the flashes usually blend into steady light.
+
+Two diodes steer current through separate paths for the 100 nF capacitor. The wiper connects to the 555 discharge pin. Charging uses the fixed 1 kΩ resistor R1 and the left part of the 10 kΩ potentiometer. Discharging uses the right part. The two resistances always total 11 kΩ.
+
+With a 0.7 V drop per conducting diode, the capacitor rises from 1 V to 2 V toward 2.3 V, then falls to 1 V toward 0.7 V. Both intervals follow R × C × ln(1.3/0.3). Duty cycle D therefore equals charging resistance divided by 11 kΩ.
+
+## Step by step
+
+1. Set the knob to 40%. The high pulse occupies about 45.45% of the cycle. Read the mean voltage at the dashed line.
+2. Select 45%. Each path now measures 5.5 kΩ. Check that both intervals match.
+3. Select 100%. Compare average current with on current and look at the flat voltage trace.
+
+## Experiment
+
+Compare 0% with 90%. Charging resistance rises from 1 to 10 kΩ. Mean current rises tenfold while frequency stays near 620 Hz. Allow for rounding when comparing the readings.
+
+## Common misconceptions
+
+At 0%, R1 still contributes charging time, so the LED glows faintly. PWM still needs a resistor to limit current during each pulse.
+
+## Glossary
+
+**Duty cycle** is on time divided by period. **Mean current** equals on current times D when off current is zero.
+
+## Model limitations
+
+The model assumes fixed diode drops and instantaneous switching. At 100% the ideal discharge time vanishes, so the trace shows a continuous high level. The glow represents average current. Human brightness perception is nonlinear.

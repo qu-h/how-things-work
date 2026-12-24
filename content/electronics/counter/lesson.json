@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "counter",
+  "slug": "counter",
+  "courseId": "electronics",
+  "moduleId": "digital-logic",
+  "order": 5,
+  "title": {
+    "vi": "Bộ đếm nhị phân",
+    "en": "Binary counter"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 7,
+  "prerequisites": [
+    "logic-gates"
+  ],
+  "renderer": "2d",
+  "simulationId": "counter",
+  "parameters": [],
+  "steps": [
+    "pulse",
+    "sum",
+    "carry",
+    "wrap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "read",
+      "text": {
+        "vi": "Đọc giá trị từ bốn đèn theo trọng số.",
+        "en": "Read four weighted indicators as a number."
+      }
+    },
+    {
+      "id": "advance",
+      "text": {
+        "vi": "Dự đoán phép nhớ và lần quay về 0.",
+        "en": "Predict carries and rollover."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Electronics 101 — Binary counter",
+      "url": "https://electronics-101-six.vercel.app/counter",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Nexperia — 74HC393D dual 4-bit binary ripple counter",
+      "url": "https://www.nexperia.com/product/74HC393D",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

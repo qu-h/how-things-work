@@ -1,0 +1,43 @@
+## Learning objectives
+
+Compute both public shares and the shared secret. Explain the need for authentication and fresh exponents.
+
+## Prerequisites
+
+Review [Public-key cryptography](/en/lessons/public-key) and integer remainders.
+
+## Theory
+
+Imagine a dial numbered 0 through 22. After each multiplication you can discard multiples of 23. Alice sends A = gᵃ mod p and Bob sends B = gᵇ mod p. Raising B to a gives Alice the same remainder Bob obtains because ab = ba. In the [TLS handshake](/en/lessons/tls-handshake), this secret feeds key derivation.
+
+## Step by step
+
+1. **Open channel** — Identify who can read the greeting.
+2. **Sending the key** — Predict what Eve knows when Bob receives the key.
+3. **Mixing paint** — Record Alice’s private ingredient.
+4. **Same ingredients** — List the three colors on each side and compare.
+5. **From colors to numbers** — Find the remainders of 625 and 125 divided by 23.
+6. **Two calculations** — Check the remainder of 64 divided by 23.
+7. **Public transcript** — Look for 18 among the transmitted values.
+8. **Who is there?** — Identify the missing identity evidence.
+9. **Authenticate the session** — Explain why the host name matters.
+10. **Ephemeral secrets** — Distinguish the signing key from the ephemeral secret.
+11. **Group selection** — Flag the parameter unsuitable for real use.
+12. **From idea to TLS** — Compare agreement with derivation.
+13. **Check before use** — Decide whether to send data after a bad signature.
+
+## Experiment
+
+Pause at step 5. Hide step 6 and compute 10² mod 23 = 8, then 8² mod 23 = 18. Advance to step 7 and compare with the transcript. Return to step 2 to see what changes when the key travels directly.
+
+## Common misconceptions
+
+A and a happen to equal 4. A is the public output of a calculation. The protocol never requires sending the private exponent. Computing a key also leaves peer identity unresolved.
+
+## Glossary
+
+An ephemeral exponent lasts one session. The handshake transcript is the sequence of messages used to check the session context.
+
+## Model limitations
+
+The tiny example is insecure. Paint illustrates only the order of combination. The scene omits certificate validation and real key generation.

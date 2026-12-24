@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "cafe-mitm",
+  "slug": "cafe-mitm",
+  "courseId": "security",
+  "moduleId": "wifi",
+  "order": 5,
+  "title": {
+    "vi": "Ai ở giữa khi dùng Wi-Fi công cộng?",
+    "en": "Who’s in the middle on public Wi-Fi?"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 12,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "cafe-mitm",
+  "parameters": [],
+  "steps": [
+    "shared",
+    "board",
+    "gateway",
+    "detour",
+    "twin",
+    "portal",
+    "airport",
+    "perimeter",
+    "https",
+    "lookalike",
+    "mobile",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "mechanism",
+      "text": {
+        "vi": "Phân biệt bên chuyển tiếp với đầu cuối nhận dữ liệu.",
+        "en": "Distinguish a forwarder from a data endpoint."
+      }
+    },
+    {
+      "id": "defense",
+      "text": {
+        "vi": "Xác định khi nào cần dừng trước khi gửi biểu mẫu.",
+        "en": "Identify when to stop before submitting a form."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — The Café Attacker",
+      "url": "https://well-kept-secrets.vercel.app/#/cafe-mitm/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "IETF — The Transport Layer Security (TLS) Protocol Version 1.3",
+      "url": "https://www.rfc-editor.org/rfc/rfc8446.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

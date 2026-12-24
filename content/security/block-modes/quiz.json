@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "block-modes",
+  "questions": [
+    {
+      "id": "ecb",
+      "type": "single-choice",
+      "objectiveIds": [
+        "ecb"
+      ],
+      "prompt": {
+        "vi": "Hai khối trắng giống nhau qua ECB cùng khóa cho gì?",
+        "en": "What happens to identical white blocks under one ECB key?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Hai bản mã giống nhau",
+            "en": "Matching ciphertexts"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Hai thẻ riêng",
+            "en": "Separate tags"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Hai IV mới",
+            "en": "Two fresh IVs"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "ECB mã hóa độc lập nên hai khối giống nhau dưới cùng khóa cho cùng bản mã. Đường viền có thể còn thấy được.",
+        "en": "ECB encrypts independently, so equal blocks under one key give equal ciphertext. The outline may survive."
+      }
+    },
+    {
+      "id": "ctr",
+      "type": "single-choice",
+      "objectiveIds": [
+        "ctr"
+      ],
+      "prompt": {
+        "vi": "Điều gì cần phân biệt dưới cùng khóa CTR?",
+        "en": "What must be distinct under one CTR key?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Tên tệp",
+            "en": "File names"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Đầu vào bộ đếm",
+            "en": "Counter inputs"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Màu điểm ảnh",
+            "en": "Pixel colors"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "CTR tạo mặt nạ cho từng vị trí từ nonce và bộ đếm. Các đầu vào bộ đếm phải khác nhau dưới cùng khóa.",
+        "en": "CTR derives a mask per position from a nonce and counter. Counter inputs must be distinct under one key."
+      }
+    },
+    {
+      "id": "reject",
+      "type": "single-choice",
+      "objectiveIds": [
+        "reject"
+      ],
+      "prompt": {
+        "vi": "Thẻ GCM sai thì làm gì?",
+        "en": "How should a failed GCM check be handled?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Hiện nửa ảnh",
+            "en": "Display half"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Bỏ qua thẻ",
+            "en": "Skip the tag"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Bỏ kết quả",
+            "en": "Discard output"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Khi kiểm tra thẻ thất bại, bỏ toàn bộ kết quả. Không hiển thị một phần ảnh chưa xác thực.",
+        "en": "Discard the entire result on verification failure. Never display partial unverified image data."
+      }
+    }
+  ]
+}

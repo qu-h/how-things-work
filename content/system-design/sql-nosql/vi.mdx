@@ -1,0 +1,40 @@
+## Mục tiêu học tập
+
+Chọn bảng, tài liệu hoặc cặp khóa–giá trị theo cách đọc dữ liệu. Đánh giá phạm vi giao dịch và độ trễ giữa các bản sao.
+
+## Kiến thức cần có
+
+Hãy hình dung một cửa hàng có khách hàng, giỏ hàng và đơn hàng.
+
+## Lý thuyết
+
+SQL là ngôn ngữ truy vấn thường dùng với bảng quan hệ. NoSQL chỉ nhiều họ kho khác nhau. Hãy hỏi hai câu trước khi chọn kho. Những dữ liệu nào thường được đọc cùng nhau? Những thay đổi nào bắt buộc phải cùng thành công?
+
+## Từng bước thực hành
+
+1. **Ghép đơn với khách** — Tìm nơi cần sửa khi khách đổi tên.
+2. **Chuyển 50 đô la** — Dự đoán tổng số dư nếu chỉ ghi được bên trừ.
+3. **Thêm giày và sách** — Thử thêm bộ xử lý của máy tính vào bảng.
+4. **Gom theo sản phẩm** — So sánh phạm vi giao dịch với bước 2.
+5. **Tra phiên bằng mã** — Chỉ ra khóa cần gửi khi khách quay lại.
+6. **Chia theo sản phẩm** — Đối chiếu khả năng mở rộng và phép nối.
+7. **Tách ba nhiệm vụ** — Đếm số kho cần vận hành sau khi tách.
+8. **Tìm giày đỏ** — Theo mũi tên từ danh mục tới bản sao.
+9. **Chọn kho chuyên dụng** — Nêu truy vấn cần duyệt quan hệ thay vì tìm từ.
+10. **Chọn nơi giữ bản gốc** — Lần theo đường ghi đơn và đường cập nhật tìm kiếm.
+
+## Thí nghiệm
+
+Dừng ở bước 4 và thử đặt cả số dư của Ana và Ben trong hai tài liệu riêng. Sang bước 7, chuyển việc thanh toán về SQL. Giao dịch trên một tài liệu ở bước 4 không đủ bảo vệ cả hai số dư. Bước 7 cần một giao dịch chung cho hai lần ghi.
+
+## Ngộ nhận thường gặp
+
+Lược đồ linh hoạt vẫn cần kiểm tra kiểu dữ liệu. Một số kho tài liệu cũng hỗ trợ giao dịch nhiều tài liệu.
+
+## Thuật ngữ
+
+**Lược đồ** mô tả cấu trúc bản ghi. **Giao dịch** nhóm các thao tác thành một đơn vị. **Mở rộng ngang** là thêm máy để chia tải.
+
+## Giới hạn mô hình
+
+Các nhãn dễ và khó mô tả giả định phân vùng của cửa hàng. Khi phối hợp nhiều kho, chỉ số tổng hợp khả năng của từng kho, không đảm bảo giao dịch xuyên kho.

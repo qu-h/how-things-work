@@ -1,0 +1,50 @@
+## Learning objectives
+
+Choose a counting strategy by reporting deadline. Recognise skewed keys, late events and a growing backlog.
+
+## Prerequisites
+
+Each view produces an event with its own ID, a video ID, a viewer ID and a timestamp. A single viewer can generate many legitimate views.
+
+## Theory
+
+**Batch processing** reads a bounded input such as yesterday’s files. View counts can be split across files and summed from partial results. Sending one subtotal per video reduces traffic between workers.
+
+**Stream processing** updates state as data arrives. Compare successive minutes using event-time windows. A view at exactly 12:05 belongs to the new minute when the previous interval begins at 12:04 and excludes its endpoint.
+
+View totals add across minutes. Distinct viewers are harder because the same viewer can appear in both minutes. Take the union of ID sets or merge compatible sketches before estimating.
+
+## Step by step
+
+1. Locate the database shared by the app and dashboard. Record its 95% load.
+2. Trace files to the warehouse. Compare load and result age with step one.
+3. Identify the stage that routes matching video IDs to one reducer.
+4. Calculate 40% of two billion. Why is the report missing when 99 workers have finished?
+5. Follow key 4f2. Skipping the final merge leaves ten partial totals.
+6. Predict when a newly popular video appears under a nightly schedule.
+7. Locate the live store that serves the dashboard after switching to streaming.
+8. Place a view in the 12:04 minute. Is it in the last ten minutes at 12:06?
+9. Receive two copies with one ID at 14:04. If corrections are allowed, add one view to the 12:04 minute.
+10. Read the backlog as traffic triples. Compare result age with step 7.
+11. Follow the parallel paths. Each worker reads two of four partitions.
+12. Switch from views to viewers. Compare storage and uncertainty.
+13. Trace both paths from the app. Find the one used for daily reconciliation.
+14. Pick a source for trending and a source for the final report.
+
+## Experiment
+
+Compare steps 1, 2 and 7. Moving analytics off the primary database cuts load by 65 percentage points. A nightly batch misses a one-minute freshness target. Jump to step 10 to see how streaming can miss it too.
+
+## Common misconceptions
+
+Adding workers may leave a viral video bottleneck intact. If one worker still receives every view for that key, combine locally or split the key and merge the results.
+
+## Glossary
+
+- A **hot key** attracts disproportionate traffic. Splitting it with suffixes is called salting.
+- A **watermark** estimates event-time progress. Late views can still arrive.
+- **Consumer lag** measures how far a reader trails the log in time or events.
+
+## Model limitations
+
+Values illustrate a scenario. One cluster symbol represents multiple workers. HyperLogLog error depends on configuration and is not a hard bound. In the final two steps, age refers to the fast path and exactness to the reconciled report over complete, deduplicated input.

@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "one-bad-update",
+  "questions": [
+    {
+      "id": "fault",
+      "type": "single-choice",
+      "objectiveIds": [
+        "fault"
+      ],
+      "prompt": {
+        "vi": "Mẫu cần trường 21 nhưng chỉ có 20 giá trị. Kiểm tra nào ngăn lỗi đọc?",
+        "en": "A template needs field 21 but receives 20 values. Which check prevents the invalid read?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Kiểm tra tốc độ mạng",
+            "en": "Check network speed"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Xác nhận trường tồn tại trước khi đọc",
+            "en": "Verify the field exists before reading"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Xác nhận tên nhà cung cấp",
+            "en": "Verify the vendor name"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Vị trí thứ 21 nằm ngoài danh sách. Bộ xử lý phải từ chối dữ liệu thiếu trước khi truy cập.",
+        "en": "Position 21 is outside the list. The processor must reject incomplete input before access."
+      }
+    },
+    {
+      "id": "recovery",
+      "type": "single-choice",
+      "objectiveIds": [
+        "recovery"
+      ],
+      "prompt": {
+        "vi": "Máy liên tục dừng trước khi kết nối mạng. Vì sao thu hồi tệp chưa đủ?",
+        "en": "A PC keeps halting before networking starts. Why is withdrawal insufficient?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Máy chưa thể tải bản sửa",
+            "en": "The PC cannot yet fetch the fix"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Bản sửa cần nhiều băng thông hơn",
+            "en": "The fix needs more bandwidth"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Máy đã mất mọi dữ liệu",
+            "en": "All local data is gone"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Thu hồi chặn lượt tải mới. Bản cục bộ vẫn có thể gây lỗi khi khởi động nên có thể cần khôi phục ngoại tuyến.",
+        "en": "Withdrawal stops new downloads. The local copy can still disrupt startup, so offline recovery may be necessary."
+      }
+    },
+    {
+      "id": "rings",
+      "type": "single-choice",
+      "objectiveIds": [
+        "rings"
+      ],
+      "prompt": {
+        "vi": "Chỉ 1.000 máy thử nhận tệp lỗi rồi hệ thống dừng phát hành. Tối đa bao nhiêu máy trực tiếp nhận tệp?",
+        "en": "Only 1,000 canaries receive a faulty file before rollout stops. How many devices are directly exposed at most?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "0 máy",
+            "en": "0 devices"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "8,5 triệu máy",
+            "en": "8.5 million devices"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "1.000 máy",
+            "en": "1,000 devices"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Hai nhóm sau chưa nhận tệp. Số người bị gián đoạn dịch vụ có thể lớn hơn số máy bị lỗi.",
+        "en": "Later rings have yet to receive the file. Service interruptions can affect more people than the device count suggests."
+      }
+    }
+  ]
+}

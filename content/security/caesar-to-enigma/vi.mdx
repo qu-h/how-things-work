@@ -1,0 +1,42 @@
+## Mục tiêu học tập
+
+Phân biệt phép thay thế cố định với phép thay thế phụ thuộc trạng thái. Giải thích vì sao hai máy cần đồng bộ.
+
+## Kiến thức cần có
+
+Biết phân biệt thông điệp và khóa bí mật.
+
+## Lý thuyết
+
+Một nhân viên điện báo gửi hai chữ A liên tiếp. Với bảng thay thế cố định, cả hai cho cùng một chữ. Với máy có bộ phận chuyển động, ánh đèn thứ hai có thể khác. Hãy theo dõi nhánh đang sáng để biết quy tắc nào đang được dùng.
+
+## Từng bước thực hành
+
+1. **Thư qua tay người khác** — Người chuyển thư nhìn thấy ký hiệu bên ngoài. Người nhận cần biết quy tắc đã thống nhất để đọc thư.
+2. **Dịch ba vị trí** — Với bảng A–Z và độ dịch 3, A thành D và Z quay vòng thành C. Hai chữ A cho DD.
+3. **Đếm độ dịch** — Bảng 26 chữ có 26 độ dịch khác nhau nếu tính cả 0. Bỏ trường hợp giữ nguyên còn 25.
+4. **Đổi cả bảng** — Có thể xếp lại bảng chữ theo một hoán vị bất kỳ. Mỗi chữ đầu vào vẫn có đúng một chữ đầu ra cố định.
+5. **Hai lần nhấn giống nhau** — Dù bảng phức tạp hơn, hai lần nhập cùng chữ vẫn cho cùng kết quả. Bảng không lưu vị trí trong thư.
+6. **Quy tắc theo vị trí** — Trong mật mã Vigenère, mỗi vị trí của từ khóa chọn một độ dịch. Con trỏ chuyển sang vị trí kế tiếp sau mỗi chữ.
+7. **Vòng lặp từ khóa** — Với từ khóa ba chữ lặp lại, vị trí thứ tư dùng lại quy tắc đầu. Hai người cần đếm chữ theo cùng quy ước.
+8. **Khóa dùng một lần** — Khóa phải ngẫu nhiên đều, độc lập, bí mật, dài bằng thông điệp và chỉ dùng một lần. Phân phối khóa là gánh nặng lớn.
+9. **Đèn trên máy Enigma** — Khi nhấn phím, cơ cấu bước làm rôto chuyển động trước khi đèn sáng. Dòng điện đi qua các rôto tới bộ phản xạ rồi quay về.
+10. **Hai máy ở xa nhau** — Hai nhân viên cần cùng cấu hình ban đầu và cùng nhịp bước. Bỏ sót một lần nhấn có thể khiến phần sau không đọc được.
+11. **Vai trò của con người** — Lịch sử Enigma cho thấy quy trình vận hành cũng ảnh hưởng đến an toàn. Phải bảo vệ tài liệu cấu hình như bảo vệ thiết bị.
+12. **Trở lại bảng chữ** — Bảng Caesar cho DD ở mọi vị trí khi nhập AA với độ dịch 3. Máy rôto cần thêm thông tin về trạng thái hiện tại.
+
+## Thí nghiệm
+
+Dừng ở bước 2 và dự đoán kết quả cho AA. Sang bước 9, điều gì thay đổi trước lần nhấn thứ hai? So sánh trạng thái rôto với bảng chữ đứng yên.
+
+## Ngộ nhận thường gặp
+
+Rôto quay không tạo ra khóa ngẫu nhiên mới. Cùng cấu hình và chuỗi thao tác sẽ tái tạo cùng diễn biến.
+
+## Thuật ngữ
+
+Bản rõ là thông điệp ban đầu. Bản mã là kết quả mã hóa. Rôto là bánh quay có dây nối điện bên trong.
+
+## Giới hạn mô hình
+
+Mũi tên làm nổi bật từng khía cạnh. Sơ đồ không thực hiện mã hóa hay đo mức an toàn.

@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "supply-chain",
+  "questions": [
+    {
+      "id": "signed",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Tại sao bước 5 vẫn qua kiểm tra chữ ký?",
+        "en": "Why does verification pass at step 5?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Gói đã chứa cửa hậu khi ký",
+            "en": "The backdoor was present at signing"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Chữ ký tự xóa cửa hậu",
+            "en": "Signing removes backdoors"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Không ai nhận gói",
+            "en": "Nobody received the package"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Gói nhận được khớp với nội dung đã ký.",
+        "en": "The received bytes match the signed contents."
+      }
+    },
+    {
+      "id": "list",
+      "type": "single-choice",
+      "objectiveIds": [
+        "defense"
+      ],
+      "prompt": {
+        "vi": "Cần tìm sản phẩm chứa phiên bản Log4j có lỗi. Xem gì trước?",
+        "en": "Where should you first look for products containing an affected Log4j version?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Ngày hết hạn chứng thư",
+            "en": "Certificate expiry"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Danh mục thành phần theo bản dựng",
+            "en": "Per-build inventory"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Số lượt tải",
+            "en": "Download count"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Danh mục nối phiên bản thư viện với sản phẩm.",
+        "en": "The inventory maps library versions to products."
+      }
+    },
+    {
+      "id": "match",
+      "type": "single-choice",
+      "objectiveIds": [
+        "defense"
+      ],
+      "prompt": {
+        "vi": "Hai bản dựng trùng từng byte vẫn có thể có gì?",
+        "en": "What can two byte-identical builds still contain?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Hai chuỗi byte khác nhau",
+            "en": "Different byte sequences"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Bằng chứng mọi máy an toàn",
+            "en": "Proof every device is safe"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Cùng một lỗi trong mã nguồn",
+            "en": "The same source defect"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Cùng đầu vào có lỗi có thể tạo cùng kết quả có lỗi.",
+        "en": "Identical flawed inputs can yield identical flawed outputs."
+      }
+    }
+  ]
+}

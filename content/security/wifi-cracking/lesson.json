@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "wifi-cracking",
+  "slug": "wifi-cracking",
+  "courseId": "security",
+  "moduleId": "wifi",
+  "order": 4,
+  "title": {
+    "vi": "Bảo vệ mật khẩu Wi-Fi",
+    "en": "Protecting Wi-Fi passwords"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 12,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "wifi-cracking",
+  "parameters": [],
+  "steps": [
+    "exchange",
+    "metadata",
+    "offline",
+    "strength",
+    "range",
+    "predictable",
+    "wps",
+    "random",
+    "sae",
+    "updates",
+    "review"
+  ],
+  "learningObjectives": [
+    {
+      "id": "mechanism",
+      "text": {
+        "vi": "Giải thích vì sao khóa tạm thời không ngăn được kiểm tra ngoại tuyến.",
+        "en": "Explain why lockouts cannot stop offline checks."
+      }
+    },
+    {
+      "id": "defense",
+      "text": {
+        "vi": "Chọn cấu hình phù hợp với thiết bị trong nhà.",
+        "en": "Choose settings for the devices in a household."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — Cracking Wi-Fi Passwords",
+      "url": "https://well-kept-secrets.vercel.app/#/wifi-cracking/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Apple — Recommended settings for Wi-Fi routers and access points",
+      "url": "https://support.apple.com/en-us/102766",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

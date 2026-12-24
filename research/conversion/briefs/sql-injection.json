@@ -1,0 +1,316 @@
+{
+  "lessonId": "sql-injection",
+  "courseId": "security",
+  "moduleId": "breaking-software",
+  "order": 1,
+  "kind": "lesson",
+  "action": "new",
+  "family": "scene",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "well-kept-secrets.vercel.app",
+      "sourceId": "sql-injection",
+      "url": "https://well-kept-secrets.vercel.app/#/sql-injection/1"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "sql-injection",
+        "title": "SQL Injection",
+        "summary": "When what you type into a form becomes a command, and the fix that ends it.",
+        "minutes": 11,
+        "level": "beginner",
+        "metrics": [
+          "inputAs",
+          "canRead"
+        ],
+        "legend": [
+          "letter",
+          "tampered"
+        ],
+        "goals": [
+          {
+            "text": "How text typed into a form can become a command",
+            "step": 1
+          },
+          {
+            "text": "Two breaches that began with one web form",
+            "step": 3
+          },
+          {
+            "text": "Why parameterised queries fix it for good",
+            "step": 6
+          },
+          {
+            "text": "Why it still happens",
+            "step": 8
+          }
+        ],
+        "steps": [
+          {
+            "short": "A login form",
+            "chapter": "setup",
+            "title": "A question for the database",
+            "body": [
+              "Alice types her name and password into shop.example. The web app turns them into a question for its database, written in a language called <b>SQL</b>: find the user called alice whose password hash matches.",
+              "The simplest way to build that question is to paste what Alice typed into a sentence of code, between quote marks. It works, and it hides a trap."
+            ],
+            "metrics": {
+              "inputAs": "pasted into code",
+              "canRead": "nothing"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Data becomes code",
+            "chapter": "problem",
+            "title": "A quote mark ends the data",
+            "body": [
+              "The quote marks tell the database where Alice’s text stops. If what Mallory types contains a quote mark of its own, the name ends early and the database reads the rest of her text as part of the command.",
+              "She can add a condition that is always true. Now the check matches every user, and the app logs her in as the first one in the table, often the administrator. This is <b>SQL injection</b>."
+            ],
+            "changes": [
+              "+ Mallory, typing into the same form"
+            ],
+            "metrics": {
+              "inputAs": "code",
+              "canRead": "the first account"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Whole tables",
+            "chapter": "technique",
+            "title": "Reading everything",
+            "body": [
+              "Logging in is the small prize. The same gap lets Mallory tack a second question onto the first, asking for other tables, and the app prints the answers in its page as if they were search results.",
+              "Customers, password hashes, stored card numbers: anything the app’s database account can read, Mallory can read, one page at a time."
+            ],
+            "changes": [
+              "~ a second query, joined on"
+            ],
+            "metrics": {
+              "canRead": "every table"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Heartland",
+            "chapter": "insight",
+            "title": "Heartland, 2008",
+            "body": [
+              "Heartland Payment Systems processed card payments for many US businesses. In late December 2007 attackers got in through SQL injection on a web form, then spent months working into the payment network, where they installed software that copied card data as it passed.",
+              "Heartland announced the breach on 20 January 2009. That August, Albert Gonzalez was indicted for a ring that stole data on more than 130 million cards, most from Heartland."
+            ],
+            "metrics": {
+              "canRead": "every table"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "TalkTalk",
+            "chapter": "insight",
+            "title": "TalkTalk, 2015",
+            "body": [
+              "In October 2015 attackers found three old web pages that TalkTalk had inherited when it bought Tiscali’s UK business, still online and never fixed. SQL injection on them gave up the details of 156,959 customers, including 15,656 bank account numbers and sort codes.",
+              "In October 2016 the UK’s Information Commissioner fined TalkTalk £400,000, the largest fine it had issued to that date. The forgotten pages were the whole problem."
+            ],
+            "metrics": {
+              "canRead": "every table"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Escaping",
+            "chapter": "tradeoff",
+            "title": "Cleaning the input is fragile",
+            "body": [
+              "The first fix people reach for is to clean what users type: strip quote marks, or put a backslash in front of each one so it counts as text. It helps, until one field is missed.",
+              "Some values aren’t in quotes at all, like a number or a sort order, so there is no quote to escape. Escaping makes the hole smaller, but every query is still code and data pasted together, and one slip reopens it."
+            ],
+            "changes": [
+              "~ quotes escaped, mostly"
+            ],
+            "metrics": {
+              "inputAs": "code, escaped",
+              "canRead": "whatever one missed field reaches"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Parameters",
+            "chapter": "solution",
+            "title": "Keep code and data apart",
+            "body": [
+              "The real fix stops pasting. The app sends the command with placeholders, <b>WHERE name = ?</b>, and sends what was typed separately. This is a <b>parameterised query</b>.",
+              "The database has finished reading the command before it sees the data, so whatever the data says, it can only ever be a value to compare. Mallory’s quote mark is just a character in a strange name, which matches nobody."
+            ],
+            "changes": [
+              "~ placeholders; data sent separately"
+            ],
+            "metrics": {
+              "inputAs": "data",
+              "canRead": "nothing"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Least privilege",
+            "chapter": "solution",
+            "title": "Reach less when it goes wrong",
+            "body": [
+              "A second line of defence assumes one query will be missed somewhere. The app’s database account should reach only what that app needs: a shop’s product pages don’t need the staff table, and almost nothing needs to delete tables.",
+              "An injection through such an account still happens, but it reads much less. Keeping card numbers in a separate system, which the web app can’t query at all, shrinks it further."
+            ],
+            "changes": [
+              "~ the app’s account: its own tables only"
+            ],
+            "metrics": {
+              "canRead": "the product list"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "MOVEit",
+            "chapter": "insight",
+            "title": "Old, not gone: MOVEit, 2023",
+            "body": [
+              "In May 2023 the Cl0p gang found a SQL injection in MOVEit Transfer, a file-sharing product used by thousands of companies and public bodies, before its maker knew it existed. They used it from 27 May; the maker disclosed it on 31 May.",
+              "Cl0p copied files from servers all over the world before they were patched. By Emsisoft’s count, about 2,770 organisations and 96 million people had data taken. A later lesson in this module looks at bugs used like this, before anyone can fix them."
+            ],
+            "metrics": {
+              "inputAs": "code",
+              "canRead": "every file"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Safe defaults",
+            "chapter": "solution",
+            "title": "Make the safe way the easy way",
+            "body": [
+              "Most modern frameworks build queries with placeholders by default, so a developer has to go out of their way to paste text in. Code scanners flag queries built from strings, and tests can try quote marks in every field.",
+              "A web application firewall can block obvious attempts on the way in, but only as a backstop: it guesses what an attack looks like, while parameters remove the cause."
+            ],
+            "changes": [
+              "~ placeholders by default; scanners; a firewall as backstop"
+            ],
+            "metrics": {
+              "inputAs": "data",
+              "canRead": "nothing"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Recap",
+            "chapter": "recap",
+            "title": "Recap",
+            "body": [
+              "SQL injection happens when an app pastes what people type into a database command, so a quote mark can end the data and turn the rest into code. It opened Heartland, TalkTalk and MOVEit. Parameterised queries end it by sending code and data separately; least privilege limits what a missed query can reach.",
+              "The scorecard: no guessing, maths or trickery of people is needed, so brute force, quantum computers and people have nothing to do with it. A single query built by pasting text breaks it."
+            ],
+            "metrics": {
+              "inputAs": "data",
+              "canRead": "nothing"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null
+              ]
+            }
+          }
+        ]
+      },
+      "omittedExpressions": 91
+    }
+  ]
+}

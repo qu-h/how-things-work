@@ -1,0 +1,122 @@
+{
+  "lessonId": "ohms-law",
+  "courseId": "electronics",
+  "moduleId": "basics",
+  "order": 3,
+  "kind": "lesson",
+  "action": "enrich",
+  "family": "circuit",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "electronics-101-six.vercel.app",
+      "sourceId": "ohms-law",
+      "url": "https://electronics-101-six.vercel.app/ohms-law"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://electronics-101-six.vercel.app/ohms-law",
+      "sourceUrl": "https://electronics-101-six.vercel.app/",
+      "routeRevalidated": true,
+      "sourceFile": "original/assets/index-D5regKeS.js",
+      "data": {
+        "id": "ohms-law",
+        "title": "Volts, amps & ohms",
+        "cardTitle": "3. Volts, amps<br />& ohms",
+        "thumb": "ohm",
+        "heading": "Volt, Amp and Ohm",
+        "lede": "Think of a wire as a pipe. Volt pushes: the voltage. Amp is what gets through: the current. Ohm squeezes the pipe: the resistance. Push harder and more gets through; squeeze tighter and less does — that is Ohm’s law.",
+        "features": [
+          [
+            "battery",
+            "Volt (V): the push"
+          ],
+          [
+            "flow",
+            "Amp (A): how much gets through"
+          ],
+          [
+            "resistor",
+            "Ohm (Ω): the squeeze that holds it back"
+          ]
+        ],
+        "firstPart": "ohm",
+        "params": [
+          {
+            "key": "cells",
+            "part": "volt",
+            "label": "How hard Volt pushes",
+            "type": "choice",
+            "value": 2,
+            "options": [
+              {
+                "value": 1,
+                "label": "1.5 V",
+                "note": "A gentle push."
+              },
+              {
+                "value": 2,
+                "label": "3 V",
+                "note": "Twice the push."
+              },
+              {
+                "value": 3,
+                "label": "4.5 V",
+                "note": "Three times the push."
+              }
+            ]
+          },
+          null
+        ],
+        "power": "none",
+        "live": true,
+        "chart": true,
+        "callouts": [
+          {
+            "anchor": "part:volt",
+            "icon": "battery",
+            "title": "Volt",
+            "body": "The push.",
+            "x": -505,
+            "y": -372,
+            "w": 250,
+            "side": "bottom",
+            "at": 90,
+            "leg": 40,
+            "ring": true
+          },
+          {
+            "anchor": "part:amp",
+            "icon": "flow",
+            "title": "Amp",
+            "body": "What gets through.",
+            "x": -160,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 150,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:ohm",
+            "icon": "resistor",
+            "title": "Ohm",
+            "body": "The squeeze.",
+            "x": 210,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 120,
+            "leg": 30,
+            "ring": true
+          }
+        ]
+      },
+      "omittedExpressions": 7
+    }
+  ]
+}

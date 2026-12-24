@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "breadboard",
+  "slug": "breadboard",
+  "courseId": "electronics",
+  "moduleId": "basics",
+  "order": 7,
+  "title": {
+    "vi": "Dùng bảng cắm thử",
+    "en": "Using a breadboard"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 8,
+  "prerequisites": [
+    "closed-loop"
+  ],
+  "renderer": "2d",
+  "simulationId": "breadboard",
+  "parameters": [
+    {
+      "id": "wiring",
+      "label": {
+        "vi": "Cách mắc",
+        "en": "Wiring"
+      },
+      "type": "select",
+      "default": "battery",
+      "options": [
+        {
+          "value": "battery",
+          "label": {
+            "vi": "Chỉ nối pin",
+            "en": "Battery only"
+          }
+        },
+        {
+          "value": "loop",
+          "label": {
+            "vi": "Khép mạch",
+            "en": "Complete loop"
+          }
+        },
+        {
+          "value": "mistake",
+          "label": {
+            "vi": "Hai chân cùng cột",
+            "en": "Both legs in one column"
+          }
+        }
+      ]
+    },
+    {
+      "id": "view",
+      "label": {
+        "vi": "Góc nhìn",
+        "en": "View"
+      },
+      "type": "select",
+      "default": "top",
+      "options": [
+        {
+          "value": "top",
+          "label": {
+            "vi": "Từ trên xuống",
+            "en": "From above"
+          }
+        },
+        {
+          "value": "inside",
+          "label": {
+            "vi": "Kẹp bên trong",
+            "en": "Inside clips"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    "battery",
+    "loop",
+    "mistake"
+  ],
+  "learningObjectives": [
+    {
+      "id": "battery",
+      "text": {
+        "vi": "Nhận ra các lỗ nối chung.",
+        "en": "Identify connected holes."
+      }
+    },
+    {
+      "id": "loop",
+      "text": {
+        "vi": "Lần theo đường dòng điện qua đèn.",
+        "en": "Trace current through the LED."
+      }
+    },
+    {
+      "id": "mistake",
+      "text": {
+        "vi": "Tìm lỗi nối tắt đèn.",
+        "en": "Diagnose a bypassed LED."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Electronics 101 — Using a breadboard",
+      "url": "https://electronics-101-six.vercel.app/breadboard",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Adafruit — Arduino Lesson 0. Breadboard",
+      "url": "https://learn.adafruit.com/lesson-0-getting-started/breadboard",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

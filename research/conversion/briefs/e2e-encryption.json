@@ -1,0 +1,325 @@
+{
+  "lessonId": "e2e-encryption",
+  "courseId": "security",
+  "moduleId": "whole-systems",
+  "order": 1,
+  "kind": "lesson",
+  "action": "new",
+  "family": "scene",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "well-kept-secrets.vercel.app",
+      "sourceId": "e2e-encryption",
+      "url": "https://well-kept-secrets.vercel.app/#/e2e-encryption/1"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "e2e-encryption",
+        "title": "End-to-End Encryption",
+        "summary": "How a chat server can carry every message without being able to read one, and the places it still leaks: keys, metadata, backups and the phones themselves.",
+        "minutes": 13,
+        "level": "intermediate",
+        "metrics": [
+          "serverReads",
+          "keysChecked",
+          "forwardSecrecy"
+        ],
+        "legend": [
+          "letter",
+          "sealed",
+          "key"
+        ],
+        "goals": [
+          {
+            "text": "What end-to-end means, and what it doesn’t",
+            "step": 2
+          },
+          {
+            "text": "How you know whose key you have",
+            "step": 4
+          },
+          {
+            "text": "Why a stolen key soon stops working",
+            "step": 6
+          },
+          {
+            "text": "What still leaks: metadata and the ends",
+            "step": 9
+          }
+        ],
+        "steps": [
+          {
+            "short": "In the middle",
+            "chapter": "setup",
+            "title": "A server in the middle",
+            "body": [
+              "Alice texts Bob through a chat app. The message doesn’t go straight to his phone: it goes to the app’s server, which holds it until Bob’s phone picks it up.",
+              "The link to the server is encrypted with HTTPS, so the café Wi-Fi sees nothing. But HTTPS ends at the server. There the message is unwrapped, stored and wrapped again for Bob, so the server can read every word."
+            ],
+            "metrics": {
+              "serverReads": "yes",
+              "keysChecked": "—",
+              "forwardSecrecy": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Who reads",
+            "chapter": "problem",
+            "title": "Whoever gets into the server reads it",
+            "body": [
+              "A server that can read messages can be made to: by a hacker who breaks in, an employee who looks, or a court order. Carriers have the same problem. In 2024 US officials found a hacking group linked to the Chinese government, called Salt Typhoon, inside several telecom networks, including the systems used for lawful wiretaps.",
+              "That December, US security officials advised people to use end-to-end encrypted apps for calls and messages."
+            ],
+            "changes": [
+              "+ Eve, inside the server"
+            ],
+            "metrics": {
+              "serverReads": "yes"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "End to end",
+            "chapter": "solution",
+            "title": "Keys only on the phones",
+            "body": [
+              "End-to-end encryption moves the keys to the ends. Each phone makes its own key pair and keeps the private half. Alice’s phone encrypts for Bob’s key before anything leaves it, and only Bob’s phone can open it. The server just passes sealed envelopes along.",
+              "Bob doesn’t even need to be online. His phone leaves a stack of public “prekeys” on the server, so Alice can start a conversation at any time. In April 2016 WhatsApp finished switching this on for everyone using its latest app, with the Signal Protocol."
+            ],
+            "changes": [
+              "+ a private key on each phone",
+              "~ the server sees only sealed envelopes"
+            ],
+            "metrics": {
+              "serverReads": "no",
+              "keysChecked": "nobody"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Whose key?",
+            "chapter": "problem",
+            "title": "But whose key did the server hand out?",
+            "body": [
+              "There’s a catch. Alice’s phone gets Bob’s public key from the server. A server that was hacked or ordered to could hand out Mallory’s key instead, and Alice would encrypt for Mallory without knowing.",
+              "Mallory could then open each message, read it, and seal it again for Bob. Both would see a normal chat. It’s the man in the middle from the café, now inside the server."
+            ],
+            "changes": [
+              "+ Mallory’s key, handed out as Bob’s"
+            ],
+            "metrics": {
+              "serverReads": "not directly",
+              "keysChecked": "nobody"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Safety numbers",
+            "chapter": "technique",
+            "title": "Compare a number",
+            "body": [
+              "The check is simple. Signal turns both people’s keys into a <b>safety number</b>, 60 digits, also shown as a QR code; WhatsApp calls it a security code. Alice and Bob compare it in person or by scanning. If it matches, no one has swapped a key.",
+              "If a contact’s key changes, the app shows a notice. Usually it’s just a new phone, but it’s the moment to check again."
+            ],
+            "changes": [
+              "+ a safety number on each phone"
+            ],
+            "metrics": {
+              "keysChecked": "you, by hand"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Transparency",
+            "chapter": "solution",
+            "title": "A public log of keys",
+            "body": [
+              "Few people ever compare numbers, so the apps are automating it. With key transparency, the server publishes every account’s public key in a log that can’t be quietly edited, and the app checks the key it was given against it.",
+              "WhatsApp announced its log in April 2023, Apple added Contact Key Verification to iMessage in December 2023, and Signal switched on automatic checks in August 2026. A swapped key now has to appear in public, where it can be spotted."
+            ],
+            "changes": [
+              "+ a public, append-only key log"
+            ],
+            "metrics": {
+              "keysChecked": "a public log"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Ratchet",
+            "chapter": "technique",
+            "title": "A new key for every message",
+            "body": [
+              "Suppose a key is stolen from Alice’s phone anyway. Signal’s <b>double ratchet</b> limits the damage. Every message gets its own key, made from the one before by a one-way step, so an old key can’t be worked out from a new one: past messages stay sealed. That is forward secrecy.",
+              "Each reply also mixes in a fresh key exchange, so a thief who copied one key is locked out again a few messages later. The chat heals itself."
+            ],
+            "callout": {
+              "kind": "tip",
+              "text": "Since 2025 Signal also mixes post-quantum ML-KEM into the ratchet, so the healing is quantum-safe too (see Post-Quantum Chat & SSH)."
+            },
+            "changes": [
+              "+ one key per message"
+            ],
+            "metrics": {
+              "forwardSecrecy": "yes, and healing"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Groups",
+            "chapter": "technique",
+            "title": "Groups without a thousand copies",
+            "body": [
+              "In a group, the simple way is to encrypt each message separately for every member. For a group of 1,000, that’s 999 copies. Apps use shortcuts, but adding and removing people safely gets hard.",
+              "<b>MLS</b>, Messaging Layer Security, standardised as RFC 9420 in July 2023, arranges the members’ keys in a tree, so a change costs about 10 steps for 1,000 people instead of 999. The phone industry’s RCS standard adopted it in March 2025, and since May 2026 it has protected many iPhone-to-Android chats, depending on the carrier."
+            ],
+            "changes": [
+              "+ a group of 1,000"
+            ],
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Metadata",
+            "chapter": "tradeoff",
+            "title": "The envelope still shows",
+            "body": [
+              "End-to-end encryption hides what you say, not who you talk to, when, how often and from where. That’s <b>metadata</b>, and it says a lot. “We kill people based on metadata,” a former head of the NSA and CIA, Michael Hayden, said in a 2014 debate.",
+              "Apps differ here. Signal’s “sealed sender” (2018) hides who sent a message even from its own server, and when ordered to hand over data, Signal says it can only give the date an account was created and when it last connected."
+            ],
+            "changes": [
+              "~ the server still sees who and when"
+            ],
+            "metrics": {
+              "serverReads": "metadata"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "The ends",
+            "chapter": "problem",
+            "title": "The ends are the weak point",
+            "body": [
+              "End-to-end protects the journey, not the phones. Spyware on a phone reads messages after they are opened. In 2020 police in France and the Netherlands got into EncroChat, a network of encrypted phones, by planting software on the devices. In 2021 the FBI revealed it had run ANOM, an “encrypted” phone sold to criminals, all along: more than 12,000 of them.",
+              "Backups are another end. A chat backed up to the cloud without its own encryption sits on a server that can read it again. Apple withdrew its end-to-end encrypted iCloud backups in the UK in February 2025 after a secret government order, and they were still unavailable there at the end of 2026."
+            ],
+            "changes": [
+              "+ spyware on Bob’s phone"
+            ],
+            "metrics": {
+              "serverReads": "no, but the phone can"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "People",
+            "chapter": "insight",
+            "title": "It can’t stop you inviting the wrong person",
+            "body": [
+              "In March 2025 a group of senior US officials planned military strikes in a Signal group. Someone had added the editor-in-chief of The Atlantic, Jeffrey Goldberg, by mistake, and he read along. The encryption worked perfectly: it delivered every message to every member, including him.",
+              "End-to-end encryption guarantees that only the people in the chat can read it. Choosing those people is still up to you."
+            ],
+            "changes": [
+              "+ an unexpected member"
+            ],
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Recap",
+            "chapter": "recap",
+            "title": "Recap: end-to-end encryption",
+            "body": [
+              "With HTTPS alone the server can read your messages. End-to-end encryption keeps the keys on the phones, safety numbers and key transparency show whose key you have, the double ratchet limits a stolen key, and MLS does the same for big groups.",
+              "It doesn’t hide metadata, and it can’t protect a hacked phone, a readable backup or a wrong member. The scorecard: brute force and quantum hold, bugs and people bend, and AI plays no part in the maths."
+            ],
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          }
+        ]
+      },
+      "omittedExpressions": 67
+    }
+  ]
+}

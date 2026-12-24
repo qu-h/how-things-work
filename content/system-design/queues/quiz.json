@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "queues",
+  "questions": [
+    {
+      "id": "spike",
+      "type": "single-choice",
+      "objectiveIds": [
+        "load"
+      ],
+      "prompt": {
+        "vi": "Khi lượt tải tăng gấp mười, chỉ số nào đạt 1.200?",
+        "en": "When uploads rise tenfold, which reading reaches 1,200?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Số máy xử lý",
+            "en": "Worker count"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Số việc chờ",
+            "en": "Waiting jobs"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Thời gian phản hồi tính bằng ms",
+            "en": "Response time in ms"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Hai máy chưa xử lý kịp nên 1.200 việc chờ dù phản hồi chỉ mất 85 ms.",
+        "en": "Two workers fall behind, leaving 1,200 jobs waiting despite an 85 ms reply."
+      }
+    },
+    {
+      "id": "timeout",
+      "type": "single-choice",
+      "objectiveIds": [
+        "delivery"
+      ],
+      "prompt": {
+        "vi": "Kết quả đã lưu nhưng máy dừng trước khi xác nhận. Sau 60 giây điều gì có thể xảy ra?",
+        "en": "Output is saved but the worker crashes before acknowledging. What can happen after 60 seconds?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Giao lại cùng việc",
+            "en": "Redeliver the same job"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Xóa video gốc",
+            "en": "Delete the source video"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Tự tăng số máy",
+            "en": "Automatically add workers"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Hàng đợi chưa nhận xác nhận nên có thể giao lại. Kiểm tra mã việc trước khi ghi thêm.",
+        "en": "The queue lacks confirmation and can redeliver. Check the job ID before writing again."
+      }
+    },
+    {
+      "id": "key",
+      "type": "single-choice",
+      "objectiveIds": [
+        "order"
+      ],
+      "prompt": {
+        "vi": "Cần giữ thứ tự cho mỗi tài khoản. Chọn khóa nào khi mỗi phân vùng được xử lý tuần tự?",
+        "en": "Which key keeps each account in order with sequential partition processing?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Mã riêng từng sự kiện",
+            "en": "Unique event ID"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Số ngẫu nhiên",
+            "en": "Random number"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Mã tài khoản",
+            "en": "Account ID"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Khóa ổn định đưa các sự kiện của cùng tài khoản vào một phân vùng.",
+        "en": "A stable key sends events for the same account to one partition."
+      }
+    },
+    {
+      "id": "failed",
+      "type": "single-choice",
+      "objectiveIds": [
+        "delivery"
+      ],
+      "prompt": {
+        "vi": "Theo chính sách minh họa, tệp hỏng thất bại lần thứ ba thì thông điệp đi đâu?",
+        "en": "Under the example policy, where does a message go after the third failed attempt?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Trở về đầu hàng mãi mãi",
+            "en": "Back to the front forever"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Vào hàng lỗi",
+            "en": "To the dead-letter queue"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Vào danh sách đã hoàn tất",
+            "en": "To the completed list"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Hàng lỗi giữ thông điệp để điều tra mà không tiếp tục chiếm máy xử lý.",
+        "en": "The dead-letter queue retains it for investigation without tying up workers."
+      }
+    }
+  ]
+}

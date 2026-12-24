@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "arduino-motor",
+  "questions": [
+    {
+      "id": "wire",
+      "type": "single-choice",
+      "objectiveIds": [
+        "predict"
+      ],
+      "prompt": {
+        "vi": "Giới hạn 255, bước 25. Mức cuối là bao nhiêu?",
+        "en": "With limit 255 and increment 25, what is the last level?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "250",
+            "en": "250"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "255",
+            "en": "255"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "275",
+            "en": "275"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "250 là bội lớn nhất của 25 không vượt 255.",
+        "en": "250 is the largest multiple of 25 at or below 255."
+      }
+    },
+    {
+      "id": "observe",
+      "type": "single-choice",
+      "objectiveIds": [
+        "predict"
+      ],
+      "prompt": {
+        "vi": "Giới hạn 50, bước 25. Pha tăng kéo dài bao lâu?",
+        "en": "How long is the ramp for limit 50 and increment 25?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "80 ms",
+            "en": "80 ms"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "120 ms",
+            "en": "120 ms"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "150 ms",
+            "en": "150 ms"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Ba mức 0, 25 và 50 đều có khoảng chờ 40 ms.",
+        "en": "Levels 0, 25 and 50 each have a 40 ms wait."
+      }
+    },
+    {
+      "id": "compare",
+      "type": "single-choice",
+      "objectiveIds": [
+        "predict"
+      ],
+      "prompt": {
+        "vi": "Mức 255 ứng với hệ số làm việc nào?",
+        "en": "What duty cycle corresponds to 255?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "0%",
+            "en": "0%"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "50%",
+            "en": "50%"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "100%",
+            "en": "100%"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "255 chia 255 bằng 1, tức bật liên tục.",
+        "en": "255 divided by 255 is one, meaning continuously on."
+      }
+    }
+  ]
+}

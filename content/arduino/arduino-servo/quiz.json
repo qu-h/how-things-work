@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "arduino-servo",
+  "questions": [
+    {
+      "id": "signal",
+      "type": "single-choice",
+      "objectiveIds": [
+        "signal"
+      ],
+      "prompt": {
+        "vi": "Chân nào gửi xung đến servo?",
+        "en": "Which pin sends servo pulses?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "D2",
+            "en": "D2"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "D9",
+            "en": "D9"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "GND",
+            "en": "GND"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Lệnh arm.attach(9) chọn D9 làm chân tín hiệu.",
+        "en": "arm.attach(9) selects D9 for the signal."
+      }
+    },
+    {
+      "id": "sweep",
+      "type": "single-choice",
+      "objectiveIds": [
+        "sweep"
+      ],
+      "prompt": {
+        "vi": "Quét từ 0° đến 5°, chờ 10 ms. Góc tại 60 ms là bao nhiêu?",
+        "en": "Sweep from 0° to 5° with a 10 ms delay. What angle is commanded at 60 ms?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "4°",
+            "en": "4°"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "0°",
+            "en": "0°"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "5°",
+            "en": "5°"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Lượt đi ghi 5° lúc 50 ms và lượt về ghi lại 5° lúc 60 ms.",
+        "en": "The outward loop writes 5° at 50 ms and the return loop repeats it at 60 ms."
+      }
+    },
+    {
+      "id": "delay",
+      "type": "single-choice",
+      "objectiveIds": [
+        "delay"
+      ],
+      "prompt": {
+        "vi": "Từ 30° đến 90°, chờ 10 ms. Chu kỳ bằng bao nhiêu?",
+        "en": "From 30° to 90° with a 10 ms delay, what is the period?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "1220 ms",
+            "en": "1220 ms"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "1200 ms",
+            "en": "1200 ms"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "610 ms",
+            "en": "610 ms"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Mỗi lượt có 61 lệnh ghi nên hai lượt mất 1220 ms.",
+        "en": "Each pass has 61 writes, so two passes take 1220 ms."
+      }
+    }
+  ]
+}

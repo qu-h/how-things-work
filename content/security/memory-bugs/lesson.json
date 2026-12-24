@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "memory-bugs",
+  "slug": "memory-bugs",
+  "courseId": "security",
+  "moduleId": "breaking-software",
+  "order": 3,
+  "title": {
+    "vi": "Lỗi bộ nhớ và Heartbleed",
+    "en": "Memory Bugs & Heartbleed"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 13,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "memory-bugs",
+  "parameters": [],
+  "steps": [
+    "layout",
+    "overflow",
+    "morris",
+    "control",
+    "heartbeat",
+    "overread",
+    "heartbleed",
+    "patch",
+    "evidence",
+    "mitigate",
+    "safe",
+    "roadmap",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "mechanism",
+      "text": {
+        "vi": "Phân biệt ghi tràn vùng đệm và đọc vượt giới hạn.",
+        "en": "Distinguish a buffer overwrite from an out-of-bounds read."
+      }
+    },
+    {
+      "id": "defence",
+      "text": {
+        "vi": "Giải thích tác dụng của kiểm tra độ dài và cách xử lý sau rò rỉ.",
+        "en": "Explain length checks and the response to a disclosure."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — Memory Bugs & Heartbleed",
+      "url": "https://well-kept-secrets.vercel.app/#/memory-bugs/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "NIST NVD — CVE-2014-0160",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2014-0160",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Chromium — Memory safety",
+      "url": "https://www.chromium.org/Home/chromium-security/memory-safety/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

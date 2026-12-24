@@ -1,0 +1,412 @@
+{
+  "lessonId": "wifi-cracking",
+  "courseId": "security",
+  "moduleId": "wifi",
+  "order": 4,
+  "kind": "lesson",
+  "action": "new",
+  "family": "scene",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "well-kept-secrets.vercel.app",
+      "sourceId": "wifi-cracking",
+      "url": "https://well-kept-secrets.vercel.app/#/wifi-cracking/1"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "wifi-cracking",
+        "title": "Cracking Wi-Fi Passwords",
+        "summary": "Offline guessing on GPUs, the WPS PIN, and how WPA3 ends it.",
+        "minutes": 12,
+        "level": "intermediate",
+        "metrics": [
+          "guessWhere",
+          "guessRate",
+          "crackTime"
+        ],
+        "legend": [
+          "key",
+          [
+            "ping",
+            "guesses"
+          ]
+        ],
+        "goals": [
+          {
+            "text": "What Eve needs to record, and from where",
+            "step": 0
+          },
+          {
+            "text": "Why offline guessing has no speed limit",
+            "step": 2
+          },
+          {
+            "text": "How long each kind of password lasts",
+            "step": 3
+          },
+          {
+            "text": "The WPS PIN shortcut",
+            "step": 6
+          },
+          {
+            "text": "Long passphrases and WPA3",
+            "step": 7
+          }
+        ],
+        "steps": [
+          {
+            "short": "Capture",
+            "chapter": "setup",
+            "title": "Eve records one handshake",
+            "body": [
+              "Eve parks outside Alice’s house and listens. Whenever a device joins the network, the 4-way handshake goes past, and the last lesson showed that one recording is enough to test password guesses.",
+              "She doesn’t have to wait. WPA2 didn’t protect the management frames that tell a device to disconnect, so a forged one makes Alice’s phone drop off and rejoin, repeating the handshake."
+            ],
+            "metrics": {
+              "guessWhere": "offline, at Eve’s",
+              "guessRate": "—",
+              "crackTime": "—"
+            },
+            "scene": {
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "down"
+                  ],
+                  "kind": "key",
+                  "caption": "handshake",
+                  "rate": 0.6
+                },
+                {
+                  "route": [
+                    "up"
+                  ],
+                  "kind": "key",
+                  "rate": 0.6
+                },
+                {
+                  "route": [
+                    "tap"
+                  ],
+                  "kind": "key",
+                  "rate": 0.7
+                }
+              ]
+            }
+          },
+          {
+            "short": "PMKID",
+            "chapter": "problem",
+            "title": "Not even a handshake",
+            "body": [
+              "In August 2018 Jens Steube, who leads the password-cracking tool hashcat, found a shortcut. Some routers, usually ones built for roaming between access points, put a <b>PMKID</b> in their very first message: a short seal computed from the master key and the two devices’ addresses.",
+              "That is enough to test guesses too. Eve only has to ask the router to start a handshake. No phone, no waiting, no forged frames."
+            ],
+            "changes": [
+              "~ the router’s first message is enough"
+            ],
+            "metrics": {},
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "ask"
+                  ],
+                  "kind": "key",
+                  "rate": 0.6,
+                  "bounce": true
+                }
+              ]
+            }
+          },
+          {
+            "short": "Offline",
+            "chapter": "problem",
+            "title": "Guessing at home, with no limit",
+            "body": [
+              "Eve takes the recording home to a gaming graphics card, an RTX 4090. Each guess costs 4,096 rounds of HMAC-SHA1, the stretching from the last lesson, but a GPU runs thousands of them side by side: about 2.5 million guesses a second.",
+              "Nothing sees her guessing. There is no lockout after three wrong tries and no log on Alice’s router. The only limit is how many guesses there are to try."
+            ],
+            "changes": [
+              "+ Eve’s GPU"
+            ],
+            "metrics": {
+              "guessWhere": "offline, at Eve’s",
+              "guessRate": "2.5 million / s"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                {
+                  "route": [
+                    "home"
+                  ],
+                  "kind": "ping",
+                  "rate": 2
+                }
+              ]
+            }
+          },
+          {
+            "short": "The maths",
+            "chapter": "technique",
+            "title": "How long each password lasts",
+            "body": [
+              "Divide the number of possible passwords by 2.5 million a second. Every 8-digit number: 40 seconds. Every password of 8 lowercase letters: 26⁸ ≈ 209 billion, about a day.",
+              "Ten random lowercase letters: about two years on one card, or a week on a hundred. Length multiplies the work; a few extra characters matter more than any rule about symbols."
+            ],
+            "metrics": {
+              "crackTime": "seconds to years"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "home"
+                  ],
+                  "kind": "ping",
+                  "rate": 2
+                }
+              ]
+            }
+          },
+          {
+            "short": "Street survey",
+            "chapter": "problem",
+            "title": "A street of networks",
+            "body": [
+              "In 2021 a researcher at the security company CyberArk, Ido Hoorvitch, walked the streets of his city collecting PMKIDs from 5,000 networks with about $50 of equipment. Back at his desk he cracked about 70% of them.",
+              "About 2,200 were simply local mobile phone numbers, 05 followed by 8 digits: 100 million options, 40 seconds each on Eve’s GPU. A list of leaked passwords cracked about 1,300 more."
+            ],
+            "changes": [
+              "+ the neighbours’ networks"
+            ],
+            "metrics": {
+              "crackTime": "40 s for a phone number"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "home"
+                  ],
+                  "kind": "ping",
+                  "rate": 2
+                }
+              ]
+            }
+          },
+          {
+            "short": "Human guesses",
+            "chapter": "problem",
+            "title": "Guessing like a person",
+            "body": [
+              "Eve doesn’t try passwords in alphabetical order. She starts with billions of real passwords from old breaches, then applies rules people follow: capitalise the first letter, add a year, swap a for @.",
+              "Researchers have also trained neural networks on leaked passwords to generate human-looking guesses, such as PassGAN in 2017. Its own authors found it about as good as hashcat’s rules, not better: both learn the same habits, and neither helps against a password nobody chose."
+            ],
+            "changes": [
+              "+ leaked lists and rules"
+            ],
+            "metrics": {},
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "home"
+                  ],
+                  "kind": "ping",
+                  "rate": 2
+                }
+              ]
+            }
+          },
+          {
+            "short": "WPS PIN",
+            "chapter": "problem",
+            "title": "The PIN that skipped the password",
+            "body": [
+              "Many routers also offered <b>WPS</b>, joining with an 8-digit PIN printed on a sticker. In December 2011 Stefan Viehböck showed its flaw: the last digit is a checksum, and the router confirms the first half of the PIN before checking the second.",
+              "So an attacker needs at most 10,000 tries for the first half and 1,000 for the second: 11,000 in all, done online in hours. The PIN unlocks the network’s real password, however long that is."
+            ],
+            "changes": [
+              "~ the WPS PIN, checked in halves"
+            ],
+            "metrics": {
+              "guessWhere": "the router, online",
+              "crackTime": "hours"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "online"
+                  ],
+                  "kind": "key",
+                  "caption": "PIN 4471…?",
+                  "rate": 1.2
+                }
+              ]
+            }
+          },
+          {
+            "short": "Long phrases",
+            "chapter": "solution",
+            "title": "Fix it in WPA2: length and randomness",
+            "body": [
+              "On WPA2 the defence is a password that isn’t on any list and has too many possibilities. Four words picked at random from a list of 7,776 give 7,776⁴ ≈ 3.7 quadrillion; at 2.5 million a second that is about 46 years on one GPU. Five words: hundreds of thousands of years.",
+              "And turn WPS off. A long password is wasted if an 8-digit PIN opens the same door."
+            ],
+            "changes": [
+              "~ a five-word random passphrase",
+              "~ WPS off"
+            ],
+            "metrics": {
+              "guessWhere": "offline, at Eve’s",
+              "crackTime": "360,000 years"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "home"
+                  ],
+                  "kind": "ping",
+                  "rate": 2
+                }
+              ]
+            }
+          },
+          {
+            "short": "WPA3",
+            "chapter": "solution",
+            "title": "Fix it properly: WPA3",
+            "body": [
+              "WPA3’s SAE handshake gives a recording nothing to test, so every guess needs a live exchange with the router, which can slow down repeated failures. Eve’s GPU has nothing to work on.",
+              "WPA3 also makes protected management frames mandatory, so a forged “disconnect” no longer knocks Alice off the network."
+            ],
+            "changes": [
+              "~ SAE: guesses only online",
+              "~ protected management frames"
+            ],
+            "metrics": {
+              "guessWhere": "the router, online",
+              "guessRate": "a few per second",
+              "crackTime": "not practical"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "online"
+                  ],
+                  "kind": "key",
+                  "caption": "one live guess",
+                  "rate": 0.4
+                }
+              ]
+            }
+          },
+          {
+            "short": "Dragonblood",
+            "chapter": "problem",
+            "title": "WPA3’s early bugs",
+            "body": [
+              "In April 2019 Mathy Vanhoef and Eyal Ronen published <b>Dragonblood</b>: early WPA3 code leaked timing and memory-access patterns that hinted at the password, and networks running WPA2 and WPA3 side by side let an attacker push a phone down to WPA2.",
+              "The standard and the software were updated. The lesson from KRACK repeats: the design can be sound and the first implementations still leak."
+            ],
+            "changes": [
+              "~ transition mode allows a downgrade"
+            ],
+            "metrics": {
+              "guessWhere": "offline, if downgraded"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "down"
+                  ],
+                  "kind": "key",
+                  "caption": "handshake",
+                  "rate": 0.6
+                },
+                {
+                  "route": [
+                    "up"
+                  ],
+                  "kind": "key",
+                  "rate": 0.6
+                },
+                {
+                  "route": [
+                    "tap"
+                  ],
+                  "kind": "key",
+                  "rate": 0.7
+                }
+              ]
+            }
+          },
+          {
+            "short": "Recap",
+            "chapter": "recap",
+            "title": "Recap",
+            "body": [
+              "One recorded WPA2 handshake, or one PMKID, lets Eve guess at home with no limit, at millions of guesses a second. Short and human passwords fall in seconds to days, and the WPS PIN skips the password entirely. Long random passphrases and WPS off hold on WPA2; WPA3 stops offline guessing altogether.",
+              "The scorecard: brute force and human habits break short WPA2 passwords, AI-shaped guessing bends human ones, bugs like the PIN and Dragonblood bend it, and a quantum computer adds nothing that a GPU doesn’t already do."
+            ],
+            "metrics": {
+              "guessWhere": "the router, online",
+              "crackTime": "not practical"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "up"
+                  ],
+                  "kind": "sealed",
+                  "rate": 0.6
+                },
+                {
+                  "route": [
+                    "down"
+                  ],
+                  "kind": "sealed",
+                  "rate": 0.6
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "omittedExpressions": 40
+    }
+  ]
+}

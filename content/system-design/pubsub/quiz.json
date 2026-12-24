@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "pubsub",
+  "questions": [
+    {
+      "id": "copies",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Năm đăng ký, mỗi đăng ký có hai tiến trình. Một sự kiện được giao thành công một lần cho mỗi nhóm. Có bao nhiêu lượt xử lý?",
+        "en": "Five subscriptions each have two workers. With one successful delivery per group, how many processing runs occur?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "2",
+            "en": "2"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "5",
+            "en": "5"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "10",
+            "en": "10"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Mỗi nhóm nhận một bản và chia việc cho hai tiến trình.",
+        "en": "Each group gets one copy and assigns it to one of its two workers."
+      }
+    },
+    {
+      "id": "mail",
+      "type": "single-choice",
+      "objectiveIds": [
+        "tradeoffs"
+      ],
+      "prompt": {
+        "vi": "Ở bước 6, dịch vụ thư ngừng chạy. Điều gì xảy ra với đơn mới?",
+        "en": "At step 6 email goes down. What happens to a new order?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Đơn vẫn được nhận, thư chờ xử lý.",
+            "en": "Checkout succeeds and email waits."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Mọi đăng ký đều dừng.",
+            "en": "All subscriptions stop."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Khách phải đặt lại đơn.",
+            "en": "The buyer must reorder."
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Đăng ký thư giữ bản riêng nên các nhóm khác vẫn tiến hành công việc.",
+        "en": "The email subscription retains its own copy while the others continue."
+      }
+    },
+    {
+      "id": "retry",
+      "type": "single-choice",
+      "objectiveIds": [
+        "recovery"
+      ],
+      "prompt": {
+        "vi": "Sau khi ghi điểm, dịch vụ bị ngắt trước khi xác nhận. Cách nào tránh cộng hai lần?",
+        "en": "After crediting points the worker crashes before acknowledging. What prevents a second credit?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Tăng thời hạn lưu",
+            "en": "Extend retention"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Thêm tiến trình",
+            "en": "Add workers"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Ghi mã sự kiện duy nhất cùng lần cộng điểm trong một giao dịch",
+            "en": "Commit a unique event ID and the credit atomically"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Khi nhận lại mã đã ghi, dịch vụ bỏ qua lần cộng trùng. Hộp đi chỉ bảo vệ phía phát.",
+        "en": "A recorded ID lets the worker skip the duplicate credit. An outbox protects the publishing side."
+      }
+    }
+  ]
+}

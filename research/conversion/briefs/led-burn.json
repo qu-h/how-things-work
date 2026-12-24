@@ -1,0 +1,124 @@
+{
+  "lessonId": "led-burn",
+  "courseId": "electronics",
+  "moduleId": "leds-diodes",
+  "order": 3,
+  "kind": "lesson",
+  "action": "new",
+  "family": "circuit",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "electronics-101-six.vercel.app",
+      "sourceId": "led-burn",
+      "url": "https://electronics-101-six.vercel.app/led-burn"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://electronics-101-six.vercel.app/led-burn",
+      "sourceUrl": "https://electronics-101-six.vercel.app/",
+      "routeRevalidated": true,
+      "sourceFile": "original/assets/index-D5regKeS.js",
+      "data": {
+        "id": "led-burn",
+        "title": "Too much current",
+        "cardTitle": "3. Too much<br />current",
+        "thumb": "link",
+        "heading": "Too much current",
+        "lede": "An LED doesn’t know when to stop: past its forward voltage, the current shoots up. The resistor is what holds it back. Take the resistor away and the LED gets several times its 20 mA, for about a second.",
+        "features": [
+          [
+            "resistor",
+            "Smaller resistor, more current"
+          ],
+          [
+            "bolt",
+            "About 20 mA is plenty for an LED"
+          ],
+          [
+            "led",
+            "Without a resistor, it burns out"
+          ]
+        ],
+        "params": [
+          {
+            "key": "ohms",
+            "part": "r1",
+            "label": "In place of the resistor",
+            "type": "choice",
+            "value": 220,
+            "options": [
+              {
+                "value": 220,
+                "label": "220 Ω",
+                "note": "About 4.5 mA: comfortable."
+              },
+              {
+                "value": 100,
+                "label": "100 Ω",
+                "note": "About 10 mA: bright."
+              },
+              {
+                "value": 47,
+                "label": "47 Ω",
+                "note": "About 21 mA: right at the limit."
+              },
+              {
+                "value": 0,
+                "label": "Wire link",
+                "note": "No resistor at all: around 100 mA. Goodbye, LED."
+              }
+            ]
+          }
+        ],
+        "chart": true,
+        "callouts": [
+          {
+            "anchor": "part:r1",
+            "icon": "resistor",
+            "wide": true,
+            "title": "Resistor",
+            "body": "Click it: try smaller<br />values, then none.",
+            "x": -160,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 150,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:led-red",
+            "icon": "led",
+            "title": "LED",
+            "body": "Happy with up to<br />about 20 mA.",
+            "x": 210,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 50,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:battery",
+            "icon": "battery",
+            "title": "Power Supply",
+            "body": "A steady 3 V.<br />Click it to switch on.",
+            "x": -505,
+            "y": -372,
+            "w": 250,
+            "side": "bottom",
+            "at": 90,
+            "leg": 40,
+            "ring": true
+          }
+        ]
+      },
+      "omittedExpressions": 4
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+## Learning objectives
+
+Convert TMP36 voltage to temperature. Compare on/off control with a gradual increase in fan drive.
+
+## Prerequisites
+
+Review running and pausing the Blink sketch. Use only 5 V USB power and disconnect it before rewiring.
+
+## Theory
+
+The TMP36 produces 0.5 V at 0 °C and adds 0.01 V per degree. Every 200 ms the Uno reads the analog-to-digital converter (ADC) at A0. The sketch estimates volts by multiplying the code by 5 and dividing by 1023. Subtract 0.5 V and multiply by 100 to get °C. Fan cooling reduces subsequent readings, creating negative feedback.
+
+## Step by step
+
+1. Find A0 receiving the TMP36 signal. D6 controls a TIP120 transistor through 1 kΩ. Never power a motor directly from D6.
+2. Reset and inspect the first sample. At 25 °C, 0.750 V yields code 153 and a reading near 24.78 °C.
+3. Run with the dryer on at 14 cm and a 30 °C threshold. Once the reading exceeds the threshold, on/off control sets D6 to 255. Repeat in ramp mode.
+
+## Experiment
+
+Turn off the dryer, reset and lower the threshold to 24 °C. Compare 255 with 24 in the two modes. Then move the running dryer to 5 cm and watch the fan drive reach its maximum.
+
+## Common misconceptions
+
+An active fan cannot guarantee the set temperature. The sensor still warms if heat input exceeds heat loss.
+
+## Glossary
+
+Pulse-width modulation (PWM) varies the fraction of time on. Ramp mode multiplies excess degrees by 32, truncates and clamps to 0–255.
+
+## Model limitations
+
+Ambient and sensor temperatures start at 25 °C. Each 50 ms tick uses a heating rate of 50/d °C/s with the dryer on at d cm. Cooling per second is the temperature above ambient times (0.15 + PWM/255). These illustrative assumptions omit fan inertia and component tolerances. Parameter edits replay from the start.

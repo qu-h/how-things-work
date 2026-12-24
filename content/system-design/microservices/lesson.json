@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "microservices",
+  "slug": "microservices",
+  "courseId": "system-design",
+  "moduleId": "architecture",
+  "order": 1,
+  "title": {
+    "vi": "Kiến trúc nguyên khối và vi dịch vụ",
+    "en": "Monolith vs Microservices"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 14,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "microservices",
+  "parameters": [],
+  "steps": [
+    "mono",
+    "teams",
+    "split",
+    "ownership",
+    "network",
+    "coupling",
+    "history",
+    "projection",
+    "contract",
+    "choice",
+    "migrate",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "mechanism",
+      "text": {
+        "vi": "Chọn ranh giới cho phép từng nhóm phát hành độc lập.",
+        "en": "Choose boundaries that let teams release independently."
+      }
+    },
+    {
+      "id": "tradeoffs",
+      "text": {
+        "vi": "So sánh số lượt gọi và độ mới của dữ liệu khi dùng bản đọc.",
+        "en": "Compare call count and freshness with a read copy."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — Monolith vs Microservices",
+      "url": "https://designed-to-scale.vercel.app/#/microservices/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Microsoft Azure Architecture Center — Microservices architecture style",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/microservices",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

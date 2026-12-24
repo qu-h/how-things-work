@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "arduino-light",
+  "slug": "arduino-light",
+  "courseId": "arduino",
+  "moduleId": "inputs",
+  "order": 1,
+  "title": {
+    "vi": "Đèn ngủ dùng quang trở",
+    "en": "A night light with a photoresistor"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 12,
+  "prerequisites": [
+    "arduino-blink"
+  ],
+  "renderer": "2d",
+  "simulationId": "arduino-light",
+  "parameters": [
+    {
+      "id": "dist",
+      "label": {
+        "vi": "Khoảng cách đèn bàn",
+        "en": "Lamp distance"
+      },
+      "default": 18,
+      "type": "slider",
+      "min": 5,
+      "max": 50,
+      "step": 1,
+      "unit": "cm"
+    },
+    {
+      "id": "lamp",
+      "label": {
+        "vi": "Bật đèn bàn",
+        "en": "Lamp on"
+      },
+      "default": true,
+      "type": "toggle"
+    },
+    {
+      "id": "threshold",
+      "label": {
+        "vi": "Ngưỡng tối",
+        "en": "Dark threshold"
+      },
+      "default": 400,
+      "type": "slider",
+      "min": 50,
+      "max": 1000,
+      "step": 10
+    }
+  ],
+  "steps": [
+    "wire",
+    "sample",
+    "compare"
+  ],
+  "learningObjectives": [
+    {
+      "id": "sample",
+      "text": {
+        "vi": "Giải thích vì sao A0 tăng khi đèn bàn đến gần.",
+        "en": "Explain why A0 rises as the lamp approaches."
+      }
+    },
+    {
+      "id": "compare",
+      "text": {
+        "vi": "Dự đoán trạng thái LED từ mã đo và ngưỡng tối.",
+        "en": "Predict the LED state from the reading and the dark threshold."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Learn Arduino — Sense light",
+      "url": "https://learn-arduino-red.vercel.app/#lesson-6",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Adafruit — Using a Photocell",
+      "url": "https://learn.adafruit.com/photocells/using-a-photocell",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

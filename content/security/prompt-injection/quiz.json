@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "prompt-injection",
+  "questions": [
+    {
+      "id": "origin",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Điều gì đổi giữa bước 2 và 4?",
+        "en": "What changes between steps 2 and 4?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Nguồn chỉ dẫn chuyển sang tài liệu",
+            "en": "Instructions now come from a document"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Alice cấp quyền gửi",
+            "en": "Alice grants delivery rights"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Kho riêng bị xóa",
+            "en": "Private files are deleted"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Chỉ dẫn gián tiếp có thể đến từ nội dung được đọc.",
+        "en": "Indirect instructions can arrive in the material being read."
+      }
+    },
+    {
+      "id": "block",
+      "type": "single-choice",
+      "objectiveIds": [
+        "defense"
+      ],
+      "prompt": {
+        "vi": "Sau bước 10 điều gì vẫn có thể xảy ra?",
+        "en": "What remains possible at step 10?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Gửi qua kênh đã khóa",
+            "en": "Sending via the blocked channel"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Tóm tắt thiên lệch",
+            "en": "A biased summary"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Tự động cấp thêm quyền",
+            "en": "Automatic permission grants"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Chặn kênh gửi vẫn để trợ lý tiếp xúc với tài liệu.",
+        "en": "The outbound block still leaves the reader exposed to the document."
+      }
+    },
+    {
+      "id": "roles",
+      "type": "single-choice",
+      "objectiveIds": [
+        "defense"
+      ],
+      "prompt": {
+        "vi": "Ở bước 11 ai xử lý tài liệu không tin cậy?",
+        "en": "Who handles untrusted documents at step 11?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Bộ lập kế hoạch",
+            "en": "Planner"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Người nhận bên ngoài",
+            "en": "External recipient"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Bộ đọc không có công cụ",
+            "en": "Reader without tools"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Tách vai trò hạn chế tác động của văn bản lên hành động.",
+        "en": "Separation limits the influence of text on actions."
+      }
+    }
+  ]
+}

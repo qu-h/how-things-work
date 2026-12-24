@@ -1,0 +1,537 @@
+{
+  "referenceId": "cheatsheet-shipping",
+  "courseId": "system-design",
+  "kind": "cheatsheet",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. \"see\" values are \"<source lesson id>/<step number>\".",
+  "sources": [
+    {
+      "site": "designed-to-scale.vercel.app",
+      "sourceId": "shipping",
+      "url": "https://designed-to-scale.vercel.app/"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "shipping",
+        "module": "shipping",
+        "title": "Shipping",
+        "summary": "Knowing a change is safe before your users find out, and getting it to production quickly, in small steps you can take back.",
+        "sections": [
+          {
+            "kind": "path",
+            "title": "From commit to production",
+            "note": "Every push takes the same road. A red step stops the line.",
+            "steps": [
+              {
+                "title": "Push",
+                "text": "A small change, merged into main.",
+                "see": "cicd/3"
+              },
+              {
+                "title": "Test",
+                "text": "Unit, integration and contract tests, on a clean machine.",
+                "see": "testing/8"
+              },
+              {
+                "title": "Package",
+                "text": "One immutable image per commit.",
+                "see": "cicd/4"
+              },
+              {
+                "title": "Stage",
+                "text": "Deployed automatically, then smoke tests.",
+                "see": "cicd/5"
+              },
+              {
+                "title": "Canary",
+                "text": "A slice of real traffic meets it first.",
+                "see": "cicd/7"
+              },
+              {
+                "title": "Release",
+                "text": "A flag decides who sees the feature.",
+                "see": "cicd/9"
+              }
+            ]
+          },
+          {
+            "title": "Testing",
+            "lesson": "testing",
+            "icon": "flask",
+            "tone": "blue",
+            "cards": [
+              {
+                "title": "The test pyramid",
+                "span": 2,
+                "blocks": [
+                  {
+                    "table": {
+                      "head": [
+                        "Layer",
+                        "How many",
+                        "A run takes",
+                        "It checks"
+                      ],
+                      "rows": [
+                        [
+                          "<b>End-to-end</b>",
+                          "20",
+                          "15 min",
+                          "Whole journeys, driven the way a user would"
+                        ],
+                        [
+                          "<b>Integration</b> and contract",
+                          "200",
+                          "4 min",
+                          "The real neighbours: a database, another team’s API"
+                        ],
+                        [
+                          "<b>Unit</b>",
+                          "2,000",
+                          "30 s",
+                          "One piece at a time, with doubles for the rest"
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "tip": "Push each check as low as it can go: fast and many at the bottom, few at the top."
+                  },
+                  {
+                    "warn": "An upside-down pyramid, mostly end-to-end tests, means an hour per run, random failures, and a team that stops trusting red builds."
+                  }
+                ],
+                "see": [
+                  "testing/8"
+                ]
+              },
+              {
+                "title": "Unit tests and doubles",
+                "blocks": [
+                  {
+                    "list": [
+                      "One function, known inputs, check the output. No database, no network, about 1 ms.",
+                      "<b>Test doubles</b> stand in for the rest: a fake database in memory, a stub that always answers “approved”, a mock that records calls.",
+                      "A double only knows what you told it. If the real provider renames a field, every unit test still passes."
+                    ]
+                  },
+                  {
+                    "tip": "Write the test for a bug before you fix it: watch it fail, fix the code, watch it pass."
+                  }
+                ],
+                "see": [
+                  "testing/3",
+                  "testing/4"
+                ]
+              },
+              {
+                "title": "Integration tests",
+                "blocks": [
+                  {
+                    "list": [
+                      "Run the service against a real database, started fresh in a container for the run.",
+                      "They catch what doubles can’t: SQL typos, broken migrations, mismatched types.",
+                      "Third parties stay stubbed. Call their sandbox in a separate, smaller suite."
+                    ]
+                  }
+                ],
+                "see": [
+                  "testing/5"
+                ]
+              },
+              {
+                "title": "Contract tests",
+                "blocks": [
+                  {
+                    "list": [
+                      "The consumer writes down what it expects: this request, a response with these fields.",
+                      "The provider’s own pipeline checks every change against it.",
+                      "A rename fails in their build, before it ships.",
+                      "Contracts replace most of the slow end-to-end tests between services."
+                    ]
+                  }
+                ],
+                "see": [
+                  "testing/6"
+                ]
+              },
+              {
+                "title": "The top, and beyond",
+                "blocks": [
+                  {
+                    "list": [
+                      "<b>End-to-end:</b> a dozen, for the journeys that make money. They tell you something broke, not what.",
+                      "<b>Flaky tests</b> train a team to ignore failures. Wait for a condition, not a fixed time; control the clock; give each test its own data.",
+                      "<b>Load tests</b> find where latency turns upward. <b>Failure tests</b> break things on purpose and check the timeouts, retries and failover."
+                    ]
+                  }
+                ],
+                "see": [
+                  "testing/7",
+                  "testing/9",
+                  "testing/10"
+                ]
+              }
+            ]
+          },
+          {
+            "title": "CI/CD & deployments",
+            "lesson": "cicd",
+            "icon": "rocket",
+            "tone": "green",
+            "cards": [
+              {
+                "title": "CI, and the two CDs",
+                "span": 2,
+                "blocks": [
+                  {
+                    "table": {
+                      "head": [
+                        "Practice",
+                        "What it means"
+                      ],
+                      "rows": [
+                        [
+                          "<b>Continuous integration</b>",
+                          "Small changes merged into main several times a day. Every push is built and tested on a clean machine, and a red pipeline means stop and fix it first"
+                        ],
+                        [
+                          "<b>Continuous delivery</b>",
+                          "Every green build goes to staging automatically. Production is one button press away"
+                        ],
+                        [
+                          "<b>Continuous deployment</b>",
+                          "There is no button: every green change goes out by itself"
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "p": "Keep the pipeline to about ten minutes. A slow one makes people batch their changes again."
+                  }
+                ],
+                "see": [
+                  "cicd/3",
+                  "cicd/5"
+                ]
+              },
+              {
+                "title": "Build once",
+                "blocks": [
+                  {
+                    "list": [
+                      "Package the build as an immutable <b>artifact</b>, usually a container image, tagged with its commit: <code>checkout:3f9c2a1</code>.",
+                      "That exact image is tested, staged and shipped. Only configuration differs between environments."
+                    ]
+                  },
+                  {
+                    "warn": "Never rebuild for production. A rebuild can pull different dependencies and give you a program nobody tested."
+                  }
+                ],
+                "see": [
+                  "cicd/4"
+                ]
+              },
+              {
+                "title": "Three ways to roll out",
+                "span": 2,
+                "blocks": [
+                  {
+                    "table": {
+                      "head": [
+                        "Strategy",
+                        "How",
+                        "To undo",
+                        "The price"
+                      ],
+                      "rows": [
+                        [
+                          "<b>Rolling</b>",
+                          "Replace servers a few at a time",
+                          "Roll the old version out again",
+                          "Cheap, and slow to undo"
+                        ],
+                        [
+                          "<b>Blue-green</b>",
+                          "Start the new version beside the old, then switch all traffic at once",
+                          "Switch back: seconds",
+                          "Double capacity during the release"
+                        ],
+                        [
+                          "<b>Canary</b>",
+                          "5% of real traffic first. Compare errors and latency, then 25%, 50%, everyone",
+                          "Automatic, and few users ever saw it",
+                          "Needs metrics you can trust"
+                        ]
+                      ]
+                    }
+                  }
+                ],
+                "see": [
+                  "cicd/6",
+                  "cicd/7"
+                ]
+              },
+              {
+                "title": "Expand, then contract",
+                "blocks": [
+                  {
+                    "steps": [
+                      "Add <code>full_name</code>, and write both columns.",
+                      "Backfill the old rows.",
+                      "Read from <code>full_name</code>.",
+                      "Drop <code>name</code>, once nothing uses it."
+                    ]
+                  },
+                  {
+                    "p": "During any deploy, old and new code run side by side against the same database. Never rename in one step."
+                  }
+                ],
+                "see": [
+                  "cicd/8"
+                ]
+              },
+              {
+                "title": "Feature flags",
+                "blocks": [
+                  {
+                    "list": [
+                      "<b>Deploying</b> moves code to servers. <b>Releasing</b> shows it to users. A flag separates the two.",
+                      "First the team, then 1% of users, then everyone.",
+                      "Turning it off is a setting, not a deploy: seconds.",
+                      "Flags are debt: remove each one when its feature is fully out."
+                    ]
+                  }
+                ],
+                "see": [
+                  "cicd/9"
+                ]
+              },
+              {
+                "title": "Measure the delivery",
+                "blocks": [
+                  {
+                    "table": {
+                      "head": [
+                        "DORA metric",
+                        "Before",
+                        "After"
+                      ],
+                      "rows": [
+                        [
+                          "Deploys",
+                          "1 a week",
+                          "20 a day"
+                        ],
+                        [
+                          "Commit to production",
+                          "2 weeks",
+                          "2 hours"
+                        ],
+                        [
+                          "Deploys that fail",
+                          "30%",
+                          "3%"
+                        ],
+                        [
+                          "Time to restore",
+                          "4 hours",
+                          "1 minute"
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "p": "Speed and safety are not a trade-off here: small, frequent, reversible changes improve both."
+                  }
+                ],
+                "see": [
+                  "cicd/10"
+                ]
+              },
+              {
+                "title": "Why big releases hurt",
+                "blocks": [
+                  {
+                    "list": [
+                      "A week of everyone’s changes goes out at once. When it breaks, nobody knows which change did it.",
+                      "“It works on my machine”: a build that depends on someone’s laptop.",
+                      "No record of what was running before, so even going back is guesswork."
+                    ]
+                  }
+                ],
+                "see": [
+                  "cicd/1",
+                  "cicd/2"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "numbers",
+            "title": "Numbers to remember",
+            "items": [
+              {
+                "n": "2,000 · 200 · 20",
+                "text": "unit · integration · end-to-end tests"
+              },
+              {
+                "n": "≈ 1 ms",
+                "text": "one unit test"
+              },
+              {
+                "n": "≈ 10 min",
+                "text": "for the whole pipeline, not an hour"
+              },
+              {
+                "n": "1 image",
+                "text": "per commit, promoted unchanged"
+              },
+              {
+                "n": "5%",
+                "text": "of traffic for a canary, then 25%, 50%"
+              },
+              {
+                "n": "2×",
+                "text": "capacity during a blue-green release"
+              },
+              {
+                "n": "4 steps",
+                "text": "to rename a column safely"
+              },
+              {
+                "n": "4 metrics",
+                "text": "frequency, lead time, failures, restore"
+              }
+            ]
+          },
+          {
+            "kind": "lookup",
+            "title": "If you see this",
+            "table": {
+              "head": [
+                "You see",
+                "Likely cause",
+                "Reach for"
+              ],
+              "rows": [
+                [
+                  "Users find the bug before you do",
+                  "Checks done by hand, now and then",
+                  "Automated tests on every change",
+                  {
+                    "see": [
+                      "testing/2"
+                    ]
+                  }
+                ],
+                [
+                  "Every test passes, and production breaks on a renamed field",
+                  "Doubles that drifted from the real thing",
+                  "Integration and contract tests",
+                  {
+                    "see": [
+                      "testing/4"
+                    ]
+                  }
+                ],
+                [
+                  "Another team’s deploy breaks your service",
+                  "Nothing records what you rely on",
+                  "Contract tests in the provider’s build",
+                  {
+                    "see": [
+                      "testing/6"
+                    ]
+                  }
+                ],
+                [
+                  "The suite takes an hour",
+                  "An upside-down pyramid",
+                  "Push checks down into unit tests",
+                  {
+                    "see": [
+                      "testing/8"
+                    ]
+                  }
+                ],
+                [
+                  "People press “re-run” until the build is green",
+                  "Flaky tests",
+                  "Fix the cause, or delete the test",
+                  {
+                    "see": [
+                      "testing/9"
+                    ]
+                  }
+                ],
+                [
+                  "A release breaks, and nobody knows which change did it",
+                  "Big, rare releases",
+                  "Small changes, shipped daily",
+                  {
+                    "see": [
+                      "cicd/1"
+                    ]
+                  }
+                ],
+                [
+                  "“It works on my machine”",
+                  "Builds made on laptops",
+                  "A pipeline on a clean machine",
+                  {
+                    "see": [
+                      "cicd/2"
+                    ]
+                  }
+                ],
+                [
+                  "Staging passed, production behaves differently",
+                  "A separate build for production",
+                  "Build once, promote the same artifact",
+                  {
+                    "see": [
+                      "cicd/4"
+                    ]
+                  }
+                ],
+                [
+                  "A bad release reaches every user before anyone notices",
+                  "Everything switched at once, with nothing to compare",
+                  "A canary with automatic rollback",
+                  {
+                    "see": [
+                      "cicd/7"
+                    ]
+                  }
+                ],
+                [
+                  "Going back takes an hour",
+                  "The old version is no longer running",
+                  "Blue-green; feature flags",
+                  {
+                    "see": [
+                      "cicd/6",
+                      "cicd/9"
+                    ]
+                  }
+                ],
+                [
+                  "Errors during every rollout that touches the schema",
+                  "Old code meets a renamed column",
+                  "Expand, then contract",
+                  {
+                    "see": [
+                      "cicd/8"
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

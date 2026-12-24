@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "request-lifecycle",
+  "questions": [
+    {
+      "id": "resolve",
+      "type": "single-choice",
+      "objectiveIds": [
+        "estimate"
+      ],
+      "prompt": {
+        "vi": "Hai vòng 30 ms tốn bao lâu?",
+        "en": "How long do two 30 ms trips take?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "60 ms",
+            "en": "60 ms"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "30 ms",
+            "en": "30 ms"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "90 ms",
+            "en": "90 ms"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Hai lần 30 ms bằng 60 ms.",
+        "en": "Twice 30 ms is 60 ms."
+      }
+    },
+    {
+      "id": "connect",
+      "type": "single-choice",
+      "objectiveIds": [
+        "estimate"
+      ],
+      "prompt": {
+        "vi": "Truy vấn tăng từ 15 lên 400 ms. Tổng mới là bao nhiêu nếu ban đầu là 155 ms?",
+        "en": "A query grows from 15 to 400 ms. What replaces the 155 ms total?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "400 ms",
+            "en": "400 ms"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "540 ms",
+            "en": "540 ms"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "555 ms",
+            "en": "555 ms"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Thay 15 bằng 400 nên tổng tăng 385 ms.",
+        "en": "Replacing 15 with 400 adds 385 ms."
+      }
+    },
+    {
+      "id": "get",
+      "type": "single-choice",
+      "objectiveIds": [
+        "estimate"
+      ],
+      "prompt": {
+        "vi": "Ba vòng 200 ms chiếm bao lâu?",
+        "en": "How much time do three 200 ms trips consume?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "705 ms",
+            "en": "705 ms"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "400 ms",
+            "en": "400 ms"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "600 ms",
+            "en": "600 ms"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Hai vòng bắt tay và một vòng yêu cầu tốn 600 ms.",
+        "en": "Two handshakes and one request take 600 ms."
+      }
+    }
+  ]
+}

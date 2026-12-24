@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "power-grid",
+  "slug": "power-grid",
+  "courseId": "security",
+  "moduleId": "infrastructure",
+  "order": 4,
+  "title": {
+    "vi": "Khi lưới điện mất quyền điều khiển",
+    "en": "Turning Off the Lights"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 13,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "power-grid",
+  "parameters": [],
+  "steps": [
+    "supply",
+    "trust",
+    "presence",
+    "outage",
+    "remote",
+    "fallback",
+    "kyiv",
+    "detected",
+    "latent",
+    "boundary",
+    "lifetime",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "impact",
+      "text": {
+        "vi": "Giải thích vì sao mất quyền điều khiển có thể gây mất điện.",
+        "en": "Explain how loss of control can interrupt electricity supply."
+      }
+    },
+    {
+      "id": "defense",
+      "text": {
+        "vi": "Phân biệt vai trò của phân vùng mạng và phương án tại chỗ.",
+        "en": "Distinguish network segmentation from local fallback."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — Turning Off the Lights",
+      "url": "https://well-kept-secrets.vercel.app/#/power-grid/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "NIST SP 800-82 Rev. 3 — Guide to Operational Technology (OT) Security",
+      "url": "https://csrc.nist.gov/pubs/sp/800/82/r3/final",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

@@ -1,0 +1,40 @@
+## Learning objectives
+
+Compute HTML load time and distinguish a slow query from a distant server.
+
+## Prerequisites
+
+One second contains 1,000 milliseconds (ms).
+
+## Theory
+
+The browser resolves a name, opens a secure connection and requests a document. For sequential phases, add the four component times. The request already includes the database query.
+
+## Step by step
+
+1. Locate the starting point before any time is recorded.
+2. Identify which machine answers before the web server.
+3. Add two round trips to the DNS time.
+4. Split 40 ms into network and processing time.
+5. Check why 40 ms becomes 55 ms.
+6. Record the total as your baseline.
+7. Compare download times with and without images.
+8. Find the phase that grew by 385 ms from the HTML baseline.
+9. Find two phases affected by distance.
+10. Subtract 25 ms to recover the remaining cost.
+
+## Experiment
+
+From the HTML step, predict the effect of skipping handshakes. Subtract 60 ms to get 95 ms if DNS still runs. Jump to the distant visitor and recompute the saving.
+
+## Common misconceptions
+
+Finishing HTML does not guarantee all images are visible. Compare 155 ms with 275 ms including linked files.
+
+## Glossary
+
+DNS maps names to addresses. RTT means round-trip time. TTL limits how long a DNS answer can be reused.
+
+## Model limitations
+
+These examples assume a fresh connection. Protocol versions, caching and overlap can change timings. Rendering work is excluded.

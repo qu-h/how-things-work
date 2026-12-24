@@ -1,0 +1,47 @@
+## Mục tiêu học tập
+
+- Theo dõi một bản dựng từ lúc tích hợp đến khi triển khai.
+- Chọn cách chia lưu lượng và thay đổi dữ liệu để còn có thể quay lui.
+- Đọc các chỉ số về tốc độ và độ ổn định khi phát hành.
+
+## Kiến thức cần có
+
+Biết cách lưu một thay đổi mã và hiểu máy chủ nhận yêu cầu từ người dùng.
+
+## Lý thuyết
+
+Một quy trình tự động gồm các bước dựng, kiểm tra và chuyển bản dựng. Bản dựng bất biến giúp truy ra chính xác mã đã cài. Môi trường chạy thử giúp phát hiện lỗi trước khi phục vụ khách thật.
+
+Khi hai phiên bản chạy đồng thời, cả hai cần đọc được dữ liệu chung. Chuyển hướng yêu cầu chỉ an toàn nếu phiên bản cũ vẫn hiểu những gì phiên bản mới đã ghi.
+
+## Từng bước thực hành
+
+1. Theo đường từ máy cá nhân đến v41 và tìm bước kiểm tra còn thiếu.
+2. Đổi 240 phút ra giờ và giải thích vì sao khó quay lui.
+3. So sánh tỷ lệ triển khai gây lỗi với bước đầu trong khi tần suất vẫn giữ nguyên.
+4. Tìm nơi lưu bản tốt và đối chiếu thời gian khôi phục với bước 2.
+5. Xác định ai đang dùng v41 trong lúc bản mới chạy thử.
+6. Tìm cụm dự phòng sau khi toàn bộ yêu cầu sang v42.
+7. Với 1 000 yêu cầu chia đúng tỷ lệ, tính số yêu cầu đến mỗi cụm.
+8. Dự đoán nhánh nào hỏng nếu xóa name khi v41 còn nhận yêu cầu.
+9. Tắt cờ trong giả định và cho biết phiên bản mã còn chạy.
+10. So sánh 30% và 3% theo điểm phần trăm.
+11. Theo nhánh quay lui về v41 và nêu điều kiện để nhánh đó hoạt động.
+
+## Thí nghiệm
+
+So sánh bước 6 và 7 với 1 000 yêu cầu. Sau khi chuyển toàn bộ, v42 nhận 1 000. Với tỷ lệ thử đúng 5%, v42 nhận 50. Sang bước 8 và giả sử xóa cột cũ. Chính 950 yêu cầu đến v41 có thể gặp lỗi nếu đều đọc cột đó.
+
+## Ngộ nhận thường gặp
+
+5% lưu lượng thử không có nghĩa 5% lần triển khai gây lỗi. Một tỷ lệ đếm yêu cầu, tỷ lệ kia đếm lần triển khai.
+
+## Thuật ngữ
+
+- Bản dựng là gói phần mềm tạo từ mã nguồn.
+- Quay lui là đưa dịch vụ về phiên bản hoạt động trước đó.
+- Cờ tính năng là cấu hình quyết định ai thấy hành vi mới.
+
+## Giới hạn mô hình
+
+Bốn chỉ số theo cách mô tả DORA trong kịch bản là số minh họa, không phải chuẩn hiệu suất. Mũi tên biểu diễn tuyến, không đo tỷ lệ. Mô hình không chạy máy chủ hay sửa dữ liệu.

@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "quantum-headlines",
+  "slug": "quantum-headlines",
+  "courseId": "security",
+  "moduleId": "quantum",
+  "order": 7,
+  "title": {
+    "vi": "Đọc tin về máy tính lượng tử",
+    "en": "Reading quantum headlines"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 11,
+  "prerequisites": [
+    "public-key"
+  ],
+  "renderer": "graph",
+  "simulationId": "quantum-headlines",
+  "parameters": [],
+  "steps": [
+    "claim",
+    "forecast",
+    "device",
+    "units",
+    "scope",
+    "selection",
+    "credit",
+    "rumor",
+    "check",
+    "repeat",
+    "plan",
+    "report"
+  ],
+  "learningObjectives": [
+    {
+      "id": "compare",
+      "text": {
+        "vi": "Phân biệt dự báo với phép đo.",
+        "en": "Distinguish a projection from a measurement."
+      }
+    },
+    {
+      "id": "respond",
+      "text": {
+        "vi": "Chọn hành động phù hợp với bằng chứng.",
+        "en": "Choose a response supported by evidence."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — Headlines vs Reality",
+      "url": "https://well-kept-secrets.vercel.app/#/quantum-headlines/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "NIST — What Is Post-Quantum Cryptography?",
+      "url": "https://www.nist.gov/cybersecurity-and-privacy/what-post-quantum-cryptography",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

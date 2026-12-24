@@ -1,0 +1,215 @@
+{
+  "lessonId": "arduino-stepper",
+  "courseId": "arduino",
+  "moduleId": "sound-motion",
+  "order": 5,
+  "kind": "lesson",
+  "action": "new",
+  "family": "arduino",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "learn-arduino-red.vercel.app",
+      "sourceId": "stepper",
+      "url": "https://learn-arduino-red.vercel.app/#lesson-13"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://learn-arduino-red.vercel.app/#lesson-13",
+      "sourceUrl": "https://learn-arduino-red.vercel.app/",
+      "routeRevalidated": false,
+      "sourceFile": "original/assets/main-3CRPKzgL.js",
+      "data": {
+        "id": "stepper",
+        "title": "Spin the wheel",
+        "cardTitle": "13. Spin the wheel",
+        "thumb": "wheel",
+        "heading": "Spin the wheel",
+        "lede": "A stepper motor turns in exact steps — 2048 make one full turn of this one. Count the steps and you know exactly where it stops: press the button and the prize wheel lands dead centre on a segment, every time.",
+        "features": [
+          [
+            "stepper",
+            "<code>wheel.move(n)</code> turns exactly n steps"
+          ],
+          [
+            "coils",
+            "Four coils switched in turn: watch LEDs A–D"
+          ],
+          [
+            "button",
+            "Press the button to spin"
+          ]
+        ],
+        "pinout": [
+          [
+            "D8–D11",
+            "IN1–IN4",
+            "One pin per coil, through the ULN2003.",
+            "#f0a53a"
+          ],
+          [
+            "5V · GND",
+            "Driver + and −",
+            "The coils need more current than a pin can give.",
+            "#d64a3a"
+          ],
+          [
+            "D2",
+            "Button",
+            "HIGH while pressed (10 kΩ pull-down).",
+            "#3d6fc4"
+          ]
+        ],
+        "example": [
+          "The AccelStepper library drives the four coils; the 28BYJ-48 wants its pins as IN1, IN3, IN2, IN4.",
+          "2048 steps ÷ 8 segments is exactly 256 steps a segment, so the wheel never drifts off centre.",
+          "The sketch picks a <code>random()</code> prize, counts the steps to it and adds whole turns for the drama.",
+          "From a standstill this little motor manages about 15 RPM. <code>setAcceleration()</code> ramps the speed up and back down, so it can spin faster without skipping a step."
+        ],
+        "specs": [
+          [
+            "Motor",
+            "28BYJ-48, 5 V"
+          ],
+          [
+            "Steps per turn",
+            "2048 (64 : 1 gearbox)"
+          ],
+          [
+            "Driver",
+            "ULN2003 Darlington array"
+          ],
+          [
+            "Speed",
+            "≈ 15 RPM from a standstill, more with a ramp"
+          ],
+          [
+            "Segments",
+            "8 × 256 steps"
+          ]
+        ],
+        "params": [
+          {
+            "key": "speed",
+            "part": "stepper",
+            "label": "Top speed",
+            "type": "range",
+            "min": 6,
+            "max": 28,
+            "step": 1,
+            "value": 24,
+            "unit": "RPM"
+          },
+          {
+            "key": "accel",
+            "part": "stepper",
+            "label": "Acceleration",
+            "type": "range",
+            "min": 200,
+            "max": 3000,
+            "step": 100,
+            "value": 1200,
+            "unit": "steps/s²"
+          },
+          {
+            "key": "turns",
+            "part": "stepper",
+            "label": "Whole turns first",
+            "type": "range",
+            "min": 0,
+            "max": 3,
+            "step": 1,
+            "value": 1
+          },
+          {
+            "key": "dir",
+            "part": "stepper",
+            "label": "Direction",
+            "type": "choice",
+            "value": "cw",
+            "options": [
+              {
+                "value": "cw",
+                "label": "Clockwise",
+                "code": {
+                  "ahead": "(prize - at + SEGMENTS) % SEGMENTS",
+                  "sign": ""
+                }
+              },
+              {
+                "value": "ccw",
+                "label": "Anticlockwise",
+                "code": {
+                  "ahead": "(at - prize + SEGMENTS) % SEGMENTS",
+                  "sign": "-"
+                }
+              }
+            ]
+          }
+        ],
+        "code": "#include <AccelStepper.h>\n\nconst int STEPS = 2048;    // one turn of a 28BYJ-48\nconst int SEGMENTS = 8;    // 256 steps each\nconst int BUTTON = 2;\n// four wires, full steps: pins IN1, IN3, IN2, IN4\nAccelStepper wheel(AccelStepper::FULL4WIRE, 8, 10, 9, 11);\n\nconst char* PRIZES[] = {\"50\", \"100\", \"200\", \"AGAIN\",\n                        \"500\", \"x2\", \"1000\", \"JACKPOT\"};\nint at = 0;  // the segment under the pointer\n\nvoid setup() {\n  pinMode(BUTTON, INPUT);\n  wheel.setMaxSpeed({{speed}} * STEPS / 60.0);  // steps a second\n  wheel.setAcceleration({{accel}});\n  Serial.begin(9600);\n  randomSeed(analogRead(A0));\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON) == HIGH) {\n    int prize = random(SEGMENTS);\n    int ahead = {{dir.ahead}};\n    long steps = ({{turns}} * SEGMENTS + ahead) * (STEPS / SEGMENTS);\n    wheel.move({{dir.sign}}steps);\n    wheel.runToPosition();  // speed up, spin, slow down onto it\n    at = prize;\n    Serial.print(\"Landed on \");\n    Serial.println(PRIZES[at]);\n  }\n}",
+        "callouts": [
+          {
+            "anchor": "part:stepper",
+            "icon": "stepper",
+            "wide": true,
+            "title": "Stepper motor",
+            "body": "Exact steps: 2048 make a turn.",
+            "x": 290,
+            "y": -350,
+            "w": 238,
+            "side": "bottom",
+            "at": 40,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:driver",
+            "icon": "coils",
+            "wide": true,
+            "title": "ULN2003 driver",
+            "body": "LEDs A–D light with the coils.",
+            "x": 270,
+            "y": 160,
+            "w": 238,
+            "side": "left",
+            "at": 46,
+            "leg": 40,
+            "ring": true
+          },
+          {
+            "anchor": "part:button",
+            "icon": "button",
+            "title": "Push button",
+            "body": "Press it to spin the wheel.",
+            "x": -162,
+            "y": -350,
+            "w": 250,
+            "side": "bottom",
+            "at": 200,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "pin:D9",
+            "icon": "pins",
+            "title": "Pins 8–11",
+            "body": "One pin for each coil.",
+            "x": -498,
+            "y": 130,
+            "w": 236,
+            "side": "top",
+            "at": 150,
+            "leg": 40,
+            "ring": true
+          }
+        ],
+        "sim": "stepper"
+      },
+      "omittedExpressions": 0
+    }
+  ]
+}

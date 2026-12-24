@@ -1,0 +1,199 @@
+{
+  "lessonId": "arduino-sound",
+  "courseId": "arduino",
+  "moduleId": "sound-motion",
+  "order": 1,
+  "kind": "lesson",
+  "action": "new",
+  "family": "arduino",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "learn-arduino-red.vercel.app",
+      "sourceId": "sound",
+      "url": "https://learn-arduino-red.vercel.app/#lesson-8"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://learn-arduino-red.vercel.app/#lesson-8",
+      "sourceUrl": "https://learn-arduino-red.vercel.app/",
+      "routeRevalidated": false,
+      "sourceFile": "original/assets/main-3CRPKzgL.js",
+      "data": {
+        "id": "sound",
+        "title": "Make a sound",
+        "cardTitle": "8. Make a sound",
+        "thumb": "buzzer",
+        "heading": "Make a sound",
+        "lede": "A piezo buzzer clicks every time its pin flips. Flip it hundreds of times a second and you hear a note — <code>tone()</code> does exactly that.",
+        "features": [
+          [
+            "speaker",
+            "Play notes with <code>tone(pin, Hz, ms)</code>"
+          ],
+          [
+            "console",
+            "Store a tune in an array"
+          ],
+          [
+            "clock",
+            "Click the buzzer to pick a tune and tempo"
+          ]
+        ],
+        "pinout": [
+          [
+            "D8",
+            "Buzzer (+)",
+            "Toggled at the note’s frequency.",
+            "#f0a53a"
+          ],
+          [
+            "GND",
+            "Buzzer (−)",
+            "Return path.",
+            "#2f3547"
+          ]
+        ],
+        "example": [
+          "The <code>melody</code> array holds each note’s frequency in hertz: 262 Hz is middle C.",
+          "<code>tone(BUZZER, hz, ms)</code> plays a square wave for <code>ms</code> milliseconds.",
+          "The <code>delay</code> after each note leaves a short gap so repeated notes sound separate.",
+          "After the last note the loop rests for a second, then starts again."
+        ],
+        "specs": [
+          [
+            "Buzzer",
+            "Passive piezo, 12 mm"
+          ],
+          [
+            "Range",
+            "≈ 100 Hz – 10 kHz"
+          ],
+          [
+            "Middle C",
+            "262 Hz"
+          ],
+          [
+            "A above",
+            "440 Hz"
+          ],
+          [
+            "Tip",
+            "An active buzzer only beeps at one pitch"
+          ]
+        ],
+        "params": [
+          {
+            "key": "melody",
+            "part": "buzzer",
+            "label": "Tune",
+            "type": "choice",
+            "value": "twinkle",
+            "options": [
+              {
+                "value": "scale",
+                "label": "Scale",
+                "note": "C major, one octave.",
+                "code": {}
+              },
+              {
+                "value": "twinkle",
+                "label": "Twinkle",
+                "note": "Twinkle, twinkle, little star.",
+                "code": {}
+              },
+              {
+                "value": "ode",
+                "label": "Ode to Joy",
+                "note": "Beethoven’s Ninth, first phrase.",
+                "code": {}
+              }
+            ]
+          },
+          {
+            "key": "note",
+            "part": "buzzer",
+            "label": "Note length",
+            "type": "range",
+            "min": 80,
+            "max": 500,
+            "step": 10,
+            "value": 220,
+            "unit": "ms"
+          },
+          {
+            "key": "volume",
+            "part": "buzzer",
+            "label": "Speaker volume",
+            "type": "range",
+            "min": 0,
+            "max": 100,
+            "step": 5,
+            "value": 40,
+            "unit": "%"
+          }
+        ],
+        "code": "const int BUZZER = 8;\n{{melody.notes}}\nconst int N = sizeof(melody) / sizeof(int);\n\nvoid setup() {}\n\nvoid loop() {\n  for (int i = 0; i < N; i++) {\n    tone(BUZZER, melody[i], {{note}});\n    delay({{note}} + 50);\n  }\n  delay(1000);\n}",
+        "callouts": [
+          {
+            "anchor": "part:buzzer",
+            "icon": "speaker",
+            "title": "Piezo Buzzer",
+            "body": "Click it to pick a tune and tempo.",
+            "x": 290,
+            "y": -350,
+            "w": 238,
+            "side": "bottom",
+            "at": 40,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "pin:D8",
+            "icon": "pin",
+            "title": "Pin 8",
+            "body": "<code>tone()</code> toggles it at the note’s pitch.",
+            "x": -162,
+            "y": -350,
+            "w": 262,
+            "side": "bottom",
+            "at": 40,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "pin:GND",
+            "icon": "ground",
+            "title": "GND",
+            "body": "The buzzer’s other leg.",
+            "x": -498,
+            "y": -330,
+            "w": 226,
+            "side": "right",
+            "at": 46,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "mcu",
+            "icon": "chip",
+            "title": "Timer",
+            "body": "A hardware timer keeps each note in tune.",
+            "x": -498,
+            "y": 130,
+            "w": 250,
+            "side": "top",
+            "at": 150,
+            "leg": 40,
+            "ring": true
+          }
+        ],
+        "sim": "sound"
+      },
+      "omittedExpressions": 3
+    }
+  ]
+}

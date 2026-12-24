@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "how-wifi-works",
+  "slug": "how-wifi-works",
+  "courseId": "security",
+  "moduleId": "wifi",
+  "order": 1,
+  "title": {
+    "vi": "Wi-Fi hoạt động thế nào? Ai có thể nghe thấy?",
+    "en": "How Wi-Fi Works: Radio Anyone Can Hear"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 11,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "how-wifi-works",
+  "parameters": [],
+  "steps": [
+    "radio",
+    "beacon",
+    "join",
+    "open",
+    "car",
+    "probe",
+    "mac",
+    "sensor",
+    "random",
+    "owe",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "radio",
+      "text": {
+        "vi": "Giải thích vì sao có thể nhận khung trước khi tham gia mạng.",
+        "en": "Explain why frames can be received before joining a network."
+      }
+    },
+    {
+      "id": "tracking",
+      "text": {
+        "vi": "So sánh dấu vết khi dò mạng bằng địa chỉ cố định và địa chỉ ngẫu nhiên.",
+        "en": "Compare the clues left by fixed and randomized addresses during scanning."
+      }
+    },
+    {
+      "id": "protection",
+      "text": {
+        "vi": "Phân biệt phạm vi bảo vệ của Enhanced Open và HTTPS.",
+        "en": "Distinguish the protections offered by Enhanced Open and HTTPS."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — Radio Anyone Can Hear",
+      "url": "https://well-kept-secrets.vercel.app/#/how-wifi-works/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "RFC 8110 — Opportunistic Wireless Encryption",
+      "url": "https://www.rfc-editor.org/rfc/rfc8110.html",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Android Open Source Project — Implement MAC randomization",
+      "url": "https://source.android.com/docs/core/connect/wifi-mac-randomization",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

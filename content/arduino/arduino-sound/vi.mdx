@@ -1,0 +1,33 @@
+## Mục tiêu học tập
+
+Dự đoán tần số và thời điểm bắt đầu nốt tiếp theo trên D8.
+
+## Kiến thức cần có
+
+Ôn cách vòng lặp Blink chờ bằng `delay()`.
+
+## Lý thuyết
+
+Còi thụ động rung theo xung vuông. Lệnh `tone()` khởi động xung rồi trả quyền điều khiển ngay. Vì vậy thời gian phát nằm trong khoảng chờ, không cộng thêm vào đó. Sau mỗi lượt duyệt mảng, chương trình chờ thêm 1000 ms.
+
+## Từng bước thực hành
+
+1. Tìm đường từ D8 qua còi về GND. Chọn âm giai rồi đặt lại.
+2. Đặt độ dài 100 ms. Tiến hai bước để thấy tần số về 0.
+3. Tiến thêm một bước. Đối chiếu 294 Hz với phần tử thứ hai của mảng.
+
+## Thí nghiệm
+
+Tăng độ dài lên 200 ms rồi đặt lại. Nốt thứ hai bắt đầu ở 250 ms thay vì 150 ms. Thử đưa mức loa về 0 và kiểm tra lại tần số.
+
+## Ngộ nhận thường gặp
+
+Kéo dài nốt không làm âm trầm hơn. Cao độ phụ thuộc vào tần số.
+
+## Thuật ngữ
+
+Hertz (Hz) là số chu kỳ mỗi giây. Khoảng nghỉ là lúc còi ngừng nhận xung giữa hai nốt.
+
+## Giới hạn mô hình
+
+Mô phỏng im lặng, lấy mẫu mỗi 50 ms. Mức loa chỉ điều chỉnh hình minh họa. Các trích đoạn dùng độ dài nốt đều nhau.

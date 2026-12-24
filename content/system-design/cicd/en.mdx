@@ -1,0 +1,47 @@
+## Learning objectives
+
+- Trace one build from integration to deployment.
+- Choose traffic and data changes that preserve rollback.
+- Interpret delivery speed and stability indicators.
+
+## Prerequisites
+
+Know how to record a code change and how servers receive user requests.
+
+## Theory
+
+A pipeline builds, checks and promotes an artifact. An immutable artifact identifies exactly what was installed. Staging helps expose faults before customers arrive.
+
+Overlapping versions must understand shared data. Routing back is safe only if the older version can still interpret writes from the newer one.
+
+## Step by step
+
+1. Trace the laptop path to v41 and identify the missing check.
+2. Convert 240 minutes to hours and explain the rollback difficulty.
+3. Compare failure rates with step one while frequency stays fixed.
+4. Locate the saved build and compare recovery time with step 2.
+5. Identify who still uses v41 while the new build runs in staging.
+6. Find the standby fleet after all requests move to v42.
+7. For exactly proportional routing, divide 1,000 requests between the fleets.
+8. Predict which branch fails if name disappears while v41 serves requests.
+9. Imagine disabling the flag. Which code version remains active?
+10. Compare 30% and 3% in percentage points.
+11. Trace rollback to v41 and state the condition that keeps it viable.
+
+## Experiment
+
+Compare steps 6 and 7 for 1,000 requests. A full switch sends all 1,000 to v42. An exact 5% canary sends 50. At step 8 imagine dropping the old column. The 950 requests to v41 could fail if they all read that column.
+
+## Common misconceptions
+
+A 5% canary does not imply a 5% change failure rate. One fraction counts requests and the other counts deployments.
+
+## Glossary
+
+- An artifact is a package built from source.
+- Rollback restores a previous working version.
+- A feature flag controls who sees new behavior.
+
+## Model limitations
+
+The four DORA-style indicators are scenario values, not performance targets. Arrows show routes, not proportions. The model runs no servers and modifies no data.

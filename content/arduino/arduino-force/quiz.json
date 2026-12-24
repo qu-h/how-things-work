@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "arduino-force",
+  "questions": [
+    {
+      "id": "read",
+      "type": "single-choice",
+      "objectiveIds": [
+        "read"
+      ],
+      "prompt": {
+        "vi": "Tăng tải từ 50 g lên 100 g với điện trở 10 kΩ. Mã mới là bao nhiêu?",
+        "en": "Increase the load from 50 g to 100 g with 10 kΩ. What is the new code?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "230",
+            "en": "230"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "640",
+            "en": "640"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "920",
+            "en": "920"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Điện trở cảm biến giảm còn 6 kΩ. Tỉ lệ điện áp là 10/16 nên mã bằng 640.",
+        "en": "Sensor resistance falls to 6 kΩ. A voltage fraction of 10/16 gives code 640."
+      }
+    },
+    {
+      "id": "compare",
+      "type": "single-choice",
+      "objectiveIds": [
+        "compare"
+      ],
+      "prompt": {
+        "vi": "Đỉnh 640 ứng với góc nào?",
+        "en": "Which angle corresponds to peak 640?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "90°",
+            "en": "90°"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "113°",
+            "en": "113°"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "112°",
+            "en": "112°"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Lấy phần nguyên của 640 nhân 180 chia 1023 được 112.",
+        "en": "Truncating 640 times 180 divided by 1023 gives 112."
+      }
+    },
+    {
+      "id": "predict",
+      "type": "single-choice",
+      "objectiveIds": [
+        "predict"
+      ],
+      "prompt": {
+        "vi": "Giữ tải 500 g, điện trở 10 kΩ và ngưỡng 860 trong 2 giây. Chuông báo mấy lần?",
+        "en": "Keep 500 g, 10 kΩ and a threshold of 860 for two seconds. How many triggers?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "1",
+            "en": "1"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "2",
+            "en": "2"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "0",
+            "en": "0"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Đỉnh 870 vượt 860 rồi giữ nguyên. Phải xuống dưới 760 mới cho phép báo lại.",
+        "en": "The peak stays at 870, above 860. It must fall below 760 to rearm."
+      }
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "lessonId": "cap-code",
+  "courseId": "electronics",
+  "moduleId": "capacitors",
+  "order": 7,
+  "kind": "lesson",
+  "action": "new",
+  "family": "circuit",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "electronics-101-six.vercel.app",
+      "sourceId": "cap-code",
+      "url": "https://electronics-101-six.vercel.app/cap-code"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://electronics-101-six.vercel.app/cap-code",
+      "sourceUrl": "https://electronics-101-six.vercel.app/",
+      "routeRevalidated": true,
+      "sourceFile": "original/assets/index-D5regKeS.js",
+      "data": {
+        "id": "cap-code",
+        "title": "Reading the code",
+        "cardTitle": "8. Reading<br />the code",
+        "thumb": "ceramic",
+        "heading": "Reading a capacitor",
+        "lede": "Small ceramic capacitors carry a three-digit code: two digits, then how many zeros follow, in picofarads. 104 is 10 and four zeros: 100,000 pF, or 100 nF. Electrolytics simply print their value, with a stripe by the − leg.",
+        "features": [
+          [
+            "cap",
+            "Two digits, then the number of zeros"
+          ],
+          [
+            "ruler",
+            "The answer is in picofarads (pF)"
+          ],
+          [
+            "bands",
+            "Electrolytics: the stripe marks −"
+          ]
+        ],
+        "params": [
+          {
+            "key": "d1",
+            "part": "c2",
+            "label": "1st digit",
+            "type": "range",
+            "min": 1,
+            "max": 9,
+            "step": 1,
+            "value": 1
+          },
+          {
+            "key": "d2",
+            "part": "c2",
+            "label": "2nd digit",
+            "type": "range",
+            "min": 0,
+            "max": 9,
+            "step": 1,
+            "value": 0
+          },
+          {
+            "key": "zeros",
+            "part": "c2",
+            "label": "Zeros",
+            "type": "range",
+            "min": 0,
+            "max": 5,
+            "step": 1,
+            "value": 4
+          }
+        ],
+        "power": "none",
+        "callouts": [
+          {
+            "anchor": "part:c2",
+            "icon": "cap",
+            "title": "Ceramic",
+            "body": "Click it to change<br />the code.",
+            "x": 210,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 50,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:c1",
+            "icon": "cap",
+            "title": "Electrolytic",
+            "body": "Value printed on it,<br />stripe by the − leg.",
+            "x": -160,
+            "y": -372,
+            "w": 250,
+            "side": "bottom",
+            "at": 150,
+            "leg": 30,
+            "ring": true
+          }
+        ]
+      },
+      "omittedExpressions": 4
+    }
+  ]
+}

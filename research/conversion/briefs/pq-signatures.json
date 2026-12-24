@@ -1,0 +1,259 @@
+{
+  "lessonId": "pq-signatures",
+  "courseId": "security",
+  "moduleId": "post-quantum",
+  "order": 4,
+  "kind": "lesson",
+  "action": "new",
+  "family": "scene",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "well-kept-secrets.vercel.app",
+      "sourceId": "pq-signatures",
+      "url": "https://well-kept-secrets.vercel.app/#/pq-signatures/1"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "pq-signatures",
+        "title": "Post-Quantum Signatures",
+        "summary": "ML-DSA, SLH-DSA and FN-DSA, why their size is a problem for every HTTPS visit, and which keys must change first.",
+        "minutes": 13,
+        "level": "intermediate",
+        "metrics": [
+          "quantumSafe",
+          "sigSize",
+          "certSize"
+        ],
+        "legend": [
+          "req",
+          "cert"
+        ],
+        "goals": [
+          {
+            "text": "What a quantum forger could do",
+            "step": 1
+          },
+          {
+            "text": "The three new signature standards",
+            "step": 4
+          },
+          {
+            "text": "Why the handshake balloons",
+            "step": 5
+          },
+          {
+            "text": "Which signing keys move first",
+            "step": 8
+          }
+        ],
+        "steps": [
+          {
+            "short": "Signatures",
+            "chapter": "setup",
+            "title": "The other half of the padlock",
+            "body": [
+              "Key exchange keeps a connection secret; signatures prove who is on the other end (module 03). When you visit a website, a root certificate authority has signed an intermediate, the intermediate has signed the site’s certificate, and the server signs the handshake.",
+              "Almost all of these use RSA or elliptic curves (ECDSA), which are small and fast: an ECDSA signature is about 64 bytes, and a typical site’s whole certificate chain about 3 KB."
+            ],
+            "metrics": {
+              "quantumSafe": "no",
+              "sigSize": "~64 bytes",
+              "certSize": "~3 KB"
+            },
+            "scene": {
+              "entities": {},
+              "links": {}
+            }
+          },
+          {
+            "short": "Forgery",
+            "chapter": "problem",
+            "title": "What a quantum forger could do",
+            "body": [
+              "Shor’s algorithm turns a public key into its private key. With a working quantum computer, Mallory could sign a certificate for any website, or a software update that your computer would trust and install.",
+              "Unlike secrecy, there is nothing to harvest: a forgery only works while Mallory has the machine. Signatures can switch a little later than key exchange, but not much later."
+            ],
+            "changes": [
+              "+ Mallory, on Q-day"
+            ],
+            "metrics": {
+              "quantumSafe": "no",
+              "sigSize": "~64 bytes",
+              "certSize": "under 1 KB"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "ML-DSA",
+            "chapter": "solution",
+            "title": "ML-DSA: lattice signatures",
+            "body": [
+              "NIST’s main replacement is ML-DSA, published as FIPS 204 in August 2024 and built on the same kind of lattice maths as ML-KEM (it began as CRYSTALS-Dilithium).",
+              "It is fast, but big. The smallest version, ML-DSA-44, has a 1,312-byte public key and a 2,420-byte signature, nearly 40 times an ECDSA signature."
+            ],
+            "changes": [
+              "~ ECDSA → ML-DSA-44"
+            ],
+            "metrics": {
+              "quantumSafe": "yes",
+              "sigSize": "2,420 bytes",
+              "certSize": "under 1 KB"
+            },
+            "scene": {
+              "entities": {},
+              "links": {}
+            }
+          },
+          {
+            "short": "SLH-DSA",
+            "chapter": "solution",
+            "title": "SLH-DSA: nothing but hashes",
+            "body": [
+              "In case lattices ever fail, FIPS 205 offers SLH-DSA (formerly SPHINCS+). Its security rests only on hash functions, the best-understood tool in cryptography, which Grover barely dents.",
+              "The price is size and speed: a tiny 32-byte public key, but signatures of 7,856 bytes in the small version and over 17,000 in the fast one, and signing is slow. It suits things signed rarely and checked for years."
+            ],
+            "metrics": {
+              "quantumSafe": "yes",
+              "sigSize": "7,856 bytes",
+              "certSize": "under 1 KB"
+            },
+            "scene": {
+              "entities": {},
+              "links": {}
+            }
+          },
+          {
+            "short": "FN-DSA, LMS",
+            "chapter": "insight",
+            "title": "The compact one, and the careful ones",
+            "body": [
+              "Falcon, to become FN-DSA, is the most compact: 666-byte signatures and 897-byte keys. But it relies on delicate floating-point maths that is hard to implement safely; no draft of its standard, FIPS 206, had appeared by December 2026, and NIST has proposed simplifying it.",
+              "For firmware, stateful hash signatures (LMS and XMSS, standardised by NIST in 2020) are ready now. They are small and conservative, with one strict rule: each one-time key must never be used twice, so the signer has to keep careful count."
+            ],
+            "metrics": {
+              "quantumSafe": "yes",
+              "sigSize": "666 bytes (Falcon)",
+              "certSize": "under 1 KB"
+            },
+            "scene": {
+              "entities": {},
+              "links": {}
+            }
+          },
+          {
+            "short": "Balloon",
+            "chapter": "problem",
+            "title": "The handshake balloons",
+            "body": [
+              "A first visit carries six signatures and two public keys: the chain, the handshake, and two from the public logs that vouch for each certificate. Today the median chain, compressed, is about 3.2 KB.",
+              "Swap every one for ML-DSA-44 and Cloudflare reckons that adds about 17 KB. Past roughly 10 KB, the server has to wait for the browser’s reply before sending more, adding a whole round trip; Cloudflare measured slowdowns of over 60%."
+            ],
+            "changes": [
+              "~ certificates: ~3 KB → ~20 KB"
+            ],
+            "metrics": {
+              "quantumSafe": "yes",
+              "sigSize": "2,420 bytes",
+              "certSize": "~14.7 KB"
+            },
+            "scene": {
+              "entities": {},
+              "links": {}
+            }
+          },
+          {
+            "short": "Merkle certs",
+            "chapter": "solution",
+            "title": "Rethinking the certificate",
+            "body": [
+              "Instead of shrinking the signatures, engineers are cutting how many travel. In Merkle Tree Certificates, a certificate authority signs a whole batch of certificates at once, as a hash tree, and browsers fetch the signed tree tops ahead of time.",
+              "A server then sends one key, one signature and a proof under 1 KB. Chrome and Cloudflare tested it on billions of connections in 2026, and Chrome says it will open a separate, quantum-resistant list of trusted authorities for these certificates in 2027."
+            ],
+            "changes": [
+              "+ one signature per batch"
+            ],
+            "metrics": {
+              "quantumSafe": "yes",
+              "sigSize": "2,420 bytes",
+              "certSize": "under 1 KB of proof"
+            },
+            "scene": {
+              "entities": {},
+              "links": {}
+            }
+          },
+          {
+            "short": "Clock",
+            "chapter": "tradeoff",
+            "title": "Why signatures can’t wait",
+            "body": [
+              "Web certificates last about a year at most, so browsers can switch them in one go when ready. The hard part is everywhere else: root certificates, and the keys that check software updates, are trusted for a decade or more.",
+              "A forger with a quantum computer would aim at exactly those: one fake update signed with an old firmware key could take over millions of devices at once."
+            ],
+            "metrics": {
+              "quantumSafe": "web: soon; devices: no",
+              "sigSize": "2,420 bytes",
+              "certSize": "~14.7 KB"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "First movers",
+            "chapter": "solution",
+            "title": "Long-lived keys move first",
+            "body": [
+              "Some keys are baked into hardware and trusted for a decade or more: the key a computer checks before loading its software, the keys behind a 10-year passport, keys in factory machines that are never replaced. The NSA wanted firmware signing to prefer quantum-safe algorithms from 2025 and to use nothing else by 2030.",
+              "The UK’s NCSC plans for moving long-lived hardware roots of trust, and NIST tells vendors to start immediately because hardware takes years to design and build. A device built today with an RSA-only root may still be running in 2040."
+            ],
+            "metrics": {
+              "quantumSafe": "firmware first",
+              "sigSize": "2,420 bytes",
+              "certSize": "~14.7 KB"
+            },
+            "scene": {
+              "entities": {},
+              "links": {}
+            }
+          },
+          {
+            "short": "Recap",
+            "chapter": "recap",
+            "title": "Recap: post-quantum signatures",
+            "body": [
+              "A quantum computer would let Mallory forge certificates and updates, though only while she has it. ML-DSA, SLH-DSA and, soon, FN-DSA replace RSA and ECDSA, at many times the size.",
+              "The web needs a slimmer certificate design before switching; firmware and other long-lived keys have to move first."
+            ],
+            "metrics": {
+              "quantumSafe": "in progress",
+              "sigSize": "2,420 bytes",
+              "certSize": "~14.7 KB"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": []
+            }
+          }
+        ]
+      },
+      "omittedExpressions": 65
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "lessonId": "transistor-switch",
+  "courseId": "electronics",
+  "moduleId": "transistors",
+  "order": 2,
+  "kind": "lesson",
+  "action": "new",
+  "family": "circuit",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "electronics-101-six.vercel.app",
+      "sourceId": "transistor-switch",
+      "url": "https://electronics-101-six.vercel.app/transistor-switch"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://electronics-101-six.vercel.app/transistor-switch",
+      "sourceUrl": "https://electronics-101-six.vercel.app/",
+      "routeRevalidated": true,
+      "sourceFile": "original/assets/index-D5regKeS.js",
+      "data": {
+        "id": "transistor-switch",
+        "title": "A current switch",
+        "cardTitle": "2. Current<br />switch",
+        "thumb": "npn",
+        "heading": "A switch worked by current",
+        "lede": "Give the base more current than the LED could ever use and the transistor is simply on: a switch, worked by current. Here the button sends about 50 µA into the base — and the LED gets about 80 times that.",
+        "features": [
+          [
+            "npn",
+            "Base current switches the collector current"
+          ],
+          [
+            "button",
+            "Hold the button down in the scene"
+          ],
+          [
+            "bolt",
+            "A tiny current controls a bigger one"
+          ]
+        ],
+        "params": [],
+        "live": true,
+        "callouts": [
+          {
+            "anchor": "part:battery",
+            "icon": "battery",
+            "title": "Power Supply",
+            "body": "A steady 3 V.<br />Click it to switch on.",
+            "x": -505,
+            "y": -372,
+            "w": 250,
+            "side": "bottom",
+            "at": 90,
+            "leg": 40,
+            "ring": true
+          },
+          {
+            "anchor": "part:t1",
+            "icon": "npn",
+            "title": "Transistor",
+            "body": "Collector, base, emitter:<br />C · B · E.",
+            "x": -160,
+            "y": -372,
+            "w": 250,
+            "side": "bottom",
+            "at": 150,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:button",
+            "icon": "button",
+            "title": "Push Button",
+            "body": "Hold it down to send<br />current into the base.",
+            "x": 210,
+            "y": -372,
+            "w": 250,
+            "side": "bottom",
+            "at": 50,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:led-red",
+            "icon": "led",
+            "title": "LED",
+            "body": "On the collector side:<br />the big current.",
+            "x": -505,
+            "y": 0,
+            "w": 250,
+            "side": "right",
+            "at": 50,
+            "leg": 36,
+            "ring": true
+          }
+        ]
+      },
+      "omittedExpressions": 6
+    }
+  ]
+}

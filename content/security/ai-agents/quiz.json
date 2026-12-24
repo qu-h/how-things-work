@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "ai-agents",
+  "questions": [
+    {
+      "id": "deputy",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Vì sao dịch vụ có thể nhận yêu cầu ngoài ý Alice?",
+        "en": "Why might a service receive an unintended request?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Tác nhân dùng khóa hợp lệ khi hiểu sai nội dung",
+            "en": "The agent misreads text while using a valid key"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Người viết báo lỗi luôn sở hữu kho",
+            "en": "Issue authors always own the repository"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Mọi lời nhắc đều được Alice duyệt",
+            "en": "Alice approves every prompt"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Dịch vụ có thể nhận ra khóa mà không biết ai ảnh hưởng quyết định.",
+        "en": "A service can recognize a key without knowing who influenced the decision."
+      }
+    },
+    {
+      "id": "scope",
+      "type": "single-choice",
+      "objectiveIds": [
+        "defense"
+      ],
+      "prompt": {
+        "vi": "Khóa ở bước 9 cho phép gì sau 5 phút?",
+        "en": "What does the key at step 9 allow after five minutes?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Ghi một kho",
+            "en": "Write one repository"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Đọc một kho",
+            "en": "Read one repository"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Đọc mọi kho",
+            "en": "Read all repositories"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Thời hạn còn hiệu lực nhưng phạm vi chỉ gồm đọc một kho.",
+        "en": "The key remains valid but covers only reads of one repository."
+      }
+    },
+    {
+      "id": "approval",
+      "type": "single-choice",
+      "objectiveIds": [
+        "defense"
+      ],
+      "prompt": {
+        "vi": "Khi cần công bố kết quả ở bước 11, việc gì xảy ra trước?",
+        "en": "What comes first when publishing at step 11?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Tự gia hạn khóa",
+            "en": "Automatic renewal"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Cấp quyền ghi vĩnh viễn",
+            "en": "Permanent write access"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Trình đích công bố để duyệt",
+            "en": "Submit the destination for approval"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Công bố cần xác nhận riêng. Khóa đọc không cấp quyền công bố.",
+        "en": "Publishing needs separate confirmation. A read key grants no publishing rights."
+      }
+    }
+  ]
+}

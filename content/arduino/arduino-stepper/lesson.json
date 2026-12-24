@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "arduino-stepper",
+  "slug": "arduino-stepper",
+  "courseId": "arduino",
+  "moduleId": "sound-motion",
+  "order": 5,
+  "title": {
+    "vi": "Quay vòng thưởng bằng động cơ bước",
+    "en": "Spin the wheel"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 12,
+  "prerequisites": [
+    "arduino-blink"
+  ],
+  "renderer": "2d",
+  "simulationId": "arduino-stepper",
+  "parameters": [
+    {
+      "id": "speed",
+      "min": 6,
+      "max": 28,
+      "step": 1,
+      "default": 24,
+      "unit": "RPM",
+      "type": "slider",
+      "label": {
+        "vi": "Tốc độ tối đa",
+        "en": "Top speed"
+      }
+    },
+    {
+      "id": "accel",
+      "min": 200,
+      "max": 3000,
+      "step": 100,
+      "default": 1200,
+      "unit": "steps/s²",
+      "type": "slider",
+      "label": {
+        "vi": "Gia tốc (bước mỗi giây bình phương)",
+        "en": "Acceleration"
+      }
+    },
+    {
+      "id": "turns",
+      "min": 0,
+      "max": 3,
+      "step": 1,
+      "default": 1,
+      "type": "slider",
+      "label": {
+        "vi": "Số vòng trọn vẹn",
+        "en": "Whole turns first"
+      }
+    },
+    {
+      "id": "dir",
+      "type": "select",
+      "default": "cw",
+      "label": {
+        "vi": "Chiều quay",
+        "en": "Direction"
+      },
+      "options": [
+        {
+          "value": "cw",
+          "label": {
+            "vi": "Thuận chiều kim đồng hồ",
+            "en": "Clockwise"
+          }
+        },
+        {
+          "value": "ccw",
+          "label": {
+            "vi": "Ngược chiều kim đồng hồ",
+            "en": "Anticlockwise"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    "drive",
+    "distance",
+    "ramp"
+  ],
+  "learningObjectives": [
+    {
+      "id": "drive",
+      "text": {
+        "vi": "Giải thích vai trò của ULN2003.",
+        "en": "Explain what the ULN2003 does."
+      }
+    },
+    {
+      "id": "distance",
+      "text": {
+        "vi": "Tính số bước đến ô đích.",
+        "en": "Count steps to a target sector."
+      }
+    },
+    {
+      "id": "ramp",
+      "text": {
+        "vi": "Dự đoán tác dụng của gia tốc.",
+        "en": "Predict how acceleration affects a spin."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Learn Arduino — Spin the wheel",
+      "url": "https://learn-arduino-red.vercel.app/#lesson-13",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "AccelStepper Class Reference",
+      "url": "https://www.airspayce.com/mikem/arduino/AccelStepper/classAccelStepper.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

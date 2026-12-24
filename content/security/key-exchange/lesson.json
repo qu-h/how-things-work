@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "key-exchange",
+  "slug": "key-exchange",
+  "courseId": "security",
+  "moduleId": "public-keys",
+  "order": 2,
+  "title": {
+    "vi": "Trao đổi khóa Diffie–Hellman",
+    "en": "Diffie–Hellman Key Exchange"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 13,
+  "prerequisites": [
+    "public-key"
+  ],
+  "renderer": "graph",
+  "simulationId": "key-exchange",
+  "parameters": [],
+  "steps": [
+    "strangers",
+    "send-key",
+    "paint",
+    "brown",
+    "numbers",
+    "agree",
+    "listener",
+    "identity",
+    "signature",
+    "fresh",
+    "groups",
+    "history",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "mechanism",
+      "text": {
+        "vi": "Tính hai giá trị công khai và bí mật chung.",
+        "en": "Compute both public shares and the shared secret."
+      }
+    },
+    {
+      "id": "protection",
+      "text": {
+        "vi": "Giải thích vì sao cần xác thực và số mũ mới.",
+        "en": "Explain the need for authentication and fresh exponents."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — Diffie–Hellman Key Exchange",
+      "url": "https://well-kept-secrets.vercel.app/#/key-exchange/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "RFC 8446 — TLS 1.3",
+      "url": "https://www.rfc-editor.org/rfc/rfc8446.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

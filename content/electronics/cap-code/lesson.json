@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "cap-code",
+  "slug": "cap-code",
+  "courseId": "electronics",
+  "moduleId": "capacitors",
+  "order": 7,
+  "title": {
+    "vi": "Đọc mã điện dung trên tụ",
+    "en": "Reading a capacitor code"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 7,
+  "prerequisites": [],
+  "renderer": "2d",
+  "simulationId": "cap-code",
+  "parameters": [
+    {
+      "id": "d1",
+      "type": "slider",
+      "min": 1,
+      "max": 9,
+      "step": 1,
+      "default": 1,
+      "label": {
+        "vi": "Chữ số thứ nhất",
+        "en": "First digit"
+      }
+    },
+    {
+      "id": "d2",
+      "type": "slider",
+      "min": 0,
+      "max": 9,
+      "step": 1,
+      "default": 0,
+      "label": {
+        "vi": "Chữ số thứ hai",
+        "en": "Second digit"
+      }
+    },
+    {
+      "id": "zeros",
+      "type": "slider",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "default": 4,
+      "label": {
+        "vi": "Số chữ số 0 thêm vào",
+        "en": "Appended zeros"
+      }
+    }
+  ],
+  "steps": [
+    "digits",
+    "units",
+    "stripe"
+  ],
+  "learningObjectives": [
+    {
+      "id": "decode",
+      "text": {
+        "vi": "Đọc mã ba chữ số trên tụ gốm và đổi giữa pF, nF và µF.",
+        "en": "Decode a three-digit ceramic capacitor marking and convert between pF, nF and µF."
+      }
+    },
+    {
+      "id": "polarity",
+      "text": {
+        "vi": "Nhận biết chân âm trên tụ hóa nhôm có vạch dấu trừ.",
+        "en": "Identify the negative lead of an aluminium electrolytic with a minus stripe."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Electronics 101 — Reading the code",
+      "url": "https://electronics-101-six.vercel.app/cap-code",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "KEMET — Surface Mount Multilayer Ceramic Chip Capacitors, capacitance codes",
+      "url": "https://search.kemet.com/datasheets/KEM_C1090_X7R_ESD.pdf#page=3",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

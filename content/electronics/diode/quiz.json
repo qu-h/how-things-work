@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "diode",
+  "questions": [
+    {
+      "id": "band",
+      "type": "single-choice",
+      "objectiveIds": [
+        "band"
+      ],
+      "prompt": {
+        "vi": "Vạch trên thân điốt đánh dấu chân nào?",
+        "en": "Which lead does the band mark?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Catốt K",
+            "en": "Cathode K"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Anốt A",
+            "en": "Anode A"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Cả hai chân",
+            "en": "Both leads"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "K là đầu dòng quy ước đi ra khi điốt dẫn thuận.",
+        "en": "Conventional current leaves through K in forward conduction."
+      }
+    },
+    {
+      "id": "budget",
+      "type": "single-choice",
+      "objectiveIds": [
+        "budget"
+      ],
+      "prompt": {
+        "vi": "Điện trở 100 Ω có 0,5 V ở hai đầu. Dòng điện bằng bao nhiêu?",
+        "en": "What current gives 0.5 V across 100 Ω?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "50 mA",
+            "en": "50 mA"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "5 mA",
+            "en": "5 mA"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "30 mA",
+            "en": "30 mA"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Chia 0,5 V cho 100 Ω được 0,005 A.",
+        "en": "Dividing 0.5 V by 100 Ω gives 0.005 A."
+      }
+    },
+    {
+      "id": "reverse",
+      "type": "single-choice",
+      "objectiveIds": [
+        "reverse"
+      ],
+      "prompt": {
+        "vi": "Quay vạch về phía cực dương thì sao?",
+        "en": "What if the band faces positive?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "LED sáng hơn",
+            "en": "The LED brightens"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Đèn sáng như cũ",
+            "en": "Brightness stays the same"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "LED tắt",
+            "en": "The LED goes out"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Điốt phân cực ngược chỉ cho dòng rò rất nhỏ đi qua.",
+        "en": "Reverse bias restricts current to a tiny leakage."
+      }
+    }
+  ]
+}

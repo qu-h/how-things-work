@@ -1,5 +1,6 @@
-import { courseOutline } from "@htw/learning-engine";
+import { courseCheatsheets, courseOutline } from "@htw/learning-engine";
 import { Badge, Card } from "@htw/ui";
+import { PracticeLabel } from "@/components/practice-label";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageFrame } from "@/components/page-frame";
@@ -16,10 +17,11 @@ export function generateStaticParams() {
 
 async function getCourse({ params }: Props) {
   const { locale, courseId } = await params;
-  const { courses, lessons } = catalog();
+  const data = catalog();
+  const { courses, lessons } = data;
   const course = courses.find(c => c.slug === courseId);
   if (!course) notFound();
-  return { locale: requireLocale(locale), course, manifests: lessons.map(l => l.manifest) };
+  return { locale: requireLocale(locale), course, sheets: courseCheatsheets(data, course.id), manifests: lessons.map(l => l.manifest) };
 }
 
 export async function generateMetadata(props: Props) {
@@ -28,7 +30,7 @@ export async function generateMetadata(props: Props) {
 }
 
 export default async function CoursePage(props: Props) {
-  const { locale, course, manifests } = await getCourse(props);
+  const { locale, course, manifests, sheets } = await getCourse(props);
   const vi = locale === "vi";
   return (
     <PageFrame locale={locale} route={`/courses/${course.slug}`}>
@@ -36,6 +38,14 @@ export default async function CoursePage(props: Props) {
         ← {vi ? "Tất cả lĩnh vực" : "All subjects"}
       </Link>
       <h1 className="my-6 text-4xl font-bold">{course.title[locale]}</h1>
+      {!!sheets.length && <Card className="mb-5 max-w-3xl">
+        <h2 className="text-2xl font-bold">{vi ? "Bảng tra cứu" : "Cheatsheets"}</h2>
+        <ul className="divide-y divide-line">{sheets.map(sheet => <li key={sheet.id} className="py-3">
+          <Link className="inline-block py-2 font-semibold text-accent underline"
+            href={`/${locale}/courses/${course.slug}/cheatsheets/${sheet.id}/`}>{sheet.title[locale]}</Link>
+          <p className="text-muted">{sheet.summary[locale]}</p>
+        </li>)}</ul>
+      </Card>}
       {courseOutline(course, manifests).map(module => (
         <Card className="mb-5 max-w-3xl" key={module.id}>
           <h2 className="text-2xl font-bold">{module.title[locale]}</h2>
@@ -45,6 +55,7 @@ export default async function CoursePage(props: Props) {
                 <Link href={`/${locale}/lessons/${lesson.slug}/`} className="mr-3 inline-block py-2 font-semibold text-accent underline">
                   {lesson.title[locale]}
                 </Link>
+                <PracticeLabel type={lesson.practiceType} locale={locale} />
                 {lesson.reviewStatus === "draft" && <Badge>{vi ? "Bản nháp" : "Draft"}</Badge>}
                 <p>{lesson.estimatedMinutes} {vi ? "phút" : "min"}</p>
                 <p className="text-muted">{vi ? "Kiến thức cần có" : "Prerequisites"} · {lesson.prerequisites.map(id =>

@@ -1,0 +1,146 @@
+{
+  "lessonId": "power",
+  "courseId": "electronics",
+  "moduleId": "resistors",
+  "order": 8,
+  "kind": "lesson",
+  "action": "new",
+  "family": "circuit",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "electronics-101-six.vercel.app",
+      "sourceId": "power",
+      "url": "https://electronics-101-six.vercel.app/power"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://electronics-101-six.vercel.app/power",
+      "sourceUrl": "https://electronics-101-six.vercel.app/",
+      "routeRevalidated": true,
+      "sourceFile": "original/assets/index-D5regKeS.js",
+      "data": {
+        "id": "power",
+        "title": "Power and heat",
+        "cardTitle": "9. Power<br />and heat",
+        "thumb": "power",
+        "heading": "Power and heat",
+        "lede": "Every resistor turns the energy flowing through it into heat. How much each second is its power: the voltage across it times the current through it, P = V × I, in watts. A resistor is rated for how much it can take — a small one a quarter of a watt. Past its rating it overheats, and far past it, it burns out. Switch on and watch it warm up.",
+        "features": [
+          [
+            "bolt",
+            "Power: P = V × I, in watts"
+          ],
+          [
+            "resistor",
+            "Less resistance: more current, more heat"
+          ],
+          [
+            "wave",
+            "The chart shows it warming up"
+          ]
+        ],
+        "params": [
+          {
+            "key": "view",
+            "part": "circuit",
+            "label": "Build it",
+            "type": "choice",
+            "value": "picture",
+            "options": [
+              {
+                "value": "picture",
+                "label": "Without a breadboard",
+                "note": "Big parts and thick wires, laid out like the circuit diagram."
+              },
+              {
+                "value": "board",
+                "label": "On a breadboard",
+                "note": "The same circuit as you would really build it: a power supply, a breadboard and jumper wires."
+              }
+            ]
+          },
+          {
+            "key": "cells",
+            "part": "battery",
+            "label": "Supply",
+            "type": "choice",
+            "value": 2,
+            "options": [
+              {
+                "value": 1,
+                "label": "1.5 V",
+                "note": "A quarter of the power 3 V gives."
+              },
+              {
+                "value": 2,
+                "label": "3 V",
+                "note": "The usual supply."
+              },
+              {
+                "value": 3,
+                "label": "4.5 V",
+                "note": "Half as much voltage again: 2.25 times the power."
+              }
+            ]
+          },
+          null,
+          {
+            "key": "watts",
+            "part": "r1",
+            "label": "Rating",
+            "type": "choice",
+            "value": 0.25,
+            "options": [
+              {
+                "value": 0.25,
+                "label": "¼ W",
+                "note": "A small resistor, the usual kind: a quarter of a watt."
+              },
+              {
+                "value": 1,
+                "label": "1 W",
+                "note": "A bigger body, so its heat gets away faster: it takes four times the power."
+              }
+            ]
+          }
+        ],
+        "live": true,
+        "chart": true,
+        "callouts": [
+          {
+            "anchor": "part:battery",
+            "icon": "battery",
+            "title": "Power Supply",
+            "body": "Click it to switch<br />on or off.",
+            "x": -505,
+            "y": -372,
+            "w": 250,
+            "side": "bottom",
+            "at": 90,
+            "leg": 40,
+            "ring": true
+          },
+          {
+            "anchor": "part:r1",
+            "icon": "resistor",
+            "wide": true,
+            "title": "Resistor",
+            "body": "Warms as the power<br />flows through it.",
+            "x": -160,
+            "y": -372,
+            "w": 250,
+            "side": "bottom",
+            "at": 150,
+            "leg": 30,
+            "ring": true
+          }
+        ]
+      },
+      "omittedExpressions": 7
+    }
+  ]
+}

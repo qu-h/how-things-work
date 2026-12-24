@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "elliptic-curves",
+  "slug": "elliptic-curves",
+  "courseId": "security",
+  "moduleId": "public-keys",
+  "order": 5,
+  "title": {
+    "vi": "Đường cong elliptic",
+    "en": "Elliptic Curves"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 12,
+  "prerequisites": [
+    "public-key"
+  ],
+  "renderer": "graph",
+  "simulationId": "elliptic-curves",
+  "parameters": [],
+  "steps": [
+    "size",
+    "curve",
+    "add",
+    "multiply",
+    "private",
+    "field",
+    "exchange",
+    "compare",
+    "uses",
+    "parameters",
+    "migration",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "mechanism",
+      "text": {
+        "vi": "Phân biệt điểm cơ sở, số riêng và điểm công khai.",
+        "en": "Distinguish base point, private scalar and public point."
+      }
+    },
+    {
+      "id": "defense",
+      "text": {
+        "vi": "Giải thích vì sao cần xác thực trong ECDH.",
+        "en": "Explain why ECDH needs authentication."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — Elliptic Curves",
+      "url": "https://well-kept-secrets.vercel.app/#/elliptic-curves/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "RFC 6090 — Fundamental Elliptic Curve Cryptography Algorithms",
+      "url": "https://www.rfc-editor.org/rfc/rfc6090.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

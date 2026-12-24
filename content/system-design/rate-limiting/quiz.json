@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "rate-limiting",
+  "questions": [
+    {
+      "id": "burst",
+      "type": "single-choice",
+      "objectiveIds": [
+        "quota"
+      ],
+      "prompt": {
+        "vi": "Xô đầy 10 thẻ, 12 lượt đến trước lần nạp tiếp. Bao nhiêu lượt bị chặn?",
+        "en": "Ten tokens remain and 12 requests arrive before refill. How many are rejected?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "2",
+            "en": "2"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "10",
+            "en": "10"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "12",
+            "en": "12"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Mười lượt dùng hết thẻ, hai lượt còn lại bị chặn.",
+        "en": "Ten requests consume all tokens, leaving two rejected."
+      }
+    },
+    {
+      "id": "shared",
+      "type": "single-choice",
+      "objectiveIds": [
+        "quota"
+      ],
+      "prompt": {
+        "vi": "Hai cổng dùng chung 10 thẻ. A vừa dùng 7. B còn bao nhiêu trước khi nạp?",
+        "en": "Two gateways share ten tokens. A spent seven. How many remain for B before refill?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "10",
+            "en": "10"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "7",
+            "en": "7"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "3",
+            "en": "3"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Cả hai trừ từ cùng một xô nên còn 3 thẻ.",
+        "en": "Both debit one bucket, leaving three tokens."
+      }
+    },
+    {
+      "id": "priority",
+      "type": "single-choice",
+      "objectiveIds": [
+        "load"
+      ],
+      "prompt": {
+        "vi": "Mọi khách đều đúng hạn mức nhưng tổng tải quá cao. Cách nào bảo vệ thanh toán?",
+        "en": "Every client complies but total load is excessive. What protects checkout?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Tăng mọi hạn mức",
+            "en": "Raise all limits"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Loại bớt việc nền",
+            "en": "Drop background work"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Thử lại ngay",
+            "en": "Retry immediately"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Bỏ việc ít ưu tiên giải phóng công suất cho thanh toán.",
+        "en": "Dropping low-priority work frees capacity for checkout."
+      }
+    }
+  ]
+}

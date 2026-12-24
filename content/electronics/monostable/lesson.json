@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "monostable",
+  "slug": "monostable",
+  "courseId": "electronics",
+  "moduleId": "timer-555",
+  "order": 1,
+  "title": {
+    "vi": "Tạo một xung với 555 đơn ổn",
+    "en": "A one-shot pulse with the monostable 555"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 8,
+  "prerequisites": [
+    "rc-circuit"
+  ],
+  "renderer": "2d",
+  "simulationId": "monostable",
+  "parameters": [
+    {
+      "id": "r",
+      "label": {
+        "vi": "Điện trở R",
+        "en": "Resistance R"
+      },
+      "type": "slider",
+      "unit": "kΩ",
+      "min": 10,
+      "max": 100,
+      "step": 10,
+      "default": 20
+    },
+    {
+      "id": "c",
+      "label": {
+        "vi": "Điện dung C",
+        "en": "Capacitance C"
+      },
+      "type": "slider",
+      "unit": "µF",
+      "min": 10,
+      "max": 100,
+      "step": 10,
+      "default": 50
+    }
+  ],
+  "steps": [
+    "trigger",
+    "threshold",
+    "duration"
+  ],
+  "learningObjectives": [
+    {
+      "id": "trigger",
+      "text": {
+        "vi": "Giải thích vì sao LED tự tắt sau một lần kích.",
+        "en": "Explain why the LED turns off after one trigger."
+      }
+    },
+    {
+      "id": "duration",
+      "text": {
+        "vi": "Dự đoán độ rộng xung khi đổi R hoặc C.",
+        "en": "Predict pulse width after changing R or C."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Electronics 101 — One-shot timer",
+      "url": "https://electronics-101-six.vercel.app/monostable",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Texas Instruments — NE555 Single Precision Timer",
+      "url": "https://www.ti.com/product/NE555",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

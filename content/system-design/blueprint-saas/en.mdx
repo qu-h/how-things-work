@@ -1,0 +1,36 @@
+## Learning objectives
+
+Explain how to replace an app server without losing durable state. Choose a read path and shard key for a consistency requirement.
+
+## Prerequisites
+
+Know how an application reads and writes a database. Follow the arrows for the selected workload.
+
+## Theory
+
+Software as a service (SaaS) lets organizations share infrastructure. In a project tracker, an organization ID scopes data access and locates records. Verify membership before using the ID for routing.
+
+## Step by step
+
+1. **One machine for the team** — Trace the backup and identify what survives a disk failure. [Authorization](/en/lessons/authorization/?step=owner)
+2. **Move state off the app host** — Compare server counts. Why is replacement easier with just one app server? [Files & Media](/en/lessons/files/?step=objects)
+3. **Roll out one server at a time** — Imagine A is offline. Trace how B accepts work. [Message Queues](/en/lessons/queues/?step=enqueue)
+4. **Reduce primary reads** — Choose where to read yesterday’s report and where to confirm a permission change. [Replication](/en/lessons/replication/?step=lag)
+5. **One write, several read models** — Imagine the stream stalls after a rename. Which stores might show the old name? [Message Queues](/en/lessons/queues/?step=pressure)
+6. **Route by tenant** — Compare the European and default routes. Which tenant could skew load? [Sharding](/en/lessons/sharding/?step=skew)
+
+## Experiment
+
+Compare steps 3 and 4. Send a historical report and a check for a freshly revoked permission to a replica. Replication lag may be acceptable for the report but could wrongly grant access. Redirect that check to an up-to-date authority.
+
+## Common misconceptions
+
+Adding app servers does not distribute a large tenant’s writes. Its shard can still saturate if all its records live together.
+
+## Glossary
+
+A cache stores reusable results. A CDN is a content delivery network serving nearby copies. A shard owns a subset of records. A tenant is one customer organization.
+
+## Model limitations
+
+One third of users are active per workday with about 200 requests each. Peak load is three times average. Workday length and rounding affect estimates. Monthly bills illustrate orders of magnitude at one cloud’s list prices. They are rough estimates. Each diagram isolates selected routes. Server icons represent roles and the gauge gives fleet size.

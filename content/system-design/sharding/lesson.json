@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "sharding",
+  "slug": "sharding",
+  "courseId": "system-design",
+  "moduleId": "data-storage",
+  "order": 5,
+  "title": {
+    "vi": "Phân mảnh dữ liệu",
+    "en": "Sharding"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 11,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "sharding",
+  "parameters": [],
+  "steps": [
+    "single",
+    "ranges",
+    "skew",
+    "hash",
+    "celebrity",
+    "split",
+    "gather",
+    "grow",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "routing",
+      "text": {
+        "vi": "Xác định mảnh đích theo phần dư của giá trị băm.",
+        "en": "Route a row using the remainder of its hash."
+      }
+    },
+    {
+      "id": "tradeoffs",
+      "text": {
+        "vi": "Nhận diện điểm nóng và chi phí khi thay đổi số mảnh.",
+        "en": "Identify hotspots and the cost of resizing."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — Sharding",
+      "url": "https://designed-to-scale.vercel.app/#/sharding/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Microsoft Azure Architecture Center — Sharding Pattern",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/sharding",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

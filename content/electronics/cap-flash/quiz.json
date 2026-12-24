@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "cap-flash",
+  "questions": [
+    {
+      "id": "flash",
+      "type": "single-choice",
+      "objectiveIds": [
+        "flash"
+      ],
+      "prompt": {
+        "vi": "Lúc đèn sáng, dòng qua tụ so với dòng qua đèn thế nào?",
+        "en": "During the flash, how does capacitor current compare with LED current?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "Bằng nhau",
+            "en": "Equal"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "Lớn gấp đôi",
+            "en": "Twice as large"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "Bằng không",
+            "en": "Zero"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "first"
+      ],
+      "explanation": {
+        "vi": "Mạch nối tiếp chỉ có một đường đi cho dòng điện.",
+        "en": "A series circuit has just one current path."
+      }
+    },
+    {
+      "id": "fade",
+      "type": "single-choice",
+      "objectiveIds": [
+        "fade"
+      ],
+      "prompt": {
+        "vi": "Vì sao đèn mờ dần dù nguồn vẫn là 3 V?",
+        "en": "Why does the LED fade with a steady 3 V supply?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "Điện trở tăng dần",
+            "en": "Resistance rises"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "Điện áp tụ tăng làm dòng giảm",
+            "en": "Rising capacitor voltage reduces current"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "Nguồn đảo cực",
+            "en": "The supply reverses"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "second"
+      ],
+      "explanation": {
+        "vi": "Điện áp dành cho đèn và điện trở giảm khi tụ nạp.",
+        "en": "Charging leaves less voltage for the LED and resistor."
+      }
+    },
+    {
+      "id": "repeat",
+      "type": "single-choice",
+      "objectiveIds": [
+        "repeat"
+      ],
+      "prompt": {
+        "vi": "Sau khi đèn tắt, thao tác nào tạo lại chớp sáng mạnh?",
+        "en": "After the light fades, which action restores a bright flash?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "Tạm dừng rồi tiếp tục",
+            "en": "Pause and resume"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "Chờ thêm",
+            "en": "Wait longer"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "Xả tụ rồi bật nguồn",
+            "en": "Discharge and power on"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "third"
+      ],
+      "explanation": {
+        "vi": "Xả tụ đưa điện áp tụ về 0 V để dòng nạp ban đầu lại lớn.",
+        "en": "Discharging returns the capacitor to 0 V so the initial current is large again."
+      }
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+## Learning objectives
+
+Trace card numbers and tokens across two checkout designs. Choose controls for checkout integrity and buyer authentication.
+
+## Prerequisites
+
+Know that browsers load pages from servers and issuers provide cards to buyers.
+
+## Theory
+
+Ask two questions. What could someone obtain from a stolen merchant database? Where would a buyer type their card number if the page changed today? A token limits exposure in the first case. The second requires controls over the page the buyer sees.
+
+The issuer also decides whether to authorize payment. Authentication informs that decision. Even after Alice confirms, a spending limit could still prevent approval.
+
+## Step by step
+
+1. **The £60 jacket** — Check who has authenticated Alice at order time.
+2. **A vault of numbers** — Identify what entered the shop’s records.
+3. **A token in return** — Follow both arrows to locate the card number.
+4. **A changed page** — Compare entry time with token issuance.
+5. **The chat widget** — Find the component outside payment processing.
+6. **Checking page scripts** — Find who reviews the widget.
+7. **Scattered failures** — Predict who can see failures across shops.
+8. **The Tesco Bank case** — Locate where transaction mode can be checked against the card profile.
+9. **The bank asks Alice** — Compare both indicators with the previous step.
+10. **Two factors** — Identify the factor tied to the device.
+11. **A pause worth taking** — Pause before approval and compare the payee.
+12. **Three layers of protection** — Match each control to a moment in checkout.
+
+## Experiment
+
+Pause at step 2 and note both indicators. Predict which stays fixed at step 3. The shop now keeps a token, yet nobody has checked Alice. Jump to step 9 and see the issuer intervene while the shop retains the same kind of record.
+
+## Common misconceptions
+
+**Does a token guarantee a safe page?** Someone could change the page before token issuance.
+
+**Will every purchase trigger a prompt?** Low-risk purchases may pass through 3-D Secure without buyer interaction.
+
+## Glossary
+
+- **Token** stands in for a card number within a permitted scope.
+- **CSP** means Content Security Policy and restricts allowed sources and destinations.
+- **SRI** means Subresource Integrity and checks downloaded resources.
+- **3-D Secure** supports buyer authentication online.
+
+## Model limitations
+
+The incidents are separate examples. Both indicators track Alice’s jacket throughout. The diagram omits card networks and settlement and illustrates the challenge branch only.

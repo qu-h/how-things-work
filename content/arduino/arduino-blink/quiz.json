@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "arduino-blink",
+  "questions": [
+    {
+      "id": "period",
+      "type": "single-choice",
+      "objectiveIds": [
+        "timing"
+      ],
+      "prompt": {
+        "vi": "Sáng 200 ms, tắt 800 ms. Chu kỳ là bao lâu?",
+        "en": "On for 200 ms, off for 800 ms. What is the period?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "200 ms",
+            "en": "200 ms"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "800 ms",
+            "en": "800 ms"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "1000 ms",
+            "en": "1000 ms"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Một chu kỳ gồm cả hai khoảng chờ, tổng là 1000 ms.",
+        "en": "A full cycle includes both waits, totaling 1000 ms."
+      }
+    },
+    {
+      "id": "edge",
+      "type": "single-choice",
+      "objectiveIds": [
+        "timing"
+      ],
+      "prompt": {
+        "vi": "Với thiết lập mặc định, D13 ở mức nào tại 500 ms?",
+        "en": "At the default settings, what is D13 at 500 ms?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "HIGH",
+            "en": "HIGH"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "LOW",
+            "en": "LOW"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "PWM",
+            "en": "PWM"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Đúng 500 ms, lệnh ghi LOW bắt đầu pha tắt.",
+        "en": "The LOW write starts the off phase at exactly 500 ms."
+      }
+    },
+    {
+      "id": "resistor",
+      "type": "single-choice",
+      "objectiveIds": [
+        "current"
+      ],
+      "prompt": {
+        "vi": "LED đỏ đang sáng. Đổi sang 1000 Ω thì dòng là bao nhiêu?",
+        "en": "With the red LED on, what current flows at 1000 Ω?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "3 mA",
+            "en": "3 mA"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "5 mA",
+            "en": "5 mA"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "14 mA",
+            "en": "14 mA"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "LED đỏ sụt 2 V nên điện trở chịu 3 V. Lấy 3 V chia 1000 Ω được 3 mA.",
+        "en": "The red LED drops 2 V, leaving 3 V across 1000 Ω, giving 3 mA."
+      }
+    }
+  ]
+}

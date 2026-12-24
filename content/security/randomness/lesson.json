@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "randomness",
+  "slug": "randomness",
+  "courseId": "security",
+  "moduleId": "secret-codes",
+  "order": 6,
+  "title": {
+    "vi": "Nguồn ngẫu nhiên",
+    "en": "Randomness"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 12,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "randomness",
+  "parameters": [],
+  "steps": [
+    "bits",
+    "state",
+    "clock",
+    "debian",
+    "signing",
+    "boot",
+    "system",
+    "deterministic",
+    "prediction",
+    "policy"
+  ],
+  "learningObjectives": [
+    {
+      "id": "bits",
+      "text": {
+        "vi": "Đếm các chuỗi đồng xác suất.",
+        "en": "Count equally likely strings."
+      }
+    },
+    {
+      "id": "state",
+      "text": {
+        "vi": "Dự đoán hành vi của bộ sinh tất định.",
+        "en": "Predict deterministic generator behavior."
+      }
+    },
+    {
+      "id": "boot",
+      "text": {
+        "vi": "Chọn thời điểm tạo khóa.",
+        "en": "Choose when to generate keys."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — Randomness",
+      "url": "https://well-kept-secrets.vercel.app/#/randomness/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "RFC 6979",
+      "url": "https://www.rfc-editor.org/rfc/rfc6979.html",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "RFC 4086",
+      "url": "https://www.rfc-editor.org/rfc/rfc4086.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

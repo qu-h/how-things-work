@@ -1,0 +1,47 @@
+## Learning objectives
+
+- Identify login details and session IDs exposed over HTTP.
+- Distinguish eavesdropping from changing a response in transit.
+- Predict what remains observable with HTTPS.
+
+## Prerequisites
+
+You only need to know that a browser sends requests and a server replies.
+
+## Theory
+
+When Alice opens her cart, the path identifies the resource. A cookie is a small piece of data the browser stores and includes with matching requests. The shop uses the ID in it to find her signed-in session.
+
+Plain HTTP exposes both path and cookie to an observer on the route. HTTPS uses TLS to authenticate the server, keep content private and detect changes in both directions.
+
+## Step by step
+
+1. Trace the round trip through the café network.
+2. Find the branch to Eve and predict whether masking the field helps.
+3. Move to the cart request. Identify what lets the shop recognize Alice.
+4. Go back one step and explain why HTTPS must cover the entire session.
+5. Compare both legs of the return path. Which version reaches Alice?
+6. Locate the new destination and identify who sends the unintended requests.
+7. Compare the edit indicator with step five.
+8. Distinguish message size from cart contents.
+9. Inspect the issuer link. Does the order pass through it?
+10. Read the warning and check whether it hides content.
+11. Compare with the start and name one check before buying.
+
+## Experiment
+
+Pause at step 5. Predict what happens if a digit in a price changes in transit. Move to steps 7 and 8. HTTP may display the wrong price. With HTTPS the receiver rejects the altered message, yet an observer can still measure traffic volume.
+
+## Common misconceptions
+
+“Only login needs protection.” The session ID still needs protection afterward. Use HTTPS throughout and set Secure to keep the cookie off ordinary HTTP connections.
+
+## Glossary
+
+- Cleartext is content readable without decryption.
+- Integrity protection makes changes detectable.
+- Metadata describes the exchange, such as its timing.
+
+## Model limitations
+
+Eve is assumed to see traffic. Sharing Wi-Fi alone does not establish this. The diagram combines multiple networks and uses illustrative warnings. In step 6 the shop stands in for a resource server.

@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "arduino-knob",
+  "slug": "arduino-knob",
+  "courseId": "arduino",
+  "moduleId": "getting-started",
+  "order": 4,
+  "title": {
+    "vi": "Xoay núm điều chỉnh độ sáng",
+    "en": "Turn a knob"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 10,
+  "prerequisites": [
+    "arduino-button"
+  ],
+  "renderer": "2d",
+  "simulationId": "arduino-knob",
+  "parameters": [
+    {
+      "id": "pot",
+      "type": "slider",
+      "label": {
+        "vi": "Vị trí núm xoay",
+        "en": "Knob position"
+      },
+      "min": 0,
+      "max": 1023,
+      "step": 1,
+      "default": 620
+    },
+    {
+      "id": "color",
+      "type": "select",
+      "label": {
+        "vi": "Màu LED",
+        "en": "LED colour"
+      },
+      "default": "red",
+      "options": [
+        {
+          "value": "red",
+          "label": {
+            "vi": "Đỏ",
+            "en": "Red"
+          }
+        },
+        {
+          "value": "yellow",
+          "label": {
+            "vi": "Vàng",
+            "en": "Yellow"
+          }
+        },
+        {
+          "value": "green",
+          "label": {
+            "vi": "Xanh lá",
+            "en": "Green"
+          }
+        },
+        {
+          "value": "blue",
+          "label": {
+            "vi": "Xanh dương",
+            "en": "Blue"
+          }
+        },
+        {
+          "value": "white",
+          "label": {
+            "vi": "Trắng",
+            "en": "White"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    "wire",
+    "adc",
+    "pwm"
+  ],
+  "learningObjectives": [
+    {
+      "id": "adc",
+      "text": {
+        "vi": "Liên hệ điện áp A0 với mã số đọc được.",
+        "en": "Relate A0 voltage to the measured code."
+      }
+    },
+    {
+      "id": "pwm",
+      "text": {
+        "vi": "Tính giá trị điều chế độ rộng xung (PWM) từ mã đầu vào.",
+        "en": "Calculate pulse-width modulation (PWM) from the input code."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Learn Arduino — Turn a knob",
+      "url": "https://learn-arduino-red.vercel.app/#lesson-4",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Arduino — UNO R3",
+      "url": "https://docs.arduino.cc/hardware/uno-rev3/",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Arduino — AnalogReadSerial",
+      "url": "https://docs.arduino.cc/built-in-examples/basics/AnalogReadSerial/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "vertical-horizontal",
+  "slug": "vertical-horizontal",
+  "courseId": "system-design",
+  "moduleId": "scaling",
+  "order": 1,
+  "title": {
+    "vi": "Mở rộng theo chiều dọc và chiều ngang",
+    "en": "Vertical vs Horizontal"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 15,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "vertical-horizontal",
+  "parameters": [],
+  "steps": [
+    "single",
+    "surge",
+    "upgrade",
+    "limit",
+    "outage",
+    "pool",
+    "night",
+    "autoscale",
+    "sale",
+    "pinned",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "strategy",
+      "text": {
+        "vi": "Phân biệt tăng tài nguyên một máy với thêm máy.",
+        "en": "Distinguish upgrading a machine from adding replicas."
+      }
+    },
+    {
+      "id": "failure",
+      "text": {
+        "vi": "Dự đoán tác động của sự cố và thời gian khởi động.",
+        "en": "Predict the effects of failure and startup delay."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — Vertical vs Horizontal",
+      "url": "https://designed-to-scale.vercel.app/#/vertical-horizontal/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Microsoft Azure Architecture Center — Autoscaling guidance",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/best-practices/auto-scaling",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

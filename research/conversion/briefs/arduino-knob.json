@@ -1,0 +1,208 @@
+{
+  "lessonId": "arduino-knob",
+  "courseId": "arduino",
+  "moduleId": "getting-started",
+  "order": 4,
+  "kind": "lesson",
+  "action": "new",
+  "family": "arduino",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "learn-arduino-red.vercel.app",
+      "sourceId": "knob",
+      "url": "https://learn-arduino-red.vercel.app/#lesson-4"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://learn-arduino-red.vercel.app/#lesson-4",
+      "sourceUrl": "https://learn-arduino-red.vercel.app/",
+      "routeRevalidated": false,
+      "sourceFile": "original/assets/main-3CRPKzgL.js",
+      "data": {
+        "id": "knob",
+        "title": "Turn a knob",
+        "cardTitle": "4. Turn a knob",
+        "thumb": "pot",
+        "heading": "Turn a knob",
+        "lede": "A potentiometer is a resistor with a slider. Turning the knob moves the middle leg anywhere from 0 V to 5 V, and an analog pin turns that into a number.",
+        "features": [
+          [
+            "knob",
+            "Drag around the knob to turn it"
+          ],
+          [
+            "wave",
+            "<code>analogRead()</code> gives 0–1023"
+          ],
+          [
+            "pwm",
+            "<code>analogWrite()</code> dims the LED, 0–255"
+          ]
+        ],
+        "pinout": [
+          [
+            "5V",
+            "Pot (left)",
+            "Top of the voltage divider.",
+            "#d64a3a"
+          ],
+          [
+            "A0",
+            "Pot (middle)",
+            "The wiper: 0–5 V as you turn.",
+            "#3fae6a"
+          ],
+          [
+            "GND",
+            "Pot (right)",
+            "Bottom of the divider.",
+            "#2f3547"
+          ],
+          [
+            "~D9",
+            "220 Ω → LED",
+            "PWM output sets the brightness.",
+            "#f0a53a"
+          ]
+        ],
+        "example": [
+          "<code>analogRead(POT)</code> measures the wiper voltage: 0 V is 0, 5 V is 1023.",
+          "PWM only goes up to 255, so <code>value / 4</code> scales the reading to fit.",
+          "<code>analogWrite(LED, …)</code> pulses pin 9 so fast the LED looks dimmed.",
+          "Open the serial monitor (press Run) to watch the numbers as you turn."
+        ],
+        "specs": [
+          [
+            "Potentiometer",
+            "10 kΩ linear, 270° travel"
+          ],
+          [
+            "ADC",
+            "10-bit, 0–1023"
+          ],
+          [
+            "Resolution",
+            "≈ 4.9 mV per step"
+          ],
+          [
+            "PWM",
+            "8-bit, 0–255 at ~490 Hz"
+          ],
+          [
+            "Read time",
+            "≈ 100 µs per <code>analogRead()</code>"
+          ]
+        ],
+        "params": [
+          {
+            "key": "pot",
+            "part": "pot",
+            "label": "Knob position",
+            "type": "range",
+            "min": 0,
+            "max": 1023,
+            "step": 1,
+            "value": 620
+          },
+          {
+            "key": "color",
+            "part": "led",
+            "label": "Colour",
+            "type": "swatch",
+            "value": "red",
+            "options": [
+              {
+                "value": "red",
+                "label": "Red",
+                "color": "#e8392e"
+              },
+              {
+                "value": "yellow",
+                "label": "Yellow",
+                "color": "#f2c23a"
+              },
+              {
+                "value": "green",
+                "label": "Green",
+                "color": "#3fbf6a"
+              },
+              {
+                "value": "blue",
+                "label": "Blue",
+                "color": "#3d7be0"
+              },
+              {
+                "value": "white",
+                "label": "White",
+                "color": "#f2efe6"
+              }
+            ]
+          }
+        ],
+        "code": "const int POT = A0;\nconst int LED = 9;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(LED, OUTPUT);\n}\n\nvoid loop() {\n  int value = analogRead(POT);  // 0-1023\n  analogWrite(LED, value / 4);  // 0-255\n  Serial.println(value);\n  delay(50);\n}",
+        "callouts": [
+          {
+            "anchor": "part:pot",
+            "icon": "knob",
+            "title": "Potentiometer",
+            "body": "Drag around the knob to turn it.",
+            "x": -162,
+            "y": -350,
+            "w": 252,
+            "side": "bottom",
+            "at": 200,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "pin:A0",
+            "icon": "wave",
+            "wide": true,
+            "title": "Pin A0",
+            "body": "Reads the knob as a number, 0–1023.",
+            "x": -498,
+            "y": 130,
+            "w": 252,
+            "side": "top",
+            "at": 150,
+            "leg": 40,
+            "ring": true
+          },
+          {
+            "anchor": "part:led",
+            "icon": "led",
+            "title": "LED",
+            "body": "Brightness follows the knob.",
+            "x": 290,
+            "y": -350,
+            "w": 238,
+            "side": "bottom",
+            "at": 40,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "pin:D9",
+            "icon": "pwm",
+            "wide": true,
+            "title": "Pin ~9 (PWM)",
+            "body": "Dims the LED with fast pulses.",
+            "x": 270,
+            "y": 160,
+            "w": 238,
+            "side": "left",
+            "at": 46,
+            "leg": 40,
+            "ring": true
+          }
+        ],
+        "sim": "knob"
+      },
+      "omittedExpressions": 0
+    }
+  ]
+}

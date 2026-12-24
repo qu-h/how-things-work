@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "night-light",
+  "slug": "night-light",
+  "courseId": "electronics",
+  "moduleId": "sensors",
+  "order": 2,
+  "title": {
+    "vi": "Đèn đêm tự bật khi trời tối",
+    "en": "A night light that switches on at dusk"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 7,
+  "prerequisites": [
+    "ldr-meter"
+  ],
+  "renderer": "2d",
+  "simulationId": "night-light",
+  "parameters": [
+    {
+      "id": "light",
+      "type": "slider",
+      "unit": "%",
+      "label": {
+        "vi": "Độ sáng của đèn",
+        "en": "Lamp brightness"
+      },
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 80
+    },
+    {
+      "id": "power",
+      "type": "toggle",
+      "default": true,
+      "label": {
+        "vi": "Bật nguồn 3 V",
+        "en": "Enable 3 V supply"
+      }
+    }
+  ],
+  "steps": [
+    "day",
+    "shade",
+    "threshold"
+  ],
+  "learningObjectives": [
+    {
+      "id": "divider",
+      "text": {
+        "vi": "Dự đoán điện áp cực gốc khi che quang trở.",
+        "en": "Predict the base voltage when shading the LDR."
+      }
+    },
+    {
+      "id": "drive",
+      "text": {
+        "vi": "Liên hệ dòng cực gốc với dòng qua LED.",
+        "en": "Relate base current to LED current."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Electronics 101 — Night light",
+      "url": "https://electronics-101-six.vercel.app/night-light",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Adafruit — Using a Photocell",
+      "url": "https://learn.adafruit.com/photocells/using-a-photocell",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

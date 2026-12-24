@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "design-chat",
+  "questions": [
+    {
+      "id": "locate",
+      "type": "single-choice",
+      "objectiveIds": [
+        "routing"
+      ],
+      "prompt": {
+        "vi": "Dữ liệu nào giúp tìm cổng 2 của Bob?",
+        "en": "What locates Bob on gateway 2?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Số thứ tự",
+            "en": "Sequence"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Bản ghi kết nối còn hạn",
+            "en": "Live registry entry"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Đồng hồ Alice",
+            "en": "Alice’s clock"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Cổng gia hạn ánh xạ thiết bị tới cổng bằng nhịp báo.",
+        "en": "Heartbeats renew the device-to-gateway mapping."
+      }
+    },
+    {
+      "id": "duplicate",
+      "type": "single-choice",
+      "objectiveIds": [
+        "sync"
+      ],
+      "prompt": {
+        "vi": "Tin đã lưu, xác nhận mất. Alice nên gửi lại thế nào?",
+        "en": "A commit succeeded but its acknowledgement vanished. How should Alice retry?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Dùng lại mã tin",
+            "en": "Reuse the ID"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Tạo mã mới",
+            "en": "Generate a new ID"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Đổi đồng hồ",
+            "en": "Change the clock"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Mã ổn định cho phép tìm lại bản ghi đã lưu và xác nhận lại.",
+        "en": "A stable ID lets the service find and acknowledge the existing row."
+      }
+    },
+    {
+      "id": "gap",
+      "type": "single-choice",
+      "objectiveIds": [
+        "sync"
+      ],
+      "prompt": {
+        "vi": "Máy có đủ đến 41 rồi nhận 43. Giữ mốc nào?",
+        "en": "The device has everything through 41 and then receives 43. Which cursor should it keep?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "43",
+            "en": "43"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "42",
+            "en": "42"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "41",
+            "en": "41"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Giữ 41 để lần lấy tiếp theo bao gồm tin 42 đang thiếu.",
+        "en": "Keeping 41 includes missing message 42 in the next fetch."
+      }
+    }
+  ]
+}

@@ -1,0 +1,1342 @@
+{
+  "schemaVersion": 1,
+  "id": "cheatsheet-design",
+  "courseId": "system-design",
+  "title": {
+    "vi": "Thiết kế hệ thống hoàn chỉnh",
+    "en": "Whole Systems"
+  },
+  "summary": {
+    "vi": "Áp dụng cùng một quy trình cho dịch vụ rút gọn liên kết, bảng tin và ứng dụng trò chuyện. Dùng lưu lượng và yêu cầu bắt buộc để chọn kiến trúc.",
+    "en": "Design a link shortener, news feed and chat service using workload estimates and the guarantees each product must keep."
+  },
+  "relatedModule": "whole-systems",
+  "sections": [
+    {
+      "kind": "path",
+      "title": {
+        "vi": "Trình tự một buổi thiết kế",
+        "en": "A design session, in order"
+      },
+      "note": {
+        "vi": "Cả ba ví dụ dùng chung phương pháp. Hãy tìm lý do đằng sau từng lựa chọn.",
+        "en": "All three walkthroughs follow it. Notice the method more than the answers."
+      },
+      "steps": [
+        {
+          "title": {
+            "vi": "Yêu cầu",
+            "en": "Requirements"
+          },
+          "text": {
+            "vi": "Hệ thống cần làm gì và điều gì quan trọng nhất?",
+            "en": "What must it do, and what matters most?"
+          },
+          "see": {
+            "lessonId": "design-url-shortener",
+            "step": "brief"
+          }
+        },
+        {
+          "title": {
+            "vi": "Ước tính",
+            "en": "Estimates"
+          },
+          "text": {
+            "vi": "Tải bao nhiêu và mỗi lượt ghi kéo theo bao nhiêu lượt đọc?",
+            "en": "How much of it? How many reads per write?"
+          },
+          "see": {
+            "lessonId": "design-url-shortener",
+            "step": "volume"
+          }
+        },
+        {
+          "title": {
+            "vi": "API và dữ liệu",
+            "en": "API and data"
+          },
+          "text": {
+            "vi": "Xác định điểm cuối và bảng dữ liệu phục vụ chúng.",
+            "en": "The endpoints, and the table behind them."
+          },
+          "see": {
+            "lessonId": "design-url-shortener",
+            "step": "baseline"
+          }
+        },
+        {
+          "title": {
+            "vi": "Bản phác thảo",
+            "en": "First draft"
+          },
+          "text": {
+            "vi": "Chọn phương án đơn giản nhất đáp ứng yêu cầu.",
+            "en": "The simplest design that meets the brief."
+          },
+          "see": {
+            "lessonId": "design-news-feed",
+            "step": "pull"
+          }
+        },
+        {
+          "title": {
+            "vi": "Phân tích sâu",
+            "en": "Deep dives"
+          },
+          "text": {
+            "vi": "Tìm điểm nghẽn đầu tiên, xử lý rồi đánh giá lại.",
+            "en": "Find what breaks first. Fix it. Repeat."
+          },
+          "see": {
+            "lessonId": "design-news-feed",
+            "step": "tail"
+          }
+        },
+        {
+          "title": {
+            "vi": "Sự cố",
+            "en": "Failures"
+          },
+          "text": {
+            "vi": "Xét hỏng thành phần, mất cache và hành vi lạm dụng.",
+            "en": "A part dies, a cache is wiped, someone abuses it."
+          },
+          "see": {
+            "lessonId": "design-chat",
+            "step": "failure"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Thiết kế tổng thể và thiết kế chi tiết · Hai mức chi tiết",
+        "en": "HLD & LLD · Two zoom levels"
+      },
+      "kind": "lookup",
+      "rows": [
+        {
+          "when": {
+            "vi": "Phạm vi",
+            "en": "Scope"
+          },
+          "use": {
+            "vi": "HLD và LLD",
+            "en": "HLD and LLD"
+          },
+          "why": {
+            "vi": "HLD mô tả toàn hệ thống trên một trang. LLD đi sâu vào một thành phần.",
+            "en": "Fit the high-level design (HLD) on one page. Low-level design (LLD) zooms into one component."
+          },
+          "see": {
+            "lessonId": "hld-lld",
+            "step": "zoom"
+          }
+        },
+        {
+          "when": {
+            "vi": "Liên kết giữa dịch vụ",
+            "en": "Service links"
+          },
+          "use": {
+            "vi": "HLD",
+            "en": "HLD"
+          },
+          "why": {
+            "vi": "Trên sơ đồ tổng thể, nối dịch vụ, kho dữ liệu và hàng đợi để thể hiện ai gọi ai và dữ liệu ở đâu.",
+            "en": "Connect services, stores and queues to show communication and ownership."
+          },
+          "see": {
+            "lessonId": "hld-lld",
+            "step": "map"
+          }
+        },
+        {
+          "when": {
+            "vi": "Nội bộ thành phần",
+            "en": "Component internals"
+          },
+          "use": {
+            "vi": "LLD",
+            "en": "LLD"
+          },
+          "why": {
+            "vi": "Trong từng thành phần, mô tả lớp, bảng và trạng thái để nhóm tự điều chỉnh cách thực hiện.",
+            "en": "Describe classes, tables and states inside a component so its team can iterate independently."
+          },
+          "see": {
+            "lessonId": "hld-lld",
+            "step": "inside"
+          }
+        },
+        {
+          "when": {
+            "vi": "Thay đổi liên nhóm",
+            "en": "Cross-team changes"
+          },
+          "use": {
+            "vi": "Thống nhất HLD",
+            "en": "Agree on HLD"
+          },
+          "why": {
+            "vi": "Thay đổi tổng thể cần các bên đồng thuận. Đưa phần giải thích dài của từng hộp vào thiết kế chi tiết.",
+            "en": "Agree on system-wide changes across teams. Move lengthy explanations of individual boxes into the LLD."
+          },
+          "see": {
+            "lessonId": "hld-lld",
+            "step": "recap"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Thiết kế tổng thể và thiết kế chi tiết · Hợp đồng",
+        "en": "HLD & LLD · Where they meet: contracts"
+      },
+      "kind": "list",
+      "items": [
+        {
+          "text": {
+            "vi": "Giữ nguyên ý nghĩa của POST /orders và OrderPlaced khi viết lại nội bộ. Khi đổi hợp đồng API hay sự kiện, thống nhất cách chạy song song hai phiên bản.",
+            "en": "Preserve POST /orders and OrderPlaced semantics during rewrites. Coordinate contract changes and support both versions during migration."
+          },
+          "see": {
+            "lessonId": "hld-lld",
+            "step": "contract"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Thiết kế tổng thể và thiết kế chi tiết · Trạng thái và lược đồ",
+        "en": "HLD & LLD · What LLD pins down"
+      },
+      "kind": "list",
+      "items": [
+        {
+          "text": {
+            "vi": "Cho hủy đơn đã đặt hoặc đã trả tiền đến trước lúc bếp bắt đầu. Lập chỉ mục (user_id, created_at) cho lịch sử và quy định cách xử lý yêu cầu trùng hoặc thanh toán hết hạn chờ.",
+            "en": "Allow cancellation of placed or paid orders until cooking starts. Index (user_id, created_at) for history and define behavior for duplicates and payment timeouts."
+          },
+          "see": {
+            "lessonId": "hld-lld",
+            "step": "states"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Thiết kế tổng thể và thiết kế chi tiết · Đánh đổi khi chọn thành phần",
+        "en": "HLD & LLD · Every arrow is a trade-off"
+      },
+      "kind": "lookup",
+      "rows": [
+        {
+          "when": {
+            "vi": "Giao đồ ăn",
+            "en": "Food delivery"
+          },
+          "use": {
+            "vi": "Sự kiện, giao dịch và kho theo khóa",
+            "en": "Events, transactions and key–value storage"
+          },
+          "why": {
+            "vi": "Phát sự kiện cho tài xế để đơn không phải chờ phân công. Thanh toán cần giao dịch quan hệ. Vị trí chỉ cần ghi đè giá trị mới nhất theo khóa với 40.000 lượt ghi mỗi giây.",
+            "en": "Publish an event so ordering can proceed before courier assignment. Use relational transactions for payments and a key–value store for 40,000 latest-location overwrites per second."
+          },
+          "see": {
+            "lessonId": "hld-lld",
+            "step": "events"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Thiết kế tổng thể và thiết kế chi tiết · Chọn đúng mức chi tiết",
+        "en": "HLD & LLD · The wrong level"
+      },
+      "kind": "list",
+      "items": [
+        {
+          "text": {
+            "vi": "Dành 20 phút vẽ lớp có thể bỏ sót tải 40.000 cập nhật mỗi giây. Sau sơ đồ tổng thể, chọn một hoặc hai rủi ro để giải thích kỹ, như cách tránh thu tiền hai lần.",
+            "en": "Spending 20 minutes on classes can hide 40,000 updates per second. Follow the overview with one or two risks, such as preventing duplicate charges."
+          },
+          "see": {
+            "lessonId": "hld-lld",
+            "step": "risk"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Dịch vụ rút gọn liên kết · Ước tính tải",
+        "en": "A URL shortener · The numbers"
+      },
+      "note": {
+        "vi": "100 triệu liên kết mỗi tháng ≈ 40 lượt ghi/giây. Mỗi liên kết mở 100 lần nên có khoảng 4.000 lượt đọc/giây, cao điểm gấp 3 đạt 12.000. Sau 5 năm, 6 tỷ hàng × 500 byte ≈ 3 TB.",
+        "en": "100 million links per month means about 40 writes/s. At 100 opens each, expect 4,000 reads/s and a 3× peak of 12,000. Five years gives 6 billion rows × 500 bytes ≈ 3 TB."
+      },
+      "kind": "numbers",
+      "rows": [
+        {
+          "label": {
+            "vi": "100 triệu liên kết mỗi tháng",
+            "en": "100 million links per month"
+          },
+          "value": {
+            "vi": "≈ 40 lượt ghi mỗi giây",
+            "en": "≈ 40 writes per second"
+          },
+          "see": {
+            "lessonId": "design-url-shortener",
+            "step": "volume"
+          }
+        },
+        {
+          "label": {
+            "vi": "100 lượt mở mỗi liên kết",
+            "en": "100 opens per link"
+          },
+          "value": {
+            "vi": "≈ 4.000 lượt đọc mỗi giây",
+            "en": "≈ 4,000 reads per second"
+          }
+        },
+        {
+          "label": {
+            "vi": "Cao điểm gấp 3",
+            "en": "3× peak"
+          },
+          "value": {
+            "vi": "≈ 12.000 lượt đọc mỗi giây",
+            "en": "≈ 12,000 reads per second"
+          }
+        },
+        {
+          "label": {
+            "vi": "Lưu 5 năm",
+            "en": "5 years retained"
+          },
+          "value": {
+            "vi": "6 tỷ hàng · ≈ 3 TB",
+            "en": "6 billion rows · ≈ 3 TB"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Dịch vụ rút gọn liên kết · Kiến trúc cuối cùng",
+        "en": "A URL shortener · The finished design"
+      },
+      "kind": "lookup",
+      "rows": [
+        {
+          "when": {
+            "vi": "Đọc nhiều",
+            "en": "Read-heavy workload"
+          },
+          "use": {
+            "vi": "Cache và chuyển hướng tạm",
+            "en": "Cache and temporary redirects"
+          },
+          "why": {
+            "vi": "Hoán vị bộ đếm rồi mã hóa cơ số 62. Tra cache trước kho khóa–giá trị phân vùng theo mã, trả 302 và cộng lượt nhấp từ luồng mỗi vài giây. Giới hạn tốc độ, kiểm tra đích và đặt hạn để giảm lạm dụng.",
+            "en": "Permute a counter and encode in base 62. Check cache before hash-partitioned storage, return 302 and aggregate clicks from a stream every few seconds. Limit rates, check destinations and expire links."
+          },
+          "see": {
+            "lessonId": "design-url-shortener",
+            "step": "review"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Dịch vụ rút gọn liên kết · Sinh mã",
+        "en": "A URL shortener · Where codes come from"
+      },
+      "kind": "lookup",
+      "rows": [
+        {
+          "when": {
+            "vi": "Băm rút gọn",
+            "en": "Truncated hash"
+          },
+          "use": {
+            "vi": "Xử lý trùng",
+            "en": "Handle collisions"
+          },
+          "why": {
+            "vi": "Với 7 ký tự, 62⁷ ≈ 3,5 nghìn tỷ mã. Cắt ngắn giá trị băm vẫn có nguy cơ trùng đáng kể quanh 2 triệu liên kết.",
+            "en": "Seven characters yield 62⁷ ≈ 3.5 trillion codes. Truncated hashes already carry substantial collision risk near 2 million links."
+          },
+          "see": {
+            "lessonId": "design-url-shortener",
+            "step": "collision"
+          }
+        },
+        {
+          "when": {
+            "vi": "Bộ đếm",
+            "en": "Counter"
+          },
+          "use": {
+            "vi": "Cơ số 62",
+            "en": "Base 62"
+          },
+          "why": {
+            "vi": "Bộ đếm mã hóa cơ số 62 giữ tính duy nhất nhưng để lộ thứ tự.",
+            "en": "A base-62 counter preserves uniqueness but exposes sequence."
+          },
+          "see": {
+            "lessonId": "design-url-shortener",
+            "step": "counter"
+          }
+        },
+        {
+          "when": {
+            "vi": "Ẩn thứ tự",
+            "en": "Hide sequence"
+          },
+          "use": {
+            "vi": "Hoán vị hoặc chọn ngẫu nhiên",
+            "en": "Permutation or random choice"
+          },
+          "why": {
+            "vi": "Hoán vị một-một giữ mã duy nhất. Nếu chọn ngẫu nhiên 7 ký tự, kiểm tra trùng và thử lại. Dữ liệu riêng vẫn cần kiểm tra quyền.",
+            "en": "A one-to-one permutation preserves uniqueness. For random 7-character codes, check collisions and retry. Enforce access controls for private data."
+          },
+          "see": {
+            "lessonId": "design-url-shortener",
+            "step": "permute"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Dịch vụ rút gọn liên kết · 301 hay 302",
+        "en": "A URL shortener · 301 or 302"
+      },
+      "kind": "lookup",
+      "rows": [
+        {
+          "when": {
+            "vi": "Cần đếm từng lượt",
+            "en": "Count every visit"
+          },
+          "use": {
+            "vi": "302 thay cho 301",
+            "en": "302 over 301"
+          },
+          "why": {
+            "vi": "Trình duyệt có thể nhớ 301 và bỏ qua máy chủ. Dùng 302 với chính sách không lưu ở trình duyệt để đếm lượt, đổi đích hoặc chặn liên kết hết hạn. Cache máy chủ gánh phần tải tăng thêm.",
+            "en": "Browsers may reuse a 301 and bypass the service. Use 302 with browser caching disabled for counting, edits and expiry. Absorb extra reads in the server cache."
+          },
+          "see": {
+            "lessonId": "design-url-shortener",
+            "step": "redirect"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Dịch vụ rút gọn liên kết · Cache và phân vùng",
+        "en": "A URL shortener · Details that bite"
+      },
+      "kind": "list",
+      "items": [
+        {
+          "text": {
+            "vi": "Cache cả kết quả không tìm thấy trong thời gian ngắn. Với liên kết bất biến, đặt hạn lưu và loại mục lâu chưa dùng. Ví dụ cache đáp ứng khoảng 90% lượt chuyển hướng.",
+            "en": "Briefly cache misses too. Use TTL and least-recently-used eviction for immutable links. Here the cache serves about 90% of redirects."
+          },
+          "see": {
+            "lessonId": "design-url-shortener",
+            "step": "cache"
+          }
+        },
+        {
+          "text": {
+            "vi": "Chia theo giá trị băm của mã để tránh dồn tải vào phân vùng hôm nay. Ghi sự kiện nhấp ngoài đường trả lời.",
+            "en": "Hash codes across partitions to avoid a hotspot on today’s data. Record clicks outside the response path."
+          },
+          "see": {
+            "lessonId": "design-url-shortener",
+            "step": "partition"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Bảng tin · Ước tính tải",
+        "en": "A news feed · The numbers"
+      },
+      "note": {
+        "vi": "Mở bảng tin dưới 200 ms. Bài mới có thể xuất hiện muộn vài giây. 200 triệu người mở 10 lần/ngày ≈ 23.000 lượt đọc/giây. 50 triệu bài/ngày ≈ 600 bài/giây. Mỗi bài tương ứng khoảng 40 lượt đọc, mỗi người theo dõi khoảng 200 tài khoản.",
+        "en": "Open a feed in under 200 ms. A new post can take a few seconds to appear. 200 million people opening 10 times daily gives about 23,000 reads/s. At 50 million posts/day, roughly 600/s, expect 40 reads per post and 200 follows per typical reader."
+      },
+      "kind": "numbers",
+      "rows": [
+        {
+          "label": {
+            "vi": "Thời gian mở",
+            "en": "Opening latency"
+          },
+          "value": {
+            "vi": "Dưới 200 ms",
+            "en": "Under 200 ms"
+          },
+          "see": {
+            "lessonId": "design-news-feed",
+            "step": "goal"
+          }
+        },
+        {
+          "label": {
+            "vi": "Lượt đọc mỗi giây",
+            "en": "Reads per second"
+          },
+          "value": {
+            "vi": "≈ 23.000",
+            "en": "≈ 23,000"
+          },
+          "see": {
+            "lessonId": "design-news-feed",
+            "step": "traffic"
+          }
+        },
+        {
+          "label": {
+            "vi": "Bài mỗi giây",
+            "en": "Posts per second"
+          },
+          "value": {
+            "vi": "≈ 600",
+            "en": "≈ 600"
+          }
+        },
+        {
+          "label": {
+            "vi": "Lượt đọc mỗi bài",
+            "en": "Reads per post"
+          },
+          "value": {
+            "vi": "≈ 40",
+            "en": "≈ 40"
+          }
+        },
+        {
+          "label": {
+            "vi": "Số tài khoản theo dõi",
+            "en": "Typical follow count"
+          },
+          "value": {
+            "vi": "200",
+            "en": "200"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Bảng tin · Kéo hay đẩy",
+        "en": "A news feed · Pull or push"
+      },
+      "kind": "lookup",
+      "rows": [
+        {
+          "when": {
+            "vi": "Ghi đơn giản",
+            "en": "Simple writes"
+          },
+          "use": {
+            "vi": "Kéo",
+            "en": "Pull"
+          },
+          "why": {
+            "vi": "Kéo khi đọc chỉ ghi bài một lần nhưng phải gom và sắp theo thời gian từ 200 tác giả.",
+            "en": "Pull inserts once but merges 200 authors by time on each read."
+          },
+          "see": {
+            "lessonId": "design-news-feed",
+            "step": "pull"
+          }
+        },
+        {
+          "when": {
+            "vi": "Chậm khi đọc",
+            "en": "Read latency"
+          },
+          "use": {
+            "vi": "Đo các phân mảnh",
+            "en": "Measure shard latency"
+          },
+          "why": {
+            "vi": "23.000 × 200 = 4,6 triệu lượt tra/giây. Mỗi lần mở phải chờ phân mảnh chậm nhất.",
+            "en": "23,000 × 200 = 4.6 million lookups/s. Each read waits for its slowest shard."
+          },
+          "see": {
+            "lessonId": "design-news-feed",
+            "step": "tail"
+          }
+        },
+        {
+          "when": {
+            "vi": "Đọc nhiều",
+            "en": "Many reads"
+          },
+          "use": {
+            "vi": "Đẩy",
+            "en": "Push"
+          },
+          "why": {
+            "vi": "Đẩy khi ghi qua hàng đợi cần 600 × 200 = 120.000 lượt ghi cache/giây. Khi mở chỉ đọc một danh sách.",
+            "en": "Queued push costs 600 × 200 = 120,000 cache writes/s and leaves one list to read."
+          },
+          "see": {
+            "lessonId": "design-news-feed",
+            "step": "push"
+          }
+        },
+        {
+          "when": {
+            "vi": "Tài khoản lớn",
+            "en": "Large audience"
+          },
+          "use": {
+            "vi": "Ước tính thời gian đẩy",
+            "en": "Estimate fan-out time"
+          },
+          "why": {
+            "vi": "Tài khoản có 50 triệu người theo dõi cần 50 triệu lượt ghi. Với 100.000 lượt/giây sẽ mất 500 giây, hơn 8 phút.",
+            "en": "A star with 50 million followers needs 50 million writes. At 100,000/s that takes 500 seconds, over 8 minutes."
+          },
+          "see": {
+            "lessonId": "design-news-feed",
+            "step": "star"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Bảng tin · Kiến trúc cuối cùng",
+        "en": "A news feed · The finished design"
+      },
+      "kind": "lookup",
+      "rows": [
+        {
+          "when": {
+            "vi": "Sửa bài",
+            "en": "Editing posts"
+          },
+          "use": {
+            "vi": "Lưu mã",
+            "en": "Store IDs"
+          },
+          "why": {
+            "vi": "Chỉ giữ 800 mã bài mới nhất để sửa hoặc xóa nội dung ở một nơi.",
+            "en": "Keep only the newest 800 post IDs so edits and deletions happen in one place."
+          },
+          "see": {
+            "lessonId": "design-news-feed",
+            "step": "ids"
+          }
+        },
+        {
+          "when": {
+            "vi": "Tài khoản lớn",
+            "en": "Large audience"
+          },
+          "use": {
+            "vi": "Kéo khi đọc",
+            "en": "Pull on read"
+          },
+          "why": {
+            "vi": "Với tài khoản trên khoảng 100.000 người theo dõi, kéo bài khi đọc và trộn vào danh sách đã có.",
+            "en": "Above roughly 100,000 followers, pull the author’s posts at read time and merge them."
+          },
+          "see": {
+            "lessonId": "design-news-feed",
+            "step": "hybrid"
+          }
+        },
+        {
+          "when": {
+            "vi": "Người dùng vắng lâu",
+            "en": "Inactive users"
+          },
+          "use": {
+            "vi": "Dựng khi trở lại",
+            "en": "Rebuild on return"
+          },
+          "why": {
+            "vi": "Ngừng đẩy cho người dùng lâu không hoạt động. Dựng lại khi họ quay lại.",
+            "en": "Skip inactive readers and rebuild feeds on return."
+          },
+          "see": {
+            "lessonId": "design-news-feed",
+            "step": "active"
+          }
+        },
+        {
+          "when": {
+            "vi": "Cuộn trang",
+            "en": "Scrolling"
+          },
+          "use": {
+            "vi": "Con trỏ",
+            "en": "Cursor"
+          },
+          "why": {
+            "vi": "Dùng con trỏ để lấy 20 bài cũ hơn bài 9017. Bài mới sẽ làm xê dịch số trang.",
+            "en": "Fetch 20 posts older than post 9017 with a cursor. New posts shift page numbers."
+          },
+          "see": {
+            "lessonId": "design-news-feed",
+            "step": "cursor"
+          }
+        },
+        {
+          "when": {
+            "vi": "Lượng theo dõi chênh lệch",
+            "en": "Uneven follow counts"
+          },
+          "use": {
+            "vi": "Kết hợp",
+            "en": "Hybrid"
+          },
+          "why": {
+            "vi": "Kết hợp đẩy cho đa số tác giả và kéo cho nhóm có lượng theo dõi lớn để kiểm soát chi phí.",
+            "en": "Push ordinary posts and pull high-fan-out authors to bound write costs."
+          },
+          "see": {
+            "lessonId": "design-news-feed",
+            "step": "recap"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Bảng tin · Dữ liệu gốc và bản dựng lại",
+        "en": "A news feed · Truth and convenience"
+      },
+      "kind": "list",
+      "items": [
+        {
+          "text": {
+            "vi": "Bài viết và quan hệ theo dõi là dữ liệu gốc. Danh sách bảng tin có thể dựng lại.",
+            "en": "Posts and follow relationships are authoritative. Feed lists are derived."
+          },
+          "see": {
+            "lessonId": "design-news-feed",
+            "step": "ids"
+          }
+        },
+        {
+          "text": {
+            "vi": "200 triệu danh sách × 800 mã × 8 byte ≈ 1,3 TB bộ nhớ, chưa tính chi phí quản lý.",
+            "en": "200 million lists × 800 IDs × 8 bytes ≈ 1.3 TB before overhead."
+          },
+          "see": {
+            "lessonId": "design-news-feed",
+            "step": "active"
+          }
+        },
+        {
+          "text": {
+            "vi": "Khi mất cache, giới hạn số lượt dựng lại, chỉ làm khi có yêu cầu và tạm hiển thị ít bài hơn.",
+            "en": "After cache loss, cap concurrent rebuilds, pull on demand and temporarily serve shorter feeds."
+          },
+          "see": {
+            "lessonId": "design-news-feed",
+            "step": "rebuild"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Hệ thống trò chuyện · Ước tính tải",
+        "en": "A chat system · The numbers"
+      },
+      "note": {
+        "vi": "Ưu tiên giữ tin, đúng thứ tự và chỉ hiển thị một lần. Khi cả hai trực tuyến, mục tiêu là dưới 200 ms. 50 triệu người × 40 tin/ngày ≈ 23.000 tin/giây. Mỗi tin 200 byte tạo 400 GB/ngày. Cao điểm 20 triệu kết nối ÷ 200.000 mỗi máy ≈ 100 cổng.",
+        "en": "Preserve messages, order and single display first. Target under 200 ms when both parties are online. 50 million users × 40 messages/day ≈ 23,000/s. At 200 bytes each that is 400 GB/day. Peak 20 million connections ÷ 200,000 per gateway ≈ 100 gateways."
+      },
+      "kind": "numbers",
+      "rows": [
+        {
+          "label": {
+            "vi": "Hai bên trực tuyến",
+            "en": "Both online"
+          },
+          "value": {
+            "vi": "Dưới 200 ms",
+            "en": "Under 200 ms"
+          },
+          "see": {
+            "lessonId": "design-chat",
+            "step": "goal"
+          }
+        },
+        {
+          "label": {
+            "vi": "Tin mỗi giây",
+            "en": "Messages per second"
+          },
+          "value": {
+            "vi": "≈ 23.000",
+            "en": "≈ 23,000"
+          },
+          "see": {
+            "lessonId": "design-chat",
+            "step": "load"
+          }
+        },
+        {
+          "label": {
+            "vi": "Dung lượng mỗi ngày",
+            "en": "Daily volume"
+          },
+          "value": {
+            "vi": "≈ 400 GB",
+            "en": "≈ 400 GB"
+          }
+        },
+        {
+          "label": {
+            "vi": "Kết nối cao điểm",
+            "en": "Peak connections"
+          },
+          "value": {
+            "vi": "20 triệu",
+            "en": "20 million"
+          }
+        },
+        {
+          "label": {
+            "vi": "Số cổng",
+            "en": "Gateways"
+          },
+          "value": {
+            "vi": "≈ 100",
+            "en": "≈ 100"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Hệ thống trò chuyện · Kiến trúc cuối cùng",
+        "en": "A chat system · The finished design"
+      },
+      "kind": "lookup",
+      "rows": [
+        {
+          "when": {
+            "vi": "Gửi tin đáng tin cậy",
+            "en": "Reliable messaging"
+          },
+          "use": {
+            "vi": "WebSocket và lưu bền",
+            "en": "WebSockets and durable storage"
+          },
+          "why": {
+            "vi": "Cổng giữ WebSocket. Sổ đăng ký dùng nhịp báo để nối người dùng với cổng. Dịch vụ lưu trước khi chuyển, đánh số theo hội thoại và đồng bộ phần thiếu qua con trỏ.",
+            "en": "Gateways hold WebSockets. Heartbeats refresh the user-to-gateway registry. Persist before delivery, sequence by conversation and fill gaps by cursor."
+          },
+          "see": {
+            "lessonId": "design-chat",
+            "step": "recap"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Hệ thống trò chuyện · Đường đi của một tin",
+        "en": "A chat system · One message, step by step"
+      },
+      "kind": "path",
+      "steps": [
+        {
+          "title": {
+            "vi": "Gửi",
+            "en": "Send"
+          },
+          "text": {
+            "vi": "Thiết bị tạo mã tin rồi gửi qua WebSocket. Tra sổ đăng ký để xác định cổng người nhận.",
+            "en": "The device assigns a message ID and sends over WebSocket. Look up the recipient’s gateway."
+          },
+          "see": {
+            "lessonId": "design-chat",
+            "step": "registry"
+          }
+        },
+        {
+          "title": {
+            "vi": "Lưu và chuyển",
+            "en": "Store and deliver"
+          },
+          "text": {
+            "vi": "Máy chủ gán số thứ tự và lưu bền trước khi báo ✓. Chuyển tới cổng đích. ✓✓ nghĩa là thiết bị đã nhận.",
+            "en": "Assign a sequence number and persist before ✓. Forward to the gateway. ✓✓ means device delivery."
+          },
+          "see": {
+            "lessonId": "design-chat",
+            "step": "commit"
+          }
+        },
+        {
+          "title": {
+            "vi": "Đồng bộ khi trở lại",
+            "en": "Catch up"
+          },
+          "text": {
+            "vi": "Nếu ngoại tuyến, gửi thông báo đẩy. Khi kết nối lại, lấy mọi tin sau mốc 41.",
+            "en": "Send a push notification when offline. On reconnect, fetch everything after sequence 41."
+          },
+          "see": {
+            "lessonId": "design-chat",
+            "step": "offline"
+          }
+        },
+        {
+          "title": {
+            "vi": "Thử lại",
+            "en": "Retry"
+          },
+          "text": {
+            "vi": "Khi thử lại, giữ nguyên mã tin để loại trùng. Sắp theo số máy chủ cấp vì đồng hồ thiết bị có thể lệch.",
+            "en": "Reuse the message ID on retry for deduplication. Order by server sequence because device clocks can drift."
+          },
+          "see": {
+            "lessonId": "design-chat",
+            "step": "retry"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Hệ thống trò chuyện · Nhóm và trạng thái trực tuyến",
+        "en": "A chat system · Groups and presence"
+      },
+      "kind": "list",
+      "items": [
+        {
+          "text": {
+            "vi": "Nhóm vài trăm người có thể lưu một bản và đẩy cho thành viên trực tuyến. Kênh 100.000 người lấy tin khi mở.",
+            "en": "Store once and push to online members for groups of a few hundred. A 100,000-member channel fetches on open."
+          },
+          "see": {
+            "lessonId": "design-chat",
+            "step": "group"
+          }
+        },
+        {
+          "text": {
+            "vi": "Suy ra trạng thái trực tuyến từ nhịp báo. Chỉ cập nhật cho người đang xem và bỏ qua việc lưu trạng thái đang gõ.",
+            "en": "Infer presence from heartbeats, notify only active observers and discard typing indicators."
+          },
+          "see": {
+            "lessonId": "design-chat",
+            "step": "presence"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Hệ thống trò chuyện · Khi cổng gặp sự cố",
+        "en": "A chat system · When a gateway dies"
+      },
+      "kind": "list",
+      "items": [
+        {
+          "text": {
+            "vi": "Tách nghiệp vụ khỏi cổng để cập nhật logic mà không ngắt 20 triệu kết nối. Rút tải dần trước khi thay cổng.",
+            "en": "Separate business logic so changes leave 20 million connections intact. Drain gateways before replacement."
+          },
+          "see": {
+            "lessonId": "design-chat",
+            "step": "split"
+          }
+        },
+        {
+          "text": {
+            "vi": "Một cổng hỏng có thể ngắt 200.000 kết nối. Tăng dần khoảng chờ kèm độ lệch ngẫu nhiên, đăng ký cổng mới và đồng bộ từ con trỏ.",
+            "en": "One failure can disconnect 200,000 sockets. Reconnect with exponential backoff and jitter, register the new gateway and sync from the cursor."
+          },
+          "see": {
+            "lessonId": "design-chat",
+            "step": "failure"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Các bước liên quan",
+        "en": "Related steps"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Đẩy sự kiện nhấp vào luồng để chuyển hướng không phải chờ thống kê.",
+            "en": "Stream click events so redirects do not wait for analytics."
+          },
+          "see": {
+            "lessonId": "design-url-shortener",
+            "step": "clicks"
+          }
+        },
+        {
+          "text": {
+            "vi": "Dùng lại mã tin khi mất xác nhận để tránh tạo bản sao.",
+            "en": "Retry with the same message ID after a lost acknowledgement to avoid duplicates."
+          },
+          "see": {
+            "lessonId": "design-chat",
+            "step": "retry"
+          }
+        },
+        {
+          "text": {
+            "vi": "Tra cổng đang giữ kết nối của người nhận trước khi chuyển tin.",
+            "en": "Look up the gateway holding the recipient’s connection before forwarding."
+          },
+          "see": {
+            "lessonId": "design-chat",
+            "step": "registry"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "numbers",
+      "title": {
+        "vi": "Các con số cần nhớ",
+        "en": "Numbers to remember"
+      },
+      "note": {
+        "vi": "Các giá trị minh họa cho tình huống trong bài.",
+        "en": "These figures illustrate the lesson scenarios."
+      },
+      "rows": [
+        {
+          "label": {
+            "vi": "Số mã gồm 7 ký tự cơ số 62, tức 62⁷",
+            "en": "codes in seven base-62 characters: 62⁷"
+          },
+          "value": {
+            "vi": "3,5 nghìn tỷ",
+            "en": "3.5 trillion"
+          }
+        },
+        {
+          "label": {
+            "vi": "Lượt đọc trên lượt ghi liên kết",
+            "en": "reads per write in a link shortener"
+          },
+          "value": {
+            "vi": "100 : 1",
+            "en": "100 : 1"
+          }
+        },
+        {
+          "label": {
+            "vi": "Lượt chuyển hướng được cache phục vụ",
+            "en": "of redirects stop at the cache"
+          },
+          "value": {
+            "vi": "≈ 90%",
+            "en": "≈ 90%"
+          }
+        },
+        {
+          "label": {
+            "vi": "Lượt đọc bảng tin trên mỗi bài viết",
+            "en": "feed reads per post written"
+          },
+          "value": {
+            "vi": "40 : 1",
+            "en": "40 : 1"
+          }
+        },
+        {
+          "label": {
+            "vi": "Lượt tra khi kéo · lượt ghi khi đẩy mỗi giây",
+            "en": "pull lookups · push writes, per second"
+          },
+          "value": {
+            "vi": "4,6 triệu · 120 nghìn",
+            "en": "4.6M · 120k"
+          }
+        },
+        {
+          "label": {
+            "vi": "Ngưỡng người theo dõi để cân nhắc kéo",
+            "en": "followers: beyond this, pull instead"
+          },
+          "value": {
+            "vi": "100.000",
+            "en": "100,000"
+          }
+        },
+        {
+          "label": {
+            "vi": "Kết nối nhàn rỗi trên một cổng",
+            "en": "idle connections on one gateway"
+          },
+          "value": {
+            "vi": "≈ 200 nghìn",
+            "en": "≈ 200k"
+          }
+        },
+        {
+          "label": {
+            "vi": "Máy chủ đã lưu · thiết bị đã nhận",
+            "en": "stored by the server · reached the device"
+          },
+          "value": {
+            "vi": "✓ · ✓✓",
+            "en": "✓ · ✓✓"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "lookup",
+      "title": {
+        "vi": "Từ yêu cầu đến lựa chọn",
+        "en": "When the brief says"
+      },
+      "rows": [
+        {
+          "when": {
+            "vi": "Chuyển hướng nhanh và hiếm khi lỗi",
+            "en": "“Redirects must be fast and almost never fail”"
+          },
+          "why": {
+            "vi": "Đường đọc quyết định trải nghiệm",
+            "en": "The read path is the product"
+          },
+          "use": {
+            "vi": "Đặt cache phía trước và tách việc phụ",
+            "en": "A cache in front; by-products off the critical path"
+          },
+          "see": {
+            "lessonId": "design-url-shortener",
+            "step": "cache"
+          }
+        },
+        {
+          "when": {
+            "vi": "Đọc nhiều hơn ghi rất xa",
+            "en": "Reads far outnumber writes"
+          },
+          "why": {
+            "vi": "Có thể tính trước khi ghi",
+            "en": "Do the work when writing"
+          },
+          "use": {
+            "vi": "Đẩy mã bài vào danh sách dựng sẵn",
+            "en": "Fan-out on write; precomputed lists"
+          },
+          "see": {
+            "lessonId": "design-news-feed",
+            "step": "tail"
+          }
+        },
+        {
+          "when": {
+            "vi": "Chấp nhận trễ vài giây",
+            "en": "“A few seconds late is fine”"
+          },
+          "why": {
+            "vi": "Cho phép nhất quán sau một khoảng trễ",
+            "en": "Eventual consistency is allowed"
+          },
+          "use": {
+            "vi": "Dùng hàng đợi và dữ liệu dẫn xuất",
+            "en": "Queues and derived data"
+          },
+          "see": {
+            "lessonId": "design-news-feed",
+            "step": "goal"
+          }
+        },
+        {
+          "when": {
+            "vi": "Một số tài khoản lớn gấp hàng nghìn lần",
+            "en": "A few accounts are thousands of times bigger than the rest"
+          },
+          "why": {
+            "vi": "Trung bình che khuất khóa nóng",
+            "en": "Averages hide a hot key"
+          },
+          "use": {
+            "vi": "Xử lý riêng nhóm tải lớn",
+            "en": "A hybrid: handle the heavy ones separately"
+          },
+          "see": {
+            "lessonId": "design-news-feed",
+            "step": "hybrid"
+          }
+        },
+        {
+          "when": {
+            "vi": "Mọi truy vấn đều tra một khóa",
+            "en": "Every query is “get this one key”"
+          },
+          "why": {
+            "vi": "Không cần nối hay giao dịch nhiều hàng",
+            "en": "No joins, no multi-row transactions"
+          },
+          "use": {
+            "vi": "Kho khóa–giá trị chia theo hàm băm",
+            "en": "A key–value store, hash-partitioned"
+          },
+          "see": {
+            "lessonId": "design-url-shortener",
+            "step": "partition"
+          }
+        },
+        {
+          "when": {
+            "vi": "Không được mất tin",
+            "en": "“Never lose a message”"
+          },
+          "why": {
+            "vi": "Cần lưu bền trước khi phát",
+            "en": "Durability comes before delivery"
+          },
+          "use": {
+            "vi": "Lưu xong mới chuyển",
+            "en": "Store first, then deliver"
+          },
+          "see": {
+            "lessonId": "design-chat",
+            "step": "commit"
+          }
+        },
+        {
+          "when": {
+            "vi": "Đúng thứ tự và chỉ hiện một lần",
+            "en": "“In order, and exactly once”"
+          },
+          "why": {
+            "vi": "Đồng hồ lệch và có thể gửi lại",
+            "en": "Clocks and retries can’t be trusted"
+          },
+          "use": {
+            "vi": "Dùng số thứ tự máy chủ và giữ mã khi thử lại",
+            "en": "Server sequence numbers; ids reused on retry"
+          },
+          "see": {
+            "lessonId": "design-chat",
+            "step": "commit"
+          }
+        },
+        {
+          "when": {
+            "vi": "Máy chủ chủ động báo cho ứng dụng",
+            "en": "The server has to tell the client"
+          },
+          "why": {
+            "vi": "Phải giữ trạng thái kết nối",
+            "en": "Connections stay open, and servers hold state"
+          },
+          "use": {
+            "vi": "Cổng WebSocket và sổ đăng ký",
+            "en": "WebSocket gateways and a registry"
+          },
+          "see": {
+            "lessonId": "design-chat",
+            "step": "single"
+          }
+        },
+        {
+          "when": {
+            "vi": "Ai cũng đăng ký và tạo nội dung được",
+            "en": "Anyone can sign up and create things"
+          },
+          "why": {
+            "vi": "Có nguy cơ lạm dụng từ sớm",
+            "en": "Abuse will arrive before load does"
+          },
+          "use": {
+            "vi": "Giới hạn tốc độ, kiểm tra nội dung và đặt hạn",
+            "en": "Rate limits, content checks, expiry"
+          },
+          "see": {
+            "lessonId": "design-url-shortener",
+            "step": "abuse"
+          }
+        },
+        {
+          "when": {
+            "vi": "Mã xuất hiện trong URL",
+            "en": "Ids appear in URLs"
+          },
+          "why": {
+            "vi": "Mã tuần tự dễ đoán",
+            "en": "They will be walked"
+          },
+          "use": {
+            "vi": "Hoán vị hoặc chọn ngẫu nhiên và kiểm tra quyền với dữ liệu riêng",
+            "en": "Scrambled or random ids, and real access control for anything private"
+          },
+          "see": {
+            "lessonId": "design-url-shortener",
+            "step": "permute"
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — Whole Systems",
+      "url": "https://designed-to-scale.vercel.app/",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Microsoft Azure Architecture Center — Microservices architecture style",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/microservices",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Microsoft Azure Architecture Center — Cache-Aside Pattern",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Microsoft Azure Architecture Center — Publisher-Subscriber Pattern",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/publisher-subscriber",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "RFC 6455 — The WebSocket Protocol",
+      "url": "https://www.rfc-editor.org/rfc/rfc6455.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

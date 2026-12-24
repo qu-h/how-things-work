@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "storage-engines",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Ở bước 3, trang chưa ghi ra đĩa. Điều gì cho phép phục hồi sau xác nhận?",
+        "en": "At step 3 a page is still pending. What enables recovery after acknowledgment?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Nhật ký đã bền vững",
+            "en": "Durable log"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Bộ nhớ tạm",
+            "en": "Volatile memory"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Cột giá",
+            "en": "Price column"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Nhật ký đã chứa thay đổi cần phát lại.",
+        "en": "The log already contains the change needed for replay."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single-choice",
+      "objectiveIds": [
+        "tradeoffs"
+      ],
+      "prompt": {
+        "vi": "Bước 7 không bỏ dữ liệu. Sau hai giây tồn thêm bao nhiêu lượt ghi?",
+        "en": "With no drops at step 7, how many writes accumulate in two seconds?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "160.000",
+            "en": "160,000"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "320.000",
+            "en": "320,000"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "400.000",
+            "en": "400,000"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Mỗi giây còn 200.000 trừ 40.000 lượt chưa xử lý. Nhân hai được 320.000.",
+        "en": "Each second leaves 200,000 minus 40,000 writes pending. Doubling gives 320,000."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single-choice",
+      "objectiveIds": [
+        "tradeoffs"
+      ],
+      "prompt": {
+        "vi": "Đổi sang bước 10 làm phát sinh chi phí nào?",
+        "en": "What cost does step 10 introduce?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Đọc cả 40 cột",
+            "en": "Reading all 40 columns"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Mất mọi khóa mới",
+            "en": "Losing every new key"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Ghi lại dữ liệu khi gộp",
+            "en": "Rewriting data during compaction"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Tệp mới chứa dữ liệu còn dùng lấy từ nhiều tệp cũ.",
+        "en": "The new file contains live entries from several older files."
+      }
+    }
+  ]
+}

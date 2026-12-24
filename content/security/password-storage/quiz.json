@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "password-storage",
+  "questions": [
+    {
+      "id": "observe",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Hai tài khoản dùng cùng mật khẩu và salt khác nhau. Điều gì thường xảy ra?",
+        "en": "Two accounts share a password but use different salts. What normally happens?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Kết quả băm khác nhau",
+            "en": "Different hashes"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Kết quả luôn trùng",
+            "en": "Always identical hashes"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Không thể đăng nhập",
+            "en": "Login becomes impossible"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Salt làm đầu vào của hàm băm khác nhau.",
+        "en": "Salts make the hash inputs distinct."
+      }
+    },
+    {
+      "id": "compare",
+      "type": "single-choice",
+      "objectiveIds": [
+        "defense"
+      ],
+      "prompt": {
+        "vi": "Điều gì vẫn đúng ở bước 6?",
+        "en": "What remains true at step 6?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Salt chặn mọi mật khẩu yếu",
+            "en": "Salts block every weak password"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Mỗi lần băm vẫn ít tốn công",
+            "en": "Each hash is still cheap"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Salt cần được giải mã",
+            "en": "The salt needs decryption"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Salt riêng và chi phí tính toán giải quyết hai vấn đề khác nhau.",
+        "en": "Distinct salts and computation cost address separate problems."
+      }
+    },
+    {
+      "id": "protect",
+      "type": "single-choice",
+      "objectiveIds": [
+        "defense"
+      ],
+      "prompt": {
+        "vi": "Mật khẩu mới đã xuất hiện trong dữ liệu rò rỉ. Dịch vụ nên làm gì?",
+        "en": "A new password appears in breach data. What should the service do?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Chỉ thay salt",
+            "en": "Only change the salt"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Gửi lại qua email",
+            "en": "Email it back"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Yêu cầu chọn mật khẩu khác",
+            "en": "Request a different password"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Thay salt không làm mật khẩu phổ biến khó đoán hơn.",
+        "en": "Changing the salt cannot make a common password less predictable."
+      }
+    }
+  ]
+}

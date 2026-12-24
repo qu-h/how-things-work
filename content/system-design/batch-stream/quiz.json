@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "batch-stream",
+  "questions": [
+    {
+      "id": "target",
+      "type": "single-choice",
+      "objectiveIds": [
+        "freshness"
+      ],
+      "prompt": {
+        "vi": "Cần kết quả trong một phút. Cảnh nào đáp ứng?",
+        "en": "Which scenario meets a one-minute freshness target?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Lô mỗi đêm",
+            "en": "Nightly batch"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Luồng trễ 5 giây",
+            "en": "Stream five seconds behind"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Luồng trễ 4 phút",
+            "en": "Stream four minutes behind"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Năm giây nằm trong hạn một phút.",
+        "en": "Five seconds is within the one-minute deadline."
+      }
+    },
+    {
+      "id": "hot",
+      "type": "single-choice",
+      "objectiveIds": [
+        "skew"
+      ],
+      "prompt": {
+        "vi": "40% của 2 tỷ lượt cùng về một máy. Máy nhận bao nhiêu lượt từ khóa đó?",
+        "en": "One key sends 40% of two billion views to a worker. How many views does that key send?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "80 triệu",
+            "en": "80 million"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "200 triệu",
+            "en": "200 million"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "800 triệu",
+            "en": "800 million"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Nhân 2 tỷ với 0,4 được 800 triệu.",
+        "en": "Two billion times 0.4 is 800 million."
+      }
+    },
+    {
+      "id": "duplicate",
+      "type": "single-choice",
+      "objectiveIds": [
+        "time"
+      ],
+      "prompt": {
+        "vi": "Hai bản cùng mã đến lúc 14:04 cho lượt xem lúc 12:04. Nếu cho sửa số cũ, cộng thế nào?",
+        "en": "Two copies of a 12:04 view arrive at 14:04. If corrections are allowed, what is added?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Một lượt lúc 12:04",
+            "en": "One at 12:04"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Hai lượt lúc 12:04",
+            "en": "Two at 12:04"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Một lượt lúc 14:04",
+            "en": "One at 14:04"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Thời điểm xem chọn cửa sổ. Mã sự kiện loại bản trùng.",
+        "en": "Event time selects the window. The event ID filters the duplicate."
+      }
+    },
+    {
+      "id": "distinct",
+      "type": "single-choice",
+      "objectiveIds": [
+        "estimate"
+      ],
+      "prompt": {
+        "vi": "Một người xem hai lần ở hai phút khác nhau. Khi gộp hai phút, kết quả chính xác là gì?",
+        "en": "One person watches twice in different minutes. What is the exact combined result?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Hai người, hai lượt",
+            "en": "Two viewers, two views"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Một người, hai lượt",
+            "en": "One viewer, two views"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Một người, một lượt",
+            "en": "One viewer, one view"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Hai lượt có cùng mã người xem nên hợp hai tập mã chỉ có một người.",
+        "en": "The two views share a viewer ID, so the union has one member."
+      }
+    }
+  ]
+}

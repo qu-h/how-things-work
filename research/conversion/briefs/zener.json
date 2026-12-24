@@ -1,0 +1,135 @@
+{
+  "lessonId": "zener",
+  "courseId": "electronics",
+  "moduleId": "leds-diodes",
+  "order": 5,
+  "kind": "lesson",
+  "action": "new",
+  "family": "circuit",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "electronics-101-six.vercel.app",
+      "sourceId": "zener",
+      "url": "https://electronics-101-six.vercel.app/zener"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://electronics-101-six.vercel.app/zener",
+      "sourceUrl": "https://electronics-101-six.vercel.app/",
+      "routeRevalidated": true,
+      "sourceFile": "original/assets/index-D5regKeS.js",
+      "data": {
+        "id": "zener",
+        "title": "Zener diode",
+        "cardTitle": "5. Zener<br />diode",
+        "thumb": "zener",
+        "heading": "The zener diode",
+        "lede": "A zener diode is used the wrong way round, its band towards +. Backwards, a plain diode just blocks; a zener blocks until the voltage across it reaches its zener voltage — 4.7 V for this one — and then holds it there, however much higher the supply goes. The resistor takes the rest. Turn the supply up and watch the meter.",
+        "features": [
+          [
+            "diode",
+            "Turned round, it holds 4.7 V"
+          ],
+          [
+            "battery",
+            "Click the supply to change its voltage"
+          ],
+          [
+            "meter",
+            "The meter reads the zener’s voltage"
+          ]
+        ],
+        "params": [
+          {
+            "key": "volts",
+            "part": "battery",
+            "label": "Voltage",
+            "type": "choice",
+            "value": 6
+          },
+          {
+            "key": "dir",
+            "part": "d1",
+            "label": "Which way round",
+            "type": "choice",
+            "value": "reverse",
+            "options": [
+              {
+                "value": "reverse",
+                "label": "Band to +",
+                "note": "Turned round, as a zener is used: it holds 4.7 V."
+              },
+              {
+                "value": "forward",
+                "label": "Band to −",
+                "note": "Forwards: just a diode, keeping about 0.7 V."
+              }
+            ]
+          }
+        ],
+        "chart": true,
+        "callouts": [
+          {
+            "anchor": "part:battery",
+            "icon": "battery",
+            "title": "Power Supply",
+            "body": "Set it from 3 V<br />to 9 V.",
+            "x": -505,
+            "y": -372,
+            "w": 250,
+            "side": "bottom",
+            "at": 90,
+            "leg": 40,
+            "ring": true
+          },
+          {
+            "anchor": "part:d1",
+            "icon": "diode",
+            "wide": true,
+            "title": "Zener Diode",
+            "body": "Turned round, it<br />holds 4.7 V.",
+            "x": -160,
+            "y": -372,
+            "w": 250,
+            "side": "bottom",
+            "at": 150,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:meter",
+            "icon": "meter",
+            "title": "Multimeter",
+            "body": "Reads the voltage<br />across the zener.",
+            "x": 230,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 60,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:r1",
+            "icon": "resistor",
+            "wide": true,
+            "title": "220 Ω",
+            "body": "Takes whatever is<br />over 4.7 V.",
+            "x": -505,
+            "y": 0,
+            "w": 238,
+            "side": "right",
+            "at": 50,
+            "leg": 36,
+            "ring": true
+          }
+        ]
+      },
+      "omittedExpressions": 5
+    }
+  ]
+}

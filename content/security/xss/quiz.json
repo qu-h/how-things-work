@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "xss",
+  "questions": [
+    {
+      "id": "cause",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Ở bước 2, thành phần nào diễn giải bình luận thành mã?",
+        "en": "At step 2 what interprets the comment as code?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Trình duyệt",
+            "en": "Browser"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Kho lưu trữ",
+            "en": "Storage"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Bộ định tuyến",
+            "en": "Router"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Trình duyệt phân tích nội dung mà trang gửi đến.",
+        "en": "The browser parses the content delivered by the page."
+      }
+    },
+    {
+      "id": "control",
+      "type": "single-choice",
+      "objectiveIds": [
+        "defence"
+      ],
+      "prompt": {
+        "vi": "Khi chỉ cần hiện chữ, nên chọn gì?",
+        "en": "What should display plain text?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Ghép vào HTML thô",
+            "en": "Raw HTML concatenation"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "textContent",
+            "en": "textContent"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Tăng thời hạn phiên",
+            "en": "Longer sessions"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "textContent tạo nội dung văn bản mà không phân tích nó như HTML.",
+        "en": "textContent inserts text without parsing it as HTML."
+      }
+    },
+    {
+      "id": "scope",
+      "type": "single-choice",
+      "objectiveIds": [
+        "defence"
+      ],
+      "prompt": {
+        "vi": "Vì sao bước 8 vẫn có rủi ro?",
+        "en": "Why is step 8 still risky?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Bình luận quá dài",
+            "en": "Long comments"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Trang có nhiều người đọc",
+            "en": "Many readers"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Tệp mã đã bị sửa",
+            "en": "A script file was altered"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Mã hóa đầu ra cho bình luận không kiểm tra tính toàn vẹn của tệp mã.",
+        "en": "Comment encoding does not verify script integrity."
+      }
+    }
+  ]
+}

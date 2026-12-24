@@ -1,0 +1,55 @@
+## Mục tiêu học tập
+
+Giải thích vì sao nhân hai số nguyên tố thì dễ còn tách ngược thì khó. Mô tả cách phương pháp tốt hơn và nhiều máy hơn đẩy các kỷ lục công khai, từ RSA-129 đến RSA-250. Rút ra hệ quả cho độ dài khóa và nhận ra ngoại lệ lượng tử.
+
+## Kiến thức cần có
+
+Ôn bài RSA: khóa công khai gồm số n = p × q, trong đó p và q là hai số nguyên tố bí mật.
+
+## Lý thuyết
+
+An toàn của RSA dựa trên một bất đối xứng: nhân p × q chỉ mất một tích tắc, còn tìm lại p và q từ n là một cuộc tìm kiếm. Bài học dùng số đồ chơi 3233 = 53 × 61 (quá nhỏ để bảo vệ bất cứ thứ gì) để minh họa hai ý tưởng: thử chia và hiệu hai bình phương của Fermat. Các phương pháp sàng hiện đại phát triển từ ý tưởng bình phương, nhưng ngay cả chúng cũng cần hàng nghìn năm-lõi cho số 250 chữ số. Vì tiến bộ chậm và công khai, người phòng thủ chỉ cần chọn khóa đủ dài và tắt hẳn khóa ngắn.
+
+## Từng bước thực hành
+
+1. **Nhân thì dễ, tách ngược thì khó** — Ổ khóa của RSA là một số n, được tạo bằng cách nhân hai số nguyên tố bí mật p và q. Phép nhân rất nhanh, kể cả với số dài hàng trăm chữ số. Đi ngược từ n về hai số nguyên tố gọi là phân tích thừa số. Đó là một cuộc tìm kiếm, và lịch sử độ dài khóa RSA chính là câu chuyện cuộc tìm kiếm ấy nhanh lên bao nhiêu.
+
+2. **Thử chia cho từng số nguyên tố** — Cách hiển nhiên là chia lần lượt cho 2, 3, 5, 7… Chỉ cần thử tới căn bậc hai: √3233 ≈ 56,9. Số nguyên tố thứ 16 là 53 chia hết 3233, vậy là xong. Với n dài 617 chữ số, căn bậc hai dài khoảng 309 chữ số, và số các số nguyên tố nhỏ hơn nó vượt xa số nguyên tử trong vũ trụ quan sát được. Thử chia là vô vọng.
+
+3. **Ý tưởng khéo hơn: hai bình phương** — Fermat (thế kỷ 17) nhận ra: nếu n = x² − y² thì n = (x − y)(x + y). Bắt đầu ngay trên √3233: 57² = 3249, và 3249 − 3233 = 16 = 4². Vậy 3233 = (57 − 4) × (57 + 4) = 53 × 61, tìm ra ngay lần đầu. Với số lớn hiếm khi may như vậy, nhưng ý tưởng săn bình phương là hạt giống của mọi phương pháp hiện đại.
+
+4. **Sàng: ghép bình phương từ nhiều mảnh** — Phương pháp hiện đại không chờ may mắn. Chúng thu thập rất nhiều “quan hệ” nhỏ rồi ghép lại sao cho mỗi số nguyên tố xuất hiện chẵn lần, tạo ra một cặp bình phương như của Fermat. Thu thập quan hệ là phần chậm và chia được cho nhiều máy. Sàng bậc hai (Carl Pomerance, 1981) làm điều này trước; sàng trường số (thập niên 1990) nhanh hơn với số lớn và đến nay vẫn là phương pháp cổ điển tốt nhất đã biết.
+
+5. **1977: lời thách đố trên tạp chí** — Tháng 8/1977, chuyên mục của Martin Gardner trên Scientific American giới thiệu RSA kèm thử thách: một thông điệp khóa bằng số 129 chữ số (nay gọi là RSA-129), thưởng 100 USD. Gardner dẫn ước tính của Rivest rằng phân tích một số 125 chữ số cần khoảng 40 triệu tỷ năm với phương pháp thời đó. Ước tính ấy không đứng vững trước phương pháp mới và nhiều máy hơn.
+
+6. **1994: 600 tình nguyện viên đọc được thông điệp** — Tháng 4/1994, Atkins, Graff, Lenstra và Leyland công bố lời giải. Khoảng 600 tình nguyện viên chạy sàng bậc hai trên khoảng 1.600 máy qua internet trong tám tháng. Thông điệp là “THE MAGIC WORDS ARE SQUEAMISH OSSIFRAGE”. Mất 17 năm, chứ không phải 40 triệu tỷ năm.
+
+7. **1999: khóa 512 bit thất thủ** — Tháng 8/1999, một nhóm dùng sàng trường số phân tích RSA-155, số 155 chữ số tức 512 bit, cỡ khóa mà nhiều trang web thời đầu dựa vào. Từ đó, khóa RSA 512 bit được xem là phá được bởi một nhóm quyết tâm. Phần mềm còn mất nhiều năm nữa mới ngừng chấp nhận chúng.
+
+8. **2009: 768 bit** — Tháng 12/2009, một nhóm quốc tế phân tích RSA-768 (232 chữ số). Nhóm cho biết bước chính sẽ mất khoảng 1.500 năm trên một lõi CPU 2,2 GHz, cả công việc khoảng 2.000 năm. Chia cho hàng trăm máy, toàn bộ mất khoảng hai năm rưỡi.
+
+9. **2020: kỷ lục hiện tại** — Tháng 12/2019, một nhóm phân tích RSA-240 với khoảng 1.000 năm-lõi. Tháng 2/2020, cùng nhóm phân tích RSA-250 (250 chữ số, 829 bit) với khoảng 2.700 năm-lõi. Đó vẫn là kỷ lục công khai. Mỗi nấc tăng kích thước tốn kém hơn nhiều so với nấc trước, và số 2048 bit dài hơn gấp đôi RSA-250.
+
+10. **Khóa bị để quá ngắn (2015)** — Thập niên 1990, quy định xuất khẩu của Mỹ giới hạn phần mềm bán ra nước ngoài ở khóa RSA 512 bit. Năm 2015, nhóm nghiên cứu FREAK phát hiện nhiều máy chủ vẫn chấp nhận khóa “xuất khẩu” này và kết nối có thể bị ép hạ xuống đó. Khi ấy, phân tích 512 bit đã rẻ: một nghiên cứu năm 2015 cho thấy làm được trên máy thuê đám mây trong chưa tới bốn giờ, tốn khoảng 75 USD. Bài học phòng thủ: tắt hẳn chế độ cũ, không chỉ thêm chế độ mới.
+
+11. **Điều đó nói gì về độ dài khóa** — Kỷ lục công khai tăng khoảng 120 chữ số trong 26 năm. RSA-2048 dài 617 chữ số, nằm rất xa xu hướng đó; vì vậy NIST coi 2048 bit là mức tối thiểu và 3072 bit tương đương khóa AES 128 bit. Tiến bộ chậm và công khai, nên độ dài khóa có thể đi trước nó. Máy tính thông thường không phải mối đe dọa với RSA.
+
+12. **Ngoại lệ: máy tính lượng tử** — Năm 1994, Peter Shor tìm ra thuật toán lượng tử mà số bước chỉ tăng chậm theo kích thước n. Trên một máy lượng tử đủ lớn, phân tích RSA-2048 không còn là cuộc tìm kiếm dài. Máy như vậy chưa tồn tại. Các ước tính công bố về kích thước cần thiết đã giảm mạnh; bài “Cần máy lớn cỡ nào để phá RSA?” trình bày chi tiết, và bài Shor giải thích ý tưởng.
+
+13. **Tóm tắt** — Phân tích thừa số là tìm kiếm. Phương pháp tốt hơn (bình phương Fermat, sàng bậc hai, sàng trường số) cùng nhiều máy hơn đã đẩy kỷ lục công khai từ 129 chữ số (1994) lên 250 chữ số (2020). 617 chữ số của RSA-2048 vẫn ngoài tầm với. Thất bại thực tế đến từ khóa để quá ngắn. Thuật toán Shor trên máy lượng tử tương lai là cách duy nhất đã biết để phá khóa 2048 bit.
+
+## Thí nghiệm
+
+Ở bước 2 và 3, tự kiểm tra trên giấy: 57² = 3249 và 3249 − 3233 = 16 = 4², nên 3233 = 53 × 61. Thử với số đồ chơi 77: √77 ≈ 8,8, thử chia 2, 3, 5, 7 thì 7 chia hết (77 = 7 × 11). Rồi so sánh: số nguyên tố nhỏ hơn căn của một số 617 chữ số nhiều đến mức không thể thử hết.
+
+## Ngộ nhận thường gặp
+
+“Máy tính ngày càng nhanh nên RSA-2048 sắp bị phá bằng máy thường” — kỷ lục công khai mới ở 829 bit và mỗi nấc tăng tốn kém hơn nhiều. Thất bại thực tế là do khóa bị để quá ngắn (như khóa 512 bit “export” năm 2015), không phải do toán học bị phá. “Trí tuệ nhân tạo sẽ phân tích được số lớn” — chưa có bằng chứng nào cho điều đó.
+
+## Thuật ngữ
+
+Số nguyên tố: chỉ chia hết cho 1 và chính nó. Phân tích thừa số: tìm các số nguyên tố nhân ra n. Năm-lõi: công việc một lõi CPU làm trong một năm. Sàng trường số: phương pháp cổ điển nhanh nhất đã biết để phân tích số lớn.
+
+## Giới hạn mô hình
+
+Mô hình là chuỗi cảnh kể chuyện, không chạy thuật toán phân tích nào. Chỉ có phép tính trên số đồ chơi 3233 được kiểm tra trong mã. Các mốc lịch sử lấy từ nguồn đã dẫn; công sức được làm tròn.

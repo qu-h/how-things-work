@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "wpa2",
+  "slug": "wpa2",
+  "courseId": "security",
+  "moduleId": "wifi",
+  "order": 3,
+  "title": {
+    "vi": "WPA2 và bắt tay bốn bước",
+    "en": "WPA2 & the 4-Way Handshake"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 11,
+  "prerequisites": [
+    "wep"
+  ],
+  "renderer": "graph",
+  "simulationId": "wpa2",
+  "parameters": [],
+  "steps": [
+    "home",
+    "master",
+    "one",
+    "two",
+    "three",
+    "four",
+    "private",
+    "password",
+    "retry",
+    "sae",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "mechanism",
+      "text": {
+        "vi": "Theo dõi chiều và mục đích của bốn bản tin.",
+        "en": "Trace the direction and purpose of all four messages."
+      }
+    },
+    {
+      "id": "defense",
+      "text": {
+        "vi": "Giải thích cách xử lý an toàn bản tin gửi lại.",
+        "en": "Explain safe handling of a retransmission."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — WPA2 & the 4-Way Handshake",
+      "url": "https://well-kept-secrets.vercel.app/#/wpa2/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "NIST SP 800-97 — A Guide to IEEE 802.11i (historical)",
+      "url": "https://csrc.nist.gov/pubs/sp/800/97/final",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "CERT/CC VU#228519 — Key reinstallation",
+      "url": "https://www.kb.cert.org/vuls/id/228519/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

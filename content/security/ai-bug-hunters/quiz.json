@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "ai-bug-hunters",
+  "questions": [
+    {
+      "id": "signal",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Bước 2 xác nhận điều gì?",
+        "en": "What does step 2 establish?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Chương trình gặp sự cố",
+            "en": "A program crashed"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Có người lấy dữ liệu",
+            "en": "Someone took data"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Đã có bản vá",
+            "en": "A patch exists"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Cần đánh giá thêm để biết tác động bảo mật.",
+        "en": "Security impact requires further assessment."
+      }
+    },
+    {
+      "id": "gate",
+      "type": "single-choice",
+      "objectiveIds": [
+        "defense"
+      ],
+      "prompt": {
+        "vi": "AI vừa đề xuất bản sửa. Tiếp theo là gì?",
+        "en": "AI just proposed a fix. What comes next?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Phát hành ngay",
+            "en": "Ship immediately"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Duyệt và kiểm thử",
+            "en": "Review and test"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Đóng mọi báo cáo",
+            "en": "Close every report"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Bản sửa có thể làm hỏng hành vi hợp lệ.",
+        "en": "A change may break valid behavior."
+      }
+    },
+    {
+      "id": "delivery",
+      "type": "single-choice",
+      "objectiveIds": [
+        "defense"
+      ],
+      "prompt": {
+        "vi": "Sau khi công bố bản vá, cần kiểm tra gì ở máy người dùng?",
+        "en": "After publication what should be checked on user devices?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Số báo cáo",
+            "en": "Report count"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Tên trợ lý",
+            "en": "Assistant name"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Phiên bản đang chạy",
+            "en": "Running version"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Công bố không tự cập nhật mọi thiết bị.",
+        "en": "Publication does not update every device."
+      }
+    }
+  ]
+}

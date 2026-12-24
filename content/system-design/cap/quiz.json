@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "cap",
+  "questions": [
+    {
+      "id": "split",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Khi phân vùng, điều gì vẫn hoạt động?",
+        "en": "What still works during the split?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Truy cập cục bộ",
+            "en": "Local access"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Đồng bộ liên vùng",
+            "en": "Cross-region sync"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Xác nhận từ xa",
+            "en": "Remote confirmation"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Hai kho vẫn nhận yêu cầu tại chỗ.",
+        "en": "Both stores still receive local traffic."
+      }
+    },
+    {
+      "id": "sale",
+      "type": "single-choice",
+      "objectiveIds": [
+        "tradeoffs"
+      ],
+      "prompt": {
+        "vi": "Cả hai nơi bán ghế cuối. Có bao nhiêu xung đột?",
+        "en": "Both sell the last seat. How many conflicts arise?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "0",
+            "en": "0"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "1",
+            "en": "1"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "2",
+            "en": "2"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Hai vé tranh một ghế tạo một xung đột.",
+        "en": "Two tickets compete for one seat in one conflict."
+      }
+    },
+    {
+      "id": "overlap",
+      "type": "single-choice",
+      "objectiveIds": [
+        "application"
+      ],
+      "prompt": {
+        "vi": "N = 3 và W = 2. R nhỏ nhất để chắc chắn giao nhau là bao nhiêu?",
+        "en": "For N = 3 and W = 2, what minimum R guarantees overlap?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "1",
+            "en": "1"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "3",
+            "en": "3"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "2",
+            "en": "2"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Hai cộng hai lớn hơn ba. Đọc một bản có thể bỏ sót cả hai bản mới.",
+        "en": "Two plus two exceeds three. One read could miss both updated replicas."
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+## Learning objectives
+
+Locate the NPN in the lamp circuit. Predict base current direction when swapping types. Explain why releasing the button turns the light off.
+
+## Prerequisites
+
+Know that conventional current travels from positive through a load to negative. An LED is a light-emitting diode.
+
+## Theory
+
+Find the emitter E first. The NPN emitter sits at 0 V. Pressing drives the left end of the 10 kΩ resistor to 3 V, sending current into the base B. Load current passes through the 220 Ω resistor and LED before reaching the transistor.
+
+The PNP emitter sits at 3 V. Pressing pulls the resistor input to 0 V so current leaves B. The transistor now supplies the LED from above. The meter counts current entering B as positive.
+
+## Step by step
+
+1. Select NPN, enable power and hold the button. Read the sign of the µA value.
+2. Latch the button down and select PNP. Find E and follow the arrow beside B.
+3. Clear the latch and release. Compare the drive voltage with the emitter voltage.
+
+## Experiment
+
+Keep the button latched while alternating between BC547 and BC557. Record both currents each time. LED current barely changes because the supply and limiting resistance stay the same.
+
+## Common misconceptions
+
+A negative base reading on the PNP does not indicate a reversed LED. It means current leaves the base.
+
+## Glossary
+
+The **collector C** carries load current. The **emitter E** provides the reference for the drive voltage. One µA is a millionth of an ampere.
+
+## Model limitations
+
+The part numbers illustrate two configurations. Both use the same gain here. Temperature, device spread and physical pin layouts are omitted.

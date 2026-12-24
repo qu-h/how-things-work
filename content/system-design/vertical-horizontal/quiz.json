@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "vertical-horizontal",
+  "questions": [
+    {
+      "id": "excess",
+      "type": "single-choice",
+      "objectiveIds": [
+        "strategy"
+      ],
+      "prompt": {
+        "vi": "Mỗi giây đến 480 yêu cầu, xử lý được 400. Dư bao nhiêu?",
+        "en": "At 480 arrivals and capacity of 400 per second, what is the excess?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "80",
+            "en": "80"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "400",
+            "en": "400"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "880",
+            "en": "880"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Hiệu giữa tốc độ đến và công suất là 80 yêu cầu mỗi giây.",
+        "en": "Arrivals minus capacity gives 80 requests per second."
+      }
+    },
+    {
+      "id": "warm",
+      "type": "single-choice",
+      "objectiveIds": [
+        "strategy"
+      ],
+      "prompt": {
+        "vi": "Cần ba phút khởi động. Muộn nhất nên bắt đầu lúc nào để kịp 12 giờ?",
+        "en": "With three minutes of warmup, when is the latest start for noon?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "12:00",
+            "en": "12:00"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "11:57",
+            "en": "11:57"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "12:03",
+            "en": "12:03"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Trừ ba phút khỏi giờ bắt đầu đợt bán hàng.",
+        "en": "Subtract three minutes from the sale start."
+      }
+    },
+    {
+      "id": "loss",
+      "type": "single-choice",
+      "objectiveIds": [
+        "failure"
+      ],
+      "prompt": {
+        "vi": "Một trong bốn địa chỉ cố định nhận phần tải bằng nhau bị hỏng. Tỷ lệ lỗi là bao nhiêu?",
+        "en": "One of four fixed addresses with equal shares fails. What fraction fails?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "0%",
+            "en": "0%"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "100%",
+            "en": "100%"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "25%",
+            "en": "25%"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Một phần tư yêu cầu vẫn đến máy hỏng.",
+        "en": "One quarter still targets the failed server."
+      }
+    }
+  ]
+}

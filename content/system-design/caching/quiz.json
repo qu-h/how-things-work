@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "caching",
+  "questions": [
+    {
+      "id": "misses",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "100 lượt tra trúng 95%. Có bao nhiêu lượt trượt?",
+        "en": "At 95% hits in 100 lookups, how many miss?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "5",
+            "en": "5"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "95",
+            "en": "95"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "20",
+            "en": "20"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Lấy 100 trừ 95 lượt trúng còn 5 lượt trượt.",
+        "en": "Subtracting 95 hits from 100 leaves 5 misses."
+      }
+    },
+    {
+      "id": "price",
+      "type": "single-choice",
+      "objectiveIds": [
+        "tradeoffs"
+      ],
+      "prompt": {
+        "vi": "Đổi giá ở bước 5 làm chỉ số nào thay đổi?",
+        "en": "Which indicator changes on repricing in step 5?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "p95",
+            "en": "p95"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Độ mới",
+            "en": "Freshness"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Tải CSDL",
+            "en": "Database load"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Bản sao chưa đổi nên giá cũ vẫn trả về sau cùng mức trễ.",
+        "en": "The unchanged copy serves an old price with the same latency."
+      }
+    },
+    {
+      "id": "burst",
+      "type": "single-choice",
+      "objectiveIds": [
+        "tradeoffs"
+      ],
+      "prompt": {
+        "vi": "Khi một khóa phổ biến hết hạn, cách nào giảm lượt nạp trùng?",
+        "en": "When a popular key expires, what reduces duplicate fills?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Xóa mọi khóa",
+            "en": "Clear all keys"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Bỏ cache",
+            "en": "Bypass caching"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Gộp yêu cầu cùng khóa",
+            "en": "Coalesce same-key requests"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Những người đến sau chờ kết quả của lượt nạp đầu tiên.",
+        "en": "Later readers wait for the first fill."
+      }
+    }
+  ]
+}

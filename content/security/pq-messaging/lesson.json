@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "pq-messaging",
+  "slug": "pq-messaging",
+  "courseId": "security",
+  "moduleId": "post-quantum",
+  "order": 5,
+  "title": {
+    "vi": "Tin nhắn và SSH hậu lượng tử",
+    "en": "Post-Quantum Chat & SSH"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 12,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "pq-messaging",
+  "parameters": [],
+  "steps": [
+    "phones",
+    "start",
+    "rotate",
+    "spqr",
+    "pq-three",
+    "variation",
+    "remote",
+    "nine",
+    "ten",
+    "warning",
+    "legacy",
+    "verify"
+  ],
+  "learningObjectives": [
+    {
+      "id": "mechanism",
+      "text": {
+        "vi": "Phân biệt khởi tạo và làm mới khóa trong trò chuyện.",
+        "en": "Distinguish chat setup from key refresh."
+      }
+    },
+    {
+      "id": "deployment",
+      "text": {
+        "vi": "Giải thích vì sao phiên SSH cần hai đầu tương thích.",
+        "en": "Explain why SSH needs compatible peers."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — Post-Quantum Chat & SSH",
+      "url": "https://well-kept-secrets.vercel.app/#/pq-messaging/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Signal — PQXDH",
+      "url": "https://signal.org/docs/specifications/pqxdh/",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Signal — Post-Quantum Ratchets",
+      "url": "https://signal.org/blog/spqr/",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Apple — iMessage with PQ3",
+      "url": "https://security.apple.com/blog/imessage-pq3/",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "OpenSSH — Post-Quantum Cryptography",
+      "url": "https://www.openssh.org/pq.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

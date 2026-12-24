@@ -1,0 +1,15 @@
+## Scenario
+
+Last month an all-at-once release took checkout down for 40 minutes. Today v42 passed every test, but a hidden fault appears only under live traffic.
+
+## Your task
+
+Pick a rollout and check who encounters the bug and how quickly v41 returns. Try again with parallel environments (blue-green) and a small trial rollout (canary).
+
+## Takeaway
+
+The canary receives 5% of traffic. Its error rate is 6% against 0.1% on v41, triggering automatic rollback. With healthy readings the rollout could expand to 25%, 50% and finally 100%. The scenario counts extra capacity and omits the work of building monitoring.
+
+## Review
+
+[CI/CD & Deployments · step 7](/en/lessons/cicd/?step=canary)

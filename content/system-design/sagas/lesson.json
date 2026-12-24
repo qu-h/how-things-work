@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "sagas",
+  "slug": "sagas",
+  "courseId": "system-design",
+  "moduleId": "architecture",
+  "order": 3,
+  "title": {
+    "vi": "Saga và giao dịch phân tán",
+    "en": "Sagas and distributed transactions"
+  },
+  "difficulty": "advanced",
+  "estimatedMinutes": 13,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "sagas",
+  "parameters": [],
+  "steps": [
+    "partial",
+    "prepare",
+    "blocked",
+    "compensate",
+    "orchestrate",
+    "events",
+    "pending",
+    "resume",
+    "retry",
+    "unknown",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "atomicity",
+      "text": {
+        "vi": "So sánh khóa của 2PC và bù trừ của saga.",
+        "en": "Compare 2PC locks with saga compensation."
+      }
+    },
+    {
+      "id": "coordination",
+      "text": {
+        "vi": "Phân biệt hai cách điều phối saga.",
+        "en": "Distinguish orchestration from choreography."
+      }
+    },
+    {
+      "id": "recovery",
+      "text": {
+        "vi": "Xử lý yêu cầu lặp và kết quả chưa rõ.",
+        "en": "Handle retries and uncertain outcomes."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — Sagas & Distributed Tx",
+      "url": "https://designed-to-scale.vercel.app/#/sagas/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Microsoft Azure Architecture Center — Saga distributed transactions pattern",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/saga",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "PostgreSQL — PREPARE TRANSACTION",
+      "url": "https://www.postgresql.org/docs/current/sql-prepare-transaction.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

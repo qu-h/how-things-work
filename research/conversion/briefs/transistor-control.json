@@ -1,0 +1,118 @@
+{
+  "lessonId": "transistor-control",
+  "courseId": "electronics",
+  "moduleId": "transistors",
+  "order": 1,
+  "kind": "lesson",
+  "action": "new",
+  "family": "circuit",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "electronics-101-six.vercel.app",
+      "sourceId": "transistor-control",
+      "url": "https://electronics-101-six.vercel.app/transistor-control"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://electronics-101-six.vercel.app/transistor-control",
+      "sourceUrl": "https://electronics-101-six.vercel.app/",
+      "routeRevalidated": true,
+      "sourceFile": "original/assets/index-D5regKeS.js",
+      "data": {
+        "id": "transistor-control",
+        "title": "Current control",
+        "cardTitle": "1. Current<br />control",
+        "thumb": "npnpot",
+        "heading": "A small current controls a big one",
+        "lede": "A transistor has three legs: collector, base and emitter. The small current into its base controls the much bigger one that can flow from its collector to its emitter. Turn the knob to change the base current and watch the LED’s current follow it on the chart — about 200 times as big — until the transistor is fully on.",
+        "features": [
+          [
+            "knob",
+            "Drag around the knob to set the base current"
+          ],
+          [
+            "npn",
+            "Collector current ≈ 200 × base current"
+          ],
+          [
+            "wave",
+            "The chart: one current following the other"
+          ]
+        ],
+        "params": [
+          {
+            "key": "pot",
+            "part": "pot",
+            "label": "Knob",
+            "type": "range",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "value": 50,
+            "unit": "%"
+          }
+        ],
+        "chart": true,
+        "callouts": [
+          {
+            "anchor": "part:battery",
+            "icon": "battery",
+            "title": "Power Supply",
+            "body": "A steady 3 V.<br />Click it to switch on.",
+            "x": -505,
+            "y": -372,
+            "w": 250,
+            "side": "bottom",
+            "at": 90,
+            "leg": 40,
+            "ring": true
+          },
+          {
+            "anchor": "part:t1",
+            "icon": "npn",
+            "title": "Transistor",
+            "body": "Collector, base, emitter:<br />C · B · E.",
+            "x": -160,
+            "y": -372,
+            "w": 250,
+            "side": "bottom",
+            "at": 150,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:pot",
+            "icon": "knob",
+            "title": "Potentiometer",
+            "body": "Drag around the knob<br />to set the base current.",
+            "x": 210,
+            "y": -372,
+            "w": 260,
+            "side": "bottom",
+            "at": 50,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:led-red",
+            "icon": "led",
+            "title": "LED",
+            "body": "On the collector side:<br />the big current.",
+            "x": -505,
+            "y": 0,
+            "w": 250,
+            "side": "right",
+            "at": 50,
+            "leg": 36,
+            "ring": true
+          }
+        ]
+      },
+      "omittedExpressions": 4
+    }
+  ]
+}

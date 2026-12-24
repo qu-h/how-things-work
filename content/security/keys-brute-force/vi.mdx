@@ -1,0 +1,41 @@
+## Mục tiêu học tập
+
+Phân biệt độ dài khóa với độ dài khối AES. Chọn cách tạo và lưu khóa an toàn.
+
+## Kiến thức cần có
+
+Biết phân biệt thông điệp và khóa bí mật.
+
+## Lý thuyết
+
+Hãy nghĩ đến một bản sao lưu trên ổ đĩa bị thất lạc. Định dạng tệp có thể công khai. Điều cần giữ kín là khóa. Vét cạn là tên gọi việc xét mọi khả năng trong một tập hữu hạn. Ở đây ta chỉ đếm số chuỗi bit và theo dõi nơi giữ khóa.
+
+## Từng bước thực hành
+
+1. **Ổ đĩa thất lạc** — Ổ đĩa chứa bản mã và thông tin định dạng. Người quản trị cần kiểm tra xem khóa có nằm trên cùng ổ không.
+2. **Thuật toán công khai** — Tài liệu AES được công bố rộng rãi. Quyền sử dụng khóa được cấp riêng cho dịch vụ sao lưu.
+3. **Thêm một bit** — Hai bit cho 4 chuỗi. Nối 0 hoặc 1 vào mỗi chuỗi cho 8 chuỗi ba bit. Đây chỉ là đồ chơi đếm, không phải khóa an toàn.
+4. **Hồ sơ DES** — DES có 56 bit khóa hiệu dụng. Nhãn DES trên bản sao lưu cũ báo cho quản trị viên biết cần chuyển đổi dữ liệu.
+5. **Đổi khóa khi chuyển đổi** — Dịch vụ tạo khóa mới và kiểm tra khả năng khôi phục trước khi cho bản cũ ngừng sử dụng. Đổi tên tệp không đổi thuật toán.
+6. **Đọc nhãn AES-128** — AES-128 dùng khóa 128 bit và xử lý khối 128 bit. Hai con số trùng nhau nên dễ nhầm vai trò.
+7. **Khối vẫn giữ nguyên** — AES-256 dùng khóa 256 bit nhưng khối vẫn dài 128 bit. AES-192 cũng có khối 128 bit.
+8. **Tách quyền truy cập** — Dịch vụ được phép yêu cầu kho khóa thực hiện thao tác. Người chỉ đọc được ổ đĩa không tự động có quyền đó.
+9. **Ai tạo khóa?** — Không dùng câu do người hoặc mô hình ngôn ngữ nghĩ ra làm khóa. Thư viện cần nguồn ngẫu nhiên phù hợp cho mật mã.
+10. **Chuẩn bị chuyển đổi** — Ghi riêng thuật toán mã hóa dữ liệu và cơ chế phân phối khóa. Khi chuẩn thay đổi, hai thành phần có thể cần lịch chuyển đổi khác nhau.
+11. **Diễn tập khôi phục** — Thử khôi phục bằng tài khoản được cấp quyền. Nếu mất mọi bản khóa, bản sao lưu nguyên vẹn cũng có thể không đọc được.
+
+## Thí nghiệm
+
+So sánh bước 6 và 7. Khi đổi từ AES-128 sang AES-256, hãy dự đoán độ dài khối rồi kiểm tra trên sơ đồ. Sang bước 8, tìm nơi giữ khóa.
+
+## Ngộ nhận thường gặp
+
+Một chuỗi dài do con người nghĩ ra chưa chắc ngẫu nhiên đều. Dùng bộ sinh khóa của thư viện mật mã.
+
+## Thuật ngữ
+
+Bit nhận giá trị 0 hoặc 1. Không gian khóa là tập các khóa hợp lệ. Khối là đơn vị dữ liệu mà AES biến đổi.
+
+## Giới hạn mô hình
+
+Mũi tên làm nổi bật từng khía cạnh. Sơ đồ không thực hiện mã hóa hay đo mức an toàn.

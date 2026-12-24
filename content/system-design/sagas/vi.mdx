@@ -1,0 +1,44 @@
+## Mục tiêu học tập
+
+So sánh cách 2PC và saga xử lý một chuyến đi thiếu xe. Chọn cách khôi phục khi mất phản hồi hoặc khi lệnh hủy bị gián đoạn.
+
+## Kiến thức cần có
+
+Một giao dịch cục bộ có thể ghi nhiều thay đổi cùng lúc trong một cơ sở dữ liệu. Mỗi dịch vụ ở đây sở hữu kho riêng.
+
+## Lý thuyết
+
+Hãy nhìn chuyến đi từ phía khách sạn. Với **cam kết hai pha (2PC)**, sau khi hứa có thể giao phòng, khách sạn phải giữ khả năng thực hiện lời hứa cho đến khi biết quyết định chung. Nếu tự ý nhả phòng, khách sạn có thể đi ngược quyết định đã gửi cho hãng bay.
+
+Trong **saga**, khách sạn ghi việc giữ phòng ngay. Nếu chuyến đi đổ vỡ, một giao dịch bù trừ sẽ hủy chỗ. Khách khác có thể đã thấy phòng hết trong khoảng giữa hai lần ghi. Ngay cả khi hoàn đủ tiền, sao kê vẫn có thể hiện cả hai khoản.
+
+## Từng bước thực hành
+
+1. Khi xe hết, đếm số nơi đã thu tiền của khách.
+2. Theo dõi phiếu từ chối của bên cho thuê. Hai nơi còn lại phải nhả khóa.
+3. Đổi sang cảnh cả ba cùng đồng ý. Tìm lý do khách thứ hai chưa đặt được phòng.
+4. Lần theo hai lệnh hủy. Phòng được hủy trước vé vì được đặt sau.
+5. Tìm nơi lưu tiến độ bên cạnh dịch vụ chuyến đi.
+6. Theo dõi tin hết xe qua kênh sự kiện tới cả hai nơi đã nhận đặt chỗ.
+7. Kiểm tra thứ tự mới. Nếu xe hết ngay, còn cần hủy vé không?
+8. Đọc khóa 81-hotel ở lần thử lại. Dự đoán số phòng được giữ.
+9. Tìm nơi tiếp nhận lệnh hủy chưa xong sau 4 giờ.
+10. Tra 81-car trước khi quyết định. Kết quả cho phép tiếp tục chuyến đi.
+11. Xác định ba kết quả cần có trước khi gửi xác nhận.
+
+## Thí nghiệm
+
+So sánh bước 4 và 10. Che phần kết quả và thử quyết định có hủy phòng hay không. Ở bước 4, bên cho thuê xác nhận hết xe nên cần hủy. Ở bước 10, chỉ có đồng hồ hết hạn. Nếu hủy ngay, khách sẽ còn xe nhưng mất phòng.
+
+## Ngộ nhận thường gặp
+
+Ghi nhật ký ở bộ điều phối chưa đủ để ngăn đặt trùng. Khách sạn phải lưu khóa và kết quả cùng với thay đổi đặt phòng, rồi nhận ra khóa cũ khi nhận lại yêu cầu.
+
+## Thuật ngữ
+
+- **Tính lũy đẳng** là tính chất cho phép lặp cùng thao tác mà không tạo thêm tác động nghiệp vụ.
+- **Điều phối tập trung** dùng một nơi quyết định bước tiếp theo. **Phối hợp qua sự kiện** phân tán quyết định đó cho các bên nhận tin.
+
+## Giới hạn mô hình
+
+Các cảnh là những tình huống khác nhau. Mũi tên minh họa hướng liên lạc, không đo thời gian. Mốc 4 giờ là quy tắc hỗ trợ giả định. Kết quả trọn gói của saga phụ thuộc vào việc xử lý xong mọi bù trừ, kể cả khi cần con người can thiệp.

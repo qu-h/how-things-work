@@ -1,0 +1,42 @@
+## Mục tiêu học tập
+
+Phân biệt mã chạy khi nạp với hành vi học từ dữ liệu. Chọn cách kiểm tra nguồn và hành vi của mô hình.
+
+## Kiến thức cần có
+
+Biết rằng một chương trình có thể đọc tệp và tạo câu trả lời.
+
+## Lý thuyết
+
+Có hai thời điểm cần quan sát. Khi nạp, bộ đọc diễn giải cấu trúc tệp. Khi suy luận, mô hình dùng trọng số đã học để trả lời. Một tệp chỉ chứa số vẫn có thể biểu diễn một quy luật sai.
+
+## Từng bước thực hành
+
+1. **Từ dữ liệu đến ứng dụng** — Theo dõi tệp từ nơi huấn luyện đến ứng dụng.
+2. **Rủi ro khi nạp** — Tìm thời điểm ứng dụng gặp rủi ro.
+3. **Tệp trên kho công cộng** — Đối chiếu loại tệp với tỷ lệ dữ liệu bị sửa.
+4. **Giới hạn máy quét** — Kiểm tra xem quét có đổi loại tệp không.
+5. **Chỉ đọc trọng số** — Xác định rủi ro nào vừa giảm.
+6. **Nguồn thay đổi** — So sánh định dạng trước và sau khi nguồn đổi.
+7. **Một mẫu nhỏ** — Tìm chỉ số đổi dù vẫn dùng Safetensors.
+8. **Hành vi tiềm ẩn** — Dự đoán điều gì bị bỏ sót nếu chỉ thử câu hỏi phổ biến.
+9. **Tên gần giống** — Chỉ ra thông tin còn thiếu ngoài tên tệp.
+10. **Xác minh chữ ký** — Tìm chỉ số chưa xác định sau khi xác minh.
+11. **Kiểm kê thành phần** — Phân biệt phép đối chiếu tệp với phép thử câu trả lời.
+12. **Kiểm tra cả chuỗi** — Đặt một điểm kiểm tra trước huấn luyện và một điểm trước sử dụng.
+
+## Thí nghiệm
+
+Dừng ở bước 5 rồi chuyển tới bước 7. Định dạng giữ nguyên nhưng cửa hậu xuất hiện. Sang bước 10, dự đoán chữ ký cho biết gì về câu trả lời hiếm gặp. Cần thêm phép thử ở bước 11.
+
+## Ngộ nhận thường gặp
+
+Một chữ ký hợp lệ vẫn có thể thuộc về nhà phát hành đã dùng dữ liệu sai. Kiểm tra danh tính và chất lượng trả lời giải quyết hai câu hỏi khác nhau.
+
+## Thuật ngữ
+
+Cửa hậu là hành vi ẩn xuất hiện trong điều kiện riêng. Mã băm là dấu vân tay số để so sánh tệp với bản chuẩn tin cậy.
+
+## Giới hạn mô hình
+
+Các cảnh ghép nhiều nghiên cứu độc lập. Hai tỷ lệ dùng mẫu số khác nhau. Con số 250 không phải ngưỡng chung. Không có tệp nào được nạp thật.

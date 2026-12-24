@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "factoring",
+  "questions": [
+    {
+      "id": "asymmetry",
+      "type": "single-choice",
+      "objectiveIds": [
+        "one-way"
+      ],
+      "prompt": {
+        "vi": "Điều gì làm RSA an toàn với máy tính thông thường?",
+        "en": "What makes RSA safe against ordinary computers?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Không ai biết cách chia số lớn",
+            "en": "Nobody knows how to divide large numbers"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Nhân hai số nguyên tố thì nhanh, còn tìm lại chúng từ tích thì là một cuộc tìm kiếm rất chậm",
+            "en": "Multiplying two primes is fast, but recovering them from the product is a very slow search"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Số n được giữ bí mật",
+            "en": "The number n is kept secret"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "n là công khai; bí mật là p và q, và tìm lại chúng từ n rất tốn công.",
+        "en": "n is public; the secret is p and q, and recovering them from n takes enormous effort."
+      }
+    },
+    {
+      "id": "fermat",
+      "type": "single-choice",
+      "objectiveIds": [
+        "one-way"
+      ],
+      "prompt": {
+        "vi": "Với 3233, 57² − 3233 = 16 = 4². Hai thừa số là gì?",
+        "en": "For 3233, 57² − 3233 = 16 = 4². What are the two factors?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "57 và 4",
+            "en": "57 and 4"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "47 và 69",
+            "en": "47 and 69"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "53 và 61",
+            "en": "53 and 61"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "(57 − 4) × (57 + 4) = 53 × 61 = 3233.",
+        "en": "(57 − 4) × (57 + 4) = 53 × 61 = 3233."
+      }
+    },
+    {
+      "id": "record",
+      "type": "single-choice",
+      "objectiveIds": [
+        "history"
+      ],
+      "prompt": {
+        "vi": "Kỷ lục phân tích công khai trong bài (2020) là số dài bao nhiêu?",
+        "en": "How large is the public factoring record in the lesson (2020)?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "250 chữ số (829 bit)",
+            "en": "250 digits (829 bits)"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "617 chữ số (2048 bit)",
+            "en": "617 digits (2048 bits)"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "129 chữ số",
+            "en": "129 digits"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "RSA-250 được phân tích vào tháng 2/2020; RSA-2048 dài hơn gấp đôi.",
+        "en": "RSA-250 was factored in February 2020; RSA-2048 is more than twice as long."
+      }
+    },
+    {
+      "id": "failure",
+      "type": "single-choice",
+      "objectiveIds": [
+        "key-size"
+      ],
+      "prompt": {
+        "vi": "Bài học phòng thủ từ vụ khóa 512 bit “export” năm 2015 là gì?",
+        "en": "What is the defensive lesson from the 512-bit “export” keys in 2015?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Nên dùng khóa 512 bit vì nhanh hơn",
+            "en": "Use 512-bit keys because they are faster"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Tắt hẳn các chế độ và khóa cũ quá ngắn, không chỉ thêm chế độ mới",
+            "en": "Switch old, too-short modes and keys off entirely, don’t just add new ones"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Toán học của RSA đã bị phá",
+            "en": "RSA’s mathematics has been broken"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Máy chủ vẫn chấp nhận khóa ngắn nên kết nối bị ép hạ xuống; giải pháp là từ chối chúng.",
+        "en": "Servers still accepted short keys so connections could be downgraded; the fix is to refuse them."
+      }
+    }
+  ]
+}

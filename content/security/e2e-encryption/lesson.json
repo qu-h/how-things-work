@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "e2e-encryption",
+  "slug": "e2e-encryption",
+  "courseId": "security",
+  "moduleId": "whole-systems",
+  "order": 1,
+  "title": {
+    "vi": "Mã hóa đầu cuối",
+    "en": "End-to-End Encryption"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 13,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "e2e-encryption",
+  "parameters": [],
+  "steps": [
+    "relay",
+    "risk-storage",
+    "phones",
+    "risk-identity",
+    "compare",
+    "log",
+    "ratchet",
+    "group",
+    "metadata",
+    "risk-device",
+    "risk-member",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "observe",
+      "text": {
+        "vi": "Phân biệt mã hóa đường truyền với mã hóa đầu cuối.",
+        "en": "Distinguish transport encryption from end-to-end encryption."
+      }
+    },
+    {
+      "id": "protect",
+      "text": {
+        "vi": "Chọn biện pháp bảo vệ người nhận và thiết bị.",
+        "en": "Choose safeguards for recipients and devices."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — End-to-End Encryption",
+      "url": "https://well-kept-secrets.vercel.app/#/e2e-encryption/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Signal — The Double Ratchet Algorithm",
+      "url": "https://signal.org/docs/specifications/doubleratchet/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

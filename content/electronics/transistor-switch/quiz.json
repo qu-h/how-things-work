@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "transistor-switch",
+  "questions": [
+    {
+      "id": "release",
+      "type": "single-choice",
+      "objectiveIds": [
+        "predict"
+      ],
+      "prompt": {
+        "vi": "Nhả nút khi nguồn đang bật thì sao?",
+        "en": "What happens on release with power on?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "Đèn tắt",
+            "en": "LED goes dark"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "Đèn sáng hơn",
+            "en": "LED brightens"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "Đèn giữ nguyên độ sáng",
+            "en": "Brightness stays constant"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "first"
+      ],
+      "explanation": {
+        "vi": "Nhánh B hở khiến transistor ngắt.",
+        "en": "Opening the base branch puts the transistor in cutoff."
+      }
+    },
+    {
+      "id": "hold",
+      "type": "single-choice",
+      "objectiveIds": [
+        "explain"
+      ],
+      "prompt": {
+        "vi": "Khi giữ nút, dòng nào đi qua nút?",
+        "en": "Which current crosses the held button?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "4,18 mA",
+            "en": "4.18 mA"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "50 µA",
+            "en": "50 µA"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "10 mA",
+            "en": "10 mA"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "second"
+      ],
+      "explanation": {
+        "vi": "Nút nối tiếp điện trở 47 kΩ trên nhánh cực gốc.",
+        "en": "The button is in series with 47 kΩ in the base branch."
+      }
+    },
+    {
+      "id": "compare",
+      "type": "single-choice",
+      "objectiveIds": [
+        "explain"
+      ],
+      "prompt": {
+        "vi": "Vì sao IC không đạt 10 mA?",
+        "en": "Why does IC fall short of 10 mA?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "Pin bị ngắt",
+            "en": "Battery disconnected"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "Nút mở",
+            "en": "Button open"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "Nhánh đèn giới hạn dòng",
+            "en": "LED branch limits current"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "third"
+      ],
+      "explanation": {
+        "vi": "Ở 10 mA, sau điện trở chỉ còn 0,8 V cho đèn và transistor.",
+        "en": "At 10 mA the resistor would leave only 0.8 V for the LED and transistor."
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+## Tình huống
+
+Dịch vụ thanh toán chỉ chậm một phút. Một giờ sau, cả 200 luồng xử lý đơn vẫn bận. Mỗi lần gọi thất bại kéo theo tối đa ba lần thử lại ngay lập tức. Chỉ 18% đơn thành công.
+
+## Nhiệm vụ
+
+Dự đoán số lần gọi nếu tăng giới hạn lên năm lần thử lại. Chọn phương án đó rồi thử lại với hai máy. So sánh tải mỗi máy và số luồng bận khi tắt hẳn hoặc giãn cách các lần thử.
+
+## Bài học rút ra
+
+Mỗi lần thử lại làm tăng tải đúng lúc dịch vụ đang yếu. Tăng dần thời gian chờ, thêm độ lệch ngẫu nhiên và giới hạn tổng số lần thử. Trong mô phỏng, cách này giúp 96% đơn thành công so với 92% khi tắt thử lại.
+
+## Xem lại
+
+[Giới hạn chờ và thử lại · bước 5](/vi/lessons/timeouts-retries/?step=backoff)

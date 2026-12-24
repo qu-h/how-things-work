@@ -1,0 +1,33 @@
+## Learning objectives
+
+Convert knob settings to volts. Predict the LED state. Locate the switching threshold.
+
+## Prerequisites
+
+Read voltages relative to a common 0 V reference.
+
+## Theory
+
+Each 10 kΩ potentiometer divides a 3 V supply. Multiply 3 V by the selected fraction to find the wiper voltage. This operational amplifier (op-amp) has no feedback path. Its large gain drives the output to a supply limit. The model selects 3 V when V+ exceeds V− and 0 V otherwise. A 220 Ω resistor limits current through the red LED.
+
+## Step by step
+
+1. Set + to 60% and − to 40%. The readings are 1.8 V and 1.2 V respectively.
+2. Swap inputs. The + pin is now lower, so the output drops from 3 V to 0 V and the LED goes dark.
+3. Match the inputs, then raise + by one percentage point. A difference of just 0.03 V turns the LED on.
+
+## Experiment
+
+Hold − at 75%. Try 74%, 75% and 76% on +. Only the last setting lights the LED. Raise + to 90% and compare the LED current.
+
+## Common misconceptions
+
+The minus sign identifies the inverting input. Its voltage can still be positive.
+
+## Glossary
+
+The **threshold** is the comparison voltage. **Open loop** means no output signal returns to an input.
+
+## Model limitations
+
+A tie gives a low output by convention. Noise and offset can change the decision in hardware. Switching delay is omitted.

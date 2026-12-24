@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "caesar-to-enigma",
+  "questions": [
+    {
+      "id": "first",
+      "type": "single-choice",
+      "objectiveIds": [
+        "concept"
+      ],
+      "prompt": {
+        "vi": "Z dịch 3 thành gì?",
+        "en": "Where does Z go with shift 3?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "C",
+            "en": "C"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "B",
+            "en": "B"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "D",
+            "en": "D"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Sau Z, ba vị trí tiếp theo là A, B, C.",
+        "en": "After Z the next three positions are A, B, C."
+      }
+    },
+    {
+      "id": "second",
+      "type": "single-choice",
+      "objectiveIds": [
+        "concept"
+      ],
+      "prompt": {
+        "vi": "Điều gì thay đổi khi nhấn phím Enigma?",
+        "en": "What changes on an Enigma keypress?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Số bóng đèn",
+            "en": "Lamp count"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Vị trí rôto",
+            "en": "Rotor position"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Số chữ cái",
+            "en": "Alphabet size"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Cơ cấu bước thay đổi đường dẫn điện.",
+        "en": "Stepping changes the electrical path."
+      }
+    },
+    {
+      "id": "third",
+      "type": "single-choice",
+      "objectiveIds": [
+        "practice"
+      ],
+      "prompt": {
+        "vi": "Nếu bỏ sót một chữ thì sao?",
+        "en": "What can a missed letter cause?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Tạo khóa ngẫu nhiên",
+            "en": "Fresh random key"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Thêm rôto",
+            "en": "Extra rotor"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Hai máy lệch nhịp",
+            "en": "Loss of synchronization"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Hai máy có thể xử lý chữ kế tiếp ở hai trạng thái khác nhau.",
+        "en": "The machines may process the next letter in different states."
+      }
+    }
+  ]
+}

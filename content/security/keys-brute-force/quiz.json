@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "keys-brute-force",
+  "questions": [
+    {
+      "id": "first",
+      "type": "single-choice",
+      "objectiveIds": [
+        "concept"
+      ],
+      "prompt": {
+        "vi": "Ba bit cho bao nhiêu chuỗi?",
+        "en": "How many strings fit in three bits?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "8",
+            "en": "8"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "3",
+            "en": "3"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "6",
+            "en": "6"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Mỗi chuỗi hai bit có hai cách nối thêm một bit.",
+        "en": "Each two-bit string has two possible extensions."
+      }
+    },
+    {
+      "id": "second",
+      "type": "single-choice",
+      "objectiveIds": [
+        "concept"
+      ],
+      "prompt": {
+        "vi": "Khối AES-256 dài bao nhiêu bit?",
+        "en": "How many bits in an AES-256 block?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "192",
+            "en": "192"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "128",
+            "en": "128"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "256",
+            "en": "256"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Số 256 chỉ độ dài khóa.",
+        "en": "The 256 identifies the key length."
+      }
+    },
+    {
+      "id": "third",
+      "type": "single-choice",
+      "objectiveIds": [
+        "practice"
+      ],
+      "prompt": {
+        "vi": "Điều gì xác nhận khả năng đọc bản sao lưu?",
+        "en": "What confirms backup readability?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Đổi tên tệp",
+            "en": "Renaming the file"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Đếm số tệp",
+            "en": "Counting files"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Khôi phục thử có cấp quyền",
+            "en": "Authorized test restore"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Khôi phục thử kiểm tra cả dữ liệu và quyền dùng khóa.",
+        "en": "A restore exercises both data access and key permissions."
+      }
+    }
+  ]
+}

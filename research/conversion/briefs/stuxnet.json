@@ -1,0 +1,340 @@
+{
+  "lessonId": "stuxnet",
+  "courseId": "security",
+  "moduleId": "infrastructure",
+  "order": 5,
+  "kind": "lesson",
+  "action": "new",
+  "family": "scene",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "well-kept-secrets.vercel.app",
+      "sourceId": "stuxnet",
+      "url": "https://well-kept-secrets.vercel.app/#/stuxnet/1"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "stuxnet",
+        "title": "Stuxnet",
+        "summary": "The worm that crossed an air gap and wrecked centrifuges while the screens showed all was well.",
+        "minutes": 13,
+        "level": "intermediate",
+        "metrics": [
+          "rotorSpeed",
+          "screenShows"
+        ],
+        "legend": [
+          "malware",
+          "cert",
+          "req",
+          "tampered",
+          "telemetry"
+        ],
+        "goals": [
+          {
+            "text": "How Stuxnet crossed the air gap",
+            "step": 3
+          },
+          {
+            "text": "Why it attacked only one plant",
+            "step": 5
+          },
+          {
+            "text": "How it wore out the centrifuges",
+            "step": 8
+          },
+          {
+            "text": "Why the screens showed nothing wrong",
+            "step": 9
+          }
+        ],
+        "steps": [
+          {
+            "short": "Centrifuges",
+            "chapter": "setup",
+            "title": "Spinning at 1,064 turns a second",
+            "body": [
+              "Enriching uranium means spinning uranium gas in tall centrifuges, linked in long chains called cascades. At Natanz in Iran, the IR-1 centrifuges ran at about 1,064 Hz: 1,064 turns a second, or 63,840 a minute.",
+              "Frequency converters set each centrifuge’s speed. They take orders from Siemens controllers, small industrial computers called PLCs, which engineers program from an ordinary Windows PC. Operators watch the speeds on screens."
+            ],
+            "metrics": {
+              "rotorSpeed": "1,064 Hz",
+              "screenShows": "1,064 Hz"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Air gap",
+            "chapter": "setup",
+            "title": "Not on the internet",
+            "body": [
+              "The plant’s control network wasn’t connected to the internet. This separation is called an <b>air gap</b>, and it’s a common defence for systems that matter most: no network path in means no remote attacker.",
+              "But an air gap only blocks the network. Files still cross it whenever someone brings in a USB drive, a laptop or a software update."
+            ],
+            "changes": [
+              "+ the outside world, across the air gap"
+            ],
+            "metrics": {
+              "rotorSpeed": "1,064 Hz",
+              "screenShows": "1,064 Hz"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "USB",
+            "chapter": "problem",
+            "title": "Carried in on a USB drive",
+            "body": [
+              "Stuxnet travelled on USB drives. A flaw in how Windows showed shortcut icons meant that just opening the drive’s folder ran it, no clicking needed. Once inside, it spread across the network and even hid in Siemens project files the engineers shared.",
+              "That shortcut flaw was one of <b>four</b> Windows zero-days in Stuxnet: flaws nobody had reported, so no patch existed. Most malware uses none."
+            ],
+            "metrics": {
+              "rotorSpeed": "1,064 Hz",
+              "screenShows": "1,064 Hz"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Signed",
+            "chapter": "problem",
+            "title": "Signed with stolen keys",
+            "body": [
+              "Windows warns before installing a driver that isn’t signed. Stuxnet’s drivers were signed, with valid certificates belonging to two real hardware makers, Realtek and JMicron, whose private keys had been stolen.",
+              "So Windows installed them without a murmur. A signature proves which key signed something, not that its owner meant to, which is why protecting signing keys matters as much as the maths."
+            ],
+            "metrics": {
+              "rotorSpeed": "1,064 Hz",
+              "screenShows": "1,064 Hz"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "usb"
+                  ],
+                  "kind": "cert",
+                  "caption": "signed driver",
+                  "rate": 0.3
+                },
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "One target",
+            "chapter": "technique",
+            "title": "It ignored everyone else",
+            "body": [
+              "By September 2010 Stuxnet had infected about 100,000 computers in over 155 countries, about 60% of them in Iran. On almost all of them it did nothing at all.",
+              "Before acting it checked for Siemens Step 7 software, S7-315 or S7-417 controllers, and frequency converters wired up in a very particular way. Only a plant that matched woke it up. It was a weapon built for one target."
+            ],
+            "changes": [
+              "− the outside world"
+            ],
+            "metrics": {
+              "rotorSpeed": "1,064 Hz",
+              "screenShows": "1,064 Hz"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "prog"
+                  ],
+                  "kind": "malware",
+                  "caption": "new logic",
+                  "rate": 0.3
+                },
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Watch",
+            "chapter": "technique",
+            "title": "First, it watched",
+            "body": [
+              "On a matching plant, Stuxnet changed the controller’s program, but at first it only watched. For about 13 days it let the centrifuges run normally.",
+              "While watching, it recorded what normal looked like, including the speeds the operators’ screens were used to showing. That recording was for later."
+            ],
+            "metrics": {
+              "rotorSpeed": "1,064 Hz",
+              "screenShows": "1,064 Hz"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Speed up",
+            "chapter": "problem",
+            "title": "1,410 Hz for 15 minutes",
+            "body": [
+              "Then it pushed the drives to <b>1,410 Hz</b> for about 15 minutes. Small numbers show why that hurts: 1,410 ÷ 1,064 ≈ 1.33, a third faster.",
+              "The force trying to tear a spinning rotor apart grows with the square of its speed, so 1.33² ≈ 1.76: about 76% more stress. After that, it let them run normally again for about 27 days."
+            ],
+            "metrics": {
+              "rotorSpeed": "1,410 Hz",
+              "screenShows": "1,064 Hz"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Slow down",
+            "chapter": "problem",
+            "title": "2 Hz, then back up",
+            "body": [
+              "The next attack went the other way: down to <b>2 Hz</b>, almost stopped, for about 50 minutes, then back up to 1,064 Hz. Slowing a rotor that size and spinning it back up strains it too.",
+              "The two attacks then alternated, roughly every 27 days. Nothing exploded. Centrifuges just failed more often than they should, a slow drain that looked like the plant had problems, not an enemy."
+            ],
+            "metrics": {
+              "rotorSpeed": "2 Hz, then 1,064 Hz",
+              "screenShows": "1,064 Hz"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "The screens",
+            "chapter": "insight",
+            "title": "The screens said all was well",
+            "body": [
+              "While the rotors raced or crawled, Stuxnet played the recorded normal readings back to the monitoring software. The operators’ screens showed 1,064 Hz the whole time.",
+              "Analysts at Symantec found this replay in the speed attack, and the researcher Ralph Langner describes a 21-second recording looped the same way in a second attack on the plant’s valves. The people watching had no reason to stop anything."
+            ],
+            "metrics": {
+              "rotorSpeed": "1,410 Hz",
+              "screenShows": "1,064 Hz: a recording"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Found out",
+            "chapter": "insight",
+            "title": "About 1,000 centrifuges",
+            "body": [
+              "Inspection data from the UN nuclear agency, analysed by the Institute for Science and International Security, suggest Iran removed and replaced about 1,000 IR-1 centrifuges at Natanz in late 2009 or early 2010.",
+              "A small antivirus company reported the worm on 17 June 2010, after it had spread far beyond its target. On 1 June 2012 the New York Times reported it was a US and Israeli operation, code-named Olympic Games, begun under President Bush. Neither government has acknowledged it."
+            ],
+            "metrics": {
+              "rotorSpeed": "2 Hz, then 1,064 Hz",
+              "screenShows": "1,064 Hz: a recording"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Defences",
+            "chapter": "solution",
+            "title": "Trust the physics, not the screen",
+            "body": [
+              "Several layers would each have made Stuxnet’s job harder: control what USB drives and laptops may enter, allow only approved programs to run on engineering PCs, and require controllers to accept only signed, reviewed program changes.",
+              "And check the physics independently. A separate speed or vibration sensor, wired around the controller to its own display, would have shown 1,410 Hz however convincingly the main screen lied."
+            ],
+            "changes": [
+              "~ an independent speed sensor on its own display"
+            ],
+            "metrics": {
+              "rotorSpeed": "1,064 Hz",
+              "screenShows": "1,064 Hz, checked independently"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Recap",
+            "chapter": "recap",
+            "title": "Recap",
+            "body": [
+              "Stuxnet crossed Natanz’s air gap on USB drives, using four Windows zero-days and drivers signed with stolen certificates. It infected about 100,000 computers but woke only on the plant it was built for. There it watched for 13 days, then alternated 1,410 Hz and 2 Hz attacks while replaying normal readings to the operators; about 1,000 centrifuges were replaced. Control what crosses the gap, sign what controllers run, and check the physics with sensors the attacker can’t reach.",
+              "The scorecard: brute force and quantum hold, since nothing was decrypted. Bugs break it: four zero-days. People bend it, since someone carried the drive in. AI holds: this took years of expert human work."
+            ],
+            "metrics": {
+              "rotorSpeed": "1,064 Hz",
+              "screenShows": "1,064 Hz, checked independently"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          }
+        ]
+      },
+      "omittedExpressions": 80
+    }
+  ]
+}

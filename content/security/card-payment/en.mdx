@@ -1,0 +1,41 @@
+## Learning objectives
+
+Distinguish authorization, clearing and settlement. Explain why a payment may stall or be reversed.
+
+## Prerequisites
+
+Think of available spending money and merchant deposits as separate amounts.
+
+## Theory
+
+When Alice buys coffee, her available balance can drop immediately. A hold reserves funds for later capture. Clearing calculates what banks owe each other before settlement transfers value.
+
+## Step by step
+
+1. Record the initial funds status.
+2. Trace the route from the café to the decision maker.
+3. Identify the destination after the network reads the prefix.
+4. Pause on the reply. Has the café received funds yet?
+5. Compare funds with the previous step.
+6. Locate the first step where the café gets paid.
+7. Predict the payout with zero fees.
+8. Compare the reversal with the payout in step six.
+9. Find the node the request never reaches.
+10. Distinguish approval from a timeout.
+11. Retell the timeline using reserve and pay.
+
+## Experiment
+
+Compare steps 4 and 6. Predict what remains pending if the café closes its books immediately after approval. Check the next day’s status and inspect fees in step 7.
+
+## Common misconceptions
+
+A timeout does not prove insufficient funds. Reconcile the status before charging again to avoid duplicate billing.
+
+## Glossary
+
+An issuer supplies the card. An acquirer serves the merchant. A chargeback reverses a payment through a network dispute process.
+
+## Model limitations
+
+Two seconds and next day are illustrative. The funds route represents economic obligations and omits intermediary accounts. The dispute and outage are separate scenarios.

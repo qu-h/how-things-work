@@ -1,0 +1,113 @@
+{
+  "lessonId": "reed",
+  "courseId": "electronics",
+  "moduleId": "sensors",
+  "order": 4,
+  "kind": "lesson",
+  "action": "new",
+  "family": "circuit",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "electronics-101-six.vercel.app",
+      "sourceId": "reed",
+      "url": "https://electronics-101-six.vercel.app/reed"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://electronics-101-six.vercel.app/reed",
+      "sourceUrl": "https://electronics-101-six.vercel.app/",
+      "routeRevalidated": true,
+      "sourceFile": "original/assets/index-D5regKeS.js",
+      "data": {
+        "id": "reed",
+        "title": "Reed switch",
+        "cardTitle": "4. Reed<br />switch",
+        "thumb": "reed",
+        "heading": "A switch worked by a magnet",
+        "lede": "A reed switch is two thin iron reeds sealed in a glass tube, almost touching. Bring a magnet close and it magnetises them: they pull together and close the circuit. Nothing touches the switch — which is why reed switches tell alarms when a door or window opens.",
+        "features": [
+          [
+            "switch",
+            "Two reeds sealed in glass"
+          ],
+          [
+            "bolt",
+            "Click the magnet to bring it close"
+          ],
+          [
+            "led",
+            "Magnet near: the reeds close"
+          ]
+        ],
+        "params": [
+          {
+            "key": "magnet",
+            "part": "magnet",
+            "label": "Magnet next to the switch",
+            "type": "toggle",
+            "value": false
+          }
+        ],
+        "callouts": [
+          {
+            "anchor": "part:battery",
+            "icon": "battery",
+            "title": "Power Supply",
+            "body": "A steady 3 V.<br />Click it to switch on.",
+            "x": -505,
+            "y": -372,
+            "w": 250,
+            "side": "bottom",
+            "at": 90,
+            "leg": 40,
+            "ring": true
+          },
+          {
+            "anchor": "part:reed",
+            "icon": "switch",
+            "title": "Reed Switch",
+            "body": "Two iron reeds<br />in a glass tube.",
+            "x": -160,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 150,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:led-red",
+            "icon": "led",
+            "title": "LED",
+            "body": "Lights when the<br />reeds close.",
+            "x": 210,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 50,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:magnet",
+            "icon": "bolt",
+            "title": "Magnet",
+            "body": "Click it to bring it<br />up to the switch.",
+            "x": -505,
+            "y": 0,
+            "w": 238,
+            "side": "right",
+            "at": 50,
+            "leg": 36,
+            "ring": true
+          }
+        ]
+      },
+      "omittedExpressions": 4
+    }
+  ]
+}

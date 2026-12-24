@@ -1,0 +1,337 @@
+{
+  "lessonId": "xss",
+  "courseId": "security",
+  "moduleId": "breaking-software",
+  "order": 2,
+  "kind": "lesson",
+  "action": "new",
+  "family": "scene",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "well-kept-secrets.vercel.app",
+      "sourceId": "xss",
+      "url": "https://well-kept-secrets.vercel.app/#/xss/1"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "xss",
+        "title": "Cross-Site Scripting",
+        "summary": "How someone else’s script ends up running in your page, and the layers that stop it.",
+        "minutes": 12,
+        "level": "beginner",
+        "metrics": [
+          "scriptRuns",
+          "defence"
+        ],
+        "legend": [
+          "letter",
+          "tampered",
+          "malware"
+        ],
+        "goals": [
+          {
+            "text": "How a comment can become a script in every reader’s browser",
+            "step": 1
+          },
+          {
+            "text": "Two worms that spread by being read",
+            "step": 4
+          },
+          {
+            "text": "Escaping: treating other people’s text as text",
+            "step": 6
+          },
+          {
+            "text": "CSP and Trusted Types, for when one slips through",
+            "step": 8
+          }
+        ],
+        "steps": [
+          {
+            "short": "One page",
+            "chapter": "setup",
+            "title": "A page with many authors",
+            "body": [
+              "social.example sends Alice a page built from its own code plus posts and comments typed by other people. Her browser sees one page from one site.",
+              "Anything in that page that is code runs with the site’s full authority: it can read the page, and act as Alice on the site, because the browser can’t tell who wrote which part."
+            ],
+            "metrics": {
+              "scriptRuns": "no",
+              "defence": "none"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Text becomes script",
+            "chapter": "problem",
+            "title": "A comment that runs",
+            "body": [
+              "If the site pastes each comment into the page exactly as it was typed, a comment containing a script tag stops being text. Every browser that shows it runs it, as if the site had written it.",
+              "This is <b>cross-site scripting</b>, or XSS: Mallory’s code, running in Alice’s page, on a site Alice trusts."
+            ],
+            "changes": [
+              "+ Mallory, posting a comment"
+            ],
+            "metrics": {
+              "scriptRuns": "yes"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "What it can do",
+            "chapter": "technique",
+            "title": "Anything Alice can do there",
+            "body": [
+              "A script in the page can do whatever Alice can do on the site: read her messages, post as her, change her email address, or draw a fake login box. It can also send what it finds to Mallory.",
+              "HttpOnly keeps the session cookie out of reach, as the last module showed. The script doesn’t need it: it is already inside the logged-in page."
+            ],
+            "changes": [
+              "~ the script reads and sends"
+            ],
+            "metrics": {
+              "scriptRuns": "yes"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Three kinds",
+            "chapter": "technique",
+            "title": "Stored, reflected, in the page",
+            "body": [
+              "<b>Stored</b> XSS sits in the site’s database, in a comment or a profile, and runs for everyone who views it. <b>Reflected</b> XSS rides in a link: the site copies part of the address into the page, so it runs for whoever Mallory persuades to click.",
+              "A third kind never touches the server: the page’s own JavaScript takes text from the address or a message and writes it into the page."
+            ],
+            "metrics": {
+              "scriptRuns": "yes"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Samy",
+            "chapter": "insight",
+            "title": "The Samy worm, 2005",
+            "body": [
+              "On 4 October 2005 Samy Kamkar put a script in his own MySpace profile. Anyone who viewed it added him as a friend, added “but most of all, samy is my hero” to their own profile, and copied the script there too.",
+              "Every infected profile infected its visitors. More than a million users were hit in under 20 hours. He later pleaded guilty and was given three years’ probation and 90 days’ community service."
+            ],
+            "changes": [
+              "~ the script copies itself"
+            ],
+            "metrics": {
+              "scriptRuns": "yes, spreading"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "TweetDeck",
+            "chapter": "insight",
+            "title": "TweetDeck, 2014",
+            "body": [
+              "Nine years later it happened again. On 11 June 2014 a tweet containing a script ran inside TweetDeck, an app for reading Twitter, as soon as it appeared on screen, and retweeted itself from the reader’s account.",
+              "It was retweeted more than 80,000 times, and TweetDeck was taken offline briefly to fix it. One field shown without escaping was enough, again."
+            ],
+            "metrics": {
+              "scriptRuns": "yes, spreading"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Escaping",
+            "chapter": "solution",
+            "title": "Treat their text as text",
+            "body": [
+              "The fix is to treat other people’s text as text. Before putting a comment into the page, the site turns each < into &amp;lt;, so the browser draws a bracket instead of starting a tag. This is <b>escaping</b>.",
+              "The right escaping depends on where the text lands (between tags, inside an attribute, in a link or in a script), which is why template systems that escape automatically, for each place, matter more than care."
+            ],
+            "changes": [
+              "~ comments escaped before they go in the page"
+            ],
+            "metrics": {
+              "scriptRuns": "no",
+              "defence": "escaping"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "British Airways",
+            "chapter": "insight",
+            "title": "An edited script: British Airways, 2018",
+            "body": [
+              "In 2018 attackers reached the same place by another road. Already inside British Airways’ network, they edited BA’s own copy of a JavaScript library that its booking pages loaded. Escaping comments can’t help when the site’s own script is the attack.",
+              "From 21 August to 5 September 2018 the changed script sent card details typed into the payment form to BAways.com, a lookalike domain. About 429,612 customers and staff were affected; in October 2020 the ICO fined BA £20 million."
+            ],
+            "changes": [
+              "~ the site’s own script, edited"
+            ],
+            "metrics": {
+              "scriptRuns": "yes",
+              "defence": "escaping"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "CSP",
+            "chapter": "solution",
+            "title": "A list of allowed scripts",
+            "body": [
+              "Escaping prevents the bug; a <b>Content Security Policy</b> limits the damage when one gets through. The site sends a header telling the browser which scripts may run, often by giving each real script a one-time random value, a nonce, that changes on every page load.",
+              "An injected script has no nonce, so the browser refuses to run it. A policy can also list where the page may send data, cutting a skimmer off from its server. The W3C published CSP 1.0 as a candidate standard in November 2012."
+            ],
+            "changes": [
+              "~ CSP: only scripts with today’s nonce"
+            ],
+            "metrics": {
+              "scriptRuns": "blocked",
+              "defence": "escaping + CSP"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Trusted Types",
+            "chapter": "solution",
+            "title": "Close the risky doors in the page",
+            "body": [
+              "Many XSS bugs live in the page’s own JavaScript, where code writes a string straight into the page as HTML. <b>Trusted Types</b> makes those risky calls refuse plain strings and accept only values that went through a cleaning function the site chose.",
+              "Chrome and Edge shipped it in 2020, Safari in September 2025 and Firefox in February 2026, so every major browser engine now supports it."
+            ],
+            "changes": [
+              "~ Trusted Types: no raw strings into the page"
+            ],
+            "metrics": {
+              "scriptRuns": "blocked",
+              "defence": "CSP + Trusted Types"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Layers",
+            "chapter": "tradeoff",
+            "title": "Several layers, because one slips",
+            "body": [
+              "No single layer catches everything: escaping stops comments, not an edited library; CSP stops scripts without a nonce, not a script the site itself loads. A page that loads a library from another server can also carry the file’s hash, so the browser refuses a changed copy (Subresource Integrity).",
+              "Together with HttpOnly cookies, each layer covers a gap in the others."
+            ],
+            "changes": [
+              "~ escaping, CSP, Trusted Types, hashes, HttpOnly"
+            ],
+            "metrics": {
+              "scriptRuns": "blocked",
+              "defence": "CSP + Trusted Types"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Recap",
+            "chapter": "recap",
+            "title": "Recap",
+            "body": [
+              "XSS happens when a site puts someone else’s text into its page as code, so their script runs in every reader’s browser with the site’s authority. It spread the Samy worm and the TweetDeck retweets; an edited library did the same at British Airways. Escaping by default prevents it; CSP, Trusted Types and file hashes contain it when something slips.",
+              "The scorecard: no guessing or maths is involved, so brute force and quantum computers have nothing to do with it. One unescaped field breaks it, and reflected XSS needs a person to click."
+            ],
+            "metrics": {
+              "scriptRuns": "blocked",
+              "defence": "CSP + Trusted Types"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          }
+        ]
+      },
+      "omittedExpressions": 83
+    }
+  ]
+}

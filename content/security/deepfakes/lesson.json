@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "deepfakes",
+  "slug": "deepfakes",
+  "courseId": "security",
+  "moduleId": "ai-age",
+  "order": 3,
+  "title": {
+    "vi": "Deepfake và lừa đảo bằng AI",
+    "en": "Deepfakes & AI Phishing"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 13,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "deepfakes",
+  "parameters": [],
+  "steps": [
+    "trust",
+    "sample",
+    "voice",
+    "meeting",
+    "mail",
+    "authority",
+    "question",
+    "callback",
+    "word",
+    "dual",
+    "proof",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "mechanism",
+      "text": {
+        "vi": "Giải thích vì sao giọng quen chưa xác minh được người gọi.",
+        "en": "Explain why a familiar voice cannot authenticate a caller."
+      }
+    },
+    {
+      "id": "defense",
+      "text": {
+        "vi": "Chọn kênh độc lập để xác nhận một yêu cầu chuyển tiền.",
+        "en": "Choose an independent channel to confirm a payment request."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — Deepfakes & AI Phishing",
+      "url": "https://well-kept-secrets.vercel.app/#/deepfakes/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "FTC — Scammers use AI to enhance their family emergency schemes",
+      "url": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

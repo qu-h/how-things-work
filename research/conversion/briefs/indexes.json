@@ -1,0 +1,455 @@
+{
+  "lessonId": "indexes",
+  "courseId": "system-design",
+  "moduleId": "data-storage",
+  "order": 2,
+  "kind": "lesson",
+  "action": "new",
+  "family": "scene",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "designed-to-scale.vercel.app",
+      "sourceId": "indexes",
+      "url": "https://designed-to-scale.vercel.app/#/indexes/1"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://designed-to-scale.vercel.app/#/indexes/1",
+      "sourceUrl": "https://designed-to-scale.vercel.app/",
+      "routeRevalidated": false,
+      "sourceFile": "original/assets/index-CYJ8TvT2.js",
+      "data": {
+        "id": "indexes",
+        "title": "Indexes",
+        "summary": "Why the same query can take two seconds or two milliseconds.",
+        "minutes": 12,
+        "level": "beginner",
+        "metrics": [
+          "p95",
+          "rows",
+          "writeCost",
+          "indexes"
+        ],
+        "legend": [
+          [
+            "slow",
+            "full table scan"
+          ],
+          "req",
+          "res",
+          "write"
+        ],
+        "goals": [
+          {
+            "text": "What a full table scan costs",
+            "step": 0
+          },
+          {
+            "text": "How a B-tree index finds a row",
+            "step": 3
+          },
+          {
+            "text": "What indexes cost on every write",
+            "step": 4
+          },
+          {
+            "text": "Composite indexes and column order",
+            "step": 5
+          },
+          {
+            "text": "When an index can’t help — and how to check",
+            "step": 6
+          }
+        ],
+        "steps": [
+          {
+            "short": "Slow query",
+            "chapter": "problem",
+            "title": "Finding one user takes two seconds",
+            "body": [
+              "Logging in looks up a user by email. With 50 million users, it takes over two seconds — and it gets slower every day.",
+              "With nothing to guide it, the database does a <span class=\"term\">full table scan</span>: it reads every page of the table, checking each row. Watch the amber request crawl along."
+            ],
+            "callout": {
+              "kind": "warn",
+              "text": "Scans grow with the table. Fine at a thousand rows; painful at fifty million."
+            },
+            "metrics": {
+              "p95": 2300,
+              "rows": 50000000,
+              "writeCost": 1,
+              "indexes": 0
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "scan"
+                  ],
+                  "kind": "slow",
+                  "rate": 0.45,
+                  "speed": 0.42
+                }
+              ]
+            }
+          },
+          {
+            "short": "Phone book",
+            "chapter": "insight",
+            "title": "How a phone book does it",
+            "body": [
+              "Nobody reads a phone book page by page. Because it’s <b>sorted</b>, you open the middle, see whether your name comes before or after, and throw away half the book. Repeat.",
+              "Halving 50 million entries takes only about 26 steps."
+            ],
+            "callout": {
+              "kind": "insight",
+              "text": "An index is a sorted copy of one column, with a pointer back to each full row."
+            },
+            "metrics": {
+              "p95": 2300,
+              "rows": 50000000,
+              "writeCost": 1,
+              "indexes": 0
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "scan"
+                  ],
+                  "kind": "slow",
+                  "rate": 0.45,
+                  "speed": 0.42
+                }
+              ]
+            }
+          },
+          {
+            "short": "Add index",
+            "chapter": "solution",
+            "title": "Add an index",
+            "body": [
+              "<code>CREATE INDEX ON users (email)</code> builds a <span class=\"term\">B-tree</span>: a small tree of sorted keys. The root says which branch covers your email, the branch says which page holds the row.",
+              "Three hops instead of fifty million rows: the lookup now takes about 2 ms."
+            ],
+            "callout": {
+              "kind": "tip",
+              "text": "Primary keys get an index automatically. Columns you search, join or sort on usually need one too."
+            },
+            "changes": [
+              "+ B-tree index on email",
+              "~ Rows read 50,000,000 → 1",
+              "~ p95 latency 2.3 s → 2 ms"
+            ],
+            "metrics": {
+              "p95": 2,
+              "rows": 1,
+              "writeCost": 2,
+              "indexes": 1
+            },
+            "scene": {
+              "entities": {},
+              "links": {}
+            }
+          },
+          {
+            "short": "Why shallow",
+            "chapter": "technique",
+            "title": "Why B-trees stay shallow",
+            "body": [
+              "Each tree node is one disk page holding hundreds of keys, so every level multiplies the reach by hundreds.",
+              "Three or four levels cover billions of rows — and the top levels are used so often they stay in memory."
+            ],
+            "callout": {
+              "kind": "insight",
+              "text": "That’s why an indexed lookup costs about the same at a million rows as at a billion."
+            },
+            "metrics": {
+              "p95": 2,
+              "rows": 1,
+              "writeCost": 2,
+              "indexes": 1
+            },
+            "scene": {
+              "entities": {},
+              "links": {}
+            }
+          },
+          {
+            "short": "Writes pay",
+            "chapter": "tradeoff",
+            "title": "Every index makes writes slower",
+            "body": [
+              "When a user signs up, the row goes into the table <em>and</em> into every index on it, keeping each one sorted. Watch the writes (dark squares) land in both places.",
+              "Indexes also take disk and memory. Index what you query, not everything."
+            ],
+            "callout": {
+              "kind": "warn",
+              "text": "A table with 6 indexes does 7 writes per insert. Unused indexes are pure cost."
+            },
+            "changes": [
+              "+ Inserts update table and index",
+              "~ Writes per insert 1 → 2"
+            ],
+            "metrics": {
+              "p95": 2,
+              "rows": 1,
+              "writeCost": 2,
+              "indexes": 1
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                {
+                  "fanout": true,
+                  "routes": [
+                    {
+                      "path": [
+                        "ins"
+                      ]
+                    },
+                    {
+                      "path": [
+                        "ar",
+                        "rb3",
+                        "b3p"
+                      ]
+                    }
+                  ],
+                  "kind": "write",
+                  "rate": 0.6
+                }
+              ]
+            }
+          },
+          {
+            "short": "Column order",
+            "chapter": "technique",
+            "title": "Composite indexes: order matters",
+            "body": [
+              "An index can cover several columns, like <code>(country, city)</code>. It’s sorted by country first, then by city within each country — like a phone book sorted by last name, then first name.",
+              "It speeds up queries on <code>country</code>, or <code>country</code> + <code>city</code>. A query on <code>city</code> alone can’t use it and falls back to a scan."
+            ],
+            "callout": {
+              "kind": "tip",
+              "text": "Put the column you always filter on first. Indexes help from the left."
+            },
+            "changes": [
+              "~ Index on (country, city)",
+              "+ City-only query → full scan"
+            ],
+            "metrics": {
+              "p95": 2,
+              "rows": 1,
+              "writeCost": 2,
+              "indexes": 1
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                {
+                  "route": [
+                    "scan"
+                  ],
+                  "kind": "slow",
+                  "rate": 0.45,
+                  "speed": 0.42
+                }
+              ]
+            }
+          },
+          {
+            "short": "Wildcards",
+            "chapter": "problem",
+            "title": "Case: queries the index can’t help",
+            "body": [
+              "Marketing asks for every Gmail user: <code>WHERE email LIKE '%@gmail.com'</code>. The index is sorted by the <em>start</em> of each email, and this pattern says nothing about the start — so it’s a full scan again.",
+              "The same happens with functions: <code>WHERE LOWER(email) = …</code> can’t use a plain index on <code>email</code>, because the index stores the original values."
+            ],
+            "callout": {
+              "kind": "tip",
+              "text": "Fixes: an expression index on LOWER(email), a stored domain column with its own index, or a search engine for free-text matching."
+            },
+            "changes": [
+              "+ Leading-wildcard query",
+              "~ Index ignored → full scan"
+            ],
+            "metrics": {
+              "p95": 2300,
+              "rows": 50000000,
+              "writeCost": 2,
+              "indexes": 1
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "scan"
+                  ],
+                  "kind": "slow",
+                  "rate": 0.45,
+                  "speed": 0.42
+                }
+              ]
+            }
+          },
+          {
+            "short": "Selectivity",
+            "chapter": "problem",
+            "title": "Case: the index nobody uses",
+            "body": [
+              "Support wants every user in one country: <code>WHERE country = 'US'</code>. You add an index on <code>country</code> — and the database ignores it, because 40% of all rows match.",
+              "Following the index would mean hopping to a different table page for each of 20 million rows — slower than simply reading the table front to back. An index pays off when it is <span class=\"term\">selective</span>: when it narrows the search to a small fraction of the rows."
+            ],
+            "callout": {
+              "kind": "tip",
+              "text": "If you only ever query a small slice — <code>WHERE status = 'pending'</code> — use a <b>partial index</b> that contains just those rows: tiny, fast and cheap to maintain."
+            },
+            "changes": [
+              "+ Index on country",
+              "~ 40% of rows match → full scan anyway",
+              "~ Writes per insert 2 → 3, for nothing"
+            ],
+            "metrics": {
+              "p95": 2600,
+              "rows": 50000000,
+              "writeCost": 3,
+              "indexes": 2
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "scan"
+                  ],
+                  "kind": "slow",
+                  "rate": 0.45,
+                  "speed": 0.42
+                }
+              ]
+            }
+          },
+          {
+            "short": "EXPLAIN",
+            "chapter": "technique",
+            "title": "Ask the database: EXPLAIN",
+            "body": [
+              "You don’t have to guess. Prefix a query with <code>EXPLAIN</code> and the database shows its plan: which index it will use, and how many rows it expects to read.",
+              "“Index Scan” on a few rows is good news. “Seq Scan” on a big table is the red flag. <code>EXPLAIN ANALYZE</code> runs the query and reports real timings."
+            ],
+            "callout": {
+              "kind": "tip",
+              "text": "Most databases also keep a slow-query log. Start there: it lists the queries actually costing you time."
+            },
+            "changes": [
+              "+ Query plan shown",
+              "− Unused country index dropped"
+            ],
+            "metrics": {
+              "p95": 2,
+              "rows": 1,
+              "writeCost": 2,
+              "indexes": 1
+            },
+            "scene": {
+              "entities": {},
+              "links": {}
+            }
+          },
+          {
+            "short": "Covering",
+            "chapter": "technique",
+            "title": "Covering indexes: skip the table",
+            "body": [
+              "The login page only needs the user’s name and id. If the index stores those columns too, the database can answer from the index alone — it never visits the table pages.",
+              "This is a <span class=\"term\">covering index</span>. Watch lookups stop at the branches instead of reaching the table."
+            ],
+            "callout": {
+              "kind": "tip",
+              "text": "In PostgreSQL: CREATE INDEX ON users (email) INCLUDE (id, name). It makes the index bigger, so cover only hot queries."
+            },
+            "changes": [
+              "~ Index includes id and name",
+              "− Table lookups for this query"
+            ],
+            "metrics": {
+              "p95": 1,
+              "rows": 1,
+              "writeCost": 2,
+              "indexes": 1
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "routes": [
+                    {
+                      "path": [
+                        "ar",
+                        "rb1"
+                      ]
+                    },
+                    {
+                      "path": [
+                        "ar",
+                        "rb2"
+                      ]
+                    },
+                    {
+                      "path": [
+                        "ar",
+                        "rb3"
+                      ]
+                    }
+                  ],
+                  "rate": 2.4,
+                  "bounce": true
+                }
+              ]
+            }
+          },
+          {
+            "short": "Recap",
+            "chapter": "recap",
+            "title": "Recap",
+            "body": [
+              "<ul class=\"takeaways\">\n          <li>Without an index, a lookup <b>scans every row</b>.</li>\n          <li>A <b>B-tree</b> index finds any row in a handful of page reads.</li>\n          <li>Every index adds work to <b>every write</b> — index what you query.</li>\n          <li>Composite indexes work <b>from the leftmost column</b>.</li>\n          <li>Leading wildcards, functions and <b>low selectivity</b> defeat indexes — check with <b>EXPLAIN</b>.</li>\n        </ul>"
+            ],
+            "callout": {
+              "kind": "next",
+              "text": "Next up: <b>Storage Engines</b> — what the database actually does with a write, and why some are built for reads and others for writes."
+            },
+            "metrics": {
+              "p95": 2,
+              "rows": 1,
+              "writeCost": 2,
+              "indexes": 1
+            },
+            "scene": {
+              "entities": {},
+              "links": {}
+            }
+          }
+        ]
+      },
+      "omittedExpressions": 89
+    }
+  ]
+}

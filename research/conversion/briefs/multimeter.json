@@ -1,0 +1,102 @@
+{
+  "lessonId": "multimeter",
+  "courseId": "electronics",
+  "moduleId": "basics",
+  "order": 8,
+  "kind": "lesson",
+  "action": "new",
+  "family": "circuit",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "electronics-101-six.vercel.app",
+      "sourceId": "multimeter",
+      "url": "https://electronics-101-six.vercel.app/multimeter"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://electronics-101-six.vercel.app/multimeter",
+      "sourceUrl": "https://electronics-101-six.vercel.app/",
+      "routeRevalidated": true,
+      "sourceFile": "original/assets/index-D5regKeS.js",
+      "data": {
+        "id": "multimeter",
+        "title": "Using a multimeter",
+        "cardTitle": "8. Using a<br />multimeter",
+        "thumb": "dmm",
+        "heading": "How to test with a multimeter",
+        "lede": "A multimeter measures voltage, current and resistance, and checks continuity — but each test is set up differently: the dial picks what to measure, the red lead goes in the right socket, and the probes touch the right places. Pick a test and watch how the meter, the leads and the probes are set.",
+        "features": [
+          [
+            "meter",
+            "The dial picks what to measure"
+          ],
+          [
+            "probe",
+            "Black lead always in COM; red in VΩmA or 10A"
+          ],
+          [
+            "flow",
+            "Volts across a part; amps through the meter"
+          ]
+        ],
+        "params": [
+          {
+            "key": "test",
+            "part": "circuit",
+            "label": "Test",
+            "type": "choice",
+            "value": "battery"
+          }
+        ],
+        "power": "none",
+        "live": true,
+        "callouts": [
+          {
+            "anchor": "part:dmm",
+            "icon": "meter",
+            "title": "Multimeter",
+            "body": "Dial and sockets<br />set for the test.",
+            "x": -505,
+            "y": -372,
+            "w": 250,
+            "side": "bottom",
+            "at": 90,
+            "leg": 40,
+            "ring": true
+          },
+          {
+            "anchor": "part:probe-red",
+            "icon": "probe",
+            "title": "Red Probe",
+            "body": "The + side.",
+            "x": -160,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 150,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:probe-black",
+            "icon": "probe",
+            "title": "Black Probe",
+            "body": "The − side.",
+            "x": 210,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 50,
+            "leg": 30,
+            "ring": true
+          }
+        ]
+      },
+      "omittedExpressions": 7
+    }
+  ]
+}

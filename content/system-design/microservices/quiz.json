@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "microservices",
+  "questions": [
+    {
+      "id": "history",
+      "type": "single-choice",
+      "objectiveIds": [
+        "tradeoffs"
+      ],
+      "prompt": {
+        "vi": "Với 20 đơn ở bước 7 cần bao nhiêu lượt gọi?",
+        "en": "How many calls for 20 orders at step 7?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "20",
+            "en": "20"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "21",
+            "en": "21"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "2",
+            "en": "2"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Một lượt lấy danh sách cộng 20 lượt tra sản phẩm.",
+        "en": "One list request plus 20 product lookups."
+      }
+    },
+    {
+      "id": "rename",
+      "type": "single-choice",
+      "objectiveIds": [
+        "tradeoffs"
+      ],
+      "prompt": {
+        "vi": "Sự kiện đổi tên chưa tới bản đọc. Lịch sử hiện gì?",
+        "en": "A rename event is still in transit. What does history show?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Tên cũ",
+            "en": "Old name"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Tên mới",
+            "en": "New name"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Không có đơn",
+            "en": "No orders"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Bản đọc chỉ thay đổi khi xử lý sự kiện.",
+        "en": "The read copy changes when the event is processed."
+      }
+    },
+    {
+      "id": "route",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Khi mới tách Thanh toán, yêu cầu xem danh mục đi đâu?",
+        "en": "After extracting only Payments, where does catalog traffic go?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Kho tiền",
+            "en": "Payments DB"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Dịch vụ Thanh toán",
+            "en": "Payments service"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Ứng dụng cũ",
+            "en": "Legacy app"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Cổng chỉ chuyển các tuyến thanh toán sang dịch vụ mới.",
+        "en": "Only payment routes move to the new service."
+      }
+    }
+  ]
+}

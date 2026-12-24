@@ -1,0 +1,45 @@
+## Learning objectives
+
+- Distinguish location exposure, SMS diversion and unauthorized SIM replacement.
+- Evaluate both sign-in and recovery when using passkeys.
+
+## Prerequisites
+
+Know that a SIM links a device to a subscription and SMS carries short texts.
+
+## Theory
+
+Signaling coordinates networks. SS7 is a family of signaling protocols. When a subscriber roams, the home carrier needs to know which network currently serves them. Incorrect control data can change message delivery. Location information can also leak while texts still reach the correct phone.
+
+## Step by step
+
+1. Follow the code to the handset and identify who selects its destination.
+2. Distinguish connectivity from a legitimate need to see data.
+3. Check whether location disclosure changes the SMS recipient.
+4. Compare both metrics with step 3 and identify the one that changed.
+5. Identify what was already compromised before the code was diverted.
+6. Identify where stronger replacement checks belong.
+7. Explain why Alice may miss the disclosure.
+8. Compare the request in step 2 with the filtering decision here.
+9. Identify the delivery step removed from sign-in.
+10. Check whether recovery requires the passkey.
+11. Name data still visible to the carrier when content is encrypted.
+12. Separate subscriber actions from carrier responsibilities.
+
+## Experiment
+
+Record the recipient in step 9 and move to step 10. The same account skips SMS for sign-in yet sends a recovery code. At step 12 explain why the backup key must remain available after losing the phone.
+
+## Common misconceptions
+
+A phone number can move to another SIM. Delivery to the right number does not establish who holds the device. End-to-end encryption also leaves some connection data visible.
+
+## Glossary
+
+- Roaming uses a partner network.
+- A passkey is a credential scoped to a service.
+- Metadata describes communication, such as time and serving area.
+
+## Model limitations
+
+Each scene follows one main flow. Direct arrows show application relationships and omit transport hops. Modern networks may use other protocols. Location is an approximate area.

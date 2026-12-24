@@ -1,0 +1,42 @@
+## Learning objectives
+
+Count equally likely strings. Predict deterministic generator behavior. Choose when to generate keys.
+
+## Prerequisites
+
+A bit is 0 or 1. Two independent fair bits give four equally likely pairs.
+
+## Theory
+
+A newly powered device needs a key. The operating system gathers unpredictable inputs to initialize a cryptographically secure pseudorandom number generator (CSPRNG). It can then supply many bytes from secret state. Output length alone says little about the original uncertainty.
+
+In [digital signatures](/en/lessons/signatures), distinguish key generation from signing. Deterministic signing still requires a securely generated secret key.
+
+## Step by step
+
+1. **First key** — List the strings from 000 to 111.
+2. **Same state** — Predict both outputs before fresh input arrives.
+3. **Clocks in 1995** — Explain why a precise clock is insufficient.
+4. **Debian 2006–2008** — Distinguish fixing the generator from replacing old keys.
+5. **Signatures in 2010** — Distinguish the long-term key from the signing value.
+6. **Early boot** — Choose a safe branch for a newly started device.
+7. **System source** — Find the condition that changed since the last step.
+8. **Deterministic signing** — Name the stage still requiring randomness.
+9. **Learning patterns** — Predict the next bit of 01010101 if the pattern continues.
+10. **Safe key generation** — Return to step 6 and describe error handling.
+
+## Experiment
+
+Draw two devices and label both with state S at step 2. Predict their first outputs. At step 6 choose between waiting and issuing a key. At step 7 explain what lets each device proceed.
+
+## Common misconceptions
+
+A perfectly balanced sequence can be entirely predetermined. Consider 01010101.
+
+## Glossary
+
+Entropy describes uncertainty. A seed initializes a generator. State is information retained and updated between requests.
+
+## Model limitations
+
+The scene models readiness only. It produces no keys, entropy measurements or search-time estimates. Never use example strings as secrets.

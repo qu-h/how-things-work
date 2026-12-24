@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "arduino-board",
+  "questions": [
+    {
+      "id": "analog",
+      "type": "single-choice",
+      "objectiveIds": [
+        "pins"
+      ],
+      "prompt": {
+        "vi": "Chân nào đọc được giá trị 0–1023?",
+        "en": "Which input reads values from 0 to 1023?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "D13",
+            "en": "D13"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "A2",
+            "en": "A2"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "GND",
+            "en": "GND"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "A2 là một trong sáu đầu vào của bộ chuyển đổi 10 bit.",
+        "en": "A2 is one of six inputs to the 10-bit converter."
+      }
+    },
+    {
+      "id": "delay",
+      "type": "single-choice",
+      "objectiveIds": [
+        "loop"
+      ],
+      "prompt": {
+        "vi": "Sau khi chờ 1000 ms, đèn L thế nào?",
+        "en": "What happens to L after the 1000 ms wait?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Vẫn sáng",
+            "en": "Stays on"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Tắt",
+            "en": "Turns off"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Đảo trạng thái",
+            "en": "Toggles"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Chờ không đổi mức chân. Vòng sau lại ghi HIGH.",
+        "en": "Waiting leaves the pin unchanged. The next loop writes HIGH again."
+      }
+    },
+    {
+      "id": "restart",
+      "type": "single-choice",
+      "objectiveIds": [
+        "loop"
+      ],
+      "prompt": {
+        "vi": "Đặt lại đưa mô hình về lệnh nào?",
+        "en": "Which instruction does Reset return to?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "delay",
+            "en": "delay"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "digitalWrite",
+            "en": "digitalWrite"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "pinMode",
+            "en": "pinMode"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "setup chạy lại và cấu hình D13 làm đầu ra.",
+        "en": "Setup runs again and configures D13 as an output."
+      }
+    }
+  ]
+}

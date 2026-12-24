@@ -1,0 +1,125 @@
+{
+  "lessonId": "slide-switch",
+  "courseId": "electronics",
+  "moduleId": "switches",
+  "order": 2,
+  "kind": "lesson",
+  "action": "new",
+  "family": "circuit",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "electronics-101-six.vercel.app",
+      "sourceId": "slide-switch",
+      "url": "https://electronics-101-six.vercel.app/slide-switch"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://electronics-101-six.vercel.app/slide-switch",
+      "sourceUrl": "https://electronics-101-six.vercel.app/",
+      "routeRevalidated": true,
+      "sourceFile": "original/assets/index-D5regKeS.js",
+      "data": {
+        "id": "slide-switch",
+        "title": "Slide switch",
+        "cardTitle": "2. Slide<br />switch",
+        "thumb": "slide",
+        "heading": "A switch that chooses",
+        "lede": "A slide switch stays where you put it. This one has three legs: the middle one (the common) is joined to the left leg or the right leg, depending on the slider — so it sends the current down one path or the other.",
+        "features": [
+          [
+            "switch",
+            "Click the switch to slide it across"
+          ],
+          [
+            "flow",
+            "The middle leg joins one side or the other"
+          ],
+          [
+            "led",
+            "Red on the left, green on the right"
+          ]
+        ],
+        "params": [
+          {
+            "key": "sw",
+            "part": "s1",
+            "label": "Slider",
+            "type": "choice",
+            "value": "red",
+            "options": [
+              {
+                "value": "red",
+                "label": "Left",
+                "note": "The middle leg joins the left leg: the red LED’s path."
+              },
+              {
+                "value": "green",
+                "label": "Right",
+                "note": "The middle leg joins the right leg: the green LED’s path."
+              }
+            ]
+          }
+        ],
+        "callouts": [
+          {
+            "anchor": "part:battery",
+            "icon": "battery",
+            "title": "Power Supply",
+            "body": "A steady 3 V.<br />Click it to switch on.",
+            "x": -505,
+            "y": -372,
+            "w": 250,
+            "side": "bottom",
+            "at": 90,
+            "leg": 40,
+            "ring": true
+          },
+          {
+            "anchor": "part:s1",
+            "icon": "switch",
+            "title": "Slide Switch",
+            "body": "Click it to slide<br />it across.",
+            "x": -160,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 150,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:led-green",
+            "icon": "led",
+            "title": "Green LED",
+            "body": "On the right-hand<br />path.",
+            "x": 210,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 50,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:led-red",
+            "icon": "led",
+            "title": "Red LED",
+            "body": "On the left-hand<br />path.",
+            "x": -505,
+            "y": 0,
+            "w": 238,
+            "side": "right",
+            "at": 50,
+            "leg": 36,
+            "ring": true
+          }
+        ]
+      },
+      "omittedExpressions": 4
+    }
+  ]
+}

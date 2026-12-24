@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "observability",
+  "questions": [
+    {
+      "id": "budget",
+      "type": "single-choice",
+      "objectiveIds": [
+        "measure"
+      ],
+      "prompt": {
+        "vi": "Với mục tiêu 99,9%, tối đa bao nhiêu trong 10.000 đơn được trượt ngưỡng?",
+        "en": "At a 99.9% target, how many of 10,000 orders may miss the threshold?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "1",
+            "en": "1"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "10",
+            "en": "10"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "100",
+            "en": "100"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Phần cho phép là 0,1% của 10.000, tức 10 đơn.",
+        "en": "The allowance is 0.1% of 10,000, or 10 orders."
+      }
+    },
+    {
+      "id": "share",
+      "type": "single-choice",
+      "objectiveIds": [
+        "trace"
+      ],
+      "prompt": {
+        "vi": "Kiểm tra rủi ro chiếm bao nhiêu trong yêu cầu 2,4 giây nếu mất 2,1 giây?",
+        "en": "What share of a 2.4-second request goes to a 2.1-second risk check?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "12,5%",
+            "en": "12.5%"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "75%",
+            "en": "75%"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "87,5%",
+            "en": "87.5%"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Lấy 2,1 chia 2,4 rồi nhân 100 được 87,5%.",
+        "en": "Divide 2.1 by 2.4 and multiply by 100 to get 87.5%."
+      }
+    },
+    {
+      "id": "rollback",
+      "type": "single-choice",
+      "objectiveIds": [
+        "incident"
+      ],
+      "prompt": {
+        "vi": "Lỗi kho tăng ngay sau đổi cấu hình. Nếu có thể khôi phục an toàn, nên làm gì trước?",
+        "en": "Inventory errors spike after a configuration change. If rollback is safe, what comes first?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Khôi phục và đo lại",
+            "en": "Roll back and measure again"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Viết báo cáo đầy đủ",
+            "en": "Write the full report"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Tắt cảnh báo",
+            "en": "Disable alerts"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Giảm tác động và kiểm tra phục hồi trước khi phân tích nguyên nhân sâu hơn.",
+        "en": "Reduce impact and verify recovery before deeper investigation."
+      }
+    }
+  ]
+}

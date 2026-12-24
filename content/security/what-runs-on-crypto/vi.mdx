@@ -1,0 +1,40 @@
+## Mục tiêu học tập
+
+Nhận diện năm lớp bảo vệ trong thành phố mô phỏng. Phân biệt mã hóa, băm và ký số khi một dịch vụ tạm dừng.
+
+## Kiến thức cần có
+
+Chỉ cần biết điện thoại liên lạc qua trạm thu phát của nhà mạng.
+
+## Lý thuyết
+
+Một lần tra số dư có hai phạm vi bảo vệ. Khóa vô tuyến bảo vệ đoạn đầu. HTTPS là giao thức web dùng TLS để bảo vệ dữ liệu giữa ứng dụng và máy chủ đã xác thực. Với giao dịch công khai, chữ ký cho phép kiểm tra nguồn gốc mà nội dung vẫn có thể đọc được.
+
+## Từng bước thực hành
+
+1. **Tra số dư.** Lần theo cả hai chiều của yêu cầu.
+2. **Thành phố trao đổi dữ liệu.** Tìm hai thiết bị cùng liên hệ ngân hàng.
+3. **Bản sao của Eve.** Quan sát nhánh rẽ đến Eve khi ngân hàng vẫn trả lời.
+4. **Năm lớp bảo vệ.** Đếm riêng lớp vô tuyến và phiên ngân hàng.
+5. **Bốn thành phần.** Ghép việc ký giao dịch với nhóm khóa công khai.
+6. **Thiết lập và truyền dữ liệu.** Chỉ ra hai đầu giữ khóa phiên ngân hàng.
+7. **Tạm ngừng hai thành phần.** Dự đoán đường nào còn hoạt động rồi kiểm tra sơ đồ.
+8. **Khôi phục dịch vụ.** So sánh số lớp hoạt động trước và sau bảo trì.
+9. **Chuẩn bị thay đổi.** Chọn hai dịch vụ cần kiểm tra khi đổi công nghệ chữ ký.
+10. **Kiểm kê theo dịch vụ.** Giải thích vì sao giao dịch công khai vẫn cần chữ ký.
+
+## Thí nghiệm
+
+Chọn bước 6 rồi bước 7. Nếu hai thành phần khóa công khai tạm ngừng, số lớp hoạt động giảm từ 5 xuống 1. Quay lại bước 3. Eve đọc được số dư ở đó, còn khi bảo trì thì không có số dư nào được gửi. Vì sao hai trạng thái khác nhau?
+
+## Ngộ nhận thường gặp
+
+Giá trị băm chỉ hữu ích để đối chiếu khi có mốc đáng tin. Ai gửi dữ liệu là một câu hỏi riêng cần xác thực.
+
+## Thuật ngữ
+
+Khóa phiên là bí mật dùng trong một phiên liên lạc. Chữ ký số là bằng chứng có thể kiểm tra bằng khóa công khai tương ứng.
+
+## Giới hạn mô hình
+
+Sơ đồ gộp các mạng trung gian và chỉ minh họa một cách phân bổ công nghệ. Bốn thành phần là ví dụ. Số lớp hoạt động không đo độ an toàn. Dấu gạch ngang nghĩa là chưa quan sát hoặc không có dữ liệu.

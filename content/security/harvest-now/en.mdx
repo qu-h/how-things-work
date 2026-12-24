@@ -1,0 +1,53 @@
+## Learning objectives
+
+Compare confidentiality lifetime with migration time. Distinguish key exchange from signatures.
+
+## Prerequisites
+
+Review the TLS Handshake lesson.
+
+## Theory
+
+A hospital sends records that must stay private for 10 years after each transfer. If migration takes 4 years, the last record sent under the old system may still need protection until nearly year 14. Compare that with an assumed risk horizon of 12 years.
+
+## Step by step
+
+1. **An external copy** — A record crosses the network as ciphertext. Distinguish possession of a copy from access to its contents.
+
+2. **Two moments** — The copy outlives the session. Mark the transfer and the later point when risk might change.
+
+3. **Session context** — Risk depends on session key establishment and retained information. Future readability is never automatic.
+
+4. **Retention** — Deleting internal logs leaves external copies intact. Identify what the hospital still controls.
+
+5. **Build an inventory** — The security team records owners, transport paths and confidentiality lifetimes. Find missing fields before ranking priorities.
+
+6. **Secret lifetime** — Compare a medical record with a rota published next week. Choose the longer-lived secret.
+
+7. **Migration window** — Add 10 years of secrecy to 4 years of migration. The total of 14 exceeds the assumed horizon of 12, so prioritize this path.
+
+8. **Hybrid exchange** — Both endpoints use a reviewed hybrid protocol combining traditional and post-quantum components. Identify which sessions benefit.
+
+9. **Verify deployment** — Compare intended settings with the mode actually negotiated. Record clients still using the old mode separately.
+
+10. **Signature timelines** — Signatures authenticate updates. Schedule verification key changes for long-lived devices.
+
+11. **Acceptance date** — Give the service owner a deadline for compatibility trials and new-session checks. Log exceptions with review dates.
+
+12. **Review residual risk** — Return to the first copy. Separate residual risk to old records from protection on the next transfer.
+
+## Experiment
+
+At step 7, substitute one year for ten on paper. The total falls from 14 to 5 years, before the assumed 12-year horizon. Why prioritize long-lived records? Equality at 12 leaves no safety margin.
+
+## Common misconceptions
+
+Changing keys today cannot recall someone else’s copy. A signature authenticates origin but does not itself hide content.
+
+## Glossary
+
+Ciphertext is encrypted data. Hybrid key exchange combines two mechanisms to establish a shared secret.
+
+## Model limitations
+
+The years are planning examples. Transfers continue until cutover. The model estimates neither a quantum arrival date nor a disclosure probability.

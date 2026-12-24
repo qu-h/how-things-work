@@ -1,0 +1,39 @@
+## Learning objectives
+
+Explain why dimming the surroundings lights the LED. Find the brightness at which appreciable LED current begins.
+
+## Prerequisites
+
+Recall how an LDR responds to light and how two series resistors divide a voltage.
+
+## Theory
+
+A 100 kΩ resistor connects the 3 V supply to the base of an NPN transistor. The LDR connects that node to 0 V. In bright light the lower resistance is small, keeping the base voltage low.
+
+Before the base draws current, its voltage equals 3 V times the LDR resistance divided by the sum of both resistances. As daylight fades, the lower resistance rises. Around 0.65 V the base starts drawing current. The transistor allows a larger current through the red LED and its 330 Ω limiting resistor. The base now loads the divider, changing its voltage ratio.
+
+## Step by step
+
+1. **Daylight.** Turn on the supply and select 80%. The LDR measures nearly 4 kΩ. At about 0.115 V on the base, the LED stays off.
+2. **Shade the sensor.** Select 20%. The LDR rises to about 251 kΩ. Compare base current in µA with LED current in mA.
+3. **Find the threshold.** Set 52%, then drop to 51%. The base voltage changes by just a few millivolts, yet LED current rises from zero to about 0.15 mA.
+
+## Experiment
+
+At 20%, switch off the supply. The LDR still has high resistance but the LED goes dark. Restore power and reduce light to 0%. Compare the LED current trace with the 20% reading. Why such a small increase? The 100 kΩ resistor limits the available base current.
+
+## Common misconceptions
+
+**Does darkness power the LED?** The battery supplies energy. The LDR controls current by changing the base voltage.
+
+**Will the base approach 3 V in deep darkness?** Once the transistor conducts, base current holds that voltage near 0.65 V.
+
+## Glossary
+
+- **Voltage divider** means two resistors producing an intermediate voltage.
+- **Base** is the control terminal of a bipolar transistor.
+- **LED** stands for light-emitting diode.
+
+## Model limitations
+
+The transistor uses a current gain of 100 and a simplified base threshold. A 10 MΩ resistor across the LED models a tiny leakage path. The indicator reports light from 0.01 mA. The chart records changes in readings. Reflected LED light does not reach the sensor here.

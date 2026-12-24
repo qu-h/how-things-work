@@ -1,0 +1,44 @@
+## Mục tiêu học tập
+
+- Phân biệt ghi tràn vùng đệm và đọc vượt giới hạn.
+- Giải thích tác dụng của kiểm tra độ dài và cách xử lý sau rò rỉ.
+
+## Kiến thức cần có
+
+Biết byte là đơn vị dữ liệu và mảng có số phần tử hữu hạn.
+
+## Lý thuyết
+
+Hãy hình dung một ngăn có bốn ô, mỗi ô chứa một byte. Ghi sang ô thứ năm có thể làm hỏng dữ liệu khác. Đọc ô đó có thể làm lộ dữ liệu dù không thay đổi ô nào. Với thông điệp mạng, chương trình phải đối chiếu độ dài được khai báo với số byte thực có trước khi sao chép.
+
+## Từng bước thực hành
+
+1. **Một dãy ô nhớ** — Tìm vùng đệm và vùng kế bên. Hai vùng có thể nằm cạnh nhau nhưng chương trình chỉ được truy cập phần đã cấp cho thao tác này.
+2. **Ghi tràn** — Khi thao tác ghi vượt sức chứa, dữ liệu kế bên có thể bị thay đổi. Trong ví dụ này giá trị khóa lưu cạnh vùng đệm bị ghi đè.
+3. **Sâu Morris năm 1988** — Một trong các đường lan truyền của sâu Morris liên quan đến ghi tràn vùng đệm ở dịch vụ mạng. Một lỗi cục bộ có thể ảnh hưởng nhiều máy.
+4. **Dữ liệu điều khiển** — Nếu phần bị hỏng quyết định chương trình làm gì tiếp theo, luồng thực thi có thể đổi hướng. Nhiều lỗi khác chỉ khiến chương trình dừng.
+5. **Phản hồi bình thường** — Máy khách gửi bốn byte dữ liệu và khai đúng độ dài. Máy chủ trả lại đúng bốn byte đó dù phiên bản này còn thiếu kiểm tra.
+6. **Đọc vượt biên** — Khi độ dài khai báo lớn hơn phần thực có, thao tác sao chép thiếu kiểm tra có thể đưa cả dữ liệu kế bên vào phản hồi.
+7. **Heartbleed tháng 4 năm 2014** — Lỗi trong phần xử lý heartbeat của OpenSSL có thể làm lộ bộ nhớ tiến trình. Nội dung phụ thuộc vào dữ liệu đang có ở đó, có thể gồm thông tin phiên.
+8. **Chặn trước khi sao chép** — Phiên bản đã vá loại thông điệp sai độ dài. Sau khi cập nhật và khởi động lại dịch vụ, cần đánh giá phạm vi lộ lọt, thay khóa có nguy cơ và vô hiệu hóa phiên liên quan.
+9. **Đọc đúng tỷ lệ** — Chromium ghi nhận khoảng 70% lỗi bảo mật nghiêm trọng của dự án liên quan đến an toàn bộ nhớ. Mẫu thống kê này chỉ phản ánh dự án đó.
+10. **Giảm hậu quả** — Ngẫu nhiên hóa bố trí bộ nhớ và cấm thực thi trong vùng dữ liệu có thể hạn chế tác động của ghi tràn. Cả hai vẫn để nguyên lỗi độ dài.
+11. **Kiểm tra bằng ngôn ngữ** — Trong mã an toàn của Rust hoặc Go, truy cập mảng phải nằm trong biên. Một chỉ số không hợp lệ có thể khiến thao tác dừng trước khi chạm vùng kế bên.
+12. **Lộ trình chuyển đổi** — Khuyến nghị của các cơ quan an ninh mạng là lập kế hoạch chuyển sang ngôn ngữ an toàn bộ nhớ. Ưu tiên thành phần xử lý dữ liệu ngoài và rà soát phần giao tiếp với mã cũ.
+13. **Đọc và ghi đều cần biên** — Trước khi chuyển dữ liệu, kiểm tra nguồn có đủ byte và đích còn đủ chỗ. Kiểm tra ở một đầu không bảo vệ đầu kia.
+
+## Thí nghiệm
+
+Dừng ở bước 5 và ghi số byte được trả về. Đến bước 6, tìm vùng xuất hiện trên đường phản hồi. Dự đoán phản hồi khi bật kiểm tra ở bước 8. Đối chiếu với việc chỉ trả lại bốn byte ở bước 5.
+
+## Ngộ nhận thường gặp
+
+Một lỗi đọc không nhất thiết làm chương trình dừng. Vá lỗi chỉ ngăn lần rò tiếp theo, không thu hồi được bản sao đã lộ.
+
+## Thuật ngữ
+
+Vùng đệm là vùng nhớ chứa dữ liệu tạm. Biên là giới hạn truy cập hợp lệ. Heartbeat là thông điệp kiểm tra kết nối còn hoạt động.
+
+## Giới hạn mô hình
+
+Các ô liên tiếp chỉ là hình minh họa. Sơ đồ không đọc bộ nhớ thật hay mô phỏng bố trí tiến trình. Mức gần 64 KiB là giới hạn gần đúng cho một lần rò, không đảm bảo có bí mật.

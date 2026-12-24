@@ -1,0 +1,107 @@
+{
+  "lessonId": "counter",
+  "courseId": "electronics",
+  "moduleId": "digital-logic",
+  "order": 5,
+  "kind": "lesson",
+  "action": "new",
+  "family": "circuit",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "electronics-101-six.vercel.app",
+      "sourceId": "counter",
+      "url": "https://electronics-101-six.vercel.app/counter"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://electronics-101-six.vercel.app/counter",
+      "sourceUrl": "https://electronics-101-six.vercel.app/",
+      "routeRevalidated": true,
+      "sourceFile": "original/assets/index-D5regKeS.js",
+      "data": {
+        "id": "counter",
+        "title": "Binary counter",
+        "cardTitle": "5. Binary<br />counter",
+        "thumb": "counter",
+        "heading": "A binary counter",
+        "lede": "Press the button and the 74HC393 counts — in binary. Each of its four outputs is worth twice the one to its right: 8, 4, 2 and 1. Add up the lit LEDs to read the number: 4 and 1 lit is 5. After 15, all four lit, the next press starts again from 0.",
+        "features": [
+          [
+            "button",
+            "Press the button to count"
+          ],
+          [
+            "led",
+            "Four LEDs worth 8, 4, 2 and 1"
+          ],
+          [
+            "logic",
+            "0 to 15, then round again"
+          ]
+        ],
+        "params": [],
+        "live": true,
+        "chart": true,
+        "callouts": [
+          {
+            "anchor": "part:led-q3",
+            "icon": "led",
+            "title": "Eights",
+            "body": "Worth 8:<br />the left LED.",
+            "x": -505,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 90,
+            "leg": 40,
+            "ring": true
+          },
+          {
+            "anchor": "part:u1",
+            "icon": "chip",
+            "title": "74HC393",
+            "body": "Adds one<br />each press.",
+            "x": -160,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 150,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:button",
+            "icon": "button",
+            "title": "Button",
+            "body": "Press it<br />to count.",
+            "x": 210,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 50,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:led-q0",
+            "icon": "led",
+            "title": "Ones",
+            "body": "Worth 1: on for<br />every odd count.",
+            "x": -505,
+            "y": 0,
+            "w": 238,
+            "side": "right",
+            "at": 50,
+            "leg": 36,
+            "ring": true
+          }
+        ]
+      },
+      "omittedExpressions": 6
+    }
+  ]
+}

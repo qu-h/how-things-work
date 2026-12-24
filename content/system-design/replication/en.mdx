@@ -1,0 +1,42 @@
+## Learning objectives
+
+- Trace reads and writes across the leader and replicas.
+- Predict read results during lag or leader failure.
+
+## Prerequisites
+
+Distinguish viewing a profile from saving a new name.
+
+## Theory
+
+The leader records changes in a log. Followers replay that log. With asynchronous replication, success can reach the editor before the new name reaches another server.
+
+## Step by step
+
+1. Find the endpoint shared by reads and writes.
+2. Count the followers and compare A’s load with the previous step.
+3. Follow the rename arrow to identify the writer.
+4. Predict the name shown on immediate reload.
+5. Compare load and lag with step 4.
+6. Check write status before interpreting the load.
+7. Identify both recipients of B’s log.
+8. Identify the server whose lag needs watching during reporting.
+9. Trace the log and look for a server retaining old addresses after replay.
+10. Count servers accepting writes directly from the app here.
+11. Return to step 6 and name the condition for writes to resume.
+
+## Experiment
+
+Pause at step 4. Imagine reading one second after saving a name. Keep that timing at step 5. Leader load rises from 30% to 32% because the editor reads at the source even though lag remains two seconds.
+
+## Common misconceptions
+
+Copies alone do not offload reads. Compare steps 2 and 3 to isolate the effect of routing.
+
+## Glossary
+
+Replication lag measures how far a copy trails its source. Failover transfers service to a replacement.
+
+## Model limitations
+
+Figures illustrate steady states. The report step excludes transient load and catch-up time. Elections and reconnection delays are omitted.

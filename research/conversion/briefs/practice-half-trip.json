@@ -1,0 +1,206 @@
+{
+  "lessonId": "practice-half-trip",
+  "courseId": "system-design",
+  "moduleId": "practice-incidents",
+  "order": 6,
+  "kind": "practice",
+  "practiceType": "incident",
+  "action": "new",
+  "family": "practice",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "designed-to-scale.vercel.app",
+      "sourceId": "half-trip",
+      "url": "https://designed-to-scale.vercel.app/#/practice/half-trip"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "half-trip",
+        "kind": "incident",
+        "title": "A flight, a hotel and no car",
+        "blurb": "Three services, three databases, and a booking that stops two thirds of the way through.",
+        "lesson": "sagas",
+        "level": "intermediate",
+        "minutes": 3,
+        "legend": [
+          "req",
+          "res",
+          [
+            "ping",
+            "prepare"
+          ],
+          [
+            "kill",
+            "undo"
+          ],
+          "retry",
+          "fail"
+        ],
+        "gauges": [
+          {
+            "key": "trip",
+            "label": "The traveller holds",
+            "icon": "ticket"
+          },
+          {
+            "key": "charged",
+            "label": "Charged",
+            "icon": "creditCard"
+          },
+          {
+            "key": "locks",
+            "label": "Seats and rooms locked",
+            "icon": "lock"
+          },
+          {
+            "key": "whole",
+            "label": "All or nothing",
+            "icon": "scale"
+          }
+        ],
+        "brief": [
+          "A traveller books a trip: a flight, a hotel and a rental car. Each belongs to a different service with its own database. The flight is booked. The hotel is booked. Then the car service answers: <b>no cars left</b>.",
+          "The traveller now holds, and has paid for, a flight and a hotel they can’t use. It happens a few dozen times a day."
+        ],
+        "ask": "How should the trip service handle it?",
+        "start": {
+          "values": {
+            "trip": [
+              "flight + hotel",
+              "bad"
+            ],
+            "charged": [
+              "$640",
+              "bad"
+            ],
+            "locks": [
+              "none",
+              "good"
+            ],
+            "whole": [
+              "no",
+              "bad"
+            ]
+          }
+        },
+        "options": [
+          {
+            "text": "Wrap the three bookings in one database transaction",
+            "verdict": "bad",
+            "title": "There is no such transaction",
+            "why": [
+              "<code>BEGIN … COMMIT</code> works inside one database. Here there are three, behind three services, and nothing can roll them back together.",
+              "Sharing one database between the services would make it possible, and would tie the three teams back into one."
+            ],
+            "values": {
+              "trip": [
+                "flight + hotel",
+                "bad"
+              ],
+              "charged": [
+                "$640",
+                "bad"
+              ],
+              "locks": [
+                "none",
+                "good"
+              ],
+              "whole": [
+                "no",
+                "bad"
+              ]
+            }
+          },
+          {
+            "text": "Two-phase commit: everyone prepares and locks, then all commit or all roll back",
+            "verdict": "ok",
+            "title": "All or nothing, while everyone answers",
+            "why": [
+              "Each service does the work, locks its rows and votes. The car service votes no, so nothing is booked anywhere.",
+              "But seats and rooms stay locked until the coordinator decides, and if it crashes right then they stay locked until it is back. It also needs every participant to support the protocol, which most web APIs don’t."
+            ],
+            "values": {
+              "trip": [
+                "nothing",
+                "good"
+              ],
+              "charged": [
+                "$0",
+                "good"
+              ],
+              "locks": [
+                "during every booking",
+                "warn"
+              ],
+              "whole": [
+                "yes",
+                "good"
+              ]
+            }
+          },
+          {
+            "text": "A saga: each step commits, and when the car fails, cancel the hotel and then the flight",
+            "verdict": "best",
+            "title": "That’s the fix",
+            "why": [
+              "Each booking is a local transaction that commits at once, and each has an undo. When the car fails, the trip service runs the undos in reverse and the traveller is refunded.",
+              "Nothing is locked across services. The price is a moment in between, so put the step most likely to fail first and the hardest to undo, the charge, last."
+            ],
+            "values": {
+              "trip": [
+                "nothing",
+                "good"
+              ],
+              "charged": [
+                "$0 · refunded",
+                "good"
+              ],
+              "locks": [
+                "none",
+                "good"
+              ],
+              "whole": [
+                "eventually",
+                "good"
+              ]
+            }
+          },
+          {
+            "text": "Keep retrying the car booking until it succeeds",
+            "verdict": "bad",
+            "title": "There are no cars to rent",
+            "why": [
+              "A retry helps when a failure might not happen again: a timeout, a restart. “No cars left” is an answer, and asking fourteen times doesn’t change it.",
+              "Meanwhile the traveller is still holding, and paying for, a flight and a hotel."
+            ],
+            "values": {
+              "trip": [
+                "flight + hotel",
+                "bad"
+              ],
+              "charged": [
+                "$640",
+                "bad"
+              ],
+              "locks": [
+                "none",
+                "good"
+              ],
+              "whole": [
+                "no",
+                "bad"
+              ]
+            }
+          }
+        ],
+        "takeaway": "A transaction can’t span services. Commit each step on its own, give every step an undo, and run the undos in reverse when a later step fails.",
+        "see": "sagas/4"
+      }
+    }
+  ]
+}

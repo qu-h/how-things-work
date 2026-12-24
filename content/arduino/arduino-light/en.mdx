@@ -1,0 +1,33 @@
+## Learning objectives
+
+Explain why A0 rises as the lamp approaches. Predict the LED state from the reading and the dark threshold.
+
+## Prerequisites
+
+Review running and pausing the Blink sketch. Use only 5 V USB power and disconnect it before rewiring.
+
+## Theory
+
+A light-dependent resistor (LDR) conducts better in brighter light. It forms the upper arm of a voltage divider above a 10 kΩ resistor to ground. For LDR resistance R in kΩ, the midpoint voltage is 5 × 10 / (R + 10) V. The Uno analog-to-digital converter (ADC) divides 0–5 V into 1024 bins.
+
+## Step by step
+
+1. Trace 5 V through the LDR to A0 and then through 10 kΩ to GND. D9 drives the LED through 220 Ω.
+2. Turn on the lamp at 5 cm. Advance two 50 ms steps to see another 930 in the serial monitor.
+3. Keep the threshold at 400 and move the lamp to 50 cm. The code falls to 93 and D9 goes high.
+
+## Experiment
+
+At 5 cm set the threshold to 930 and then 940. Why does the LED light only the second time? Switch off the lamp and test whether distance still matters.
+
+## Common misconceptions
+
+Turning off the lamp leaves the Uno powered. The finite dark resistance gives a code of 10 instead of zero.
+
+## Glossary
+
+The dark threshold is the code below which the LED lights. GND is the circuit’s 0 V reference.
+
+## Model limitations
+
+With the lamp on, the model sets R = (d / 5)² kΩ for d in cm. With it off, R = 1000 kΩ. This illustrative curve ignores ambient light and LDR response time.

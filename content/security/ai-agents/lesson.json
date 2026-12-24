@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "ai-agents",
+  "slug": "ai-agents",
+  "courseId": "security",
+  "moduleId": "ai-age",
+  "order": 5,
+  "title": {
+    "vi": "Tác nhân AI và quyền truy cập",
+    "en": "AI Agents With Keys"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 13,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "ai-agents",
+  "parameters": [],
+  "steps": [
+    "loop",
+    "deputy",
+    "tools",
+    "metadata",
+    "issue",
+    "mistake",
+    "chain",
+    "scope",
+    "narrow",
+    "sandbox",
+    "approval",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "mechanism",
+      "text": {
+        "vi": "Giải thích vì sao tác nhân có thể dùng quyền của người khác sai mục đích.",
+        "en": "Explain how an agent can misuse delegated authority."
+      }
+    },
+    {
+      "id": "defense",
+      "text": {
+        "vi": "Chọn quyền, môi trường và bước phê duyệt cho một nhiệm vụ.",
+        "en": "Choose permissions, isolation and approval for a task."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — AI Agents With Keys",
+      "url": "https://well-kept-secrets.vercel.app/#/ai-agents/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "OWASP — Excessive Agency",
+      "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

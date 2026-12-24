@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "pq-migration",
+  "questions": [
+    {
+      "id": "inventory",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Quét mã ứng dụng dễ bỏ sót gì?",
+        "en": "What might an application scan miss?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Phần mềm nhúng của nhà cung cấp",
+            "en": "Vendor firmware"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Tên tệp đã quét",
+            "en": "Scanned file names"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Nội dung mã đã mở",
+            "en": "Visible source text"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Phần mềm nhúng có thể nằm ngoài kho mã.",
+        "en": "Firmware can reside outside the repository."
+      }
+    },
+    {
+      "id": "priority",
+      "type": "single-choice",
+      "objectiveIds": [
+        "deployment"
+      ],
+      "prompt": {
+        "vi": "Vì sao cần đặt mua thiết bị sớm?",
+        "en": "Why begin procurement early?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Mọi thiết bị đều cùng phiên bản",
+            "en": "All devices share one version"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Thay thế cần thời gian và lịch dừng máy",
+            "en": "Replacement takes time and downtime planning"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Quét mã tự thay thiết bị",
+            "en": "Scanning replaces hardware"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Thiết bị không cập nhật được cần phương án thay thế.",
+        "en": "Non-updatable devices need a replacement path."
+      }
+    },
+    {
+      "id": "date",
+      "type": "single-choice",
+      "objectiveIds": [
+        "deployment"
+      ],
+      "prompt": {
+        "vi": "Năm 2035 trong mô hình có ý nghĩa gì?",
+        "en": "What does 2035 mean in this model?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Ngày chắc chắn có máy lượng tử đủ mạnh",
+            "en": "Certain arrival of capable quantum hardware"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Ngày hết hạn mọi chứng thư",
+            "en": "Expiry of all certificates"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Mốc kế hoạch mẫu",
+            "en": "Example target"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Mốc kế hoạch giúp phân bổ công việc theo phạm vi.",
+        "en": "A planning target helps schedule scoped work."
+      }
+    }
+  ]
+}

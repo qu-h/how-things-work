@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "files",
+  "questions": [
+    {
+      "id": "growth",
+      "type": "single-choice",
+      "objectiveIds": [
+        "split"
+      ],
+      "prompt": {
+        "vi": "Một triệu hàng 1 kB chiếm khoảng bao nhiêu?",
+        "en": "How much space do one million 1 kB rows take?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "1 MB",
+            "en": "1 MB"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "1 GB",
+            "en": "1 GB"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "1 TB",
+            "en": "1 TB"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Một triệu kB bằng 1 GB theo hệ thập phân.",
+        "en": "One million decimal kB equal 1 GB."
+      }
+    },
+    {
+      "id": "retry",
+      "type": "single-choice",
+      "objectiveIds": [
+        "upload"
+      ],
+      "prompt": {
+        "vi": "Hai phần 10 MB bị lỗi, các phần khác đã lưu. Cần gửi lại bao nhiêu?",
+        "en": "Two 10 MB parts fail and all others are stored. How much must be resent?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "20 MB",
+            "en": "20 MB"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "200 MB",
+            "en": "200 MB"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "2 GB",
+            "en": "2 GB"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Chỉ hai phần lỗi cần gửi lại, mỗi phần 10 MB.",
+        "en": "Only the two failed parts need resending at 10 MB each."
+      }
+    },
+    {
+      "id": "publish",
+      "type": "single-choice",
+      "objectiveIds": [
+        "serve"
+      ],
+      "prompt": {
+        "vi": "Tệp vừa tải xong, chưa kiểm tra. Nên phục vụ bản nào?",
+        "en": "An upload just finished and is unchecked. Which version should be served?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Bản gốc",
+            "en": "Original"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Mọi bản",
+            "en": "Every version"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Chờ bản đã duyệt",
+            "en": "Wait for an approved version"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Phải kiểm tra nội dung và loại bỏ dữ liệu vị trí trước khi công bố.",
+        "en": "Check content and remove location metadata before publication."
+      }
+    }
+  ]
+}

@@ -1,0 +1,346 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "e12",
+  "slug": "e12",
+  "courseId": "electronics",
+  "moduleId": "resistors",
+  "order": 4,
+  "title": {
+    "vi": "Các giá trị điện trở chuẩn (E12)",
+    "en": "Standard values (E12)"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 8,
+  "prerequisites": [],
+  "renderer": "2d",
+  "simulationId": "e12",
+  "parameters": [
+    {
+      "id": "goal",
+      "label": {
+        "vi": "Thử thách",
+        "en": "Challenge"
+      },
+      "default": "g5000",
+      "type": "select",
+      "options": [
+        {
+          "value": "free",
+          "label": {
+            "vi": "Tự do",
+            "en": "Free choice"
+          }
+        },
+        {
+          "value": "g5000",
+          "label": {
+            "vi": "5000 Ω",
+            "en": "5000 Ω"
+          }
+        },
+        {
+          "value": "g3000",
+          "label": {
+            "vi": "3000 Ω",
+            "en": "3000 Ω"
+          }
+        },
+        {
+          "value": "g9000",
+          "label": {
+            "vi": "9000 Ω",
+            "en": "9000 Ω"
+          }
+        },
+        {
+          "value": "g600",
+          "label": {
+            "vi": "600 Ω",
+            "en": "600 Ω"
+          }
+        }
+      ]
+    },
+    {
+      "id": "join",
+      "label": {
+        "vi": "Cách mắc",
+        "en": "Connection"
+      },
+      "default": "parallel",
+      "type": "select",
+      "options": [
+        {
+          "value": "parallel",
+          "label": {
+            "vi": "Song song",
+            "en": "Parallel"
+          }
+        },
+        {
+          "value": "series",
+          "label": {
+            "vi": "Nối tiếp",
+            "en": "Series"
+          }
+        }
+      ]
+    },
+    {
+      "id": "left",
+      "label": {
+        "vi": "Điện trở R1",
+        "en": "Resistor R1"
+      },
+      "default": "r4700",
+      "type": "select",
+      "options": [
+        {
+          "value": "r1000",
+          "label": {
+            "vi": "1000 Ω",
+            "en": "1000 Ω"
+          }
+        },
+        {
+          "value": "r1200",
+          "label": {
+            "vi": "1200 Ω",
+            "en": "1200 Ω"
+          }
+        },
+        {
+          "value": "r1500",
+          "label": {
+            "vi": "1500 Ω",
+            "en": "1500 Ω"
+          }
+        },
+        {
+          "value": "r1800",
+          "label": {
+            "vi": "1800 Ω",
+            "en": "1800 Ω"
+          }
+        },
+        {
+          "value": "r2200",
+          "label": {
+            "vi": "2200 Ω",
+            "en": "2200 Ω"
+          }
+        },
+        {
+          "value": "r2700",
+          "label": {
+            "vi": "2700 Ω",
+            "en": "2700 Ω"
+          }
+        },
+        {
+          "value": "r3300",
+          "label": {
+            "vi": "3300 Ω",
+            "en": "3300 Ω"
+          }
+        },
+        {
+          "value": "r3900",
+          "label": {
+            "vi": "3900 Ω",
+            "en": "3900 Ω"
+          }
+        },
+        {
+          "value": "r4700",
+          "label": {
+            "vi": "4700 Ω",
+            "en": "4700 Ω"
+          }
+        },
+        {
+          "value": "r5600",
+          "label": {
+            "vi": "5600 Ω",
+            "en": "5600 Ω"
+          }
+        },
+        {
+          "value": "r6800",
+          "label": {
+            "vi": "6800 Ω",
+            "en": "6800 Ω"
+          }
+        },
+        {
+          "value": "r8200",
+          "label": {
+            "vi": "8200 Ω",
+            "en": "8200 Ω"
+          }
+        },
+        {
+          "value": "r10000",
+          "label": {
+            "vi": "10000 Ω",
+            "en": "10000 Ω"
+          }
+        }
+      ]
+    },
+    {
+      "id": "right",
+      "label": {
+        "vi": "Điện trở R2",
+        "en": "Resistor R2"
+      },
+      "default": "r4700",
+      "type": "select",
+      "options": [
+        {
+          "value": "r1000",
+          "label": {
+            "vi": "1000 Ω",
+            "en": "1000 Ω"
+          }
+        },
+        {
+          "value": "r1200",
+          "label": {
+            "vi": "1200 Ω",
+            "en": "1200 Ω"
+          }
+        },
+        {
+          "value": "r1500",
+          "label": {
+            "vi": "1500 Ω",
+            "en": "1500 Ω"
+          }
+        },
+        {
+          "value": "r1800",
+          "label": {
+            "vi": "1800 Ω",
+            "en": "1800 Ω"
+          }
+        },
+        {
+          "value": "r2200",
+          "label": {
+            "vi": "2200 Ω",
+            "en": "2200 Ω"
+          }
+        },
+        {
+          "value": "r2700",
+          "label": {
+            "vi": "2700 Ω",
+            "en": "2700 Ω"
+          }
+        },
+        {
+          "value": "r3300",
+          "label": {
+            "vi": "3300 Ω",
+            "en": "3300 Ω"
+          }
+        },
+        {
+          "value": "r3900",
+          "label": {
+            "vi": "3900 Ω",
+            "en": "3900 Ω"
+          }
+        },
+        {
+          "value": "r4700",
+          "label": {
+            "vi": "4700 Ω",
+            "en": "4700 Ω"
+          }
+        },
+        {
+          "value": "r5600",
+          "label": {
+            "vi": "5600 Ω",
+            "en": "5600 Ω"
+          }
+        },
+        {
+          "value": "r6800",
+          "label": {
+            "vi": "6800 Ω",
+            "en": "6800 Ω"
+          }
+        },
+        {
+          "value": "r8200",
+          "label": {
+            "vi": "8200 Ω",
+            "en": "8200 Ω"
+          }
+        },
+        {
+          "value": "r10000",
+          "label": {
+            "vi": "10000 Ω",
+            "en": "10000 Ω"
+          }
+        }
+      ]
+    },
+    {
+      "id": "board",
+      "label": {
+        "vi": "Bảng cắm thử",
+        "en": "Breadboard"
+      },
+      "default": false,
+      "type": "toggle"
+    }
+  ],
+  "steps": [
+    "nearest",
+    "parallel",
+    "series"
+  ],
+  "learningObjectives": [
+    {
+      "id": "nearest",
+      "text": {
+        "vi": "Tìm điện trở E12 gần mục tiêu nhất trong bộ cho sẵn.",
+        "en": "Find the closest E12 resistor in the kit."
+      }
+    },
+    {
+      "id": "parallel",
+      "text": {
+        "vi": "Ghép hai điện trở song song để giảm điện trở tương đương.",
+        "en": "Reduce equivalent resistance with a parallel pair."
+      }
+    },
+    {
+      "id": "series",
+      "text": {
+        "vi": "Ghép nối tiếp để tạo giá trị còn thiếu.",
+        "en": "Make a missing value with a series pair."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Electronics 101 — Standard values (E12)",
+      "url": "https://electronics-101-six.vercel.app/e12",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Resistor Colour Code and Resistor Tolerances Explained",
+      "url": "https://www.electronics-tutorials.ws/resistor/res_2.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

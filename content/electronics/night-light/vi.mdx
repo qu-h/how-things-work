@@ -1,0 +1,39 @@
+## Mục tiêu học tập
+
+Giải thích vì sao giảm ánh sáng bên ngoài lại làm đèn trong mạch sáng lên. Tìm mức sáng mà LED bắt đầu dẫn điện đáng kể.
+
+## Kiến thức cần có
+
+Ôn cách quang trở thay đổi theo ánh sáng và cách hai điện trở nối tiếp chia điện áp.
+
+## Lý thuyết
+
+Điện trở 100 kΩ nối từ nguồn 3 V tới cực gốc của transistor NPN. Quang trở nối từ đó xuống 0 V. Khi trời sáng, điện trở phía dưới nhỏ nên điện áp cực gốc thấp.
+
+Trước khi cực gốc nhận dòng, điện áp tại đó bằng 3 V nhân với điện trở quang trở rồi chia cho tổng hai điện trở. Khi trời tối, điện trở phía dưới tăng. Đến khoảng 0,65 V, cực gốc bắt đầu nhận dòng. Transistor cho dòng lớn hơn chạy qua nhánh LED đỏ và điện trở hạn dòng 330 Ω. Lúc này dòng cực gốc làm thay đổi tỉ lệ chia áp.
+
+## Từng bước thực hành
+
+1. **Ban ngày.** Bật nguồn và chọn 80%. Quang trở gần 4 kΩ, điện áp cực gốc chỉ khoảng 0,115 V. LED tắt.
+2. **Che cảm biến.** Chọn 20%. Quang trở tăng lên khoảng 251 kΩ. Quan sát dòng cực gốc tính bằng µA và dòng LED tính bằng mA.
+3. **Tìm ngưỡng.** Đặt 52% rồi giảm xuống 51%. Điện áp cực gốc chỉ thay đổi vài milivôn nhưng dòng LED đã tăng từ 0 lên khoảng 0,15 mA.
+
+## Thí nghiệm
+
+Giữ ở 20% và tắt nguồn. Quang trở vẫn có giá trị lớn nhưng LED tắt. Bật lại nguồn rồi giảm xuống 0%. So sánh dòng LED trên đồ thị với số đo ở 20%. Vì sao dòng tăng ít? Điện trở 100 kΩ giới hạn dòng cấp cho cực gốc.
+
+## Ngộ nhận thường gặp
+
+**Bóng tối cấp điện cho LED?** Pin cung cấp năng lượng. Quang trở điều khiển dòng bằng cách thay đổi điện áp cực gốc.
+
+**Cực gốc sẽ lên gần 3 V khi trời rất tối?** Khi transistor dẫn, dòng rẽ vào cực gốc giữ điện áp này gần 0,65 V.
+
+## Thuật ngữ
+
+- **Mạch chia áp** tạo điện áp trung gian từ hai điện trở.
+- **Cực gốc** là chân điều khiển của transistor lưỡng cực.
+- **LED** là điốt phát sáng.
+
+## Giới hạn mô hình
+
+Mô hình dùng hệ số khuếch đại dòng 100 và ngưỡng cực gốc đơn giản hóa. Một điện trở 10 MΩ song song với LED mô phỏng đường rò rất nhỏ. Hình báo sáng từ 0,01 mA. Đồ thị ghi các lần số đo thay đổi. Mô hình bỏ qua ánh sáng LED phản chiếu lên cảm biến.

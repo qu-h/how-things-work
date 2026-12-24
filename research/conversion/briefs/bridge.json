@@ -1,0 +1,188 @@
+{
+  "lessonId": "bridge",
+  "courseId": "electronics",
+  "moduleId": "resistors",
+  "order": 9,
+  "kind": "lesson",
+  "action": "new",
+  "family": "circuit",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "electronics-101-six.vercel.app",
+      "sourceId": "bridge",
+      "url": "https://electronics-101-six.vercel.app/bridge"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://electronics-101-six.vercel.app/bridge",
+      "sourceUrl": "https://electronics-101-six.vercel.app/",
+      "routeRevalidated": true,
+      "sourceFile": "original/assets/index-D5regKeS.js",
+      "data": {
+        "id": "bridge",
+        "title": "Wheatstone bridge",
+        "cardTitle": "10. Wheatstone<br />bridge",
+        "thumb": "bridge",
+        "heading": "Measure a resistor: the Wheatstone bridge",
+        "lede": "Two voltage dividers side by side, and a meter between their middles. On the left, two equal resistors hold their middle at exactly half the supply. On the right, a pot sits over a mystery resistor. Turn the knob until the meter reads zero: then the pot’s resistance equals the mystery one’s, whatever the battery gives.",
+        "features": [
+          [
+            "divider",
+            "Two dividers, a meter between their middles"
+          ],
+          [
+            "knob",
+            "Turn the knob until the meter reads 0"
+          ],
+          [
+            "resistor",
+            "Then the pot equals the mystery resistor"
+          ]
+        ],
+        "params": [
+          {
+            "key": "view",
+            "part": "circuit",
+            "label": "Build it",
+            "type": "choice",
+            "value": "picture",
+            "options": [
+              {
+                "value": "picture",
+                "label": "Without a breadboard",
+                "note": "Big parts and thick wires, laid out like the circuit diagram."
+              },
+              {
+                "value": "board",
+                "label": "On a breadboard",
+                "note": "The same circuit as you would really build it: a power supply, a breadboard and jumper wires."
+              }
+            ]
+          },
+          {
+            "key": "pot",
+            "part": "pot",
+            "label": "Knob (R3)",
+            "type": "range",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "value": 50,
+            "unit": "%"
+          },
+          {
+            "key": "rx",
+            "part": "rx",
+            "label": "Mystery resistor",
+            "type": "choice",
+            "value": 3300
+          }
+        ],
+        "chart": true,
+        "callouts": [
+          {
+            "anchor": "part:pot",
+            "icon": "knob",
+            "title": "R3 · Pot",
+            "body": "Turn it until the<br />meter reads 0.",
+            "x": -170,
+            "y": -372,
+            "w": 250,
+            "side": "bottom",
+            "at": 170,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:rx",
+            "icon": "resistor",
+            "wide": true,
+            "title": "Mystery",
+            "body": "The resistor to<br />be measured.",
+            "x": 240,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 50,
+            "leg": 30,
+            "ring": true,
+            "tagAt": 3
+          },
+          {
+            "anchor": "part:r1",
+            "icon": "resistor",
+            "wide": true,
+            "title": "R1",
+            "body": "Half of the left<br />divider.",
+            "x": -505,
+            "y": 0,
+            "w": 230,
+            "side": "right",
+            "at": 50,
+            "leg": 36,
+            "ring": true,
+            "tagAt": 4
+          },
+          {
+            "anchor": "part:r2",
+            "icon": "resistor",
+            "wide": true,
+            "title": "R2",
+            "body": "The other half:<br />equal to R1.",
+            "x": -505,
+            "y": 100,
+            "w": 230,
+            "side": "right",
+            "at": 50,
+            "leg": 36,
+            "ring": true,
+            "tagAt": 5
+          },
+          {
+            "anchor": "part:meter",
+            "icon": "meter",
+            "title": "Meter",
+            "body": "Between the two<br />middles.",
+            "x": 250,
+            "y": 0,
+            "w": 238,
+            "side": "left",
+            "at": 50,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:node-a",
+            "icon": "wire",
+            "title": "A",
+            "body": "Where R1 meets R2.",
+            "x": -505,
+            "y": 200,
+            "w": 200,
+            "side": "right",
+            "at": 50,
+            "leg": 30,
+            "tagAt": 1
+          },
+          {
+            "anchor": "part:node-b",
+            "icon": "wire",
+            "title": "B",
+            "body": "Where R3 meets Rx.",
+            "x": 250,
+            "y": 200,
+            "w": 200,
+            "side": "left",
+            "at": 50,
+            "leg": 30
+          }
+        ]
+      },
+      "omittedExpressions": 5
+    }
+  ]
+}

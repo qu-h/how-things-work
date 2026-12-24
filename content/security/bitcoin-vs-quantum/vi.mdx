@@ -1,0 +1,43 @@
+## Mục tiêu học tập
+
+- Xác định khi nào khóa công khai xuất hiện trên chuỗi.
+- Đánh giá chi phí và giới hạn của việc đổi chữ ký.
+
+## Kiến thức cần có
+
+Ôn bài Chữ ký số (signatures) và Qubit (qubits).
+
+## Lý thuyết
+
+Một đầu ra chưa chi tiêu (UTXO) ghi điều kiện chi tiêu. Nếu sau này máy lượng tử đủ mạnh làm mất tính an toàn của chữ ký đường cong elliptic, nút mạng vẫn chỉ kiểm tra được chữ ký theo quy tắc đã thống nhất. Bởi vậy việc đổi quy tắc cần có lộ trình.
+
+## Từng bước thực hành
+
+1. **Điều kiện chi tiêu** — Ví chọn loại đầu ra. Với đường chi tiêu bằng khóa, chữ ký chứng minh quyền chi tiêu mà không gửi khóa riêng.
+2. **Khóa mới trong P2PKH** — Đầu ra chỉ ghi giá trị băm. Giả sử khóa công khai chưa từng xuất hiện ở nơi khác.
+3. **Kiểm kê theo đầu ra** — Nếu dùng lại khóa đã công bố thì chỉ nhìn loại đầu ra sẽ đánh giá thiếu mức lộ diện.
+4. **Đầu ra đời đầu** — P2PK ghi thẳng khóa công khai. Tuổi của đầu ra không chứng minh ai sở hữu nó hay còn giữ khóa riêng.
+5. **Khóa đầu ra Taproot** — Khóa đầu ra dài 32 byte hiện ngay khi tạo. Các nhánh kịch bản chưa dùng vẫn có thể được giữ kín.
+6. **Khi phát giao dịch** — Với P2PKH, giao dịch chi tiêu mang khóa công khai và chữ ký. Mạng có thể thấy cả hai trước khi xác nhận.
+7. **Dung lượng chữ ký** — Hai chữ ký Schnorr mặc định dài tổng cộng 128 byte. Chữ ký hậu lượng tử lớn hơn sẽ làm tăng dữ liệu cần chuyển nếu giữ nguyên số chữ ký.
+8. **Trì hoãn công bố** — Cam kết bằng giá trị băm có thể trì hoãn lộ khóa mới. Cách này không thu hồi khóa đã công bố.
+9. **Quyền của chủ ví** — Đóng băng đầu ra cũ cũng có thể chặn chủ hợp pháp. Hãy phân biệt đề xuất chính sách với quy tắc đang được mô phỏng.
+10. **So với Ethereum** — Tài khoản Ethereum thông thường cũng dùng chữ ký đường cong elliptic. Mô hình tài khoản khiến cách kiểm kê khác Bitcoin.
+11. **Lập kế hoạch chuyển đổi** — Nhóm phát triển cần thử khả năng tương thích giữa ví và nút mạng trước khi chọn mốc chuyển đổi.
+12. **Kiểm tra lại** — Theo dấu khóa từ ví đến đầu ra rồi đối chiếu điều kiện xác minh. Tách chi phí chữ ký khỏi kích thước khóa.
+
+## Thí nghiệm
+
+So sánh bước 2 và 5 trước khi chi tiêu. Sau đó chuyển tới bước 6. Khóa nào vừa xuất hiện? Thử tính dung lượng cho hai chữ ký 64 byte, bỏ qua phần còn lại.
+
+## Ngộ nhận thường gặp
+
+Mười phút là khoảng cách trung bình mục tiêu giữa các khối. Giao dịch có thể chờ nhiều khối.
+
+## Thuật ngữ
+
+P2PKH ràng buộc đầu ra với giá trị băm của khóa. Taproot dùng khóa đầu ra có thể kiểm tra trực tiếp.
+
+## Giới hạn mô hình
+
+Sơ đồ theo dõi thông tin công khai, không dự báo ngày có máy đủ mạnh, tỷ lệ bitcoin chịu rủi ro hay thay đổi đồng thuận.

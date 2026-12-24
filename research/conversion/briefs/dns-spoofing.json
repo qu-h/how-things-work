@@ -1,0 +1,440 @@
+{
+  "lessonId": "dns-spoofing",
+  "courseId": "security",
+  "moduleId": "https-web",
+  "order": 4,
+  "kind": "lesson",
+  "action": "new",
+  "family": "scene",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "well-kept-secrets.vercel.app",
+      "sourceId": "dns",
+      "url": "https://well-kept-secrets.vercel.app/#/dns/1"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "dns",
+        "title": "Forging the Internet’s Phone Book",
+        "summary": "The internet’s phone book, and what happens when someone rewrites it.",
+        "minutes": 12,
+        "level": "intermediate",
+        "metrics": [
+          "dnsAnswer",
+          "eveReads",
+          "malloryChanges"
+        ],
+        "legend": [
+          "letter",
+          "sealed",
+          "tampered"
+        ],
+        "goals": [
+          {
+            "text": "How a name becomes an address",
+            "step": 1
+          },
+          {
+            "text": "How fake answers get into a resolver",
+            "step": 3
+          },
+          {
+            "text": "Why HTTPS still protects you from a bad answer",
+            "step": 5
+          },
+          {
+            "text": "DNSSEC signs answers; encrypted DNS hides them",
+            "step": 6
+          },
+          {
+            "text": "Attacks on the resolver and on DNS accounts",
+            "step": 8
+          }
+        ],
+        "steps": [
+          {
+            "short": "Names",
+            "chapter": "setup",
+            "title": "Names to numbers",
+            "body": [
+              "Computers find each other by number. Alice types bank.example, but her browser needs an address such as 203.0.113.7 before it can connect.",
+              "The <b>Domain Name System</b>, DNS, has turned names into addresses since 1983. Alice’s browser asks a <b>resolver</b>, usually run by her internet provider or the network she is on, and the resolver finds the answer."
+            ],
+            "metrics": {
+              "dnsAnswer": "—",
+              "eveReads": "—",
+              "malloryChanges": "—"
+            },
+            "scene": {
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "ask"
+                  ],
+                  "kind": "letter",
+                  "caption": "bank.example?",
+                  "rate": 0.6,
+                  "bounce": true
+                },
+                null
+              ]
+            }
+          },
+          {
+            "short": "Lookup",
+            "chapter": "technique",
+            "title": "The lookup",
+            "body": [
+              "The resolver starts at the top. A <b>root</b> server says where the servers for .example are. Those say where bank.example’s own name server is. That one gives the answer: 203.0.113.7.",
+              "The resolver then <b>caches</b> the answer for as long as the answer allows, an hour say, and hands it to everyone who asks in that time. Most lookups never leave the resolver."
+            ],
+            "changes": [
+              "+ root, .example and the bank’s name server"
+            ],
+            "metrics": {
+              "dnsAnswer": "real: 203.0.113.7"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "ask"
+                  ],
+                  "kind": "letter",
+                  "caption": "bank.example?",
+                  "rate": 0.6,
+                  "bounce": true
+                },
+                null
+              ]
+            }
+          },
+          {
+            "short": "In the open",
+            "chapter": "problem",
+            "title": "Unsealed and unsigned",
+            "body": [
+              "Classic DNS sends each question and answer as a single unencrypted packet. Anyone on the path sees every name Alice looks up, even when the sites themselves use HTTPS.",
+              "Nothing is signed either. The resolver accepts the first answer that matches its question, from whoever sent it."
+            ],
+            "changes": [
+              "~ every question in the clear"
+            ],
+            "metrics": {
+              "eveReads": "every name",
+              "malloryChanges": "yes"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "ask"
+                  ],
+                  "kind": "letter",
+                  "caption": "bank.example?",
+                  "rate": 0.6,
+                  "bounce": true
+                },
+                null
+              ]
+            }
+          },
+          {
+            "short": "Spoofing",
+            "chapter": "problem",
+            "title": "Racing the real answer",
+            "body": [
+              "What does “matches” mean? Each question carries a 16-bit ID, so there are 65,536 possible values. Mallory can’t see the question, but she can flood the resolver with fake answers, each with a different ID, before the real one arrives.",
+              "With 100 fakes she has about 1 chance in 655 per race. If one lands, the resolver caches “bank.example is at Mallory’s server” and gives it to everyone who asks. This is <b>cache poisoning</b>."
+            ],
+            "changes": [
+              "+ Mallory sends fake answers"
+            ],
+            "metrics": {
+              "dnsAnswer": "racing",
+              "malloryChanges": "yes"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "ask"
+                  ],
+                  "kind": "letter",
+                  "caption": "bank.example?",
+                  "rate": 0.6,
+                  "bounce": true
+                },
+                null,
+                {
+                  "route": [
+                    "fake"
+                  ],
+                  "kind": "tampered",
+                  "caption": "ID 41,207?",
+                  "rate": 1.2
+                }
+              ]
+            }
+          },
+          {
+            "short": "Kaminsky",
+            "chapter": "problem",
+            "title": "Kaminsky’s attack, 2008",
+            "body": [
+              "Until 2008 a cached answer protected the name: Mallory got one race, then had to wait an hour. Dan Kaminsky found a way round. Ask for names that don’t exist, 1.bank.example, 2.bank.example and so on: each is a fresh race. Slip one extra line into the fake answer: “the name server for bank.example is at Mallory’s address”. Win once and the whole domain is hers.",
+              "Vendors patched together on 8 July 2008. Resolvers now also pick a random port for each question, so a fake must guess about 65,536 × 60,000 ≈ 4 billion combinations instead of 65,536. That makes the attack far harder rather than impossible; signing the answers, two steps on, is the real fix."
+            ],
+            "changes": [
+              "~ endless races",
+              "+ random ports"
+            ],
+            "metrics": {
+              "dnsAnswer": "fake: Mallory’s server",
+              "malloryChanges": "yes"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "rt"
+                  ],
+                  "kind": "letter",
+                  "caption": "7731.bank.example?",
+                  "rate": 0.6,
+                  "bounce": true
+                },
+                {
+                  "route": [
+                    "fake"
+                  ],
+                  "kind": "tampered",
+                  "caption": "name server: me",
+                  "rate": 1.2
+                }
+              ]
+            }
+          },
+          {
+            "short": "HTTPS helps",
+            "chapter": "insight",
+            "title": "HTTPS still protects Alice",
+            "body": [
+              "Say the poisoned answer sends Alice’s browser to Mallory’s server. The browser asks for a certificate for bank.example, and Mallory can’t produce one a CA would sign. Alice sees a full-page warning instead of a fake bank.",
+              "So HTTPS turns a bad DNS answer into an error rather than a theft. A plain HTTP site has no such check, and a person who clicks past the warning throws it away."
+            ],
+            "callout": {
+              "kind": "warn",
+              "text": "In April 2018 attackers hijacked internet routes to Amazon’s DNS service for about two hours and answered lookups for the MyEtherWallet site with their own server. Browsers showed a certificate warning; people who clicked through lost about $150,000 in cryptocurrency."
+            },
+            "changes": [
+              "~ Alice is sent to Mallory"
+            ],
+            "metrics": {
+              "dnsAnswer": "fake: Mallory’s server",
+              "malloryChanges": "detected"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "lured"
+                  ],
+                  "kind": "tampered",
+                  "caption": "which certificate?",
+                  "rate": 0.6,
+                  "bounce": true
+                }
+              ]
+            }
+          },
+          {
+            "short": "DNSSEC",
+            "chapter": "solution",
+            "title": "DNSSEC: signed answers",
+            "body": [
+              "<b>DNSSEC</b> adds signatures. Each zone signs its own records, and the zone above vouches for its key: the root for .example, .example for bank.example. The root’s key went live on 15 July 2010, and resolvers ship with it.",
+              "A validating resolver checks the chain and throws away Mallory’s answer, because she can’t sign it. DNSSEC proves an answer is real but doesn’t hide it, and many domains still don’t sign."
+            ],
+            "changes": [
+              "+ signatures from the root down"
+            ],
+            "metrics": {
+              "dnsAnswer": "real (signed)",
+              "malloryChanges": "blocked"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "ask"
+                  ],
+                  "kind": "letter",
+                  "caption": "bank.example?",
+                  "rate": 0.6,
+                  "bounce": true
+                },
+                {
+                  "route": [
+                    "ra"
+                  ],
+                  "kind": "cert",
+                  "caption": "signed answer",
+                  "rate": 0.5,
+                  "bounce": true
+                },
+                {
+                  "route": [
+                    "fake"
+                  ],
+                  "kind": "tampered",
+                  "caption": "unsigned",
+                  "rate": 0.8
+                }
+              ]
+            }
+          },
+          {
+            "short": "Encrypted DNS",
+            "chapter": "solution",
+            "title": "Encrypted DNS",
+            "body": [
+              "<b>DNS over TLS</b> (2016) and <b>DNS over HTTPS</b> (2018) seal the question and the answer between Alice and her resolver, so the café and her provider can neither read nor change her lookups. Firefox turned DNS over HTTPS on by default for US users in February 2020.",
+              "The resolver still sees every name. Encrypting DNS doesn’t remove trust; it lets Alice choose whom to trust."
+            ],
+            "changes": [
+              "~ lookups sealed to the resolver"
+            ],
+            "metrics": {
+              "eveReads": "no",
+              "malloryChanges": "blocked"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "kind": "sealed",
+                  "caption": "sealed"
+                },
+                null
+              ]
+            }
+          },
+          {
+            "short": "DNSChanger",
+            "chapter": "problem",
+            "title": "When the resolver is the attacker",
+            "body": [
+              "Sealing the path doesn’t help if Mallory chooses the resolver. From 2007 the <b>DNSChanger</b> malware quietly changed the DNS settings of about 4 million computers in over 100 countries, pointing them at resolvers run by the criminals, who swapped other people’s ads for their own and made about $14 million.",
+              "The FBI took it down in November 2011 in Operation Ghost Click. Infected computers couldn’t find anything without those resolvers, so clean replacements ran until July 2012 while people were helped to fix their machines."
+            ],
+            "changes": [
+              "~ Mallory runs the resolver"
+            ],
+            "metrics": {
+              "dnsAnswer": "fake: Mallory’s ads",
+              "eveReads": "every name",
+              "malloryChanges": "yes"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "kind": "tampered",
+                  "caption": "ads.example?"
+                },
+                null
+              ]
+            }
+          },
+          {
+            "short": "DNS accounts",
+            "chapter": "problem",
+            "title": "Stealing the keys to the domain",
+            "body": [
+              "The other way in is the account where a domain’s records are managed. In January 2019 the US cyber agency CISA issued an emergency order to federal agencies after a series of incidents in which attackers used stolen logins to change DNS records, sending email and web traffic through their own servers.",
+              "With the records in hand, attackers can also get valid certificates for those names, because CAs check control of a name through DNS. The order: turn on multi-factor sign-in for DNS accounts, change passwords, audit records, and watch Certificate Transparency logs."
+            ],
+            "changes": [
+              "~ the bank’s DNS account is taken over"
+            ],
+            "metrics": {
+              "dnsAnswer": "fake: Mallory’s server",
+              "malloryChanges": "yes"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "ask"
+                  ],
+                  "kind": "letter",
+                  "caption": "bank.example?",
+                  "rate": 0.6,
+                  "bounce": true
+                },
+                {
+                  "route": [
+                    "ra"
+                  ],
+                  "kind": "tampered",
+                  "caption": "Mallory’s address",
+                  "rate": 0.5,
+                  "bounce": true
+                }
+              ]
+            }
+          },
+          {
+            "short": "Recap",
+            "chapter": "recap",
+            "title": "Recap",
+            "body": [
+              "DNS turns names into addresses through a resolver that walks from the root down and caches what it learns. Plain DNS is readable and unsigned, so fake answers can be raced into caches. Random IDs and ports make that hard, DNSSEC signs answers, encrypted DNS hides them, and HTTPS catches most bad answers anyway.",
+              "The scorecard: the cryptography holds, and DNSSEC’s signatures will need to move to post-quantum ones. The weakest point is people: a stolen login to a DNS account beats every signature."
+            ],
+            "metrics": {
+              "dnsAnswer": "real (signed)",
+              "eveReads": "no",
+              "malloryChanges": "blocked"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "kind": "sealed",
+                  "caption": "sealed"
+                },
+                null
+              ]
+            }
+          }
+        ]
+      },
+      "omittedExpressions": 60
+    }
+  ]
+}

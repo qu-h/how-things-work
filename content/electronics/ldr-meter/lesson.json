@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "ldr-meter",
+  "slug": "ldr-meter",
+  "courseId": "electronics",
+  "moduleId": "sensors",
+  "order": 1,
+  "title": {
+    "vi": "Đo điện trở của cảm biến ánh sáng",
+    "en": "Measuring a light sensor"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 7,
+  "prerequisites": [],
+  "renderer": "2d",
+  "simulationId": "ldr-meter",
+  "parameters": [
+    {
+      "id": "light",
+      "type": "slider",
+      "unit": "%",
+      "label": {
+        "vi": "Độ sáng của đèn",
+        "en": "Lamp brightness"
+      },
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 60
+    }
+  ],
+  "steps": [
+    "lamp",
+    "dark",
+    "compare"
+  ],
+  "learningObjectives": [
+    {
+      "id": "light",
+      "text": {
+        "vi": "Dự đoán điện trở khi ánh sáng thay đổi.",
+        "en": "Predict how resistance changes with illumination."
+      }
+    },
+    {
+      "id": "meter",
+      "text": {
+        "vi": "Suy ra điện trở từ dòng thử và điện áp thử.",
+        "en": "Infer resistance from test current and voltage."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Electronics 101 — Light sensor",
+      "url": "https://electronics-101-six.vercel.app/ldr-meter",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Adafruit — Using a Photocell",
+      "url": "https://learn.adafruit.com/photocells/using-a-photocell",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

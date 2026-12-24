@@ -1,0 +1,35 @@
+## Learning objectives
+
+Read the moisture bar and predict when the plant will ask for water.
+
+## Prerequisites
+
+Know that A0 reads voltage and that a loop repeats after a delay.
+
+## Theory
+
+Wetter soil lowers the capacitive probe voltage. The Uno analog-to-digital converter (ADC) returns a code from 0 to 1023. With the default calibration, subtract the code from 520, multiply by 100 and divide by 260. `map()` truncates the fraction and `constrain()` clips the result to 0–100.
+
+Every 500 ms the sketch sends the result over serial and updates a 128 × 64 OLED at address 0x3C. The I²C bus uses A4 for data and A5 for the clock.
+
+## Step by step
+
+1. Reset with defaults. Match code 390 to the 50% bar.
+2. Run to 2000 ms. At 30% the plant is still happy. Advance another 500 ms to see thirst.
+3. Water once and run to the next sample. Compare the display with the last serial line.
+
+## Experiment
+
+Reset before each trial. After 500 ms expect 49% in shade, 45% by the window and 40% in full sun. Water twice before the first window sample to trigger the wet warning at 95%.
+
+## Common misconceptions
+
+A higher code means drier soil here. Calibration changes how the same code is interpreted. Equal endpoints would cause division by zero.
+
+## Glossary
+
+Calibration assigns two reference readings. OLED stands for organic light-emitting diode.
+
+## Model limitations
+
+Soil starts at 50 points and loses 1, 5 or 10 per sample. Each dose adds 25 at the next sample. The model clips to 0–100 and rounds 520 minus 2.6 times the points to the nearest code. This relative scale uses accelerated time. Parameter edits replay from the start and clear watering.

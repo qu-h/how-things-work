@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "error-correction",
+  "slug": "error-correction",
+  "courseId": "security",
+  "moduleId": "quantum",
+  "order": 5,
+  "title": {
+    "vi": "Nhiễu và sửa lỗi",
+    "en": "Noise & Error Correction"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 13,
+  "prerequisites": [
+    "qubits"
+  ],
+  "renderer": "graph",
+  "simulationId": "error-correction",
+  "parameters": [],
+  "steps": [
+    "noise",
+    "copy",
+    "majority",
+    "parity",
+    "grid",
+    "decode",
+    "threshold",
+    "memory",
+    "learn",
+    "cost",
+    "platform",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "goal-1",
+      "text": {
+        "vi": "Tính xác suất không lỗi.",
+        "en": "Calculate error-free probability."
+      }
+    },
+    {
+      "id": "goal-2",
+      "text": {
+        "vi": "Định vị một lỗi lật qua dấu lỗi.",
+        "en": "Locate a single flip from a syndrome."
+      }
+    },
+    {
+      "id": "goal-3",
+      "text": {
+        "vi": "Giải thích vai trò của ngưỡng.",
+        "en": "Explain the role of threshold."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — Noise & Error Correction",
+      "url": "https://well-kept-secrets.vercel.app/#/error-correction/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Google Quantum AI — Quantum error correction below the surface code threshold",
+      "url": "https://arxiv.org/abs/2408.13687",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

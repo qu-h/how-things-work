@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "batch-stream",
+  "slug": "batch-stream",
+  "courseId": "system-design",
+  "moduleId": "architecture",
+  "order": 4,
+  "title": {
+    "vi": "Xử lý theo lô và theo luồng",
+    "en": "Batch and stream processing"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 15,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "batch-stream",
+  "parameters": [],
+  "steps": [
+    "scan",
+    "batch",
+    "shuffle",
+    "skew",
+    "combine",
+    "stale",
+    "stream",
+    "windows",
+    "late",
+    "lag",
+    "partitions",
+    "unique",
+    "both",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "freshness",
+      "text": {
+        "vi": "Chọn lô hoặc luồng theo hạn cần kết quả.",
+        "en": "Choose batch or streaming by deadline."
+      }
+    },
+    {
+      "id": "skew",
+      "text": {
+        "vi": "Xử lý lệch tải do khóa nóng.",
+        "en": "Handle skew from hot keys."
+      }
+    },
+    {
+      "id": "time",
+      "text": {
+        "vi": "Phân biệt dữ liệu đến muộn, bản trùng và độ trễ đọc.",
+        "en": "Distinguish late data, duplicates and consumer lag."
+      }
+    },
+    {
+      "id": "estimate",
+      "text": {
+        "vi": "Giải thích đánh đổi khi đếm người xem.",
+        "en": "Explain the trade-off in counting distinct viewers."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — Batch & Stream Processing",
+      "url": "https://designed-to-scale.vercel.app/#/batch-stream/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Apache Beam Programming Guide — Windowing, watermarks and late data",
+      "url": "https://beam.apache.org/documentation/programming-guide/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

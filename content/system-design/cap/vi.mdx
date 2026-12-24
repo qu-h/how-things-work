@@ -1,0 +1,45 @@
+## Mục tiêu học tập
+
+- Nhận biết phân vùng mạng.
+- So sánh lỗi từ chối với xung đột bán vé.
+- Tìm giao giữa nhóm đọc và nhóm ghi.
+
+## Kiến thức cần có
+
+Biết một giá trị có thể được sao chép sang nhiều máy.
+
+## Lý thuyết
+
+Trong CAP, C là tính tuyến tính hóa. Mỗi thao tác có vẻ xảy ra tại một thời điểm giữa lúc gọi và lúc nhận kết quả, tôn trọng thứ tự thực. A yêu cầu mọi yêu cầu đến nút không lỗi cuối cùng nhận được kết quả hợp lệ. P xét trường hợp mạng chia cắt các nút.
+
+Với N bản cố định, ghi đợi W bản và đọc hỏi R bản. Nếu W + R > N thì hai nhóm phải giao nhau. Riêng phép đếm chưa bảo đảm tuyến tính hóa khi có ghi đồng thời.
+
+## Từng bước thực hành
+
+1. **Một ghế cuối** — Lần theo đường đồng bộ giữa hai kho.
+2. **Mất liên lạc** — Tìm đường truyền vừa biến mất.
+3. **Chỉ nơi có thẩm quyền được ghi** — Tính tỷ lệ lỗi khi mỗi vùng nhận một yêu cầu.
+4. **Cả hai cùng bán** — So số vé đã bán với số ghế.
+5. **Hợp nhất sau sự cố** — Xác định khách nào cần được thông báo.
+6. **Đồng hồ chạy nhanh** — Xếp hai lần ghi theo giờ thực rồi theo dấu thời gian.
+7. **Khi nào phải chọn?** — So với bước 2 khi đường truyền còn đứt.
+8. **Hai nhóm giao nhau** — Tìm bản chung của nhóm ghi và nhóm đọc.
+9. **Thanh toán và lượt thích** — Dự đoán thao tác nào phải chờ khi chỉ còn một bản.
+10. **Cam kết trong phiên** — Theo dõi phiên vừa sửa khi đọc lại.
+11. **Chọn theo hậu quả** — Quay về bước 3 và 4 rồi chọn chính sách bán vé.
+
+## Thí nghiệm
+
+So bước 3 và 4 với hai khách. Giảm tỷ lệ lỗi từ 50% xuống 0% làm xuất hiện một xung đột. Ở bước 8, thử chọn một bản để đọc thay vì hai. Bản đó có thể chỉ giữ v1.
+
+## Ngộ nhận thường gặp
+
+Hội tụ không sửa được lời hứa đã đưa ra. Đọc theo quan hệ nhân quả còn yêu cầu thấy thông điệp gốc trước lời đáp.
+
+## Thuật ngữ
+
+Phân vùng là mất liên lạc giữa các nhóm nút. Quorum là số bản cần tham gia để hoàn tất thao tác. Nhất quán cuối cùng nghĩa là các bản hội tụ nếu ngừng cập nhật và đồng bộ được tiếp tục.
+
+## Giới hạn mô hình
+
+Chỉ số mô tả từng tình huống riêng. Tỷ lệ lỗi giả định tải chia đều. Bước 6 ghi nhận xung đột đã xử lý. Luồng đọc qua Mỹ minh họa việc tổng hợp kết quả.

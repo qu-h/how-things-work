@@ -1,0 +1,819 @@
+{
+  "referenceId": "cheatsheet-design",
+  "courseId": "system-design",
+  "kind": "cheatsheet",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. \"see\" values are \"<source lesson id>/<step number>\".",
+  "sources": [
+    {
+      "site": "designed-to-scale.vercel.app",
+      "sourceId": "design",
+      "url": "https://designed-to-scale.vercel.app/"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "design",
+        "module": "design",
+        "title": "Whole Systems",
+        "summary": "The same method three times over: a link shortener, a news feed and a chat app, each decided by its numbers and by what it may never get wrong.",
+        "sections": [
+          {
+            "kind": "path",
+            "title": "A design session, in order",
+            "note": "All three walkthroughs follow it. Notice the method more than the answers.",
+            "steps": [
+              {
+                "title": "Requirements",
+                "text": "What must it do, and what matters most?",
+                "see": "design-url-shortener/1"
+              },
+              {
+                "title": "Estimates",
+                "text": "How much of it? How many reads per write?",
+                "see": "design-url-shortener/2"
+              },
+              {
+                "title": "API and data",
+                "text": "The endpoints, and the table behind them.",
+                "see": "design-url-shortener/3"
+              },
+              {
+                "title": "First draft",
+                "text": "The simplest design that meets the brief.",
+                "see": "design-news-feed/3"
+              },
+              {
+                "title": "Deep dives",
+                "text": "Find what breaks first. Fix it. Repeat.",
+                "see": "design-news-feed/4"
+              },
+              {
+                "title": "Failures",
+                "text": "A part dies, a cache is wiped, someone abuses it.",
+                "see": "design-chat/11"
+              }
+            ]
+          },
+          {
+            "title": "HLD & LLD",
+            "lesson": "hld-lld",
+            "icon": "map",
+            "tone": "blue",
+            "cards": [
+              {
+                "title": "Two zoom levels",
+                "blocks": [
+                  {
+                    "table": {
+                      "head": [
+                        "",
+                        "High-level",
+                        "Low-level"
+                      ],
+                      "rows": [
+                        [
+                          "Zoom",
+                          "The whole system",
+                          "One component"
+                        ],
+                        [
+                          "Parts",
+                          "Services, stores, queues",
+                          "Classes, tables, states"
+                        ],
+                        [
+                          "Decides",
+                          "What talks to what, where data lives",
+                          "How each part works inside"
+                        ],
+                        [
+                          "Changes",
+                          "Rarely, with agreement",
+                          "Often, within a team"
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "p": "A good HLD fits on one page. If a box needs a paragraph, that paragraph belongs to the LLD of that box."
+                  }
+                ],
+                "see": [
+                  "hld-lld/1",
+                  "hld-lld/2",
+                  "hld-lld/4",
+                  "hld-lld/8"
+                ]
+              },
+              {
+                "title": "Where they meet: contracts",
+                "blocks": [
+                  {
+                    "list": [
+                      "HLD fixes what a component <b>promises</b>: its API and the events it publishes.",
+                      "LLD decides how it <b>keeps</b> that promise.",
+                      "A team can rewrite everything inside its box, as long as <code>POST /orders</code> and <code>OrderPlaced</code> keep meaning the same thing.",
+                      "Changing a contract is an HLD change: others must agree, and old and new must work side by side for a while."
+                    ]
+                  }
+                ],
+                "see": [
+                  "hld-lld/6"
+                ]
+              },
+              {
+                "title": "What LLD pins down",
+                "blocks": [
+                  {
+                    "list": [
+                      "<b>States</b> and the moves between them: an order can be cancelled while placed or paid, not once the kitchen has started.",
+                      "<b>Schema:</b> columns, types, and the index for the main query, such as <code>(user_id, created_at)</code> for “my orders”.",
+                      "<b>Edge cases:</b> the payment call times out; the same order arrives twice."
+                    ]
+                  },
+                  {
+                    "warn": "Most production bugs live at this level: a state change nobody allowed for, a missing index, a retry that charges twice."
+                  }
+                ],
+                "see": [
+                  "hld-lld/5"
+                ]
+              },
+              {
+                "title": "Every arrow is a trade-off",
+                "span": 2,
+                "blocks": [
+                  {
+                    "table": {
+                      "head": [
+                        "In a food-delivery app",
+                        "Chosen",
+                        "Because"
+                      ],
+                      "rows": [
+                        [
+                          "Orders → Couriers",
+                          "An event, not a call",
+                          "Placing an order shouldn’t wait for a courier to be found"
+                        ],
+                        [
+                          "Payments",
+                          "A relational database",
+                          "It needs transactions"
+                        ],
+                        [
+                          "Courier locations",
+                          "A fast key–value store",
+                          "40,000 writes a second, each overwriting the last"
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "p": "Every arrow and every store on the diagram is a decision with an alternative. Be ready to say what you gave up."
+                  }
+                ],
+                "see": [
+                  "hld-lld/3"
+                ]
+              },
+              {
+                "title": "The wrong level",
+                "blocks": [
+                  {
+                    "list": [
+                      "Twenty minutes of class diagrams, and no mention of 40,000 location updates a second.",
+                      "Perfect boxes, and no answer to “how is an order never charged twice?”",
+                      "Work top-down, then dive into the one or two places where the hard problems are."
+                    ]
+                  }
+                ],
+                "see": [
+                  "hld-lld/7"
+                ]
+              }
+            ]
+          },
+          {
+            "title": "A URL shortener",
+            "lesson": "design-url-shortener",
+            "icon": "waypoints",
+            "tone": "orange",
+            "cards": [
+              {
+                "title": "The numbers",
+                "blocks": [
+                  {
+                    "kv": [
+                      [
+                        "100M links a month",
+                        "≈ 40 writes / s"
+                      ],
+                      [
+                        "× 100 opens each",
+                        "≈ 4,000 reads / s"
+                      ],
+                      [
+                        "Evening peak × 3",
+                        "≈ 12,000 reads / s"
+                      ],
+                      [
+                        "Kept for 5 years",
+                        "6 billion ≈ 3 TB"
+                      ]
+                    ]
+                  },
+                  {
+                    "p": "“100 reads per write” says cache. “3 TB of key → value rows” says spread it across machines."
+                  }
+                ],
+                "see": [
+                  "design-url-shortener/2"
+                ]
+              },
+              {
+                "title": "The finished design",
+                "span": 2,
+                "blocks": [
+                  {
+                    "table": {
+                      "head": [
+                        "Question",
+                        "Decision",
+                        "Because"
+                      ],
+                      "rows": [
+                        [
+                          "Codes",
+                          "A scrambled counter, written in base 62",
+                          "Unique with nothing to check: 62⁷ ≈ 3.5 trillion"
+                        ],
+                        [
+                          "Read path",
+                          "A cache in front, and a 302",
+                          "100 reads per write, and links never change"
+                        ],
+                        [
+                          "Storage",
+                          "Key–value, partitioned by a hash of the code",
+                          "One-key lookups, 3 TB"
+                        ],
+                        [
+                          "Click counts",
+                          "Events on a stream, added up every few seconds",
+                          "The by-product stays off the critical path"
+                        ],
+                        [
+                          "Abuse",
+                          "Rate limits, destination checks, expiry",
+                          "One phishing wave gets the whole domain blocked"
+                        ]
+                      ]
+                    }
+                  }
+                ],
+                "see": [
+                  "design-url-shortener/12"
+                ]
+              },
+              {
+                "title": "Where codes come from",
+                "blocks": [
+                  {
+                    "table": {
+                      "head": [
+                        "Idea",
+                        "What goes wrong"
+                      ],
+                      "rows": [
+                        [
+                          "7 characters of a hash of the URL",
+                          "Collisions after about two million links; two users share a code"
+                        ],
+                        [
+                          "Count, then encode in base 62",
+                          "Codes come out in order: anyone can walk them"
+                        ],
+                        [
+                          "Scramble the id first, or pick 7 random characters",
+                          "Nothing: unique and unguessable"
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "p": "Unguessable codes slow scraping down. They are not security."
+                  }
+                ],
+                "see": [
+                  "design-url-shortener/4",
+                  "design-url-shortener/5",
+                  "design-url-shortener/6"
+                ]
+              },
+              {
+                "title": "301 or 302",
+                "blocks": [
+                  {
+                    "table": {
+                      "head": [
+                        "",
+                        "301 permanent",
+                        "302 temporary"
+                      ],
+                      "rows": [
+                        [
+                          "The browser",
+                          "Remembers the answer",
+                          "Asks every time"
+                        ],
+                        [
+                          "Load on you",
+                          "Least",
+                          "More"
+                        ],
+                        [
+                          "Counts, edits, expiry",
+                          "Lost",
+                          "Kept"
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "p": "Most shorteners choose 302 and let the cache absorb the cost."
+                  }
+                ],
+                "see": [
+                  "design-url-shortener/8"
+                ]
+              },
+              {
+                "title": "Details that bite",
+                "blocks": [
+                  {
+                    "list": [
+                      "<b>Negative caching:</b> bots request random codes all day. Cache “no such code” too.",
+                      "Links are immutable, so a TTL and LRU eviction are all the invalidation you need.",
+                      "Partitioning by creation date would send nearly all traffic to “today”. Random-looking codes hash evenly."
+                    ]
+                  }
+                ],
+                "see": [
+                  "design-url-shortener/7",
+                  "design-url-shortener/9"
+                ]
+              }
+            ]
+          },
+          {
+            "title": "A news feed",
+            "lesson": "design-news-feed",
+            "icon": "scroll",
+            "tone": "violet",
+            "cards": [
+              {
+                "title": "The numbers",
+                "blocks": [
+                  {
+                    "kv": [
+                      [
+                        "200M users × 10 opens",
+                        "≈ 23,000 feeds / s"
+                      ],
+                      [
+                        "50M posts a day",
+                        "≈ 600 posts / s"
+                      ],
+                      [
+                        "Feed reads per post",
+                        "≈ 40"
+                      ],
+                      [
+                        "A typical user follows",
+                        "200 accounts"
+                      ]
+                    ]
+                  },
+                  {
+                    "p": "Opening the feed must take under 200 ms. A new post may take a few seconds to arrive: that freedom is what makes the design possible."
+                  }
+                ],
+                "see": [
+                  "design-news-feed/1",
+                  "design-news-feed/2"
+                ]
+              },
+              {
+                "title": "Pull or push",
+                "span": 2,
+                "blocks": [
+                  {
+                    "table": {
+                      "head": [
+                        "",
+                        "Pull: fan-out on read",
+                        "Push: fan-out on write"
+                      ],
+                      "rows": [
+                        [
+                          "When a post is written",
+                          "One insert",
+                          "Its id is added to every follower’s list, behind a queue"
+                        ],
+                        [
+                          "When a feed is opened",
+                          "Ask 200 authors, merge by time",
+                          "Read one ready-made list"
+                        ],
+                        [
+                          "The bill",
+                          "23,000 × 200 = 4.6 million lookups / s",
+                          "600 × 200 = 120,000 cache writes / s"
+                        ],
+                        [
+                          "Weak spot",
+                          "Every read waits for the slowest shard",
+                          "A star with 50M followers: 50M writes, over 8 minutes"
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "tip": "When reads far outnumber writes, move the work to write time."
+                  }
+                ],
+                "see": [
+                  "design-news-feed/3",
+                  "design-news-feed/4",
+                  "design-news-feed/5",
+                  "design-news-feed/7"
+                ]
+              },
+              {
+                "title": "The finished design",
+                "span": 2,
+                "blocks": [
+                  {
+                    "table": {
+                      "head": [
+                        "Question",
+                        "Decision",
+                        "Because"
+                      ],
+                      "rows": [
+                        [
+                          "Building feeds",
+                          "On write (push)",
+                          "40 reads per post"
+                        ],
+                        [
+                          "Celebrities, above about 100,000 followers",
+                          "Pulled, and merged in at read time",
+                          "50M writes per post"
+                        ],
+                        [
+                          "Feed entries",
+                          "Post ids only, the newest 800",
+                          "One copy of each post; edits and deletes in one place"
+                        ],
+                        [
+                          "Idle users",
+                          "No fan-out; rebuild by pull when they return",
+                          "Unread feeds cost memory"
+                        ],
+                        [
+                          "Scrolling",
+                          "Cursors: “20 older than post 9017”",
+                          "New posts shift page numbers"
+                        ]
+                      ]
+                    }
+                  }
+                ],
+                "see": [
+                  "design-news-feed/6",
+                  "design-news-feed/8",
+                  "design-news-feed/9",
+                  "design-news-feed/10",
+                  "design-news-feed/12"
+                ]
+              },
+              {
+                "title": "Truth and convenience",
+                "blocks": [
+                  {
+                    "list": [
+                      "Posts and the follow graph are the <b>source of truth</b>. Feed lists are <b>derived</b>: they can always be rebuilt.",
+                      "A wiped feed cache loses nothing. The danger is the stampede: rebuild lazily, cap the rebuilds, serve a thinner feed meanwhile.",
+                      "The pull path never goes away: it creates, repairs and rebuilds feeds.",
+                      "200M lists × 800 ids × 8 bytes ≈ 1.3 TB of memory."
+                    ]
+                  }
+                ],
+                "see": [
+                  "design-news-feed/6",
+                  "design-news-feed/9",
+                  "design-news-feed/11"
+                ]
+              }
+            ]
+          },
+          {
+            "title": "A chat system",
+            "lesson": "design-chat",
+            "icon": "message",
+            "tone": "green",
+            "cards": [
+              {
+                "title": "The numbers",
+                "blocks": [
+                  {
+                    "kv": [
+                      [
+                        "50M users × 40 messages",
+                        "≈ 23,000 / s"
+                      ],
+                      [
+                        "× 200 bytes",
+                        "≈ 400 GB a day"
+                      ],
+                      [
+                        "Connected at peak",
+                        "20 million"
+                      ],
+                      [
+                        "÷ 200k per server",
+                        "≈ 100 gateways"
+                      ]
+                    ]
+                  },
+                  {
+                    "p": "Never lost, in order, shown once. Under 200 ms when both are online, but never at the cost of those three."
+                  }
+                ],
+                "see": [
+                  "design-chat/1",
+                  "design-chat/2"
+                ]
+              },
+              {
+                "title": "The finished design",
+                "span": 2,
+                "blocks": [
+                  {
+                    "table": {
+                      "head": [
+                        "Question",
+                        "Decision",
+                        "Because"
+                      ],
+                      "rows": [
+                        [
+                          "Transport",
+                          "WebSockets, held by dumb gateways",
+                          "The server must push; 20M sockets"
+                        ],
+                        [
+                          "Routing",
+                          "A registry of user → gateway, kept fresh by heartbeats",
+                          "A connection lives on one machine"
+                        ],
+                        [
+                          "Durability",
+                          "Store first, then deliver",
+                          "Never lose a message"
+                        ],
+                        [
+                          "Order and duplicates",
+                          "A sequence number from the server; a message id from the device",
+                          "Clocks and retries lie"
+                        ],
+                        [
+                          "Offline",
+                          "A push notification, then sync by cursor",
+                          "One path for every gap"
+                        ]
+                      ]
+                    }
+                  }
+                ],
+                "see": [
+                  "design-chat/12"
+                ]
+              },
+              {
+                "title": "One message, step by step",
+                "blocks": [
+                  {
+                    "steps": [
+                      "The app gives the message a unique id and sends it down its WebSocket.",
+                      "The chat service <b>stores</b> it and stamps the conversation’s next sequence number.",
+                      "Only then: “sent ✓”.",
+                      "It looks the recipient up in the registry and hands the message to their gateway.",
+                      "Not connected? A push notification, and the app syncs “everything after #41” when it returns."
+                    ]
+                  }
+                ],
+                "see": [
+                  "design-chat/5",
+                  "design-chat/6",
+                  "design-chat/7",
+                  "design-chat/8"
+                ]
+              },
+              {
+                "title": "Groups and presence",
+                "blocks": [
+                  {
+                    "list": [
+                      "<b>Groups:</b> store once, deliver a copy to every member who is online. Fine up to a few hundred; a channel of 100,000 fetches when it is opened.",
+                      "<b>Presence</b> is ephemeral: derive “online” from heartbeats, update only the people who are looking, never store “typing…”.",
+                      "One product, two consistency levels: messages are durable and ordered, presence is best-effort."
+                    ]
+                  }
+                ],
+                "see": [
+                  "design-chat/9",
+                  "design-chat/10"
+                ]
+              },
+              {
+                "title": "When a gateway dies",
+                "blocks": [
+                  {
+                    "list": [
+                      "200,000 sockets drop at once. No message is lost: everything was stored first.",
+                      "The danger is the <b>reconnect storm</b>. Apps reconnect with exponential backoff and jitter.",
+                      "Each one registers its new gateway and syncs from its cursor.",
+                      "Keep gateways dumb, so the logic can ship without dropping 20 million connections. Drain them gently before a deploy."
+                    ]
+                  }
+                ],
+                "see": [
+                  "design-chat/4",
+                  "design-chat/11"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "numbers",
+            "title": "Numbers to remember",
+            "items": [
+              {
+                "n": "3.5 trillion",
+                "text": "codes in seven base-62 characters: 62⁷"
+              },
+              {
+                "n": "100 : 1",
+                "text": "reads per write in a link shortener"
+              },
+              {
+                "n": "≈ 90%",
+                "text": "of redirects stop at the cache"
+              },
+              {
+                "n": "40 : 1",
+                "text": "feed reads per post written"
+              },
+              {
+                "n": "4.6M · 120k",
+                "text": "pull lookups · push writes, per second"
+              },
+              {
+                "n": "100,000",
+                "text": "followers: beyond this, pull instead"
+              },
+              {
+                "n": "≈ 200k",
+                "text": "idle connections on one gateway"
+              },
+              {
+                "n": "✓ · ✓✓",
+                "text": "stored by the server · reached the device"
+              }
+            ]
+          },
+          {
+            "kind": "lookup",
+            "title": "When the brief says",
+            "table": {
+              "head": [
+                "The brief says",
+                "It means",
+                "Reach for"
+              ],
+              "rows": [
+                [
+                  "“Redirects must be fast and almost never fail”",
+                  "The read path is the product",
+                  "A cache in front; by-products off the critical path",
+                  {
+                    "see": [
+                      "design-url-shortener/7",
+                      "design-url-shortener/10"
+                    ]
+                  }
+                ],
+                [
+                  "Reads far outnumber writes",
+                  "Do the work when writing",
+                  "Fan-out on write; precomputed lists",
+                  {
+                    "see": [
+                      "design-news-feed/4"
+                    ]
+                  }
+                ],
+                [
+                  "“A few seconds late is fine”",
+                  "Eventual consistency is allowed",
+                  "Queues and derived data",
+                  {
+                    "see": [
+                      "design-news-feed/1"
+                    ]
+                  }
+                ],
+                [
+                  "A few accounts are thousands of times bigger than the rest",
+                  "Averages hide a hot key",
+                  "A hybrid: handle the heavy ones separately",
+                  {
+                    "see": [
+                      "design-news-feed/8"
+                    ]
+                  }
+                ],
+                [
+                  "Every query is “get this one key”",
+                  "No joins, no multi-row transactions",
+                  "A key–value store, hash-partitioned",
+                  {
+                    "see": [
+                      "design-url-shortener/9"
+                    ]
+                  }
+                ],
+                [
+                  "“Never lose a message”",
+                  "Durability comes before delivery",
+                  "Store first, then deliver",
+                  {
+                    "see": [
+                      "design-chat/6"
+                    ]
+                  }
+                ],
+                [
+                  "“In order, and exactly once”",
+                  "Clocks and retries can’t be trusted",
+                  "Server sequence numbers; ids reused on retry",
+                  {
+                    "see": [
+                      "design-chat/6",
+                      "design-chat/8"
+                    ]
+                  }
+                ],
+                [
+                  "The server has to tell the client",
+                  "Connections stay open, and servers hold state",
+                  "WebSocket gateways and a registry",
+                  {
+                    "see": [
+                      "design-chat/3",
+                      "design-chat/5"
+                    ]
+                  }
+                ],
+                [
+                  "Anyone can sign up and create things",
+                  "Abuse will arrive before load does",
+                  "Rate limits, content checks, expiry",
+                  {
+                    "see": [
+                      "design-url-shortener/11"
+                    ]
+                  }
+                ],
+                [
+                  "Ids appear in URLs",
+                  "They will be walked",
+                  "Scrambled or random ids, and real access control for anything private",
+                  {
+                    "see": [
+                      "design-url-shortener/6"
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+## Mục tiêu học tập
+
+- Xác định bên quan sát được địa chỉ trên từng tuyến.
+- Phân biệt bảo vệ nội dung và bảo vệ danh tính.
+
+## Kiến thức cần có
+
+Biết địa chỉ IP dùng để chuyển gói tin và HTTPS bảo vệ dữ liệu web.
+
+## Lý thuyết
+
+Khi Alice đọc báo, địa chỉ đích giúp mạng chuyển dữ liệu. Nhiều trang có thể dùng chung một địa chỉ. VPN đổi nơi lưu lượng đi ra, còn Tor chia việc chuyển tiếp cho nhiều trạm.
+
+## Từng bước thực hành
+
+1. **Truy cập trực tiếp** — Phân biệt địa chỉ máy chủ với nội dung bài báo.
+2. **Đường hầm VPN** — Dự đoán địa chỉ mà trang tin nhìn thấy.
+3. **Đổi bên quan sát** — Chọn nút có thể thấy cả nguồn và đích.
+4. **Cam kết về nhật ký** — Nêu một câu hỏi về thời hạn lưu nhật ký.
+5. **Cổng vào tổ chức** — Xác định nơi cần kiểm tra tài khoản trước khi cấp quyền.
+6. **Ngoài đường hầm** — Tìm nút biến mất so với bước 2.
+7. **Ba trạm Tor** — Đếm số trạm trước trang web.
+8. **Các lớp mã hóa** — Đọc tên hai nút kề trạm giữa.
+9. **Chặng cuối** — Xác định lớp bảo vệ còn lại sau trạm ra.
+10. **Quan sát hai đầu** — Giải thích vì sao chỉ quan sát trạm giữa chưa đủ.
+11. **Tự nhận diện** — Tách danh tính tài khoản khỏi địa chỉ mạng.
+12. **Dịch vụ onion** — Kiểm tra xem trạm ra công cộng còn xuất hiện không.
+13. **Chọn theo rủi ro** — Đối chiếu tuyến này với bước 3 và chỉ ra bên cần tin cậy.
+
+## Thí nghiệm
+
+Ghi địa chỉ nguồn mà trang thấy ở bước 1, 2 và 7. Tới bước 11, giữ nguyên tuyến Tor nhưng đăng nhập. Trang nhận ra điều gì mới?
+
+## Ngộ nhận thường gặp
+
+Đổi địa chỉ IP không xóa cookie. Một trang có thể nhận ra phiên cũ ngay cả khi tuyến đã đổi.
+
+## Thuật ngữ
+
+Đường hầm bao gói lưu lượng giữa hai điểm. Trạm ra chuyển dữ liệu từ Tor sang web công cộng. Điểm hẹn kết nối hai phía trong Tor.
+
+## Giới hạn mô hình
+
+Chỉ hiện tuyến logic đang xét. Mạng vật lý vẫn tồn tại. Tuyến onion được rút gọn. Chỉ số liên hệ mô tả khả năng quan sát, không đo xác suất nhận diện.

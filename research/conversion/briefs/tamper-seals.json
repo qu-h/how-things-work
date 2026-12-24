@@ -1,0 +1,296 @@
+{
+  "lessonId": "tamper-seals",
+  "courseId": "security",
+  "moduleId": "secret-codes",
+  "order": 5,
+  "kind": "lesson",
+  "action": "new",
+  "family": "scene",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "well-kept-secrets.vercel.app",
+      "sourceId": "tamper-seals",
+      "url": "https://well-kept-secrets.vercel.app/#/tamper-seals/1"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "tamper-seals",
+        "title": "Tamper Seals",
+        "summary": "MACs and authenticated encryption: noticing when a message was changed.",
+        "minutes": 12,
+        "level": "intermediate",
+        "metrics": [
+          "malloryChanges",
+          "eveReads",
+          "authentic"
+        ],
+        "legend": [
+          "sealed",
+          "tampered"
+        ],
+        "goals": [
+          {
+            "text": "Why a plain hash isn’t a seal",
+            "step": 1
+          },
+          {
+            "text": "MACs and HMAC",
+            "step": 2
+          },
+          {
+            "text": "How seals leak: timing and replays",
+            "step": 5
+          },
+          {
+            "text": "Why the order of sealing matters (AEAD)",
+            "step": 7
+          },
+          {
+            "text": "What a shared-key seal can’t prove",
+            "step": 9
+          }
+        ],
+        "steps": [
+          {
+            "short": "Not sealed",
+            "chapter": "setup",
+            "title": "Encrypted isn’t sealed",
+            "body": [
+              "Alice sends her bank an encrypted payment. Mallory, in the middle, can’t read it. But as the last lesson showed, she can still flip bits in it, and in counter mode a flipped bit lands exactly where she aims.",
+              "The bank decrypts “PAY BOB $90” and has no way to tell it was changed. Hiding a message and protecting it from changes are two different jobs."
+            ],
+            "metrics": {
+              "malloryChanges": "yes",
+              "eveReads": "no",
+              "authentic": "no"
+            },
+            "scene": {
+              "entities": {},
+              "links": {}
+            }
+          },
+          {
+            "short": "A hash?",
+            "chapter": "problem",
+            "title": "A hash alone doesn’t seal",
+            "body": [
+              "Idea: Alice attaches the SHA-256 hash of her message, and the bank checks it. Any change to the message changes its hash.",
+              "But anyone can compute SHA-256, including Mallory. She changes the message, computes a fresh hash for it, and attaches that. The bank’s check passes."
+            ],
+            "changes": [
+              "+ a hash attached"
+            ],
+            "metrics": {},
+            "scene": {
+              "entities": {},
+              "links": {}
+            }
+          },
+          {
+            "short": "MAC",
+            "chapter": "technique",
+            "title": "Mix in a secret: a MAC",
+            "body": [
+              "The fix is a secret. Alice and the bank share a key, and the tag is computed from the key and the message together. This is a <b>message authentication code</b>, or MAC.",
+              "Mallory can still change the message, but without the key she can’t make a tag that fits. The bank recomputes the tag, sees it doesn’t match, and throws the message away."
+            ],
+            "changes": [
+              "+ a key shared by Alice and the bank",
+              "~ the tag needs the key"
+            ],
+            "metrics": {
+              "malloryChanges": "detected",
+              "authentic": "yes"
+            },
+            "scene": {
+              "entities": {},
+              "links": {}
+            }
+          },
+          {
+            "short": "A hole",
+            "chapter": "problem",
+            "title": "The obvious MAC has a hole",
+            "body": [
+              "The simplest MAC is to hash the key and the message together. With MD5, SHA-1 or SHA-256 that is a mistake. These hashes read a message in chunks and carry a running state from chunk to chunk, and the final hash <i>is</i> that state.",
+              "So Mallory can pick up where the hash left off: add more text to the end and keep hashing, and get a valid tag for the longer message without ever knowing the key. In 2009 Thai Duong and Juliano Rizzo showed Flickr’s API signatures could be forged this way."
+            ],
+            "changes": [
+              "~ tag = hash(key + message)"
+            ],
+            "metrics": {
+              "malloryChanges": "yes",
+              "authentic": "no"
+            },
+            "scene": {
+              "entities": {},
+              "links": {}
+            }
+          },
+          {
+            "short": "HMAC",
+            "chapter": "solution",
+            "title": "HMAC: hash twice",
+            "body": [
+              "<b>HMAC</b>, published in 1996, hashes twice: once with the key and the message, then again with the key and that result. The inner hash’s end state is buried inside the outer one, so there is nothing for Mallory to carry on from.",
+              "HMAC is everywhere: in TLS, in the signed links and tokens websites hand out, and in the requests that apps send to their servers."
+            ],
+            "changes": [
+              "~ tag = HMAC(key, message)"
+            ],
+            "metrics": {
+              "malloryChanges": "detected",
+              "authentic": "yes"
+            },
+            "scene": {
+              "entities": {},
+              "links": {}
+            }
+          },
+          {
+            "short": "Timing",
+            "chapter": "problem",
+            "title": "Checking a seal can leak",
+            "body": [
+              "A careless check compares the tag one byte at a time and stops at the first wrong byte. A tag that is wrong from the first byte is rejected a tiny bit faster than one that is right for a while.",
+              "By sending guesses and timing the replies, Mallory can find the right tag one byte at a time: a few thousand tries instead of 2¹²⁸. The fix is boring and essential: always compare every byte, so the time never depends on the answer."
+            ],
+            "metrics": {
+              "malloryChanges": "yes"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "mb"
+                  ],
+                  "kind": "tampered",
+                  "caption": "guess",
+                  "rate": 1.2,
+                  "bounce": true
+                }
+              ]
+            }
+          },
+          {
+            "short": "Replay",
+            "chapter": "technique",
+            "title": "Seal the number too",
+            "body": [
+              "A sealed “PAY BOB $10” is still perfectly sealed the second time Mallory sends it, and the tenth. A MAC proves the message wasn’t changed, not that it’s new.",
+              "So a counter goes inside the seal: message 41, then 42. The bank remembers the last number, and anything old or repeated is thrown away."
+            ],
+            "changes": [
+              "+ a counter under the seal"
+            ],
+            "metrics": {
+              "malloryChanges": "detected"
+            },
+            "scene": {
+              "entities": {},
+              "links": {}
+            }
+          },
+          {
+            "short": "Wrong order",
+            "chapter": "problem",
+            "title": "Sealing in the wrong order",
+            "body": [
+              "Older versions of TLS sealed the message first and then encrypted message and seal together. So the receiver had to decrypt before it could check the seal, and the way decryption failed (an error, or a slightly slower reply) gave away hints about the message.",
+              "Attackers turned those hints into ways to read secrets such as login cookies: Lucky Thirteen in 2013, and POODLE, which finished off SSL 3.0, in 2014."
+            ],
+            "changes": [
+              "~ seal first, then encrypt"
+            ],
+            "metrics": {
+              "eveReads": "partly",
+              "malloryChanges": "detected"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "mb"
+                  ],
+                  "kind": "tampered",
+                  "caption": "probe",
+                  "rate": 1,
+                  "bounce": true
+                }
+              ]
+            }
+          },
+          {
+            "short": "AEAD",
+            "chapter": "solution",
+            "title": "Encrypt and seal as one (AEAD)",
+            "body": [
+              "Modern designs do both jobs in one: <b>authenticated encryption</b> (AEAD), such as AES-GCM and ChaCha20-Poly1305. The seal covers the ciphertext, so the receiver checks it first and throws away a changed message without decrypting a single byte.",
+              "TLS 1.3 allows nothing else. Getting the order right is no longer something each programmer has to remember."
+            ],
+            "changes": [
+              "~ encrypt and seal together"
+            ],
+            "metrics": {
+              "eveReads": "no",
+              "malloryChanges": "detected",
+              "authentic": "yes"
+            },
+            "scene": {
+              "entities": {},
+              "links": {}
+            }
+          },
+          {
+            "short": "Who?",
+            "chapter": "insight",
+            "title": "A seal proves a key, not a person",
+            "body": [
+              "Alice and the bank hold the same key. So a valid tag proves the message came from <i>someone with the key</i>, which might be the bank itself.",
+              "That’s enough between the two of them. But if Alice later denies a payment, the bank can’t prove to a judge that she sent it. Proof that only one person could have made requires a key only they hold: a digital signature."
+            ],
+            "callout": {
+              "kind": "next",
+              "text": "Signatures, and keys that don’t have to be shared, are module 03, <b>Public Keys</b>."
+            },
+            "metrics": {
+              "authentic": "shared key only"
+            },
+            "scene": {
+              "entities": {},
+              "links": {}
+            }
+          },
+          {
+            "short": "Recap",
+            "chapter": "recap",
+            "title": "Recap",
+            "body": [
+              "Encryption hides; a seal notices changes. A plain hash isn’t a seal because anyone can make one. A MAC mixes in a shared key, HMAC does it safely, a counter stops replays, and AEAD encrypts and seals in the right order at once.",
+              "The scorecard: AEAD holds against brute force, quantum computers and AI. What bends it is code: comparisons that leak time, and seals applied in the wrong order."
+            ],
+            "metrics": {
+              "malloryChanges": "detected",
+              "eveReads": "no",
+              "authentic": "yes"
+            },
+            "scene": {
+              "entities": {},
+              "links": {}
+            }
+          }
+        ]
+      },
+      "omittedExpressions": 49
+    }
+  ]
+}

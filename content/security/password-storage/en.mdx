@@ -1,0 +1,42 @@
+## Learning objectives
+
+Explain why accounts need distinct salts. Distinguish password hashing from enrollment screening.
+
+## Prerequisites
+
+Know that a database stores one record per account.
+
+## Theory
+
+A service only needs to decide whether the submitted password matches. A modern record typically contains the algorithm, parameters, salt and hash. For a forgotten password, the service verifies account ownership and allows a reset.
+
+## Step by step
+
+1. **Returning to sign in** — The service must verify the submitted password. Does it need to recover the original password from storage?
+2. **Plain storage** — If the account table holds plaintext passwords, anyone reading a copy sees the secrets immediately. Replace the password wherever it was reused.
+3. **Store a verifier** — The service can hash a password and store the result. At login it recomputes and compares without recovering the password.
+4. **A visible pattern** — With the same hash function and no salt, two users choosing the same password produce identical hashes. A copy reveals the match.
+5. **A salt for each account** — A salt is a separate random value stored with the hash. With distinct salts the same password almost certainly produces different results.
+6. **What salt leaves open** — Salts prevent reuse of results across records but do not make a fast hash expensive. The copy still needs protection.
+7. **When a decryption key exists** — Encryption permits recovery with a key. If both store and key leak, all passwords encrypted under that key are at risk.
+8. **Budget for verification** — A dedicated password hash requires computational work for each verification. The service stores the parameters to reproduce the check.
+9. **Include memory use** — Argon2id is an example of a password hash requiring memory and time. The service must budget resources for concurrent logins.
+10. **An overly common secret** — Hashing cannot change how people choose passwords. A highly popular choice remains predictable even when each check costs more.
+11. **Screen at enrollment** — At creation or reset, the service checks for common or compromised passwords and requests a replacement on a match.
+12. **Return to login** — The service reads the saved salt and parameters for verification. The user keeps unique passwords in a password manager and enables multifactor authentication.
+
+## Experiment
+
+Assume two people happen to pick the same password. Compare steps 4 and 5 to predict which hashes match. At step 6 explain why step 8 is still useful with salts in place.
+
+## Common misconceptions
+
+A salt need not be secret. It supplies a distinct input for each record. Password hashing also cannot stop users from revealing passwords to a fake site.
+
+## Glossary
+
+Plaintext is directly readable data. A verifier is stored data used to check a password. Multifactor authentication requires an independent additional factor.
+
+## Model limitations
+
+Steps compare alternative storage designs. The diagram accepts no real passwords, computes no hashes and measures no performance.

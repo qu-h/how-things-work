@@ -1,0 +1,294 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "practice-check-scaling",
+  "questions": [
+    {
+      "id": "upgrade",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Máy chủ duy nhất dùng hết CPU, yêu cầu bắt đầu xếp hàng. Cách nào tăng tài nguyên mà vẫn giữ nguyên mã và kiến trúc một máy?",
+        "en": "Your only server is CPU-bound. Which upgrade keeps both the code and single-server design intact?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Đặt cache trước cơ sở dữ liệu",
+            "en": "Add a cache in front of the database"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Chuyển sang máy mạnh hơn",
+            "en": "Move to a bigger machine"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Dùng ba máy sau bộ cân bằng tải",
+            "en": "Run three servers behind a load balancer"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Tách ứng dụng thành nhiều dịch vụ",
+            "en": "Split the app into services"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Nâng cấp máy giúp ứng dụng có thêm CPU mà không phải chia trạng thái. Máy đó vẫn là điểm lỗi duy nhất. Xem bài Mở rộng theo chiều dọc và chiều ngang, bước 3.",
+        "en": "Scaling up changes nothing about the design: the code doesn’t even know. It is the simplest first move, until the machines run out or one failure hurts too much. See Vertical vs Horizontal, step 3."
+      },
+      "objectiveIds": [
+        "capacity"
+      ]
+    },
+    {
+      "id": "balance",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Mỗi kết nối xử lý một yêu cầu. Đa số mất 5 ms, vài yêu cầu mất 5 giây. Quy tắc nào tự giảm tải cho máy còn bận?",
+        "en": "Each connection handles one request. Most take 5 ms and some take 5 seconds. Which rule steers work away from busy servers?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Chia lần lượt",
+            "en": "Round robin"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Băm địa chỉ IP",
+            "en": "IP hash"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Chọn máy có ít kết nối nhất",
+            "en": "Least connections"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Chia lần lượt theo trọng số",
+            "en": "Weighted round robin"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Việc chậm giữ kết nối mở lâu hơn. Đếm kết nối đang mở giúp nhận ra máy bận dù số lượt đã giao cho mỗi máy bằng nhau. Xem bài Cân bằng tải, bước 5.",
+        "en": "A server stuck on slow work holds more open requests, so least connections automatically sends it less. Round robin counts requests, not work. See Load Balancing, step 5."
+      },
+      "objectiveIds": [
+        "capacity"
+      ]
+    },
+    {
+      "id": "sessions",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Sau khi thêm máy thứ hai, khách thỉnh thoảng phải đăng nhập lại. Vì sao?",
+        "en": "You add a second server. Now users are asked to sign in again at random. Why?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Bộ cân bằng tải quá bận",
+            "en": "The load balancer is overloaded"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Mỗi máy lưu phiên trong bộ nhớ riêng",
+            "en": "Each server keeps its sessions in its own memory"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Cơ sở dữ liệu quá chậm",
+            "en": "The database is too slow"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Hai máy làm thời hạn cookie giảm một nửa",
+            "en": "Two servers halve the lifetime of a cookie"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Máy thứ hai không biết phiên do máy đầu tạo. Kho phiên dùng chung cho phép cả hai tra cùng mã phiên. Xem bài Dịch vụ không lưu trạng thái cục bộ, bước 2.",
+        "en": "The user signed in on one server; the next request landed on the other, which has never heard of them. Move the session to a shared store, or carry it in a signed token. See Stateless Services, step 2."
+      },
+      "objectiveIds": [
+        "state"
+      ]
+    },
+    {
+      "id": "misses",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Trúng cache mất 1 ms, đọc cơ sở dữ liệu mất 20 ms. Cùng lượng đọc, tỷ lệ trúng tăng từ 80% lên 95%. Số lượt đọc cơ sở dữ liệu thay đổi thế nào?",
+        "en": "With fixed read volume, a hit costs 1 ms and a database read costs 20 ms. If hits rise from 80% to 95%, what happens to database reads?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Giảm 15%",
+            "en": "It falls by 15%"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Giảm một nửa",
+            "en": "It halves"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Còn một phần tư",
+            "en": "It falls to a quarter"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Giữ nguyên",
+            "en": "It stays the same"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Trong 100 lượt đọc, số lượt trượt giảm từ 20 xuống 5. Tỷ số 5/20 bằng một phần tư, không phụ thuộc thời gian mỗi lượt. Xem bài Bộ nhớ đệm, bước 4.",
+        "en": "Misses are what reach the database, and they went from 20% of reads to 5%. Small gains in hit rate are large cuts in database load. See Caching, step 4."
+      },
+      "objectiveIds": [
+        "cache"
+      ]
+    },
+    {
+      "id": "refill",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Khóa phổ biến nhất hết hạn khiến hàng nghìn truy vấn giống nhau cùng đổ về cơ sở dữ liệu. Cách nào gộp được việc này?",
+        "en": "The most popular key in the cache expires. A moment later the database stalls under thousands of identical queries. What fixes it?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Dùng bộ lọc Bloom cho khóa hợp lệ",
+            "en": "A Bloom filter of valid keys"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Rút ngắn thời hạn mọi khóa",
+            "en": "A shorter TTL on every key"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Tăng bộ nhớ cache",
+            "en": "More memory for the cache"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Cho một yêu cầu nạp lại khóa, các yêu cầu khác chờ",
+            "en": "Letting one request refill the key while the rest wait"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": {
+        "vi": "Các yêu cầu cùng trượt một khóa. Nếu cùng chờ kết quả của lần đọc đầu tiên, chúng chỉ tạo một truy vấn. Xem bài Bộ nhớ đệm, bước 9.",
+        "en": "This is a stampede. Every request missed at once and went for the same answer. One request should fetch it; the others wait a few milliseconds for that result. See Caching, step 9."
+      },
+      "objectiveIds": [
+        "cache"
+      ]
+    },
+    {
+      "id": "version",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Bạn thay logo.png nhưng khách vẫn thấy ảnh cũ. Khi trang mới được tải, cách nào cho phép lưu ảnh lâu mà vẫn lấy đúng phiên bản?",
+        "en": "After replacing logo.png, how can updated pages reliably fetch the new image while keeping long cache lifetimes?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Đưa mã băm nội dung vào tên tệp",
+            "en": "A content hash in the file name"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Đặt thời hạn một phút cho mọi tệp",
+            "en": "A one-minute TTL on everything"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Xóa cache CDN sau mỗi lần triển khai",
+            "en": "Purging the CDN after each deploy"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Tắt cache ảnh",
+            "en": "Not caching images at all"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Trang mới tham chiếu tên tệp mới khi nội dung đổi. Xóa bản sao trên mạng phân phối nội dung (CDN) không xóa bản trong trình duyệt. Xem bài Phân phối nội dung, bước 6.",
+        "en": "A new version gets a new name, so no cache anywhere can confuse it with the old one, and files can be cached for a year. Purging works on the CDN, but can’t reach the copies in people’s browsers. See Content Delivery, step 6."
+      },
+      "objectiveIds": [
+        "cache"
+      ]
+    }
+  ]
+}

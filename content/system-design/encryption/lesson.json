@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "encryption",
+  "slug": "encryption",
+  "courseId": "system-design",
+  "moduleId": "security",
+  "order": 3,
+  "title": {
+    "vi": "Mã hóa và quản lý bí mật",
+    "en": "Encryption & Secrets"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 13,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "encryption",
+  "parameters": [],
+  "steps": [
+    "http",
+    "tls",
+    "expiry",
+    "internal",
+    "backup",
+    "storage",
+    "rotate",
+    "source",
+    "vault",
+    "token",
+    "private",
+    "review"
+  ],
+  "learningObjectives": [
+    {
+      "id": "mechanism",
+      "text": {
+        "vi": "Phân biệt mã hóa đường truyền, lưu trữ và đầu cuối.",
+        "en": "Distinguish transport, storage and end-to-end encryption."
+      }
+    },
+    {
+      "id": "risk",
+      "text": {
+        "vi": "Chọn cách bảo vệ khóa và xử lý bí mật đã lộ.",
+        "en": "Choose how to protect keys and respond to exposed credentials."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — Encryption & Secrets",
+      "url": "https://designed-to-scale.vercel.app/#/encryption/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "OWASP — Cryptographic Storage Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

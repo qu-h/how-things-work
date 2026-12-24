@@ -1,0 +1,49 @@
+## Mục tiêu học tập
+
+Phân biệt nguồn gửi lệnh với ý định của người duyệt. Chọn cách phát hiện, hạn chế và điều tra giao dịch bất thường.
+
+## Kiến thức cần có
+
+Biết ngân hàng ghi nhận giao dịch vào sổ và ATM là máy rút tiền tự động.
+
+## Lý thuyết
+
+Khi hai ngân hàng trao đổi chỉ thị, bên nhận cần biết thông điệp đến từ đâu. Bên gửi còn phải chứng minh lệnh khớp với yêu cầu đã được duyệt. Một hệ thống nhận diện đúng máy gửi vẫn có thể xử lý sai ý định của khách.
+
+Để đối soát, hãy hình dung hai danh sách. Một bên ghi các khoản đã duyệt, bên kia ghi các lệnh thực sự gửi đi. Dòng chỉ có ở danh sách thứ hai cần được kiểm tra ngay. Giữ được tiền hay không còn phụ thuộc vào thời điểm phát hiện và phản hồi của bên nhận.
+
+## Từng bước thực hành
+
+1. **Tiền đi theo lệnh nào?** — Lần theo chỉ thị từ nhân viên đến bên nhận.
+2. **Đúng nơi gửi, sai ý định** — Tìm đoạn đường giống bước đầu dù lệnh sai.
+3. **Thư đến máy trạm** — Chọn ranh giới cần tách khỏi mạng văn phòng.
+4. **Hai đường thất thoát** — Đếm các đích nhận lệnh và đọc phạm vi thiệt hại.
+5. **Điều tra xuyên biên giới** — Tìm bản ghi có thể chia sẻ khi điều tra.
+6. **Mười một lệnh lạ** — Ghi riêng giá trị lệnh và số tiền đã mất.
+7. **Dừng để đối soát** — So sánh số thu hồi với giá trị 11 lệnh.
+8. **Chưa đầy mười hai giờ** — Kiểm tra đơn vị tiền trước khi so với Malta.
+9. **Bản ghi còn lại** — Lần theo bản sao từ ngân hàng tới người đối soát.
+10. **Chặn trước khi gửi** — Tìm điểm có thể giữ lệnh trước khi rời ngân hàng.
+11. **Phạm vi của mã PIN** — Phân biệt kiểm tra người rút với duyệt hạn mức.
+12. **Ba câu hỏi khi duyệt** — Ghép ba câu hỏi với ba biện pháp kiểm soát.
+
+## Thí nghiệm
+
+Dừng ở bước 6. Nếu toàn bộ giá trị lệnh là tổn thất cuối cùng, bạn sẽ ghi con số nào? Sang bước 7, quan sát mũi tên quay về. Khoảng 10 triệu trong 13 triệu euro đã được thu hồi theo báo cáo. Phần chênh khoảng 3 triệu chỉ phản ánh thời điểm báo cáo. Qua bước 8, bắt đầu bảng mới cho USD.
+
+## Ngộ nhận thường gặp
+
+**Có nguồn gửi hợp lệ là đủ?** Lệnh còn cần phê duyệt đúng thẩm quyền.
+
+**Sao lưu là lấy lại được tiền?** Nhật ký giúp điều tra. Thu hồi cần bên giữ tiền phối hợp kịp thời.
+
+## Thuật ngữ
+
+- **SWIFT** là mạng trao đổi thông điệp tài chính.
+- **Đối soát** là so sánh các bản ghi để tìm chênh lệch.
+- **Kho chỉ ghi thêm** nhận bản ghi mới và ngăn sửa bản đã lưu.
+- **HSM** là mô-đun bảo mật phần cứng xử lý dữ liệu nhạy cảm như mã PIN.
+
+## Giới hạn mô hình
+
+Ba vụ việc độc lập có khoảng thời gian và tiền tệ khác nhau. Số liệu làm tròn theo nguồn. Dấu gạch ngang biểu thị không áp dụng. Các đường phòng vệ minh họa thiết kế đề xuất, không tái dựng hạ tầng từng ngân hàng.

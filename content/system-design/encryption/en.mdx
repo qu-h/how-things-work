@@ -1,0 +1,42 @@
+## Learning objectives
+
+Distinguish transport, storage and end-to-end encryption. Choose how to protect keys and respond to exposed credentials.
+
+## Prerequisites
+
+Know that applications send network requests and can save results to files.
+
+## Theory
+
+To determine who can read data, locate the decryption keys. TLS protects a connection. A gateway opening a new connection can read content between hops. End-to-end encryption moves content decryption to the receiving device. Persistent files need their own protection and key management.
+
+## Step by step
+
+1. **HTTP connection.** Identify what a network observer can read.
+2. **Protect the public hop.** Find where the protected channel ends.
+3. **Expired certificate.** Distinguish configured TLS from a successful connection.
+4. **Secure the internal hop.** Count separate channels and locate the decryption boundary.
+5. **Exposed backup.** Predict what TLS can do once the file leaves the network.
+6. **Separate key custody.** Identify the extra permission needed to restore a file.
+7. **Key rotation.** Separate the updated material from the unchanged file.
+8. **Secrets in source.** Explain why deleting the line is insufficient.
+9. **Secrets manager.** Compare the credential source with step 8.
+10. **Tokenization.** Name the data the shop no longer needs to retain.
+11. **End-to-end encryption.** Compare gateway visibility with step 4.
+12. **Review each layer.** Match controls to network, file and source risks.
+
+## Experiment
+
+Pause at step 5 and assume only a backup file leaks. Advance to step 6 keeping key permissions fixed. Both hops still use TLS but the new file requires decryption access. How does the conclusion change if that access also leaks?
+
+## Common misconceptions
+
+Scheduled rewrapping does not resolve every incident. If the data key itself leaks, assess the affected data and re-encrypt it with a new key.
+
+## Glossary
+
+Plaintext is the original content. Ciphertext is the encrypted result. A token is a provider-managed reference.
+
+## Model limitations
+
+Arrows show the main flow. Transit protection describes configuration even during certificate expiry. The messaging scene switches applications and omits metadata and compromised devices.

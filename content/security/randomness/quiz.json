@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "randomness",
+  "questions": [
+    {
+      "id": "bits",
+      "type": "single-choice",
+      "objectiveIds": [
+        "bits"
+      ],
+      "prompt": {
+        "vi": "Ba bit độc lập và công bằng cho bao nhiêu chuỗi?",
+        "en": "How many strings do three independent fair bits allow?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "8",
+            "en": "8"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "3",
+            "en": "3"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "6",
+            "en": "6"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Ba bit độc lập và đồng xác suất cho tám chuỗi có xác suất bằng nhau. Đây chỉ là ví dụ đếm, quá ngắn để dùng làm khóa.",
+        "en": "Three independent fair bits give eight equally likely strings. This counting example is far too short for a key."
+      }
+    },
+    {
+      "id": "state",
+      "type": "single-choice",
+      "objectiveIds": [
+        "state"
+      ],
+      "prompt": {
+        "vi": "Hai bản sao cùng trạng thái, cùng đầu vào và yêu cầu sẽ cho gì?",
+        "en": "What do identical copies with the same state, inputs and request produce?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Luôn bằng 0",
+            "en": "Always zero"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Cùng kết quả",
+            "en": "Equal outputs"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Luôn khác nhau",
+            "en": "Always different"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Hai bản sao của cùng bộ sinh tất định có trạng thái và đầu vào giống nhau sẽ trả cùng kết quả cho cùng yêu cầu.",
+        "en": "Two copies of a deterministic generator with identical state and inputs return the same result for the same request."
+      }
+    },
+    {
+      "id": "boot",
+      "type": "single-choice",
+      "objectiveIds": [
+        "boot"
+      ],
+      "prompt": {
+        "vi": "Bộ sinh chưa sẵn sàng thì làm gì?",
+        "en": "What if the generator is unready?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Dùng giờ hiện tại",
+            "en": "Use current time"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Dùng tên thiết bị",
+            "en": "Use device name"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Chờ khởi tạo an toàn",
+            "en": "Wait for secure initialization"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Các khảo sát thiết bị năm 2012 cho thấy rủi ro khi sinh khóa trước khi hệ thống có đủ dữ liệu khó đoán. Chờ bộ sinh báo sẵn sàng.",
+        "en": "Device studies in 2012 highlighted the risk of generating keys before enough unpredictable input is available. Wait for generator readiness."
+      }
+    }
+  ]
+}

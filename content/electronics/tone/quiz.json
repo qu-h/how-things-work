@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "tone",
+  "questions": [
+    {
+      "id": "tune",
+      "type": "single-choice",
+      "objectiveIds": [
+        "timing"
+      ],
+      "prompt": {
+        "vi": "Ở mức 50%, R2 bằng bao nhiêu?",
+        "en": "What is R2 at 50%?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "5 kΩ",
+            "en": "5 kΩ"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "6 kΩ",
+            "en": "6 kΩ"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "11 kΩ",
+            "en": "11 kΩ"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Nửa biến trở là 5 kΩ, nối tiếp điện trở cố định 1 kΩ.",
+        "en": "Half the pot contributes 5 kΩ in series with a fixed 1 kΩ."
+      }
+    },
+    {
+      "id": "listen",
+      "type": "single-choice",
+      "objectiveIds": [
+        "pitch"
+      ],
+      "prompt": {
+        "vi": "Khi chu kỳ giảm một nửa, âm thay đổi thế nào?",
+        "en": "What happens when the period halves?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Cao hơn một quãng tám",
+            "en": "Up one octave"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Trầm hơn một quãng tám",
+            "en": "Down one octave"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Chỉ to hơn",
+            "en": "Only louder"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Tần số bằng nghịch đảo chu kỳ nên tăng gấp đôi, tương ứng một quãng tám.",
+        "en": "Frequency is the reciprocal of period, so it doubles, a rise of one octave."
+      }
+    },
+    {
+      "id": "compare",
+      "type": "single-choice",
+      "objectiveIds": [
+        "timing"
+      ],
+      "prompt": {
+        "vi": "Khi kéo núm lên 100%, đồ thị 4 ms ra sao?",
+        "en": "At 100%, what happens in the 4 ms window?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Không còn xung",
+            "en": "No pulses"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Chỉ có một xung",
+            "en": "Just one pulse"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Khoảng 19 chu kỳ",
+            "en": "About 19 cycles"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "R2 còn 1 kΩ nên tần số khoảng 4 809 Hz. Nhân với 0,004 giây được khoảng 19,2 chu kỳ.",
+        "en": "With R2 at 1 kΩ, about 4,809 Hz times 0.004 seconds gives 19.2 cycles."
+      }
+    }
+  ]
+}

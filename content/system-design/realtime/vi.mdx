@@ -1,0 +1,48 @@
+## Mục tiêu học tập
+
+Chọn cách truyền tin theo chiều trao đổi. Tính tải do hỏi định kỳ. Giải thích cách nhận bù tin sau khi mất mạng.
+
+## Kiến thức cần có
+
+Bạn cần biết máy khách gửi yêu cầu HTTP và máy chủ trả phản hồi. Một giây bằng 1 000 mili giây (ms).
+
+## Lý thuyết
+
+Bob đã bấm gửi. Tin đến máy chủ, còn màn hình Alice vẫn trống. Để biết có tin mới, ứng dụng của Alice phải mở đường nhận.
+
+**Hỏi định kỳ** (polling) dùng các yêu cầu ngắn. Với N máy hỏi mỗi T giây, tải trung bình là N chia T yêu cầu mỗi giây. **Hỏi chờ** (long polling) cho máy chủ giữ yêu cầu đến khi có tin hoặc hết hạn. Mỗi lần nhận phản hồi, máy khách lại hỏi.
+
+**Server-Sent Events** (SSE) giữ một phản hồi HTTP để truyền nhiều sự kiện xuống máy khách. **WebSocket** cho hai phía chủ động gửi trên cùng kết nối. Mỗi kết nối mở chiếm tài nguyên. Khi người dùng ở các máy chủ khác nhau, máy chủ có thể phát và đăng ký theo kênh để chuyển tiếp tin.
+
+## Từng bước thực hành
+
+1. Dõi theo tin của Bob. Xác định nơi tin dừng lại.
+2. Đặt một tin ngay sau lần hỏi của Alice trên trục thời gian. Ước tính thời gian đợi.
+3. Giữ chu kỳ hai giây và tăng lên một triệu máy trong cảnh. Tính số phản hồi rỗng mỗi giây.
+4. Quan sát yêu cầu chờ. Kể hai lý do khiến máy chủ trả lời.
+5. Phân biệt yêu cầu mở luồng SSE với chiều truyền sự kiện.
+6. Theo hai chiều WebSocket và tìm nơi Alice gửi câu trả lời.
+7. Đọc đường đi từ máy chủ 2 qua kênh đến máy chủ 1.
+8. Khi Alice mất mạng, xác định nơi giữ tin sau mã 1041.
+9. Tìm hai luồng khi Alice trở lại. Phân biệt nhận bù tin và báo còn hoạt động.
+10. Chọn phương án cho bảng điểm trực tiếp và cho trò chuyện hai chiều. Giải thích sự khác nhau.
+
+## Thí nghiệm
+
+So sánh bước 3 với bước 4. Với một triệu máy, 30 lượt mỗi phút tương ứng 500 000 lượt mỗi giây. Nếu mỗi máy chỉ hỏi hai lần mỗi phút như cảnh hỏi chờ, tải còn khoảng 33 333 lượt mỗi giây. Đổi lại, máy chủ phải giữ các yêu cầu đang chờ. Dự đoán điều gì xảy ra nếu mỗi giây đều có tin mới.
+
+## Ngộ nhận thường gặp
+
+**Kết nối mở có bảo đảm không mất tin?** Nếu điện thoại mất mạng, máy chủ cần lịch sử đã lưu để trả phần còn thiếu.
+
+**Chấm xanh chứng minh người dùng đang đọc?** Máy có thể vừa rời mạng sau lần báo cuối. Chấm xanh chỉ phản ánh hoạt động gần đây.
+
+## Thuật ngữ
+
+- **Tín hiệu định kỳ** là lời báo ngắn rằng ứng dụng vẫn kết nối.
+- **Trạng thái hiện diện** là ước tính ai đang trực tuyến.
+- **Vị trí đọc** là mốc dùng để lấy các tin kế tiếp.
+
+## Giới hạn mô hình
+
+Độ trễ và tỷ lệ phản hồi rỗng là ví dụ, không phải cam kết của giao thức. Hai giây chỉ tính thời gian chờ lượt hỏi, chưa tính mạng. Số 0 ở luồng liên tục nghĩa là không hỏi định kỳ hoặc không có lượt hỏi rỗng. Bảng bỏ qua lần mở kết nối, tin nhắn thông thường và lưu lượng kết nối lại. Mã tin được giả định tăng theo thứ tự trong cuộc trò chuyện.

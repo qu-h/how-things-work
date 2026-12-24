@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "unique-ids",
+  "slug": "unique-ids",
+  "courseId": "system-design",
+  "moduleId": "data-storage",
+  "order": 7,
+  "title": {
+    "vi": "Mã định danh duy nhất ở quy mô lớn",
+    "en": "Unique IDs at Scale"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 13,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "unique-ids",
+  "parameters": [],
+  "steps": [
+    "counter",
+    "collision",
+    "tickets",
+    "blocks",
+    "random",
+    "index",
+    "v-seven",
+    "snowflake",
+    "rollback",
+    "privacy",
+    "choice",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "mechanism",
+      "text": {
+        "vi": "Giải thích vì sao hai bộ đếm có thể trùng mã.",
+        "en": "Explain how two counters can collide."
+      }
+    },
+    {
+      "id": "tradeoffs",
+      "text": {
+        "vi": "So sánh độ dài và thứ tự của UUID với Snowflake.",
+        "en": "Compare UUID and Snowflake size and order."
+      }
+    },
+    {
+      "id": "application",
+      "text": {
+        "vi": "Chọn cách xử lý khi đồng hồ lùi.",
+        "en": "Choose a response to clock rollback."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — Unique IDs at Scale",
+      "url": "https://designed-to-scale.vercel.app/#/unique-ids/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "RFC 9562 — Universally Unique IDentifiers (UUIDs)",
+      "url": "https://www.rfc-editor.org/rfc/rfc9562.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

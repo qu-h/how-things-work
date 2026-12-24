@@ -1,0 +1,42 @@
+## Mục tiêu học tập
+
+Giải thích vì sao hai tài khoản cần salt riêng. Phân biệt vai trò của hàm băm mật khẩu và kiểm tra khi đăng ký.
+
+## Kiến thức cần có
+
+Biết rằng cơ sở dữ liệu lưu một bản ghi cho mỗi tài khoản.
+
+## Lý thuyết
+
+Một dịch vụ chỉ cần trả lời câu hỏi mật khẩu vừa nhập có khớp không. Bản ghi hiện đại thường chứa tên thuật toán, tham số, salt và kết quả băm. Khi người dùng quên mật khẩu, dịch vụ xác minh quyền sở hữu tài khoản rồi cho đặt mật khẩu mới.
+
+## Từng bước thực hành
+
+1. **Lần đăng nhập sau** — Dịch vụ cần xác minh mật khẩu người dùng vừa nhập. Liệu có cần lấy lại mật khẩu ban đầu từ kho tài khoản không?
+2. **Lưu nguyên văn** — Nếu bảng tài khoản chứa mật khẩu nguyên văn, ai đọc được bản sao cũng thấy ngay bí mật. Đổi mật khẩu ở mọi nơi đã dùng lại nó.
+3. **Lưu giá trị xác minh** — Dịch vụ có thể băm mật khẩu rồi lưu kết quả. Khi đăng nhập, dịch vụ tính lại và so sánh mà không cần khôi phục mật khẩu.
+4. **Dấu hiệu trùng lặp** — Nếu dùng cùng hàm băm và không có salt, hai người chọn cùng mật khẩu sẽ có bản ghi giống nhau. Bản sao để lộ sự trùng lặp.
+5. **Mỗi tài khoản một salt** — Salt là giá trị ngẫu nhiên riêng được lưu cùng kết quả băm. Với hai salt khác nhau, cùng mật khẩu gần như chắc chắn cho hai kết quả khác nhau.
+6. **Điều salt chưa giải quyết** — Salt ngăn dùng chung kết quả giữa các bản ghi nhưng không làm một phép băm nhanh trở nên tốn kém. Bản sao vẫn cần được bảo vệ.
+7. **Khi có khóa giải mã** — Mã hóa cho phép lấy lại bản rõ bằng khóa. Nếu cả kho và khóa cùng lộ, mọi mật khẩu được mã hóa bằng khóa đó đều gặp nguy hiểm.
+8. **Tính đến chi phí xác minh** — Hàm băm mật khẩu chuyên dụng buộc mỗi lần xác minh phải tiêu tốn công tính toán. Dịch vụ lưu cả tham số để kiểm tra lại đúng cách.
+9. **Thêm yêu cầu bộ nhớ** — Argon2id là ví dụ về hàm băm mật khẩu cần cả bộ nhớ và thời gian. Dịch vụ phải dự trù tài nguyên cho nhiều người đăng nhập cùng lúc.
+10. **Bí mật quá phổ biến** — Hàm băm không thay đổi cách người dùng chọn mật khẩu. Một lựa chọn rất phổ biến vẫn dễ đoán dù mỗi lần kiểm tra tốn công hơn.
+11. **Kiểm tra khi tạo mật khẩu** — Khi đặt hoặc đổi mật khẩu, dịch vụ đối chiếu với danh sách mật khẩu phổ biến hoặc đã lộ và yêu cầu chọn lại nếu trùng.
+12. **Quay lại đăng nhập** — Dịch vụ đọc salt và tham số đã lưu để xác minh. Người dùng giữ mật khẩu riêng cho từng dịch vụ trong trình quản lý mật khẩu và bật xác thực đa yếu tố.
+
+## Thí nghiệm
+
+Giả sử hai người vô tình chọn cùng mật khẩu. So sánh bước 4 và 5 để dự đoán bản ghi nào giống nhau. Sang bước 6, giải thích vì sao vẫn cần bước 8 dù đã có salt.
+
+## Ngộ nhận thường gặp
+
+Salt không cần giữ bí mật. Tác dụng của nó đến từ việc mỗi bản ghi có đầu vào riêng. Băm mật khẩu cũng không ngăn người dùng tiết lộ mật khẩu cho trang giả.
+
+## Thuật ngữ
+
+Bản rõ là dữ liệu đọc được trực tiếp. Giá trị xác minh là dữ liệu dùng để kiểm tra mật khẩu. Xác thực đa yếu tố yêu cầu thêm yếu tố độc lập.
+
+## Giới hạn mô hình
+
+Các bước so sánh phương án lưu trữ thay thế nhau. Sơ đồ không nhận mật khẩu thật, không thực hiện phép băm và không đo hiệu năng.

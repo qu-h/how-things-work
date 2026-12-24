@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "cap",
+  "slug": "cap",
+  "courseId": "system-design",
+  "moduleId": "data-storage",
+  "order": 8,
+  "title": {
+    "vi": "CAP và tính nhất quán",
+    "en": "CAP & Consistency"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 12,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "cap",
+  "parameters": [],
+  "steps": [
+    "copies",
+    "partition",
+    "consistent",
+    "available",
+    "heal",
+    "skew",
+    "theorem",
+    "quorum",
+    "operations",
+    "session",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "mechanism",
+      "text": {
+        "vi": "Nhận biết phân vùng mạng.",
+        "en": "Recognize a network partition."
+      }
+    },
+    {
+      "id": "tradeoffs",
+      "text": {
+        "vi": "So sánh lỗi từ chối với xung đột bán vé.",
+        "en": "Compare rejected sales with conflicting bookings."
+      }
+    },
+    {
+      "id": "application",
+      "text": {
+        "vi": "Tìm giao giữa nhóm đọc và nhóm ghi.",
+        "en": "Find the intersection of read and write sets."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — CAP & Consistency",
+      "url": "https://designed-to-scale.vercel.app/#/cap/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Dynamo — Amazon’s Highly Available Key-value Store",
+      "url": "https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

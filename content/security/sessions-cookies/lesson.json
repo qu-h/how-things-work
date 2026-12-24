@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "sessions-cookies",
+  "slug": "sessions-cookies",
+  "courseId": "security",
+  "moduleId": "identity",
+  "order": 2,
+  "title": {
+    "vi": "Phiên và cookie",
+    "en": "Sessions & Cookies"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 12,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "sessions-cookies",
+  "parameters": [],
+  "steps": [
+    "login",
+    "bearer",
+    "random",
+    "secure",
+    "http-only",
+    "device",
+    "rotate",
+    "cross-site",
+    "same-site",
+    "token",
+    "bound",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "mechanism",
+      "text": {
+        "vi": "Phân biệt mã phiên trong cookie và phiên trên máy chủ.",
+        "en": "Distinguish a cookie’s session ID from server-side session state."
+      }
+    },
+    {
+      "id": "tradeoffs",
+      "text": {
+        "vi": "Chọn biện pháp bảo vệ theo từng rủi ro của phiên.",
+        "en": "Choose a defense for each session risk."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — Sessions & Cookies",
+      "url": "https://well-kept-secrets.vercel.app/#/sessions-cookies/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "OWASP — Session Management Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

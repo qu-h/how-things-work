@@ -1,0 +1,38 @@
+## Learning objectives
+
+- Trace files separately from API calls.
+- Compare peak load with post-notification traffic.
+- Choose where to handle versions and regional data.
+
+## Prerequisites
+
+Know that an API exposes operations and JSON carries structured data.
+
+## Theory
+
+A tiny notification can cause many phones to refresh their feeds together. A queue separates scheduling from delivery. Senders can group recipients by time zone to spread those refreshes.
+
+## Step by step
+
+1. **1K** — Find the profile that survives a change of phone. [Real-time Updates](/en/lessons/realtime/?step=offline)
+2. **10K** — Trace the photo upload that bypasses the API. [Files & Media](/en/lessons/files/?step=parts)
+3. **100K** — Compare both rates before deciding to broadcast. [Message Queues](/en/lessons/queues/?step=enqueue)
+4. **1M** — Pick destinations for profile reads and tap events. [Caching](/en/lessons/caching/?step=aside)
+5. **10M** — Find where to adapt a response without forcing an upgrade. [Service Discovery & Gateways](/en/lessons/service-discovery/?step=gateway)
+6. **100M** — Follow a purchase from edge to shard. [Sharding](/en/lessons/sharding/?step=hash)
+
+## Experiment
+
+Return to 100K and divide 800 by 100. At 1M repeat with 8,000 and 1,000. Both ratios are eight. Predict what staggered sends change if the audience stays fixed.
+
+## Common misconceptions
+
+Staggering can leave total demand unchanged. Its benefit comes from spreading requests over time.
+
+## Glossary
+
+A CDN distributes content near viewers. Sharding divides data by key. A home region owns an account’s writes.
+
+## Model limitations
+
+One fifth of monthly users are active daily with about 150 requests each. Peak is triple the mean. A broadcast brings 5% back within a minute. The rounded post-push rate also depends on requests per launch. Each scene shows selected paths. Monthly costs are rough list-price estimates, not quotes.

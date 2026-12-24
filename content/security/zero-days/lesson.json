@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "zero-days",
+  "slug": "zero-days",
+  "courseId": "security",
+  "moduleId": "breaking-software",
+  "order": 4,
+  "title": {
+    "vi": "Lỗ hổng zero-day và phần mềm gián điệp",
+    "en": "Zero-Days & Spyware"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 12,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "zero-days",
+  "parameters": [],
+  "steps": [
+    "hidden",
+    "choice",
+    "market",
+    "layers",
+    "automatic",
+    "report",
+    "image",
+    "observed",
+    "install",
+    "restrict",
+    "cost",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "mechanism",
+      "text": {
+        "vi": "Giải thích vì sao lỗi zero-day có thể gây hại trước khi mở tin.",
+        "en": "Explain how a zero-day can matter before a message is opened."
+      }
+    },
+    {
+      "id": "defense",
+      "text": {
+        "vi": "Phân biệt cài bản vá với hạn chế tính năng.",
+        "en": "Distinguish patch installation from feature restrictions."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — Zero-Days & Spyware",
+      "url": "https://well-kept-secrets.vercel.app/#/zero-days/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Apple — About Lockdown Mode",
+      "url": "https://support.apple.com/en-us/105120",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

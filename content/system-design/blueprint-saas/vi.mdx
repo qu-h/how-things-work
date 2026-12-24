@@ -1,0 +1,36 @@
+## Mục tiêu học tập
+
+Giải thích cách thay máy ứng dụng mà vẫn giữ dữ liệu. Chọn nơi đọc và khóa phân mảnh theo yêu cầu nhất quán.
+
+## Kiến thức cần có
+
+Cần biết cách ứng dụng đọc và ghi cơ sở dữ liệu. Theo dõi các mũi tên cho tác vụ đang chọn.
+
+## Lý thuyết
+
+Phần mềm dạng dịch vụ (SaaS) cho nhiều tổ chức dùng chung hệ thống. Trong ứng dụng quản lý dự án, mã tổ chức vừa giới hạn dữ liệu được phép đọc vừa giúp tìm nơi lưu. Phải kiểm tra tư cách thành viên trước khi dùng mã này để định tuyến.
+
+## Từng bước thực hành
+
+1. **Một máy cho cả nhóm** — Theo đường sao lưu và chỉ ra dữ liệu còn lại nếu mất ổ đĩa. [Phân quyền truy cập](/vi/lessons/authorization/?step=owner)
+2. **Tách dữ liệu khỏi máy ứng dụng** — So số máy ứng dụng với bước trước. Vì sao thay máy dễ hơn dù vẫn chỉ có một máy? [Tệp và đa phương tiện](/vi/lessons/files/?step=objects)
+3. **Triển khai lần lượt** — Tạm coi máy A ngừng chạy. Lần theo đường nhận việc của máy B. [Hàng đợi thông điệp](/vi/lessons/queues/?step=enqueue)
+4. **Giảm lượt đọc trên máy chính** — Chọn nơi đọc cho báo cáo hôm qua và cho xác nhận vừa đổi quyền. [Nhân bản dữ liệu](/vi/lessons/replication/?step=lag)
+5. **Một lần ghi, nhiều cách đọc** — Đổi tên dự án rồi tạm dừng luồng sự kiện trong suy nghĩ. Nơi nào còn tên cũ? [Hàng đợi thông điệp](/vi/lessons/queues/?step=pressure)
+6. **Định tuyến theo tổ chức** — So đường đến cụm châu Âu với đường mặc định. Tổ chức nào có thể làm lệch tải? [Phân mảnh dữ liệu](/vi/lessons/sharding/?step=skew)
+
+## Thí nghiệm
+
+So bước 3 và 4. Thử đặt một báo cáo dài và một yêu cầu kiểm tra quyền vừa bị thu hồi lên bản sao đọc. Độ trễ sao chép có thể chấp nhận với báo cáo cũ nhưng có thể khiến yêu cầu thứ hai được cấp quyền sai. Hãy chuyển kiểm tra đó về nguồn có dữ liệu mới nhất.
+
+## Ngộ nhận thường gặp
+
+Thêm máy ứng dụng không tự chia tải ghi của một tổ chức lớn. Nếu mọi bản ghi của họ cùng một mảnh, mảnh ấy vẫn có thể quá tải.
+
+## Thuật ngữ
+
+Cache là bộ nhớ đệm lưu kết quả dùng lại. CDN là mạng phân phối nội dung từ các bản sao gần người dùng. Phân mảnh là chia bản ghi giữa các kho. Mỗi tổ chức khách hàng là một tenant.
+
+## Giới hạn mô hình
+
+Một phần ba người dùng hoạt động mỗi ngày làm việc, mỗi người gửi khoảng 200 yêu cầu. Đỉnh bằng ba lần trung bình. Thời lượng ngày làm việc và cách làm tròn có thể làm thay đổi ước tính. Chi phí tháng chỉ minh họa bậc chi phí theo giá niêm yết giả định của một nhà cung cấp. Sơ đồ chỉ hiện các tuyến đang xét. Biểu tượng máy thể hiện vai trò, còn chỉ số cho biết số máy.

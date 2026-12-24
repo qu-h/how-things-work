@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "practice-latency-math",
+  "questions": [
+    {
+      "id": "concurrency",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Ở 500 yêu cầu/s ổn định, độ trễ trung bình tăng từ 100 lên 200 ms. Số yêu cầu trung bình trong hệ thống tăng lên bao nhiêu?",
+        "en": "At a steady 500 requests/s, mean latency rises from 100 to 200 ms. What is the new average number in flight?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "50",
+            "en": "50"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "100",
+            "en": "100"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "250",
+            "en": "250"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "200 ms bằng 0,2 giây. Nhân 500 với 0,2 được 100, gấp đôi mức cũ.",
+        "en": "200 ms is 0.2 seconds. Multiplying 500 by 0.2 gives 100, twice the old count."
+      },
+      "objectiveIds": [
+        "load"
+      ]
+    },
+    {
+      "id": "miss",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Đọc trúng mất 1 ms, trượt mất tổng cộng 20 ms. Nếu 95% lượt đọc trúng, thời gian trung bình là bao nhiêu?",
+        "en": "A hit takes 1 ms and a miss takes 20 ms total. At 95% hits, what is the mean?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "1 ms",
+            "en": "1 ms"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "1,05 ms",
+            "en": "1.05 ms"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "1,95 ms",
+            "en": "1.95 ms"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "95 lần trúng và 5 lần trượt mất 95 + 100 = 195 ms cho 100 lượt.",
+        "en": "95 hits and 5 misses take 95 + 100 = 195 ms across 100 reads."
+      },
+      "objectiveIds": [
+        "delay"
+      ]
+    },
+    {
+      "id": "round-trip",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Với tốc độ 200 km/ms, tín hiệu đi và về trên tuyến cáp dài 4000 km mỗi chiều mất bao lâu?",
+        "en": "At 200 km/ms, how long does a signal take to travel 4000 km each way and return to its origin?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "40 ms",
+            "en": "40 ms"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "20 ms",
+            "en": "20 ms"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "80 ms",
+            "en": "80 ms"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Quãng đường hai chiều là 8000 km. Chia cho 200 được 40 ms.",
+        "en": "The round trip covers 8000 km. Dividing by 200 gives 40 ms."
+      },
+      "objectiveIds": [
+        "delay"
+      ]
+    }
+  ]
+}

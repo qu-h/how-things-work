@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "replication",
+  "slug": "replication",
+  "courseId": "system-design",
+  "moduleId": "data-storage",
+  "order": 4,
+  "title": {
+    "vi": "Nhân bản dữ liệu",
+    "en": "Replication"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 12,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "replication",
+  "parameters": [],
+  "steps": [
+    "single",
+    "copies",
+    "route",
+    "lag",
+    "own",
+    "outage",
+    "promote",
+    "report",
+    "mistake",
+    "modes",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "routing",
+      "text": {
+        "vi": "Theo đường ghi và đọc qua máy chính và bản sao.",
+        "en": "Trace reads and writes across the leader and replicas."
+      }
+    },
+    {
+      "id": "tradeoffs",
+      "text": {
+        "vi": "Dự đoán dữ liệu đọc được khi bản sao chậm hoặc máy chính hỏng.",
+        "en": "Predict read results during lag or leader failure."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — Replication",
+      "url": "https://designed-to-scale.vercel.app/#/replication/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "PostgreSQL — Log-Shipping Standby Servers",
+      "url": "https://www.postgresql.org/docs/current/warm-standby.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

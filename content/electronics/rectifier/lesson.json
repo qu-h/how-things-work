@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "rectifier",
+  "slug": "rectifier",
+  "courseId": "electronics",
+  "moduleId": "leds-diodes",
+  "order": 6,
+  "title": {
+    "vi": "Cầu chỉnh lưu",
+    "en": "Bridge rectifier"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 8,
+  "prerequisites": [],
+  "renderer": "2d",
+  "simulationId": "rectifier",
+  "parameters": [
+    {
+      "id": "build",
+      "label": {
+        "vi": "Mạch chỉnh lưu",
+        "en": "Rectifier"
+      },
+      "type": "select",
+      "default": "bridge",
+      "options": [
+        {
+          "value": "bridge",
+          "label": {
+            "vi": "Cầu bốn điốt",
+            "en": "Four-diode bridge"
+          }
+        },
+        {
+          "value": "one",
+          "label": {
+            "vi": "Một điốt",
+            "en": "One diode"
+          }
+        }
+      ]
+    },
+    {
+      "id": "speed",
+      "label": {
+        "vi": "Thang thời gian",
+        "en": "Time scale"
+      },
+      "type": "select",
+      "default": "slow",
+      "options": [
+        {
+          "value": "slow",
+          "label": {
+            "vi": "Chậm 25 lần",
+            "en": "25 times slower"
+          }
+        },
+        {
+          "value": "real",
+          "label": {
+            "vi": "Tốc độ thật",
+            "en": "Real time"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    "half",
+    "pairs",
+    "count"
+  ],
+  "learningObjectives": [
+    {
+      "id": "half",
+      "text": {
+        "vi": "Dự đoán bán kỳ nào bị chặn khi dùng một điốt.",
+        "en": "Predict which half-cycle a single diode blocks."
+      }
+    },
+    {
+      "id": "pairs",
+      "text": {
+        "vi": "Lần theo hai đường dẫn qua cầu mà dòng qua đèn vẫn cùng chiều.",
+        "en": "Trace both bridge paths and show why LED current keeps its direction."
+      }
+    },
+    {
+      "id": "count",
+      "text": {
+        "vi": "Tính tần số xung từ số đỉnh trong một chu kỳ.",
+        "en": "Calculate pulse frequency from peaks per cycle."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Electronics 101 — Bridge rectifier",
+      "url": "https://electronics-101-six.vercel.app/rectifier",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "All About Circuits — Rectifier Circuits",
+      "url": "https://www.allaboutcircuits.com/textbook/semiconductors/chpt-3/rectifier-circuits/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

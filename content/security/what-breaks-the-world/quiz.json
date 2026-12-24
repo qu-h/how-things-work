@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "what-breaks-the-world",
+  "questions": [
+    {
+      "id": "question-1",
+      "type": "single-choice",
+      "objectiveIds": [
+        "compare"
+      ],
+      "prompt": {
+        "vi": "Bước 3 cho thấy điều gì khi cả bảy dịch vụ vẫn chạy?",
+        "en": "What does step 3 show while all seven services run?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Bí mật vẫn có thể gặp rủi ro",
+            "en": "Confidentiality can still be at risk"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Mọi khóa đã đổi",
+            "en": "All keys have changed"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Hồ sơ đã bị xóa",
+            "en": "Records were deleted"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Thời hạn giữ bí mật có thể dài hơn tuổi thọ cơ chế bảo vệ.",
+        "en": "The required secrecy period can outlast the protection mechanism."
+      }
+    },
+    {
+      "id": "question-2",
+      "type": "single-choice",
+      "objectiveIds": [
+        "protect"
+      ],
+      "prompt": {
+        "vi": "Nếu chỉ thư điện tử dừng ở bước 5 thì còn mấy dịch vụ?",
+        "en": "If only email pauses in step 5, how many remain online?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "4",
+            "en": "4"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "5",
+            "en": "5"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "6",
+            "en": "6"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Bước 4 còn sáu, trừ một còn năm.",
+        "en": "Step 4 leaves six, and removing one leaves five."
+      }
+    },
+    {
+      "id": "question-3",
+      "type": "single-choice",
+      "objectiveIds": [
+        "protect"
+      ],
+      "prompt": {
+        "vi": "Điều gì hạn chế ảnh hưởng của bản cập nhật lỗi?",
+        "en": "What limits the impact of a defective update?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Chỉ kiểm tra chữ ký",
+            "en": "Checking only the signature"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Phát cho mọi máy cùng lúc",
+            "en": "Updating all machines at once"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Thử trên nhóm nhỏ trước",
+            "en": "Testing on a pilot group first"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Nhóm nhỏ giúp phát hiện lỗi trước khi mở rộng.",
+        "en": "A pilot can reveal defects before rollout expands."
+      }
+    }
+  ]
+}

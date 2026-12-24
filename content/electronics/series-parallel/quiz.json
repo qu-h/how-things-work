@@ -124,6 +124,47 @@
         "vi": "Dòng vào bằng tổng dòng ra tại nút. Lấy 80 trừ 50 được 30 mA.",
         "en": "Incoming current equals total outgoing current at the junction. Subtract 50 from 80 to get 30 mA."
       }
+    },
+    {
+      "id": "predict-trial",
+      "type": "single-choice",
+      "objectiveIds": [
+        "balance"
+      ],
+      "prompt": {
+        "vi": "Ở 6 V, hai nhánh 100 Ω và 200 Ω mắc song song. Dòng tổng là bao nhiêu?",
+        "en": "Two parallel branches of 100 Ω and 200 Ω share 6 V. What is the total current?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "20 mA",
+            "en": "20 mA"
+          }
+        },
+        {
+          "id": "match",
+          "label": {
+            "vi": "90 mA",
+            "en": "90 mA"
+          }
+        },
+        {
+          "id": "last",
+          "label": {
+            "vi": "60 mA",
+            "en": "60 mA"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "match"
+      ],
+      "explanation": {
+        "vi": "Cộng dòng hai nhánh 60 và 30 mA. Giá trị 20 mA ứng với nối tiếp.",
+        "en": "Add 60 and 30 mA. The 20 mA result belongs to series wiring."
+      }
     }
   ]
 }

@@ -1,0 +1,15 @@
+## Scenario
+
+Three services use separate databases. A traveller has paid $640 for a flight and hotel when the rental desk reports no cars left. The traveller needs the whole package.
+
+## Your task
+
+Predict what the traveller keeps. Try again to compare the net charge and how long seats and rooms stay locked under two-phase commit and a saga.
+
+## Takeaway
+
+A saga commits each step separately. Here both cancellations succeed, first the hotel and then the flight, refunding all $640. Partial bookings can remain visible during recovery. The diagram illustrates the sequence and omits cancellation fees.
+
+## Review
+
+[Sagas and distributed transactions · step 4](/en/lessons/sagas/?step=compensate)

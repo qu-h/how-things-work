@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "practice-bad-deploy",
+  "slug": "practice-bad-deploy",
+  "courseId": "system-design",
+  "moduleId": "practice-incidents",
+  "order": 7,
+  "kind": "practice",
+  "practiceType": "incident",
+  "title": {
+    "vi": "Bản phát hành có lỗi ẩn",
+    "en": "A release with a hidden bug"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 3,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "practice-bad-deploy",
+  "parameters": [],
+  "steps": [
+    "choose"
+  ],
+  "learningObjectives": [
+    {
+      "id": "diagnose",
+      "text": {
+        "vi": "So sánh phạm vi ảnh hưởng của các cách phát hành.",
+        "en": "Compare exposure across release strategies."
+      }
+    },
+    {
+      "id": "resolve",
+      "text": {
+        "vi": "Dùng tỷ lệ lỗi để quyết định quay lui.",
+        "en": "Use error rates to decide when to roll back."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — A release with a hidden bug",
+      "url": "https://designed-to-scale.vercel.app/#/practice/bad-deploy",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Google SRE Workbook — Canarying Releases",
+      "url": "https://sre.google/workbook/canarying-releases/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

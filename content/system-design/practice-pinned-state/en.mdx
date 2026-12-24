@@ -1,0 +1,18 @@
+## Scenario
+
+Traffic triples each evening. At 6 pm the service adds B. At midnight it may retire A and discard its temporary disk. An has already signed in, filled a cart and uploaded an avatar through A.
+
+## Your task
+
+Suppose An’s next request reaches B. Select one component at a time and read both gauges. What can B see on startup? What disappears when A retires? Use **Try again** to find both dependencies on A.
+
+## Takeaway
+
+Stateless app servers are interchangeable because information needed later lives elsewhere. Put sessions in a shared store and avatars in object storage. B can then resume the session and fetch the image even after A disappears.
+
+## Review
+
+- [Switching servers mid-session](/en/lessons/stateless/?step=failover)
+- [Shared sessions](/en/lessons/stateless/?step=shared)
+- [Object storage](/en/lessons/stateless/?step=objects)
+- [A single front door](/en/lessons/load-balancing/?step=front)

@@ -1,0 +1,301 @@
+{
+  "lessonId": "factoring",
+  "courseId": "security",
+  "moduleId": "public-keys",
+  "order": 4,
+  "kind": "lesson",
+  "action": "new",
+  "family": "scene",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "well-kept-secrets.vercel.app",
+      "sourceId": "factoring",
+      "url": "https://well-kept-secrets.vercel.app/#/factoring/1"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "factoring",
+        "title": "Why Factoring Is Hard",
+        "summary": "From trial division to the number field sieve, and the records that set key sizes.",
+        "minutes": 12,
+        "level": "intermediate",
+        "metrics": [
+          "year",
+          "digits",
+          "effort"
+        ],
+        "legend": [],
+        "goals": [
+          {
+            "text": "Why multiplying is easy and undoing it isn’t",
+            "step": 0
+          },
+          {
+            "text": "Trial division and Fermat’s squares",
+            "step": 1
+          },
+          {
+            "text": "How sieves made factoring faster",
+            "step": 3
+          },
+          {
+            "text": "The public records, from RSA-129 to RSA-250",
+            "step": 4
+          },
+          {
+            "text": "What it means for key sizes, and the quantum exception",
+            "step": 10
+          }
+        ],
+        "steps": [
+          {
+            "short": "One way",
+            "chapter": "setup",
+            "title": "Multiplying is easy, undoing it isn’t",
+            "body": [
+              "RSA’s lock is a single number, n, made by multiplying two secret primes. Multiplying is quick even for numbers hundreds of digits long: a computer does it in a blink.",
+              "Going back, from n to its two primes, is called <b>factoring</b>. It is a search, and the whole history of RSA key sizes is the story of how fast that search has become."
+            ],
+            "metrics": {
+              "year": "—",
+              "digits": "4 digits",
+              "effort": "instant"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Trial division",
+            "chapter": "technique",
+            "title": "Try every prime",
+            "body": [
+              "The obvious method is to divide by 2, 3, 5, 7 and so on. You only need to go up to the square root: √3233 is about 57. For 3233 the 16th prime, 53, divides it, and we’re done.",
+              "For a 617-digit n the square root has about 309 digits, and there are more primes below it than atoms in the observable universe, by hundreds of orders of magnitude. Trial division is hopeless."
+            ],
+            "metrics": {
+              "effort": "16 tries"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Squares",
+            "chapter": "insight",
+            "title": "A smarter idea: two squares",
+            "body": [
+              "Fermat noticed a shortcut in the 1600s. If n is the difference of two squares, n = x² − y², then it splits as (x − y)(x + y).",
+              "Start just above √3233: 57² = 3249, and 3249 − 3233 = 16, which is 4². So 3233 = (57 − 4) × (57 + 4) = 53 × 61, found on the first try. Big numbers rarely give a square that easily, but the idea of hunting for squares is the seed of every modern method."
+            ],
+            "metrics": {
+              "effort": "1 try (lucky)"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Sieves",
+            "chapter": "technique",
+            "title": "Sieves: build the square from pieces",
+            "body": [
+              "Modern methods don’t wait for luck. They collect thousands or millions of small relations, numbers that break into small primes only, and then combine them so every prime appears an even number of times. The result is a pair of squares like Fermat’s.",
+              "Finding those relations is the slow part, and it splits across many computers. The <b>quadratic sieve</b> (Carl Pomerance, 1981) did this first; the <b>number field sieve</b> of the 1990s does it faster for big numbers and is still the best known method."
+            ],
+            "changes": [
+              "+ many computers feed one sieve"
+            ],
+            "metrics": {
+              "effort": "shared across computers"
+            },
+            "scene": {
+              "entities": {}
+            }
+          },
+          {
+            "short": "1977",
+            "chapter": "setup",
+            "title": "1977: a challenge in a magazine",
+            "body": [
+              "In August 1977 Martin Gardner’s column in <i>Scientific American</i> introduced RSA with a challenge: a message locked with a 129-digit number, now called RSA-129, and $100 for whoever read it.",
+              "Gardner quoted Rivest’s estimate that factoring a 125-digit number would take about 40 quadrillion years with the methods of the day. That estimate didn’t survive faster methods and more computers."
+            ],
+            "metrics": {
+              "year": 1977,
+              "digits": "129 digits",
+              "effort": "40 quadrillion years?"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": []
+            }
+          },
+          {
+            "short": "1994",
+            "chapter": "technique",
+            "title": "1994: 600 volunteers read the message",
+            "body": [
+              "In April 1994 Derek Atkins, Michael Graff, Arjen Lenstra and Paul Leyland announced the answer. About 600 volunteers had run the quadratic sieve on some 1,600 computers over the internet for eight months.",
+              "The message read: “THE MAGIC WORDS ARE SQUEAMISH OSSIFRAGE”. It took 17 years, not 40 quadrillion."
+            ],
+            "changes": [
+              "+ 600 volunteers"
+            ],
+            "metrics": {
+              "year": 1994,
+              "effort": "8 months, 1,600 computers"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "v"
+                  ],
+                  "kind": "ping",
+                  "rate": 2
+                },
+                null
+              ]
+            }
+          },
+          {
+            "short": "1999",
+            "chapter": "technique",
+            "title": "1999: 512 bits fall",
+            "body": [
+              "In August 1999 a team used the number field sieve to factor RSA-155, a 155-digit number. That is 512 bits, the key size much of the early web relied on.",
+              "From then on, a 512-bit RSA key was known to be breakable by a determined group. It took years more for software to stop accepting them, as the next steps show."
+            ],
+            "metrics": {
+              "year": 1999,
+              "digits": "155 digits (512 bits)",
+              "effort": "months, hundreds of computers"
+            }
+          },
+          {
+            "short": "2009",
+            "chapter": "technique",
+            "title": "2009: 768 bits",
+            "body": [
+              "In December 2009 an international team factored RSA-768, a 232-digit number. The team said the main step would have taken about 1,500 years on a single 2.2 GHz processor core, and about 2,000 years for the whole job.",
+              "Spread across many hundreds of machines, it took about two and a half years from start to finish."
+            ],
+            "metrics": {
+              "year": 2009,
+              "digits": "232 digits (768 bits)",
+              "effort": "~2,000 core-years"
+            }
+          },
+          {
+            "short": "2020",
+            "chapter": "technique",
+            "title": "2020: the current record",
+            "body": [
+              "In December 2019 a team factored RSA-240 in about 1,000 core-years. In February 2020 the same group factored RSA-250, a 250-digit, 829-bit number, in about 2,700 core-years.",
+              "That is still the public record. Each step up in size has cost far more than the last, and a 2048-bit number is more than twice as long as RSA-250."
+            ],
+            "metrics": {
+              "year": 2020,
+              "digits": "250 digits (829 bits)",
+              "effort": "~2,700 core-years"
+            }
+          },
+          {
+            "short": "Too small",
+            "chapter": "problem",
+            "title": "Keys left too small (2015)",
+            "body": [
+              "In the 1990s, US export rules limited software sold abroad to 512-bit RSA keys. In 2015 the FREAK researchers found that many servers still accepted these “export” keys, and an attacker in the middle could push a connection down to them.",
+              "By then factoring 512 bits had become cheap. A 2015 study showed it could be done on rented cloud computers in under four hours, for about $75."
+            ],
+            "callout": {
+              "kind": "warn",
+              "text": "The weak option sat unused for years, so nobody thought it mattered. An attacker who could force it made it matter."
+            },
+            "changes": [
+              "~ a 512-bit key, still accepted"
+            ],
+            "metrics": {
+              "year": 2015,
+              "digits": "155 digits (512 bits)",
+              "effort": "under 4 hours, $75"
+            }
+          },
+          {
+            "short": "Key sizes",
+            "chapter": "insight",
+            "title": "Where that leaves key sizes",
+            "body": [
+              "Public records have grown by about 120 digits in 26 years. RSA-2048, at 617 digits, is far beyond the trend, which is why NIST treats 2048 bits as the minimum and 3072 bits as the match for a 128-bit AES key.",
+              "The growth is slow and public, so key sizes can stay ahead of it. Ordinary computers are not what threatens RSA."
+            ],
+            "metrics": {
+              "year": 2026,
+              "digits": "617 digits (2048 bits)",
+              "effort": "beyond reach"
+            },
+            "scene": {
+              "entities": {}
+            }
+          },
+          {
+            "short": "Quantum",
+            "chapter": "problem",
+            "title": "The exception: a quantum computer",
+            "body": [
+              "In 1994 Peter Shor found a quantum algorithm that factors in a number of steps that grows only gently with the size of n. On a large enough quantum computer, RSA-2048 stops being a search at all.",
+              "No such machine exists yet. In May 2025 Craig Gidney of Google estimated that one with under a million noisy qubits could factor RSA-2048 in under a week, down from about 20 million qubits in his 2019 estimate. Module 12 covers how this works and how close it is."
+            ],
+            "changes": [
+              "+ a quantum computer"
+            ],
+            "metrics": {
+              "effort": "under a week, if it existed"
+            },
+            "scene": {
+              "entities": {}
+            }
+          },
+          {
+            "short": "Recap",
+            "chapter": "recap",
+            "title": "Recap",
+            "body": [
+              "Factoring is a search, and better methods (Fermat’s squares, the quadratic sieve, the number field sieve) plus more computers have pushed public records from 129 digits in 1994 to 250 digits in 2020. RSA-2048’s 617 digits remain far out of reach.",
+              "The scorecard: ordinary computers and AI don’t threaten 2048-bit keys, and the real failures were keys left too short. Shor’s algorithm on a future quantum computer is the one known way to break them."
+            ],
+            "metrics": {
+              "digits": "617 digits (2048 bits)",
+              "effort": "beyond reach"
+            },
+            "scene": {
+              "entities": {}
+            }
+          }
+        ]
+      },
+      "omittedExpressions": 41
+    }
+  ]
+}

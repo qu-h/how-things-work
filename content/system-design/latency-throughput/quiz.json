@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "latency-throughput",
+  "questions": [
+    {
+      "id": "busy",
+      "type": "single-choice",
+      "objectiveIds": [
+        "estimate"
+      ],
+      "prompt": {
+        "vi": "350 lượt mỗi giây trên công suất 1.000 cho mức bận nào?",
+        "en": "What utilization does 350 per second imply at capacity 1,000?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "35%",
+            "en": "35%"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "70%",
+            "en": "70%"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "96%",
+            "en": "96%"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Chia 350 cho 1.000 được 0,35.",
+        "en": "Dividing 350 by 1,000 gives 0.35."
+      }
+    },
+    {
+      "id": "burst",
+      "type": "single-choice",
+      "objectiveIds": [
+        "estimate"
+      ],
+      "prompt": {
+        "vi": "Ở 350 lượt mỗi giây và trung bình 120 ms, có bao nhiêu lượt trong hệ trung bình?",
+        "en": "At 350 per second and a 120 ms mean, how many are in flight on average?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "120",
+            "en": "120"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "42",
+            "en": "42"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "350",
+            "en": "350"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Nhân 350 với 0,12 giây.",
+        "en": "Multiply 350 by 0.12 seconds."
+      }
+    },
+    {
+      "id": "tail",
+      "type": "single-choice",
+      "objectiveIds": [
+        "estimate"
+      ],
+      "prompt": {
+        "vi": "Từ 2.000 lên 50.000 dòng mỗi giây tăng bao nhiêu lần?",
+        "en": "What is the gain from 2,000 to 50,000 rows per second?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "100×",
+            "en": "100×"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "50×",
+            "en": "50×"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "25×",
+            "en": "25×"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Chia 50.000 cho 2.000 được 25.",
+        "en": "Dividing 50,000 by 2,000 gives 25."
+      }
+    }
+  ]
+}

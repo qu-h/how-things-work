@@ -1,0 +1,110 @@
+{
+  "lessonId": "monostable",
+  "courseId": "electronics",
+  "moduleId": "timer-555",
+  "order": 1,
+  "kind": "lesson",
+  "action": "new",
+  "family": "circuit",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "electronics-101-six.vercel.app",
+      "sourceId": "monostable",
+      "url": "https://electronics-101-six.vercel.app/monostable"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://electronics-101-six.vercel.app/monostable",
+      "sourceUrl": "https://electronics-101-six.vercel.app/",
+      "routeRevalidated": true,
+      "sourceFile": "original/assets/index-D5regKeS.js",
+      "data": {
+        "id": "monostable",
+        "title": "One-shot timer",
+        "cardTitle": "1. One-shot<br />timer",
+        "thumb": "oneshot",
+        "heading": "The 555 as a timer",
+        "lede": "The 555 is a timer on a chip — one of the most used chips ever made. Here it works like a stair-light timer: press the button and the LED comes on, stays on for a set time, then goes off by itself. A resistor and a capacitor set the time. While the LED is on, the capacitor fills slowly through the resistor; when it is two-thirds full, the 555 switches the LED off and empties the capacitor, ready for the next press. A bigger resistor or capacitor fills more slowly, so the LED stays on longer.",
+        "features": [
+          [
+            "button",
+            "Press the button once"
+          ],
+          [
+            "clock",
+            "The LED stays on for a set time"
+          ],
+          [
+            "cap",
+            "A capacitor filling sets the time"
+          ]
+        ],
+        "params": [
+          null,
+          null
+        ],
+        "live": true,
+        "chart": true,
+        "callouts": [
+          {
+            "anchor": "part:button",
+            "icon": "button",
+            "title": "Push Button",
+            "body": "Press it once:<br />one pulse.",
+            "x": -160,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 150,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:u1",
+            "icon": "clock",
+            "title": "555 Timer",
+            "body": "Times the pulse<br />with R and C.",
+            "x": -505,
+            "y": -372,
+            "w": 250,
+            "side": "bottom",
+            "at": 90,
+            "leg": 40,
+            "ring": true
+          },
+          {
+            "anchor": "part:c1",
+            "icon": "cap",
+            "title": "Capacitor",
+            "body": "Fills to ⅔, then<br />is emptied.",
+            "x": 210,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 50,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:led-red",
+            "icon": "led",
+            "title": "LED",
+            "body": "Lit for the<br />pulse.",
+            "x": -505,
+            "y": 0,
+            "w": 238,
+            "side": "right",
+            "at": 50,
+            "leg": 36,
+            "ring": true
+          }
+        ]
+      },
+      "omittedExpressions": 8
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+## Mục tiêu học tập
+
+Tính khoảng cách từ độ rộng xung phản hồi. Phân biệt khoảng cách hiện tại, mẫu gần nhất và trường hợp mất tín hiệu.
+
+## Kiến thức cần có
+
+Ôn lại cách chạy và tạm dừng bài LED nhấp nháy. Chỉ dùng nguồn USB 5 V và ngắt nguồn trước khi đổi dây.
+
+## Lý thuyết
+
+Uno đưa chân D9 lên mức cao trong 10 µs để kích hoạt HC-SR04. Cảm biến phát tám chu kỳ siêu âm 40 kHz. Độ rộng xung mức cao trên D10 biểu diễn thời gian âm đi đến vật rồi quay lại. Mỗi centimet khoảng cách ứng với khoảng 58 µs khứ hồi. Sketch chia số microgiây cho 58 và bỏ phần lẻ.
+
+## Từng bước thực hành
+
+1. Xác định D9 nối Trig, D10 nối Echo và hai chân nguồn 5 V, GND.
+2. Tắt di chuyển, chọn tường ở 30 cm. Đối chiếu xung 1740 µs với số 30 trên cổng nối tiếp.
+3. Bật di chuyển và đặt khoảng lấy mẫu 100 ms. Tiến 50 ms rồi thêm 50 ms. Quan sát lúc số đo bắt kịp vật.
+
+## Thí nghiệm
+
+Đặt lại, tăng khoảng lấy mẫu lên 1000 ms và chạy từ 30 cm. Ngay trước giây đầu tiên, số đo vẫn là 30 dù vật đã gần 40 cm. Sau đó dừng vật tại 45 cm và đổi từ tường sang bóng.
+
+## Ngộ nhận thường gặp
+
+Không chia đôi lần nữa sau khi chia cho 58. Hệ số này đã tính cả lượt đi lẫn lượt về. Số 0 báo mất phản hồi.
+
+## Thuật ngữ
+
+Trig là đầu vào kích phát. Echo là đầu ra phản hồi. Hàm `pulseIn` đo độ rộng xung theo microgiây.
+
+## Giới hạn mô hình
+
+Vật di chuyển với tốc độ 10 cm/s trong khoảng 5–50 cm. Quy ước bóng mất phản hồi khi xa hơn 40 cm chỉ để minh họa. Mô hình gộp xung vào một bước, bỏ qua thời gian chờ hết hạn và coi khoảng lấy mẫu là cố định. Mốc 50 ms dùng cho mô phỏng.

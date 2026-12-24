@@ -1,0 +1,816 @@
+{
+  "referenceId": "cheatsheet-scaling",
+  "courseId": "system-design",
+  "kind": "cheatsheet",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. \"see\" values are \"<source lesson id>/<step number>\".",
+  "sources": [
+    {
+      "site": "designed-to-scale.vercel.app",
+      "sourceId": "scaling",
+      "url": "https://designed-to-scale.vercel.app/"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "scaling",
+        "module": "scaling",
+        "title": "Scaling",
+        "summary": "From one server to a fleet: how to add capacity, spread the traffic, and keep the database and the distance out of the way.",
+        "sections": [
+          {
+            "kind": "path",
+            "title": "The usual order",
+            "note": "What to reach for, roughly in this order. Each step buys the most for the least change.",
+            "steps": [
+              {
+                "title": "Scale up",
+                "text": "A bigger machine. No code changes.",
+                "see": "vertical-horizontal/3"
+              },
+              {
+                "title": "Scale out",
+                "text": "Several servers behind a load balancer.",
+                "see": "load-balancing/2"
+              },
+              {
+                "title": "Go stateless",
+                "text": "Sessions and files move out of the servers.",
+                "see": "stateless/5"
+              },
+              {
+                "title": "Autoscale",
+                "text": "Servers come and go with demand.",
+                "see": "vertical-horizontal/8"
+              },
+              {
+                "title": "Cache",
+                "text": "Hot answers in memory, off the database.",
+                "see": "caching/3"
+              },
+              {
+                "title": "Add a CDN",
+                "text": "Files served from near each user.",
+                "see": "cdn/3"
+              }
+            ]
+          },
+          {
+            "title": "Scale up or out",
+            "lesson": "vertical-horizontal",
+            "icon": "server",
+            "tone": "blue",
+            "cards": [
+              {
+                "title": "Up vs out",
+                "blocks": [
+                  {
+                    "table": {
+                      "head": [
+                        "",
+                        "Scale up",
+                        "Scale out"
+                      ],
+                      "rows": [
+                        [
+                          "How",
+                          "A bigger machine",
+                          "More machines"
+                        ],
+                        [
+                          "Code changes",
+                          "None",
+                          "Servers must be interchangeable"
+                        ],
+                        [
+                          "Ceiling",
+                          "The biggest machine",
+                          "Practically none"
+                        ],
+                        [
+                          "One failure",
+                          "Total outage",
+                          "Partial, or none behind a load balancer"
+                        ],
+                        [
+                          "To grow",
+                          "Migrate and restart",
+                          "Add a server"
+                        ],
+                        [
+                          "Cost",
+                          "A premium at the top",
+                          "Linear"
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "tip": "Scale up while it’s cheap and simple, then scale out."
+                  }
+                ],
+                "see": [
+                  "vertical-horizontal/3",
+                  "vertical-horizontal/6"
+                ]
+              },
+              {
+                "title": "What overload looks like",
+                "blocks": [
+                  {
+                    "steps": [
+                      "CPU near 100%",
+                      "Requests queue up, waiting their turn",
+                      "Latency climbs",
+                      "Timeouts and errors"
+                    ]
+                  },
+                  {
+                    "p": "A server has a fixed budget of CPU, memory, disk and network. Its <b>capacity</b> is the requests per second it can serve before one of them runs out."
+                  },
+                  {
+                    "warn": "<b>Single point of failure:</b> a part whose failure takes everything down. However big it is, one server is always one."
+                  }
+                ],
+                "see": [
+                  "vertical-horizontal/2",
+                  "vertical-horizontal/5"
+                ]
+              },
+              {
+                "title": "Autoscaling",
+                "blocks": [
+                  {
+                    "list": [
+                      "Needs interchangeable (stateless) servers behind a load balancer.",
+                      "Give it a target, such as average CPU near 50%.",
+                      "Never fewer than two servers, so one can fail.",
+                      "It reacts, it can’t predict: a new server needs minutes to boot and warm up.",
+                      "<b>Known spike</b> (launch, sale, broadcast): scale ahead on a schedule. <b>Unknown:</b> keep headroom."
+                    ]
+                  },
+                  {
+                    "p": "Daily traffic commonly swings 3–10× between peak and trough: without autoscaling you pay for the peak all night."
+                  }
+                ],
+                "see": [
+                  "vertical-horizontal/8",
+                  "vertical-horizontal/9"
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Load balancing",
+            "lesson": "load-balancing",
+            "icon": "split",
+            "tone": "orange",
+            "cards": [
+              {
+                "title": "How it picks a server",
+                "blocks": [
+                  {
+                    "table": {
+                      "head": [
+                        "Rule",
+                        "Sends the request to",
+                        "Use when"
+                      ],
+                      "rows": [
+                        [
+                          "Round robin",
+                          "Each server in turn",
+                          "Equal servers, similar requests"
+                        ],
+                        [
+                          "Weighted round robin",
+                          "Bigger servers more often",
+                          "Mixed server sizes"
+                        ],
+                        [
+                          "Least connections",
+                          "The server with the fewest requests in flight",
+                          "Some requests cost far more than others"
+                        ],
+                        [
+                          "Least response time",
+                          "The server answering fastest",
+                          "Servers differ in speed"
+                        ],
+                        [
+                          "IP hash",
+                          "The same server for the same client",
+                          "A client must keep its server"
+                        ],
+                        [
+                          "Power of two choices",
+                          "The less busy of two picked at random",
+                          "Very large pools"
+                        ]
+                      ]
+                    }
+                  }
+                ],
+                "see": [
+                  "load-balancing/3",
+                  "load-balancing/5"
+                ]
+              },
+              {
+                "title": "Keeping it up",
+                "blocks": [
+                  {
+                    "list": [
+                      "<b>Health checks.</b> Probe every server every few seconds (<code>GET /health</code>). Several misses in a row: out of the pool. Recovered: back in.",
+                      "<b>The balancer can fail too.</b> Run two: an active one and a standby that share a virtual IP and exchange heartbeats. The standby takes over the address in seconds.",
+                      "<b>Cloud load balancers</b> already run redundantly across machines and zones."
+                    ]
+                  },
+                  {
+                    "warn": "Anything every request depends on must itself be redundant."
+                  }
+                ],
+                "see": [
+                  "load-balancing/6",
+                  "load-balancing/8",
+                  "load-balancing/9"
+                ]
+              },
+              {
+                "title": "Layer 4, layer 7 and deploys",
+                "blocks": [
+                  {
+                    "table": {
+                      "head": [
+                        "",
+                        "Layer 4",
+                        "Layer 7"
+                      ],
+                      "rows": [
+                        [
+                          "Sees",
+                          "IP addresses and ports",
+                          "The HTTP request"
+                        ],
+                        [
+                          "Routes by",
+                          "Connection",
+                          "Path, host, header, cookie"
+                        ],
+                        [
+                          "Also",
+                          "Forwards whole connections",
+                          "Ends TLS, caches, compresses"
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "list": [
+                      "<b>Rolling deploy:</b> drain one server (in-flight requests finish), update it, pass the health check, rejoin. Repeat.",
+                      "<b>Blue-green:</b> bring up a full second pool, switch over at once, and back if anything looks wrong."
+                    ]
+                  }
+                ],
+                "see": [
+                  "load-balancing/10",
+                  "load-balancing/11"
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Stateless services",
+            "lesson": "stateless",
+            "icon": "users",
+            "tone": "violet",
+            "cards": [
+              {
+                "title": "Where the state goes",
+                "blocks": [
+                  {
+                    "table": {
+                      "head": [
+                        "State",
+                        "Lives in"
+                      ],
+                      "rows": [
+                        [
+                          "Who is signed in",
+                          "A signed token (JWT), or a shared session store"
+                        ],
+                        [
+                          "Carts, anything that must change at once",
+                          "A shared session store (often Redis)"
+                        ],
+                        [
+                          "Uploads and generated files",
+                          "Object storage (S3, Cloud Storage, Azure Blob)"
+                        ],
+                        [
+                          "Business data",
+                          "The database"
+                        ],
+                        [
+                          "A server’s memory and disk",
+                          "Nothing that must outlive the request"
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "tip": "The test: could you delete any server right now without a user noticing?"
+                  }
+                ],
+                "see": [
+                  "stateless/5",
+                  "stateless/9"
+                ]
+              },
+              {
+                "title": "Session store or token",
+                "blocks": [
+                  {
+                    "table": {
+                      "head": [
+                        "",
+                        "Shared store",
+                        "Signed token"
+                      ],
+                      "rows": [
+                        [
+                          "Per request",
+                          "One extra hop, about 1 ms",
+                          "No lookup: check the signature"
+                        ],
+                        [
+                          "Cancel a login",
+                          "At once",
+                          "Not before it expires"
+                        ],
+                        [
+                          "Size",
+                          "Anything",
+                          "Small: it travels with every request"
+                        ],
+                        [
+                          "Good for",
+                          "Carts, logins you must revoke",
+                          "Identity"
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "p": "A common split: tokens for who you are, a store for anything big or that must change instantly."
+                  }
+                ],
+                "see": [
+                  "stateless/5",
+                  "stateless/7"
+                ]
+              },
+              {
+                "title": "Sticky sessions",
+                "blocks": [
+                  {
+                    "p": "The load balancer pins each user to the server they started on. Quick to switch on, no code changes, and it hides the problem instead of fixing it:"
+                  },
+                  {
+                    "list": [
+                      "Pinned users can’t be moved: a crowded server stays crowded while others idle.",
+                      "When a server dies, its users lose their sessions.",
+                      "Servers can’t be removed freely, so autoscaling is off the table."
+                    ]
+                  }
+                ],
+                "see": [
+                  "stateless/3",
+                  "stateless/4"
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Caching",
+            "lesson": "caching",
+            "icon": "zap",
+            "tone": "green",
+            "cards": [
+              {
+                "title": "Cache-aside",
+                "blocks": [
+                  {
+                    "steps": [
+                      "Look in the cache.",
+                      "<b>Hit:</b> return it. About 1 ms.",
+                      "<b>Miss:</b> read the database. About 20 ms.",
+                      "Save a copy in the cache, with a TTL."
+                    ]
+                  },
+                  {
+                    "p": "<b>On a write:</b> update the database, then <b>delete</b> the cached copy. Don’t overwrite it: two writes racing each other can leave the older value behind."
+                  }
+                ],
+                "see": [
+                  "caching/3",
+                  "caching/6"
+                ]
+              },
+              {
+                "title": "Hit rate",
+                "blocks": [
+                  {
+                    "p": "Average read = hits × 1 ms + misses × 20 ms"
+                  },
+                  {
+                    "kv": [
+                      [
+                        "80% hits",
+                        "4.8 ms"
+                      ],
+                      [
+                        "95% hits",
+                        "2 ms"
+                      ],
+                      [
+                        "99% hits",
+                        "1.2 ms"
+                      ]
+                    ]
+                  },
+                  {
+                    "p": "Going from 80% to 95% also cuts database reads to a quarter: misses fall from 20% to 5%."
+                  },
+                  {
+                    "tip": "Raise it by caching the right things, giving the cache enough memory, and keeping entries long enough to be reused. The hot 10% of the data can serve 90% of reads."
+                  }
+                ],
+                "see": [
+                  "caching/4"
+                ]
+              },
+              {
+                "title": "Fresh and small",
+                "blocks": [
+                  {
+                    "table": {
+                      "head": [
+                        "Tool",
+                        "What it does"
+                      ],
+                      "rows": [
+                        [
+                          "Invalidate on write",
+                          "Deletes the key when its data changes"
+                        ],
+                        [
+                          "TTL",
+                          "The safety net: stale entries expire by themselves. Seconds for prices and stock, hours for descriptions"
+                        ],
+                        [
+                          "LRU eviction",
+                          "Memory is full: drop the entry used least recently. The usual choice"
+                        ],
+                        [
+                          "LFU eviction",
+                          "Drop the entry used least often. Better when a burst of one-off reads would push out the favourites"
+                        ]
+                      ]
+                    }
+                  }
+                ],
+                "see": [
+                  "caching/6",
+                  "caching/7"
+                ]
+              },
+              {
+                "title": "When a cache goes wrong",
+                "span": 2,
+                "blocks": [
+                  {
+                    "table": {
+                      "head": [
+                        "You see",
+                        "It’s called",
+                        "Fix"
+                      ],
+                      "rows": [
+                        [
+                          "A hot key expires and the database gets a wall of identical queries",
+                          "Stampede",
+                          "Let one request refill it while the rest wait; refresh hot keys before they expire; add jitter to TTLs",
+                          {
+                            "see": [
+                              "caching/8",
+                              "caching/9"
+                            ]
+                          }
+                        ],
+                        [
+                          "Requests for things that don’t exist always reach the database",
+                          "Penetration",
+                          "Cache “not found” too, briefly; screen impossible keys with a Bloom filter",
+                          {
+                            "see": [
+                              "caching/10",
+                              "caching/11"
+                            ]
+                          }
+                        ],
+                        [
+                          "Users see the old value after an update",
+                          "Stale data",
+                          "Invalidate on write, with a TTL as backup",
+                          {
+                            "see": [
+                              "caching/5",
+                              "caching/6"
+                            ]
+                          }
+                        ],
+                        [
+                          "Someone is shown another user’s page",
+                          "A shared cache holding personal data",
+                          "<code>Cache-Control: private</code> or <code>no-store</code> on anything personal",
+                          {
+                            "see": [
+                              "cdn/8"
+                            ]
+                          }
+                        ]
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "title": "Where a read can stop",
+                "blocks": [
+                  {
+                    "kv": [
+                      [
+                        "Browser cache",
+                        "0 ms · per user"
+                      ],
+                      [
+                        "CDN edge",
+                        "~10 ms · per city"
+                      ],
+                      [
+                        "In-process memory",
+                        "~0 ms · per server"
+                      ],
+                      [
+                        "Shared cache",
+                        "~1 ms"
+                      ],
+                      [
+                        "Database",
+                        "~20 ms"
+                      ]
+                    ]
+                  },
+                  {
+                    "p": "The closer to the user, the faster and cheaper the hit, and the harder it is to invalidate."
+                  }
+                ],
+                "see": [
+                  "caching/12"
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Content delivery",
+            "lesson": "cdn",
+            "icon": "globe",
+            "tone": "sand",
+            "cards": [
+              {
+                "title": "What goes on a CDN",
+                "blocks": [
+                  {
+                    "list": [
+                      "<b>Yes:</b> images, scripts, stylesheets, video. The same bytes for everyone, and often 90% or more of a page.",
+                      "<b>No:</b> anything that depends on who is asking. Mark it <code>Cache-Control: private</code> or <code>no-store</code>.",
+                      "Edges start empty. The first request for a file misses: the edge fetches it from your origin, keeps a copy, and serves everyone after that."
+                    ]
+                  }
+                ],
+                "see": [
+                  "cdn/2",
+                  "cdn/4",
+                  "cdn/8"
+                ]
+              },
+              {
+                "title": "Updating a cached file",
+                "blocks": [
+                  {
+                    "table": {
+                      "head": [
+                        "",
+                        "Purge",
+                        "New name per version"
+                      ],
+                      "rows": [
+                        [
+                          "How",
+                          "Tell the CDN to drop the file",
+                          "A hash of the contents in the name: <code>logo.3f9a.png</code>"
+                        ],
+                        [
+                          "Browsers’ own copies",
+                          "Out of reach",
+                          "A new name is a new file"
+                        ],
+                        [
+                          "Someone must remember",
+                          "Every time",
+                          "Never: the build tool does it"
+                        ],
+                        [
+                          "Cache for",
+                          "Not long, to be safe",
+                          "A year"
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "p": "The HTML stays short-lived, or uncached, and points at the latest names."
+                  }
+                ],
+                "see": [
+                  "cdn/5",
+                  "cdn/6"
+                ]
+              },
+              {
+                "title": "At scale",
+                "blocks": [
+                  {
+                    "list": [
+                      "<b>Distance is latency.</b> Virginia to London is about 75 ms a round trip, to Sydney about 200 ms. From a nearby edge: about 10 ms.",
+                      "<b>Spikes land on the edge.</b> A 20× surge is mostly answered by edges around the world. So are floods of malicious traffic.",
+                      "<b>Origin shield.</b> With hundreds of edges, a new file misses once per edge. A mid-tier cache in front of the origin turns that into one fetch."
+                    ]
+                  }
+                ],
+                "see": [
+                  "cdn/1",
+                  "cdn/7",
+                  "cdn/9"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "numbers",
+            "title": "Numbers to remember",
+            "items": [
+              {
+                "n": "≈ 1 ms",
+                "text": "a cache hit"
+              },
+              {
+                "n": "≈ 20 ms",
+                "text": "a database read"
+              },
+              {
+                "n": "≈ 10 ms",
+                "text": "a file from a nearby CDN edge"
+              },
+              {
+                "n": "75 · 200 ms",
+                "text": "a round trip from Virginia to London · Sydney"
+              },
+              {
+                "n": "≈ 3 min",
+                "text": "for a new server to boot and warm up"
+              },
+              {
+                "n": "3–10×",
+                "text": "daily peak against the quietest hour"
+              },
+              {
+                "n": "90%+",
+                "text": "of a page’s bytes are the same for everyone"
+              },
+              {
+                "n": "10 bits",
+                "text": "per key for a Bloom filter with 1% false positives"
+              }
+            ]
+          },
+          {
+            "kind": "lookup",
+            "title": "If you see this",
+            "table": {
+              "head": [
+                "You see",
+                "Likely cause",
+                "Reach for"
+              ],
+              "rows": [
+                [
+                  "CPU at 100%, queues and latency growing",
+                  "Out of capacity",
+                  "Scale up, then out",
+                  {
+                    "see": [
+                      "vertical-horizontal/2"
+                    ]
+                  }
+                ],
+                [
+                  "One server swamped while the others idle",
+                  "Traffic isn’t spread, or round robin is meeting uneven requests",
+                  "A load balancer; least connections",
+                  {
+                    "see": [
+                      "load-balancing/1",
+                      "load-balancing/4"
+                    ]
+                  }
+                ],
+                [
+                  "The site is down but every server is healthy",
+                  "The load balancer is a single point of failure",
+                  "A standby sharing a virtual IP",
+                  {
+                    "see": [
+                      "load-balancing/7"
+                    ]
+                  }
+                ],
+                [
+                  "Users are signed out at random",
+                  "Sessions kept in one server’s memory",
+                  "A shared session store, or signed tokens",
+                  {
+                    "see": [
+                      "stateless/2"
+                    ]
+                  }
+                ],
+                [
+                  "Broken images on some page loads",
+                  "Files saved to one server’s disk",
+                  "Object storage",
+                  {
+                    "see": [
+                      "stateless/8"
+                    ]
+                  }
+                ],
+                [
+                  "Errors for the first minutes of a sale",
+                  "Autoscaling reacts after the spike",
+                  "Scale ahead on a schedule; keep headroom",
+                  {
+                    "see": [
+                      "vertical-horizontal/9"
+                    ]
+                  }
+                ],
+                [
+                  "The database near 100%, on the same reads",
+                  "Every read reaches the database",
+                  "A cache in front",
+                  {
+                    "see": [
+                      "caching/1"
+                    ]
+                  }
+                ],
+                [
+                  "Fast nearby, slow far away",
+                  "Every byte comes from one distant origin",
+                  "A CDN",
+                  {
+                    "see": [
+                      "cdn/1"
+                    ]
+                  }
+                ],
+                [
+                  "A new file is live but people still get the old one",
+                  "Long-lived copies on edges and in browsers",
+                  "A new file name for every version",
+                  {
+                    "see": [
+                      "cdn/5"
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

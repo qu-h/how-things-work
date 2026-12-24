@@ -1,0 +1,40 @@
+## Learning objectives
+
+Read a four-bit digit code, identify the segments it activates and compare the total current of two patterns.
+
+## Prerequisites
+
+A light-emitting diode (LED) lights with sufficient forward current. A series resistor limits that current. Four binary places have weights 8, 4, 2 and 1.
+
+## Theory
+
+Imagine an 8 built from seven bars. Starting at the top and moving clockwise around the outside gives a, b, c, d, e and f. The middle bar is g. Each bar is a separate LED. Their negative terminals share a connection to 0 V, giving this arrangement its name, **common cathode**.
+
+Binary-coded decimal (BCD) assigns four bits to each decimal digit. A decoder such as the 74HC4511 takes those four bits and selects seven output signals. For instance, 0101 represents 5. To draw it, the decoder activates a, c, d, f and g.
+
+Match each row on the left to the bar with the same letter. A 1 connects that branch’s resistor to 5 V. A 0 connects it to 0 V, leaving both ends of the branch at the same potential and the LED dark.
+
+## Step by step
+
+1. **Trace the 5.** Leave the slider at 5. Find the zeros beside b and e, then locate the two dark bars.
+2. **Add one bar.** Select 1 to light b and c. Switch to 7 and check that only the top bar a joins them.
+3. **Check the middle.** Select 0 and then 8. Segment g lights and total current rises while the other six bars stay on.
+
+## Experiment
+
+Record the current for 1. Predict the reading for 0 before moving the slider. A zero uses six branches instead of two, so the current triples. Now compare 2 and 5. Their shapes differ, yet both use five branches and give the same reading.
+
+## Common misconceptions
+
+- Input 0000 still lights six LEDs because the decoder has to draw a zero.
+- A larger digit can draw less current. The 9 uses one fewer segment than the 8.
+
+## Glossary
+
+- **BCD** encodes each decimal digit separately in four bits.
+- **Decoder** means a circuit that maps an input code to an output pattern.
+- **Common cathode** means that the LEDs share their negative connection.
+
+## Model limitations
+
+The model uses seven identical red LEDs, each with its own 1 kΩ resistor. Ideal outputs hold 0 V or 5 V. The reading covers LED current only. The model omits chip supply current, data latching, lamp testing and codes outside 0 to 9.

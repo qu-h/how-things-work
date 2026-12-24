@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "pullup",
+  "slug": "pullup",
+  "courseId": "electronics",
+  "moduleId": "resistors",
+  "order": 7,
+  "title": {
+    "vi": "Điện trở kéo lên và kéo xuống",
+    "en": "Pull-up and pull-down"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 7,
+  "prerequisites": [],
+  "renderer": "2d",
+  "simulationId": "pullup",
+  "parameters": [
+    {
+      "id": "pull",
+      "label": {
+        "vi": "Điện trở kéo",
+        "en": "Input resistor"
+      },
+      "type": "select",
+      "default": "down",
+      "options": [
+        {
+          "value": "down",
+          "label": {
+            "vi": "Kéo xuống",
+            "en": "Pull-down"
+          }
+        },
+        {
+          "value": "up",
+          "label": {
+            "vi": "Kéo lên",
+            "en": "Pull-up"
+          }
+        },
+        {
+          "value": "none",
+          "label": {
+            "vi": "Không mắc điện trở",
+            "en": "No resistor"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pressed",
+      "label": {
+        "vi": "Giữ nút ở trạng thái nhấn",
+        "en": "Keep button pressed"
+      },
+      "type": "toggle",
+      "default": false
+    }
+  ],
+  "steps": [
+    "down",
+    "up",
+    "float"
+  ],
+  "learningObjectives": [
+    {
+      "id": "down",
+      "text": {
+        "vi": "Dự đoán mức điện áp khi dùng điện trở kéo xuống.",
+        "en": "Predict the input level with a pull-down."
+      }
+    },
+    {
+      "id": "up",
+      "text": {
+        "vi": "Giải thích vì sao kéo lên đảo tác dụng của nút nhấn.",
+        "en": "Explain why the pull-up circuit reverses the button action."
+      }
+    },
+    {
+      "id": "float",
+      "text": {
+        "vi": "Nhận biết đầu vào thả nổi.",
+        "en": "Recognize a floating input."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Electronics 101 — Pull-up and pull-down",
+      "url": "https://electronics-101-six.vercel.app/pullup",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Arduino — Button",
+      "url": "https://docs.arduino.cc/built-in-examples/digital/Button/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

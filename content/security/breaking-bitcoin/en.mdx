@@ -1,0 +1,46 @@
+## Learning objectives
+
+- Distinguish validity from cumulative work.
+- Explain how confirmations can disappear.
+- Identify the risk of a single data source.
+
+## Prerequisites
+
+Review Blockchain and Signatures. This lesson follows a fully validating node.
+
+## Theory
+
+A shop sees a confirmed payment. This means the transaction lies on the chain its node currently selects. New blocks can change that choice.
+
+The node excludes branches that violate its enforced rules and compares cumulative work across known valid branches. Work reflects block difficulty. Simply counting blocks can give a different answer when difficulty varies.
+
+## Step by step
+
+1. **Who checks a block?** — Locate the point where a miner’s proposal can be rejected.
+2. **A sum overflows** — Explain why checking individual amounts alone is insufficient.
+3. **Repair and convergence** — Compare accepted history before and after the update.
+4. **Count each input once** — Name a check needed in addition to value conservation.
+5. **Versions disagree** — Predict what happens when both versions see the same block.
+6. **History can change** — Track a payment that exists only on the old branch.
+7. **Limits of a majority** — Identify the check that precedes work comparison.
+8. **An isolated view** — Distinguish stale data from invalid data.
+9. **Diverse connections** — Compare connection count with independent source count.
+10. **Who chooses rules?** — Separate proposing a patch from adopting it.
+11. **Planning a migration** — List what must change in nodes and wallets.
+12. **Three incident questions** — Match each question to the incident at step 6, 7 or 8.
+
+## Experiment
+
+Alternate between steps 6 and 7. Assume the new branch always has more work. First both branches are valid. Then the new branch lacks a required signature. Predict when the shop must recheck confirmations. Only the first case permits switching to that branch.
+
+## Common misconceptions
+
+More mining power cannot override every rule. Conversely, a correctly validating node can miss fresh information when isolated.
+
+## Glossary
+
+A reorganization changes the selected branch. A peer exchanges data directly with the node. Overflow occurs when a result exceeds a numeric type’s range.
+
+## Model limitations
+
+Scenes are separate cases. The diagram calculates no reorganization probabilities, runs no mining and forecasts no quantum capability. The 2010 excess issuance is a rounded historical figure.

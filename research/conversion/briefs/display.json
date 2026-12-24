@@ -1,0 +1,96 @@
+{
+  "lessonId": "display",
+  "courseId": "electronics",
+  "moduleId": "digital-logic",
+  "order": 6,
+  "kind": "lesson",
+  "action": "new",
+  "family": "circuit",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "electronics-101-six.vercel.app",
+      "sourceId": "display",
+      "url": "https://electronics-101-six.vercel.app/display"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://electronics-101-six.vercel.app/display",
+      "sourceUrl": "https://electronics-101-six.vercel.app/",
+      "routeRevalidated": true,
+      "sourceFile": "original/assets/index-D5regKeS.js",
+      "data": {
+        "id": "display",
+        "title": "7-segment display",
+        "cardTitle": "6. 7-segment<br />display",
+        "thumb": "display",
+        "heading": "The 7-segment display",
+        "lede": "A 7-segment display is seven LEDs — bars named a to g — arranged as an 8, their negative legs joined. Each segment is a 1 or a 0: its resistor to the + rail and it lights, to the − rail and it stays dark. Pick a number and the board is wired with the pattern that draws it. Turning a number into those seven bits is a decoder’s job — a chip such as the 74HC4511 does it from four binary inputs.",
+        "features": [
+          [
+            "led",
+            "Seven LEDs, a to g"
+          ],
+          [
+            "logic",
+            "Each segment a 1 or a 0"
+          ],
+          [
+            "chip",
+            "What a decoder chip does"
+          ]
+        ],
+        "params": [
+          {
+            "key": "digit",
+            "part": "u1",
+            "also": [
+              "circuit"
+            ],
+            "label": "Number",
+            "type": "range",
+            "min": 0,
+            "max": 9,
+            "step": 1,
+            "value": 5,
+            "unit": ""
+          }
+        ],
+        "chart": true,
+        "callouts": [
+          {
+            "anchor": "part:r-e",
+            "icon": "resistor",
+            "wide": true,
+            "title": "To + or −",
+            "body": "To + lights it (1),<br />to − leaves it dark (0).",
+            "x": -505,
+            "y": -372,
+            "w": 270,
+            "side": "bottom",
+            "at": 90,
+            "leg": 40,
+            "ring": true
+          },
+          {
+            "anchor": "part:r-a",
+            "icon": "led",
+            "title": "Display",
+            "body": "Click it for<br />another number.",
+            "x": 210,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 50,
+            "leg": 30,
+            "ring": true
+          }
+        ]
+      },
+      "omittedExpressions": 4
+    }
+  ]
+}

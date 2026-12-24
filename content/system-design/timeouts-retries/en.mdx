@@ -1,0 +1,48 @@
+## Learning objectives
+
+- Predict thread occupancy during slow payments and calculate the remaining time.
+- Compare immediate retries with bounded, spaced retries.
+- Explain how to suspend calls and prevent duplicate charges.
+
+## Prerequisites
+
+Know how a client sends a request and how a server may call another service before replying.
+
+## Theory
+
+A thread waiting on payments still occupies one of 200 slots. A timeout releases that slot. A deadline covers the whole chain, including delays between attempts. At p99, 99% of requests finish within that time or faster.
+
+A lost reply leaves the outcome of a charge uncertain. Give each intended charge its own key. The service must record keys and outcomes consistently even when duplicates arrive concurrently.
+
+## Step by step
+
+1. Explain why viewing orders slows down even without a charge.
+2. Calculate how many threads were freed. Compare the 800 ms call limit with 820 ms end-to-end p99.
+3. Compare success and p99. Why might both rise?
+4. Predict load before reading the gauge. Count the initial call.
+5. Compare 1.2× with 4× load and count free threads.
+6. Follow where ordinary calls stop and where the probe goes.
+7. Follow the path through the breaker after recovery.
+8. Predict the risk of generating a fresh key per attempt.
+9. Compare the remaining time with the local 800 ms limit.
+10. Check the thread denominator. How many threads are outside payments?
+11. Choose a safeguard for lost replies, persistent overload and exhausted threads.
+
+## Experiment
+
+Pause at step 4. Record load and free threads. Advance once and subtract busy threads from 200 again. Free capacity rises from 0 to 155. Revisit step 3 to see how the kind of failure affects retry outcomes.
+
+## Common misconceptions
+
+An open breaker blocks calls. Low latency at step 6 can come from fast rejection. Read the success rate alongside it.
+
+## Glossary
+
+- Backoff increases the pause between attempts.
+- Jitter randomly varies that pause.
+- Idempotency preserves the effect of an operation across repeats.
+- A bulkhead isolates a group of resources.
+
+## Model limitations
+
+Steps are illustrative snapshots. Load relative to normal and the retry budget use different denominators. The 10% target does not imply 1.2× load. Arrow speeds are illustrative.

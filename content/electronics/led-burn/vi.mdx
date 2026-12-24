@@ -1,0 +1,35 @@
+## Mục tiêu học tập
+
+Chọn điện trở hạn dòng và phân biệt dòng lúc vừa cấp điện với dòng sau khi LED hỏng.
+
+## Kiến thức cần có
+
+Ôn điện áp thuận của LED và dòng qua các linh kiện nối tiếp.
+
+## Lý thuyết
+
+Khi LED đã dẫn, chỉ cần tăng nhẹ điện áp trên tiếp giáp cũng có thể làm dòng tăng mạnh. Điện trở nối tiếp giúp hạn chế mức tăng này. Dòng quá lớn làm nóng linh kiện và có thể phá hỏng nó.
+
+Bài này dùng nguồn 3 V và lấy 20 mA làm mốc cảnh báo. Mỗi lần chọn điện trở là một phép thử với LED mới. Chọn thời điểm để so sánh hai lần đo trong cùng phép thử.
+
+## Từng bước thực hành
+
+1. **Hạn dòng.** Ở thời điểm 0 giây, thử 220 Ω rồi 100 Ω. Dòng tăng từ khoảng 5 mA lên gần 11 mA.
+2. **Tìm biên.** Chọn 47 Ω. Dòng nhỉnh hơn 20 mA. Quan sát cảnh báo dù đèn vẫn sáng.
+3. **Bỏ điện trở trong mô phỏng.** Chọn dây nối ở 0 giây. Ghi dòng gần 100 mA, rồi xem sau một giây. LED hỏng làm hở mạch.
+
+## Thí nghiệm
+
+Sau khi đèn hỏng, so sánh U(A−K) với điện áp nguồn. Vì sao cả hai đều bằng 3 V? Chọn thay LED rồi đổi sang 220 Ω và xem lại sau một giây. Có dòng thì điện trở mới nhận một phần điện áp. Chỉ thử nối tắt trên mô phỏng.
+
+## Ngộ nhận thường gặp
+
+**Đèn càng sáng thì mạch càng tốt.** Độ sáng ban đầu không cho biết tuổi thọ. Cảnh báo dòng cho biết điều mà quầng sáng đã bão hòa không thể hiện được.
+
+## Thuật ngữ
+
+**Quá dòng** là khi dòng vượt giới hạn cho phép. **Hỏng hở mạch** nghĩa là đường dẫn bên trong linh kiện bị đứt.
+
+## Giới hạn mô hình
+
+Mô hình chọn điện trở nội 11 Ω và điện áp tiếp giáp 1,8 V ở 10 mA. Chỉ trường hợp dây nối được giả định hỏng sau một giây. Không có phép tính nhiệt. Thời gian hỏng và giới hạn dòng thực phụ thuộc linh kiện, nguồn và tản nhiệt.

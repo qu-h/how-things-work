@@ -1,0 +1,153 @@
+{
+  "lessonId": "practice-pinned-state",
+  "courseId": "system-design",
+  "moduleId": "practice-weak-points",
+  "order": 3,
+  "kind": "practice",
+  "practiceType": "spot",
+  "action": "new",
+  "family": "practice",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "designed-to-scale.vercel.app",
+      "sourceId": "pinned-state",
+      "url": "https://designed-to-scale.vercel.app/#/practice/pinned-state"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "pinned-state",
+        "kind": "spot",
+        "title": "What stops this from autoscaling?",
+        "blurb": "You want servers to come and go with demand. Two things in this system won’t let them.",
+        "lesson": "stateless",
+        "level": "beginner",
+        "minutes": 2,
+        "legend": [
+          "req",
+          "res",
+          "fail"
+        ],
+        "gauges": [
+          {
+            "key": "fresh",
+            "label": "A new server starts with",
+            "icon": "server"
+          },
+          {
+            "key": "gone",
+            "label": "When a server is removed",
+            "icon": "power"
+          }
+        ],
+        "brief": [
+          "Traffic triples every evening, and you would like an autoscaler to add servers at six and take them away at midnight.",
+          "For that to work, a brand-new server must be able to handle anyone’s next request, and an old one must be able to vanish without anyone noticing."
+        ],
+        "ask": "Click the parts that tie a user to one particular server. There are two.",
+        "hint": "Click a part of the diagram, or a name above, to see what a brand-new server would know about it.",
+        "undo": "Back to two servers",
+        "start": {
+          "values": {
+            "fresh": [
+              "?",
+              "none"
+            ],
+            "gone": [
+              "?",
+              "none"
+            ]
+          }
+        },
+        "targets": {
+          "sess": {
+            "name": "Sessions",
+            "right": true,
+            "title": "They pin every user to one server",
+            "why": [
+              "Alice’s login and cart live in Server A’s memory. The autoscaler starts Server B, the load balancer sends her next request there, and B has never heard of her: she is asked to sign in again.",
+              "Move sessions into a shared store, or carry them in a signed token. Then any server can take any request."
+            ],
+            "values": {
+              "fresh": [
+                "no sessions",
+                "bad"
+              ],
+              "gone": [
+                "its users are signed out",
+                "bad"
+              ]
+            },
+            "see": "stateless/5"
+          },
+          "files": {
+            "name": "Uploads",
+            "right": true,
+            "title": "They live on one machine’s disk",
+            "why": [
+              "Alice uploads an avatar and Server A saves it to its own disk. Her next page comes from the new server, which has no such file: a broken image. When the autoscaler removes Server A at midnight, the file is gone for good.",
+              "Files are state too. They belong in object storage, where every server, and a CDN, can reach them."
+            ],
+            "values": {
+              "fresh": [
+                "no files",
+                "bad"
+              ],
+              "gone": [
+                "its uploads are lost",
+                "bad"
+              ]
+            },
+            "see": "stateless/9"
+          },
+          "db": {
+            "name": "Database",
+            "right": false,
+            "title": "This is where state belongs",
+            "why": [
+              "The database runs on its own machine, and every server reads and writes the same one. A new server sees all of the data the moment it starts, and a removed one takes nothing with it.",
+              "It will have limits of its own one day, but it doesn’t tie anyone to a server."
+            ],
+            "values": {
+              "fresh": [
+                "all the data",
+                "good"
+              ],
+              "gone": [
+                "nothing is lost",
+                "good"
+              ]
+            },
+            "see": "stateless/9"
+          },
+          "lb": {
+            "name": "Load balancer",
+            "right": false,
+            "title": "It is what lets servers come and go",
+            "why": [
+              "The load balancer gives the fleet one address and spreads requests over whichever servers are healthy. Add a server and it gets a share; remove one and the rest take over.",
+              "It only works if every server can answer every request, which is the real question here."
+            ],
+            "values": {
+              "fresh": [
+                "a share of the traffic",
+                "good"
+              ],
+              "gone": [
+                "the others take over",
+                "good"
+              ]
+            },
+            "see": "load-balancing/2"
+          }
+        },
+        "takeaway": "A server should keep nothing that must outlive the request. Sessions go to a store or a token, files to object storage, data to the database.",
+        "see": "stateless/6"
+      }
+    }
+  ]
+}

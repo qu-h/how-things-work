@@ -1,0 +1,131 @@
+{
+  "lessonId": "schmitt",
+  "courseId": "electronics",
+  "moduleId": "op-amps",
+  "order": 5,
+  "kind": "lesson",
+  "action": "new",
+  "family": "circuit",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "electronics-101-six.vercel.app",
+      "sourceId": "schmitt",
+      "url": "https://electronics-101-six.vercel.app/schmitt"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://electronics-101-six.vercel.app/schmitt",
+      "sourceUrl": "https://electronics-101-six.vercel.app/",
+      "routeRevalidated": true,
+      "sourceFile": "original/assets/index-D5regKeS.js",
+      "data": {
+        "id": "schmitt",
+        "title": "Hysteresis (Schmitt trigger)",
+        "cardTitle": "5. Schmitt<br />trigger",
+        "thumb": "schmitt",
+        "heading": "Hysteresis: no flicker at dusk",
+        "lede": "At dusk the light changes slowly, and it never holds quite still: a cloud, a moving leaf. A comparator set right at its switching point flickers on and off with every wobble. A resistor from the output back to the + input stops it: once the light comes on, the switching point moves out of the way, so it takes clearly more light to switch it off again. That gap is hysteresis, and a comparator with it is a Schmitt trigger.",
+        "features": [
+          [
+            "lamp",
+            "The lamp is set at dusk, and wobbles"
+          ],
+          [
+            "resistor",
+            "Add the feedback resistor"
+          ],
+          [
+            "flow",
+            "Two switching points, not one"
+          ]
+        ],
+        "params": [
+          {
+            "key": "light",
+            "part": "lamp",
+            "label": "Lamp brightness",
+            "type": "range",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "value": 33,
+            "unit": "%",
+            "hint": "It wobbles a little either side of this, as daylight does."
+          },
+          {
+            "key": "rf",
+            "part": "rf",
+            "also": [
+              "circuit",
+              "u1"
+            ],
+            "label": "Feedback resistor",
+            "type": "choice",
+            "value": 0
+          }
+        ],
+        "live": true,
+        "chart": true,
+        "callouts": [
+          {
+            "anchor": "part:lamp",
+            "icon": "lamp",
+            "title": "Desk Lamp",
+            "body": "At dusk, and never<br />quite steady.",
+            "x": -160,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 150,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:u1",
+            "icon": "opamp",
+            "title": "Op-amp",
+            "body": "Its output feeds back<br />to its + input.",
+            "x": -505,
+            "y": -372,
+            "w": 250,
+            "side": "bottom",
+            "at": 90,
+            "leg": 40,
+            "ring": true
+          },
+          {
+            "anchor": "part:led-red",
+            "icon": "led",
+            "title": "Night Light",
+            "body": "Flickers, until the<br />feedback is added.",
+            "x": -505,
+            "y": 0,
+            "w": 238,
+            "side": "right",
+            "at": 50,
+            "leg": 36,
+            "ring": true
+          },
+          {
+            "anchor": "part:ldr",
+            "icon": "sun",
+            "title": "Light Sensor",
+            "body": "Top of a divider<br />into the − input.",
+            "x": 210,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 50,
+            "leg": 30,
+            "ring": true
+          }
+        ]
+      },
+      "omittedExpressions": 7
+    }
+  ]
+}

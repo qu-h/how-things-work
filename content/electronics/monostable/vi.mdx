@@ -1,0 +1,37 @@
+## Mục tiêu học tập
+
+Giải thích cách một lần nhấn làm đèn cầu thang sáng trong một khoảng thời gian xác định. Chọn R và C để thay đổi khoảng đó.
+
+## Kiến thức cần có
+
+Tụ điện tích điện khi có dòng nạp. Điện trở càng lớn thì dòng nạp ban đầu càng nhỏ với cùng điện áp nguồn.
+
+## Lý thuyết
+
+Ở trạng thái chờ, chân xả của vi mạch 555 giữ tụ ở 0 V. Một xung ngắn kéo chân kích xuống dưới 2 V. Đầu ra chuyển lên mức cao, điốt phát quang (LED) sáng và chân xả ngừng dẫn. Tụ bắt đầu nạp qua R.
+
+Với nguồn 6 V, khi điện áp tụ đạt 4 V, mạch chuyển về mức thấp và xả tụ. Lúc này chênh lệch giữa nguồn và tụ chỉ còn một phần ba ban đầu. Theo quy luật nạp theo hàm mũ, độ rộng xung bằng ln(3) × RC, xấp xỉ 1,1 RC với R tính bằng ôm và C tính bằng fara.
+
+## Từng bước thực hành
+
+1. **Kích xung.** Đặt R = 20 kΩ và C = 50 µF. Bấm Kích một xung rồi quan sát LED.
+2. **Tìm ngưỡng.** Tạm dừng và tiến từng bước quanh 1,10 s. Đường điện áp chạm ngưỡng 4 V rồi hạ về 0 V.
+3. **Đổi thời gian.** Tăng R lên 40 kΩ và kích lại. So sánh thời gian mức cao với lần đầu.
+
+## Thí nghiệm
+
+Giữ R ở 40 kΩ. Muốn LED sáng khoảng 4,4 s thì cần tụ nào? Thử 100 µF. Tích RC bằng 4 s và độ rộng xung khoảng 4,39 s.
+
+## Ngộ nhận thường gặp
+
+- Nhả nút ngay không làm đèn tắt ngay. Mạch nhớ trạng thái cho đến khi tụ đạt ngưỡng.
+- Đường 2 V là ngưỡng của chân kích. Tụ đi qua 2 V trong lúc nạp vẫn chưa kết thúc xung.
+
+## Thuật ngữ
+
+- **Đơn ổn** là chế độ có một trạng thái bền, ở đây là chờ với đầu ra thấp.
+- **Độ rộng xung** là khoảng thời gian đầu ra duy trì mức cao.
+
+## Giới hạn mô hình
+
+Tín hiệu kích ngắn và tụ xả tức thời. Bấm kích lại sẽ bắt đầu lượt mô phỏng mới. Mô hình bỏ qua dòng rò, sai số linh kiện và thời gian trễ. Đồ thị lấy mẫu nên cạnh xả có thể hơi nghiêng.

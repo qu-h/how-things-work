@@ -1,0 +1,216 @@
+{
+  "lessonId": "arduino-board",
+  "courseId": "arduino",
+  "moduleId": "getting-started",
+  "order": 1,
+  "kind": "lesson",
+  "action": "new",
+  "family": "arduino",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "learn-arduino-red.vercel.app",
+      "sourceId": "board",
+      "url": "https://learn-arduino-red.vercel.app/"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://learn-arduino-red.vercel.app/",
+      "sourceUrl": "https://learn-arduino-red.vercel.app/",
+      "routeRevalidated": false,
+      "sourceFile": "original/assets/main-3CRPKzgL.js",
+      "data": {
+        "id": "board",
+        "title": "Meet the board",
+        "cardTitle": "1. Meet the<br />board",
+        "thumb": "board",
+        "heading": "Arduino Uno",
+        "lede": "The Arduino Uno is a popular microcontroller board based on the ATmega328P. It’s easy to use and perfect for learning electronics, programming, and prototyping.",
+        "features": [
+          [
+            "chip",
+            "Open-source hardware"
+          ],
+          [
+            "bulb",
+            "Wide community support"
+          ],
+          [
+            "gear",
+            "Used in education, hobby projects, and<br />real-world applications"
+          ]
+        ],
+        "pinout": [
+          [
+            "D0–D13",
+            "Digital I/O",
+            "Read buttons, drive LEDs. ~3, 5, 6, 9, 10, 11 do PWM.",
+            "#2a56a3"
+          ],
+          [
+            "A0–A5",
+            "Analog in",
+            "10-bit readings, 0–1023 for 0–5 V.",
+            "#1aa3a1"
+          ],
+          [
+            "5V · 3.3V",
+            "Power out",
+            "Regulated supply for sensors and modules.",
+            "#d64a3a"
+          ],
+          [
+            "GND",
+            "Ground",
+            "Every circuit returns here.",
+            "#2f3547"
+          ],
+          [
+            "VIN",
+            "Power in",
+            "Raw jack voltage, 7–12 V.",
+            "#c0652d"
+          ],
+          [
+            "RESET",
+            "Reset",
+            "Pull LOW to restart the sketch.",
+            "#8e9094"
+          ]
+        ],
+        "example": [
+          "<code>setup()</code> runs once when the board powers up or resets.",
+          "<code>pinMode(LED_BUILTIN, OUTPUT)</code> makes pin 13 — wired to the on-board “L” LED — an output.",
+          "<code>loop()</code> then repeats forever. <code>digitalWrite(…, HIGH)</code> puts 5 V on the pin and lights the LED.",
+          "Press <b>Run</b> to upload: watch TX/RX flicker, then the L LED come on. Click any part to learn what it does."
+        ],
+        "specs": [
+          [
+            "Microcontroller",
+            "ATmega328P"
+          ],
+          [
+            "Operating voltage",
+            "5 V"
+          ],
+          [
+            "Input voltage",
+            "7–12 V"
+          ],
+          [
+            "Digital I/O pins",
+            "14 (6 PWM)"
+          ],
+          [
+            "Analog inputs",
+            "6"
+          ],
+          [
+            "Flash memory",
+            "32 KB"
+          ],
+          [
+            "SRAM / EEPROM",
+            "2 KB / 1 KB"
+          ],
+          [
+            "Clock speed",
+            "16 MHz"
+          ],
+          [
+            "Size",
+            "68.6 × 53.4 mm"
+          ]
+        ],
+        "params": [],
+        "code": "void setup() {\n  pinMode(LED_BUILTIN, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(LED_BUILTIN, HIGH);\n  delay(1000);\n}",
+        "callouts": [
+          {
+            "anchor": "usb",
+            "icon": "usb",
+            "tall": true,
+            "title": "USB Port",
+            "body": "Connects to your computer<br />for programming and power.",
+            "x": -498,
+            "y": -314,
+            "w": 275,
+            "side": "bottom",
+            "at": 131,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "mcu",
+            "via": "mcuWay",
+            "icon": "chip",
+            "title": "Microcontroller",
+            "body": "ATmega328P runs<br />your code.",
+            "x": -112,
+            "y": -347,
+            "w": 268,
+            "side": "bottom",
+            "at": 84
+          },
+          {
+            "anchor": "digital",
+            "icon": "pins",
+            "title": "Digital Pins",
+            "body": "Pins 0–13 for digital<br />input/output.<br />(~ PWM on some pins)",
+            "x": 263,
+            "y": -301,
+            "w": 255,
+            "side": "left",
+            "at": 59,
+            "leg": 36,
+            "approach": "above"
+          },
+          {
+            "anchor": "jack",
+            "icon": "bolt",
+            "title": "Power Jack",
+            "body": "External DC power<br />(7–12V recommended).",
+            "x": -498,
+            "y": 125,
+            "w": 253,
+            "side": "top",
+            "at": 89,
+            "leg": 48,
+            "ring": true
+          },
+          {
+            "anchor": "power",
+            "icon": "plug",
+            "title": "Power Pins",
+            "body": "5V, 3.3V, GND and<br />VIN for power.",
+            "x": -198,
+            "y": 195,
+            "w": 225,
+            "side": "top",
+            "at": 75,
+            "leg": 32,
+            "ring": true
+          },
+          {
+            "anchor": "analog",
+            "icon": "wave",
+            "wide": true,
+            "title": "Analog Pins",
+            "body": "A0–A5 for reading<br />analog signals.",
+            "x": 270,
+            "y": 183,
+            "w": 223,
+            "side": "left",
+            "at": 54,
+            "leg": 46,
+            "ring": true
+          }
+        ],
+        "sim": "builtin"
+      },
+      "omittedExpressions": 0
+    }
+  ]
+}

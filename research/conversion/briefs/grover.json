@@ -1,0 +1,324 @@
+{
+  "lessonId": "grover",
+  "courseId": "security",
+  "moduleId": "quantum",
+  "order": 4,
+  "kind": "lesson",
+  "action": "new",
+  "family": "scene",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "well-kept-secrets.vercel.app",
+      "sourceId": "grover",
+      "url": "https://well-kept-secrets.vercel.app/#/grover/1"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "grover",
+        "title": "Grover’s Algorithm",
+        "summary": "Quantum search: how it finds a needle in √N steps, and why AES-256 and Bitcoin mining barely notice.",
+        "minutes": 13,
+        "level": "intermediate",
+        "metrics": [
+          "keyBits",
+          "searchSteps",
+          "rightOdds"
+        ],
+        "legend": [
+          "key",
+          "req",
+          "qubit",
+          "bit"
+        ],
+        "goals": [
+          {
+            "text": "How marking and reflecting grow the right answer",
+            "step": 3
+          },
+          {
+            "text": "Why the speed-up is a square root",
+            "step": 6
+          },
+          {
+            "text": "Why AES-128 is still out of reach in practice",
+            "step": 7
+          },
+          {
+            "text": "What to do about it: longer keys",
+            "step": 9
+          }
+        ],
+        "steps": [
+          {
+            "short": "A search",
+            "chapter": "setup",
+            "title": "One right key, nothing to guide you",
+            "body": [
+              "Finding an AES key is a pure search. There is a list of possible keys, one of them is right, and the only test is to try a key and see whether the message decrypts. No clue says you are getting warmer.",
+              "Take a toy cipher with 8 keys, numbered 0 to 7, where key 5 is right. An ordinary computer tries them one by one: half of them on average, all 8 if it is unlucky. A real AES-128 key is one of 2¹²⁸."
+            ],
+            "metrics": {
+              "keyBits": "3 bits (8 keys)",
+              "searchSteps": "4 on average",
+              "rightOdds": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Even mix",
+            "chapter": "technique",
+            "title": "Start with every key at once",
+            "body": [
+              "The Machine puts 3 qubits into an even mix of all 8 keys. Each key gets the same amplitude, 0.35, which squared gives a 1 in 8 chance (12.5%).",
+              "Reading the register now would just pick a key at random, no better than one ordinary guess. The work is to tilt the amplitudes towards key 5 before anyone looks."
+            ],
+            "changes": [
+              "~ the Machine switched on"
+            ],
+            "metrics": {
+              "keyBits": "3 bits (8 keys)",
+              "searchSteps": "—",
+              "rightOdds": "12.5%"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Mark it",
+            "chapter": "technique",
+            "title": "Flip the sign of the right key",
+            "body": [
+              "The test “does this key decrypt the message?” is built into the circuit. Run on the mix, it flips the sign of the right key’s amplitude, from +0.35 to −0.35, and leaves the other seven alone.",
+              "Reading would still give a random key, because a chance is the amplitude squared and the minus sign disappears. Yet key 5 is now different from the rest, and the next move can use that."
+            ],
+            "metrics": {
+              "keyBits": "3 bits (8 keys)",
+              "searchSteps": "—",
+              "rightOdds": "12.5%"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Reflect",
+            "chapter": "insight",
+            "title": "Reflect every amplitude about the average",
+            "body": [
+              "The second move mirrors each amplitude around the average of all eight. The average is now 0.27. The seven keys sit just above it and drop to 0.18; key 5 sits far below it and jumps to 0.88.",
+              "This is interference at work: the wrong keys partly cancel and the right one builds up. Key 5 now comes out 78% of the time, after one round."
+            ],
+            "changes": [
+              "+ one round: 12.5% → 78%"
+            ],
+            "metrics": {
+              "keyBits": "3 bits (8 keys)",
+              "searchSteps": "1 round",
+              "rightOdds": "78%"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Again",
+            "chapter": "technique",
+            "title": "Two rounds: 95%",
+            "body": [
+              "Mark and reflect once more. Key 5’s amplitude climbs to 0.97, so reading the register gives the right key 95% of the time. The Machine hands it back, and one ordinary test confirms it.",
+              "Two rounds against 4 tries on average sounds like a small win. The gap is what grows as the list gets longer."
+            ],
+            "metrics": {
+              "keyBits": "3 bits (8 keys)",
+              "searchSteps": "2 rounds",
+              "rightOdds": "95%"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Overshoot",
+            "chapter": "tradeoff",
+            "title": "One round too many makes it worse",
+            "body": [
+              "A third round overshoots: key 5 falls back to 0.57, a 33% chance. Each round turns the amplitudes a fixed amount, like a hand moving round a clock, so going past the target swings it away again.",
+              "The fix is easy: the right number of rounds depends only on how many keys there are, so it is worked out before the run. Then you stop and read."
+            ],
+            "metrics": {
+              "keyBits": "3 bits (8 keys)",
+              "searchSteps": "3 rounds",
+              "rightOdds": "33%"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Square root",
+            "chapter": "insight",
+            "title": "The square root of the work",
+            "body": [
+              "Lov Grover, at Bell Labs, published the method in 1996. For N possibilities it needs about √N rounds (more exactly 0.8 × √N): for a million items about 800 rounds, against 500,000 tries on average. In 1997 others proved no quantum search of this kind can do better.",
+              "For keys, the square root halves the bits: √(2¹²⁸) = 2⁶⁴. So against Grover, AES-128 behaves like a 64-bit key and AES-256 like a 128-bit key. A big speed-up, but nothing like Shor’s collapse of RSA."
+            ],
+            "metrics": {
+              "keyBits": "128 bits",
+              "searchSteps": "2⁶⁴ rounds",
+              "rightOdds": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Slow steps",
+            "chapter": "problem",
+            "title": "2⁶⁴ rounds, one after another",
+            "body": [
+              "2⁶⁴ is about 18 billion billion. Each round is a long quantum circuit running on error-corrected qubits, far slower than one ordinary instruction, and every round must wait for the one before it.",
+              "Even at a million rounds a second, faster than any machine on anyone’s roadmap, 2⁶⁴ rounds would take about 585,000 years. NIST says AES-128 “will remain secure for decades to come”."
+            ],
+            "metrics": {
+              "keyBits": "128 bits",
+              "searchSteps": "2⁶⁴ rounds",
+              "rightOdds": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "No sharing",
+            "chapter": "insight",
+            "title": "Splitting the search barely helps",
+            "body": [
+              "An ordinary search splits neatly: give 1,000 computers a thousandth of the keys each and it finishes 1,000 times sooner. Grover’s rounds don’t split that way.",
+              "Each machine still has to run √ of its own share in sequence. A million quantum computers working together finish only about 1,000 times sooner, the square root of a million."
+            ],
+            "metrics": {
+              "keyBits": "128 bits",
+              "searchSteps": "2⁶⁴ ÷ √machines",
+              "rightOdds": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "AES-256",
+            "chapter": "solution",
+            "title": "If in doubt, a longer key",
+            "body": [
+              "Against Grover, AES-256 still needs 2¹²⁸ rounds, the same count that makes AES-128 safe from ordinary computers today. Nothing in AES has to be redesigned; at most the key gets longer.",
+              "NIST’s final guidance of October 2026 expects no forced move away from AES: AES-128 and up stay acceptable, and its post-quantum standards are graded against AES key search, AES-128 for the lowest level and AES-256 for the highest. The US NSA’s CNSA 2.0 rules require AES-256 for national security systems."
+            ],
+            "changes": [
+              "~ AES-128 → AES-256"
+            ],
+            "metrics": {
+              "keyBits": "256 bits",
+              "searchSteps": "2¹²⁸ rounds",
+              "rightOdds": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Hashes & mining",
+            "chapter": "insight",
+            "title": "Hashes and Bitcoin mining barely notice",
+            "body": [
+              "Finding an input that gives a chosen SHA-256 hash drops from 2²⁵⁶ tries to 2¹²⁸ rounds: still far out of reach. Bitcoin mining is a search too, for a nonce whose hash falls below a target (module 09).",
+              "Grover would help a miner in principle, but mining chips already compute vast numbers of hashes every second, and slow error-corrected rounds cannot keep pace. A 2017 study by Aggarwal and colleagues judged mining “relatively resistant” to quantum speed-up for the next 10 years for exactly that reason."
+            ],
+            "metrics": {
+              "keyBits": "—",
+              "searchSteps": "2¹²⁸ for SHA-256",
+              "rightOdds": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Recap",
+            "chapter": "recap",
+            "title": "Recap: Grover’s algorithm",
+            "body": [
+              "Grover’s search marks the right answer by flipping its sign, then reflects about the average so it grows. About √N rounds find it, so key search loses half its bits.",
+              "The rounds are slow and must run in sequence, and splitting the work barely helps. Moving to AES-256 restores the margin; hashes and mining hardly notice."
+            ],
+            "metrics": {
+              "keyBits": "256 bits",
+              "searchSteps": "2¹²⁸ rounds",
+              "rightOdds": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": []
+            }
+          }
+        ]
+      },
+      "omittedExpressions": 66
+    }
+  ]
+}

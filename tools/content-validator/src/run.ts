@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import ts from "typescript";
+import { conversionReport } from "./conversion";
 import { parseContent, readContentTree, workspaceRoot, type ContentTree } from "@htw/learning-engine/server";
 
 export function registryIds(source: string): string[] {
@@ -38,7 +39,7 @@ export function run(source: string, tree: ContentTree) {
   }
 }
 
-export function validateRepository(root = workspaceRoot()) {
+export function validateRepository(root = workspaceRoot(), args: string[] = []) {
   const path = join(root, "apps/web/src/simulations/registry.ts");
   let source: string;
   try {
@@ -46,5 +47,19 @@ export function validateRepository(root = workspaceRoot()) {
   } catch {
     return { code: 1, message: path + ": Fix: provide a readable simulation registry." };
   }
-  return run(source, readContentTree(root));
+  const tree = readContentTree(root);
+  const result = run(source, tree);
+  const strict = args.includes("--strict-conversion");
+  const report = args.includes("--report-conversion");
+  if (!strict && !report) return result;
+  try {
+    const { count, checked, lines } = conversionReport(root, tree, report);
+    const level = strict ? "errors" : "warnings";
+    return {
+      code: result.code || (strict && count ? 1 : 0),
+      message: [result.message, `Conversion: ${checked} lessons, ${count} ${level}.`, ...lines].join("\n"),
+    };
+  } catch (error) {
+    return { code: 1, message: result.message + "\nresearch/conversion/plan.json: " + String(error) };
+  }
 }

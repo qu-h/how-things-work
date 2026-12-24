@@ -1,0 +1,322 @@
+{
+  "lessonId": "bitcoin-vs-quantum",
+  "courseId": "security",
+  "moduleId": "quantum",
+  "order": 9,
+  "kind": "lesson",
+  "action": "new",
+  "family": "scene",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "well-kept-secrets.vercel.app",
+      "sourceId": "bitcoin-vs-quantum",
+      "url": "https://well-kept-secrets.vercel.app/#/bitcoin-vs-quantum/1"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "bitcoin-vs-quantum",
+        "title": "Bitcoin vs Quantum",
+        "summary": "Which coins a quantum computer could steal, the ten-minute race on every spend, and the fight over what to do.",
+        "minutes": 13,
+        "level": "intermediate",
+        "metrics": [
+          "btcExposed",
+          "quantumSafe",
+          "sigSize"
+        ],
+        "legend": [
+          "coin",
+          "key",
+          "ether"
+        ],
+        "goals": [
+          {
+            "text": "Which coins have exposed keys",
+            "step": 2
+          },
+          {
+            "text": "Why every spend opens a race",
+            "step": 5
+          },
+          {
+            "text": "What post-quantum signatures cost",
+            "step": 6
+          },
+          {
+            "text": "The fixes on the table, and the fight",
+            "step": 8
+          }
+        ],
+        "steps": [
+          {
+            "short": "Coins and keys",
+            "chapter": "setup",
+            "title": "Every coin is locked to a curve key",
+            "body": [
+              "Bitcoins are locked to public keys on an elliptic curve, and spending them takes a signature from the matching private key (module 09). Both Bitcoin’s signature schemes, ECDSA and Schnorr, use that curve.",
+              "Shor’s algorithm turns a public key into its private key (lesson 3). Whoever does that can sign for the coins and move them. Mining is not the worry: Grover barely helps there (lesson 4)."
+            ],
+            "metrics": {
+              "btcExposed": "?",
+              "quantumSafe": "no",
+              "sigSize": "64–72 bytes"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Hidden keys",
+            "chapter": "insight",
+            "title": "A hash hides the key, for now",
+            "body": [
+              "Most modern addresses don’t show the public key at all, only a hash of it. A quantum computer can’t run a hash backwards, so a thief has nothing to work on while the coins sit still.",
+              "The key appears only when the coins are spent, inside the signed transaction. From then on it is public for ever."
+            ],
+            "metrics": {
+              "btcExposed": "?",
+              "quantumSafe": "while unspent",
+              "sigSize": "64–72 bytes"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Exposed",
+            "chapter": "problem",
+            "title": "About a third of all bitcoin is exposed",
+            "body": [
+              "Some keys are already in the open: the oldest outputs show the key outright, reused addresses revealed theirs on the first spend, and Taproot addresses contain one (next step).",
+              "In March 2026 Google’s quantum team counted about 6.9 million bitcoin behind visible keys, roughly a third of the supply. Earlier estimates ranged from about 4 million to 10 million, depending on what is counted."
+            ],
+            "changes": [
+              "! ~6.9 million BTC behind visible keys"
+            ],
+            "metrics": {
+              "btcExposed": "~6.9 million",
+              "quantumSafe": "no",
+              "sigSize": "64–72 bytes"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Satoshi",
+            "chapter": "problem",
+            "title": "Satoshi’s million coins",
+            "body": [
+              "Bitcoin’s anonymous creator, Satoshi Nakamoto, is thought to have mined around a million coins in 2009 and 2010; estimates run from about 600,000 to 1.1 million. They have never moved.",
+              "They sit in the oldest kind of output, which shows the public key openly. Nobody can move them to safety without Satoshi’s keys, so they would be the first prize for a quantum thief."
+            ],
+            "metrics": {
+              "btcExposed": "~1 million (Satoshi)",
+              "quantumSafe": "no",
+              "sigSize": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Taproot",
+            "chapter": "problem",
+            "title": "Taproot put keys back on show",
+            "body": [
+              "Taproot, Bitcoin’s upgrade of November 2021, made spending more private and flexible. But each Taproot address contains a public key, in a slightly disguised “tweaked” form, right on the blockchain.",
+              "Against a quantum attacker that is as exposed as Satoshi’s coins. Google’s 2026 paper called it, from the standpoint of quantum security, “a security regression”."
+            ],
+            "metrics": {
+              "btcExposed": "~6.9 million",
+              "quantumSafe": "no",
+              "sigSize": "64 bytes"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Mempool race",
+            "chapter": "problem",
+            "title": "Every spend opens a ten-minute race",
+            "body": [
+              "Even a careful user with a fresh address is exposed once they spend. The transaction, key included, waits in the mempool for about ten minutes on average until a miner puts it in a block.",
+              "Google estimated in 2026 that a fast quantum computer, prepared in advance, could crack a key in about 9 minutes, then send a competing transaction paying itself. Under ideal assumptions it would win slightly less than 41% of races."
+            ],
+            "changes": [
+              "! spend → key public → race"
+            ],
+            "metrics": {
+              "btcExposed": "every spend",
+              "quantumSafe": "no",
+              "sigSize": "64–72 bytes"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Bigger signatures",
+            "chapter": "tradeoff",
+            "title": "Quantum-safe signatures are bulky",
+            "body": [
+              "The real fix is post-quantum signatures, and they are big. A Schnorr signature is 64 bytes and an ECDSA one up to 72. NIST’s lattice signature ML-DSA-44 is 2,420 bytes, and the hash-based SLH-DSA is 7,856 in its smallest version.",
+              "Falcon, due to become the standard FN-DSA, is the most compact at 666 bytes. Blocks have fixed room, so bigger signatures mean fewer transactions per block and higher fees."
+            ],
+            "metrics": {
+              "btcExposed": "—",
+              "quantumSafe": "yes, at a cost",
+              "sigSize": "666 to 7,856 bytes"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "BIP-360",
+            "chapter": "solution",
+            "title": "A first step: hide the key again",
+            "body": [
+              "The leading proposal, BIP-360, began in 2024 as “Pay to Quantum Resistant Hash” and is now called Pay-to-Merkle-Root (P2MR). It joined Bitcoin’s official list of proposals as a draft in February 2026.",
+              "It would create a Taproot-like address that never shows a public key until spent, protecting coins at rest. Real post-quantum signatures, needed to close the mempool race, are left to a further proposal."
+            ],
+            "changes": [
+              "+ P2MR: no key on show"
+            ],
+            "metrics": {
+              "btcExposed": "fewer (at rest)",
+              "quantumSafe": "partly",
+              "sigSize": "64 bytes"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Freeze?",
+            "chapter": "tradeoff",
+            "title": "Freeze the exposed coins?",
+            "body": [
+              "In July 2025 developer Jameson Lopp proposed a deadline: after a few years, coins left in quantum-vulnerable addresses could no longer move normally, rather than be left for a thief. Now a draft called BIP-361, it lets owners recover coins through a quantum-safe rescue process.",
+              "Satoshi’s coins could not use it and would stay locked. Critics say this breaks Bitcoin’s promise that nobody can block your coins. Lopp calls it a contingency plan he hopes is never needed; nothing had been adopted by late 2026."
+            ],
+            "metrics": {
+              "btcExposed": "frozen, or stolen?",
+              "quantumSafe": "disputed",
+              "sigSize": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Not just Bitcoin",
+            "chapter": "insight",
+            "title": "Ethereum has the same problem",
+            "body": [
+              "Ethereum and most other blockchains use the same kind of elliptic-curve signatures. Any account that has ever sent a transaction has revealed its public key.",
+              "The Ethereum Foundation set up a dedicated post-quantum team in January 2026, and in late November pulled its target for upgrading the core protocol forward to mid-2028."
+            ],
+            "metrics": {
+              "btcExposed": "—",
+              "quantumSafe": "no (yet)",
+              "sigSize": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Dec 2026",
+            "chapter": "insight",
+            "title": "December 2026: top priority",
+            "body": [
+              "Since May 2025 BlackRock’s bitcoin fund has warned investors that quantum computing could make Bitcoin’s cryptography “ineffective”. In 2026 the two proposals above joined Bitcoin’s official list as drafts.",
+              "On 3 December 2026 a group of Bitcoin Core developers made post-quantum signatures their “top priority”, promising concrete proposals by the end of January 2027. Upgrading a network with no one in charge takes years, which is why they are starting now."
+            ],
+            "metrics": {
+              "btcExposed": "~6.9 million",
+              "quantumSafe": "in progress",
+              "sigSize": "to be decided"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Recap",
+            "chapter": "recap",
+            "title": "Recap: Bitcoin vs quantum",
+            "body": [
+              "Bitcoin’s curve signatures fall to Shor. Coins behind visible keys, about 6.9 million BTC including Satoshi’s, could be stolen outright, and every spend opens a roughly ten-minute race.",
+              "Hashed addresses and P2MR protect coins at rest; only bulky post-quantum signatures close the race. Whether to freeze exposed coins is still an open fight."
+            ],
+            "metrics": {
+              "btcExposed": "~6.9 million",
+              "quantumSafe": "not yet",
+              "sigSize": "64 → 666+ bytes"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": []
+            }
+          }
+        ]
+      },
+      "omittedExpressions": 62
+    }
+  ]
+}

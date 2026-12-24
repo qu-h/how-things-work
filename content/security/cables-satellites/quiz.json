@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "cables-satellites",
+  "questions": [
+    {
+      "id": "fault",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Bước 5 khác bước 2 ở đâu?",
+        "en": "What changes in step 5 compared with step 2?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "B mang được lưu lượng",
+            "en": "B carries traffic"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "A đã sửa xong",
+            "en": "A is repaired"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Không còn cáp nào",
+            "en": "No cables remain"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "B còn hoạt động ngoài vùng hỏng nên dữ liệu đi qua được.",
+        "en": "B remains usable outside the affected area."
+      }
+    },
+    {
+      "id": "monitor",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Khi mất đường giám sát, điều gì chắc chắn xảy ra trong cảnh tua-bin?",
+        "en": "What follows directly from the turbine monitoring outage?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Cánh quạt dừng",
+            "en": "Blades stop"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Trung tâm mất số liệu từ xa",
+            "en": "Operations loses telemetry"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Vệ tinh rơi",
+            "en": "A satellite falls"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Bộ điều khiển tại chỗ có thể tiếp tục vận hành.",
+        "en": "Local control can continue operating."
+      }
+    },
+    {
+      "id": "fix",
+      "type": "single-choice",
+      "objectiveIds": [
+        "defense"
+      ],
+      "prompt": {
+        "vi": "Biện pháp nào giúp phát hiện tọa độ giả dù máy vẫn báo vị trí?",
+        "en": "What can detect a false fix while coordinates are still displayed?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Chỉ báo khi mất tín hiệu",
+            "en": "Only alert on signal loss"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Đọc lại cùng màn hình",
+            "en": "Read the same display again"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "So với cảm biến quán tính",
+            "en": "Compare with inertial sensing"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Nguồn độc lập giúp phát hiện chuyển động phi lý.",
+        "en": "An independent source can expose implausible motion."
+      }
+    }
+  ]
+}

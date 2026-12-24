@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "service-discovery",
+  "slug": "service-discovery",
+  "courseId": "system-design",
+  "moduleId": "architecture",
+  "order": 2,
+  "title": {
+    "vi": "Khám phá dịch vụ và cổng API",
+    "en": "Service Discovery & Gateways"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 13,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "service-discovery",
+  "parameters": [],
+  "steps": [
+    "fixed",
+    "replace",
+    "registry",
+    "churn",
+    "selection",
+    "dns",
+    "cold",
+    "ready",
+    "outage",
+    "policy",
+    "mesh",
+    "gateway",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "mechanism",
+      "text": {
+        "vi": "Giải thích vì sao địa chỉ cố định trở nên lỗi thời và cách tra đích theo tên.",
+        "en": "Explain how fixed addresses go stale and how to resolve a service name."
+      }
+    },
+    {
+      "id": "tradeoffs",
+      "text": {
+        "vi": "Phân biệt máy đang chạy với máy sẵn sàng và chọn nơi điều phối lưu lượng.",
+        "en": "Distinguish running from ready instances and decide where to route traffic."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — Service Discovery & Gateways",
+      "url": "https://designed-to-scale.vercel.app/#/service-discovery/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Kubernetes — Service",
+      "url": "https://kubernetes.io/docs/concepts/services-networking/service/",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Kubernetes — Liveness, Readiness, and Startup Probes",
+      "url": "https://kubernetes.io/docs/concepts/workloads/pods/probes/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

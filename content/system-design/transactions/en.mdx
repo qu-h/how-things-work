@@ -1,0 +1,47 @@
+## Learning objectives
+
+- Explain how two tickets can both claim seat 7.
+- Choose a safeguard for concurrent booking writes.
+- Separate reservation time from lock duration.
+
+## Prerequisites
+
+Know how to read, update and insert a table row.
+
+## Theory
+
+A **transaction** commits or rolls back a group of changes together. **Isolation** governs interactions between concurrent transactions. Each show and seat pair must have at most one valid ticket. Count confirmations as well as remaining seats.
+
+Pessimistic locking makes the next writer wait before deciding. Optimistic checks allow an earlier read but reject stale data at write time. Rules spanning several rows require reasoning about the whole set.
+
+## Step by step
+
+1. Find where the requests meet and note the ticket count.
+2. Compare zero remaining with two confirmations. Why would checking only the counter miss the error?
+3. Imagine wrapping each booking in BEGIN and COMMIT. Check whether the ticket count falls.
+4. Follow the reply to Ben and record the wait.
+5. Predict how many rows Ben changes after Ana claims the seat.
+6. Identify the value that invalidates Ben’s write.
+7. Try Ana first, then Ben first. Can either serial order yield two valid tickets?
+8. Repeat the query after the other commit and identify the new matching row, a phantom.
+9. Trace the diagonals. If both lock A first, who could hold B while waiting for A?
+10. Compare with step 8. Would seat 7 at another show conflict?
+11. Explain why Ben cannot buy the apparently free seat.
+12. Locate lock release and hold expiry. How do these times differ?
+13. Return to step 2 and name two missing safeguards.
+
+## Experiment
+
+Compare steps 4 and 5. Both issue one ticket, yet waiting drops by 38 ms. Move from step 11 to 12 and calculate the wait saved (2,998 ms). Did the payment service need to get faster?
+
+## Common misconceptions
+
+**Finding no ticket reserves the seat.** An empty result locks no future row in this PostgreSQL example. A unique constraint still checks the insert.
+
+## Glossary
+
+**Lost update** means a write masks a prior change. **Write skew** occurs when separate writes based on an earlier state break a shared rule. **Deadlock** means a cycle of lock waits.
+
+## Model limitations
+
+Steps are separate scenarios. Waits are illustrative, including zero for the version check. Transfers have no ticket counters. Refunds for late payment confirmations are outside the model.

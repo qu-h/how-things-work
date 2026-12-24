@@ -1,0 +1,241 @@
+{
+  "lessonId": "randomness",
+  "courseId": "security",
+  "moduleId": "secret-codes",
+  "order": 6,
+  "kind": "lesson",
+  "action": "new",
+  "family": "scene",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "well-kept-secrets.vercel.app",
+      "sourceId": "randomness",
+      "url": "https://well-kept-secrets.vercel.app/#/randomness/1"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "randomness",
+        "title": "Randomness",
+        "summary": "Weak random numbers broke Debian keys, the PS3 and Bitcoin wallets.",
+        "minutes": 12,
+        "level": "intermediate",
+        "metrics": [
+          "keys",
+          "realKeys",
+          "crackTime"
+        ],
+        "legend": [
+          "key"
+        ],
+        "goals": [
+          {
+            "text": "Why every key is only as good as its randomness",
+            "step": 0
+          },
+          {
+            "text": "Seeds, and how a guessable seed fails",
+            "step": 1
+          },
+          {
+            "text": "Debian, the PS3 and shared primes",
+            "step": 3
+          },
+          {
+            "text": "Where real randomness comes from",
+            "step": 7
+          },
+          {
+            "text": "Designs that need less luck",
+            "step": 8
+          }
+        ],
+        "steps": [
+          {
+            "short": "Coin flips",
+            "chapter": "setup",
+            "title": "Every key starts as random bits",
+            "body": [
+              "A 128-bit key should be 128 fair coin flips. Then Eve faces all 2¹²⁸ possibilities, as the brute-force lesson showed.",
+              "But that count assumes every flip was fair. If the coins are loaded, or Eve can guess how they were thrown, the real number of keys collapses, however long the key looks."
+            ],
+            "metrics": {
+              "keys": "2¹²⁸",
+              "realKeys": "2¹²⁸",
+              "crackTime": "longer than the universe"
+            },
+            "scene": {
+              "links": {}
+            }
+          },
+          {
+            "short": "Seeds",
+            "chapter": "technique",
+            "title": "Computers can’t flip coins",
+            "body": [
+              "A computer does exactly what it is told, so it can’t produce chance on its own. Instead a <b>pseudo-random generator</b> takes a small starting value, the <b>seed</b>, and stretches it into an endless stream of random-looking bits.",
+              "The stream looks random, but the same seed always gives the same stream. So the key is only as unpredictable as the seed."
+            ],
+            "metrics": {},
+            "scene": {
+              "entities": {},
+              "links": {}
+            }
+          },
+          {
+            "short": "Netscape",
+            "chapter": "problem",
+            "title": "The clock as a seed (1995)",
+            "body": [
+              "Netscape’s browser made the keys for its secure connections from a seed built out of the time of day and two process numbers. All of those can be guessed, or narrowed down a lot.",
+              "In 1995 two Berkeley students, Ian Goldberg and David Wagner, showed the key could be found in about 25 seconds on the same machine, and within minutes from elsewhere on the network."
+            ],
+            "changes": [
+              "~ the seed is the clock"
+            ],
+            "metrics": {
+              "realKeys": "guessable",
+              "crackTime": "25 seconds"
+            },
+            "scene": {
+              "entities": {},
+              "links": {}
+            }
+          },
+          {
+            "short": "Debian",
+            "chapter": "problem",
+            "title": "One line too many (2006–2008)",
+            "body": [
+              "In 2006 a Debian developer removed two lines from OpenSSL to silence warnings from a code-checking tool. One of them was the line that mixed randomness into the generator. The only randomness left was the process number: at most 32,767 values.",
+              "For almost two years, Debian and Ubuntu machines made SSH and SSL keys from that tiny pool. When it came to light in May 2008, attackers could simply list every possible key, and every affected key in the world had to be replaced."
+            ],
+            "changes": [
+              "~ only the process number is left"
+            ],
+            "metrics": {
+              "realKeys": "32,767",
+              "crackTime": "instant: all listed"
+            },
+            "scene": {
+              "entities": {},
+              "links": {}
+            }
+          },
+          {
+            "short": "PS3",
+            "chapter": "problem",
+            "title": "The same random number twice (2010)",
+            "body": [
+              "Some signature schemes, such as ECDSA, need a fresh secret random number for every single signature. Sony signed PlayStation 3 software with ECDSA and used the same number every time.",
+              "In December 2010 a group called fail0verflow showed that two signatures sharing that number give two equations with two unknowns. Solve them, and out comes Sony’s private signing key."
+            ],
+            "callout": {
+              "kind": "warn",
+              "text": "In August 2013 a flaw in Android’s random number generator made some Bitcoin wallet apps repeat these numbers. Thieves spotted the repeats on the public blockchain and took the coins."
+            },
+            "changes": [
+              "~ one number, used for every signature"
+            ],
+            "metrics": {
+              "realKeys": "one, every time",
+              "crackTime": "two signatures"
+            },
+            "scene": {
+              "entities": {},
+              "links": {}
+            }
+          },
+          {
+            "short": "Shared primes",
+            "chapter": "problem",
+            "title": "Keys made too early (2012)",
+            "body": [
+              "Routers and other small devices often make their RSA key the first time they switch on, before they have gathered any randomness. Many ended up with keys that shared one of their two secret primes with another device.",
+              "Finding a shared factor is easy with Euclid’s 2,300-year-old method, even when factoring is hopeless. In 2012 researchers scanned the internet this way and computed the private keys of 0.5% of the HTTPS servers they found."
+            ],
+            "metrics": {
+              "realKeys": "shared with others",
+              "crackTime": "seconds"
+            },
+            "scene": {
+              "entities": {},
+              "links": {}
+            }
+          },
+          {
+            "short": "Real noise",
+            "chapter": "technique",
+            "title": "Where real randomness comes from",
+            "body": [
+              "Real randomness comes from the physical world: the exact timing of key presses, network packets and disk activity, and noise circuits built into modern processors. The operating system mixes all of it into a pool and hands out seeds from there.",
+              "So the rule for programmers is short: ask the operating system for random numbers (on Linux, the <code>getrandom</code> call, added in 2014), and never use the clock or a language’s everyday random function for keys."
+            ],
+            "callout": {
+              "kind": "tip",
+              "text": "Cloudflare adds another source: a wall of lava lamps in its San Francisco office, filmed by a camera. The unpredictable blobs are mixed into its randomness."
+            },
+            "changes": [
+              "~ the operating system’s pool"
+            ],
+            "metrics": {
+              "realKeys": "2¹²⁸",
+              "crackTime": "longer than the universe"
+            },
+            "scene": {
+              "entities": {},
+              "links": {}
+            }
+          },
+          {
+            "short": "Less luck",
+            "chapter": "technique",
+            "title": "Designs that need less luck",
+            "body": [
+              "After the PS3, signature schemes stopped trusting luck for that per-signature number. Since 2013 a standard method derives it from the private key and the message instead, and newer schemes such as Ed25519 do this by design. A weak generator can no longer leak the key that way.",
+              "Encryption modes moved the same way: where a mode needs a number used once, a simple counter is often safer than a random draw."
+            ],
+            "metrics": {},
+            "scene": {
+              "entities": {},
+              "links": {}
+            }
+          },
+          {
+            "short": "AI?",
+            "chapter": "insight",
+            "title": "Can AI predict it?",
+            "body": [
+              "No known test can tell a good generator’s output from true chance. There is no pattern in it, so there is nothing for AI, or anything else, to learn.",
+              "Against a weak generator, any analysis wins, with or without AI. All the failures in this lesson were found by careful people, not by clever pattern-spotting."
+            ],
+            "metrics": {},
+            "scene": {
+              "entities": {},
+              "links": {}
+            }
+          },
+          {
+            "short": "Recap",
+            "chapter": "recap",
+            "title": "Recap",
+            "body": [
+              "A key is only as strong as the randomness it came from. Guessable seeds broke Netscape, one deleted line broke Debian, a repeated number gave away Sony’s key, and keys made too early shared their primes.",
+              "The scorecard: real randomness holds against brute force, quantum computers and AI. Bugs break it completely, and a single line can do it. The defence is to use the operating system’s generator and designs that need less luck."
+            ],
+            "metrics": {},
+            "scene": {
+              "entities": {},
+              "links": {}
+            }
+          }
+        ]
+      },
+      "omittedExpressions": 56
+    }
+  ]
+}

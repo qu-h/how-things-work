@@ -1,0 +1,24 @@
+## Scenario
+
+A delivery app needs short links, a feed and chat. Reads dominate, yet one popular post could trigger millions of updates.
+
+## Your task
+
+Answer 10 questions. Sketch the service boundaries. For each feature, decide what belongs on the write path, what can wait until a read and when it is safe to acknowledge success.
+
+## Takeaway
+
+Use the read-to-write ratio to decide where to precompute results. Check what happens when traffic concentrates on one account. In chat, separate durable storage from delivery to a device.
+
+## Review
+
+- [1. HLD & LLD · step 2](/en/lessons/hld-lld/?step=map)
+- [2. HLD & LLD · step 7](/en/lessons/hld-lld/?step=risk)
+- [3. Design a URL Shortener · step 7](/en/lessons/design-url-shortener/?step=cache)
+- [4. Design a URL Shortener · step 4](/en/lessons/design-url-shortener/?step=collision)
+- [5. Design a URL Shortener · step 8](/en/lessons/design-url-shortener/?step=redirect)
+- [6. Design a News Feed · step 5](/en/lessons/design-news-feed/?step=push)
+- [7. Design a News Feed · step 8](/en/lessons/design-news-feed/?step=hybrid)
+- [8. Design a Chat System · step 6](/en/lessons/design-chat/?step=commit)
+- [9. Design a Chat System · step 6](/en/lessons/design-chat/?step=commit)
+- [10. Design a Chat System · step 11](/en/lessons/design-chat/?step=failure)

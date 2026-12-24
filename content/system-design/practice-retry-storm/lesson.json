@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "practice-retry-storm",
+  "slug": "practice-retry-storm",
+  "courseId": "system-design",
+  "moduleId": "practice-incidents",
+  "order": 2,
+  "kind": "practice",
+  "practiceType": "incident",
+  "title": {
+    "vi": "Bão thử lại",
+    "en": "The retry storm"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 3,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "practice-retry-storm",
+  "parameters": [],
+  "steps": [
+    "choose"
+  ],
+  "learningObjectives": [
+    {
+      "id": "diagnose",
+      "text": {
+        "vi": "Tính số lần gọi khi yêu cầu liên tục thất bại.",
+        "en": "Count attempts when calls keep failing."
+      }
+    },
+    {
+      "id": "mitigate",
+      "text": {
+        "vi": "So sánh cách giảm tải với tỷ lệ đơn thành công.",
+        "en": "Compare load relief and order success rates."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — The retry storm",
+      "url": "https://designed-to-scale.vercel.app/#/practice/retry-storm",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "AWS — Timeouts, retries, and backoff with jitter",
+      "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

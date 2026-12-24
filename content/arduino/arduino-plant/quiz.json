@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "arduino-plant",
+  "questions": [
+    {
+      "id": "read",
+      "type": "single-choice",
+      "objectiveIds": [
+        "read"
+      ],
+      "prompt": {
+        "vi": "Với hai mốc 520 và 260, mã 390 cho kết quả nào?",
+        "en": "With endpoints 520 and 260, what does 390 yield?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "25%",
+            "en": "25%"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "50%",
+            "en": "50%"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "75%",
+            "en": "75%"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "390 cách đều hai mốc nên thanh chỉ thị đầy một nửa.",
+        "en": "390 is halfway between the endpoints, so the bar is half full."
+      }
+    },
+    {
+      "id": "compare",
+      "type": "single-choice",
+      "objectiveIds": [
+        "compare"
+      ],
+      "prompt": {
+        "vi": "Đúng 30% với ngưỡng mặc định, cây báo gì?",
+        "en": "At exactly 30% with default thresholds, what appears?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Vừa đủ",
+            "en": "Happy"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Cần tưới",
+            "en": "Water me"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Quá ướt",
+            "en": "Too wet"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Chỉ dưới 30% mới báo khát.",
+        "en": "Only values below 30% trigger thirst."
+      }
+    },
+    {
+      "id": "predict",
+      "type": "single-choice",
+      "objectiveIds": [
+        "predict"
+      ],
+      "prompt": {
+        "vi": "Tưới một lần ngay lúc đầu ở cửa sổ. Sau 500 ms được bao nhiêu?",
+        "en": "Water once at the start by the window. What appears after 500 ms?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "45%",
+            "en": "45%"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "75%",
+            "en": "75%"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "70%",
+            "en": "70%"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Từ 50 điểm, đất mất 5 rồi nhận 25.",
+        "en": "The soil starts at 50, loses 5 and gains 25."
+      }
+    }
+  ]
+}

@@ -17,7 +17,7 @@ const labels = {
 const x = (ratio: number) => 44 + 78 * ratio;
 const y = (v: number) => 202 - 36 * v;
 
-export default function RcView({ locale, parameters }: LessonViewProps) {
+export default function RcView({ locale, parameters, onParametersChange }: LessonViewProps) {
   const { resistance, capacitance, discharge } = parameters as Parameters;
   const lastStep = Math.round(5 * timeConstant({ resistance, capacitance, discharge }) / dt);
   const session = useSimulation(createRcModel, { dt, lastStep });
@@ -43,6 +43,18 @@ export default function RcView({ locale, parameters }: LessonViewProps) {
 
   return <section className="grid gap-3">
     <p className="font-semibold tabular-nums">{mode} · {reading}</p>
+    <div>
+      <span aria-hidden style={{ color: 'var(--accent)', opacity: voltage / volts, fontSize: 24 }}>●</span>
+      {' '}{vi ? 'Đèn báo điện áp tụ' : 'Capacitor voltage indicator'} · {fmt(100 * voltage / volts, 1)}%
+      <p>Q = {fmt(p.capacitance * voltage, 1)} µC · {p.discharge
+        ? (vi ? 'Tụ cấp điện qua R' : 'Capacitor supplies R')
+        : (vi ? 'Nguồn nạp tụ qua R' : 'Source charges through R')}</p>
+      <button type="button" className="rounded-lg bg-[var(--tint)] p-2"
+        onClick={() => onParametersChange({ discharge: !p.discharge })}>
+        {p.discharge ? (vi ? 'Nạp lại từ 0 V' : 'Recharge from 0 V')
+          : (vi ? 'Ngắt nguồn và xả từ 5 V' : 'Disconnect and discharge from 5 V')}
+      </button>
+    </div>
     <svg viewBox="0 0 466 246" width="100%" role="img" aria-label={
       (vi ? 'Điện áp tụ theo thời gian' : 'Capacitor voltage over time') +
       ' · ' + mode + ' · ' + atTau + ' · ' + reading

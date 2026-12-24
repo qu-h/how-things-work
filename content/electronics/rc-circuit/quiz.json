@@ -124,6 +124,47 @@
         "vi": "Mỗi khoảng τ giữ lại khoảng 36,8% giá trị đầu khoảng. Hai lần liên tiếp cho 0,368 × 0,368 ≈ 0,135.",
         "en": "Each τ leaves about 36.8% of the previous voltage. Applying that twice gives 0.368 × 0.368 ≈ 0.135."
       }
+    },
+    {
+      "id": "predict-trial",
+      "type": "single-choice",
+      "objectiveIds": [
+        "time"
+      ],
+      "prompt": {
+        "vi": "Giữ 5 kΩ, tăng từ 100 lên 400 µF. Thời gian xả từ 5 V xuống khoảng 1,84 V thay đổi thế nào?",
+        "en": "At 5 kΩ, change 100 to 400 µF. How long does the fall from 5 V to about 1.84 V take?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "Vẫn 0,5 s",
+            "en": "Still 0.5 s"
+          }
+        },
+        {
+          "id": "match",
+          "label": {
+            "vi": "Từ 0,5 lên 2 s",
+            "en": "From 0.5 to 2 s"
+          }
+        },
+        {
+          "id": "last",
+          "label": {
+            "vi": "Từ 2 xuống 0,5 s",
+            "en": "From 2 to 0.5 s"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "match"
+      ],
+      "explanation": {
+        "vi": "Mốc này ứng với một τ. Điện dung gấp bốn làm RC gấp bốn.",
+        "en": "This level occurs at one τ. Quadrupling capacitance quadruples RC."
+      }
     }
   ]
 }

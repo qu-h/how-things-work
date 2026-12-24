@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "pq-tls",
+  "questions": [
+    {
+      "id": "size",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Phần khóa lai phía máy khách dài bao nhiêu?",
+        "en": "How large is the hybrid client share?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "1.216 byte",
+            "en": "1,216 bytes"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "1.120 byte",
+            "en": "1,120 bytes"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "768 byte",
+            "en": "768 bytes"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Cộng 32 byte X25519 với 1.184 byte ML-KEM.",
+        "en": "Add 32 X25519 bytes to 1,184 ML-KEM bytes."
+      }
+    },
+    {
+      "id": "stop",
+      "type": "single-choice",
+      "objectiveIds": [
+        "deployment"
+      ],
+      "prompt": {
+        "vi": "Ở bước 8, điều gì xảy ra?",
+        "en": "What happens at step 8?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Chứng thư đổi mới",
+            "en": "Certificate renewed"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Bắt tay bị ngắt",
+            "en": "Handshake interrupted"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Khóa tự thu nhỏ",
+            "en": "Share shrinks automatically"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Tường lửa ngắt phiên khi lời chào còn thiếu.",
+        "en": "The firewall closes the session on a partial hello."
+      }
+    },
+    {
+      "id": "proof",
+      "type": "single-choice",
+      "objectiveIds": [
+        "deployment"
+      ],
+      "prompt": {
+        "vi": "Điều gì xác nhận nhóm của phiên?",
+        "en": "What confirms the session group?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Tỷ lệ mẫu",
+            "en": "Sample proportion"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Kích thước chứng thư",
+            "en": "Certificate size"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Nhóm đã thương lượng",
+            "en": "Negotiated group"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Máy chủ chọn một nhóm được cả hai hỗ trợ.",
+        "en": "The server selects a group supported by both peers."
+      }
+    }
+  ]
+}

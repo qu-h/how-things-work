@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "ml-kem",
+  "slug": "ml-kem",
+  "courseId": "security",
+  "moduleId": "post-quantum",
+  "order": 2,
+  "title": {
+    "vi": "ML-KEM từng bước",
+    "en": "ML-KEM Step by Step"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 13,
+  "prerequisites": [
+    "lattices"
+  ],
+  "renderer": "graph",
+  "simulationId": "ml-kem",
+  "parameters": [],
+  "steps": [
+    "kem",
+    "public",
+    "encode",
+    "decode",
+    "noise",
+    "observer",
+    "scale",
+    "transform",
+    "bytes",
+    "standard",
+    "implementation",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "mechanism",
+      "text": {
+        "vi": "Theo dõi dữ liệu công khai và bí mật chung.",
+        "en": "Trace public data and the shared secret."
+      }
+    },
+    {
+      "id": "tradeoffs",
+      "text": {
+        "vi": "Phân biệt phép tính minh họa với cơ chế đóng gói khóa chuẩn.",
+        "en": "Distinguish toy arithmetic from standardized encapsulation."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — ML-KEM Step by Step",
+      "url": "https://well-kept-secrets.vercel.app/#/ml-kem/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "NIST FIPS 203 — Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+      "url": "https://csrc.nist.gov/pubs/fips/203/final",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

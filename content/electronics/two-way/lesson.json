@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "two-way",
+  "slug": "two-way",
+  "courseId": "electronics",
+  "moduleId": "switches",
+  "order": 4,
+  "title": {
+    "vi": "Điều khiển đèn từ hai nơi",
+    "en": "Two-way switching"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 7,
+  "prerequisites": [
+    "closed-loop"
+  ],
+  "renderer": "2d",
+  "simulationId": "two-way",
+  "parameters": [
+    {
+      "id": "s1",
+      "type": "toggle",
+      "default": false,
+      "label": {
+        "vi": "S1 chọn dây dưới",
+        "en": "S1 selects lower traveller"
+      }
+    },
+    {
+      "id": "s2",
+      "type": "toggle",
+      "default": false,
+      "label": {
+        "vi": "S2 chọn dây dưới",
+        "en": "S2 selects lower traveller"
+      }
+    },
+    {
+      "id": "power",
+      "type": "toggle",
+      "default": true,
+      "label": {
+        "vi": "Bật nguồn 3 V",
+        "en": "Enable 3 V supply"
+      }
+    }
+  ],
+  "steps": [
+    "upper",
+    "downstairs",
+    "upstairs",
+    "reverse"
+  ],
+  "learningObjectives": [
+    {
+      "id": "path",
+      "text": {
+        "vi": "Lần theo hai dây nối để xác định khi nào đèn sáng.",
+        "en": "Trace the two travellers to determine when the light is on."
+      }
+    },
+    {
+      "id": "toggle",
+      "text": {
+        "vi": "Dự đoán kết quả khi gạt một hoặc cả hai công tắc.",
+        "en": "Predict the effect of flipping one switch or both."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Electronics 101 — Two-way switch",
+      "url": "https://electronics-101-six.vercel.app/two-way",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "College Physics 21.3 — Kirchhoff’s Rules",
+      "url": "https://pressbooks.bccampus.ca/collegephysics/chapter/kirchhoffs-rules/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

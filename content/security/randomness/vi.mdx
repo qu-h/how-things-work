@@ -1,0 +1,42 @@
+## Mục tiêu học tập
+
+Đếm các chuỗi đồng xác suất. Dự đoán hành vi của bộ sinh tất định. Chọn thời điểm tạo khóa.
+
+## Kiến thức cần có
+
+Một bit nhận giá trị 0 hoặc 1. Hai lựa chọn độc lập và đồng xác suất cho mỗi bit tạo ra bốn cặp có khả năng như nhau khi lấy hai bit.
+
+## Lý thuyết
+
+Một thiết bị vừa bật cần tạo khóa. Hệ điều hành thu thập dữ liệu từ các nguồn khó dự đoán để khởi tạo bộ sinh số giả ngẫu nhiên an toàn mật mã (CSPRNG). Sau đó bộ sinh có thể cấp nhiều byte từ trạng thái bí mật. Độ dài chuỗi trả về không cho biết lượng bất định ban đầu.
+
+Trong bài [chữ ký số](/vi/lessons/signatures), hãy phân biệt lúc tạo khóa với lúc ký. Cách ký tất định vẫn cần khóa bí mật được tạo an toàn.
+
+## Từng bước thực hành
+
+1. **Khóa đầu tiên** — Liệt kê các chuỗi từ 000 tới 111.
+2. **Cùng trạng thái** — Dự đoán hai kết quả khi chưa bổ sung dữ liệu mới.
+3. **Đồng hồ năm 1995** — Giải thích vì sao đồng hồ chính xác vẫn chưa đủ.
+4. **Debian 2006–2008** — Phân biệt sửa bộ sinh với thay khóa cũ.
+5. **Chữ ký năm 2010** — Phân biệt khóa dài hạn và giá trị dùng khi ký.
+6. **Khởi động sớm** — Chọn nhánh an toàn cho máy vừa bật.
+7. **Nguồn hệ thống** — Tìm điều kiện đã thay đổi từ bước trước.
+8. **Ký tất định** — Nêu giai đoạn vẫn cần nguồn ngẫu nhiên.
+9. **Máy học và mẫu lặp** — Xét chuỗi 01010101 rồi dự đoán bit kế nếu quy luật tiếp diễn.
+10. **Cấp khóa an toàn** — Quay về bước 6 và nêu cách xử lý lỗi.
+
+## Thí nghiệm
+
+Coi hai hộp trên giấy là hai thiết bị. Ghi cùng trạng thái S vào cả hai ở bước 2 và dự đoán đầu ra đầu tiên. Đến bước 6, chọn chờ hoặc cấp khóa. Sang bước 7, giải thích điều kiện để mỗi thiết bị tiếp tục.
+
+## Ngộ nhận thường gặp
+
+Một chuỗi có số bit 0 và 1 bằng nhau vẫn có thể hoàn toàn định trước. Hãy xét chuỗi 01010101.
+
+## Thuật ngữ
+
+Entropy mô tả độ bất định. Hạt giống là dữ liệu khởi tạo. Trạng thái là thông tin bộ sinh lưu và cập nhật giữa các lần cấp dữ liệu.
+
+## Giới hạn mô hình
+
+Cảnh chỉ mô tả trạng thái sẵn sàng. Không có khóa thật, phép đo entropy hay ước tính thời gian dò khóa. Không dùng chuỗi ví dụ làm bí mật.

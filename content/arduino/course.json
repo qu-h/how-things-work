@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "id": "arduino",
+  "slug": "arduino",
+  "title": {
+    "vi": "Arduino",
+    "en": "Arduino"
+  },
+  "modules": [
+    {
+      "id": "getting-started",
+      "title": {
+        "vi": "Làm quen với bo mạch",
+        "en": "Getting started"
+      },
+      "lessonIds": [
+        "arduino-board",
+        "arduino-blink",
+        "arduino-button",
+        "arduino-knob",
+        "arduino-rgb"
+      ]
+    },
+    {
+      "id": "inputs",
+      "title": {
+        "vi": "Đọc cảm biến và nút nhấn",
+        "en": "Inputs and sensors"
+      },
+      "lessonIds": [
+        "arduino-light",
+        "arduino-sensor",
+        "arduino-heat",
+        "arduino-plant",
+        "arduino-force"
+      ]
+    },
+    {
+      "id": "sound-motion",
+      "title": {
+        "vi": "Âm thanh và chuyển động",
+        "en": "Sound and motion"
+      },
+      "lessonIds": [
+        "arduino-sound",
+        "arduino-piano",
+        "arduino-motor",
+        "arduino-servo",
+        "arduino-stepper"
+      ]
+    },
+    {
+      "id": "projects",
+      "title": {
+        "vi": "Dự án",
+        "en": "Projects"
+      },
+      "lessonIds": [
+        "arduino-project"
+      ]
+    }
+  ]
+}

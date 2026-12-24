@@ -1,0 +1,44 @@
+## Learning objectives
+
+Distinguish REST resources, GraphQL fields and RPC methods in an API contract. Compare round trips, bytes and profile load time. Choose pagination and field changes that support older clients.
+
+## Prerequisites
+
+An app sends requests and a server replies. One second equals 1,000 milliseconds (ms).
+
+## Theory
+
+An API is an application programming interface. Imagine a profile with room for just a follower count. Downloading the entire list wastes bytes. If the profile response omits the count, the app must also make another request. Both problems can coexist.
+
+In REST, addresses identify resources and HTTP methods describe operations. GET reads, POST can create, PUT replaces, PATCH partially updates and DELETE removes. Repeating an identical PUT has the same intended effect. A create operation using POST needs separate duplicate protection.
+
+GraphQL lets clients select fields. RPC means remote procedure call. Even when the code looks like a local function call, a network failure can interrupt the reply.
+
+## Step by step
+
+1. List the four profile elements before looking for measurements.
+2. Match each GET path to the information it supplies.
+3. Hold the 48 KB response constant and compare 210 ms with 420 ms.
+4. Count phone requests, then gateway branches.
+5. Predict whether 0% unused data guarantees speed. Check the 3,800 ms reading.
+6. Locate both gRPC paths behind the gateway.
+7. Identify the boundary key for the next 20 entries.
+8. Cross out `name` on paper and identify the affected client.
+9. Choose an interface for a cacheable public resource and explain why.
+10. Trace a phone request through both branches and back.
+
+## Experiment
+
+Compare steps 3 and 4. Predict the saving, then subtract 140 from 420 to get 280 ms. The response shrinks by 45 KB. At step 5 the trip count stays at one while the response grows to 2.1 MB. Propose a limit on nested lists.
+
+## Common misconceptions
+
+REST can also return a compact profile in one call. The example takes three because of its resource design.
+
+## Glossary
+
+A **cursor** marks a continuation point in an ordered list. A **schema** describes allowed types and fields. **Idempotence** means repeating an operation has the same intended effect.
+
+## Model limitations
+
+The source scenarios supply illustrative values. Animation speed does not measure network speed. From RPC onward the compact profile remains the reference reading, including during pagination. Protocol choice alone cannot explain the differences.

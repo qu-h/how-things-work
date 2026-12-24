@@ -1,0 +1,130 @@
+{
+  "lessonId": "divider",
+  "courseId": "electronics",
+  "moduleId": "resistors",
+  "order": 5,
+  "kind": "lesson",
+  "action": "new",
+  "family": "circuit",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "electronics-101-six.vercel.app",
+      "sourceId": "divider",
+      "url": "https://electronics-101-six.vercel.app/divider"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://electronics-101-six.vercel.app/divider",
+      "sourceUrl": "https://electronics-101-six.vercel.app/",
+      "routeRevalidated": true,
+      "sourceFile": "original/assets/index-D5regKeS.js",
+      "data": {
+        "id": "divider",
+        "title": "Voltage divider",
+        "cardTitle": "6. Voltage<br />divider",
+        "thumb": "meter",
+        "heading": "Voltage divider",
+        "lede": "Two resistors in series share the supply’s voltage between them, in proportion to their resistance. A meter across each one shows its share — and the two shares always add up to the 3 V the supply gives. The point in the middle sits at a voltage set by the ratio: a trick used all over electronics.",
+        "features": [
+          [
+            "meter",
+            "A meter across each resistor"
+          ],
+          [
+            "divider",
+            "V1 + V2 = the supply’s 3 V"
+          ],
+          [
+            "resistor",
+            "Change R1 or R2: the split follows the ratio"
+          ]
+        ],
+        "params": [
+          {
+            "key": "view",
+            "part": "circuit",
+            "label": "Build it",
+            "type": "choice",
+            "value": "picture",
+            "options": [
+              {
+                "value": "picture",
+                "label": "Without a breadboard",
+                "note": "Big parts and thick wires, laid out like the circuit diagram."
+              },
+              {
+                "value": "board",
+                "label": "On a breadboard",
+                "note": "The same circuit as you would really build it: a power supply, a breadboard and jumper wires."
+              }
+            ]
+          },
+          null,
+          null
+        ],
+        "chart": true,
+        "callouts": [
+          {
+            "anchor": "part:r1",
+            "icon": "resistor",
+            "wide": true,
+            "title": "R1 (top)",
+            "body": "From + to the<br />middle point.",
+            "x": -170,
+            "y": -372,
+            "w": 230,
+            "side": "bottom",
+            "at": 140,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:r2",
+            "icon": "resistor",
+            "wide": true,
+            "title": "R2 (bottom)",
+            "body": "From the middle<br />point to −.",
+            "x": -505,
+            "y": 0,
+            "w": 230,
+            "side": "right",
+            "at": 50,
+            "leg": 36,
+            "ring": true
+          },
+          {
+            "anchor": "part:meter",
+            "icon": "meter",
+            "title": "Meter · V1",
+            "body": "Reads the voltage<br />across R1.",
+            "x": 250,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 120,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:meter2",
+            "icon": "meter",
+            "title": "Meter · V2",
+            "body": "Reads the voltage<br />across R2.",
+            "x": 250,
+            "y": 0,
+            "w": 238,
+            "side": "left",
+            "at": 50,
+            "leg": 30,
+            "ring": true
+          }
+        ]
+      },
+      "omittedExpressions": 6
+    }
+  ]
+}

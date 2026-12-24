@@ -1,0 +1,33 @@
+## Mục tiêu học tập
+
+Giải thích vai trò của ULN2003. Tính số bước đến ô đích. Dự đoán tác dụng của gia tốc.
+
+## Kiến thức cần có
+
+Ôn đầu vào số và mức cao HIGH trên Uno.
+
+## Lý thuyết
+
+Nút D2 có điện trở kéo xuống 10 kΩ. Nhấn nút đưa D2 lên mức cao. Uno gửi tín hiệu D8–D11 đến IN1–IN4 của ULN2003 để đóng cắt dòng cuộn dây động cơ 28BYJ-48. Thư viện AccelStepper nhận chân theo thứ tự 8, 10, 9, 11. Mỗi vòng lý tưởng gồm 2048 bước toàn phần, chia đều cho tám ô.
+
+## Từng bước thực hành
+
+1. Nhấn Quay vòng, tạm dừng và xem trạng thái bốn cuộn dây.
+2. Đặt lại, chọn chiều thuận và một vòng trọn vẹn. Quay từ ô 0 đến ô 3 và kiểm tra 2816 bước.
+3. Theo dõi tốc độ tăng rồi giảm về 0. Đọc giải thưởng ở màn hình nối tiếp.
+
+## Thí nghiệm
+
+Đặt lại trước mỗi lần thử. Chọn 0 vòng trọn vẹn. Đến ô 3 cần 768 bước thuận hoặc 1280 bước ngược. Thử gia tốc 200 rồi 1200 bước/s² trên cùng đường đi và so thời gian dừng.
+
+## Ngộ nhận thường gặp
+
+Tốc độ tối đa là giới hạn. Trên đường ngắn, động cơ có thể phải giảm tốc trước khi chạm giới hạn đó.
+
+## Thuật ngữ
+
+RPM là số vòng mỗi phút. Gia tốc cho biết tốc độ thay đổi bao nhiêu bước mỗi giây sau mỗi giây.
+
+## Giới hạn mô hình
+
+Mỗi lượt bắt đầu đồng hồ mới từ ô vừa trúng. Đích theo chuỗi cố định để thử lại. Mô hình lấy mẫu mỗi 50 ms, bỏ qua sai số hộp số và mất bước. Chỉ thử trong mô phỏng, không nối cuộn dây trực tiếp vào chân Uno.

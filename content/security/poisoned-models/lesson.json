@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "poisoned-models",
+  "slug": "poisoned-models",
+  "courseId": "security",
+  "moduleId": "ai-age",
+  "order": 6,
+  "title": {
+    "vi": "Mô hình và dữ liệu bị đầu độc",
+    "en": "Poisoned Models & Data"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 13,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "poisoned-models",
+  "parameters": [],
+  "steps": [
+    "pipeline",
+    "load",
+    "hub",
+    "scan",
+    "format",
+    "drift",
+    "sample",
+    "latent",
+    "identity",
+    "signature",
+    "inventory",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "mechanism",
+      "text": {
+        "vi": "Phân biệt mã chạy khi nạp với hành vi học từ dữ liệu.",
+        "en": "Distinguish load-time code from learned behavior."
+      }
+    },
+    {
+      "id": "defense",
+      "text": {
+        "vi": "Chọn cách kiểm tra nguồn và hành vi của mô hình.",
+        "en": "Choose checks for provenance and behavior."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — Poisoned Models & Data",
+      "url": "https://well-kept-secrets.vercel.app/#/poisoned-models/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Python — pickle",
+      "url": "https://docs.python.org/3/library/pickle.html",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Anthropic — A small number of samples can poison LLMs",
+      "url": "https://www.anthropic.com/research/small-samples-poison",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

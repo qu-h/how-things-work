@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "rectifier",
+  "questions": [
+    {
+      "id": "half",
+      "type": "single-choice",
+      "objectiveIds": [
+        "half"
+      ],
+      "prompt": {
+        "vi": "Một điốt, A thấp hơn B 6 V. LED thế nào?",
+        "en": "With one diode and A 6 V below B, what happens?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Đèn tắt",
+            "en": "The LED goes dark"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Đèn sáng nhất",
+            "en": "Peak brightness"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Đèn sáng như ở đỉnh dương",
+            "en": "Same brightness as at the positive peak"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "D1 bị phân cực ngược nên không có dòng đáng kể qua LED.",
+        "en": "D1 is reverse biased, leaving negligible LED current."
+      }
+    },
+    {
+      "id": "pairs",
+      "type": "single-choice",
+      "objectiveIds": [
+        "pairs"
+      ],
+      "prompt": {
+        "vi": "Ở đỉnh âm, cặp nào dẫn qua cầu?",
+        "en": "Which pair conducts at the negative peak?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "D1 và D3",
+            "en": "D1 and D3"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "D3 và D4",
+            "en": "D3 and D4"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "D1 và D2",
+            "en": "D1 and D2"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "B cao thế hơn A nên dòng đi từ B qua D3 đến tải rồi qua D4 về A.",
+        "en": "B is higher than A, so current flows through D3, the load and D4 back to A."
+      }
+    },
+    {
+      "id": "count",
+      "type": "single-choice",
+      "objectiveIds": [
+        "count"
+      ],
+      "prompt": {
+        "vi": "Nguồn 50 Hz qua cầu cho bao nhiêu xung mỗi giây?",
+        "en": "How many pulses per second does the bridge produce at 50 Hz?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "50",
+            "en": "50"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "25",
+            "en": "25"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "100",
+            "en": "100"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Mỗi chu kỳ có hai xung nên 50 × 2 = 100.",
+        "en": "Two pulses per cycle give 50 × 2 = 100."
+      }
+    }
+  ]
+}

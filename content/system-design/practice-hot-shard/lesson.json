@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "practice-hot-shard",
+  "slug": "practice-hot-shard",
+  "courseId": "system-design",
+  "moduleId": "practice-incidents",
+  "order": 4,
+  "kind": "practice",
+  "practiceType": "incident",
+  "title": {
+    "vi": "Một phân mảnh quá tải",
+    "en": "One shard is melting"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 3,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "practice-hot-shard",
+  "parameters": [],
+  "steps": [
+    "choose"
+  ],
+  "learningObjectives": [
+    {
+      "id": "diagnose",
+      "text": {
+        "vi": "Nhận diện khóa nóng dù số người dùng được chia đều.",
+        "en": "Identify a hot key despite equal user counts."
+      }
+    },
+    {
+      "id": "mitigate",
+      "text": {
+        "vi": "Phân tán lượt đọc và ghi của một tài khoản.",
+        "en": "Distribute one account’s reads and writes."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — One shard is melting",
+      "url": "https://designed-to-scale.vercel.app/#/practice/hot-shard",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Microsoft Azure Architecture Center — Sharding Pattern",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/sharding",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

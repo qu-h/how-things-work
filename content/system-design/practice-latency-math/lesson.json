@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "practice-latency-math",
+  "slug": "practice-latency-math",
+  "courseId": "system-design",
+  "moduleId": "practice-drills",
+  "order": 2,
+  "kind": "practice",
+  "practiceType": "drill",
+  "title": {
+    "vi": "Năm phép tính về độ trễ",
+    "en": "Latency math: five sums"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 4,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "practice-latency-math",
+  "parameters": [],
+  "steps": [
+    "round"
+  ],
+  "learningObjectives": [
+    {
+      "id": "load",
+      "text": {
+        "vi": "Tính số yêu cầu trong hệ thống và số máy khi chừa công suất dự phòng.",
+        "en": "Calculate concurrency and size a server pool with headroom."
+      }
+    },
+    {
+      "id": "delay",
+      "text": {
+        "vi": "Tính xác suất gặp nhánh chậm, độ trễ đọc trung bình và thời gian khứ hồi.",
+        "en": "Compute slow-call probability, mean read latency and round-trip time."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — Latency math: five sums",
+      "url": "https://designed-to-scale.vercel.app/#/practice/latency-math",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Google SRE — Monitoring Distributed Systems",
+      "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

@@ -1,0 +1,43 @@
+## Mục tiêu học tập
+
+Tính độ dài bản băm. Đánh giá nguồn đối chiếu. Nhận biết va chạm.
+
+## Kiến thức cần có
+
+Mỗi tệp là một dãy byte. Một chữ số thập lục phân biểu diễn bốn bit.
+
+## Lý thuyết
+
+Nhà phát hành công bố bản băm của gói phần mềm qua kênh đã xác thực. Máy bạn tính lại bản băm từ đúng các byte tải về. Nếu hai giá trị khác nhau thì hai dãy byte chắc chắn khác nhau khi dùng cùng thuật toán. Nếu chúng khớp, độ tin cậy còn phụ thuộc vào thuật toán và nguồn tham chiếu.
+
+Xem bài [chữ ký số](/vi/lessons/signatures) để tìm hiểu cách xác thực bản kê. Khi kiểm tra, hãy chọn đúng bản kê của phiên bản đã tải.
+
+## Từng bước thực hành
+
+1. **Dấu vân tay** — Dự đoán độ dài đầu ra khi tệp lớn gấp đôi.
+2. **Đổi một chữ** — Theo dõi nhánh của tệp đã sửa.
+3. **Một chiều** — Nêu thứ phải lưu nếu muốn đọc tệp sau này.
+4. **Đúng bản phát hành** — Tìm nguồn tham chiếu trên sơ đồ.
+5. **Nguồn chưa rõ** — Chỉ ra bằng chứng còn thiếu dù hai giá trị khớp.
+6. **Va chạm** — Xếp năm thẻ vào bốn ngăn và tìm ngăn phải dùng chung.
+7. **MD5 năm 2004** — Đánh dấu bản kê dùng MD5 để thay thế.
+8. **SHA-1 năm 2017** — So sánh quyết định với bước MD5.
+9. **Đọc SHA-256** — Tính 256 chia 4 và giữ cả số 0 đầu.
+10. **Bản kê có chữ ký** — Nêu hai lần kiểm tra trước khi chấp nhận.
+11. **Quyết định** — Đối chiếu lý do tạm giữ với bước 5.
+
+## Thí nghiệm
+
+Ở bước 4, ghi lại nguồn của giá trị đối chiếu và quyết định của máy. Giữ nguyên kết quả khớp rồi chuyển sang bước 5. Giải thích vì sao máy tạm giữ tệp. Thử lại với bản kê có chữ ký hợp lệ từ nhà phát hành đã biết.
+
+## Ngộ nhận thường gặp
+
+Một bản băm dài không chứng minh ai gửi tệp. Bất kỳ ai có tệp cũng có thể tính bản băm công khai.
+
+## Thuật ngữ
+
+Bản băm là đầu ra của hàm băm. Va chạm là khi hai đầu vào khác nhau cho cùng đầu ra. Bản kê liệt kê các tệp và bản băm tương ứng.
+
+## Giới hạn mô hình
+
+Các nhánh minh họa quyết định kiểm tra tính toàn vẹn. Cảnh không băm tệp thật, tạo va chạm hay kiểm tra phần mềm độc hại.

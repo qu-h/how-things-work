@@ -1,0 +1,43 @@
+## Learning objectives
+
+- Compare signature sizes across families.
+- Decide which verifiers to upgrade first.
+
+## Prerequisites
+
+Review Digital Signatures and Post-Quantum TLS.
+
+## Theory
+
+Imagine a browser receiving a new key. Who vouches for its owner? A certificate links the bank’s domain to a public key, and a handshake signature links that key to this particular connection. Changing shared-secret establishment addresses only part of the problem.
+
+ML-DSA and SLH-DSA rely on different assumptions. Parameter selection must account for both bandwidth and older verifiers.
+
+## Step by step
+
+1. **Who answered?** — Find both signers on the path to the browser.
+2. **Impersonation risk** — Identify whose authority the browser relies on.
+3. **Lattice signatures** — Compare the byte count with step one.
+4. **Hash-based signatures** — Calculate the extra bytes for the other family.
+5. **Compact signatures** — Identify what size alone cannot tell you.
+6. **Costs add up** — Multiply the displayed byte count by three.
+7. **Sharing proofs** — Locate the proof source and state when the root is trustworthy.
+8. **Two lifetimes** — Predict the response of an Ed25519-only device.
+9. **Boot trust anchors** — Prioritize the hardest verifier to replace.
+10. **Check both ends** — Compare upgrade paths for browser and device.
+
+## Experiment
+
+Compare steps 3 and 4. For three signatures of the same type the increase is 3 × (7,856 − 2,420) = 16,308 bytes. Return to step 6 and name two costs excluded from this calculation.
+
+## Common misconceptions
+
+Shorter signatures do not guarantee easier implementation security. A valid signature does not guarantee bug-free software.
+
+## Glossary
+
+A certificate binds identity to a key. A trust anchor is a starting point the verifier already accepts.
+
+## Model limitations
+
+The scene performs no key generation or signing. Three signatures are an example, not a universal TLS count. The Falcon size applies to the specified padded encoding.

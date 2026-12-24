@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "pot",
+  "slug": "pot",
+  "courseId": "electronics",
+  "moduleId": "resistors",
+  "order": 6,
+  "title": {
+    "vi": "Biến trở điều chỉnh độ sáng",
+    "en": "Variable resistor"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 7,
+  "prerequisites": [],
+  "renderer": "2d",
+  "simulationId": "pot",
+  "parameters": [
+    {
+      "id": "pot",
+      "label": {
+        "vi": "Vị trí núm xoay",
+        "en": "Knob position"
+      },
+      "type": "slider",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 50,
+      "unit": "%"
+    }
+  ],
+  "steps": [
+    "track",
+    "dim",
+    "limit"
+  ],
+  "learningObjectives": [
+    {
+      "id": "track",
+      "text": {
+        "vi": "Tính điện trở từ con chạy đến chân đang dùng.",
+        "en": "Find the resistance between the wiper and the connected end."
+      }
+    },
+    {
+      "id": "current",
+      "text": {
+        "vi": "Dự đoán độ sáng khi xoay núm.",
+        "en": "Predict how turning the knob changes brightness."
+      }
+    },
+    {
+      "id": "limit",
+      "text": {
+        "vi": "Giải thích vai trò của điện trở 220 Ω.",
+        "en": "Explain the role of the 220 Ω resistor."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Electronics 101 — Variable resistor",
+      "url": "https://electronics-101-six.vercel.app/pot",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Arduino — AnalogReadSerial",
+      "url": "https://docs.arduino.cc/built-in-examples/basics/AnalogReadSerial/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

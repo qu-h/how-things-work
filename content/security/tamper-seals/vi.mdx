@@ -1,0 +1,48 @@
+## Mục tiêu học tập
+
+Phân biệt việc giữ kín số tiền với phát hiện lệnh bị sửa. Dự đoán khi nào ngân hàng từ chối một lệnh có thẻ hợp lệ và giải thích thẻ chứng minh được gì về người gửi.
+
+## Kiến thức cần có
+
+Bản rõ là nội dung đọc được trước khi mã hóa. Alice và ngân hàng có thể giữ chung một khóa bí mật.
+
+## Lý thuyết
+
+Alice muốn trả Bob 10 đô la. Ngân hàng cần biết số tiền và tên người nhận còn nguyên vẹn hay không. Giá trị băm có thể giúp đối chiếu với một bản chuẩn đáng tin cậy. Nếu lệnh và giá trị băm cùng đến từ một nguồn chưa xác thực, hai giá trị khớp nhau vẫn chưa đủ.
+
+Mã xác thực thông điệp (MAC) là thẻ được tạo bằng khóa bí mật. HMAC là một cách tạo MAC bằng hàm băm. Khi cần giữ kín cả số tiền, hai bên có thể dùng mã hóa có xác thực kèm dữ liệu liên kết (AEAD). Ngân hàng còn phải nhớ lệnh nào đã xử lý.
+
+## Từng bước thực hành
+
+1. **Chỉ mã hóa** — So sánh 10 đô la Alice gửi với 90 đô la ngân hàng đọc được.
+2. **Giá trị băm công khai** — Tìm nguồn cung cấp giá trị đối chiếu.
+3. **Dấu niêm phong có khóa** — Xem ngân hàng xử lý thẻ sai thế nào.
+4. **Chọn thiết kế đã kiểm chứng** — Đọc trạng thái khi cách tạo thẻ chưa được kiểm định.
+5. **Dùng HMAC** — Chỉ ra hai trường được bảo vệ cùng nhau.
+6. **Kiểm tra thẻ an toàn** — Tìm biện pháp hạn chế rò rỉ qua thời gian.
+7. **Lệnh số 41 trở lại** — Theo đường nối tới sổ để tìm lý do từ chối.
+8. **Khi nào được dùng bản rõ?** — Xác định nơi giữ bản rõ trong lúc chờ xác minh.
+9. **Mã hóa có xác thực** — Kiểm tra xem số tiền còn công khai không.
+10. **Ai giữ khóa?** — Đếm số bên có thể tạo thẻ.
+11. **Quyết định của ngân hàng** — Dự đoán kết quả khi lệnh 42 xuất hiện lần nữa.
+
+## Thí nghiệm — hai lần nhận cùng một lệnh
+
+Dừng ở bước 9 và ghi lại kết quả của lệnh 42. Chuyển tới bước 11. So sánh ba chỉ số rồi tìm đường nối mới trên sơ đồ. Cả hai lần thẻ đều hợp lệ, nhưng lần sau sổ đã ghi số 42 nên ngân hàng không chuyển tiền thêm.
+
+Quay lại bước 5 và so với bước 9. Cả hai đều phát hiện sửa đổi. Chỉ ở bước 9 số tiền mới được giữ kín trong cặp tình huống này.
+
+## Ngộ nhận thường gặp
+
+- **Thẻ đúng nghĩa là lệnh mới.** Bản sao nguyên vẹn vẫn mang thẻ đúng.
+- **Thẻ là chữ ký riêng của Alice.** Ngân hàng cũng giữ khóa tạo thẻ.
+
+## Thuật ngữ
+
+- **Tính toàn vẹn** là sự nguyên vẹn của dữ liệu được bảo vệ.
+- **Phát lại** là gửi lại một thông điệp đã gửi trước đó.
+- **Dữ liệu liên kết** là phần được AEAD xác thực nhưng không mã hóa.
+
+## Giới hạn mô hình
+
+Sơ đồ minh họa từng tình huống, không tính thẻ thật hay đo thời gian. Sổ giả định một luồng lệnh theo thứ tự và cập nhật cùng giao dịch. Hệ thống nhận lệnh song song cần chính sách riêng cho lệnh đến lệch thứ tự.

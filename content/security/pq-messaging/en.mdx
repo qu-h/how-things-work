@@ -1,0 +1,43 @@
+## Learning objectives
+
+- Distinguish chat setup from key refresh.
+- Explain why SSH needs compatible peers.
+
+## Prerequisites
+
+Know that session keys protect traffic.
+
+## Theory
+
+A conversation can last months. An app needs an initial agreement and a way to update state later. SSH negotiates algorithms when the administrative client connects to its server.
+
+## Step by step
+
+1. **Two phones.** Identify both chat endpoints.
+2. **Starting a chat.** Find the first upgraded phase.
+3. **Changing keys.** Distinguish key changes from fresh PQ inputs.
+4. **Adding fresh secrets.** Watch the key branch return.
+5. **Apple’s approach.** Compare coverage with SPQR despite the different year.
+6. **Different apps.** Identify the missing evidence.
+7. **Remote administration.** Find the two nodes replacing the phones.
+8. **OpenSSH 9.0.** Identify the companion to X25519.
+9. **OpenSSH 10.0.** Compare the new component with the previous step.
+10. **Client warning.** Distinguish a warning from a failed connection.
+11. **Legacy device limits.** Predict the result if classical groups are permitted.
+12. **Verify after updating.** Compare exposure before and after the update.
+
+## Experiment
+
+Compare steps 2 and 4 for fresh secret inputs. Then keep the client from step 11 and replace the old device with the upgraded server in step 12. Observe the negotiated group.
+
+## Common misconceptions
+
+Updating one endpoint does not ensure hybrid use. Both peers must support and select a common hybrid group.
+
+## Glossary
+
+A ratchet continuously advances key state. SSH provides remote access through a secure channel.
+
+## Model limitations
+
+Years refer to individual examples and can move backwards. Risk covers recorded traffic and excludes compromised endpoints.

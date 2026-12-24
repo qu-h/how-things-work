@@ -1,0 +1,40 @@
+## Learning objectives
+
+Count hops and distinguish observation from intervention. Predict what HTTPS protects in the presence of intermediaries.
+
+## Prerequisites
+
+Think of a router as the device that forwards data from the café network to another network.
+
+## Theory
+
+Each hop joins adjacent nodes on the intended route. A copy branch sits outside that route. Eve observes, while Mallory can affect forwarding. HTTPS uses TLS to protect web data and check the identity of the intended server.
+
+## Step by step
+
+1. **A café request.** Find both ends of the simplified link.
+2. **Four hops.** Count segments between nodes, including the last one.
+3. **Exposed content.** Distinguish the destination address from the request body.
+4. **Eve only observes.** Check whether the copy branch adds a hop to the bank.
+5. **Mallory intervenes.** Compare the captions before and after Mallory.
+6. **Wrong peer.** Locate the turnaround point of the false reply.
+7. **No delivery.** Find the segment with no onward arrow.
+8. **Limits of trust.** Return to four hops and identify the remaining exposure.
+9. **Protect both ends.** Compare reading and alteration with step 5.
+10. **Path and payload.** Contrast the four-hop paths in step 4 and the final step.
+
+## Experiment
+
+Select step 5, record the hop count and predict what changes at step 9. Both have five hops. At step 9 Eve cannot read the contents and the receiver detects alteration. Revisit step 7 to explain why detection alone cannot guarantee delivery.
+
+## Common misconceptions
+
+Password-protected Wi-Fi covers only part of the journey. Server verification still matters beyond the café.
+
+## Glossary
+
+Plaintext is readable data before encryption. Ciphertext is encrypted data. An exchange is where networks hand off traffic.
+
+## Model limitations
+
+Hops count planned diagram segments even when delivery stops early. The model groups the bank network and assumes trusted endpoints. The alteration indicator describes what would happen if someone intervened.

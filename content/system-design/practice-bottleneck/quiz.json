@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "practice-bottleneck",
+  "questions": [
+    {
+      "id": "queue",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Nút nào còn ít công suất dự phòng nhất?",
+        "en": "Which node has the least headroom?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Bộ cân bằng tải 12%",
+            "en": "Balancer at 12%"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Cơ sở dữ liệu 96%",
+            "en": "Database at 96%"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Máy B 38%",
+            "en": "App B at 38%"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Cơ sở dữ liệu chỉ còn 4% công suất để hấp thụ đợt tải mới.",
+        "en": "Only 4% of database capacity remains to absorb a burst."
+      },
+      "objectiveIds": [
+        "load"
+      ]
+    },
+    {
+      "id": "front",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Tăng gấp đôi công suất bộ cân bằng tải thì p99 còn bao nhiêu?",
+        "en": "What is p99 after doubling balancer capacity?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "1,4 giây",
+            "en": "1.4 s"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "700 ms",
+            "en": "700 ms"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "190 ms",
+            "en": "190 ms"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Mức sử dụng giảm từ 12% xuống 6% ở cổng vào. Truy vấn vẫn xếp hàng phía sau.",
+        "en": "Entry utilization drops from 12% to 6%. Queries still queue downstream."
+      },
+      "objectiveIds": [
+        "load"
+      ]
+    },
+    {
+      "id": "demand",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Khi p99 còn 190 ms, thông lượng là bao nhiêu?",
+        "en": "When p99 falls to 190 ms, what is the throughput?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "240 yêu cầu/s",
+            "en": "240 requests/s"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "960 yêu cầu/s",
+            "en": "960 requests/s"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "480 yêu cầu/s",
+            "en": "480 requests/s"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Công suất tăng giúp giảm thời gian chờ. Nhu cầu vẫn là 480 yêu cầu mỗi giây.",
+        "en": "Extra capacity cuts waiting time. Demand remains 480 requests per second."
+      },
+      "objectiveIds": [
+        "delay"
+      ]
+    }
+  ]
+}

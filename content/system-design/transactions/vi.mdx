@@ -1,0 +1,47 @@
+## Mục tiêu học tập
+
+- Giải thích vì sao hai vé có thể cùng mang số ghế 7.
+- Chọn cách bảo vệ một lần ghi khi nhiều người cùng đặt.
+- Tách thời gian giữ chỗ khỏi thời gian giữ khóa.
+
+## Kiến thức cần có
+
+Biết cách đọc, sửa và thêm một hàng trong bảng dữ liệu.
+
+## Lý thuyết
+
+Một **giao dịch** gom nhiều thay đổi để cùng thành công hoặc cùng bị hủy. **Mức cô lập** quy định ảnh hưởng giữa các giao dịch đồng thời. Khi bán vé, quy tắc cần giữ là mỗi cặp buổi diễn và ghế chỉ có tối đa một vé hợp lệ. Hãy đếm cả vé lẫn ghế còn lại.
+
+Khóa bi quan buộc người ghi sau đợi trước khi quyết định. Kiểm tra lạc quan cho phép đọc trước rồi từ chối dữ liệu cũ ngay lúc ghi. Nếu kết quả phụ thuộc vào nhiều hàng, cần xét quy tắc trên toàn bộ tập hàng.
+
+## Từng bước thực hành
+
+1. Tìm nơi hai yêu cầu gặp nhau và ghi số vé đã bán.
+2. Đối chiếu bộ đếm bằng 0 với hai vé đã xác nhận. Vì sao chỉ nhìn bộ đếm sẽ bỏ sót lỗi?
+3. Thêm BEGIN và COMMIT trong suy nghĩ. Kiểm tra xem số vé có giảm không.
+4. Theo đường phản hồi về Ben và ghi thời gian chờ.
+5. Dự đoán số hàng Ben sửa được sau khi Ana lấy ghế.
+6. Tìm giá trị khiến điều kiện ghi của Ben sai.
+7. Thử xếp Ana trước Ben rồi đảo lại. Có thứ tự hợp lệ nào cho hai vé không?
+8. Nếu chạy lại truy vấn sau khi người kia hoàn tất, hãy tìm hàng mới xuất hiện, còn gọi là hàng ảo.
+9. Lần theo hai đường chéo. Nếu cùng khóa A trước, ai có thể giữ B trong khi chờ A?
+10. So sánh với bước 8. Ghế 7 ở buổi diễn khác có bị chặn không?
+11. Quan sát vì sao còn một ghế mà Ben chưa mua được.
+12. Xác định lúc nhả khóa và lúc hết hạn giữ chỗ. Hai mốc này khác nhau thế nào?
+13. Quay lại bước 2 và nêu hai lớp bảo vệ còn thiếu.
+
+## Thí nghiệm
+
+So sánh bước 4 và 5. Cả hai bán một vé, nhưng thời gian chờ giảm 38 ms. Chuyển từ bước 11 sang 12 và tính phần chờ tiết kiệm được (2.998 ms). Cổng thanh toán có cần chạy nhanh hơn không?
+
+## Ngộ nhận thường gặp
+
+**Đọc không thấy vé nghĩa là đã giữ được ghế.** Một kết quả rỗng không khóa hàng tương lai trong ví dụ PostgreSQL. Ràng buộc duy nhất vẫn kiểm tra lúc thêm.
+
+## Thuật ngữ
+
+**Mất cập nhật** là khi một lần ghi che mất thay đổi trước đó. **Ghi lệch** xảy ra khi các lần ghi riêng dựa trên cùng trạng thái cũ làm sai quy tắc chung. **Bế tắc** là vòng chờ khóa.
+
+## Giới hạn mô hình
+
+Các bước là những kịch bản riêng. Thời gian chờ là số minh họa, kể cả 0 ms khi kiểm tra phiên bản. Bước chuyển tiền không có bộ đếm vé. Chưa mô phỏng hoàn tiền khi xác nhận đến muộn.

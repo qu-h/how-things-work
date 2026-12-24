@@ -1,0 +1,309 @@
+{
+  "lessonId": "ai-vs-encryption",
+  "courseId": "security",
+  "moduleId": "ai-age",
+  "order": 1,
+  "kind": "lesson",
+  "action": "new",
+  "family": "scene",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "well-kept-secrets.vercel.app",
+      "sourceId": "ai-vs-encryption",
+      "url": "https://well-kept-secrets.vercel.app/#/ai-vs-encryption/1"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "ai-vs-encryption",
+        "title": "Can AI Break Encryption?",
+        "summary": "What AI can and can’t do against AES, RSA and your password, and where it really changes things.",
+        "minutes": 12,
+        "level": "beginner",
+        "metrics": [
+          "aiTarget",
+          "aiSpeedup"
+        ],
+        "legend": [
+          "req",
+          "telemetry"
+        ],
+        "goals": [
+          {
+            "text": "Why good ciphertext gives AI nothing to learn",
+            "step": 2
+          },
+          {
+            "text": "Why AI can’t shortcut AES or RSA keys",
+            "step": 4
+          },
+          {
+            "text": "Where AI really helps attackers",
+            "step": 8
+          },
+          {
+            "text": "How to judge the next “AI breaks crypto” claim",
+            "step": 10
+          }
+        ],
+        "steps": [
+          {
+            "short": "The claim",
+            "chapter": "setup",
+            "title": "Will AI break encryption?",
+            "body": [
+              "Every few months a headline says AI will soon break encryption. It’s a fair worry: AI has beaten the best people at chess and Go, so why not at codes?",
+              "This lesson sends the Bot, our AI, at five targets: an AES key, an RSA key, your passwords, you, and the chip that does the maths. It gets nowhere with two of them and does very well against three. Which three is the whole lesson."
+            ],
+            "metrics": {
+              "aiTarget": "five targets",
+              "aiSpeedup": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Patterns",
+            "chapter": "insight",
+            "title": "What AI is good at",
+            "body": [
+              "Machine learning finds patterns. Show a model millions of examples and it learns what tends to go with what: which pixels make a cat, which word comes next, which move wins.",
+              "That only works if there is a pattern to find, and if the examples show it. Hold on to that: everything else in this lesson follows from it."
+            ],
+            "metrics": {
+              "aiTarget": "—",
+              "aiSpeedup": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": []
+            }
+          },
+          {
+            "short": "Noise",
+            "chapter": "technique",
+            "title": "Good ciphertext is noise",
+            "body": [
+              "English is full of patterns: about 13% of letters are E and fewer than 0.1% are Z. That’s how the old ciphers in module 02 were broken, by counting.",
+              "AES output has none. Each of its 256 possible byte values turns up about 0.4% of the time (1 in 256), and in 25 years no statistical test has told AES output apart from random. A model trained on noise learns noise."
+            ],
+            "metrics": {
+              "aiTarget": "AES-128",
+              "aiSpeedup": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Guessing",
+            "chapter": "insight",
+            "title": "A guess is a guess",
+            "body": [
+              "With no pattern, the only way in is to try keys. AES-128 has 2¹²⁸ ≈ 3.4 × 10³⁸ of them. At a billion billion (10¹⁸) guesses a second, trying them all takes about 10 trillion years, as module 02 showed.",
+              "AI can’t make a guess smarter, because keys are picked at random and no key is likelier than another. It can’t make a guess faster either: a neural network is a slow way to test a key. Against AES, AI adds nothing."
+            ],
+            "metrics": {
+              "aiTarget": "AES-128",
+              "aiSpeedup": "none"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Factoring",
+            "chapter": "insight",
+            "title": "RSA is a maths problem",
+            "body": [
+              "RSA falls if you can split a 2048-bit number into its two primes. A model can’t learn its way to them: a guess that is nearly right tells you nothing about the real answer, so there is no pattern to train on.",
+              "What AI can do is engineering. In September 2026 engineers at Cognition and Anthropic had AI agents rebuild the decades-old number field sieve for GPUs, and broke the public factoring record twice, at 862 and then 896 bits. Both said 2048-bit keys are unaffected: the same method, run faster. The real threat to RSA’s maths is a quantum computer (module 12)."
+            ],
+            "metrics": {
+              "aiTarget": "RSA-2048",
+              "aiSpeedup": "no new maths"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Passwords",
+            "chapter": "problem",
+            "title": "People have patterns",
+            "body": [
+              "Passwords are different: people choose them, and people have habits. A name and a year, Summer2024!, the same password everywhere. That’s a pattern, and a model can learn it from billions of leaked passwords.",
+              "PassGAN (2017) did exactly that, and found some passwords that rule-based tools missed. In 2023 a widely shared report claimed it cracked 51% of common passwords in under a minute; Ars Technica found it “no better than more conventional cracking methods”. AI helps a little. The real weakness is the human choice, and a random password or a passkey removes it."
+            ],
+            "metrics": {
+              "aiTarget": "passwords",
+              "aiSpeedup": "some"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Bugs",
+            "chapter": "problem",
+            "title": "Code has bugs, maths doesn’t",
+            "body": [
+              "Heartbleed (2014) didn’t break the maths of TLS. A bug in OpenSSL read past the end of a buffer and leaked memory, private keys included. Most real breaks of encryption look like that: the code, not the algorithm.",
+              "Finding bugs is pattern-spotting across huge amounts of code, and AI is getting very good at it, for defenders and attackers alike. That’s the next lesson."
+            ],
+            "metrics": {
+              "aiTarget": "the code",
+              "aiSpeedup": "a lot"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "People",
+            "chapter": "problem",
+            "title": "The easiest lock is a person",
+            "body": [
+              "Why break a key when you can ask for it? Phishing emails, fake login pages and convincing phone calls get people to hand over passwords, codes and money.",
+              "AI makes all of these cheap, fluent and personal: a polished email in any language, written for one person, or a voice cloned from a short recording. Lesson 3 of this module covers deepfakes and AI phishing."
+            ],
+            "metrics": {
+              "aiTarget": "people",
+              "aiSpeedup": "a lot"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "person"
+                  ],
+                  "kind": "letter",
+                  "caption": "Dear Alice…",
+                  "rate": 0.5
+                }
+              ]
+            }
+          },
+          {
+            "short": "Side channels",
+            "chapter": "problem",
+            "title": "Listening to the chip",
+            "body": [
+              "A chip doing AES leaks. Its power use, timing and faint radio emissions wobble slightly depending on the key. Reading those wobbles is a side-channel attack, and it is pattern recognition, exactly what deep learning is good at.",
+              "In 2018 France’s cyber agency ANSSI and the research body CEA released ASCAD: 60,000 electromagnetic measurements of a chip running a masked, protected AES. Neural networks trained on them still worked out bytes of the key. In 2023 a model told which laptop keys were pressed from their sound, 95% of the time. The fix is in hardware and code: constant-time code, masking and shielding."
+            ],
+            "metrics": {
+              "aiTarget": "the chip",
+              "aiSpeedup": "a lot"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "leak",
+                    "read"
+                  ],
+                  "kind": "telemetry",
+                  "rate": 0.7
+                }
+              ]
+            }
+          },
+          {
+            "short": "The picture",
+            "chapter": "insight",
+            "title": "Around the maths, not through it",
+            "body": [
+              "Put the five targets side by side. Against the maths of AES and RSA, AI adds nothing. Against passwords, code, people and leaky chips, the things built around the maths, it helps a great deal.",
+              "Quantum computers are the opposite: they attack the maths itself, and leave people and code alone (module 12). Two threats, two different fixes."
+            ],
+            "metrics": {
+              "aiTarget": "everything",
+              "aiSpeedup": "depends on the target"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Judge a claim",
+            "chapter": "technique",
+            "title": "How to judge the next headline",
+            "body": [
+              "In March 2021 a respected cryptographer posted a paper whose summary ended “This destroys the RSA cryptosystem.” Nobody could make it work on real RSA numbers, and it was withdrawn within months. In late November 2026 rumours spread online that an AI lab had broken RSA-2048; no lab had claimed it.",
+              "So ask: was a real key recovered, or real factors published? Was it a full-size key, AES-128 or RSA-2048, or a toy? Did anyone else reproduce it? Does it beat existing tools on the same test? If not, it’s a headline, not a break."
+            ],
+            "metrics": {
+              "aiTarget": "—",
+              "aiSpeedup": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": []
+            }
+          },
+          {
+            "short": "Recap",
+            "chapter": "recap",
+            "title": "Recap: AI vs encryption",
+            "body": [
+              "AI learns patterns. Good ciphertext has none, random keys have none, and factoring gives no hint when you’re close, so the maths of AES and RSA is as safe from AI as from anyone. AI agents can speed up the engineering, as the 2026 factoring records show, but 2048-bit keys stay out of reach. The real threat to that maths is quantum.",
+              "Everything around the maths does have patterns: the passwords people choose, the code people write, people themselves, and chips that leak. That’s where AI helps attackers, and where defenders should spend their effort."
+            ],
+            "metrics": {
+              "aiTarget": "—",
+              "aiSpeedup": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": []
+            }
+          }
+        ]
+      },
+      "omittedExpressions": 63
+    }
+  ]
+}

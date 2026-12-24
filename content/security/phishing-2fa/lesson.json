@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "phishing-2fa",
+  "slug": "phishing-2fa",
+  "courseId": "security",
+  "moduleId": "identity",
+  "order": 3,
+  "title": {
+    "vi": "Lừa đảo và xác thực hai yếu tố",
+    "en": "Phishing & Two-Factor"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 14,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "phishing-2fa",
+  "parameters": [],
+  "steps": [
+    "password",
+    "sms",
+    "number",
+    "app",
+    "relay",
+    "push",
+    "fatigue",
+    "match",
+    "key",
+    "compare",
+    "reset",
+    "backup",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "mechanism",
+      "text": {
+        "vi": "Phân biệt mã tin nhắn, mã ứng dụng và khóa bảo mật.",
+        "en": "Distinguish SMS codes, app codes and security keys."
+      }
+    },
+    {
+      "id": "defense",
+      "text": {
+        "vi": "Chọn biện pháp chống trang giả và bảo vệ khôi phục.",
+        "en": "Choose defenses for phishing and account recovery."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — Phishing & Two-Factor",
+      "url": "https://well-kept-secrets.vercel.app/#/phishing-2fa/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "NIST SP 800-63B",
+      "url": "https://pages.nist.gov/800-63-4/sp800-63b.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

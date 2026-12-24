@@ -1,0 +1,671 @@
+{
+  "lessonId": "blueprint-media",
+  "courseId": "system-design",
+  "moduleId": "blueprints",
+  "order": 5,
+  "kind": "lesson",
+  "action": "new",
+  "family": "scene",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "designed-to-scale.vercel.app",
+      "sourceId": "media",
+      "url": "https://designed-to-scale.vercel.app/#/blueprints/media"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "media",
+        "title": "A media-sharing app",
+        "blurb": "People upload videos, other people watch them. Few requests, enormous bytes: storage and bandwidth outgrow everything else.",
+        "example": "Think of short videos, with a feed and a follow button.",
+        "icon": "video",
+        "tone": "amber",
+        "traits": [
+          "Bytes, not requests",
+          "Slow work after every upload",
+          "A few videos get most views"
+        ],
+        "scale": {
+          "label": "Uploads a day",
+          "unit": "uploads a day",
+          "icon": "video"
+        },
+        "assumes": "An upload is a short video of about 20 MB, kept in a few more sizes. Each is watched about 200 times at 5 MB a view, and the evening peak is three times the average. Bills are rough guesses, mostly bandwidth and storage at list prices: read them as “hundreds” or “millions”, not as quotes.",
+        "legend": [
+          "req",
+          "res",
+          [
+            "heavy",
+            "video"
+          ],
+          [
+            "write",
+            "write · copy"
+          ],
+          [
+            "msg",
+            "job · event"
+          ]
+        ],
+        "gauges": [
+          {
+            "key": "uploads",
+            "label": "Uploads a day",
+            "icon": "video"
+          },
+          {
+            "key": "stored",
+            "label": "Stored in a year",
+            "icon": "package"
+          },
+          {
+            "key": "out",
+            "label": "Sent out, at peak",
+            "icon": "activity"
+          },
+          {
+            "key": "workers",
+            "label": "Transcoders",
+            "icon": "cpu"
+          },
+          {
+            "key": "bill",
+            "label": "Cloud bill, roughly",
+            "icon": "dollar"
+          }
+        ],
+        "parts": {
+          "a1": {
+            "name": "API server",
+            "icon": "server",
+            "what": "Sign-in, captions, follows, feeds: small requests about videos. After the first stage it never touches a video byte itself.",
+            "see": "files/4"
+          },
+          "a2": {
+            "name": "API server",
+            "icon": "server",
+            "what": "A second copy of the API, behind the load balancer.",
+            "see": "stateless/6"
+          },
+          "db": {
+            "name": "Metadata database",
+            "icon": "database",
+            "what": "One small row per video: its owner, its caption, where its files are, whether it is ready. The facts, never the bytes.",
+            "see": "files/3"
+          },
+          "rep": {
+            "name": "Database followers",
+            "icon": "database",
+            "what": "Copies of the metadata: a standby first, then where profiles and video pages are read.",
+            "see": "replication/3"
+          },
+          "files": {
+            "name": "Object storage",
+            "icon": "package",
+            "what": "Every video, in every size. Practically unlimited, copied across data centres, and far cheaper per terabyte than any database.",
+            "see": "files/3"
+          },
+          "cdn": {
+            "name": "CDN",
+            "icon": "globe",
+            "what": "Where watching happens. Videos are served from near each viewer, and your own servers never send a video byte.",
+            "see": "files/8"
+          },
+          "lb": {
+            "name": "Load balancer",
+            "icon": "split",
+            "what": "One address for the API, and later the gateway that limits how much one account can upload.",
+            "see": "load-balancing/2"
+          },
+          "q": {
+            "name": "Transcode queue",
+            "icon": "inbox",
+            "what": "Every finished upload waits here to be converted. A burst of uploads becomes a backlog, not an outage.",
+            "see": "queues/3"
+          },
+          "w": {
+            "name": "Transcoders",
+            "icon": "video",
+            "what": "Machines that turn each original into the sizes people actually watch, plus a thumbnail. Their number follows the length of the queue.",
+            "see": "files/7"
+          },
+          "cache": {
+            "name": "Feed cache",
+            "icon": "zap",
+            "what": "Each user’s home feed as a ready-made list of video ids, filled in when someone they follow posts.",
+            "see": "design-news-feed/5"
+          },
+          "cold": {
+            "name": "Archive storage",
+            "icon": "package",
+            "what": "Originals nobody has opened for months, kept at a fraction of the price and slower to read.",
+            "see": "files/11"
+          },
+          "search": {
+            "name": "Search index",
+            "icon": "search",
+            "what": "Creators, captions and tags, with ranking and typo tolerance.",
+            "see": "sql-nosql/8"
+          },
+          "bus": {
+            "name": "View events",
+            "icon": "waves",
+            "what": "Every view, skip and like, appended as it happens: billions a day, far too many for the database.",
+            "see": "batch-stream/7"
+          },
+          "wh": {
+            "name": "Warehouse",
+            "icon": "chart",
+            "what": "The history behind recommendations, creator statistics and moderation.",
+            "see": "batch-stream/2"
+          },
+          "eu": {
+            "name": "Other regions",
+            "icon": "globe",
+            "what": "Uploads are received and converted in the nearest region, then copied to the others.",
+            "see": "redundancy/11"
+          }
+        },
+        "stages": [
+          {
+            "users": "100",
+            "size": "100 uploads a day",
+            "title": "One server, and the files already elsewhere",
+            "scene": {
+              "entities": {},
+              "flows": [
+                null,
+                null
+              ]
+            },
+            "values": {
+              "uploads": "100",
+              "stored": "≈ 1 TB",
+              "out": "≈ 30 Mbit / s",
+              "workers": "the app server",
+              "bill": "≈ $100 / mo"
+            },
+            "story": [
+              "A hundred uploads a day. One server runs the app and its database, takes each upload and converts it. The files themselves already live in object storage, because that is the one decision here that hurts to change later.",
+              "A media app is unusual: its requests are few and its bytes are enormous. Almost every step from here on is about bytes."
+            ],
+            "adds": [
+              {
+                "part": "a1",
+                "why": "The API, and for now the upload and the conversion too.",
+                "see": "microservices/1"
+              },
+              {
+                "part": "db",
+                "why": "One small row per video: owner, caption, where the file is. Never the file itself.",
+                "see": "files/3"
+              },
+              {
+                "part": "files",
+                "why": "Every video, from the first day. A server’s disk fills up, and dies with the server.",
+                "see": "stateless/9"
+              }
+            ],
+            "also": [
+              {
+                "text": "Limit the size and type of an upload before it starts.",
+                "see": "files/5"
+              },
+              {
+                "text": "Strip the location hidden in a video’s metadata before anyone else can see it.",
+                "see": "files/7"
+              },
+              {
+                "text": "A nightly backup of the database. The files are already stored in several places.",
+                "see": "replication/9"
+              }
+            ],
+            "skip": [
+              {
+                "name": "A CDN",
+                "why": "A few viewers a minute can be served straight from storage."
+              },
+              {
+                "name": "Adaptive streaming",
+                "why": "One sensible size plays fine for a hundred uploads a day."
+              },
+              {
+                "name": "A transcoding farm",
+                "why": "Convert on the server after the upload, for now."
+              }
+            ],
+            "next": [
+              "An upload from a phone fails at 90% and starts again from zero.",
+              "While the server converts a video, the app stops answering.",
+              "Viewers far away wait for every video to start."
+            ]
+          },
+          {
+            "users": "1K",
+            "size": "1,000 uploads a day",
+            "title": "Upload around the server, convert behind it",
+            "scene": {
+              "entities": {},
+              "flows": [
+                null,
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            "values": {
+              "uploads": "1,000",
+              "stored": "≈ 11 TB",
+              "out": "≈ 300 Mbit / s",
+              "workers": "1 or 2",
+              "bill": "≈ $1,000 / mo"
+            },
+            "story": [
+              "A thousand uploads a day. Uploading and converting are both slow, heavy and unreliable, and neither should happen inside a request.",
+              "The phone sends the file straight to storage, in parts. A queue hands each new file to a worker that makes the versions people actually watch, and a CDN serves those."
+            ],
+            "adds": [
+              {
+                "part": "files",
+                "name": "Direct, resumable uploads",
+                "why": "The API hands out upload links. A dropped connection resumes from the last part that arrived.",
+                "see": "files/6"
+              },
+              {
+                "part": "q",
+                "why": "Each finished upload becomes a job. The app shows “processing” and moves on.",
+                "see": "queues/2"
+              },
+              {
+                "part": "w",
+                "why": "They make a few sizes and a thumbnail of every original, on machines the API never shares.",
+                "see": "files/7"
+              },
+              {
+                "part": "cdn",
+                "why": "Viewers fetch videos from near them. Your servers never send a video byte again.",
+                "see": "files/8"
+              }
+            ],
+            "also": [
+              {
+                "text": "A status on every row: pending, processing, ready.",
+                "see": "files/10"
+              },
+              {
+                "text": "A file name that changes with its content, cached for a year.",
+                "see": "cdn/6"
+              },
+              {
+                "text": "Make converting safe to run twice.",
+                "see": "queues/6"
+              }
+            ],
+            "skip": [
+              {
+                "name": "Many quality levels",
+                "why": "Two sizes and a thumbnail cover most phones. Add more when you can measure the need."
+              },
+              {
+                "name": "A clever feed",
+                "why": "Newest first is fine until there is more than anyone can watch."
+              },
+              {
+                "name": "A second API server",
+                "why": "The API is the lightest part of this system. It can wait one more stage."
+              }
+            ],
+            "next": [
+              "On mobile connections videos stall, because one size doesn’t fit every network.",
+              "After an event, a burst of uploads leaves creators waiting an hour.",
+              "The API is one server, and the only part that has no spare."
+            ]
+          },
+          {
+            "users": "10K",
+            "size": "10,000 uploads a day",
+            "title": "Streaming, and workers that follow the queue",
+            "scene": {
+              "entities": {},
+              "flows": [
+                null,
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            "values": {
+              "uploads": "10,000",
+              "stored": "≈ 110 TB",
+              "out": "≈ 3 Gbit / s",
+              "workers": "5 to 20",
+              "bill": "≈ $10,000 / mo"
+            },
+            "story": [
+              "Ten thousand uploads a day, and three gigabits a second going out at the evening peak. Viewers are on every kind of connection, and uploads arrive in bursts.",
+              "Videos are cut into short segments at several qualities so the player can adapt, and the number of transcoders follows the length of the queue."
+            ],
+            "adds": [
+              {
+                "part": "cdn",
+                "name": "Adaptive streaming",
+                "why": "Each video in segments of a few seconds at five qualities. The player picks the next one by how fast the last arrived.",
+                "see": "files/9"
+              },
+              {
+                "part": "w",
+                "name": "Transcoders that scale",
+                "why": "Twenty when a burst arrives, five at night. A job that dies with its machine is simply run again.",
+                "see": "queues/4"
+              },
+              {
+                "part": "lb",
+                "why": "One address for the API, and deploys that roll through the servers.",
+                "see": "load-balancing/11"
+              },
+              {
+                "part": "a2",
+                "name": "A second API server",
+                "why": "Either one can take any request.",
+                "see": "stateless/5"
+              },
+              {
+                "part": "rep",
+                "name": "A standby database",
+                "why": "A follower in another zone, promoted if the leader dies.",
+                "see": "redundancy/6"
+              }
+            ],
+            "also": [
+              {
+                "text": "Alert on the age of the oldest job, not the length of the queue.",
+                "see": "queues/10"
+              },
+              {
+                "text": "A dead-letter queue for the files that crash the transcoder.",
+                "see": "queues/7"
+              },
+              {
+                "text": "Sign the links to private videos, and let them expire.",
+                "see": "files/12"
+              }
+            ],
+            "skip": [
+              {
+                "name": "A cache for the API",
+                "why": "Its requests are small and few. The bytes are already at the edge."
+              },
+              {
+                "name": "Sharding the metadata",
+                "why": "Ten thousand rows a day fit one database for years."
+              },
+              {
+                "name": "Your own CDN",
+                "why": "Three gigabits is what CDNs are for. Come back at a hundred times that."
+              }
+            ],
+            "next": [
+              "Every home screen is built by asking for the latest from everyone that person follows.",
+              "Storage grows by a hundred terabytes a year, and most of it is never watched again.",
+              "One script uploads ten thousand videos in an afternoon."
+            ]
+          },
+          {
+            "users": "100K",
+            "size": "100,000 uploads a day",
+            "title": "Feeds from memory, old files in the cold",
+            "scene": {
+              "entities": {},
+              "flows": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            "values": {
+              "uploads": "100,000",
+              "stored": "≈ 1.1 PB",
+              "out": "≈ 30 Gbit / s",
+              "workers": "≈ 200",
+              "bill": "≈ $100,000 / mo"
+            },
+            "story": [
+              "A hundred thousand uploads a day, more than a petabyte a year. Two things now grow faster than the uploads themselves: the work of deciding what each person sees, and the pile of files nobody opens any more.",
+              "Feeds are built when something is posted, not when the app is opened. And files move to cheaper storage as they age."
+            ],
+            "adds": [
+              {
+                "part": "cache",
+                "why": "Each home feed is a list of ids in memory, filled in when someone that user follows posts.",
+                "see": "design-news-feed/5"
+              },
+              {
+                "part": "cold",
+                "why": "Originals older than a few months move to an archive tier, at a fraction of the price.",
+                "see": "files/11"
+              },
+              {
+                "part": "rep",
+                "name": "Reads from followers",
+                "why": "Profiles and video pages read from followers.",
+                "see": "replication/3"
+              },
+              {
+                "part": "lb",
+                "name": "Limits on uploads",
+                "why": "A budget per account, so one script can’t fill your storage or your queue.",
+                "see": "rate-limiting/2"
+              }
+            ],
+            "also": [
+              {
+                "text": "Keep ids in the feed, not the videos, and fetch the details in one batch.",
+                "see": "design-news-feed/6"
+              },
+              {
+                "text": "Accounts with millions of followers are not fanned out. Their posts are pulled in when a feed is read.",
+                "see": "design-news-feed/8"
+              },
+              {
+                "text": "Keep the small sizes people still browse in hot storage.",
+                "see": "files/11"
+              }
+            ],
+            "skip": [
+              {
+                "name": "A feed ranked by a model",
+                "why": "Recency and a few rules first. Ranking needs a warehouse of history to learn from."
+              },
+              {
+                "name": "Deleting old originals",
+                "why": "You will want them again, to re-encode for the next generation of phones."
+              },
+              {
+                "name": "Sharding the metadata",
+                "why": "A hundred thousand rows a day is still a small database."
+              }
+            ],
+            "next": [
+              "People search for a creator or a sound, and the database can’t answer.",
+              "What to recommend depends on every view ever made, and there is nowhere to crunch them.",
+              "Bandwidth is the largest line on the bill by far."
+            ]
+          },
+          {
+            "users": "1M",
+            "size": "1 million uploads a day",
+            "title": "Views become data",
+            "scene": {
+              "entities": {},
+              "flows": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            "values": {
+              "uploads": "1 million",
+              "stored": "≈ 11 PB",
+              "out": "≈ 300 Gbit / s",
+              "workers": "≈ 2,000",
+              "bill": "≈ $1 million / mo"
+            },
+            "story": [
+              "A million uploads a day and hundreds of gigabits going out. The product is no longer the upload button. It is knowing which of a billion videos to show next.",
+              "Every view, skip and like goes onto a stream. A warehouse learns from the history, and search gets an index of its own."
+            ],
+            "adds": [
+              {
+                "part": "bus",
+                "why": "Views, likes and watch time, appended as they happen. Billions a day, far too many for the database.",
+                "see": "batch-stream/7"
+              },
+              {
+                "part": "wh",
+                "why": "The history behind recommendations, creator statistics and moderation.",
+                "see": "batch-stream/2"
+              },
+              {
+                "part": "search",
+                "why": "Creators, captions and tags, with ranking.",
+                "see": "sql-nosql/8"
+              },
+              {
+                "part": "lb",
+                "name": "An API gateway",
+                "why": "Sign-in, limits and routing in one place, as feeds, uploads and search become separate services.",
+                "see": "service-discovery/12"
+              }
+            ],
+            "also": [
+              {
+                "text": "Count unique viewers with a sketch, not with a list of every viewer.",
+                "see": "batch-stream/12"
+              },
+              {
+                "text": "Split a viral video’s counters across several keys, and add them up when reading.",
+                "see": "sharding/6"
+              },
+              {
+                "text": "A shield cache in front of storage, so each new video is fetched once, not once per edge.",
+                "see": "cdn/9"
+              }
+            ],
+            "skip": [
+              {
+                "name": "Exact view counts, live",
+                "why": "A count that is a few seconds old and 1% off is what every big platform shows."
+              },
+              {
+                "name": "Sharding the metadata",
+                "why": "A million rows a day is still modest. The events are the big data, and they aren’t in the database."
+              },
+              {
+                "name": "Building your own CDN",
+                "why": "Not yet. But start measuring what it would save."
+              }
+            ],
+            "next": [
+              "Metadata, follows and likes outgrow one leader.",
+              "Viewers on other continents wait for the first frame.",
+              "The bandwidth bill is larger than the payroll."
+            ]
+          },
+          {
+            "users": "10M",
+            "size": "10 million uploads a day",
+            "title": "Closer to the viewer than any CDN",
+            "scene": {
+              "entities": {},
+              "flows": [
+                null,
+                null,
+                {
+                  "route": [
+                    "away"
+                  ],
+                  "rate": 1.2,
+                  "bounce": true
+                },
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            "values": {
+              "uploads": "10 million",
+              "stored": "≈ 110 PB",
+              "out": "≈ 3 Tbit / s",
+              "workers": "tens of thousands",
+              "bill": "≈ $10 million / mo"
+            },
+            "story": [
+              "Ten million uploads a day, terabits a second. At this size the constraint is the internet itself: the cost and the distance of moving the bytes.",
+              "Popular videos are placed on caches inside the networks where people watch. Metadata is split by user, and each region receives and converts uploads close to where they are made."
+            ],
+            "adds": [
+              {
+                "part": "cdn",
+                "name": "Caches inside access networks",
+                "why": "Your own cache servers sit with internet providers, so most bytes travel a few kilometres.",
+                "see": "cdn/3"
+              },
+              {
+                "part": "db",
+                "name": "Metadata, in shards",
+                "why": "Split by a hash of the user id, so a creator’s videos stay together.",
+                "see": "sharding/4"
+              },
+              {
+                "part": "eu",
+                "why": "Uploads are received and converted in the nearest region, then copied to the others.",
+                "see": "redundancy/11"
+              }
+            ],
+            "also": [
+              {
+                "text": "Place tomorrow’s popular videos at the edge before anyone asks for them.",
+                "see": "cdn/4"
+              },
+              {
+                "text": "Ids that are unique across regions and sort by time.",
+                "see": "unique-ids/8"
+              },
+              {
+                "text": "Rehearse losing a region.",
+                "see": "redundancy/8"
+              }
+            ],
+            "skip": [
+              {
+                "name": "Keeping every size of every video",
+                "why": "Rarely watched videos keep one size, and are converted again on demand."
+              },
+              {
+                "name": "One metadata database for the world",
+                "why": "A write that waits for another continent makes every like feel slow."
+              }
+            ],
+            "next": [
+              "From here it is the same question again and again: where are the bytes, where are the viewers, and what does the distance between them cost?"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

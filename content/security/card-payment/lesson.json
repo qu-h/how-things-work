@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "card-payment",
+  "slug": "card-payment",
+  "courseId": "security",
+  "moduleId": "money",
+  "order": 1,
+  "title": {
+    "vi": "Một giao dịch thẻ diễn ra thế nào?",
+    "en": "Anatomy of a Card Payment"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 11,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "card-payment",
+  "parameters": [],
+  "steps": [
+    "coffee",
+    "parties",
+    "number",
+    "hold",
+    "volume",
+    "settle",
+    "fees",
+    "dispute",
+    "outage",
+    "score",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "mechanism",
+      "text": {
+        "vi": "Phân biệt cấp phép, bù trừ và quyết toán.",
+        "en": "Distinguish authorization, clearing and settlement."
+      }
+    },
+    {
+      "id": "tradeoffs",
+      "text": {
+        "vi": "Giải thích vì sao một giao dịch có thể bị gián đoạn hoặc thu hồi.",
+        "en": "Explain why a payment may stall or be reversed."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — Anatomy of a Card Payment",
+      "url": "https://well-kept-secrets.vercel.app/#/card-payment/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Stripe — Place a hold on a payment method",
+      "url": "https://docs.stripe.com/payments/place-a-hold-on-a-payment-method",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

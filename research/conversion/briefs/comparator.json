@@ -1,0 +1,118 @@
+{
+  "lessonId": "comparator",
+  "courseId": "electronics",
+  "moduleId": "op-amps",
+  "order": 4,
+  "kind": "lesson",
+  "action": "new",
+  "family": "circuit",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "electronics-101-six.vercel.app",
+      "sourceId": "comparator",
+      "url": "https://electronics-101-six.vercel.app/comparator"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://electronics-101-six.vercel.app/comparator",
+      "sourceUrl": "https://electronics-101-six.vercel.app/",
+      "routeRevalidated": true,
+      "sourceFile": "original/assets/index-D5regKeS.js",
+      "data": {
+        "id": "comparator",
+        "title": "Comparator night light",
+        "cardTitle": "4. Comparator<br />night light",
+        "thumb": "opamp",
+        "heading": "A comparator night light",
+        "lede": "Back to comparing, now with a light sensor. Two equal resistors give the + input a steady 1.5 V. The − input gets its voltage from the light sensor’s divider, which falls as it gets darker. Dim the lamp: the moment the sensor’s voltage drops below 1.5 V, the + input is the higher, and the output — and the night light — switches fully on. No slow fade, unlike the transistor night light.",
+        "features": [
+          [
+            "chip",
+            "The op-amp compares its two inputs"
+          ],
+          [
+            "sun",
+            "The light sensor’s divider falls in the dark"
+          ],
+          [
+            "lamp",
+            "Click the lamp to dim it"
+          ]
+        ],
+        "params": [
+          {
+            "key": "light",
+            "part": "lamp",
+            "label": "Lamp brightness",
+            "type": "range",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "value": 60,
+            "unit": "%"
+          }
+        ],
+        "chart": true,
+        "callouts": [
+          {
+            "anchor": "part:lamp",
+            "icon": "lamp",
+            "title": "Desk Lamp",
+            "body": "The daylight. Click<br />it to dim it.",
+            "x": -160,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 150,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:ldr",
+            "icon": "sun",
+            "title": "Light Sensor",
+            "body": "Top of a divider<br />into the − input.",
+            "x": 210,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 50,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:u1",
+            "icon": "opamp",
+            "title": "Op-amp",
+            "body": "Compares its inputs:<br />output high or low.",
+            "x": -505,
+            "y": -372,
+            "w": 250,
+            "side": "bottom",
+            "at": 90,
+            "leg": 40,
+            "ring": true
+          },
+          {
+            "anchor": "part:led-red",
+            "icon": "led",
+            "title": "Night Light",
+            "body": "Fully on or<br />fully off.",
+            "x": -505,
+            "y": 0,
+            "w": 238,
+            "side": "right",
+            "at": 50,
+            "leg": 36,
+            "ring": true
+          }
+        ]
+      },
+      "omittedExpressions": 4
+    }
+  ]
+}

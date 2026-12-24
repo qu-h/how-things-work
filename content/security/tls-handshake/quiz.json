@@ -124,6 +124,47 @@
         "vi": "Hai vòng mất 120 ms, một vòng mất 60 ms. Chênh lệch là 60 ms khi bỏ qua thời gian xử lý.",
         "en": "Two trips take 120 ms and one takes 60 ms. The difference is 60 ms when processing time is ignored."
       }
+    },
+    {
+      "id": "predict-trial",
+      "type": "single-choice",
+      "objectiveIds": [
+        "authentication"
+      ],
+      "prompt": {
+        "vi": "Ở bước Certificate, tên miền và chuỗi chứng chỉ đều hợp lệ. Còn cần kiểm tra gì để gắn danh tính máy chủ với phiên này?",
+        "en": "At Certificate, the name and chain are valid. What still binds server identity to this session?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "Độ dài bản ghi",
+            "en": "Record length"
+          }
+        },
+        {
+          "id": "match",
+          "label": {
+            "vi": "Chữ ký CertificateVerify",
+            "en": "The CertificateVerify signature"
+          }
+        },
+        {
+          "id": "last",
+          "label": {
+            "vi": "Số vòng RTT",
+            "en": "RTT count"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "match"
+      ],
+      "explanation": {
+        "vi": "Chữ ký xác thực lịch sử bắt tay bằng khóa tương ứng với chứng chỉ. Sao chép chứng chỉ không đủ.",
+        "en": "The signature authenticates the transcript with the key corresponding to the certificate. Copying a certificate is insufficient."
+      }
     }
   ]
 }

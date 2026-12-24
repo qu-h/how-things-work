@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "astable",
+  "slug": "astable",
+  "courseId": "electronics",
+  "moduleId": "timer-555",
+  "order": 2,
+  "title": {
+    "vi": "Mạch đa hài 555 và hệ số lấp đầy",
+    "en": "555 flasher and duty cycle"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 8,
+  "prerequisites": [
+    "monostable"
+  ],
+  "renderer": "2d",
+  "simulationId": "astable",
+  "parameters": [
+    {
+      "id": "r",
+      "label": {
+        "vi": "Điện trở R1",
+        "en": "Resistance R1"
+      },
+      "type": "slider",
+      "unit": "kΩ",
+      "min": 10,
+      "max": 100,
+      "step": 10,
+      "default": 20
+    },
+    {
+      "id": "second",
+      "label": {
+        "vi": "Điện trở R2",
+        "en": "Resistance R2"
+      },
+      "type": "slider",
+      "unit": "kΩ",
+      "min": 10,
+      "max": 100,
+      "step": 10,
+      "default": 20
+    },
+    {
+      "id": "c",
+      "label": {
+        "vi": "Điện dung C",
+        "en": "Capacitance C"
+      },
+      "type": "slider",
+      "unit": "µF",
+      "min": 10,
+      "max": 100,
+      "step": 10,
+      "default": 50
+    }
+  ],
+  "steps": [
+    "charge",
+    "discharge",
+    "ratio"
+  ],
+  "learningObjectives": [
+    {
+      "id": "cycle",
+      "text": {
+        "vi": "Giải thích cách hai ngưỡng tạo chu kỳ chớp.",
+        "en": "Explain how two thresholds sustain flashing."
+      }
+    },
+    {
+      "id": "ratio",
+      "text": {
+        "vi": "Dự đoán tần số và hệ số lấp đầy khi đổi linh kiện.",
+        "en": "Predict how component changes affect frequency and duty cycle."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Electronics 101 — Flasher and duty cycle",
+      "url": "https://electronics-101-six.vercel.app/astable",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Texas Instruments — NE555 Single Precision Timer",
+      "url": "https://www.ti.com/product/NE555",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

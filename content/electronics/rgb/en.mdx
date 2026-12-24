@@ -1,0 +1,38 @@
+## Learning objectives
+
+Mix yellow, cyan, magenta and white light. Explain why adjusting one channel leaves the other two LED currents unchanged.
+
+## Prerequisites
+
+An LED is a light-emitting diode. A resistor limits current. At 100% the potentiometer wiper reaches the 5 V end.
+
+## Theory
+
+RGB stands for red, green and blue. Three emitters sit under one lens. Their cathodes share a return to 0 V. Each anode has its own resistor leading to the wiper of a 1 kΩ potentiometer.
+
+The large circle shows the combined light. Each channel runs from 0 to 255 as its LED current rises from 0 to 10 mA. Red and green at 255 with blue at zero give yellow, written #ffff00.
+
+## Step by step
+
+1. **Isolate a channel.** Start with red at 100% and the others at 0%. Read the red LED current, then try each other colour alone.
+2. **Combine pairs.** Choose yellow and turn red and green fully up. Swap red for blue to make cyan. Swap green for red to make magenta. Select the corresponding challenge to check each result.
+3. **Make white.** Select white and set all three channels to 100%. Compare the currents. Each LED carries about 10 mA despite the different limiting resistors.
+
+## Experiment
+
+Starting from white, lower only blue to 50%. Compare its current with 5 mA. Half travel gives 2.5 V at the unloaded wiper, too little for appreciable blue light here. The other two currents stay steady.
+
+## Common misconceptions
+
+- **Light mixes like paint.** Light from the emitters adds together. Paint absorbs parts of the light falling on it.
+- **A shared connection means equal currents.** The common lead carries the sum of three branch currents, which can differ.
+
+## Glossary
+
+- **Additive mixing** combines sources of light to create a colour.
+- **Common cathode** means one lead joins the three LED cathodes.
+- **Wiper** is the movable contact that picks up a voltage along a potentiometer.
+
+## Model limitations
+
+The ideal 5 V supply holds steady under load. The model maps LED current linearly to a rounded colour level. Challenges require an exact colour code. Display response, emitter efficiency and human vision affect the actual colour you see.

@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "practice-check-scaling",
+  "slug": "practice-check-scaling",
+  "courseId": "system-design",
+  "moduleId": "practice-checks",
+  "order": 1,
+  "kind": "practice",
+  "practiceType": "quiz",
+  "title": {
+    "vi": "Kiểm tra nhanh: Mở rộng hệ thống",
+    "en": "Quick check: Scaling"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 3,
+  "prerequisites": [],
+  "steps": [
+    "upgrade",
+    "balance",
+    "sessions",
+    "misses",
+    "refill",
+    "version"
+  ],
+  "learningObjectives": [
+    {
+      "id": "capacity",
+      "text": {
+        "vi": "Chọn cách tăng công suất và phân phối tải.",
+        "en": "Choose how to increase capacity and distribute work."
+      }
+    },
+    {
+      "id": "state",
+      "text": {
+        "vi": "Xác định nơi lưu phiên khi thêm máy chủ.",
+        "en": "Locate session state when adding servers."
+      }
+    },
+    {
+      "id": "cache",
+      "text": {
+        "vi": "Tính tải khi trượt cache và xử lý dữ liệu hết hạn.",
+        "en": "Calculate cache miss traffic and handle expiry."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — Quick check: Scaling",
+      "url": "https://designed-to-scale.vercel.app/#/practice/check-scaling",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Microsoft Azure Architecture Center — Autoscaling guidance",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/best-practices/auto-scaling",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Using nginx as HTTP load balancer",
+      "url": "https://nginx.org/en/docs/http/load_balancing.html",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "The Twelve-Factor App — VI. Processes",
+      "url": "https://12factor.net/processes",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Microsoft Azure Architecture Center — Cache-Aside Pattern",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Amazon CloudFront — How CloudFront delivers content",
+      "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "RFC 9111 — HTTP Caching",
+      "url": "https://www.rfc-editor.org/rfc/rfc9111.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

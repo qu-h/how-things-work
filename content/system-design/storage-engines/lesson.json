@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "storage-engines",
+  "slug": "storage-engines",
+  "courseId": "system-design",
+  "moduleId": "data-storage",
+  "order": 3,
+  "title": {
+    "vi": "Bộ máy lưu trữ",
+    "en": "Storage Engines"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 14,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "storage-engines",
+  "parameters": [],
+  "steps": [
+    "memory",
+    "crash",
+    "wal",
+    "batch",
+    "checkpoint",
+    "tree",
+    "burst",
+    "lsm",
+    "lookup",
+    "compact",
+    "choose",
+    "columns",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "mechanism",
+      "text": {
+        "vi": "Xác định khi nào một lần ghi đã xác nhận có thể phục hồi.",
+        "en": "Identify when an acknowledged write can be recovered."
+      }
+    },
+    {
+      "id": "tradeoffs",
+      "text": {
+        "vi": "So sánh cây B, cây LSM và lưu theo cột cho từng kiểu tải.",
+        "en": "Compare B-trees, LSM-trees and column storage for different workloads."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — Storage Engines",
+      "url": "https://designed-to-scale.vercel.app/#/storage-engines/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "PostgreSQL — Write-Ahead Logging",
+      "url": "https://www.postgresql.org/docs/current/wal-intro.html",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "RocksDB Overview",
+      "url": "https://github.com/facebook/rocksdb/wiki/RocksDB-Overview",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

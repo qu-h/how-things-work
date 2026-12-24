@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "arduino-piano",
+  "questions": [
+    {
+      "id": "wire",
+      "type": "single-choice",
+      "objectiveIds": [
+        "predict"
+      ],
+      "prompt": {
+        "vi": "Giữ D2 thì chân này ở mức nào?",
+        "en": "What does D2 read while held?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "LOW",
+            "en": "LOW"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "HIGH",
+            "en": "HIGH"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "PWM",
+            "en": "PWM"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Phím nối D2 với GND.",
+        "en": "The switch connects D2 to ground."
+      }
+    },
+    {
+      "id": "observe",
+      "type": "single-choice",
+      "objectiveIds": [
+        "predict"
+      ],
+      "prompt": {
+        "vi": "D7 ở quãng trên cho tần số nào?",
+        "en": "What frequency does D7 select in the higher octave?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "440 Hz",
+            "en": "440 Hz"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "880 Hz",
+            "en": "880 Hz"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "1047 Hz",
+            "en": "1047 Hz"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Tần số tăng gấp đôi từ 440 Hz.",
+        "en": "The frequency doubles from 440 Hz."
+      }
+    },
+    {
+      "id": "compare",
+      "type": "single-choice",
+      "objectiveIds": [
+        "predict"
+      ],
+      "prompt": {
+        "vi": "Đổi La thành A ở quãng dưới thì tần số là bao nhiêu?",
+        "en": "What frequency results from renaming La to A in the lower octave?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "220 Hz",
+            "en": "220 Hz"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "880 Hz",
+            "en": "880 Hz"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "440 Hz",
+            "en": "440 Hz"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Tên ghi ra thay đổi, bảng tần số giữ nguyên.",
+        "en": "The printed label changes while the frequency table stays fixed."
+      }
+    }
+  ]
+}

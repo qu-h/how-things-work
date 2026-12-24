@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "realtime",
+  "slug": "realtime",
+  "courseId": "system-design",
+  "moduleId": "communication",
+  "order": 4,
+  "title": {
+    "vi": "Cập nhật theo thời gian thực",
+    "en": "Real-time Updates"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 11,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "realtime",
+  "parameters": [],
+  "steps": [
+    "silent",
+    "poll",
+    "million",
+    "long",
+    "sse",
+    "socket",
+    "relay",
+    "offline",
+    "presence",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "mechanism",
+      "text": {
+        "vi": "Chọn cách truyền tin theo chiều trao đổi.",
+        "en": "Choose a transport based on the direction of traffic."
+      }
+    },
+    {
+      "id": "tradeoffs",
+      "text": {
+        "vi": "Tính tải do hỏi định kỳ.",
+        "en": "Calculate polling load."
+      }
+    },
+    {
+      "id": "recovery",
+      "text": {
+        "vi": "Giải thích cách nhận bù tin sau khi mất mạng.",
+        "en": "Explain how to catch up after a disconnection."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — Real-time Updates",
+      "url": "https://designed-to-scale.vercel.app/#/realtime/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "IETF — RFC 6455, The WebSocket Protocol",
+      "url": "https://www.rfc-editor.org/rfc/rfc6455.html",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "WHATWG HTML — Server-sent events",
+      "url": "https://html.spec.whatwg.org/multipage/server-sent-events.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

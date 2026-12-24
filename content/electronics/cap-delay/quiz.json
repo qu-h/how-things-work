@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "cap-delay",
+  "questions": [
+    {
+      "id": "path",
+      "type": "single-choice",
+      "objectiveIds": [
+        "drive"
+      ],
+      "prompt": {
+        "vi": "Sau khi thả nút, tụ cấp dòng vào đâu qua điện trở 10 kΩ?",
+        "en": "After release, where does capacitor current flow through 10 kΩ?"
+      },
+      "options": [
+        {
+          "id": "one",
+          "label": {
+            "vi": "Cực gốc",
+            "en": "The base"
+          }
+        },
+        {
+          "id": "two",
+          "label": {
+            "vi": "Trực tiếp vào LED",
+            "en": "Directly into the LED"
+          }
+        },
+        {
+          "id": "three",
+          "label": {
+            "vi": "Nút đang mở",
+            "en": "The open button"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "one"
+      ],
+      "explanation": {
+        "vi": "Dòng vào cực gốc giúp transistor tiếp tục dẫn.",
+        "en": "Base current keeps the transistor conducting."
+      }
+    },
+    {
+      "id": "longer",
+      "type": "single-choice",
+      "objectiveIds": [
+        "duration"
+      ],
+      "prompt": {
+        "vi": "Tụ nào duy trì dòng LED trên 1 mA lâu nhất?",
+        "en": "Which keeps LED current above 1 mA longest?"
+      },
+      "options": [
+        {
+          "id": "one",
+          "label": {
+            "vi": "470 µF",
+            "en": "470 µF"
+          }
+        },
+        {
+          "id": "two",
+          "label": {
+            "vi": "1000 µF",
+            "en": "1000 µF"
+          }
+        },
+        {
+          "id": "three",
+          "label": {
+            "vi": "100 µF",
+            "en": "100 µF"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "two"
+      ],
+      "explanation": {
+        "vi": "Ở cùng điện áp ban đầu, tụ lớn tích nhiều điện tích hơn và xả chậm hơn qua cùng nhánh.",
+        "en": "At the same initial voltage the larger capacitor stores more charge and discharges more slowly through the same path."
+      }
+    },
+    {
+      "id": "restart",
+      "type": "single-choice",
+      "objectiveIds": [
+        "duration"
+      ],
+      "prompt": {
+        "vi": "Nhấn lại lúc đèn mờ thì điện áp tụ ra sao?",
+        "en": "What happens to capacitor voltage if you press again as the light dims?"
+      },
+      "options": [
+        {
+          "id": "one",
+          "label": {
+            "vi": "Giảm về 0 V",
+            "en": "Falls to 0 V"
+          }
+        },
+        {
+          "id": "two",
+          "label": {
+            "vi": "Tăng lên 6 V",
+            "en": "Rises to 6 V"
+          }
+        },
+        {
+          "id": "three",
+          "label": {
+            "vi": "Trở lại 3 V",
+            "en": "Returns to 3 V"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "three"
+      ],
+      "explanation": {
+        "vi": "Nút nối lại tụ với nguồn 3 V nên chu kỳ trễ bắt đầu lại.",
+        "en": "The button reconnects the capacitor to the 3 V supply and restarts the delay."
+      }
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "two-way",
+  "questions": [
+    {
+      "id": "different",
+      "type": "single-choice",
+      "objectiveIds": [
+        "path"
+      ],
+      "prompt": {
+        "vi": "S1 chọn dây trên, S2 chọn dây dưới. Khi bật nguồn, đèn thế nào?",
+        "en": "S1 selects upper and S2 lower. What happens with power on?"
+      },
+      "options": [
+        {
+          "id": "choice-0",
+          "label": {
+            "vi": "Sáng",
+            "en": "On"
+          }
+        },
+        {
+          "id": "choice-1",
+          "label": {
+            "vi": "Tắt",
+            "en": "Off"
+          }
+        },
+        {
+          "id": "choice-2",
+          "label": {
+            "vi": "Nhấp nháy",
+            "en": "Flashing"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "choice-1"
+      ],
+      "explanation": {
+        "vi": "Dây trên nối với nguồn nhưng không nối tới đèn. Dây dưới chỉ nối tới đèn.",
+        "en": "The upper wire reaches the supply but misses the lamp. The lower wire reaches only the lamp."
+      }
+    },
+    {
+      "id": "single",
+      "type": "single-choice",
+      "objectiveIds": [
+        "toggle"
+      ],
+      "prompt": {
+        "vi": "Cả hai đang chọn dây dưới và đèn sáng. Gạt riêng S2 thì sao?",
+        "en": "Both select lower and the light is on. What if you flip only S2?"
+      },
+      "options": [
+        {
+          "id": "choice-0",
+          "label": {
+            "vi": "Đèn tắt",
+            "en": "It goes out"
+          }
+        },
+        {
+          "id": "choice-1",
+          "label": {
+            "vi": "Đèn sáng hơn",
+            "en": "It gets brighter"
+          }
+        },
+        {
+          "id": "choice-2",
+          "label": {
+            "vi": "Đèn vẫn sáng như cũ",
+            "en": "It stays equally bright"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "choice-0"
+      ],
+      "explanation": {
+        "vi": "S2 chuyển sang dây trên trong khi S1 vẫn chọn dây dưới nên vòng dẫn bị ngắt.",
+        "en": "S2 moves to the upper wire while S1 stays on the lower one, breaking the loop."
+      }
+    },
+    {
+      "id": "double",
+      "type": "single-choice",
+      "objectiveIds": [
+        "toggle"
+      ],
+      "prompt": {
+        "vi": "Đèn đang tắt vì hai đầu chọn khác dây. Gạt mỗi công tắc một lần. Kết quả cuối cùng là gì?",
+        "en": "The light is off because the selections differ. Flip each switch once. What is the final state?"
+      },
+      "options": [
+        {
+          "id": "choice-0",
+          "label": {
+            "vi": "Sáng qua dây trên",
+            "en": "On via upper"
+          }
+        },
+        {
+          "id": "choice-1",
+          "label": {
+            "vi": "Sáng qua dây dưới",
+            "en": "On via lower"
+          }
+        },
+        {
+          "id": "choice-2",
+          "label": {
+            "vi": "Tắt",
+            "en": "Off"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "choice-2"
+      ],
+      "explanation": {
+        "vi": "Lần gạt đầu làm hai đầu chọn cùng dây. Lần thứ hai làm chúng khác nhau trở lại.",
+        "en": "The first flip makes the selections match. The second makes them differ again."
+      }
+    }
+  ]
+}

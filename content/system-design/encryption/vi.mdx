@@ -1,0 +1,42 @@
+## Mục tiêu học tập
+
+Phân biệt mã hóa đường truyền, lưu trữ và đầu cuối. Chọn cách bảo vệ khóa và xử lý bí mật đã lộ.
+
+## Kiến thức cần có
+
+Biết ứng dụng gửi yêu cầu qua mạng và có thể lưu kết quả vào tệp.
+
+## Lý thuyết
+
+Muốn biết ai đọc được dữ liệu, hãy tìm nơi có khóa giải mã. TLS là giao thức bảo vệ một kết nối. Khi cổng mở kết nối mới, nó có thể đọc nội dung giữa hai chặng. Mã hóa đầu cuối đưa việc giải mã nội dung về thiết bị nhận. Tệp lưu lâu dài lại cần cơ chế bảo vệ và quản lý khóa riêng.
+
+## Từng bước thực hành
+
+1. **Kết nối HTTP.** Xác định dữ liệu người quan sát trên mạng có thể đọc.
+2. **Bảo vệ chặng ngoài.** Tìm điểm kết thúc kênh được bảo vệ.
+3. **Chứng thư hết hạn.** Phân biệt cấu hình TLS với khả năng kết nối thành công.
+4. **Bảo vệ chặng nội bộ.** Đếm số kênh riêng và chỉ ra nơi dữ liệu được giải mã.
+5. **Bản sao lưu bị lộ.** Dự đoán TLS có giúp gì khi tệp đã rời mạng.
+6. **Tách nơi giữ khóa.** Chỉ ra quyền bổ sung cần có khi khôi phục tệp.
+7. **Luân chuyển khóa.** Phân biệt phần phải cập nhật và phần giữ nguyên.
+8. **Bí mật trong mã nguồn.** Giải thích vì sao xóa dòng chứa khóa là chưa đủ.
+9. **Kho bí mật.** So sánh nguồn cung cấp khóa với bước 8.
+10. **Mã thay thế.** Nêu dữ liệu cửa hàng không còn phải lưu.
+11. **Mã hóa đầu cuối.** So sánh khả năng đọc nội dung tại cổng với bước 4.
+12. **Rà soát từng lớp.** Ghép từng biện pháp với rủi ro trên mạng, trong tệp và trong mã.
+
+## Thí nghiệm
+
+Dừng ở bước 5 và giả sử chỉ tệp sao lưu bị lộ. Sang bước 6, giữ nguyên quyền truy cập kho khóa. Hai chặng vẫn dùng TLS nhưng tệp mới chỉ đọc được khi có quyền giải mã. Nếu cả quyền này cũng lộ thì kết luận thay đổi ra sao?
+
+## Ngộ nhận thường gặp
+
+Bọc lại khóa theo lịch không xử lý được mọi sự cố. Nếu chính khóa dữ liệu bị lộ, cần đánh giá dữ liệu bị ảnh hưởng và mã hóa lại bằng khóa mới.
+
+## Thuật ngữ
+
+Bản rõ là nội dung trước khi mã hóa. Bản mã là kết quả mã hóa. Mã thay thế là tham chiếu do nhà cung cấp quản lý.
+
+## Giới hạn mô hình
+
+Mũi tên chỉ minh họa luồng chính. Chỉ số đường truyền mô tả cấu hình, kể cả lúc chứng thư hết hạn. Cảnh nhắn tin thay đổi ứng dụng và không mô phỏng siêu dữ liệu hay thiết bị bị xâm nhập.

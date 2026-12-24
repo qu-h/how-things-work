@@ -1,0 +1,45 @@
+## Learning objectives
+
+- Distinguish link failures, equipment failures and misleading positions.
+- Choose independent backups for connectivity and navigation.
+
+## Prerequisites
+
+Know that fiber carries light and radio receivers pick up distant signals.
+
+## Theory
+
+Two routes through one strait can fail together. Satellite service also depends on ground equipment. With GPS there is a further question. Does the reported position agree with actual motion?
+
+## Step by step
+
+1. Identify the active path and the idle one.
+2. Pause at cable A and predict what would allow B to take over.
+3. Explain why separate lines on a diagram do not prove physical separation.
+4. Group the five cables in the metric by purpose.
+5. Compare the fault count and destination with step 2.
+6. Locate the ground equipment interrupting communication.
+7. Trace telemetry and identify what remains unknown about generation.
+8. Count the unknowns including clock bias.
+9. Use the vessel’s actual surroundings to reject the display.
+10. Compare with step 9 and distinguish missing data from misleading data.
+11. Predict the discrepancy if coordinates jump while the vessel is stationary.
+12. Match each failure with a distinct fallback.
+
+## Experiment
+
+Switch between steps 2 and 5. With one cable broken in both, only the second delivers data. Now compare steps 9 and 10. An alarm triggered solely by loss of signal misses the false coordinates in step 9.
+
+## Common misconceptions
+
+Loss of monitoring does not imply loss of generation. Message authentication cannot bring back a masked signal either.
+
+## Glossary
+
+- Failover moves traffic to another path.
+- Jamming obscures genuine signals.
+- Spoofing can induce a false position.
+
+## Model limitations
+
+Two branches represent groups of routes. Cable and modem counts describe individual incidents and do not accumulate. The satellite node represents multiple apparent signal sources. The diagram neither computes orbits nor assigns blame.

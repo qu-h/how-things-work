@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "interference",
+  "slug": "interference",
+  "courseId": "security",
+  "moduleId": "quantum",
+  "order": 2,
+  "title": {
+    "vi": "Giao thoa",
+    "en": "Interference"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 10,
+  "prerequisites": [
+    "qubits"
+  ],
+  "renderer": "graph",
+  "simulationId": "interference",
+  "parameters": [],
+  "steps": [
+    "ripples",
+    "cancel",
+    "sign",
+    "once",
+    "twice",
+    "focus",
+    "structure",
+    "limits",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "goal-1",
+      "text": {
+        "vi": "Tính tổng hai biên độ có dấu.",
+        "en": "Combine signed amplitudes."
+      }
+    },
+    {
+      "id": "goal-2",
+      "text": {
+        "vi": "Dự đoán kết quả sau hai cổng H.",
+        "en": "Predict the result after two H gates."
+      }
+    },
+    {
+      "id": "goal-3",
+      "text": {
+        "vi": "Phân biệt xác suất thành công và tốc độ.",
+        "en": "Distinguish success probability from speed."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — Interference",
+      "url": "https://well-kept-secrets.vercel.app/#/interference/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "IBM Quantum Learning — Quantum information",
+      "url": "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/quantum-information",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

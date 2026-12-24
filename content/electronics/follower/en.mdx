@@ -1,0 +1,35 @@
+## Learning objectives
+
+Explain how negative feedback works. Calculate voltage sag under load. Identify what supplies the load current.
+
+## Prerequisites
+
+Review Ohm’s law and parallel resistors.
+
+## Theory
+
+Two 10 kΩ resistors halve the 3 V supply with no load. Seen from the midpoint, the divider acts like a 1.5 V source in series with 5 kΩ. A direct load RL receives 1.5 V × RL / (5 kΩ + RL).
+
+The operational amplifier (op-amp) senses the midpoint at + and feeds its output back to −. If the output falls, the input difference grows and drives the output back up. The + input draws negligible current. The output stage draws power from its supply to drive the load.
+
+## Step by step
+
+1. Select the buffer and a 1 kΩ load. Compare the midpoint and output. Both read about 1.5 V.
+2. Connect 1 kΩ directly. The voltage drops to 0.25 V as the load sits in parallel with the lower resistor.
+3. Restore the buffer. Switch from 1 kΩ to 10 kΩ. Load current falls from about 1.5 mA to 0.15 mA.
+
+## Experiment
+
+Select 10 kΩ. Predict the voltage before bypassing the buffer, then try it. Expect 1 V. Reduce the resistance to 4.7 kΩ and check the formula.
+
+## Common misconceptions
+
+Unity voltage gain is useful. The buffer lets the load draw current with little disturbance to the measured voltage.
+
+## Glossary
+
+A **heavier load** draws more current at the same voltage. **Negative feedback** returns a signal that reduces the error.
+
+## Model limitations
+
+The DC model omits input current and output current limits. Open-loop gain is 100,000, so the output only approximates the + voltage.

@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "dns-spoofing",
+  "slug": "dns-spoofing",
+  "courseId": "security",
+  "moduleId": "https-web",
+  "order": 4,
+  "title": {
+    "vi": "Giả mạo phản hồi DNS",
+    "en": "DNS spoofing"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 12,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "dns-spoofing",
+  "parameters": [],
+  "steps": [
+    "names",
+    "lookup",
+    "clear",
+    "race",
+    "cache",
+    "https",
+    "dnssec",
+    "encrypted",
+    "resolver",
+    "account",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "mechanism",
+      "text": {
+        "vi": "Giải thích vì sao nhiều người có thể nhận cùng địa chỉ sai từ bộ nhớ đệm DNS.",
+        "en": "Explain how a shared DNS cache can give several users the same wrong address."
+      }
+    },
+    {
+      "id": "defense",
+      "text": {
+        "vi": "Phân biệt vai trò của DNSSEC, DNS mã hóa và HTTPS.",
+        "en": "Distinguish the roles of DNSSEC, encrypted DNS and HTTPS."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — Forging the Internet’s Phone Book",
+      "url": "https://well-kept-secrets.vercel.app/#/dns/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "RFC 4033 — DNS Security Introduction and Requirements",
+      "url": "https://www.rfc-editor.org/rfc/rfc4033",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "RFC 8484 — DNS Queries over HTTPS (DoH)",
+      "url": "https://www.rfc-editor.org/rfc/rfc8484",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

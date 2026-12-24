@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "arduino-knob",
+  "questions": [
+    {
+      "id": "wire",
+      "type": "single-choice",
+      "objectiveIds": [
+        "adc"
+      ],
+      "prompt": {
+        "vi": "Khi con chạy chạm đầu 5 V, A0 trả mã nào?",
+        "en": "Which code appears at the 5 V end?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "1023",
+            "en": "1023"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "1024",
+            "en": "1024"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "255",
+            "en": "255"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Có 1024 mã tính từ 0 nên mã cuối là 1023.",
+        "en": "There are 1024 codes starting at zero, so the last is 1023."
+      }
+    },
+    {
+      "id": "adc",
+      "type": "single-choice",
+      "objectiveIds": [
+        "pwm"
+      ],
+      "prompt": {
+        "vi": "Với mã 620, D9 nhận số nào?",
+        "en": "What does D9 receive for code 620?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "620",
+            "en": "620"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "155",
+            "en": "155"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "156",
+            "en": "156"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Chia 620 cho 4 được 155.",
+        "en": "Dividing 620 by four gives 155."
+      }
+    },
+    {
+      "id": "pwm",
+      "type": "single-choice",
+      "objectiveIds": [
+        "pwm"
+      ],
+      "prompt": {
+        "vi": "Đổi từ 511 sang 512 thì PWM thay đổi thế nào?",
+        "en": "What happens to PWM from 511 to 512?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "128 → 128",
+            "en": "128 → 128"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "127 → 127",
+            "en": "127 → 127"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "127 → 128",
+            "en": "127 → 128"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Phép chia nguyên bỏ phần dư. 512 bắt đầu nhóm mới.",
+        "en": "Integer division drops the remainder. A new group starts at 512."
+      }
+    }
+  ]
+}

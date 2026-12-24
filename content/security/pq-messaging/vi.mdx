@@ -1,0 +1,43 @@
+## Mục tiêu học tập
+
+- Phân biệt khởi tạo và làm mới khóa trong trò chuyện.
+- Giải thích vì sao phiên SSH cần hai đầu tương thích.
+
+## Kiến thức cần có
+
+Biết rằng khóa phiên bảo vệ nội dung trao đổi.
+
+## Lý thuyết
+
+Cuộc trò chuyện có thể kéo dài nhiều tháng. Ứng dụng cần cơ chế tạo khóa lúc mở cuộc trò chuyện và cơ chế cập nhật trạng thái sau đó. SSH thương lượng thuật toán khi thiết lập kết nối giữa máy quản trị và máy chủ.
+
+## Từng bước thực hành
+
+1. **Hai điện thoại.** Xác định hai đầu cuộc trò chuyện.
+2. **Mở cuộc trò chuyện.** Tìm giai đoạn được nâng cấp đầu tiên.
+3. **Thay khóa liên tục.** Phân biệt đổi khóa với thêm bí mật hậu lượng tử.
+4. **Bổ sung bí mật mới.** Quan sát nhánh khóa xuất hiện trở lại.
+5. **Cách tiếp cận của Apple.** So sánh phạm vi với SPQR dù năm khác nhau.
+6. **Khác biệt giữa ứng dụng.** Chỉ ra thông tin còn thiếu để kết luận.
+7. **Phiên quản trị.** Tìm hai nút thay thế điện thoại.
+8. **OpenSSH 9.0.** Đọc tên thành phần đi cùng X25519.
+9. **OpenSSH 10.0.** So sánh thành phần mới với bước trước.
+10. **Cảnh báo của máy khách.** Phân biệt cảnh báo với lỗi kết nối.
+11. **Giới hạn của thiết bị cũ.** Dự đoán kết quả nếu cho phép nhóm truyền thống.
+12. **Xác nhận sau cập nhật.** Đối chiếu rủi ro trước và sau cập nhật.
+
+## Thí nghiệm
+
+So sánh bước 2 với bước 4 để tìm thời điểm xuất hiện bí mật mới. Sau đó giữ nguyên máy khách ở bước 11 và thay thiết bị cũ bằng máy chủ đã nâng cấp ở bước 12. Quan sát nhóm được chọn.
+
+## Ngộ nhận thường gặp
+
+Cài bản mới ở một đầu chưa đảm bảo phiên dùng nhóm lai. Hai đầu cần có lựa chọn chung và thực sự chọn nhóm đó.
+
+## Thuật ngữ
+
+Ratchet là cơ chế liên tục cập nhật trạng thái khóa. SSH là giao thức truy cập từ xa qua kênh bảo mật.
+
+## Giới hạn mô hình
+
+Năm gắn với từng ví dụ, không tạo thành trục thời gian liên tục. Rủi ro chỉ xét bản ghi đường truyền, không xét điện thoại bị chiếm quyền.

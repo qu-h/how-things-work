@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "arduino-sound",
+  "questions": [
+    {
+      "id": "wire",
+      "type": "single-choice",
+      "objectiveIds": [
+        "predict"
+      ],
+      "prompt": {
+        "vi": "Nốt dài 220 ms. Hai lần phát cách nhau bao lâu?",
+        "en": "With a 220 ms note, how far apart are starts?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "270 ms",
+            "en": "270 ms"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "220 ms",
+            "en": "220 ms"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "490 ms",
+            "en": "490 ms"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Khoảng chờ bằng 220 cộng 50 ms.",
+        "en": "The delay is 220 plus 50 ms."
+      }
+    },
+    {
+      "id": "observe",
+      "type": "single-choice",
+      "objectiveIds": [
+        "predict"
+      ],
+      "prompt": {
+        "vi": "Ở 100 ms khi nốt dài 100 ms, D8 phát ở tần số nào?",
+        "en": "At 100 ms with a 100 ms note, what frequency is active?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "262 Hz",
+            "en": "262 Hz"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "0 Hz",
+            "en": "0 Hz"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "294 Hz",
+            "en": "294 Hz"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Khoảng nghỉ vừa bắt đầu.",
+        "en": "The gap has just begun."
+      }
+    },
+    {
+      "id": "compare",
+      "type": "single-choice",
+      "objectiveIds": [
+        "predict"
+      ],
+      "prompt": {
+        "vi": "Tám nốt dài 100 ms lặp lại sau bao lâu?",
+        "en": "When does the eight-note scale repeat with 100 ms notes?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "800 ms",
+            "en": "800 ms"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "1200 ms",
+            "en": "1200 ms"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "2200 ms",
+            "en": "2200 ms"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Tám khoảng 150 ms cộng thêm 1000 ms.",
+        "en": "Add 1000 ms to eight intervals of 150 ms."
+      }
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "push-button",
+  "questions": [
+    {
+      "id": "release",
+      "type": "single-choice",
+      "objectiveIds": [
+        "contact"
+      ],
+      "prompt": {
+        "vi": "Nguồn vẫn bật. Sau khi nhả nút, dòng điện bằng bao nhiêu?",
+        "en": "With power still on, what current flows after release?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Khoảng 5 mA",
+            "en": "About 5 mA"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "0 mA",
+            "en": "0 mA"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Tăng dần",
+            "en": "It rises steadily"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Lò xo tách hai tiếp điểm nên vòng dẫn bị hở.",
+        "en": "The spring separates the contacts and breaks the loop."
+      }
+    },
+    {
+      "id": "no-power",
+      "type": "single-choice",
+      "objectiveIds": [
+        "contact"
+      ],
+      "prompt": {
+        "vi": "Bạn giữ nút khi nguồn tắt. LED thế nào?",
+        "en": "You hold the button with power off. What happens?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Đèn vẫn tắt",
+            "en": "It stays dark"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Đèn sáng liên tục",
+            "en": "It stays lit"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Đèn nháy một lần",
+            "en": "It flashes once"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Nút nối hai tiếp điểm nhưng nguồn đang ở 0 V nên không có dòng điện.",
+        "en": "The contacts meet, but the supply is at 0 V so no current flows."
+      }
+    },
+    {
+      "id": "resistance",
+      "type": "single-choice",
+      "objectiveIds": [
+        "limit"
+      ],
+      "prompt": {
+        "vi": "Nếu tăng điện trở nối tiếp khi giữ nút và giữ nguyên nguồn 3 V, dòng điện thay đổi ra sao?",
+        "en": "With the button held and the supply fixed at 3 V, what would a larger series resistance do?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Tăng",
+            "en": "Increase current"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Không đổi",
+            "en": "Leave current unchanged"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Giảm",
+            "en": "Reduce current"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Điện trở lớn hơn hạn chế dòng qua cả vòng, kể cả qua LED.",
+        "en": "A larger resistance limits current through the entire loop, including the LED."
+      }
+    }
+  ]
+}

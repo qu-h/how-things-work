@@ -1,0 +1,38 @@
+## Mục tiêu học tập
+
+Giải thích vì sao hồi tiếp dương tạo hai ngưỡng và dùng trạng thái trước đó để dự đoán đèn ngủ có sáng hay không.
+
+## Kiến thức cần có
+
+Trong mạch đèn ngủ, trời càng tối thì điện áp cảm biến V− càng thấp. Khi V− thấp hơn điện áp chuẩn V+, đầu ra lên 3 V và đèn sáng.
+
+## Lý thuyết
+
+Lúc chạng vạng, bóng lá lay động có thể khiến V− liên tục vượt qua rồi tụt xuống dưới 1,5 V. Mỗi lần vượt ngưỡng, đèn lại đổi trạng thái.
+
+Nối điện trở 20 kΩ từ đầu ra về V+ để tạo **hồi tiếp dương**. Khi đầu ra ở 0 V, điện trở này song song với điện trở dưới 10 kΩ. Điện trở tương đương khoảng 6,67 kΩ kéo V+ xuống 1,2 V. Đèn chỉ bật khi V− xuống dưới mốc này.
+
+Ngay khi đèn bật, đầu ra lên 3 V. Điện trở hồi tiếp lúc này song song với điện trở trên, đẩy V+ lên 1,8 V. Muốn tắt đèn, V− phải tăng đến 1,8 V. Khoảng cách giữa hai ngưỡng là 0,6 V.
+
+## Từng bước thực hành
+
+1. **Quan sát nhấp nháy.** Để độ sáng trung bình ở 33%, ngắt hồi tiếp và nhấn Phát. Độ sáng dao động từ 29% đến 37%. Đếm số lần đầu ra đổi mức trong một chu kỳ tám bước.
+2. **Nối hồi tiếp.** Bật điện trở 20 kΩ, nhấn Đặt lại rồi Phát. Cùng dao động ấy không còn đủ lớn để đèn đổi trạng thái.
+3. **Kiểm tra trí nhớ.** Giữ hồi tiếp và nhấn Đặt lại. Khi đang dừng, chuyển từ 10% về 33%, rồi từ 60% về 33%. So sánh V+ và trạng thái đèn sau mỗi lần trở về.
+
+## Thí nghiệm
+
+Giữ mô phỏng ở mẫu đầu tiên và bật hồi tiếp. Tăng dần từ 10% cho đến khi đèn tắt. Ghi lại độ sáng rồi giảm dần đến khi đèn bật. Đối chiếu hai giá trị V− ngay trước khi chuyển mức với 1,8 V và 1,2 V. Số đo V+ sau khi chuyển đã là ngưỡng cho lần kế tiếp.
+
+## Ngộ nhận thường gặp
+
+Độ trễ ở đây không phải thời gian chờ. Nếu V− nằm giữa hai ngưỡng và không thay đổi, mạch có thể giữ nguyên trạng thái bao lâu cũng được.
+
+## Thuật ngữ
+
+- **Mạch Schmitt** là bộ so sánh có ngưỡng phụ thuộc trạng thái đầu ra.
+- **Độ rộng vùng trễ** là hiệu giữa ngưỡng trên và ngưỡng dưới.
+
+## Giới hạn mô hình
+
+Mỗi bước cách nhau 0,5 giây. Dao động lặp lại với biên độ bốn điểm phần trăm, giới hạn trong khoảng 0% đến 100%. Mô hình lấy mức đầu ra trước để tính ngưỡng, rồi cập nhật ngưỡng ngay nếu đầu ra đổi mức. Khi đặt lại, phép tính bắt đầu từ mức thấp. Mạch thực còn có sai số điện trở và thời gian chuyển mạch.

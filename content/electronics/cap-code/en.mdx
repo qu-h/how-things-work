@@ -1,0 +1,36 @@
+## Learning objectives
+
+- Decode a three-digit ceramic capacitor marking and convert between pF, nF and µF.
+- Identify the negative lead of an aluminium electrolytic with a minus stripe.
+
+## Prerequisites
+
+You should be comfortable multiplying by powers of ten.
+
+## Theory
+
+On a small ceramic capacitor, 104 saves space. Read the first two digits together as 10. The last digit tells you to append four zeros. That gives 100,000 picofarads (pF). Divide by 1,000 for 100 nanofarads (nF), then by 1,000 again for 0.1 microfarads (µF).
+
+The neighbouring aluminium electrolytic prints 47 µF directly. Its minus stripe identifies the negative lead independently of capacitance.
+
+## Step by step
+
+1. Select 104. Find the digit that counts the appended zeros in the calculation.
+2. Select 473. Match 47,000 pF to 47 nF in the readout.
+3. Inspect the 47 µF electrolytic. Follow the minus stripe to the right-hand lead.
+
+## Experiment
+
+Select 220 and raise the last digit from 0 to 1. The first two digits remain 22. Capacitance rises from 22 pF to 220 pF. Predict the next value and check with the slider.
+
+## Common misconceptions
+
+Reading 104 as 104 pF misses the multiplier. Units also matter when two parts both show 47. A 47 µF part has 1,000 times the capacitance of a 47 nF part.
+
+## Glossary
+
+**Capacitance** is charge stored per volt. The **multiplier** here is ten raised to the last digit. **Polarised** means the leads have assigned polarities.
+
+## Model limitations
+
+The reader covers final digits from 0 to 5. Some combinations may be unavailable as parts. The model cannot infer tolerance or voltage rating. Other capacitor families may mark polarity differently.

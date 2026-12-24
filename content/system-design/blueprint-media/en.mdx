@@ -1,0 +1,38 @@
+## Learning objectives
+
+- Trace originals and metadata.
+- Estimate bandwidth from views.
+- Choose how to relieve processing and storage pressure.
+
+## Prerequisites
+
+Know that a byte contains eight bits and an API exposes service operations.
+
+## Theory
+
+A video can be uploaded once and downloaded many times. Each view consumes part of the encoded versions. Storage follows retained files while outbound bandwidth follows views and playback quality.
+
+## Step by step
+
+1. **100** — Locate the write needed for a caption edit. [Files & Media](/en/lessons/files/?step=objects)
+2. **1K** — Distinguish upload completion from playback readiness. [Files & Media](/en/lessons/files/?step=process)
+3. **10K** — Read the worker range at a peak of 3 Gbit per second. [Files & Media](/en/lessons/files/?step=video)
+4. **100K** — Identify what must be ready when a feed opens. [Files & Media](/en/lessons/files/?step=archive)
+5. **1M** — Follow a view to its aggregation point. [Batch and stream processing](/en/lessons/batch-stream/?step=stream)
+6. **10M** — Distinguish playback from regional lookup. [Content Delivery](/en/lessons/cdn/?step=edges)
+
+## Experiment
+
+At 1K, multiply 1,000 by 200 and 5 MB to obtain 1,000,000 MB daily at steady state. Multiply by eight, divide by 86,400 seconds and triple it for about 278 Mbit per second. Compare with the rounded 300 and predict 10K.
+
+## Common misconceptions
+
+Adding API servers cannot drain a backlog consumed exclusively by transcoders.
+
+## Glossary
+
+Transcoding produces playback versions. A CDN distributes content. Cold storage favors low cost over retrieval speed.
+
+## Model limitations
+
+Each original is about 20 MB with additional sizes retained. Assume 200 views of 5 MB each and an evening peak three times the mean. Bandwidth and storage dominate cost. Each scene shows selected paths. Monthly costs are rough list-price estimates, not quotes.

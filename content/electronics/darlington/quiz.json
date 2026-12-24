@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "darlington",
+  "questions": [
+    {
+      "id": "single",
+      "type": "single-choice",
+      "objectiveIds": [
+        "single"
+      ],
+      "prompt": {
+        "vi": "Một tầng có β bằng 200 nhận 0,4 µA. Dòng cực góp gần bằng bao nhiêu?",
+        "en": "One stage with β of 200 receives 0.4 µA. Estimate collector current."
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "0,4 µA",
+            "en": "0.4 µA"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "80 µA",
+            "en": "80 µA"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "80 mA",
+            "en": "80 mA"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "second"
+      ],
+      "explanation": {
+        "vi": "Nhân 0,4 µA với 200 được 80 µA, tức 0,08 mA.",
+        "en": "Multiplying 0.4 µA by 200 gives 80 µA or 0.08 mA."
+      }
+    },
+    {
+      "id": "pair",
+      "type": "single-choice",
+      "objectiveIds": [
+        "pair"
+      ],
+      "prompt": {
+        "vi": "Chân nào cấp dòng cho B₂?",
+        "en": "Which terminal feeds B₂?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "Cực góp Q₂",
+            "en": "Q₂ collector"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "Cực phát Q₂",
+            "en": "Q₂ emitter"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "Cực phát Q₁",
+            "en": "Q₁ emitter"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "third"
+      ],
+      "explanation": {
+        "vi": "Dòng cực phát tầng đầu trở thành dòng điều khiển tầng sau.",
+        "en": "Emitter current from the first stage drives the second."
+      }
+    },
+    {
+      "id": "release",
+      "type": "single-choice",
+      "objectiveIds": [
+        "release"
+      ],
+      "prompt": {
+        "vi": "Giữ tiếp xúc nhưng tắt nguồn thì sao?",
+        "en": "Keep touching but disconnect power. What happens?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "Đèn tắt",
+            "en": "LED goes out"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "Đèn vẫn sáng mạnh",
+            "en": "LED stays bright"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "Đèn sáng yếu",
+            "en": "LED glows faintly"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "first"
+      ],
+      "explanation": {
+        "vi": "Tiếp xúc chỉ tạo đường dẫn. Nguồn 4,5 V mới cấp năng lượng.",
+        "en": "Contact provides a path. The 4.5 V supply provides energy."
+      }
+    }
+  ]
+}

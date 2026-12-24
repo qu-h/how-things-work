@@ -1,0 +1,38 @@
+## Learning objectives
+
+Explain how positive feedback creates two thresholds and use the previous state to predict whether the night light stays on.
+
+## Prerequisites
+
+In the night light circuit, darkness lowers sensor voltage V−. When V− falls below reference V+, the output rises to 3 V and the LED turns on.
+
+## Theory
+
+At dusk, a moving leaf can send V− back and forth across 1.5 V. Each crossing makes the light switch again.
+
+Connect a 20 kΩ resistor from the output to V+ to provide **positive feedback**. With the output at 0 V, this resistor is in parallel with the lower 10 kΩ resistor. Their combined resistance of about 6.67 kΩ pulls V+ down to 1.2 V. The LED turns on only when V− drops below that level.
+
+As soon as the LED turns on, the output rises to 3 V. The feedback resistor now acts in parallel with the upper resistor, raising V+ to 1.8 V. To turn the LED off, V− must reach 1.8 V. The thresholds are 0.6 V apart.
+
+## Step by step
+
+1. **Watch the flicker.** Leave mean brightness at 33%, disconnect feedback and press Play. Brightness varies from 29% to 37%. Count the transitions in one eight-step cycle.
+2. **Connect feedback.** Enable the 20 kΩ resistor, press Reset and then Play. The same variation is now too small to switch the LED.
+3. **Check the memory.** Keep feedback enabled and press Reset. While paused, go from 10% to 33%, then from 60% to 33%. Compare V+ and the LED after each return.
+
+## Experiment
+
+Stay at the first sample with feedback enabled. Increase brightness from 10% until the LED turns off. Record the setting, then decrease it until the LED turns on. Compare the V− readings just before switching with 1.8 V and 1.2 V. After a transition, V+ already shows the threshold for the next one.
+
+## Common misconceptions
+
+Hysteresis here is independent of waiting time. If V− stays between the thresholds, the circuit can hold its state indefinitely.
+
+## Glossary
+
+- A **Schmitt trigger** is a comparator whose threshold depends on its output state.
+- **Hysteresis width** is the difference between the upper and lower thresholds.
+
+## Model limitations
+
+Samples are 0.5 seconds apart. The repeating variation has an amplitude of four percentage points, clipped to 0% through 100%. The model uses the previous output to determine the threshold and updates it immediately after a transition. Reset starts the calculation with a low output. Real circuits also have resistor tolerances and switching delays.

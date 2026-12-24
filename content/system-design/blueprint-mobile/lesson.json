@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "blueprint-mobile",
+  "slug": "blueprint-mobile",
+  "courseId": "system-design",
+  "moduleId": "blueprints",
+  "order": 4,
+  "title": {
+    "vi": "Backend cho ứng dụng di động",
+    "en": "A mobile app backend"
+  },
+  "difficulty": "advanced",
+  "estimatedMinutes": 12,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "blueprint-mobile",
+  "parameters": [],
+  "steps": [
+    "sync",
+    "upload",
+    "burst",
+    "reads",
+    "versions",
+    "regions"
+  ],
+  "learningObjectives": [
+    {
+      "id": "path",
+      "text": {
+        "vi": "Phân biệt đường đi của tệp và yêu cầu API.",
+        "en": "Trace files separately from API calls."
+      }
+    },
+    {
+      "id": "scale",
+      "text": {
+        "vi": "So sánh tải đỉnh với tải sau thông báo.",
+        "en": "Compare peak load with post-notification traffic."
+      }
+    },
+    {
+      "id": "choice",
+      "text": {
+        "vi": "Chọn nơi xử lý theo phiên bản và vùng.",
+        "en": "Choose where to handle versions and regional data."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — A mobile app backend",
+      "url": "https://designed-to-scale.vercel.app/#/blueprints/mobile",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Microsoft Azure Architecture Center — Cache-Aside Pattern",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Amazon S3 — Presigned URLs",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Amazon SQS visibility timeout",
+      "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

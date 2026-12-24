@@ -1,0 +1,43 @@
+## Learning objectives
+
+Trace an integer through both RSA operations. Distinguish raw RSA, RSA-OAEP and RSA-PSS signatures.
+
+## Prerequisites
+
+Review [Public-key cryptography](/en/lessons/public-key) and integer remainders.
+
+## Theory
+
+Two remainders are easy to confuse. When choosing exponents Bob checks ed mod 3120 = 1. When processing a message both parties reduce modulo 3233. Alice computes c = mᵉ mod n and Bob computes m = cᵈ mod n. The integer m ranges from 0 to n − 1. This is arithmetic on integers, only one part of encrypting files.
+
+## Step by step
+
+1. **Open padlock** — Identify who keeps the unlocking key.
+2. **Two primes** — Multiply 61 by 53 and compare.
+3. **Count residues** — Compare φ(n) with n.
+4. **Publish the key** — Circle the two values Alice needs.
+5. **Private exponent** — Check the remainder of 46801 divided by 3120.
+6. **Encrypt 65** — Record the ciphertext for the next step.
+7. **Recover the message** — Compare the result with Alice’s input.
+8. **Why return to 65?** — Find the exponent left after 15 groups.
+9. **Repeat the message** — Compare the ciphertext with step 6.
+10. **Add randomness** — Predict two encryptions with fresh seeds.
+11. **Split the work** — Choose which component handles a large file.
+12. **Role in TLS** — Distinguish signing a transcript from wrapping a key.
+13. **Model boundary** — Name two properties the calculation did not prove.
+
+## Experiment
+
+Pause at step 6 and record 2790. Advance to step 7 to check 65. Jump to step 9 and look for repetition. At step 10 explain why there is no single fixed ciphertext to tabulate when each encoding uses a fresh OAEP seed.
+
+## Common misconceptions
+
+Correct decryption alone cannot establish confidentiality. Public-key encryption also leaves the sender unidentified because anyone with the public key can encrypt. See the [TLS handshake](/en/lessons/tls-handshake) for authentication.
+
+## Glossary
+
+A modulus is the divisor in a remainder calculation. Ciphertext is the output of encryption. Key wrapping protects a key with another cryptographic mechanism.
+
+## Model limitations
+
+The small values and raw RSA are insecure. Only the arithmetic example is computed. OAEP, file encryption and signatures are schematic. The Euler argument here covers messages coprime to n.

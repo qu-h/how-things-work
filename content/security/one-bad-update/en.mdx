@@ -1,0 +1,47 @@
+## Learning objectives
+
+Explain how a missing input can interrupt a critical service, decide when a remote fix can work and estimate how many devices a staged release exposes.
+
+## Prerequisites
+
+Recall that a computer must start its networking services before it can download an update.
+
+## Theory
+
+Endpoint detection and response (EDR) software watches individual devices for suspicious activity. A driver in the Windows kernel can observe events across applications. A serious error there can stop the operating system.
+
+On 19 July 2024 a CrowdStrike content update exercised a rule that needed a previously unused input. A template described 21 fields. The sensor supplied 20 values. The mismatch had gone undetected while earlier rules ignored the last field.
+
+## Step by step
+
+1. **Sensor.** Follow the three arrows. Identify the dependency shared by all groups.
+2. **Release.** Count the minutes from 04:09 to 05:27 UTC. Which groups could receive the file during those 78 minutes?
+3. **Mismatch.** Number the values from one. Point to the first position that has no value.
+4. **Scale.** Compare Microsoft’s estimate of 8.5 million devices with the worldwide Windows population. Why might one employer see much more than 1% affected?
+5. **Services.** Notice the arrows stop. Predict whether a check-in desk can immediately reopen.
+6. **Recovery.** Find the missing source node. Think of the first startup service a remote repair needs.
+7. **Availability.** Imagine intact records on an inaccessible dispatch computer. Which security property has failed?
+8. **Fastly.** Read the unit again. The 85% refers to a network in a different incident.
+9. **Canaries.** Count the groups receiving the faulty file. Predict the upper bound if rollout stops here.
+10. **Expansion.** Follow the corrected release after an hour of healthy reports. Who still lacks the new rule?
+11. **Customer policy.** Explain why dispatch machines are scheduled last and how staff could reach recovery keys during an outage.
+12. **Recap.** Match each safeguard to a point before reading, during release or after a failed boot.
+
+## Experiment — stop after one ring
+
+Compare steps 2 and 9. Count active delivery paths, first three and then one. With 1,000 test machines and a working stop mechanism, at most 1,000 receive the faulty file. Now advance to step 10. The second ring opens on a separate, corrected run. If test machines stopped reporting altogether, would you have evidence that they were healthy?
+
+## Common misconceptions
+
+- **Withdrawal repairs every device.** It prevents further distribution. A machine may still load its local copy before networking starts.
+- **A quiet monitor means success.** A crashed machine may send nothing. Check that expected devices actively report good health.
+
+## Glossary
+
+- **Kernel** — the privileged core of an operating system.
+- **Canary** — a representative device selected to receive a change early.
+- **Availability** — authorised users can use a service when needed.
+
+## Model limitations
+
+The groups illustrate dependencies. They do not reconstruct customer inventories. The 8.5 million figure is an estimate of devices affected over the incident, not a live outage count. The one-hour wait and 1,000-device ring are hypothetical. Arrows show distribution or impact, without modelling real timing.

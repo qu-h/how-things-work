@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "keys-brute-force",
+  "slug": "keys-brute-force",
+  "courseId": "security",
+  "moduleId": "secret-codes",
+  "order": 2,
+  "title": {
+    "vi": "Khóa bí mật và không gian khóa",
+    "en": "Secret keys and key spaces"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 11,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "keys-brute-force",
+  "parameters": [],
+  "steps": [
+    "drive",
+    "public",
+    "bits",
+    "legacy",
+    "replace",
+    "aes",
+    "block",
+    "vault",
+    "random",
+    "future",
+    "restore"
+  ],
+  "learningObjectives": [
+    {
+      "id": "concept",
+      "text": {
+        "vi": "Phân biệt độ dài khóa với độ dài khối AES.",
+        "en": "Distinguish AES key length from block length."
+      }
+    },
+    {
+      "id": "practice",
+      "text": {
+        "vi": "Chọn cách tạo và lưu khóa an toàn.",
+        "en": "Choose safe key generation and storage practices."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — Keys & Brute Force",
+      "url": "https://well-kept-secrets.vercel.app/#/keys-brute-force/1",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "NIST FIPS 197 — Advanced Encryption Standard",
+      "url": "https://csrc.nist.gov/pubs/fips/197/final",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

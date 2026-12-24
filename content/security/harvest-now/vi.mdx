@@ -1,0 +1,53 @@
+## Mục tiêu học tập
+
+So sánh thời hạn giữ bí mật với thời gian chuyển đổi. Phân biệt vai trò của trao đổi khóa và chữ ký.
+
+## Kiến thức cần có
+
+Ôn bài Bắt tay TLS.
+
+## Lý thuyết
+
+Một bệnh viện gửi hồ sơ cần giữ kín thêm 10 năm kể từ mỗi lần gửi. Nếu mất 4 năm để đổi hệ thống, hồ sơ cuối cùng gửi theo cách cũ có thể vẫn cần bảo vệ đến gần năm thứ 14. Hãy so mốc đó với kịch bản rủi ro giả định sau 12 năm.
+
+## Từng bước thực hành
+
+1. **Bản sao ngoài hệ thống** — Hồ sơ đi qua mạng dưới dạng bản mã. Phân biệt khả năng giữ một bản sao với quyền đọc nội dung.
+
+2. **Hai thời điểm** — Bản sao tồn tại sau khi phiên kết thúc. Đánh dấu lúc gửi và lúc rủi ro có thể thay đổi.
+
+3. **Thông tin đi kèm** — Rủi ro phụ thuộc cách phiên thiết lập khóa và thông tin còn lưu. Không thể suy ra mọi bản mã đều sẽ đọc được.
+
+4. **Thời gian lưu** — Xóa nhật ký nội bộ không xóa bản sao bên ngoài. Xác định phần nào bệnh viện còn kiểm soát.
+
+5. **Lập danh mục** — Nhóm an toàn ghi chủ sở hữu, đường truyền và thời hạn giữ kín. Tìm trường còn thiếu trước khi xếp ưu tiên.
+
+6. **Tuổi thọ bí mật** — So sánh hồ sơ bệnh án với lịch trực công bố tuần tới. Chọn dữ liệu còn nhạy cảm lâu hơn.
+
+7. **Cửa sổ chuyển đổi** — Cộng 10 năm giữ kín với 4 năm chuyển đổi. Tổng 14 vượt mốc giả định 12 năm nên cần ưu tiên đường truyền này.
+
+8. **Trao đổi khóa lai** — Hai đầu dùng giao thức lai đã được thẩm định, kết hợp thành phần truyền thống và hậu lượng tử. Xác định phiên nào được hưởng lợi.
+
+9. **Kiểm tra thực tế** — Đối chiếu cấu hình dự kiến với chế độ hai đầu thực sự chọn. Ghi riêng các máy khách còn dùng chế độ cũ.
+
+10. **Chữ ký có lịch riêng** — Chữ ký bảo vệ tính xác thực của bản cập nhật. Lập lịch thay khóa xác minh cho thiết bị có vòng đời dài.
+
+11. **Mốc nghiệm thu** — Giao chủ dịch vụ thời hạn thử tương thích và kiểm tra phiên mới. Ghi lại ngoại lệ cùng ngày rà soát.
+
+12. **Kiểm tra phần còn lại** — Quay lại bản sao đầu tiên. Phân biệt rủi ro còn lại của dữ liệu cũ với mức bảo vệ của lần gửi tiếp theo.
+
+## Thí nghiệm
+
+Ở bước 7, thay 10 năm bằng 1 năm trên giấy. Tổng giảm từ 14 xuống 5 năm, sớm hơn mốc giả định 12 năm. Vì sao hồ sơ dài hạn cần được ưu tiên? Nếu tổng vừa bằng 12 thì không còn thời gian dự phòng.
+
+## Ngộ nhận thường gặp
+
+Đổi khóa hôm nay không thu hồi bản sao người khác đã lưu. Chữ ký xác thực nguồn gốc nhưng tự nó không che nội dung.
+
+## Thuật ngữ
+
+Bản mã là dữ liệu đã mã hóa. Trao đổi khóa lai kết hợp hai cơ chế để thiết lập bí mật chung.
+
+## Giới hạn mô hình
+
+Các mốc năm chỉ để lập kế hoạch. Mô hình giả định gửi đều đến hết đợt chuyển đổi, không ước tính ngày xuất hiện máy lượng tử hay xác suất lộ dữ liệu.

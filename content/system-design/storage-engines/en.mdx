@@ -1,0 +1,43 @@
+## Learning objectives
+
+Identify when an acknowledged write can be recovered. Compare B-trees, LSM-trees and column storage for different workloads.
+
+## Prerequisites
+
+A key identifies a record. Volatile memory loses its contents on power failure.
+
+## Theory
+
+A page is a block read or written as a unit. Immediately flushing every changed page can scatter writes across disk. Appending to a durable log allows safe acknowledgment while the final data layout is still pending.
+
+## Step by step
+
+1. **Two places to store data** — Trace a read from disk to application.
+2. **Acknowledging too early** — Locate the final destination at 500,000 writes per second.
+3. **Write the log first** — Compare safety and throughput with step 2.
+4. **Group commits** — Calculate the throughput multiplier from batching.
+5. **Set a recovery checkpoint** — Find the write path separate from the log.
+6. **Look up a B-tree key** — Read the lookup cost and predict the effect of scattered writes.
+7. **An event stream overwhelms writes** — Predict the backlog after two seconds starting empty.
+8. **Flush sorted files** — Find what protects data before the file exists.
+9. **Find the newest version** — Decide whether a definite negative requires opening the file.
+10. **Compact files in the background** — Follow both directions between files and merger.
+11. **Choose for the workload** — Compare with step 6 before choosing for a read-heavy workload.
+12. **Read just the price column** — Count skipped columns and distinguish them from rows.
+13. **From write to recovery** — Point to the durable record before file creation.
+
+## Experiment
+
+Pause just after acknowledgment at steps 2, 3 and 4. Assume power fails before a page flush. Step 2 loses the change while the next two have a replayable log. Divide 40,000 by 5,000 to see the eightfold gain in this batching scenario.
+
+## Common misconceptions
+
+Sequential writes can rewrite the same value repeatedly during compaction. Column-oriented layout still requires recovery.
+
+## Glossary
+
+A **WAL** is a write-ahead log. An **LSM-tree** merges sorted runs. An **SSTable** is an immutable file ordered by key. A **checkpoint** bounds log replay.
+
+## Model limitations
+
+Throughput and page or file counts are illustrative. Arrows show paths without encoding acknowledgment timing. The device is assumed to honor flushes and survive the crash.

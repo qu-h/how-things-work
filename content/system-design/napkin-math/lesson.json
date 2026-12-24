@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "napkin-math",
+  "slug": "napkin-math",
+  "courseId": "system-design",
+  "moduleId": "foundations",
+  "order": 3,
+  "title": {
+    "vi": "Ước lượng nhanh",
+    "en": "Napkin Math"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 10,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "napkin-math",
+  "parameters": [],
+  "steps": [
+    "idea",
+    "average",
+    "peak",
+    "fleet",
+    "storage",
+    "traffic",
+    "memory",
+    "units",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "estimate",
+      "text": {
+        "vi": "Ước lượng tải đỉnh, số máy và dung lượng ảnh từ hoạt động hằng ngày.",
+        "en": "Estimate peak traffic, server count and photo storage from daily activity."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — Napkin Math",
+      "url": "https://designed-to-scale.vercel.app/#/napkin-math/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Google SRE — Software Engineering in SRE",
+      "url": "https://sre.google/sre-book/software-engineering-in-sre/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

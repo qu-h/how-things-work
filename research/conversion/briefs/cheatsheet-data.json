@@ -1,0 +1,1701 @@
+{
+  "referenceId": "cheatsheet-data",
+  "courseId": "system-design",
+  "kind": "cheatsheet",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. \"see\" values are \"<source lesson id>/<step number>\".",
+  "sources": [
+    {
+      "site": "designed-to-scale.vercel.app",
+      "sourceId": "data",
+      "url": "https://designed-to-scale.vercel.app/"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "data",
+        "module": "data",
+        "title": "Data & Storage",
+        "summary": "Choosing a store, finding rows fast, copying and splitting the data, and keeping it correct when machines, networks and people all act at once.",
+        "sections": [
+          {
+            "kind": "path",
+            "title": "When one database is no longer enough",
+            "note": "The usual order of fixes as the data grows. Each one is cheaper than the next.",
+            "steps": [
+              {
+                "title": "Index",
+                "text": "Find rows without reading the whole table.",
+                "see": "indexes/3"
+              },
+              {
+                "title": "Replicate",
+                "text": "Followers take the reads and survive a crash.",
+                "see": "replication/3"
+              },
+              {
+                "title": "Move files out",
+                "text": "Bytes to object storage, facts stay behind.",
+                "see": "files/3"
+              },
+              {
+                "title": "Add a specialist",
+                "text": "Search or analytics, as a copy for one job.",
+                "see": "sql-nosql/9"
+              },
+              {
+                "title": "Shard",
+                "text": "Split the data and the writes across machines.",
+                "see": "sharding/2"
+              },
+              {
+                "title": "Use a ring",
+                "text": "Grow the fleet and move only 1/N of the keys.",
+                "see": "consistent-hashing/4"
+              }
+            ]
+          },
+          {
+            "title": "SQL vs NoSQL",
+            "lesson": "sql-nosql",
+            "icon": "database",
+            "tone": "blue",
+            "cards": [
+              {
+                "title": "What NoSQL gives up",
+                "blocks": [
+                  {
+                    "table": {
+                      "head": [
+                        "",
+                        "SQL",
+                        "NoSQL"
+                      ],
+                      "rows": [
+                        [
+                          "Data shape",
+                          "Fixed tables",
+                          "Flexible"
+                        ],
+                        [
+                          "Joins",
+                          "Yes",
+                          "In your code"
+                        ],
+                        [
+                          "Transactions",
+                          "Across rows",
+                          "Usually one record"
+                        ],
+                        [
+                          "Scaling writes",
+                          "Hard",
+                          "Built in"
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "p": "Defaults, not laws: PostgreSQL stores JSON, MongoDB and DynamoDB offer multi-record transactions, Spanner and CockroachDB scale SQL out."
+                  },
+                  {
+                    "warn": "Picking NoSQL “for scale” you don’t have yet often means rebuilding joins and transactions by hand."
+                  }
+                ],
+                "see": [
+                  "sql-nosql/6"
+                ]
+              },
+              {
+                "title": "Three shapes of data",
+                "blocks": [
+                  {
+                    "table": {
+                      "head": [
+                        "Store",
+                        "Good at",
+                        "Keep in it"
+                      ],
+                      "rows": [
+                        [
+                          "<b>Relational</b><br />PostgreSQL, MySQL",
+                          "Joins and transactions. The safe default.",
+                          "Money, orders, inventory"
+                        ],
+                        [
+                          "<b>Document</b><br />MongoDB",
+                          "Each record its own shape, read whole.",
+                          "Catalogs, profiles, content"
+                        ],
+                        [
+                          "<b>Key–value</b><br />Redis, DynamoDB",
+                          "Get and set by key in about 1 ms.",
+                          "Sessions, carts, flags, counters"
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "tip": "Ask what the data needs: relations, flexibility, or raw lookup speed. Many systems use several."
+                  }
+                ],
+                "see": [
+                  "sql-nosql/1",
+                  "sql-nosql/4",
+                  "sql-nosql/5",
+                  "sql-nosql/7"
+                ]
+              },
+              {
+                "title": "Specialists",
+                "blocks": [
+                  {
+                    "kv": [
+                      [
+                        "Search",
+                        "free text, ranking, typos"
+                      ],
+                      [
+                        "Time-series",
+                        "metrics, sensor data"
+                      ],
+                      [
+                        "Graph",
+                        "friends of friends"
+                      ],
+                      [
+                        "Wide-column",
+                        "huge write volumes"
+                      ],
+                      [
+                        "Object store",
+                        "files, images, backups"
+                      ]
+                    ]
+                  },
+                  {
+                    "p": "A search index is a <b>copy</b>, fed from the main database by a stream of changes. It can always be rebuilt."
+                  },
+                  {
+                    "p": "<b>ACID:</b> atomic (all or nothing), consistent (rules hold), isolated (no half-done views), durable (committed means saved)."
+                  }
+                ],
+                "see": [
+                  "sql-nosql/2",
+                  "sql-nosql/8",
+                  "sql-nosql/9"
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Indexes",
+            "lesson": "indexes",
+            "icon": "search",
+            "tone": "orange",
+            "cards": [
+              {
+                "title": "What an index buys, and costs",
+                "blocks": [
+                  {
+                    "list": [
+                      "No index: a <b>full table scan</b>. Two seconds at 50 million rows, and slower every day.",
+                      "An index is a sorted copy of one column with a pointer to each row, kept as a <b>B-tree</b>.",
+                      "A node holds about 500 keys, so 3 or 4 page reads find any row: about 2 ms at a million rows or a billion.",
+                      "Primary keys get one automatically. Columns you search, join or sort on usually need one."
+                    ]
+                  },
+                  {
+                    "warn": "Every index is written on every insert: 6 indexes, 7 writes. An unused index is pure cost."
+                  }
+                ],
+                "see": [
+                  "indexes/1",
+                  "indexes/3",
+                  "indexes/4",
+                  "indexes/5"
+                ]
+              },
+              {
+                "title": "Can it use the index?",
+                "blocks": [
+                  {
+                    "table": {
+                      "head": [
+                        "Query",
+                        "Index on",
+                        ""
+                      ],
+                      "rows": [
+                        [
+                          "<code>email = 'a@…'</code>",
+                          "email",
+                          "✓ seek"
+                        ],
+                        [
+                          "<code>email LIKE 'alice%'</code>",
+                          "email",
+                          "✓ range"
+                        ],
+                        [
+                          "<code>email LIKE '%@gmail.com'</code>",
+                          "email",
+                          "✗ scan"
+                        ],
+                        [
+                          "<code>LOWER(email) = '…'</code>",
+                          "email",
+                          "✗ scan"
+                        ],
+                        [
+                          "<code>country = 'NL'</code>",
+                          "(country, city)",
+                          "✓"
+                        ],
+                        [
+                          "<code>city = 'Delft'</code>",
+                          "(country, city)",
+                          "✗ scan"
+                        ],
+                        [
+                          "<code>country = 'US'</code>, 40% of rows",
+                          "country",
+                          "✗ scan is cheaper"
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "p": "An index helps when it rules out most rows, and only from its leftmost column."
+                  }
+                ],
+                "see": [
+                  "indexes/6",
+                  "indexes/7",
+                  "indexes/8"
+                ]
+              },
+              {
+                "title": "Sharper tools",
+                "blocks": [
+                  {
+                    "list": [
+                      "<b>Composite</b> <code>(country, city)</code>: put the column you always filter on first.",
+                      "<b>Expression index</b> on <code>LOWER(email)</code>, for queries that wrap the column in a function.",
+                      "<b>Partial index</b> <code>WHERE status = 'pending'</code>: only the slice you query. Tiny and cheap.",
+                      "<b>Covering index</b> <code>INCLUDE (id, name)</code>: answered from the index alone, without visiting the table."
+                    ]
+                  },
+                  {
+                    "tip": "<code>EXPLAIN</code> shows the plan. “Index Scan” on a few rows is good news; “Seq Scan” on a big table is the red flag. Start from the slow-query log."
+                  }
+                ],
+                "see": [
+                  "indexes/6",
+                  "indexes/8",
+                  "indexes/9",
+                  "indexes/10"
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Storage engines",
+            "lesson": "storage-engines",
+            "icon": "layers",
+            "tone": "violet",
+            "cards": [
+              {
+                "title": "The write-ahead log",
+                "blocks": [
+                  {
+                    "steps": [
+                      "Describe the change in a few bytes and <b>append</b> it to the log.",
+                      "<b>fsync</b> the log: now it survives a crash.",
+                      "Reply “saved”.",
+                      "Change the page in memory. It reaches the disk later.",
+                      "A <b>checkpoint</b> every few minutes writes out the changed pages and trims the log."
+                    ]
+                  },
+                  {
+                    "p": "After a crash the engine replays the log since the last checkpoint. The log is the truth; the pages are a summary of it."
+                  }
+                ],
+                "see": [
+                  "storage-engines/3",
+                  "storage-engines/5"
+                ]
+              },
+              {
+                "title": "How sure is “saved”?",
+                "blocks": [
+                  {
+                    "kv": [
+                      [
+                        "fsync every commit",
+                        "safest · slowest"
+                      ],
+                      [
+                        "Group commit",
+                        "same safety, shared fsync"
+                      ],
+                      [
+                        "fsync every 100 ms",
+                        "fast · may lose 100 ms"
+                      ],
+                      [
+                        "fsync never",
+                        "fastest · may lose minutes"
+                      ]
+                    ]
+                  },
+                  {
+                    "warn": "Know where your dial is set. Redis in append-only mode syncs once a second by default."
+                  }
+                ],
+                "see": [
+                  "storage-engines/2",
+                  "storage-engines/4"
+                ]
+              },
+              {
+                "title": "B-tree or LSM-tree",
+                "blocks": [
+                  {
+                    "table": {
+                      "head": [
+                        "",
+                        "B-tree",
+                        "LSM-tree"
+                      ],
+                      "rows": [
+                        [
+                          "Writes",
+                          "Scattered page updates",
+                          "Sequential appends"
+                        ],
+                        [
+                          "Reads",
+                          "A few pages, predictable",
+                          "Several files; filters help"
+                        ],
+                        [
+                          "Space",
+                          "Pages left part-empty",
+                          "Compact, compresses well"
+                        ],
+                        [
+                          "Background",
+                          "Checkpoints",
+                          "Compaction"
+                        ],
+                        [
+                          "Found in",
+                          "PostgreSQL, MySQL",
+                          "Cassandra, RocksDB"
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "tip": "Read-heavy with range queries and transactions: a B-tree. Write-heavy, huge and mostly appended: an LSM-tree."
+                  }
+                ],
+                "see": [
+                  "storage-engines/6",
+                  "storage-engines/7",
+                  "storage-engines/11"
+                ]
+              },
+              {
+                "title": "Inside an LSM-tree",
+                "span": 2,
+                "blocks": [
+                  {
+                    "steps": [
+                      "A write goes to the log and into a sorted <b>memtable</b> in memory. There is no page to find.",
+                      "A full memtable is written out in one go as an immutable sorted file, an <b>SSTable</b>.",
+                      "An update is a newer entry with the same key; a delete is a marker, a <b>tombstone</b>.",
+                      "A read checks newest to oldest. Each file’s <b>Bloom filter</b> says “definitely not here” without touching the disk.",
+                      "<b>Compaction</b> merges files in the background, keeping only the newest value of each key."
+                    ]
+                  },
+                  {
+                    "warn": "If writes outrun compaction, files pile up, reads slow down and the disk fills. Watch the compaction backlog."
+                  }
+                ],
+                "see": [
+                  "storage-engines/8",
+                  "storage-engines/9",
+                  "storage-engines/10"
+                ]
+              },
+              {
+                "title": "Rows or columns",
+                "blocks": [
+                  {
+                    "table": {
+                      "head": [
+                        "",
+                        "Row store",
+                        "Column store"
+                      ],
+                      "rows": [
+                        [
+                          "Keeps together",
+                          "Each row",
+                          "Each column"
+                        ],
+                        [
+                          "Good at",
+                          "Many small reads and writes",
+                          "A few enormous scans"
+                        ],
+                        [
+                          "Serves",
+                          "The app",
+                          "Analytics"
+                        ],
+                        [
+                          "Found in",
+                          "PostgreSQL, MySQL",
+                          "BigQuery, Snowflake, ClickHouse"
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "p": "Summing one column of forty reads a fortieth of the data, and similar values compress several times over."
+                  }
+                ],
+                "see": [
+                  "storage-engines/12"
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Replication",
+            "lesson": "replication",
+            "icon": "boxes",
+            "tone": "green",
+            "cards": [
+              {
+                "title": "Leader and followers",
+                "blocks": [
+                  {
+                    "list": [
+                      "The <b>leader</b> takes every write and streams it to its <b>followers</b> through a replication log.",
+                      "Reads go to the followers. More reads? Add a follower.",
+                      "It doesn’t help writes: every one still goes through the one leader.",
+                      "Heavy reports get an <b>analytics replica</b> of their own, which the app never reads from."
+                    ]
+                  },
+                  {
+                    "p": "Most apps read 10 or 100 times for every write."
+                  }
+                ],
+                "see": [
+                  "replication/2",
+                  "replication/3",
+                  "replication/8"
+                ]
+              },
+              {
+                "title": "Copies lag behind",
+                "blocks": [
+                  {
+                    "table": {
+                      "head": [
+                        "",
+                        "Asynchronous",
+                        "Synchronous"
+                      ],
+                      "rows": [
+                        [
+                          "“Saved” means",
+                          "The leader has it",
+                          "A follower has it too"
+                        ],
+                        [
+                          "Writes",
+                          "Fast",
+                          "Slower; stall if that follower is down"
+                        ],
+                        [
+                          "A crash can lose",
+                          "The last moments",
+                          "Nothing confirmed"
+                        ],
+                        [
+                          "Followers",
+                          "May be stale",
+                          "One is always current"
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "tip": "<b>Read your own writes:</b> for a few seconds after someone writes, send their reads to the leader."
+                  },
+                  {
+                    "p": "Common setup: one synchronous follower for safety, the rest asynchronous for speed."
+                  }
+                ],
+                "see": [
+                  "replication/4",
+                  "replication/5"
+                ]
+              },
+              {
+                "title": "When the leader dies",
+                "blocks": [
+                  {
+                    "steps": [
+                      "Reads carry on from the followers. Every write fails.",
+                      "Promote the most up-to-date follower.",
+                      "Point writes at it; the other followers replicate from it.",
+                      "Add a fresh follower to restore the spare."
+                    ]
+                  },
+                  {
+                    "warn": "Be sure the old leader is really gone, or two leaders accept writes: <b>split brain</b>. Doing it safely takes a majority vote."
+                  }
+                ],
+                "see": [
+                  "replication/6",
+                  "replication/7"
+                ]
+              },
+              {
+                "title": "Replicas are not backups",
+                "blocks": [
+                  {
+                    "list": [
+                      "A bad write, such as <code>UPDATE users SET email = NULL</code>, reaches every follower within a second.",
+                      "Keep a nightly <b>snapshot</b> plus the archived write log: together they rebuild the database as it was at any moment (<b>point-in-time recovery</b>).",
+                      "A backup you have never restored is a hope. Rehearse it, and know how long it takes."
+                    ]
+                  }
+                ],
+                "see": [
+                  "replication/9"
+                ]
+              },
+              {
+                "title": "Three ways to replicate",
+                "span": 2,
+                "blocks": [
+                  {
+                    "table": {
+                      "head": [
+                        "Style",
+                        "Who takes writes",
+                        "The price",
+                        "Found in"
+                      ],
+                      "rows": [
+                        [
+                          "<b>Single-leader</b>",
+                          "One node",
+                          "Followers lag; failover when it dies",
+                          "Most SQL databases"
+                        ],
+                        [
+                          "<b>Multi-leader</b>",
+                          "One per region",
+                          "Conflicts when two regions edit the same row",
+                          "Multi-region setups"
+                        ],
+                        [
+                          "<b>Leaderless</b>",
+                          "Several copies at once",
+                          "Quorum reads and writes",
+                          "Cassandra, Riak, ScyllaDB"
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "tip": "Prefer single-leader until you have a concrete reason (global writes, extreme availability) to take on conflicts."
+                  }
+                ],
+                "see": [
+                  "replication/10"
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Sharding",
+            "lesson": "sharding",
+            "icon": "component",
+            "tone": "sand",
+            "cards": [
+              {
+                "title": "Picking a shard key",
+                "blocks": [
+                  {
+                    "table": {
+                      "head": [
+                        "",
+                        "By range",
+                        "By hash"
+                      ],
+                      "rows": [
+                        [
+                          "Rule",
+                          "ids 1–1M on A, …",
+                          "<code>hash(id) % N</code>"
+                        ],
+                        [
+                          "New data",
+                          "Piles onto the last shard",
+                          "Spreads evenly"
+                        ],
+                        [
+                          "Range queries",
+                          "One shard",
+                          "Every shard"
+                        ],
+                        [
+                          "Adding a shard",
+                          "Split a busy range",
+                          "% 4 → % 5 moves ≈ 80% of keys"
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "tip": "A shard key must spread both the data and the traffic, and match your most important queries."
+                  }
+                ],
+                "see": [
+                  "sharding/2",
+                  "sharding/3",
+                  "sharding/4",
+                  "sharding/8"
+                ]
+              },
+              {
+                "title": "Hot keys",
+                "blocks": [
+                  {
+                    "list": [
+                      "Hashing spreads keys, not traffic: a celebrity’s row lives on one shard like anyone else’s.",
+                      "<b>Read hot:</b> a cache in front of the shard, so most views never reach it.",
+                      "<b>Write hot:</b> split the key. Write to <code>likes:42#0</code> … <code>#7</code> at random and add them up when reading."
+                    ]
+                  },
+                  {
+                    "p": "No shard key fixes a single key that is more popular than one machine can handle."
+                  }
+                ],
+                "see": [
+                  "sharding/5",
+                  "sharding/6"
+                ]
+              },
+              {
+                "title": "What sharding costs",
+                "blocks": [
+                  {
+                    "list": [
+                      "<b>Scatter–gather:</b> a query off the shard key asks every shard and merges the answers. As slow as the slowest shard.",
+                      "Joins across shards are hard.",
+                      {
+                        "text": "A counter per shard hands out the same id twice.",
+                        "see": "unique-ids/2"
+                      },
+                      "Each shard still needs followers of its own: shards scale writes, followers scale reads."
+                    ]
+                  },
+                  {
+                    "p": "Replication copies all the data everywhere. Only splitting it scales writes and storage."
+                  }
+                ],
+                "see": [
+                  "sharding/1",
+                  "sharding/7"
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Consistent hashing",
+            "lesson": "consistent-hashing",
+            "icon": "refresh",
+            "tone": "blue",
+            "cards": [
+              {
+                "title": "The ring",
+                "blocks": [
+                  {
+                    "steps": [
+                      "Bend the hash space, 0 to 2³², into a ring.",
+                      "Hash each server’s name onto it.",
+                      "Hash each key onto it.",
+                      "A key belongs to the first server <b>clockwise</b>."
+                    ]
+                  },
+                  {
+                    "p": "Nothing here depends on how many servers there are. Clients find the owner with a sorted list and a binary search."
+                  }
+                ],
+                "see": [
+                  "consistent-hashing/2",
+                  "consistent-hashing/3"
+                ]
+              },
+              {
+                "title": "Add or remove a server",
+                "blocks": [
+                  {
+                    "table": {
+                      "head": [
+                        "",
+                        "<code>hash % N</code>",
+                        "A ring"
+                      ],
+                      "rows": [
+                        [
+                          "Add a 5th server",
+                          "≈ 80% of keys move",
+                          "≈ 20% move: one arc"
+                        ],
+                        [
+                          "Lose a server",
+                          "Almost everything reshuffles",
+                          "Its keys go to the next server"
+                        ],
+                        [
+                          "A cache fleet",
+                          "Misses all at once: a stampede",
+                          "Stays mostly warm"
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "p": "Dynamo, Cassandra and many caches and CDNs place data this way."
+                  }
+                ],
+                "see": [
+                  "consistent-hashing/1",
+                  "consistent-hashing/4",
+                  "consistent-hashing/5",
+                  "consistent-hashing/9"
+                ]
+              },
+              {
+                "title": "Virtual nodes and copies",
+                "blocks": [
+                  {
+                    "list": [
+                      "Random positions make uneven arcs: with few servers, one can do twice the work of another.",
+                      "<b>Virtual nodes:</b> hash <code>A#1</code>, <code>A#2</code>… so each server owns many small arcs. 16 to a few hundred each; stronger servers get more.",
+                      "When a server leaves, its keys spread over all the others, not onto one neighbour.",
+                      "<b>Copies:</b> store each key on the first three distinct servers clockwise."
+                    ]
+                  }
+                ],
+                "see": [
+                  "consistent-hashing/6",
+                  "consistent-hashing/7",
+                  "consistent-hashing/8"
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Unique IDs at scale",
+            "lesson": "unique-ids",
+            "icon": "hash",
+            "tone": "amber",
+            "cards": [
+              {
+                "title": "Which id for which job",
+                "span": 2,
+                "blocks": [
+                  {
+                    "table": {
+                      "head": [
+                        "Id",
+                        "Size",
+                        "Sorts by time",
+                        "Needs",
+                        "Watch out for"
+                      ],
+                      "rows": [
+                        [
+                          "<b>Database counter</b>",
+                          "64 bits",
+                          "Yes",
+                          "One database",
+                          "Stops being unique once you shard"
+                        ],
+                        [
+                          "<b>Ticket blocks</b>",
+                          "64 bits",
+                          "Roughly",
+                          "A ticket service",
+                          "Gaps; one more thing that can be down"
+                        ],
+                        [
+                          "<b>UUID v4</b>",
+                          "128 bits",
+                          "No",
+                          "Nothing",
+                          "Random inserts scatter across the index"
+                        ],
+                        [
+                          "<b>UUID v7</b>",
+                          "128 bits",
+                          "Yes",
+                          "A clock",
+                          "Reveals creation time"
+                        ],
+                        [
+                          "<b>Snowflake</b>",
+                          "64 bits",
+                          "Yes",
+                          "Machine ids + a clock",
+                          "Clocks stepping back"
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "tip": "One database? Use its counter. Many writers and nothing shared? UUID v7. Compact numeric ids at very high volume? Snowflake."
+                  }
+                ],
+                "see": [
+                  "unique-ids/2",
+                  "unique-ids/11"
+                ]
+              },
+              {
+                "title": "Snowflake: one 64-bit id",
+                "blocks": [
+                  {
+                    "kv": [
+                      [
+                        "41 bits · milliseconds",
+                        "≈ 69 years"
+                      ],
+                      [
+                        "10 bits · machine id",
+                        "1,024 machines"
+                      ],
+                      [
+                        "12 bits · sequence",
+                        "4,096 per ms"
+                      ]
+                    ]
+                  },
+                  {
+                    "warn": "If the clock steps back, wait until it has caught up: never reuse a timestamp. Assign machine ids from one place, never by hand."
+                  }
+                ],
+                "see": [
+                  "unique-ids/8",
+                  "unique-ids/9"
+                ]
+              },
+              {
+                "title": "Ticket servers",
+                "blocks": [
+                  {
+                    "list": [
+                      "One small service hands out the next number. Unique and time-sorted, at the cost of a round trip per insert and a single point of failure.",
+                      "Hand out <b>blocks</b> of 1,000: one round trip per thousand inserts, and the app survives a short outage.",
+                      "Blocks leave gaps and loosen the order. Never promise gap-free ids."
+                    ]
+                  }
+                ],
+                "see": [
+                  "unique-ids/3",
+                  "unique-ids/4"
+                ]
+              },
+              {
+                "title": "Random ids and the index",
+                "blocks": [
+                  {
+                    "list": [
+                      "Counter ids always land on the last index page, which stays in memory.",
+                      "<b>UUID v4</b> lands on a random page every time: cold pages, page splits, bloat.",
+                      "<b>UUID v7</b> leads with 48 bits of milliseconds, so inserts return to the right-hand edge.",
+                      "Keep v4 for tokens that must be impossible to guess."
+                    ]
+                  }
+                ],
+                "see": [
+                  "unique-ids/5",
+                  "unique-ids/6",
+                  "unique-ids/7"
+                ]
+              },
+              {
+                "title": "What an id gives away",
+                "blocks": [
+                  {
+                    "list": [
+                      "Sequential ids leak volume: #1004 on Monday and #1250 on Tuesday is about 246 orders a day.",
+                      "They are easy to walk: change <code>/invoices/1004</code> to <code>1005</code>.",
+                      "Time-based ids reveal when each thing was made."
+                    ]
+                  },
+                  {
+                    "warn": "Show a separate random public id <b>and</b> check authorization on every request. An unguessable id is not access control."
+                  }
+                ],
+                "see": [
+                  "unique-ids/10"
+                ]
+              }
+            ]
+          },
+          {
+            "title": "CAP & consistency",
+            "lesson": "cap",
+            "icon": "scale",
+            "tone": "violet",
+            "cards": [
+              {
+                "title": "When the network splits",
+                "span": 2,
+                "blocks": [
+                  {
+                    "table": {
+                      "head": [
+                        "",
+                        "Stay consistent",
+                        "Stay available"
+                      ],
+                      "rows": [
+                        [
+                          "The cut-off side",
+                          "Refuses what it can’t confirm",
+                          "Answers with what it has"
+                        ],
+                        [
+                          "Users get",
+                          "Errors until the link is back",
+                          "An answer, possibly stale"
+                        ],
+                        [
+                          "Afterwards",
+                          "Nothing to repair",
+                          "Conflicts to settle"
+                        ],
+                        [
+                          "Choose it for",
+                          "Payments, balances, inventory, bookings",
+                          "Likes, view counts, carts, feeds"
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "p": "You don’t “pick two of three”: partitions will happen, so the choice is what to do when they do. Even without one, keeping copies in sync costs latency (PACELC)."
+                  },
+                  {
+                    "p": "CAP’s consistency is <b>linearizability</b>: every read sees the latest write, as if there were one copy. It is not the C in ACID."
+                  }
+                ],
+                "see": [
+                  "cap/2",
+                  "cap/3",
+                  "cap/4",
+                  "cap/7"
+                ]
+              },
+              {
+                "title": "Quorums",
+                "blocks": [
+                  {
+                    "kv": [
+                      [
+                        "N",
+                        "copies of the data"
+                      ],
+                      [
+                        "W",
+                        "copies that confirm a write"
+                      ],
+                      [
+                        "R",
+                        "copies a read asks"
+                      ]
+                    ]
+                  },
+                  {
+                    "p": "<b>W + R &gt; N</b>: every read overlaps a copy that saw the latest write."
+                  },
+                  {
+                    "table": {
+                      "head": [
+                        "With N = 3",
+                        "You get"
+                      ],
+                      "rows": [
+                        [
+                          "W 1 · R 1",
+                          "Fast and available, possibly stale"
+                        ],
+                        [
+                          "W 2 · R 2",
+                          "Always overlaps"
+                        ],
+                        [
+                          "W 3",
+                          "Consistent but fragile"
+                        ]
+                      ]
+                    }
+                  }
+                ],
+                "see": [
+                  "cap/8"
+                ]
+              },
+              {
+                "title": "Healing and clocks",
+                "blocks": [
+                  {
+                    "list": [
+                      "When the link returns, the copies swap what they missed and converge: <b>eventual consistency</b>.",
+                      "<b>Last write wins</b> is simple, and silently drops one side.",
+                      "Or let the app <b>merge</b>: keep both sales, refund one, apologise."
+                    ]
+                  },
+                  {
+                    "warn": "“Last” by whose clock? Clocks drift. Order events with version numbers or logical clocks, never wall-clock time."
+                  }
+                ],
+                "see": [
+                  "cap/5",
+                  "cap/6"
+                ]
+              },
+              {
+                "title": "Consistency is a spectrum",
+                "span": 2,
+                "blocks": [
+                  {
+                    "table": {
+                      "head": [
+                        "Strongest to weakest",
+                        "The promise"
+                      ],
+                      "rows": [
+                        [
+                          "<b>Linearizable</b>",
+                          "Everyone sees the latest write"
+                        ],
+                        [
+                          "<b>Causal</b>",
+                          "A reply never appears before the message it answers"
+                        ],
+                        [
+                          "<b>Read-your-writes</b>",
+                          "You always see your own changes"
+                        ],
+                        [
+                          "<b>Monotonic reads</b>",
+                          "Time never goes backwards for you"
+                        ],
+                        [
+                          "<b>Eventual</b>",
+                          "The copies converge… later"
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "tip": "Pick it per operation, by what a wrong answer would cost: a like at W 1, a payment at a majority. Choose the weakest promise your users won’t notice."
+                  }
+                ],
+                "see": [
+                  "cap/9",
+                  "cap/10"
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Consensus & leaders",
+            "lesson": "consensus",
+            "icon": "flag",
+            "tone": "green",
+            "cards": [
+              {
+                "title": "Majority rule",
+                "blocks": [
+                  {
+                    "list": [
+                      "A timeout says a server is <b>unreachable</b>. It can never say the server is dead.",
+                      "So nothing counts without a majority: not electing a leader, not confirming a write.",
+                      "Any two majorities share a node, so only one side can ever decide.",
+                      "The cut-off minority stops accepting writes, on purpose."
+                    ]
+                  }
+                ],
+                "see": [
+                  "consensus/2",
+                  "consensus/3"
+                ]
+              },
+              {
+                "title": "Raft in five lines",
+                "blocks": [
+                  {
+                    "steps": [
+                      "The leader sends heartbeats. Every follower runs a timer of random length.",
+                      "A timer runs out: that follower starts a new <b>term</b> and asks for votes.",
+                      "One vote per node per term, and only for a log at least as complete as your own.",
+                      "A write is <b>committed</b> once a majority has stored it. Only then “saved”.",
+                      "A higher term always wins: a stale leader steps down and copies the new log."
+                    ]
+                  }
+                ],
+                "see": [
+                  "consensus/4",
+                  "consensus/5",
+                  "consensus/6"
+                ]
+              },
+              {
+                "title": "How many nodes?",
+                "blocks": [
+                  {
+                    "table": {
+                      "head": [
+                        "Nodes",
+                        "Majority",
+                        "Can lose"
+                      ],
+                      "rows": [
+                        [
+                          "3",
+                          "2",
+                          "1"
+                        ],
+                        [
+                          "4",
+                          "3",
+                          "1 · no gain"
+                        ],
+                        [
+                          "5",
+                          "3",
+                          "2"
+                        ],
+                        [
+                          "7",
+                          "4",
+                          "3"
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "p": "Odd sizes, one node per zone. Bigger clusters get slower, not safer: three or five is typical."
+                  }
+                ],
+                "see": [
+                  "consensus/7"
+                ]
+              },
+              {
+                "title": "Fencing tokens",
+                "blocks": [
+                  {
+                    "list": [
+                      "A leader frozen by a long pause can’t know it was paused. It wakes up and carries on writing.",
+                      "So every request carries the leader’s term as a <b>fencing token</b>.",
+                      "The storage remembers the highest token it has seen and refuses anything older.",
+                      "The same goes for locks: an increasing number with each lock, checked by the resource."
+                    ]
+                  }
+                ],
+                "see": [
+                  "consensus/8",
+                  "consensus/9"
+                ]
+              },
+              {
+                "title": "What it costs, and where it lives",
+                "span": 2,
+                "blocks": [
+                  {
+                    "list": [
+                      "Every write waits for a round trip to a majority: a millisecond or two in one data center, 50–150 ms across regions.",
+                      "All writes pass through one leader, so throughput is one machine’s.",
+                      "No majority, no writes. An election pauses them for about a second."
+                    ]
+                  },
+                  {
+                    "tip": "You use it far more than you write it. Keep only the critical facts (who leads, the configuration, who holds which lock) in etcd, ZooKeeper or Consul, and let everything else lean on it."
+                  }
+                ],
+                "see": [
+                  "consensus/10",
+                  "consensus/11"
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Transactions & isolation",
+            "lesson": "transactions",
+            "icon": "lock",
+            "tone": "orange",
+            "cards": [
+              {
+                "title": "The race",
+                "blocks": [
+                  {
+                    "p": "Read “1 seat left”, decide, write. Two requests do it in the same instant and both get the seat: a <b>lost update</b>."
+                  },
+                  {
+                    "warn": "A transaction alone doesn’t stop it. Under the usual default, <b>read committed</b>, both reads see 1. All-or-nothing is not one-at-a-time."
+                  },
+                  {
+                    "p": "Races are rare in testing and common in production, exactly when it is busiest."
+                  }
+                ],
+                "see": [
+                  "transactions/2",
+                  "transactions/3"
+                ]
+              },
+              {
+                "title": "Three ways to stop it",
+                "span": 2,
+                "blocks": [
+                  {
+                    "table": {
+                      "head": [
+                        "Fix",
+                        "How",
+                        "Best for"
+                      ],
+                      "rows": [
+                        [
+                          "<b>Lock the row</b>",
+                          "<code>SELECT … FOR UPDATE</code>: the second reader waits for the commit",
+                          "A short read, decide, write"
+                        ],
+                        [
+                          "<b>One atomic statement</b>",
+                          "<code>UPDATE … SET left = left − 1 WHERE left &gt; 0</code>, then count the rows changed",
+                          "Counters, stock, balances"
+                        ],
+                        [
+                          "<b>Version check</b>",
+                          "<code>… WHERE version = 8</code>. No rows changed? Reload and retry",
+                          "Long edits: a document, a profile, a cart"
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "p": "Locks are <b>pessimistic</b>: they assume a conflict and make others wait. Version checks are <b>optimistic</b>: nobody waits, and the loser retries."
+                  }
+                ],
+                "see": [
+                  "transactions/4",
+                  "transactions/5",
+                  "transactions/6"
+                ]
+              },
+              {
+                "title": "Isolation levels",
+                "blocks": [
+                  {
+                    "table": {
+                      "head": [
+                        "Level",
+                        "Prevents",
+                        "Cost"
+                      ],
+                      "rows": [
+                        [
+                          "Read committed",
+                          "Dirty reads",
+                          "Lowest"
+                        ],
+                        [
+                          "Snapshot / repeatable read",
+                          "Also changing reads; lost updates in some databases",
+                          "Some aborts"
+                        ],
+                        [
+                          "Serializable",
+                          "Everything: as if one at a time",
+                          "Most aborts. Retry."
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "p": "Defaults: read committed in PostgreSQL and SQL Server, repeatable read in MySQL. Same names, different guarantees."
+                  }
+                ],
+                "see": [
+                  "transactions/7"
+                ]
+              },
+              {
+                "title": "Traps",
+                "blocks": [
+                  {
+                    "list": [
+                      "<b>Phantom:</b> you can’t lock a row that doesn’t exist yet. Both check “no booking”, both insert. Lock the parent row, or go serializable.",
+                      "<b>Deadlock:</b> each holds the lock the other wants, and the database aborts one. Always take locks in the same order, lowest id first.",
+                      "<b>Constraints</b> are the last line of defence: a unique key on (concert, seat) holds whatever the code does."
+                    ]
+                  }
+                ],
+                "see": [
+                  "transactions/8",
+                  "transactions/9",
+                  "transactions/10"
+                ]
+              },
+              {
+                "title": "Reserve, pay, then confirm",
+                "blocks": [
+                  {
+                    "steps": [
+                      "Transaction 1: mark the seat held until 12:10, and commit at once.",
+                      "Charge the card, with no transaction open.",
+                      "Transaction 2: mark the seat sold.",
+                      "A cleanup job releases holds that have expired."
+                    ]
+                  },
+                  {
+                    "warn": "Never wait on anything slow (a user, a payment API, an email) while holding a lock. The connection pool runs dry and the site stalls."
+                  }
+                ],
+                "see": [
+                  "transactions/11",
+                  "transactions/12"
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Files & media",
+            "lesson": "files",
+            "icon": "file",
+            "tone": "sand",
+            "cards": [
+              {
+                "title": "What lives where",
+                "blocks": [
+                  {
+                    "table": {
+                      "head": [
+                        "What",
+                        "Where",
+                        "Why"
+                      ],
+                      "rows": [
+                        [
+                          "Bytes: photos, videos",
+                          "Object storage",
+                          "No size limit, copied across data centres, cheap per terabyte"
+                        ],
+                        [
+                          "Facts: key, owner, size, status",
+                          "The database",
+                          "Small rows it can search and update"
+                        ],
+                        [
+                          "Downloads",
+                          "A CDN in front of storage",
+                          "They far outnumber uploads"
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "p": "A million photos a day at 2 MB is 2 TB a day: 730 TB a year in the database, every replica and every backup."
+                  }
+                ],
+                "see": [
+                  "files/2",
+                  "files/3",
+                  "files/8"
+                ]
+              },
+              {
+                "title": "An upload, step by step",
+                "blocks": [
+                  {
+                    "steps": [
+                      "The phone asks the app: may I upload this?",
+                      "The app checks the user, writes a <b>pending</b> row and returns a <b>presigned URL</b>: one key, one upload, 15 minutes.",
+                      "The bytes go straight to storage. Big files go <b>multipart</b>: 10 MB parts in parallel, each one retried on its own.",
+                      "Storage sends an event and the app marks the row uploaded.",
+                      "Workers make thumbnails and sizes, scan for malware, strip the GPS location and transcode video."
+                    ]
+                  }
+                ],
+                "see": [
+                  "files/5",
+                  "files/6",
+                  "files/7"
+                ]
+              },
+              {
+                "title": "Serving",
+                "blocks": [
+                  {
+                    "list": [
+                      "Put the version in the key (<code>photos/9f2c_w640.webp</code>) and cache it for a year.",
+                      "Private files: short-lived <b>signed URLs</b> from the app.",
+                      "<b>Video:</b> segments of a few seconds at several qualities, plus a playlist. The player picks the quality of the next segment from how fast the last one arrived (HLS, DASH)."
+                    ]
+                  }
+                ],
+                "see": [
+                  "files/8",
+                  "files/9"
+                ]
+              },
+              {
+                "title": "Keeping rows and files in step",
+                "span": 2,
+                "blocks": [
+                  {
+                    "list": [
+                      "Two stores can disagree: a row pending for ever, or files that no row points to. Give every row a status, let storage events move it forward, and run a nightly cleanup.",
+                      "A delete removes the row first and queues the file deletions. It must reach every copy: sizes, transcodes, backups and the CDN.",
+                      "<b>Lifecycle rules</b> move old originals somewhere cheaper. Per TB-month: about $23 standard, $12.50 infrequent access, $1–4 archive."
+                    ]
+                  },
+                  {
+                    "warn": "Cheap storage with expensive reads is a trap for files you still read often. Check how they are really accessed before archiving."
+                  }
+                ],
+                "see": [
+                  "files/10",
+                  "files/11"
+                ]
+              },
+              {
+                "title": "Buckets stay private",
+                "blocks": [
+                  {
+                    "list": [
+                      "Block public access at the account level.",
+                      "Serve through the CDN with signed URLs.",
+                      "Give each service a key that can touch only its own paths.",
+                      "Never trust an upload: check the real type, size and content in the workers."
+                    ]
+                  },
+                  {
+                    "warn": "A random key is not access control. If a URL is all it takes to read a private file, that URL must expire."
+                  }
+                ],
+                "see": [
+                  "files/7",
+                  "files/12"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "numbers",
+            "title": "Numbers to remember",
+            "items": [
+              {
+                "n": "≈ 26 steps",
+                "text": "to binary-search 50 million sorted rows"
+              },
+              {
+                "n": "3–4 reads",
+                "text": "of a page find any row through a B-tree"
+              },
+              {
+                "n": "10–100×",
+                "text": "more reads than writes in most apps"
+              },
+              {
+                "n": "≈ 80%",
+                "text": "of keys move when hash % 4 becomes % 5"
+              },
+              {
+                "n": "≈ 1/N",
+                "text": "of keys move when a ring gains a server"
+              },
+              {
+                "n": "2 of 3 · 3 of 5",
+                "text": "a majority: survives 1 · 2 nodes down"
+              },
+              {
+                "n": "W + R > N",
+                "text": "and a read always sees the latest write"
+              },
+              {
+                "n": "4,096 / ms",
+                "text": "ids from one Snowflake machine"
+              }
+            ]
+          },
+          {
+            "kind": "lookup",
+            "title": "If you see this",
+            "table": {
+              "head": [
+                "You see",
+                "Likely cause",
+                "Reach for"
+              ],
+              "rows": [
+                [
+                  "A lookup takes seconds, and gets slower as the table grows",
+                  "A full table scan",
+                  "An index on the column you filter by",
+                  {
+                    "see": [
+                      "indexes/1"
+                    ]
+                  }
+                ],
+                [
+                  "The index exists, but the query still scans",
+                  "A leading wildcard, a function on the column, the wrong column order, or too many matching rows",
+                  "<code>EXPLAIN</code>; an expression, composite or partial index",
+                  {
+                    "see": [
+                      "indexes/7",
+                      "indexes/8"
+                    ]
+                  }
+                ],
+                [
+                  "“I saved it, but it still shows the old value”",
+                  "The read went to a follower that hasn’t caught up",
+                  "Read your own writes from the leader",
+                  {
+                    "see": [
+                      "replication/4"
+                    ]
+                  }
+                ],
+                [
+                  "Reads work, every write fails",
+                  "The leader is down",
+                  "Fail over to the most up-to-date follower",
+                  {
+                    "see": [
+                      "replication/6"
+                    ]
+                  }
+                ],
+                [
+                  "A bad migration emptied a column on every replica",
+                  "Replication copies mistakes too",
+                  "Point-in-time recovery from backups",
+                  {
+                    "see": [
+                      "replication/9"
+                    ]
+                  }
+                ],
+                [
+                  "Write throughput is capped and checkpoints fall behind",
+                  "Scattered page writes under a write-heavy load",
+                  "An engine built on an LSM-tree",
+                  {
+                    "see": [
+                      "storage-engines/7"
+                    ]
+                  }
+                ],
+                [
+                  "One shard is melting while the others idle",
+                  "A range key piling new data onto the last shard, or one hot key",
+                  "Hash the key; cache or split the hot key",
+                  {
+                    "see": [
+                      "sharding/3",
+                      "sharding/5"
+                    ]
+                  }
+                ],
+                [
+                  "Adding a cache server flattens the database",
+                  "<code>hash % N</code> remapped most keys at once",
+                  "Consistent hashing",
+                  {
+                    "see": [
+                      "consistent-hashing/9"
+                    ]
+                  }
+                ],
+                [
+                  "Two orders share one id",
+                  "A counter per shard",
+                  "UUID v7, Snowflake ids or a ticket server",
+                  {
+                    "see": [
+                      "unique-ids/2"
+                    ]
+                  }
+                ],
+                [
+                  "Two leaders accept writes",
+                  "Failover decided by a timeout alone",
+                  "Majority votes and fencing tokens",
+                  {
+                    "see": [
+                      "consensus/2",
+                      "consensus/9"
+                    ]
+                  }
+                ],
+                [
+                  "One seat, two tickets",
+                  "Read, decide, write under concurrency",
+                  "A row lock, one atomic UPDATE or a version check, backed by a unique constraint",
+                  {
+                    "see": [
+                      "transactions/2",
+                      "transactions/10"
+                    ]
+                  }
+                ],
+                [
+                  "On sale day the connection pool runs dry",
+                  "A lock held across a slow payment call",
+                  "Reserve, pay, then confirm",
+                  {
+                    "see": [
+                      "transactions/11"
+                    ]
+                  }
+                ],
+                [
+                  "The database balloons and a restore takes days",
+                  "Files stored in rows as BLOBs",
+                  "Object storage, with one small row per file",
+                  {
+                    "see": [
+                      "files/2"
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

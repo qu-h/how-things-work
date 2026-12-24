@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "bitcoin-transaction",
+  "questions": [
+    {
+      "id": "trace",
+      "type": "single-choice",
+      "objectiveIds": [
+        "trace"
+      ],
+      "prompt": {
+        "vi": "Vì sao phải dùng cả hai khoản để trả 0,6 BTC?",
+        "en": "Why use both coins to pay 0.6 BTC?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Mỗi giao dịch cần hai đầu vào",
+            "en": "Every transaction needs two inputs"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Từng khoản đều thiếu",
+            "en": "Neither coin suffices"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Bob cần hai địa chỉ",
+            "en": "Bob needs two addresses"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Khoản lớn nhất chỉ có 0,5 BTC.",
+        "en": "The larger coin is only 0.5 BTC."
+      }
+    },
+    {
+      "id": "compare",
+      "type": "single-choice",
+      "objectiveIds": [
+        "compare"
+      ],
+      "prompt": {
+        "vi": "Phí cho 200 vB ở mức 60 sat/vB là bao nhiêu?",
+        "en": "What is the fee for 200 vB at 60 sat/vB?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "2.000 sat",
+            "en": "2,000 sat"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "10.000 sat",
+            "en": "10,000 sat"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "12.000 sat",
+            "en": "12,000 sat"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Nhân 200 với 60. Phần tăng riêng là 10.000 sat.",
+        "en": "Multiply 200 by 60. The increase alone is 10,000 sat."
+      }
+    },
+    {
+      "id": "protect",
+      "type": "single-choice",
+      "objectiveIds": [
+        "protect"
+      ],
+      "prompt": {
+        "vi": "Bob thấy giao dịch chỉ trong hàng đợi. Có bao nhiêu xác nhận?",
+        "en": "Bob sees the payment only in a mempool. How many confirmations does it have?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "0",
+            "en": "0"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "1",
+            "en": "1"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "6",
+            "en": "6"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Xác nhận đầu tiên đến khi giao dịch vào một khối trên chuỗi đang được chấp nhận.",
+        "en": "The first confirmation comes with inclusion in a block on the active chain."
+      }
+    }
+  ]
+}

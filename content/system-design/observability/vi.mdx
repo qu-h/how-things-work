@@ -1,0 +1,46 @@
+## Mục tiêu học tập
+
+- Chọn chỉ số và cảnh báo phản ánh trải nghiệm đặt hàng.
+- Kết hợp nhật ký và dấu vết để xác định nơi mất thời gian.
+- Sắp xếp các bước giảm tác động và ngăn sự cố tái diễn.
+
+## Kiến thức cần có
+
+Bạn cần biết một yêu cầu đặt hàng có thể dẫn đến nhiều cuộc gọi giữa các dịch vụ.
+
+## Lý thuyết
+
+Máy chủ có thể gần như nhàn rỗi trong lúc chờ mạng. Đo trực tiếp thời gian khách chờ giúp phát hiện vấn đề này. Mốc p99 là thời gian mà 99% yêu cầu hoàn tất trong đó hoặc nhanh hơn.
+
+Muốn biết vì sao một đơn chậm, hãy ghép các sự kiện có cùng mã yêu cầu rồi xem các đoạn xử lý trên cùng trục thời gian. Hai đoạn chạy song song có thể chồng lên nhau.
+
+## Từng bước thực hành
+
+1. Lần theo ba nhánh từ đơn hàng. Nhánh nào có thể chờ dịch vụ bên ngoài?
+2. Đối chiếu thời gian phát hiện với p99. Giá trị nào đã giảm?
+3. Tính số đơn được phép trượt mục tiêu trong 10.000 đơn.
+4. Theo một mã từ cổng vào đến dịch vụ đánh giá rủi ro. Còn thiếu bằng chứng nào về thời gian?
+5. Chia 2,1 cho 2,4 để tính tỷ trọng thời gian chờ.
+6. Đối chiếu p99 trước và sau. Vì sao vẫn phải kiểm tra riêng tỷ lệ đạt mục tiêu?
+7. Sắp xếp ba mốc đổi cấu hình, tăng lỗi và khôi phục. Phân biệt dấu hiệu với nguyên nhân đã xác minh.
+8. Kiểm tra p99 sau khôi phục và chọn một tín hiệu để dừng triển khai nếu lỗi quay lại.
+9. Kể lại cách tìm ra cuộc gọi mất 2,1 giây và cách xác nhận hiệu quả sửa lỗi.
+
+## Thí nghiệm
+
+Chuyển từ bước 1 đến bước 3. Thời gian phát hiện giảm từ 120 phút xuống 2 phút nhưng p99 vẫn là 2.400 ms. Sau đó so sánh bước 5 và 6. Chỉ ra thay đổi nào giúp nhóm biết sớm hơn và thay đổi nào giúp khách chờ ít hơn.
+
+## Ngộ nhận thường gặp
+
+p99 dưới một giây chưa đủ chứng minh 99,9% đơn đạt mục tiêu. Phải đếm trực tiếp số đơn đạt trong kỳ. Tương tự, hai sự kiện sát nhau về thời gian chỉ gợi ý quan hệ nhân quả.
+
+## Thuật ngữ
+
+- SLI là chỉ số đo chất lượng dịch vụ thực tế.
+- SLO là mục tiêu đặt cho chỉ số đó trong một kỳ.
+- Span là một đoạn xử lý có thời lượng trong dấu vết.
+- Báo cáo sau sự cố ghi nhận bài học và hành động phòng ngừa mà không quy lỗi cá nhân.
+
+## Giới hạn mô hình
+
+Sơ đồ minh họa một số nhánh tiêu biểu. Số liệu là tình huống giả định, kể cả p99 ở bước đầu mà nhóm chưa đo được. Một dấu vết riêng lẻ không đại diện cho phân bố độ trễ. Hai sự cố có thời gian phát hiện và khoanh vùng riêng.

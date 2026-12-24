@@ -1,0 +1,37 @@
+## Mục tiêu học tập
+
+Giải thích vì sao LED sáng hơn khi xung rộng hơn và tính dòng trung bình từ thời gian bật.
+
+## Kiến thức cần có
+
+Bạn biết mạch 555 tự dao động và điốt dẫn dòng chủ yếu theo một chiều.
+
+## Lý thuyết
+
+Điều chế độ rộng xung (PWM) thay đổi phần thời gian LED bật. Khi đầu ra ở 3 V, dòng đi qua điện trở 220 Ω và LED đỏ. Ở 0 V, LED tắt. Mắt thường cảm nhận các xung nhanh này như ánh sáng liên tục.
+
+Hai điốt tách đường nạp và đường xả của tụ 100 nF. Con chạy nối với chân xả của 555. Khi nạp, dòng đi qua R1 bằng 1 kΩ và phần trái của biến trở 10 kΩ. Khi xả, dòng đi qua phần phải. Tổng hai điện trở luôn bằng 11 kΩ.
+
+Với mỗi điốt sụt 0,7 V, tụ nạp từ 1 V lên 2 V hướng tới 2,3 V rồi xả về 1 V hướng tới 0,7 V. Hai khoảng thời gian cùng có dạng R × C × ln(1,3/0,3). Vì vậy hệ số lấp đầy D bằng điện trở nạp chia cho 11 kΩ.
+
+## Từng bước thực hành
+
+1. Đặt núm ở 40%. Xung cao chiếm khoảng 45,45% chu kỳ. Đọc điện áp trung bình tại nét đứt.
+2. Chọn 45%. Hai đường đều có điện trở 5,5 kΩ. Kiểm tra hai khoảng thời gian bằng nhau.
+3. Chọn 100%. So sánh dòng trung bình với dòng khi bật và quan sát đường điện áp phẳng.
+
+## Thí nghiệm
+
+So sánh 0% với 90%. Điện trở nạp tăng từ 1 lên 10 kΩ. Dòng trung bình tăng gấp mười trong khi tần số vẫn khoảng 620 Hz. Hãy kiểm tra bằng số đo trước khi làm tròn.
+
+## Ngộ nhận thường gặp
+
+Núm ở 0% vẫn còn R1 trên đường nạp nên LED chưa tắt. PWM vẫn cần điện trở hạn dòng khi LED bật.
+
+## Thuật ngữ
+
+**Hệ số lấp đầy** là thời gian bật chia cho chu kỳ. **Dòng trung bình** bằng dòng khi bật nhân với D khi dòng lúc tắt bằng 0.
+
+## Giới hạn mô hình
+
+Mô hình giữ sụt áp điốt cố định và bỏ qua thời gian chuyển mạch. Tại 100%, thời gian xả lý tưởng bằng 0 nên đầu ra được biểu diễn bằng mức cao liên tục. Quầng sáng minh họa dòng trung bình, mắt người không cảm nhận độ sáng theo tỉ lệ chính xác này.

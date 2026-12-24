@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "grover",
+  "slug": "grover",
+  "courseId": "security",
+  "moduleId": "quantum",
+  "order": 4,
+  "title": {
+    "vi": "Thuật toán Grover và khóa đối xứng",
+    "en": "Grover’s algorithm and symmetric keys"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 10,
+  "prerequisites": [
+    "public-key"
+  ],
+  "renderer": "graph",
+  "simulationId": "grover",
+  "parameters": [],
+  "steps": [
+    "cabinet",
+    "equal",
+    "hidden",
+    "contrast",
+    "peak",
+    "overshoot",
+    "growth",
+    "duration",
+    "parallel",
+    "margin",
+    "boundary",
+    "decision"
+  ],
+  "learningObjectives": [
+    {
+      "id": "growth",
+      "text": {
+        "vi": "Nhận ra tăng tốc bậc hai.",
+        "en": "Recognize quadratic speedup."
+      }
+    },
+    {
+      "id": "measure",
+      "text": {
+        "vi": "Phân biệt xác suất và sự chắc chắn.",
+        "en": "Distinguish probability from certainty."
+      }
+    },
+    {
+      "id": "choice",
+      "text": {
+        "vi": "Giải thích lý do chọn AES-256.",
+        "en": "Explain the rationale for AES-256."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — Grover’s Algorithm",
+      "url": "https://well-kept-secrets.vercel.app/#/grover/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "NIST — Post-Quantum Cryptography FAQs",
+      "url": "https://csrc.nist.gov/projects/post-quantum-cryptography/faqs",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "NIST — What Is Post-Quantum Cryptography?",
+      "url": "https://www.nist.gov/cybersecurity-and-privacy/what-post-quantum-cryptography",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

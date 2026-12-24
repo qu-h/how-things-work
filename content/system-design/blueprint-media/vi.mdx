@@ -1,0 +1,38 @@
+## Mục tiêu học tập
+
+- Theo dõi tệp gốc và siêu dữ liệu.
+- Ước lượng băng thông từ số lượt xem.
+- Chọn cách giảm tải xử lý và lưu trữ.
+
+## Kiến thức cần có
+
+Biết byte gồm tám bit và API là giao diện gọi dịch vụ.
+
+## Lý thuyết
+
+Một video có thể chỉ tải lên một lần nhưng được tải xuống nhiều lần. Mỗi lượt xem dùng một phần các bản đã chuyển mã. Vì thế dung lượng lưu tăng theo số tệp còn băng thông ra tăng theo số lượt xem và chất lượng phát.
+
+## Từng bước thực hành
+
+1. **100** — Xác định nơi cần sửa khi đổi chú thích. [Tệp và đa phương tiện](/vi/lessons/files/?step=objects)
+2. **1K** — Phân biệt tải lên xong với sẵn sàng phát. [Tệp và đa phương tiện](/vi/lessons/files/?step=process)
+3. **10K** — Quan sát dải số máy xử lý khi đỉnh đạt 3 Gbit mỗi giây. [Tệp và đa phương tiện](/vi/lessons/files/?step=video)
+4. **100K** — Tìm dữ liệu cần ngay khi mở bảng tin. [Tệp và đa phương tiện](/vi/lessons/files/?step=archive)
+5. **1M** — Theo dõi lượt xem đến nơi tổng hợp. [Xử lý theo lô và theo luồng](/vi/lessons/batch-stream/?step=stream)
+6. **10M** — Tách đường phát khỏi đường tra cứu vùng. [Phân phối nội dung](/vi/lessons/cdn/?step=edges)
+
+## Thí nghiệm
+
+Ở 1K, nhân 1 000 với 200 và 5 MB được 1 000 000 MB mỗi ngày ở trạng thái ổn định. Nhân tám, chia 86 400 giây rồi nhân ba được khoảng 278 Mbit mỗi giây. So với mức làm tròn 300 rồi dự đoán mức 10K.
+
+## Ngộ nhận thường gặp
+
+Thêm máy API không làm hàng đợi chuyển mã ngắn đi nếu chỉ máy chuyển mã lấy việc.
+
+## Thuật ngữ
+
+Chuyển mã tạo phiên bản mới để phát. CDN là mạng phân phối nội dung. Kho lạnh ưu tiên chi phí thấp hơn tốc độ truy xuất.
+
+## Giới hạn mô hình
+
+Bản gốc khoảng 20 MB, lưu thêm vài kích thước. Mỗi video có khoảng 200 lượt xem, mỗi lượt 5 MB. Đỉnh buổi tối gấp ba trung bình. Chi phí chủ yếu do băng thông và lưu trữ. Mỗi cảnh chỉ hiện các tuyến đang xét. Chi phí tháng là ước lượng theo giá niêm yết, không phải báo giá.

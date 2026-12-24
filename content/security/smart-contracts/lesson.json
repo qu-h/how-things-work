@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "smart-contracts",
+  "slug": "smart-contracts",
+  "courseId": "security",
+  "moduleId": "cryptocurrency",
+  "order": 5,
+  "title": {
+    "vi": "Hợp đồng thông minh và sự cố DeFi",
+    "en": "Smart Contracts & DeFi Hacks"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 13,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "smart-contracts",
+  "parameters": [],
+  "steps": [
+    "code",
+    "dao",
+    "stale",
+    "incident",
+    "effects",
+    "fork",
+    "flash",
+    "coverage",
+    "oracle",
+    "bridge",
+    "limits",
+    "review"
+  ],
+  "learningObjectives": [
+    {
+      "id": "trace",
+      "text": {
+        "vi": "Tính khoản chi vượt quyền khi sổ cập nhật muộn.",
+        "en": "Calculate excess payout when accounting lags."
+      }
+    },
+    {
+      "id": "compare",
+      "text": {
+        "vi": "So sánh hai thứ tự ghi sổ và chuyển tiền.",
+        "en": "Compare two orders of accounting and payment."
+      }
+    },
+    {
+      "id": "protect",
+      "text": {
+        "vi": "Chọn cách kiểm tra giá, bảo chứng và giới hạn rút.",
+        "en": "Choose safeguards for prices, backing and withdrawals."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — Smart Contracts & DeFi Hacks",
+      "url": "https://well-kept-secrets.vercel.app/#/smart-contracts/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "url": "https://ethereum.org/en/developers/docs/smart-contracts/security/",
+      "title": "Ethereum — Smart contract security",
+      "accessed": "2026-12-24"
+    },
+    {
+      "url": "https://ethereum.org/en/history/",
+      "title": "Ethereum — History",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

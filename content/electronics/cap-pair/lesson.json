@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "cap-pair",
+  "slug": "cap-pair",
+  "courseId": "electronics",
+  "moduleId": "capacitors",
+  "order": 4,
+  "title": {
+    "vi": "Hai tụ điện nối tiếp và song song",
+    "en": "Two capacitors in series and parallel"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 7,
+  "prerequisites": [],
+  "renderer": "2d",
+  "simulationId": "cap-pair",
+  "parameters": [
+    {
+      "id": "pair",
+      "label": {
+        "vi": "Cách mắc tụ",
+        "en": "Capacitor connection"
+      },
+      "default": "parallel",
+      "type": "select",
+      "options": [
+        {
+          "value": "one",
+          "label": {
+            "vi": "Một tụ",
+            "en": "One capacitor"
+          }
+        },
+        {
+          "value": "series",
+          "label": {
+            "vi": "Hai tụ nối tiếp",
+            "en": "Two in series"
+          }
+        },
+        {
+          "value": "parallel",
+          "label": {
+            "vi": "Hai tụ song song",
+            "en": "Two in parallel"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    "one",
+    "series",
+    "parallel"
+  ],
+  "learningObjectives": [
+    {
+      "id": "one",
+      "text": {
+        "vi": "Dùng một tụ làm mốc so sánh thời gian nạp.",
+        "en": "Use one capacitor as a charging time reference."
+      }
+    },
+    {
+      "id": "series",
+      "text": {
+        "vi": "Tính điện dung và điện áp khi mắc nối tiếp.",
+        "en": "Find capacitance and voltage in series."
+      }
+    },
+    {
+      "id": "parallel",
+      "text": {
+        "vi": "Dự đoán thời gian nạp khi mắc song song.",
+        "en": "Predict charging time in parallel."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Electronics 101 — In series & parallel",
+      "url": "https://electronics-101-six.vercel.app/cap-pair",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "OpenStax College Physics 21.6 — DC Circuits Containing Resistors and Capacitors",
+      "url": "https://pressbooks.bccampus.ca/collegephysics/chapter/dc-circuits-containing-resistors-and-capacitors/",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "OpenStax College Physics 19.6 — Capacitors in Series and Parallel",
+      "url": "https://pressbooks.bccampus.ca/collegephysics/chapter/capacitors-in-series-and-parallel/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

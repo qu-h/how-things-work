@@ -1,0 +1,327 @@
+{
+  "lessonId": "zero-days",
+  "courseId": "security",
+  "moduleId": "breaking-software",
+  "order": 4,
+  "kind": "lesson",
+  "action": "new",
+  "family": "scene",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "well-kept-secrets.vercel.app",
+      "sourceId": "zero-days",
+      "url": "https://well-kept-secrets.vercel.app/#/zero-days/1"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "zero-days",
+        "title": "Zero-Days & Spyware",
+        "summary": "The life and price of an unknown bug, and spyware that needs no tap.",
+        "minutes": 12,
+        "level": "intermediate",
+        "metrics": [
+          "knownTo",
+          "fix"
+        ],
+        "legend": [
+          "malware",
+          "coin",
+          "sealed"
+        ],
+        "goals": [
+          {
+            "text": "What a zero-day is, and why it sells for millions",
+            "step": 2
+          },
+          {
+            "text": "How a phone can be taken over with no tap",
+            "step": 4
+          },
+          {
+            "text": "What FORCEDENTRY showed about real spyware",
+            "step": 5
+          },
+          {
+            "text": "Updates for everyone, Lockdown Mode for the few",
+            "step": 8
+          }
+        ],
+        "steps": [
+          {
+            "short": "Day zero",
+            "chapter": "setup",
+            "title": "A bug nobody has fixed",
+            "body": [
+              "A <b>zero-day</b> is a bug that the maker of the software doesn’t know about yet, so it has had zero days to fix it.",
+              "While it stays secret there is no patch. Every phone running that software is exposed, however carefully its owner keeps it up to date."
+            ],
+            "metrics": {
+              "knownTo": "nobody yet",
+              "fix": "none"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Report or keep",
+            "chapter": "problem",
+            "title": "Report it, or keep it",
+            "body": [
+              "Someone finds such a bug: a researcher, a government lab, a criminal group. They can report it to the maker, who fixes it and often pays a reward, a <b>bug bounty</b>.",
+              "Or they can keep it, use it, or sell it. Kept secret, a bug becomes a key to every device that runs the code, until the maker finds out."
+            ],
+            "changes": [
+              "+ a broker who buys and sells bugs"
+            ],
+            "metrics": {
+              "knownTo": "the finder",
+              "fix": "none"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": []
+            }
+          },
+          {
+            "short": "Prices",
+            "chapter": "insight",
+            "title": "Bugs priced like houses",
+            "body": [
+              "Brokers publish what they pay. In September 2019 Zerodium offered up to $2.5 million for a chain that takes over an Android phone with no tap, and $2 million for the same on iPhone.",
+              "In April 2024 Crowdfense offered $5 to 7 million for such an iPhone chain. Zerodium said its customers were mainly government agencies."
+            ],
+            "changes": [
+              "+ Mallory, a buyer"
+            ],
+            "metrics": {
+              "knownTo": "a seller and its buyers",
+              "fix": "none"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Chains",
+            "chapter": "technique",
+            "title": "One bug is rarely enough",
+            "body": [
+              "Phones are built in layers, so one bug rarely does the job. A full chain might use one bug to run code inside the app that reads messages, a second to escape that app’s sandbox, and a third to take over the core of the operating system.",
+              "Each link is its own zero-day, and fixing any one of them breaks the chain. That is why a working chain costs millions, and why it is used carefully."
+            ],
+            "metrics": {
+              "knownTo": "the attacker",
+              "fix": "none"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Zero-click",
+            "chapter": "technique",
+            "title": "No tap needed",
+            "body": [
+              "The most valuable chains need no tap at all. A phone does some work on everything that arrives: it reads a new message to show a preview, and decodes an attached image to show a thumbnail.",
+              "A bug in that code can be reached just by sending a message. Alice never opens anything, and may never see a sign that anything happened."
+            ],
+            "changes": [
+              "~ a message with a booby-trapped file"
+            ],
+            "metrics": {
+              "knownTo": "the attacker",
+              "fix": "none"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "FORCEDENTRY",
+            "chapter": "insight",
+            "title": "FORCEDENTRY, 2021",
+            "body": [
+              "In September 2021 the research group Citizen Lab examined the iPhone of an activist and found a zero-click exploit, which it attributed to NSO Group, the maker of the Pegasus spyware. A file posing as a GIF arrived over iMessage and was processed without a tap.",
+              "Citizen Lab reported it to Apple, which fixed it in iOS 14.8 on 13 September, the day the report came out."
+            ],
+            "metrics": {
+              "knownTo": "the maker, after the report",
+              "fix": "iOS 14.8, same day"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "tell"
+                  ],
+                  "kind": "letter",
+                  "caption": "the exploit",
+                  "rate": 0.6
+                },
+                null
+              ]
+            }
+          },
+          {
+            "short": "Inside it",
+            "chapter": "insight",
+            "title": "A computer inside an image",
+            "body": [
+              "Google’s Project Zero took the exploit apart in December 2021 and called it “one of the most technically sophisticated exploits we’ve ever seen”.",
+              "It used an overflow in the code for an old image-compression format, JBIG2, to string together the format’s simple operations into a small computer, then used that to run the rest of the attack. All inside what the phone thought was a picture."
+            ],
+            "metrics": {
+              "knownTo": "everyone",
+              "fix": "iOS 14.8"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "How many",
+            "chapter": "insight",
+            "title": "Zero-days caught in use",
+            "body": [
+              "Google’s threat intelligence group counts the zero-days found being used in real attacks each year: about 100 in 2023, 78 in 2024 and 90 in 2025.",
+              "Those are only the ones that were caught. Each was found because someone noticed something odd on a device or network, as Citizen Lab did."
+            ],
+            "metrics": {
+              "knownTo": "attackers, until caught",
+              "fix": "after the fact"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Patch fast",
+            "chapter": "solution",
+            "title": "Update quickly",
+            "body": [
+              "Once the maker knows, the race changes. A patch ships, attackers compare it with the old code to find the bug, and every phone that hasn’t updated now has a known hole, an <b>n-day</b>.",
+              "Known bugs are far cheaper to use than zero-days, so for nearly everyone the best defence is simple: turn on automatic updates and restart when asked."
+            ],
+            "changes": [
+              "~ the patch, installed"
+            ],
+            "metrics": {
+              "knownTo": "everyone",
+              "fix": "installed"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Lockdown",
+            "chapter": "solution",
+            "title": "Lockdown Mode: fewer doors",
+            "body": [
+              "Apple announced Lockdown Mode in July 2022 and shipped it in iOS 16 that September. It switches off things that handle complex content from strangers: most message attachments other than certain images, video and audio; link previews; some web features; FaceTime calls from people you haven’t called in the last 30 days; and invitations from people you’ve never invited.",
+              "In September 2023 Citizen Lab found another NSO zero-click chain, BLASTPASS. Apple confirmed to Citizen Lab that Lockdown Mode blocks this attack, and patched it in iOS 16.6.1."
+            ],
+            "changes": [
+              "~ Lockdown Mode on"
+            ],
+            "metrics": {
+              "knownTo": "the attacker",
+              "fix": "blocked by Lockdown Mode"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Who it’s for",
+            "chapter": "tradeoff",
+            "title": "Strong, and inconvenient",
+            "body": [
+              "Lockdown Mode makes the phone less convenient, and Apple describes it as for the very few people who may be personally targeted because of who they are or what they do: journalists, activists, officials.",
+              "A chain worth millions is spent on few targets, because each use risks it being caught and fixed. For everyone else, automatic updates do far more."
+            ],
+            "metrics": {
+              "knownTo": "the attacker",
+              "fix": "blocked by Lockdown Mode"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Recap",
+            "chapter": "recap",
+            "title": "Recap",
+            "body": [
+              "A zero-day is a bug the maker doesn’t know about, so no patch exists. Working chains of them sell for millions, and the best need no tap, as FORCEDENTRY and BLASTPASS showed. Once a bug is found and fixed, updating closes it; Lockdown Mode closes the doors such chains use.",
+              "The scorecard: no maths is broken and, with zero-click, nobody has to be fooled. Unknown bugs break it, and bug-finding tools, AI included, help whoever runs them first."
+            ],
+            "metrics": {
+              "knownTo": "everyone",
+              "fix": "installed"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          }
+        ]
+      },
+      "omittedExpressions": 57
+    }
+  ]
+}

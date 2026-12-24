@@ -1,0 +1,37 @@
+## Learning objectives
+
+- Predict the NAND output for every input pair.
+- Construct NOT, AND and OR using only NAND gates.
+
+## Prerequisites
+
+You can read a truth table and identify logic 0 and 1.
+
+## Theory
+
+Can you turn the light off with a single NAND? NAND inverts AND, so only A = B = 1 produces Y = 0. The small circle on a conventional gate symbol marks inversion.
+
+Feed A into both pins and the gate inverts A. Invert the result of NAND to make AND. Invert each input separately before the final NAND to make OR. Together these operations can express any combinational logic function.
+
+## Step by step
+
+1. Choose NAND, leave A high and turn B on. The light goes out with both inputs high.
+2. Choose NOT. Toggle A and then B. Only A drives the two pins.
+3. Choose AND with A = B = 1. The first gate gives 0, so the second receives two zeros and gives 1.
+4. Choose OR with A = 1 and B = 0. The branches produce 0 and 1, making the final output 1.
+
+## Experiment
+
+Select each OR row and record the two values entering the last gate. When are both high? Compare that case with the only dark row, where A and B are both low.
+
+## Common misconceptions
+
+Inverting both inputs differs from inverting the output. With A high and B low, the OR construction gives 1 while the AND construction gives 0.
+
+## Glossary
+
+A truth table lists the result for each input combination. A universal gate can implement any combinational logic function using copies of itself.
+
+## Model limitations
+
+Logic changes instantly. The solver calculates red LED current through 330 Ω with an ideal 0 V or 3 V driver. Chip current limits are omitted.

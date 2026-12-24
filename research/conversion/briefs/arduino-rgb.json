@@ -1,0 +1,204 @@
+{
+  "lessonId": "arduino-rgb",
+  "courseId": "arduino",
+  "moduleId": "getting-started",
+  "order": 5,
+  "kind": "lesson",
+  "action": "new",
+  "family": "arduino",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "learn-arduino-red.vercel.app",
+      "sourceId": "rgb",
+      "url": "https://learn-arduino-red.vercel.app/#lesson-5"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://learn-arduino-red.vercel.app/#lesson-5",
+      "sourceUrl": "https://learn-arduino-red.vercel.app/",
+      "routeRevalidated": false,
+      "sourceFile": "original/assets/main-3CRPKzgL.js",
+      "data": {
+        "id": "rgb",
+        "title": "Mix colours",
+        "cardTitle": "5. Mix colours",
+        "thumb": "rgb",
+        "heading": "Mix colours",
+        "lede": "An RGB LED is three LEDs — red, green and blue — under one milky lens. Dim each one with PWM and the light blends into almost any colour you like.",
+        "features": [
+          [
+            "pwm",
+            "One PWM pin per colour, 0–255 each"
+          ],
+          [
+            "bulb",
+            "Light mixes: red + green makes yellow"
+          ],
+          [
+            "led",
+            "Click the LED to mix your own colour"
+          ]
+        ],
+        "pinout": [
+          [
+            "~D9",
+            "220 Ω → Red leg",
+            "Brightness of the red LED.",
+            "#ee7f62"
+          ],
+          [
+            "~D10",
+            "220 Ω → Green leg",
+            "Brightness of the green LED.",
+            "#3fae6a"
+          ],
+          [
+            "~D11",
+            "220 Ω → Blue leg",
+            "Brightness of the blue LED.",
+            "#3d6fc4"
+          ],
+          [
+            "GND",
+            "Common (longest leg)",
+            "All three LEDs return here.",
+            "#2f3547"
+          ]
+        ],
+        "example": [
+          "Pins <code>9</code>, <code>10</code> and <code>11</code> all support PWM, so each colour can be dimmed on its own.",
+          "<code>analogWrite(RED, 170)</code> runs the red LED at 170 out of 255 — about two-thirds brightness.",
+          "Mixing happens in your eye: red and blue together look purple, all three at 255 look white.",
+          "Each colour gets its own 220 Ω resistor, so no single LED draws too much current."
+        ],
+        "specs": [
+          [
+            "LED",
+            "5 mm RGB, common cathode"
+          ],
+          [
+            "Forward voltage",
+            "R 2.0 V · G 3.0 V · B 3.0 V"
+          ],
+          [
+            "Resistors",
+            "3 × 220 Ω"
+          ],
+          [
+            "Colours",
+            "256³ ≈ 16.7 million"
+          ],
+          [
+            "PWM pins used",
+            "~9, ~10, ~11"
+          ]
+        ],
+        "params": [
+          {
+            "key": "preset",
+            "part": "rgb",
+            "label": "Presets",
+            "type": "swatch",
+            "value": "purple"
+          },
+          {
+            "key": "r",
+            "part": "rgb",
+            "label": "Red",
+            "type": "range",
+            "min": 0,
+            "max": 255,
+            "step": 1,
+            "value": 170,
+            "tint": "#e8392e"
+          },
+          {
+            "key": "g",
+            "part": "rgb",
+            "label": "Green",
+            "type": "range",
+            "min": 0,
+            "max": 255,
+            "step": 1,
+            "value": 0,
+            "tint": "#3fbf6a"
+          },
+          {
+            "key": "b",
+            "part": "rgb",
+            "label": "Blue",
+            "type": "range",
+            "min": 0,
+            "max": 255,
+            "step": 1,
+            "value": 255,
+            "tint": "#3d7be0"
+          }
+        ],
+        "code": "const int RED = 9;\nconst int GREEN = 10;\nconst int BLUE = 11;\n\nvoid setup() {\n  pinMode(RED, OUTPUT);\n  pinMode(GREEN, OUTPUT);\n  pinMode(BLUE, OUTPUT);\n}\n\nvoid loop() {\n  analogWrite(RED, {{r}});\n  analogWrite(GREEN, {{g}});\n  analogWrite(BLUE, {{b}});\n  delay(100);\n}",
+        "callouts": [
+          {
+            "anchor": "part:rgb",
+            "icon": "rgb",
+            "title": "RGB LED",
+            "body": "Three colours in one lens — click it to mix.",
+            "x": 290,
+            "y": -350,
+            "w": 238,
+            "side": "bottom",
+            "at": 40,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "pin:D10",
+            "icon": "pwm",
+            "wide": true,
+            "title": "Pins ~9 ~10 ~11",
+            "body": "One PWM pin for each colour.",
+            "x": -162,
+            "y": -350,
+            "w": 252,
+            "side": "bottom",
+            "at": 70,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "pin:GND",
+            "icon": "ground",
+            "title": "GND",
+            "body": "The longest leg is the shared ground.",
+            "x": -498,
+            "y": -330,
+            "w": 236,
+            "side": "right",
+            "at": 46,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:r-green",
+            "icon": "resistor",
+            "wide": true,
+            "title": "3 Resistors",
+            "body": "220 Ω on each colour keeps the current safe.",
+            "x": 270,
+            "y": 160,
+            "w": 248,
+            "side": "left",
+            "at": 46,
+            "leg": 40,
+            "ring": true
+          }
+        ],
+        "sim": "rgb"
+      },
+      "omittedExpressions": 2
+    }
+  ]
+}

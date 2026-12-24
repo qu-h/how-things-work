@@ -1,0 +1,39 @@
+## Learning objectives
+
+Explain how two LEDs alternate on a steady supply. Predict how to extend just one flash and find the period from the two on-times.
+
+## Prerequisites
+
+An LED is a light-emitting diode. Recall that the voltage across a capacitor changes gradually as it charges through a resistor. Each NPN transistor here acts as a switch controlled at its base.
+
+## Theory
+
+A 3 V supply feeds two branches. Each LED has a 220 Ω current-limiting resistor. When Q1 conducts, current flows through the red LED and back to the negative terminal. The voltage at the collector of Q1 drops sharply. The voltage across a capacitor cannot jump instantly with finite current, so C1 pulls the base of Q2 down with it.
+
+Q2 stays off while its base voltage rises toward 3 V through a 47 kΩ resistor. At 0.7 V, Q2 switches on and the green LED lights. C2 passes the drop at the collector of Q2 to the base of Q1, turning red off. The branches now trade roles.
+
+With 47 µF, the time constant is τ = RC = 47,000 × 0.000047 ≈ 2.21 s. The flash lasts only as long as it takes the opposite base to reach threshold. Add the red and green on-times to get the period T.
+
+## Step by step
+
+1. Turn on the supply with both capacitors at 47 µF and press Play. Red lights first. Follow the dashed line for the base voltage of Q2.
+2. Press Reset and choose Next switch. Q2 has just turned on. Go back 0.01 s and step forward again to compare both base voltages just before and after the switch.
+3. Record each on-time. Raise C1 to 94 µF and leave C2 at 47 µF. Compare the new readings with your prediction.
+
+## Experiment
+
+Return C1 to 47 µF and increase C2 to 94 µF. Green lasts about twice as long while the red interval stays the same. Read T from the single-cycle plot and calculate how many red flashes begin each second using 1/T. Turn off the supply to see what sustains the oscillation.
+
+## Common misconceptions
+
+Matching capacitors can give unequal on-times. In this model the red LED has a lower forward voltage, allowing a larger drop at the collector of Q1. The base of Q2 starts lower and takes longer to recover.
+
+## Glossary
+
+- **Astable multivibrator** means a circuit that keeps switching between two states while powered.
+- **Cross-coupling** connects each branch’s output to the opposite input through a capacitor.
+- **Period** is the time from the start of one red flash to the start of the next.
+
+## Model limitations
+
+Q1 starts on by design. Switching is instantaneous at 0.7 V and the conducting collector sits at 0.2 V. The estimated collector swings use fixed LED drops of 1.8 V for red and 2.2 V for green. The solver advances each charging phase in 0.01 s steps and omits leakage, component tolerances and real startup transients.

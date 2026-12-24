@@ -1,0 +1,26 @@
+## Scenario
+
+A ticket shop spreads its data across servers. A customer sees an old profile name after editing it. Two others both get the last seat. The team needs to distinguish the two failures.
+
+## Your task
+
+Answer 12 questions. Mark which machines acknowledged each write and which served the next read. For the last seat, interleave both reads before either write.
+
+## Takeaway
+
+A lagging replica can return an old name. Prevent double booking by checking and decrementing inventory together. When a bad change reaches every replica, recovery requires a history of earlier states.
+
+## Review
+
+- [1. SQL vs NoSQL · step 7](/en/lessons/sql-nosql/?step=mix)
+- [2. Indexes · step 6](/en/lessons/indexes/?step=prefix)
+- [3. Storage Engines · step 3](/en/lessons/storage-engines/?step=wal)
+- [4. Replication · step 4](/en/lessons/replication/?step=lag)
+- [5. Replication · step 9](/en/lessons/replication/?step=mistake)
+- [6. Sharding · step 3](/en/lessons/sharding/?step=skew)
+- [7. Consistent Hashing · step 9](/en/lessons/consistent-hashing/?step=cache)
+- [8. Unique IDs at Scale · step 2](/en/lessons/unique-ids/?step=collision)
+- [9. CAP & Consistency · step 8](/en/lessons/cap/?step=quorum)
+- [10. Consensus & Leaders · step 3](/en/lessons/consensus/?step=majority)
+- [11. Transactions & Isolation · step 5](/en/lessons/transactions/?step=atomic)
+- [12. Files & Media · step 5](/en/lessons/files/?step=signed)

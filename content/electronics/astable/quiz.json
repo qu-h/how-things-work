@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "astable",
+  "questions": [
+    {
+      "id": "restart",
+      "type": "single-choice",
+      "objectiveIds": [
+        "cycle"
+      ],
+      "prompt": {
+        "vi": "Khi LED tắt và điện áp tụ giảm tới 2 V, điều gì xảy ra?",
+        "en": "With the LED off, what happens when the capacitor falls to 2 V?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Tụ tiếp tục xả đến 0 V",
+            "en": "Discharge continues to 0 V"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Mạch chờ bấm nút",
+            "en": "The circuit waits for a press"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "LED sáng và tụ nạp lại",
+            "en": "The LED lights and charging resumes"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Ngưỡng dưới kích lại 555 và ngắt đường xả.",
+        "en": "The lower threshold triggers the 555 again and opens the discharge path."
+      }
+    },
+    {
+      "id": "equal",
+      "type": "single-choice",
+      "objectiveIds": [
+        "ratio"
+      ],
+      "prompt": {
+        "vi": "Nếu R1 bằng R2, LED sáng trong bao nhiêu phần của chu kỳ?",
+        "en": "If R1 equals R2, what fraction of the cycle is lit?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "1/2",
+            "en": "1/2"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "2/3",
+            "en": "2/3"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "1/3",
+            "en": "1/3"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Điện trở khi nạp gấp đôi khi xả nên hai trong ba phần thời gian là mức cao.",
+        "en": "The charging resistance is twice the discharge resistance, so two of three time units are high."
+      }
+    },
+    {
+      "id": "cap",
+      "type": "single-choice",
+      "objectiveIds": [
+        "ratio"
+      ],
+      "prompt": {
+        "vi": "Tăng gấp đôi điện dung, giữ nguyên hai điện trở. Tần số thay đổi thế nào?",
+        "en": "Double the capacitance with both resistors fixed. What happens to frequency?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Giảm một nửa",
+            "en": "It halves"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Tăng gấp đôi",
+            "en": "It doubles"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Không đổi",
+            "en": "It stays constant"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Cả hai pha dài gấp đôi nên chu kỳ tăng gấp đôi và tần số giảm một nửa.",
+        "en": "Both phases double in duration, doubling the period and halving the frequency."
+      }
+    }
+  ]
+}

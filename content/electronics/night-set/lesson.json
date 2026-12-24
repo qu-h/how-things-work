@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "night-set",
+  "slug": "night-set",
+  "courseId": "electronics",
+  "moduleId": "sensors",
+  "order": 6,
+  "title": {
+    "vi": "Đèn ngủ chỉnh ngưỡng",
+    "en": "Adjustable night light"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 8,
+  "prerequisites": [],
+  "renderer": "2d",
+  "simulationId": "night-set",
+  "parameters": [
+    {
+      "id": "power",
+      "label": {
+        "vi": "Bật nguồn",
+        "en": "Power on"
+      },
+      "default": true,
+      "type": "toggle"
+    },
+    {
+      "id": "trim",
+      "label": {
+        "vi": "Biến trở tinh chỉnh",
+        "en": "Trimmer"
+      },
+      "default": 50,
+      "type": "slider",
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "step": 1
+    },
+    {
+      "id": "light",
+      "label": {
+        "vi": "Độ sáng đèn bàn",
+        "en": "Lamp brightness"
+      },
+      "default": 52,
+      "type": "slider",
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "step": 1
+    }
+  ],
+  "steps": [
+    "divider",
+    "trim",
+    "dark"
+  ],
+  "learningObjectives": [
+    {
+      "id": "sensor",
+      "text": {
+        "vi": "Dự đoán điện trở của quang trở khi giảm ánh sáng.",
+        "en": "Predict how dimming affects photoresistor resistance."
+      }
+    },
+    {
+      "id": "output",
+      "text": {
+        "vi": "Chỉnh ngưỡng bật đèn bằng biến trở ở nhánh trên.",
+        "en": "Set the turn-on threshold with the upper trimmer."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Electronics 101 — Adjustable night light",
+      "url": "https://electronics-101-six.vercel.app/night-set",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Adafruit Learning System — Photocells",
+      "url": "https://learn.adafruit.com/photocells/overview?view=all",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

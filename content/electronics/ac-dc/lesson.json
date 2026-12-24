@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "ac-dc",
+  "slug": "ac-dc",
+  "courseId": "electronics",
+  "moduleId": "basics",
+  "order": 6,
+  "title": {
+    "vi": "Dòng điện một chiều và xoay chiều",
+    "en": "Direct and alternating current"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 8,
+  "prerequisites": [],
+  "renderer": "2d",
+  "simulationId": "ac-dc",
+  "parameters": [
+    {
+      "id": "mode",
+      "type": "select",
+      "label": {
+        "vi": "Nguồn",
+        "en": "Source"
+      },
+      "default": "ac",
+      "options": [
+        {
+          "value": "ac",
+          "label": {
+            "vi": "Xoay chiều",
+            "en": "AC"
+          }
+        },
+        {
+          "value": "dc",
+          "label": {
+            "vi": "Một chiều",
+            "en": "DC"
+          }
+        }
+      ]
+    },
+    {
+      "id": "freq",
+      "type": "select",
+      "label": {
+        "vi": "Tần số AC",
+        "en": "AC frequency"
+      },
+      "default": "half",
+      "options": [
+        {
+          "value": "half",
+          "label": {
+            "vi": "0,5 Hz",
+            "en": "0.5 Hz"
+          }
+        },
+        {
+          "value": "one",
+          "label": {
+            "vi": "1 Hz",
+            "en": "1 Hz"
+          }
+        },
+        {
+          "value": "two",
+          "label": {
+            "vi": "2 Hz",
+            "en": "2 Hz"
+          }
+        },
+        {
+          "value": "ten",
+          "label": {
+            "vi": "10 Hz",
+            "en": "10 Hz"
+          }
+        },
+        {
+          "value": "fifty",
+          "label": {
+            "vi": "50 Hz",
+            "en": "50 Hz"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    "positive",
+    "negative",
+    "frequency"
+  ],
+  "learningObjectives": [
+    {
+      "id": "identify",
+      "text": {
+        "vi": "Nhận biết chiều dòng điện qua hai LED.",
+        "en": "Identify current direction using two LEDs."
+      }
+    },
+    {
+      "id": "predict",
+      "text": {
+        "vi": "Liên hệ tần số với chu kỳ.",
+        "en": "Relate frequency to period."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Electronics 101 — AC and DC",
+      "url": "https://electronics-101-six.vercel.app/ac-dc",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "College Physics — Alternating Current versus Direct Current",
+      "url": "https://pressbooks.bccampus.ca/collegephysics/chapter/alternating-current-versus-direct-current/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "rgb",
+  "slug": "rgb",
+  "courseId": "electronics",
+  "moduleId": "leds-diodes",
+  "order": 8,
+  "title": {
+    "vi": "Pha màu ánh sáng RGB",
+    "en": "RGB colour mixing"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 8,
+  "prerequisites": [
+    "closed-loop"
+  ],
+  "renderer": "2d",
+  "simulationId": "rgb",
+  "parameters": [
+    {
+      "id": "goal",
+      "label": {
+        "vi": "Thử thách",
+        "en": "Challenge"
+      },
+      "default": "free",
+      "type": "select",
+      "options": [
+        {
+          "value": "free",
+          "label": {
+            "vi": "Tự pha",
+            "en": "Free mixing"
+          }
+        },
+        {
+          "value": "yellow",
+          "label": {
+            "vi": "Vàng",
+            "en": "Yellow"
+          }
+        },
+        {
+          "value": "cyan",
+          "label": {
+            "vi": "Xanh lơ",
+            "en": "Cyan"
+          }
+        },
+        {
+          "value": "magenta",
+          "label": {
+            "vi": "Đỏ tía",
+            "en": "Magenta"
+          }
+        },
+        {
+          "value": "white",
+          "label": {
+            "vi": "Trắng",
+            "en": "White"
+          }
+        }
+      ]
+    },
+    {
+      "id": "red",
+      "label": {
+        "vi": "Đỏ",
+        "en": "Red"
+      },
+      "default": 100,
+      "type": "slider",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%"
+    },
+    {
+      "id": "green",
+      "label": {
+        "vi": "Xanh lá",
+        "en": "Green"
+      },
+      "default": 0,
+      "type": "slider",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%"
+    },
+    {
+      "id": "blue",
+      "label": {
+        "vi": "Xanh lam",
+        "en": "Blue"
+      },
+      "default": 0,
+      "type": "slider",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%"
+    }
+  ],
+  "steps": [
+    "single",
+    "pairs",
+    "white"
+  ],
+  "learningObjectives": [
+    {
+      "id": "mix",
+      "text": {
+        "vi": "Chọn các kênh sáng để pha ba màu phụ và màu trắng.",
+        "en": "Select light channels to mix three secondary colours and white."
+      }
+    },
+    {
+      "id": "branch",
+      "text": {
+        "vi": "Giải thích vì sao chỉnh một biến trở chỉ đổi dòng qua một LED.",
+        "en": "Explain why each potentiometer controls just one LED current."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Electronics 101 — RGB colour mixing",
+      "url": "https://electronics-101-six.vercel.app/rgb",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Adafruit Arduino Lesson 3. RGB LEDs — Colors",
+      "url": "https://learn.adafruit.com/adafruit-arduino-lesson-3-rgb-leds/colors",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

@@ -1,0 +1,43 @@
+## Mục tiêu học tập
+
+- Phân biệt mã hóa đường truyền với mã hóa đầu cuối.
+- Chọn biện pháp bảo vệ người nhận và thiết bị.
+
+## Kiến thức cần có
+
+Biết vai trò máy chủ chuyển tin và khóa công khai.
+
+## Lý thuyết
+
+Hãy hình dung một tin nhắn hẹn gặp. HTTPS bảo vệ từng kết nối. Với mã hóa đầu cuối, ứng dụng còn khóa nội dung trước khi rời điện thoại. Máy chủ có thể giữ tin khi Bob ngoại tuyến mà không cần đọc địa điểm hẹn.
+
+## Từng bước thực hành
+
+1. **Hai kết nối** — Chỉ ra nơi kết nối HTTPS đầu tiên kết thúc.
+2. **Kho tin nhắn** — Dừng ở máy chủ và dự đoán hậu quả khi kho tin bị lộ.
+3. **Khóa trên thiết bị** — So sánh quyền đọc với bước đầu dù tuyến gửi giữ nguyên.
+4. **Đúng người nhận?** — Tìm bằng chứng còn thiếu để gắn khóa với Bob.
+5. **Mã an toàn** — Giả sử hai mã khác nhau. Quyết định có nên gửi tin riêng tư.
+6. **Lịch sử khóa** — Phân biệt việc kiểm tra lịch sử với nhận diện người thật.
+7. **Khóa theo từng tin** — Theo dõi chỉ số bảo vệ tin cũ khi chuyển bước.
+8. **Trò chuyện nhóm** — Theo một nhánh phân phối và xác định ai cần khóa mới khi nhóm đổi người.
+9. **Dấu vết chuyển tin** — Kể tên hai dấu vết còn thấy khi nội dung được mã hóa.
+10. **Màn hình đã mở** — Chọn một cài đặt trên điện thoại giúp hạn chế lộ tin.
+11. **Mời nhầm người** — Giải thích vì sao xác minh khóa chưa đủ để chọn đúng nhóm.
+12. **Ranh giới bảo vệ** — Lần theo tin từ lúc nhập đến lúc đọc và đánh dấu hai nơi có bản rõ.
+
+## Thí nghiệm
+
+So sánh bước 1 và 3. Giữ nguyên tuyến, ghi lại ai đọc được địa điểm. Đến bước 9, thử suy ra giờ gửi mà không mở tin.
+
+## Ngộ nhận thường gặp
+
+Tin được mã hóa vẫn có thể hiện trên màn hình khóa. Bí mật chuyển tiếp cũng không xóa ảnh chụp tin cũ.
+
+## Thuật ngữ
+
+Bản mã là nội dung đã mã hóa. Siêu dữ liệu mô tả việc chuyển tin. Bí mật chuyển tiếp hạn chế ảnh hưởng của việc lộ khóa hiện tại lên tin cũ.
+
+## Giới hạn mô hình
+
+Sơ đồ chỉ mô tả quyền đọc, không thực hiện thuật toán mật mã. Nhóm chỉ hiện một nhánh và giả định các khóa cũ được xóa an toàn.

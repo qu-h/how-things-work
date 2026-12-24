@@ -1,0 +1,38 @@
+## Mục tiêu học tập
+
+Pha màu vàng, xanh lơ, đỏ tía và trắng bằng ánh sáng. Giải thích vì sao chỉnh một kênh không làm đổi dòng qua hai LED còn lại.
+
+## Kiến thức cần có
+
+Bạn biết LED là điốt phát sáng và điện trở giúp hạn dòng. Vị trí 100% là đầu biến trở nối với nguồn 5 V.
+
+## Lý thuyết
+
+RGB là ba kênh đỏ (R), xanh lá (G) và xanh lam (B). Trong một vỏ LED có ba phần tử phát sáng dưới cùng một thấu kính. Ba catốt nối chung về 0 V. Mỗi anốt nhận điện qua một điện trở riêng từ con chạy của một biến trở 1 kΩ.
+
+Vòng tròn lớn biểu diễn ánh sáng tổng hợp. Mỗi kênh có mức từ 0 đến 255, tương ứng với dòng qua LED từ 0 đến 10 mA. Chẳng hạn, đỏ và xanh lá cùng đạt 255 trong khi xanh lam bằng 0 tạo ra màu vàng, mã #ffff00.
+
+## Từng bước thực hành
+
+1. **Tách kênh.** Bắt đầu với đỏ ở 100%, hai kênh còn lại ở 0%. Đọc dòng qua LED đỏ rồi thử riêng từng màu khác.
+2. **Ghép cặp.** Chọn thử thách vàng và bật tối đa đỏ cùng xanh lá. Tắt đỏ, bật xanh lam để pha xanh lơ. Đổi xanh lá lấy đỏ để pha đỏ tía. Chọn thử thách tương ứng để kiểm tra từng kết quả.
+3. **Pha trắng.** Chọn trắng và đưa cả ba kênh lên 100%. So sánh ba dòng điện. Mỗi nhánh đạt khoảng 10 mA dù ba điện trở hạn dòng khác nhau.
+
+## Thí nghiệm
+
+Từ màu trắng, hạ riêng xanh lam xuống 50%. Đọc dòng xanh lam rồi so sánh với 5 mA. Vị trí giữa biến trở cho điện áp không tải 2,5 V, quá thấp để LED xanh lam trong bài sáng rõ. Hai dòng còn lại vẫn giữ nguyên.
+
+## Ngộ nhận thường gặp
+
+- **Trộn ánh sáng giống trộn sơn.** Ánh sáng từ các kênh cộng lại. Sơn hấp thụ một phần ánh sáng chiếu vào.
+- **Chung chân âm thì chung dòng.** Dòng ở chân chung là tổng các dòng nhánh. Mỗi nhánh có thể mang một dòng khác nhau.
+
+## Thuật ngữ
+
+- **Pha màu cộng** là tạo màu bằng cách chồng các nguồn sáng.
+- **Catốt chung** là chân nối các cực âm của ba LED.
+- **Con chạy** là tiếp điểm di động lấy điện áp trên biến trở.
+
+## Giới hạn mô hình
+
+Nguồn 5 V lý tưởng không sụt áp khi tăng tải. Mô hình quy đổi tuyến tính dòng LED thành mức màu rồi làm tròn. Thử thách so khớp mã màu chính xác. Màn hình, hiệu suất phát sáng và cảm nhận của mắt có thể làm màu thực tế khác đi.

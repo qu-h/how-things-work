@@ -1,0 +1,37 @@
+## Mục tiêu học tập
+
+Dự đoán thời điểm LED đổi trạng thái và tính dòng khi đèn sáng.
+
+## Kiến thức cần có
+
+Biết D13 là đầu ra số và GND là đường về. Chỉ dùng nguồn USB 5 V. Ngắt USB trước khi đổi dây và luôn mắc điện trở nối tiếp LED ngoài.
+
+## Lý thuyết
+
+D13 ở mức HIGH cấp khoảng 5 V. Dòng đi qua điện trở rồi qua LED từ chân dài (+) đến chân ngắn (−) về GND. Với LED đỏ sụt 2 V, điện trở 220 Ω chịu 3 V nên dòng xấp xỉ 3/220 A, tức 13,64 mA. Khi D13 xuống LOW, dòng bằng 0 trong mô hình.
+
+Mỗi vòng có hai lần ghi và hai lần chờ. Chu kỳ bằng thời gian sáng cộng thời gian tắt. Tỉ lệ thời gian sáng bằng thời gian sáng chia cho chu kỳ.
+
+## Từng bước thực hành
+
+1. **Xem dây.** Tìm D13, điện trở 220 Ω, LED đỏ và GND. Đèn L trên bo cũng theo D13 nhưng có mạch riêng.
+2. **Đo nhịp.** Giữ hai khoảng chờ ở 500 ms. Tiến 10 bước đến dòng 10. Đèn tắt. Đến 1000 ms, dòng 8 bật lại đèn.
+3. **Đo dòng.** Đặt lại rồi tăng điện trở lên 1000 Ω và 10000 Ω. Khi sáng, dòng lần lượt là 3 mA và 0,3 mA. So sánh độ sáng LED ngoài với L.
+
+## Thí nghiệm
+
+Đặt sáng 200 ms và tắt 800 ms. Chu kỳ vẫn là một giây nhưng LED chỉ sáng 20% thời gian. Giữ 220 Ω, đổi đỏ sang xanh dương. Mức sụt áp giả định tăng lên 3,2 V nên dòng lúc sáng còn khoảng 8,18 mA.
+
+## Ngộ nhận thường gặp
+
+Tăng điện trở làm LED ngoài mờ đi. Hai lệnh chờ vẫn giữ nguyên nên nhịp không đổi. Đèn L không thay thế điện trở bảo vệ LED ngoài.
+
+## Thuật ngữ
+
+- **LED** là điốt phát sáng, cần mắc đúng chiều.
+- **LOW** là mức logic thấp, gần 0 V.
+- **ms** là mili giây. 1000 ms bằng một giây.
+
+## Giới hạn mô hình
+
+Mô hình dùng bước 50 ms, bỏ qua thời gian ghi chân và bắt đầu ngay sau khi cấu hình đầu ra. Điện áp thuận cố định theo màu. Độ sáng chỉ mang tính so sánh. Khi ẩn nhấp nháy, hãy tạm dừng để xem đèn.

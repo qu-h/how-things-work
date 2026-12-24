@@ -1,0 +1,44 @@
+## Learning objectives
+
+- Distinguish a buffer overwrite from an out-of-bounds read.
+- Explain length checks and the response to a disclosure.
+
+## Prerequisites
+
+Know that a byte is a unit of data and an array has a finite size.
+
+## Theory
+
+Picture a compartment with four slots of one byte each. Writing a fifth byte can corrupt other data. Reading that slot can disclose data without changing any slot. For network messages, compare the stated length with the bytes actually present before copying.
+
+## Step by step
+
+1. **A row of bytes** — Locate the buffer and nearby data. They may be adjacent, yet this operation may access only its assigned region.
+2. **Writing beyond the buffer** — A write beyond capacity can change neighboring data. Here a key stored beside the buffer is overwritten.
+3. **Morris worm in 1988** — One route used by the Morris worm involved a buffer overflow in a network service. A local flaw could affect many machines.
+4. **Control data** — If corrupted data determines what the program does next, execution may change course. Many other faults simply stop the program.
+5. **Normal heartbeat** — The client sends four data bytes and states the correct length. The server echoes those four bytes even though a check is missing.
+6. **Reading beyond the buffer** — When the stated length exceeds available data, an unchecked copy may include adjacent memory in the reply.
+7. **Heartbleed in April 2014** — A flaw in OpenSSL heartbeat handling could disclose process memory. The contents depended on what was present and could include session data.
+8. **Check before copying** — The patched version discards invalid lengths. After updating and restarting services, assess exposure, replace at-risk keys and invalidate affected sessions.
+9. **Interpreting a percentage** — Chromium reported that about 70% of its high-severity security bugs involved memory safety. This sample describes that project alone.
+10. **Limit consequences** — Randomized memory layout and non-executable data regions can limit the impact of overwrites. Both leave the length error in place.
+11. **Language safeguards** — In safe Rust or Go, array access must stay in bounds. An invalid index can stop the operation before it touches nearby memory.
+12. **A migration roadmap** — Cybersecurity agencies recommend planning a move to memory-safe languages. Prioritize external input handlers and review interfaces with legacy code.
+13. **Bounds for reads and writes** — Before moving data, check that the source holds enough bytes and the destination has room. Checking one end leaves the other unprotected.
+
+## Experiment
+
+Pause at step 5 and note the reply size. At step 6 identify the extra region on the return path. Predict the response with checking in step 8. Compare rejection with the four-byte reply in step 5.
+
+## Common misconceptions
+
+An invalid read need not crash a program. A patch prevents further leaks through that flaw but cannot retrieve disclosed copies.
+
+## Glossary
+
+A buffer is temporary data storage. Bounds delimit valid access. A heartbeat checks whether a connection is alive.
+
+## Model limitations
+
+Adjacent slots are illustrative. The scene neither reads real memory nor models process layout. Nearly 64 KiB is an approximate upper bound per disclosure, with no guarantee of sensitive content.

@@ -1,0 +1,34 @@
+## Mục tiêu học tập
+
+- Dự đoán mức D2 và D13 khi nhấn giữ.
+- Giải thích vì sao mỗi lần nhấn chỉ đảo đèn một lần.
+
+## Kiến thức cần có
+
+Biết đọc HIGH và LOW trong bài LED nhấp nháy.
+
+## Lý thuyết
+
+Nút nối 5 V với D2 khi nhấn. Điện trở kéo xuống 10 kΩ nối D2 với GND để chân có mức LOW khi thả. Ở chế độ nhấn giữ, D13 sao chép kết quả digitalRead. Ở chế độ đảo trạng thái, chương trình so sánh hai lần đọc liên tiếp và chỉ đảo đèn khi mức chuyển từ LOW sang HIGH.
+
+## Từng bước thực hành
+
+1. Tìm D2 và đường D13 qua điện trở 220 Ω, LED rồi về GND. Chỉ dùng USB 5 V và ngắt nguồn trước khi đổi dây.
+2. Chọn Nhấn giữ. Giữ phím cách trên nút Nhấn giữ D2 rồi thả. So sánh hai mức logic.
+3. Đặt lại, chọn Đảo trạng thái và nhấn rồi thả hai lần. Ghi mức D13 sau mỗi lần thả.
+
+## Thí nghiệm
+
+Chọn Đảo trạng thái rồi đặt lại. Chọn Nhấn nút, tiến ba bước rồi chọn Thả nút. D2 đã xuống LOW nhưng D13 vẫn HIGH. Lùi một bước để xem lại lúc đang giữ.
+
+## Ngộ nhận thường gặp
+
+Giữ lâu không tạo thêm lần nhấn. Mỗi mẫu HIGH sau mẫu HIGH vẫn thuộc cùng một lần giữ.
+
+## Thuật ngữ
+
+Cạnh lên là chuyển đổi LOW sang HIGH. Đầu vào thả nổi là chân không được giữ ở mức điện áp xác định.
+
+## Giới hạn mô hình
+
+Mỗi thao tác nhấn hoặc thả tiến một mẫu 50 ms. Mô hình bỏ qua rung tiếp điểm và các xung ngắn giữa hai mẫu.

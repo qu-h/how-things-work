@@ -1,0 +1,43 @@
+## Mục tiêu học tập
+
+Xác định người gọi, thao tác và tài nguyên trong một quyết định phân quyền. Dự đoán khi nào dịch vụ chỉ đọc vẫn làm lộ dữ liệu.
+
+## Kiến thức cần có
+
+Một phiên đăng nhập giúp máy chủ nhận biết người dùng qua nhiều yêu cầu.
+
+## Lý thuyết
+
+Một hóa đơn thuộc về một tổ chức. Để đọc nó, Alice cần cả quyền đọc và phạm vi tổ chức phù hợp. Kiểm soát theo vai trò (RBAC) nhóm quyền theo công việc. Kiểm soát theo quan hệ (ReBAC) xét thêm đường liên kết giữa Alice, nhóm và đối tượng được chia sẻ.
+
+## Từng bước thực hành
+
+1. **Đăng nhập thành công.** Tìm thông tin về tổ chức còn thiếu trong quyết định.
+2. **Kiểm tra chủ sở hữu.** Giữ nguyên Eve và hóa đơn rồi so sánh kết quả.
+3. **Quyền sửa từng trường.** Chọn trường có thể sửa giữa tên hiển thị và vai trò.
+4. **Bảo vệ từng hàng.** Xác định lớp còn kiểm tra khi ứng dụng quên lọc.
+5. **Vai trò.** Dự đoán kết quả khi người xem yêu cầu duyệt.
+6. **Quan hệ chia sẻ.** Bỏ quan hệ thành viên trên giấy rồi xét lại quyền đọc.
+7. **Quyết định tập trung.** Phân biệt bên ra quyết định với bên thực thi.
+8. **Dịch vụ thừa quyền.** Tìm tài khoản thực sự truy vấn kho hóa đơn.
+9. **Quyền tối thiểu.** So sánh phạm vi thiệt hại với bước trước.
+10. **Mất danh tính người gọi.** Tìm lý do dữ liệu lại lộ dù quyền ghi đã bị bỏ.
+11. **Ủy quyền có giới hạn.** Đối chiếu cùng tuyến đường với bước trước và tìm điều thay đổi.
+12. **Truy vết quyết định.** Nêu dữ liệu cần tra để biết ai đã đọc hóa đơn.
+13. **Rà soát quyền.** Thử giải thích quyết định từ chối Eve bằng ba dữ kiện đầu vào.
+
+## Thí nghiệm
+
+So sánh bước 9 đến 11. Ghi quyền dịch vụ và trạng thái lộ dữ liệu. Quyền giữ nguyên ở mức tối thiểu, nhưng dữ liệu lộ ở bước 10 vì thiếu phạm vi của Alice. Dự đoán hàng nào biến mất khi khôi phục phạm vi.
+
+## Ngộ nhận thường gặp
+
+Ẩn nút duyệt chỉ thay đổi giao diện. Máy chủ vẫn phải kiểm tra từng yêu cầu duyệt.
+
+## Thuật ngữ
+
+Tổ chức thuê dùng là một nhóm khách hàng có dữ liệu riêng trong hệ thống dùng chung. Ủy quyền cho phép dịch vụ hành động trong phạm vi được giao.
+
+## Giới hạn mô hình
+
+Mỗi cảnh xét một yêu cầu riêng. Trạng thái không lộ chỉ áp dụng cho tình huống đó. Sơ đồ không mô phỏng thời gian lan truyền khi thu hồi quyền.

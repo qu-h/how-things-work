@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "shor",
+  "slug": "shor",
+  "courseId": "security",
+  "moduleId": "quantum",
+  "order": 3,
+  "title": {
+    "vi": "Thuật toán Shor và khóa công khai",
+    "en": "Shor’s algorithm and public keys"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 10,
+  "prerequisites": [
+    "public-key"
+  ],
+  "renderer": "graph",
+  "simulationId": "shor",
+  "parameters": [],
+  "steps": [
+    "product",
+    "repeat",
+    "period",
+    "scale",
+    "read",
+    "waves",
+    "roles",
+    "assumption",
+    "exchange",
+    "scope",
+    "archive",
+    "plan"
+  ],
+  "learningObjectives": [
+    {
+      "id": "pattern",
+      "text": {
+        "vi": "Giải thích vai trò của chu kỳ.",
+        "en": "Explain the role of periodicity."
+      }
+    },
+    {
+      "id": "scope",
+      "text": {
+        "vi": "Phân biệt phạm vi ảnh hưởng của Shor.",
+        "en": "Identify which systems Shor affects."
+      }
+    },
+    {
+      "id": "role",
+      "text": {
+        "vi": "Ghép cơ chế mới với chức năng.",
+        "en": "Match replacements to functions."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — Shor’s Algorithm",
+      "url": "https://well-kept-secrets.vercel.app/#/shor/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "NIST — Post-Quantum Cryptography FAQs",
+      "url": "https://csrc.nist.gov/projects/post-quantum-cryptography/faqs",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "NIST — What Is Post-Quantum Cryptography?",
+      "url": "https://www.nist.gov/cybersecurity-and-privacy/what-post-quantum-cryptography",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

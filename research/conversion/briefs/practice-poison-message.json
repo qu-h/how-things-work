@@ -1,0 +1,204 @@
+{
+  "lessonId": "practice-poison-message",
+  "courseId": "system-design",
+  "moduleId": "practice-incidents",
+  "order": 5,
+  "kind": "practice",
+  "practiceType": "incident",
+  "action": "new",
+  "family": "practice",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "designed-to-scale.vercel.app",
+      "sourceId": "poison-message",
+      "url": "https://designed-to-scale.vercel.app/#/practice/poison-message"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "poison-message",
+        "kind": "incident",
+        "title": "The job that kills its workers",
+        "blurb": "Workers crash, restart and crash again while the backlog climbs. Restarting them doesn’t help.",
+        "lesson": "queues",
+        "level": "intermediate",
+        "minutes": 3,
+        "legend": [
+          "req",
+          "res",
+          [
+            "msg",
+            "job"
+          ],
+          [
+            "poison",
+            "job 7731"
+          ]
+        ],
+        "gauges": [
+          {
+            "key": "backlog",
+            "label": "Jobs waiting",
+            "icon": "inbox"
+          },
+          {
+            "key": "oldest",
+            "label": "Oldest job",
+            "icon": "clock"
+          },
+          {
+            "key": "workers",
+            "label": "Workers up",
+            "icon": "server"
+          },
+          {
+            "key": "lost",
+            "label": "Videos lost",
+            "icon": "video"
+          }
+        ],
+        "brief": [
+          "Video transcoding has slowed to a crawl. Workers crash, restart and crash again; the backlog has passed <b>4,000 jobs</b> and the oldest has waited 40 minutes.",
+          "The logs agree on one thing: every crash happens on <b>job 7731</b>, an upload whose file is corrupt. When a worker dies, the queue waits 60 seconds for an acknowledgement that never comes, then hands the job to the next worker."
+        ],
+        "ask": "What do you do?",
+        "start": {
+          "values": {
+            "backlog": [
+              "4,200",
+              "bad"
+            ],
+            "oldest": [
+              "40 min",
+              "bad"
+            ],
+            "workers": [
+              "2 of 4",
+              "bad"
+            ],
+            "lost": [
+              "0",
+              "good"
+            ]
+          }
+        },
+        "options": [
+          {
+            "text": "Add more workers",
+            "verdict": "bad",
+            "title": "More workers, more crashes",
+            "why": [
+              "The queue hands job 7731 to whichever worker asks next, and the new one crashes on it like the rest. You now pay for more machines to fail in turn.",
+              "The pool was never too small. One message is taking it down."
+            ],
+            "values": {
+              "backlog": [
+                "4,300",
+                "bad"
+              ],
+              "oldest": [
+                "45 min",
+                "bad"
+              ],
+              "workers": [
+                "3 of 5",
+                "bad"
+              ],
+              "lost": [
+                "0",
+                "good"
+              ]
+            }
+          },
+          {
+            "text": "Count attempts, and move a job to a dead-letter queue after 3 failures",
+            "verdict": "best",
+            "title": "That’s the fix",
+            "why": [
+              "After its third failure, job 7731 is parked in a dead-letter queue instead of going round again. The workers stay up and the backlog drains.",
+              "Nothing is thrown away: the job sits there for a person or a script to look at. Alert on the size of that queue, because a growing one is often the first sign of a bug."
+            ],
+            "values": {
+              "backlog": [
+                "draining",
+                "good"
+              ],
+              "oldest": [
+                "6 min",
+                "good"
+              ],
+              "workers": [
+                "4 of 4",
+                "good"
+              ],
+              "lost": [
+                "0 · 1 parked",
+                "good"
+              ]
+            }
+          },
+          {
+            "text": "Purge the queue and start clean",
+            "verdict": "bad",
+            "title": "The fire is out, and so are 4,200 videos",
+            "why": [
+              "The corrupt job is gone, along with every healthy job that was waiting behind it. Those creators were told “processing” and will now wait for ever.",
+              "And nothing stops the next corrupt upload from doing exactly the same."
+            ],
+            "values": {
+              "backlog": [
+                "0",
+                "good"
+              ],
+              "oldest": [
+                "—",
+                "none"
+              ],
+              "workers": [
+                "4 of 4",
+                "good"
+              ],
+              "lost": [
+                "4,200",
+                "bad"
+              ]
+            }
+          },
+          {
+            "text": "Find job 7731 and delete it by hand",
+            "verdict": "ok",
+            "title": "It works, this once",
+            "why": [
+              "With the corrupt job gone the workers stay up, and the backlog drains within the hour.",
+              "But it took a person reading logs to end the incident. The next bad file, at three in the morning, starts it again. Let the queue do this by itself."
+            ],
+            "values": {
+              "backlog": [
+                "draining",
+                "good"
+              ],
+              "oldest": [
+                "12 min",
+                "warn"
+              ],
+              "workers": [
+                "4 of 4",
+                "good"
+              ],
+              "lost": [
+                "1",
+                "warn"
+              ]
+            }
+          }
+        ],
+        "takeaway": "A queue retries what fails, so a message that always fails is retried for ever. Count attempts, and park repeat offenders where a person can look at them.",
+        "see": "queues/7"
+      }
+    }
+  ]
+}

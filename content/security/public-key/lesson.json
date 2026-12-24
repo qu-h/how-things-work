@@ -4,7 +4,7 @@
   "id": "public-key",
   "slug": "public-key",
   "courseId": "security",
-  "moduleId": "fundamentals",
+  "moduleId": "public-keys",
   "order": 1,
   "title": {
     "vi": "Mật mã khóa công khai",

@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "multimeter",
+  "questions": [
+    {
+      "id": "voltage",
+      "type": "single-choice",
+      "objectiveIds": [
+        "voltage"
+      ],
+      "prompt": {
+        "vi": "Đo ngang đèn được bao nhiêu?",
+        "en": "What voltage appears across the lamp?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "1 V",
+            "en": "1 V"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "2 V",
+            "en": "2 V"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "3 V",
+            "en": "3 V"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "first"
+      ],
+      "explanation": {
+        "vi": "Dòng 0,1 A qua 10 Ω tạo sụt áp 1 V.",
+        "en": "At 0.1 A the 10 Ω lamp drops 1 V."
+      }
+    },
+    {
+      "id": "current",
+      "type": "single-choice",
+      "objectiveIds": [
+        "current"
+      ],
+      "prompt": {
+        "vi": "Đồng hồ đo dòng nằm ở đâu?",
+        "en": "Where does the current meter go?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "Ngang pin",
+            "en": "Across the battery"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "Thay một đoạn dây",
+            "en": "In place of a wire segment"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "Ngang đèn",
+            "en": "Across the lamp"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "second"
+      ],
+      "explanation": {
+        "vi": "Toàn bộ dòng nối tiếp phải qua đồng hồ.",
+        "en": "The whole series current must pass through the meter."
+      }
+    },
+    {
+      "id": "resistance",
+      "type": "single-choice",
+      "objectiveIds": [
+        "resistance"
+      ],
+      "prompt": {
+        "vi": "Vì sao điện trở 20 Ω hiện 20,2 Ω?",
+        "en": "Why does 20 Ω read as 20.2 Ω?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "Pin yếu",
+            "en": "Weak battery"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "Đèn nóng",
+            "en": "Hot lamp"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "Dây đo góp 0,2 Ω",
+            "en": "Leads add 0.2 Ω"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "third"
+      ],
+      "explanation": {
+        "vi": "Phép đo hai dây bao gồm điện trở dây đo.",
+        "en": "A two-wire measurement includes the leads."
+      }
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+## Mục tiêu học tập
+
+Phân biệt mã phiên trong cookie và phiên trên máy chủ. Chọn biện pháp bảo vệ theo từng rủi ro của phiên.
+
+## Kiến thức cần có
+
+Biết trình duyệt gửi yêu cầu HTTP và nhận phản hồi từ máy chủ.
+
+## Lý thuyết
+
+HTTP không tự liên kết từng yêu cầu với lần đăng nhập trước. Trong ví dụ ngân hàng, cookie là dữ liệu nhỏ trình duyệt lưu và gửi theo phạm vi cho phép. Mã trong đó giúp máy chủ tìm phiên của Alice. Một cookie không nhất thiết chứa mật khẩu hay toàn bộ hồ sơ.
+
+## Từng bước thực hành
+
+1. **Ngân hàng nhận ra Alice** — Tìm nơi cấp mã.
+2. **Người giữ mã phiên** — Xem hệ quả khi lộ mã.
+3. **Mã khó đoán** — So sánh mã lạ với bản sao.
+4. **Chỉ gửi qua HTTPS** — Đọc thuộc tính giới hạn đường truyền.
+5. **Giới hạn quyền đọc** — Kiểm tra quyền của mã trong trang.
+6. **Thiết bị bị xâm phạm** — Xem giới hạn bảo vệ trên thiết bị.
+7. **Đổi mã khi đăng nhập** — Theo dõi mã mới khi đăng nhập.
+8. **Yêu cầu khác trang** — Xác định trình duyệt gửi yêu cầu.
+9. **Giới hạn theo trang** — Kiểm tra chú giải khi thiếu cookie.
+10. **Vé có chữ ký** — So sánh thời hạn vé và phiên ban đầu.
+11. **Gắn với thiết bị** — Tìm điều kiện gia hạn.
+12. **Kết thúc phiên an toàn** — Mô tả hai việc khi đăng xuất.
+
+## Thí nghiệm
+
+So sánh bước 5 và 6. HttpOnly không đổi nhưng khả năng mạo danh thay đổi khi thiết bị bị xâm phạm. Chuyển giữa bước 8 và 9, dự đoán cookie có đi cùng yêu cầu không rồi kiểm tra chú giải.
+
+## Ngộ nhận thường gặp
+
+HttpOnly giới hạn đọc bằng mã trong trang. Nó không chặn trình duyệt gửi yêu cầu. SameSite=Strict cũng có thể ảnh hưởng đến lượt truy cập hợp lệ từ liên kết ngoài.
+
+## Thuật ngữ
+
+Phiên là trạng thái liên kết nhiều yêu cầu. Secure giới hạn gửi qua kết nối an toàn. CSRF là giả mạo yêu cầu liên trang. Vé là thông tin xác nhận có thời hạn.
+
+## Giới hạn mô hình
+
+Mỗi bước xét một tình huống riêng. Các mốc 30 ngày và 15 phút chỉ để so sánh, không phải khuyến nghị. Mô hình không tạo cookie thật, không chạy mạng hay xác thực chữ ký.

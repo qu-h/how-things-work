@@ -1,0 +1,34 @@
+## Mục tiêu học tập
+
+- Tính phần thời gian sáng của từng kênh PWM.
+- Dự đoán màu khi phối ba kênh ánh sáng.
+
+## Kiến thức cần có
+
+Biết cách điều chế độ rộng xung (PWM) làm mờ một LED.
+
+## Lý thuyết
+
+Trong LED RGB, ba phần tử phát ánh sáng đỏ, xanh lá và xanh dương dùng chung cực âm nối GND. Mỗi chân D9, D10 và D11 điều khiển một màu qua một điện trở 220 Ω riêng. Mỗi kênh có 256 mức. Mức 170 bật kênh trong hai phần ba chu kỳ vì 170/255 = 2/3.
+
+## Từng bước thực hành
+
+1. Lần theo ba nhánh về cực âm chung. Chỉ dùng USB 5 V và ngắt nguồn trước khi đổi dây.
+2. Chọn Tím. So sánh D9 ở mức 170 với D11 ở mức 255. Tiến 50 ms để thấy lệnh chờ.
+3. Chọn Vàng, rồi tăng xanh dương từ 0 lên 255. Theo dõi màu tiến dần tới trắng.
+
+## Thí nghiệm
+
+Chọn Trắng rồi lần lượt tắt từng kênh, trở về Trắng trước mỗi lần thử. Ghi lại hai màu thành phần còn sáng. Khi tắt đỏ, màn hình cho màu xanh lơ.
+
+## Ngộ nhận thường gặp
+
+Pha ánh sáng khác pha sơn. Ánh sáng đỏ cộng xanh lá cho màu vàng. Điện trở dùng chung có thể khiến dòng mỗi nhánh phụ thuộc vào các nhánh khác.
+
+## Thuật ngữ
+
+RGB là ba kênh đỏ, xanh lá và xanh dương. Pha màu cộng là sự kết hợp ánh sáng từ nhiều nguồn.
+
+## Giới hạn mô hình
+
+Mô hình ghi cả ba kênh mỗi 100 ms và hiển thị hệ số lấp đầy trung bình. Màu màn hình chỉ minh họa, chưa hiệu chỉnh theo hiệu suất từng LED hoặc độ nhạy của mắt.

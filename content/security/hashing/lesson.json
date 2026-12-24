@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "hashing",
+  "slug": "hashing",
+  "courseId": "security",
+  "moduleId": "secret-codes",
+  "order": 4,
+  "title": {
+    "vi": "Hàm băm",
+    "en": "Hash functions"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 11,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "hashing",
+  "parameters": [],
+  "steps": [
+    "digest",
+    "edit",
+    "oneway",
+    "download",
+    "origin",
+    "collision",
+    "md5",
+    "shaone",
+    "width",
+    "manifest",
+    "decision"
+  ],
+  "learningObjectives": [
+    {
+      "id": "width",
+      "text": {
+        "vi": "Tính độ dài bản băm.",
+        "en": "Calculate digest length."
+      }
+    },
+    {
+      "id": "origin",
+      "text": {
+        "vi": "Đánh giá nguồn đối chiếu.",
+        "en": "Evaluate the reference source."
+      }
+    },
+    {
+      "id": "collision",
+      "text": {
+        "vi": "Nhận biết va chạm.",
+        "en": "Recognize a collision."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — Hash Functions",
+      "url": "https://well-kept-secrets.vercel.app/#/hashing/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "RFC 6151",
+      "url": "https://www.rfc-editor.org/rfc/rfc6151.html",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "RFC 6234",
+      "url": "https://www.rfc-editor.org/rfc/rfc6234.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

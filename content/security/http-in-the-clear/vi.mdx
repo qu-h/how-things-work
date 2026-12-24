@@ -1,0 +1,47 @@
+## Mục tiêu học tập
+
+- Nhận ra dữ liệu đăng nhập và mã phiên bị lộ qua HTTP.
+- Phân biệt đọc trộm với sửa phản hồi trên đường truyền.
+- Dự đoán thông tin còn quan sát được khi dùng HTTPS.
+
+## Kiến thức cần có
+
+Chỉ cần biết trình duyệt gửi yêu cầu và máy chủ trả lời.
+
+## Lý thuyết
+
+Khi Alice mở giỏ hàng, đường dẫn cho biết tài nguyên cần lấy. Cookie là dữ liệu nhỏ trình duyệt lưu và gửi kèm những yêu cầu phù hợp. Cửa hàng dùng mã trong cookie để tìm phiên đã đăng nhập.
+
+HTTP thuần để lộ cả đường dẫn và cookie cho người quan sát trên đường truyền. HTTPS dùng TLS để xác thực máy chủ, giữ bí mật nội dung và phát hiện thay đổi ở cả hai chiều.
+
+## Từng bước thực hành
+
+1. Theo dõi lượt đi và lượt về qua mạng của quán.
+2. Tìm nhánh tới Eve và dự đoán tác dụng của việc che ô mật khẩu.
+3. Chuyển sang lần xem giỏ hàng. Tìm dữ liệu giúp cửa hàng nhận ra Alice.
+4. Quay lại bước trước và giải thích vì sao cần HTTPS suốt phiên.
+5. So sánh hai đoạn của đường về. Phiên bản nào tới Alice?
+6. Tìm đích mới và xác định bên phát sinh yêu cầu ngoài ý muốn.
+7. So sánh chỉ số sửa dữ liệu với bước thứ năm.
+8. Phân biệt kích thước bản tin với nội dung giỏ hàng.
+9. Xem bên cấp nối với ai. Yêu cầu mua hàng có đi qua đó không?
+10. Đọc cảnh báo và kiểm tra xem nội dung có được che không.
+11. Đối chiếu với bước đầu và nêu một điều cần kiểm tra trước khi mua.
+
+## Thí nghiệm
+
+Dừng ở bước 5. Dự đoán điều gì xảy ra nếu một ký tự trong giá bán bị sửa. Sang bước 7 rồi bước 8. Với HTTP, giá sai có thể hiện ra. Với HTTPS, bên nhận loại bản tin đã sửa nhưng người quan sát vẫn đo được lượng dữ liệu.
+
+## Ngộ nhận thường gặp
+
+“Chỉ cần đăng nhập an toàn.” Mã phiên vẫn cần được bảo vệ sau đó. Dùng HTTPS xuyên suốt và đặt thuộc tính Secure để trình duyệt giữ cookie khỏi kết nối HTTP thông thường.
+
+## Thuật ngữ
+
+- Bản rõ là nội dung có thể đọc mà không cần giải mã.
+- Tính toàn vẹn cho phép phát hiện dữ liệu bị sửa.
+- Siêu dữ liệu mô tả việc trao đổi, chẳng hạn thời điểm gửi.
+
+## Giới hạn mô hình
+
+Eve được giả định nhìn thấy lưu lượng. Chỉ dùng chung Wi-Fi chưa đủ để kết luận điều đó. Sơ đồ gộp nhiều mạng và dùng nhãn cảnh báo minh họa. Bước 6 dùng nút cửa hàng thay cho máy chủ tài nguyên.

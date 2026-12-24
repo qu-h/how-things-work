@@ -1,0 +1,42 @@
+## Mục tiêu học tập
+
+Giải thích vì sao mất hồ sơ có thể làm dừng dịch vụ. Phân biệt phòng ngừa, phục hồi và bảo vệ bí mật dữ liệu.
+
+## Kiến thức cần có
+
+Tệp chứa hồ sơ có thể nằm trên máy chủ dùng chung. Nhiều nơi cùng cần một hồ sơ.
+
+## Lý thuyết
+
+Phòng khám cần biết ai có lịch hẹn và cần khám gì. Khi hồ sơ bị khóa, nhân viên có thể phải hoãn khám dù thiết bị vẫn chạy. Nếu hồ sơ còn bị sao chép ra ngoài, khôi phục quyền đọc chỉ giải quyết một phần sự cố.
+
+## Từng bước thực hành
+
+1. **Quyền đọc hồ sơ** — Theo dõi hai nơi nhận dữ liệu từ kho hồ sơ.
+2. **WannaCry năm 2017** — Dự đoán hậu quả khi nhiều máy cùng mất quyền đọc.
+3. **Lịch khám bị hủy** — Liên hệ mũi tên tới dịch vụ với một lịch khám.
+4. **Hạn chế lây lan** — Kiểm tra xem dịch vụ đã trở lại chưa.
+5. **Đường ống tạm dừng** — Phân biệt hệ thống gặp sự cố và dịch vụ bị dừng.
+6. **Tài khoản cũ** — Tìm vị trí cần bổ sung xác thực.
+7. **Thanh toán y tế năm 2024** — Tìm điểm chung với tài khoản VPN ở bước trước.
+8. **Hai sức ép** — Tìm luồng dữ liệu không thể thu hồi bằng sao lưu.
+9. **Thử nghiệm với bản trên mạng** — Dự đoán khả năng phục hồi từ bản sao này.
+10. **Bản sao nằm ngoài mạng** — So sánh hai chỉ báo với bước 9 trước khi phục hồi.
+11. **Khôi phục có kiểm tra** — Theo dõi nguồn dữ liệu giúp dịch vụ trở lại.
+12. **Ba lớp phòng vệ** — Ghép mỗi biện pháp với một rủi ro đã quan sát.
+
+## Thí nghiệm
+
+So sánh bước 9 và 10. Giữ nguyên phạm vi máy bị khóa và chỉ thay cách lưu bản sao. Ở bước 10 dịch vụ vẫn gián đoạn. Sang bước 11 để xác định việc còn phải làm sau khi tìm thấy bản sao nguyên vẹn.
+
+## Ngộ nhận thường gặp
+
+Sao lưu mỗi đêm chưa đảm bảo phục hồi được. Một bản sao có thể bị ghi đè cùng dữ liệu gốc hoặc không qua được lần khôi phục thử.
+
+## Thuật ngữ
+
+Xác thực nhiều yếu tố (MFA) yêu cầu các loại bằng chứng khác nhau. Bản ngoại tuyến được ngắt khỏi mạng. Tống tiền kép kết hợp khóa tệp và đe dọa công bố dữ liệu.
+
+## Giới hạn mô hình
+
+Các sự cố lịch sử là những ví dụ riêng. Trạng thái sao lưu là giả định minh họa, không mô tả hệ thống thực của từng tổ chức. Mô hình không dự báo thời gian phục hồi.

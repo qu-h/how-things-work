@@ -1,0 +1,38 @@
+## Mục tiêu học tập
+
+Dự đoán trạng thái hai đèn từ vị trí S1 và S2. Giải thích kết quả bằng cách lần theo từng đường dẫn.
+
+## Kiến thức cần có
+
+Công tắc đóng cho dòng điện đi qua. Đèn cần một vòng kín qua nguồn để sáng.
+
+## Lý thuyết
+
+Hãy tưởng tượng một máy chỉ chạy khi nắp đã đóng và nút khởi động được nhấn. Mắc hai tiếp điểm nối tiếp tạo ra điều kiện VÀ (AND) vì dòng điện phải đi qua cả hai.
+
+Chuông có nút gọi ở hai cửa lại cần phép HOẶC (OR). Mỗi nút có một nhánh riêng nối cùng hai điểm. Nhấn cả hai vẫn hoàn thành mạch. Trong mô phỏng, hai mạch độc lập dùng chung thao tác điều khiển để bạn dễ so sánh.
+
+## Từng bước thực hành
+
+1. **Mở cả hai.** Bật nguồn 3 V. Mở S1 và S2 rồi tìm chỗ hở trên từng đường dẫn.
+2. **Chỉ đóng S1.** Lần theo nhánh trên của OR từ pin qua đèn và điện trở trở về pin. Ở AND, S2 vẫn hở.
+3. **Đóng thêm S2.** Cả hai đèn sáng. So sánh số đo dòng điện qua từng đèn.
+4. **Mở lại S1.** Giữ S2 đóng. Nhánh dưới duy trì dòng qua đèn OR trong khi đèn AND tắt.
+
+## Thí nghiệm
+
+Đặt lại hai công tắc ở vị trí mở. Thử lần lượt bốn cặp 00, 10, 11, 01 với 1 là đóng. Ghi 1 cho đèn sáng và 0 cho đèn tắt. Dãy kết quả của AND là 0, 0, 1, 0 và của OR là 0, 1, 1, 1. Tắt nguồn để kiểm tra điều kiện ngầm của bảng này.
+
+## Ngộ nhận thường gặp
+
+Đóng nhánh thứ hai của OR không làm dòng qua đèn tăng gấp đôi. Hai nhánh dùng chung một đèn và một điện trở 220 Ω. Điện trở tiếp điểm vốn đã rất nhỏ so với điện trở này.
+
+## Thuật ngữ
+
+- **Nối tiếp** nghĩa là các tiếp điểm nằm liên tiếp trên cùng đường dẫn.
+- **Song song** nghĩa là các nhánh có chung hai đầu nối.
+- **LED** là điốt phát quang dùng để báo trạng thái đầu ra.
+
+## Giới hạn mô hình
+
+Mô hình dùng nguồn một chiều, tiếp điểm đóng 0,1 Ω và tiếp điểm mở 100 MΩ. Dòng rò nhỏ có thể hiển thị thành 0 mA sau khi làm tròn. Đèn được vẽ sáng từ 0,1 mA. Mô hình bỏ qua hiện tượng nảy tiếp điểm.

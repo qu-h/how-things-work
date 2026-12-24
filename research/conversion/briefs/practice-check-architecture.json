@@ -1,0 +1,155 @@
+{
+  "lessonId": "practice-check-architecture",
+  "courseId": "system-design",
+  "moduleId": "practice-checks",
+  "order": 6,
+  "kind": "practice",
+  "practiceType": "quiz",
+  "action": "new",
+  "family": "practice-quiz",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "designed-to-scale.vercel.app",
+      "sourceId": "check-architecture",
+      "url": "https://designed-to-scale.vercel.app/#/practice/check-architecture"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "check-architecture",
+        "kind": "quiz",
+        "title": "Quick check: Architecture",
+        "blurb": "Ten questions on service boundaries, discovery, sagas and crunching events.",
+        "module": "architecture",
+        "level": "intermediate",
+        "minutes": 5,
+        "questions": [
+          {
+            "q": "A team of five is starting a new product. Which architecture makes the most sense?",
+            "options": [
+              "A monolith, ideally with clear internal modules",
+              "Microservices from day one, so it can scale later",
+              "One service per database table",
+              "A service mesh first, then the services"
+            ],
+            "answer": 0,
+            "why": "Microservices solve an organisational problem: many teams waiting on each other. A small team gets function calls, one deploy and whole stack traces from a monolith, and can split a module out when someone clearly needs independence.",
+            "see": "microservices/10"
+          },
+          {
+            "q": "Twelve services read each other’s tables, and every feature needs five of them released together. What has been built?",
+            "options": [
+              "A modular monolith",
+              "A distributed monolith",
+              "A service mesh",
+              "A choreographed saga"
+            ],
+            "answer": 1,
+            "why": "If services must be deployed together, they are one service: the network costs of microservices with the coupling of a monolith. Boundaries come first, the split second.",
+            "see": "microservices/6"
+          },
+          {
+            "q": "The order-history page asks Catalog for a product name once per order: 20 orders, 20 calls. What fixes it properly?",
+            "options": [
+              "A join across the two services’ databases",
+              "A bigger Catalog service",
+              "A local copy of the name and photo inside Orders, kept fresh by events",
+              "A longer timeout on the calls"
+            ],
+            "answer": 2,
+            "why": "Orders keeps the few catalog fields it displays and updates them from ProductUpdated events. The page is one local query again, and it keeps working when Catalog is down.",
+            "see": "microservices/8"
+          },
+          {
+            "q": "Orders has the IP addresses of the Payments instances written in its config file. What goes wrong in an autoscaled system?",
+            "options": [
+              "Nothing, as long as the file is correct at deploy time",
+              "Calls get slower over time",
+              "Payments gets too much traffic",
+              "The addresses go stale as instances are replaced"
+            ],
+            "answer": 3,
+            "why": "Autoscaling, deploys and crashes replace instances many times a day. A registry with heartbeats keeps the list current without anyone editing a file.",
+            "see": "service-discovery/2"
+          },
+          {
+            "q": "A new instance registers the moment its process starts, and for 30 seconds a third of the calls to it time out. What was missing?",
+            "options": [
+              "A liveness check",
+              "More frequent heartbeats",
+              "A readiness check",
+              "A bigger machine"
+            ],
+            "answer": 2,
+            "why": "Alive is not ready: the instance had not opened its database connections or warmed its caches. List it only once it passes a readiness check, and ramp its share of traffic up gradually.",
+            "see": "service-discovery/8"
+          },
+          {
+            "q": "A trip books a flight and a hotel, then the car service says no. With a saga, what happens next?",
+            "options": [
+              "The database rolls all three back",
+              "The flight and the hotel stay booked",
+              "Compensations run in reverse: cancel the hotel, then the flight",
+              "All three services stay locked until someone decides"
+            ],
+            "answer": 2,
+            "why": "Each step committed on its own, so there is nothing to roll back. Every step has a compensating action instead, and the saga runs them in reverse order.",
+            "see": "sagas/4"
+          },
+          {
+            "q": "In which order should a saga run its steps?",
+            "options": [
+              "The hardest to undo first, to get it over with",
+              "The cheapest first",
+              "It makes no difference",
+              "The most likely to fail first, the hardest to undo last"
+            ],
+            "answer": 3,
+            "why": "Check for a car before reserving anything, and charge the card and send the email last. A compensation is a new action, not a rollback: a refund is not the same as never having charged.",
+            "see": "sagas/7"
+          },
+          {
+            "q": "A saga’s call to rent the car times out. What does the saga know?",
+            "options": [
+              "The car was not rented",
+              "The car was rented",
+              "Nothing yet: ask the car service, or retry with the same idempotency key",
+              "The car service is down"
+            ],
+            "answer": 2,
+            "why": "A timeout means the outcome is unknown. Compensating blindly could cancel a booking that never existed, or leave one that did. Every remote step has three outcomes: succeeded, failed, unknown.",
+            "see": "sagas/10"
+          },
+          {
+            "q": "A nightly job counts views per video. Ninety-nine reducers finish in five minutes; one runs for three hours. Why?",
+            "options": [
+              "One viral video sends a huge share of the rows to that reducer",
+              "That machine has a slower disk",
+              "The shuffle step is broken",
+              "The job needs more mappers"
+            ],
+            "answer": 0,
+            "why": "Splitting work by key only balances it when the keys are balanced. Pre-aggregate on each mapper with a combiner, and salt the hot key so it spreads over several reducers.",
+            "see": "batch-stream/4"
+          },
+          {
+            "q": "A phone watches videos offline at 12:04 and uploads the views at 14:10. Which window should a stream processor count them in?",
+            "options": [
+              "14:10, when they arrived",
+              "12:04, when they happened",
+              "Both windows",
+              "Neither: late events are dropped"
+            ],
+            "answer": 1,
+            "why": "Stream processors work in event time. A watermark decides when a window is complete enough to publish, and stragglers correct it afterwards.",
+            "see": "batch-stream/9"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+## Mục tiêu học tập
+
+Phân biệt giả định toán học với bảo đảm của giao thức. Chọn biện pháp bảo vệ hồ sơ lưu trữ lâu dài.
+
+## Kiến thức cần có
+
+Biết phân biệt thông điệp và khóa bí mật.
+
+## Lý thuyết
+
+Hãy hình dung một bệnh viện gửi hồ sơ có chữ ký đến kho lưu trữ. Người nhận cần biết ai ký, còn người chuyển hồ sơ không được đọc nội dung. Hai yêu cầu này cần các biện pháp riêng. Ôn bài Khóa công khai (public-key) trước khi theo dõi sơ đồ.
+
+## Từng bước thực hành
+
+1. **Hai chiều khác nhau** — Bệnh viện tạo chữ ký bằng khóa riêng. Kho dùng khóa công khai đã xác thực để kiểm tra mà không cần giữ khóa riêng.
+2. **Phép nhân** — Trong RSA, môđun công khai được tạo từ các số nguyên tố bí mật. Phép nhân chỉ là một phần của quá trình tạo khóa.
+3. **Điều phải giả định** — RSA dựa vào giả định tính toán. Việc công bố môđun là chủ ý của thiết kế. Các thừa số phải được bảo vệ.
+4. **Chọn tham số** — Kích thước khóa có ý nghĩa trong từng họ thuật toán. Kho dùng cấu hình chuẩn của thư viện thay vì tự chọn số nguyên tố.
+5. **Thỏa thuận khóa** — Một số giao thức dùng nhóm toán học và giả định liên quan đến logarit rời rạc. Hai bên vẫn phải xác thực danh tính.
+6. **Dấu vân tay số** — Kho so sánh bản tóm lược với giá trị đã xác thực. Một giá trị băm được gửi kèm tệp không tự chứng minh nguồn gốc.
+7. **Khóa đối xứng** — Bệnh viện dùng mã hóa có xác thực để giữ kín hồ sơ và phát hiện sửa đổi. Khóa ngẫu nhiên phải được lưu riêng.
+8. **Phạm vi chứng minh** — Một chứng minh có điều kiện phụ thuộc vào giả định và mô hình. Nó không chứng nhận phần mềm đã cài đặt đúng.
+9. **Thay thuật toán cũ** — Khi một cấu hình bị loại bỏ, kho cần biết hồ sơ nào còn phụ thuộc vào nó. Ghi phiên bản lúc tạo hồ sơ giúp tìm đúng lô.
+10. **Thời hạn bí mật** — Hồ sơ cần giữ kín nhiều năm đòi hỏi kế hoạch chuyển đổi hậu lượng tử. Kiểm kê cả cơ chế trao đổi khóa và chữ ký.
+11. **Kiểm tra khi bàn giao** — Kho kiểm tra chữ ký, quyền đọc và phiên bản giao thức riêng biệt. Mỗi kết quả trả lời một câu hỏi khác nhau.
+
+## Thí nghiệm
+
+So sánh bước 6 và 7. Nếu kho chỉ nhận tệp cùng giá trị băm qua một kênh chưa xác thực, kho có biết ai gửi không? Quay lại bước 6 và tìm nguồn tin cậy còn thiếu.
+
+## Ngộ nhận thường gặp
+
+Chữ ký hợp lệ không che nội dung. Muốn giữ bí mật, cần mã hóa riêng.
+
+## Thuật ngữ
+
+Giả định là điều kiện để lập luận bảo mật có hiệu lực. Bản tóm lược là đầu ra của hàm băm.
+
+## Giới hạn mô hình
+
+Mũi tên làm nổi bật từng khía cạnh. Sơ đồ không thực hiện mã hóa hay đo mức an toàn.

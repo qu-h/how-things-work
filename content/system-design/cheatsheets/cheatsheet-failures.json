@@ -1,0 +1,1096 @@
+{
+  "schemaVersion": 1,
+  "id": "cheatsheet-failures",
+  "courseId": "system-design",
+  "title": {
+    "vi": "Các dạng sự cố",
+    "en": "Failure modes"
+  },
+  "summary": {
+    "vi": "Tra dấu hiệu, nguyên nhân và cách khắc phục từng sự cố. Mở bước mô phỏng đi kèm để xem lỗi xảy ra như thế nào.",
+    "en": "The classic ways systems break, by name: what you see, why it happens and what stops it. Each one links to the step where it goes wrong on screen."
+  },
+  "sections": [
+    {
+      "kind": "path",
+      "title": {
+        "vi": "Khi xảy ra sự cố",
+        "en": "In an incident"
+      },
+      "note": {
+        "vi": "Thứ tự xử lý quan trọng hơn công cụ bạn dùng.",
+        "en": "The order matters more than the tools."
+      },
+      "steps": [
+        {
+          "title": {
+            "vi": "Giảm tác động",
+            "en": "Mitigate"
+          },
+          "text": {
+            "vi": "Khôi phục dịch vụ trước bằng cách quay lui, chuyển sang hệ thống dự phòng hoặc giảm tải.",
+            "en": "Roll back, fail over, shed load. Restore service first."
+          },
+          "see": {
+            "lessonId": "observability",
+            "step": "incident"
+          }
+        },
+        {
+          "title": {
+            "vi": "Có gì vừa thay đổi?",
+            "en": "What changed?"
+          },
+          "text": {
+            "vi": "Kiểm tra bản triển khai và thay đổi cấu hình gần nhất.",
+            "en": "A deploy or a config push is the usual suspect."
+          },
+          "see": {
+            "lessonId": "observability",
+            "step": "incident"
+          }
+        },
+        {
+          "title": {
+            "vi": "Đọc chỉ số",
+            "en": "Metrics"
+          },
+          "text": {
+            "vi": "So sánh lưu lượng, tỷ lệ lỗi và thời gian xử lý để khoanh vùng sự cố.",
+            "en": "Rate, errors, duration: where does it hurt?"
+          },
+          "see": {
+            "lessonId": "observability",
+            "step": "metrics"
+          }
+        },
+        {
+          "title": {
+            "vi": "Lần theo yêu cầu",
+            "en": "A trace"
+          },
+          "text": {
+            "vi": "Theo dấu một yêu cầu chậm qua từng chặng.",
+            "en": "Follow one slow request through every hop."
+          },
+          "see": {
+            "lessonId": "observability",
+            "step": "trace"
+          }
+        },
+        {
+          "title": {
+            "vi": "Đọc nhật ký",
+            "en": "Logs"
+          },
+          "text": {
+            "vi": "Lọc theo mã yêu cầu để tìm diễn biến và nguyên nhân.",
+            "en": "Filter by its request id: what happened, and why?"
+          },
+          "see": {
+            "lessonId": "observability",
+            "step": "logs"
+          }
+        },
+        {
+          "title": {
+            "vi": "Ghi lại bài học",
+            "en": "Write it up"
+          },
+          "text": {
+            "vi": "Tổng kết không quy trách nhiệm cá nhân và xác định việc cần làm để tránh tái diễn.",
+            "en": "Blameless, with actions that stop a repeat."
+          },
+          "see": {
+            "lessonId": "observability",
+            "step": "review"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "lookup",
+      "title": {
+        "vi": "Quá tải",
+        "en": "Too much load"
+      },
+      "rows": [
+        {
+          "when": {
+            "vi": "Đường cong gậy khúc côn cầu · Lưu lượng tăng khoảng một phần ba, độ trễ p99 tăng gấp bảy",
+            "en": "The hockey stick · Traffic rises by roughly a third while p99 latency rises sevenfold"
+          },
+          "use": {
+            "vi": "Chừa công suất để lúc cao điểm máy chỉ bận 60–70%.",
+            "en": "Plan for 60–70% busy at peak"
+          },
+          "why": {
+            "vi": "Khi máy bận gần 100%, các đợt yêu cầu dồn lại trong hàng chờ.",
+            "en": "Near 100% busy there is no headroom, and every burst queues behind the last"
+          },
+          "see": {
+            "lessonId": "latency-throughput",
+            "step": "burst"
+          }
+        },
+        {
+          "when": {
+            "vi": "Dồn truy vấn khi cache hết hạn · Một mục được đọc nhiều vừa hết hạn thì cơ sở dữ liệu quá tải",
+            "en": "Cache stampede · A hot entry expires and the database is flattened"
+          },
+          "use": {
+            "vi": "Chỉ cho một yêu cầu nạp lại dữ liệu, các yêu cầu khác chờ.",
+            "en": "Let one request refill it while the others wait"
+          },
+          "why": {
+            "vi": "Mọi yêu cầu cùng trượt cache và chạy cùng một truy vấn.",
+            "en": "Every request misses at the same moment and runs the same query"
+          },
+          "see": {
+            "lessonId": "caching",
+            "step": "rush"
+          }
+        },
+        {
+          "when": {
+            "vi": "Truy vấn xuyên cache · Mọi lần tìm khóa không tồn tại đều chạm cơ sở dữ liệu",
+            "en": "Cache penetration · Requests for things that don’t exist always reach the database"
+          },
+          "use": {
+            "vi": "Lưu cả kết quả “không có” trong thời gian ngắn và dùng bộ lọc Bloom để loại khóa chắc chắn vắng mặt.",
+            "en": "Cache the “no” as well. Screen keys with a Bloom filter"
+          },
+          "why": {
+            "vi": "Cache không lưu kết quả rỗng.",
+            "en": "There is nothing to cache, so nothing is"
+          },
+          "see": {
+            "lessonId": "caching",
+            "step": "absent"
+          }
+        },
+        {
+          "when": {
+            "vi": "Bão thử lại · Dịch vụ quá tải mãi không hồi phục",
+            "en": "Retry storm · A struggling service never recovers"
+          },
+          "use": {
+            "vi": "Tăng dần thời gian chờ, thêm độ lệch ngẫu nhiên, giới hạn số lần thử và tạm ngắt mạch.",
+            "en": "Backoff with jitter, a retry budget, a circuit breaker"
+          },
+          "why": {
+            "vi": "Các bên gọi cùng thử lại khiến tải tăng gấp bốn.",
+            "en": "Every caller retries at once, multiplying its load fourfold"
+          },
+          "see": {
+            "lessonId": "timeouts-retries",
+            "step": "storm"
+          }
+        },
+        {
+          "when": {
+            "vi": "Bão kết nối lại · Một cổng kết nối ngừng hoạt động kéo theo cổng kế tiếp",
+            "en": "Reconnect storm · One gateway dies and the next one falls over"
+          },
+          "use": {
+            "vi": "Cho thiết bị chờ lâu dần với độ lệch ngẫu nhiên. Ngừng nhận kết nối mới và chuyển dần kết nối cũ trước khi triển khai.",
+            "en": "Clients back off with jitter. Drain before deploys"
+          },
+          "why": {
+            "vi": "200.000 thiết bị cùng kết nối lại trong một giây.",
+            "en": "200,000 clients reconnect in the same second"
+          },
+          "see": {
+            "lessonId": "design-chat",
+            "step": "failure"
+          }
+        },
+        {
+          "when": {
+            "vi": "Khách hàng chiếm hết tài nguyên · Một khách chạy tập lệnh làm API chậm với mọi người",
+            "en": "Noisy neighbour · One customer’s script slows the API for everyone"
+          },
+          "use": {
+            "vi": "Giới hạn tốc độ theo ứng dụng khách và theo từng tổ chức.",
+            "en": "Rate limits per client and per tenant"
+          },
+          "why": {
+            "vi": "Các bên dùng chung tài nguyên mà không có hạn mức công bằng.",
+            "en": "Shared capacity with no fairness rule"
+          },
+          "see": {
+            "lessonId": "rate-limiting",
+            "step": "loop"
+          }
+        },
+        {
+          "when": {
+            "vi": "Khóa nóng · Một phân mảnh quá tải trong khi các mảnh khác nhàn rỗi",
+            "en": "Hot key · One shard melts while the others idle"
+          },
+          "use": {
+            "vi": "Lưu đệm lượt đọc và chia tải ghi của khóa đó.",
+            "en": "Cache its reads, split its writes"
+          },
+          "why": {
+            "vi": "Một tài khoản nổi tiếng tạo nhiều yêu cầu hơn một máy có thể xử lý.",
+            "en": "One key, a celebrity, is busier than a machine can bear"
+          },
+          "see": {
+            "lessonId": "sharding",
+            "step": "celebrity"
+          }
+        },
+        {
+          "when": {
+            "vi": "Đợt mở bán chớp nhoáng · Hệ thống báo lỗi trong vài phút đầu khi tải tăng vọt",
+            "en": "The flash sale · Errors for the first minutes of a spike"
+          },
+          "use": {
+            "vi": "Tăng công suất theo lịch trước giờ mở bán và giữ phần dự phòng.",
+            "en": "Scale ahead on a schedule. Keep headroom"
+          },
+          "why": {
+            "vi": "Cơ chế tự mở rộng chỉ phản ứng sau khi tải tăng và máy mới cần vài phút để sẵn sàng.",
+            "en": "Autoscaling reacts after the fact, and new servers take minutes"
+          },
+          "see": {
+            "lessonId": "vertical-horizontal",
+            "step": "sale"
+          }
+        },
+        {
+          "when": {
+            "vi": "Hàng đợi không bao giờ vơi · Thời gian chờ của tác vụ cũ nhất cứ tăng",
+            "en": "A backlog that never drains · The oldest job in the queue keeps getting older"
+          },
+          "use": {
+            "vi": "Thêm tiến trình xử lý, giới hạn hàng đợi và báo bên gửi giảm tốc.",
+            "en": "More workers. Cap the queue and push back"
+          },
+          "why": {
+            "vi": "Tốc độ nhận việc vượt tốc độ xử lý.",
+            "en": "Jobs arrive faster than workers finish them"
+          },
+          "see": {
+            "lessonId": "queues",
+            "step": "pressure"
+          }
+        },
+        {
+          "when": {
+            "vi": "Dữ liệu phân bố lệch · Một tác vụ chạy hàng giờ trong khi 99 tác vụ khác xong sau vài phút",
+            "en": "Data skew · One task runs for hours while 99 finish in minutes"
+          },
+          "use": {
+            "vi": "Gộp kết quả cục bộ từ sớm và thêm hậu tố để chia nhỏ khóa nóng.",
+            "en": "Combine early. Salt the hot key"
+          },
+          "why": {
+            "vi": "Khóa phân chia công việc tập trung quá nhiều dữ liệu vào một nhóm.",
+            "en": "Work was split by a key that isn’t balanced"
+          },
+          "see": {
+            "lessonId": "batch-stream",
+            "step": "skew"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Xem thêm biện pháp phòng ngừa",
+        "en": "Further safeguards"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Phân bổ hạn mức theo tổ chức",
+            "en": "Tenant limits"
+          },
+          "see": {
+            "lessonId": "rate-limiting",
+            "step": "tenant"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "lookup",
+      "title": {
+        "vi": "Một lỗi kéo theo nhiều lỗi",
+        "en": "One failure becomes many"
+      },
+      "rows": [
+        {
+          "when": {
+            "vi": "Điểm lỗi duy nhất · Một máy hỏng khiến toàn hệ thống dừng",
+            "en": "Single point of failure · One box dies and everything is down"
+          },
+          "use": {
+            "vi": "Bổ sung bản dự phòng và cơ chế chuyển đổi.",
+            "en": "A second copy, and a way to switch"
+          },
+          "why": {
+            "vi": "Thành phần này chỉ có một bản.",
+            "en": "There is only one of it"
+          },
+          "see": {
+            "lessonId": "redundancy",
+            "step": "break"
+          }
+        },
+        {
+          "when": {
+            "vi": "Lỗi có chung nguyên nhân · Mọi bản dự phòng cùng ngừng hoạt động",
+            "en": "Correlated failure · Every “redundant” copy goes down together"
+          },
+          "use": {
+            "vi": "Phân bố các bản qua nhiều vùng khả dụng và kiểm soát thay đổi cấu hình.",
+            "en": "Spread copies across zones"
+          },
+          "why": {
+            "vi": "Các bản dùng chung tòa nhà, mạng hoặc cấu hình.",
+            "en": "They share a building, a network or a config"
+          },
+          "see": {
+            "lessonId": "redundancy",
+            "step": "power"
+          }
+        },
+        {
+          "when": {
+            "vi": "Bản phát hành lỗi trên diện rộng · Mọi bản chạy đều sập chỉ vài phút sau khi phát hành",
+            "en": "A bad change, everywhere · Every copy crashes minutes after a release"
+          },
+          "use": {
+            "vi": "Thử trên nhóm nhỏ, dùng cờ tính năng và chuẩn bị quay lui nhanh.",
+            "en": "Canary releases, feature flags, fast rollback"
+          },
+          "why": {
+            "vi": "Các bản giống nhau gặp cùng một lỗi.",
+            "en": "Identical copies fail identically"
+          },
+          "see": {
+            "lessonId": "redundancy",
+            "step": "release"
+          }
+        },
+        {
+          "when": {
+            "vi": "Lỗi dây chuyền · Một dịch vụ chậm kéo sập cả những trang không gọi nó",
+            "en": "Cascading failure · A slow dependency takes down pages that don’t use it"
+          },
+          "use": {
+            "vi": "Đặt hạn chờ, chuẩn bị phương án thay thế và tách nhóm tài nguyên.",
+            "en": "Timeouts, fallbacks, bulkheads"
+          },
+          "why": {
+            "vi": "Lời gọi không giới hạn thời gian chờ chiếm hết luồng xử lý.",
+            "en": "Calls with no timeout hold every thread"
+          },
+          "see": {
+            "lessonId": "timeouts-retries",
+            "step": "slow"
+          }
+        },
+        {
+          "when": {
+            "vi": "Thông điệp gây lỗi lặp · Tiến trình xử lý cứ sập vì cùng một tác vụ",
+            "en": "Poison message · Workers crash in a loop on the same job"
+          },
+          "use": {
+            "vi": "Đếm số lần thử rồi chuyển tác vụ lỗi sang hàng đợi riêng.",
+            "en": "Count attempts. A dead-letter queue"
+          },
+          "why": {
+            "vi": "Hàng đợi liên tục phát lại tác vụ luôn thất bại.",
+            "en": "A job that always fails is redelivered for ever"
+          },
+          "see": {
+            "lessonId": "queues",
+            "step": "dlq"
+          }
+        },
+        {
+          "when": {
+            "vi": "Khởi động nguội · Yêu cầu hết hạn trong 30 giây sau mỗi lần triển khai",
+            "en": "Cold start · Timeouts for 30 seconds after each deploy"
+          },
+          "use": {
+            "vi": "Kiểm tra độ sẵn sàng, tăng tải dần và để máy cũ xử lý nốt yêu cầu.",
+            "en": "Readiness checks, slow start, draining"
+          },
+          "why": {
+            "vi": "Máy mới nhận tải khi chưa sẵn sàng.",
+            "en": "Traffic arrives before the instance is ready"
+          },
+          "see": {
+            "lessonId": "service-discovery",
+            "step": "cold"
+          }
+        },
+        {
+          "when": {
+            "vi": "Địa chỉ lỗi thời · Một nửa số lời gọi không nhận được phản hồi",
+            "en": "Stale addresses · Half the calls go where nothing answers"
+          },
+          "use": {
+            "vi": "Dùng danh bạ dịch vụ có tín hiệu định kỳ và đặt thời hạn lưu DNS ngắn.",
+            "en": "A registry with heartbeats. Short TTLs"
+          },
+          "why": {
+            "vi": "Máy đã được thay nhưng cấu hình hoặc cache DNS vẫn trỏ tới địa chỉ cũ.",
+            "en": "Instances were replaced. The config or DNS cache wasn’t"
+          },
+          "see": {
+            "lessonId": "service-discovery",
+            "step": "replace"
+          }
+        },
+        {
+          "when": {
+            "vi": "Cạn kết nối dùng chung · Cả trang web đứng lại trong ngày mở bán",
+            "en": "Pool exhaustion · The whole site stalls on sale day"
+          },
+          "use": {
+            "vi": "Dùng giao dịch ngắn để giữ chỗ, thanh toán rồi xác nhận ở các bước riêng.",
+            "en": "Short transactions: reserve, pay, then confirm"
+          },
+          "why": {
+            "vi": "Giao dịch giữ khóa hoặc kết nối suốt một lời gọi chậm.",
+            "en": "A lock or connection held across a slow call"
+          },
+          "see": {
+            "lessonId": "transactions",
+            "step": "slow"
+          }
+        },
+        {
+          "when": {
+            "vi": "Chờ bộ điều phối · Ghế và phòng bị khóa hàng phút",
+            "en": "A blocked coordinator · Seats and rooms stay locked for minutes"
+          },
+          "use": {
+            "vi": "Nếu có thể bù trừ, dùng saga để tránh giữ khóa xuyên dịch vụ.",
+            "en": "Use a saga with compensations when possible to avoid holding locks across services"
+          },
+          "why": {
+            "vi": "Giao thức cam kết hai pha đang chờ bộ điều phối đã dừng.",
+            "en": "Two-phase commit waits for a coordinator that died"
+          },
+          "see": {
+            "lessonId": "sagas",
+            "step": "blocked"
+          }
+        },
+        {
+          "when": {
+            "vi": "Chứng chỉ hết hạn · Trình duyệt hiện cảnh báo toàn trang lúc 3 giờ sáng",
+            "en": "An expired certificate · A full-page browser warning at 3 a.m."
+          },
+          "use": {
+            "vi": "Tự động gia hạn và cảnh báo trước ngày hết hạn.",
+            "en": "Automatic renewal. Expiry alerts"
+          },
+          "why": {
+            "vi": "Việc gia hạn thủ công mỗi năm một lần bị bỏ sót.",
+            "en": "Renewed by hand, once a year"
+          },
+          "see": {
+            "lessonId": "encryption",
+            "step": "expiry"
+          }
+        },
+        {
+          "when": {
+            "vi": "Chưa diễn tập chuyển đổi · Máy dự phòng không tiếp quản khi cần",
+            "en": "Untested failover · The spare doesn’t take over when it matters"
+          },
+          "use": {
+            "vi": "Diễn tập sự cố có kiểm soát và kiểm tra khả năng tiếp quản.",
+            "en": "Rehearse failover with controlled failures"
+          },
+          "why": {
+            "vi": "Quy trình ít dùng đã hỏng mà không ai biết.",
+            "en": "A path that never runs quietly rots"
+          },
+          "see": {
+            "lessonId": "redundancy",
+            "step": "drill"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Xem thêm biện pháp phòng ngừa",
+        "en": "Further safeguards"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Triển khai thăm dò",
+            "en": "Canary rollout"
+          },
+          "see": {
+            "lessonId": "cicd",
+            "step": "canary"
+          }
+        },
+        {
+          "text": {
+            "vi": "Thời hạn lưu DNS",
+            "en": "DNS cache lifetime"
+          },
+          "see": {
+            "lessonId": "service-discovery",
+            "step": "dns"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "lookup",
+      "title": {
+        "vi": "Dữ liệu sai lệch",
+        "en": "The data is wrong"
+      },
+      "rows": [
+        {
+          "when": {
+            "vi": "Độ trễ sao chép · Vừa lưu xong vẫn thấy giá trị cũ",
+            "en": "Replication lag · “I saved it, and it shows the old value”"
+          },
+          "use": {
+            "vi": "Sau khi ghi, cho người vừa ghi đọc từ nút chính.",
+            "en": "Read your own writes from the leader"
+          },
+          "why": {
+            "vi": "Lượt đọc đến bản sao chưa cập nhật kịp.",
+            "en": "The read went to a follower that hasn’t caught up"
+          },
+          "see": {
+            "lessonId": "replication",
+            "step": "lag"
+          }
+        },
+        {
+          "when": {
+            "vi": "Cache lỗi thời · Giá đã đổi nhưng trang vẫn hiện giá cũ",
+            "en": "A stale cache · The price changed and the page didn’t"
+          },
+          "use": {
+            "vi": "Vô hiệu hóa cache khi ghi và đặt thời hạn lưu để dự phòng.",
+            "en": "Invalidate on write, with a TTL as a backstop"
+          },
+          "why": {
+            "vi": "Bản lưu đệm còn hiệu lực sau khi dữ liệu gốc thay đổi.",
+            "en": "The cached copy outlived the truth"
+          },
+          "see": {
+            "lessonId": "caching",
+            "step": "stale"
+          }
+        },
+        {
+          "when": {
+            "vi": "Mất cập nhật · Một ghế bán thành hai vé",
+            "en": "Lost update · One seat, two tickets"
+          },
+          "use": {
+            "vi": "Khóa hàng, cập nhật nguyên tử hoặc kiểm tra phiên bản.",
+            "en": "A row lock, an atomic update or a version check"
+          },
+          "why": {
+            "vi": "Hai yêu cầu cùng đọc, quyết định rồi ghi đè lên nhau.",
+            "en": "Two requests read, decide and write at the same instant"
+          },
+          "see": {
+            "lessonId": "transactions",
+            "step": "race"
+          }
+        },
+        {
+          "when": {
+            "vi": "Bản ghi ảo · Hai lượt đặt chỗ đều kiểm tra trước mà vẫn trùng",
+            "en": "Phantom · Two bookings, though both checked first"
+          },
+          "use": {
+            "vi": "Khóa hàng cha và đặt ràng buộc duy nhất.",
+            "en": "Lock the parent row. A unique constraint"
+          },
+          "why": {
+            "vi": "Khóa từng hàng hiện có không bảo vệ hàng chưa được tạo.",
+            "en": "Locking existing rows alone cannot protect a row that does not exist yet"
+          },
+          "see": {
+            "lessonId": "transactions",
+            "step": "phantom"
+          }
+        },
+        {
+          "when": {
+            "vi": "Bế tắc · Giao dịch bị hủy bất thường khi tải tăng",
+            "en": "Deadlock · Transactions abort at random under load"
+          },
+          "use": {
+            "vi": "Luôn lấy khóa theo cùng một thứ tự.",
+            "en": "Always take locks in the same order"
+          },
+          "why": {
+            "vi": "Mỗi giao dịch giữ khóa mà giao dịch kia cần.",
+            "en": "Each holds the lock the other wants"
+          },
+          "see": {
+            "lessonId": "transactions",
+            "step": "deadlock"
+          }
+        },
+        {
+          "when": {
+            "vi": "Hai nút cùng làm chủ · Hai nút chính tạo hai lịch sử khác nhau",
+            "en": "Split brain · Two leaders, two histories"
+          },
+          "use": {
+            "vi": "Chỉ công nhận thay đổi khi có đa số xác nhận.",
+            "en": "Nothing counts without a majority"
+          },
+          "why": {
+            "vi": "Quyết định chuyển vai chỉ dựa vào thời gian chờ.",
+            "en": "Failover decided by a timeout alone"
+          },
+          "see": {
+            "lessonId": "consensus",
+            "step": "split"
+          }
+        },
+        {
+          "when": {
+            "vi": "Nút chính cũ vẫn ghi · Nút cũ ghi đè kết quả của nút chính mới",
+            "en": "A zombie leader · An old leader overwrites the new one’s work"
+          },
+          "use": {
+            "vi": "Để tầng lưu trữ kiểm tra số hiệu nhiệm kỳ và từ chối nhiệm kỳ cũ.",
+            "en": "Fencing tokens, checked by the storage"
+          },
+          "why": {
+            "vi": "Sau khi tạm dừng, nút cũ chưa biết mình đã mất quyền.",
+            "en": "It was paused, and doesn’t know it lost the job"
+          },
+          "see": {
+            "lessonId": "consensus",
+            "step": "pause"
+          }
+        },
+        {
+          "when": {
+            "vi": "Lệch đồng hồ · Bản sửa bị loại bỏ mà không có cảnh báo",
+            "en": "Clock skew · A correction is silently thrown away"
+          },
+          "use": {
+            "vi": "Dùng số phiên bản hoặc đồng hồ logic.",
+            "en": "Version numbers or logical clocks"
+          },
+          "why": {
+            "vi": "Quy tắc lấy bản ghi mới nhất dựa trên các đồng hồ lệch nhau.",
+            "en": "Last write wins, by clocks that disagree"
+          },
+          "see": {
+            "lessonId": "cap",
+            "step": "skew"
+          }
+        },
+        {
+          "when": {
+            "vi": "Trùng mã định danh · Hai đơn hàng có cùng mã",
+            "en": "Duplicate ids · Two orders share one number"
+          },
+          "use": {
+            "vi": "Dùng UUID v7, Snowflake hoặc dịch vụ cấp mã chung.",
+            "en": "UUID v7, Snowflake ids or a ticket server"
+          },
+          "why": {
+            "vi": "Mỗi phân mảnh tự tăng bộ đếm riêng.",
+            "en": "A counter in every shard"
+          },
+          "see": {
+            "lessonId": "unique-ids",
+            "step": "collision"
+          }
+        },
+        {
+          "when": {
+            "vi": "Thu tiền hai lần · Khách bị trừ tiền hai lần",
+            "en": "A double charge · The customer pays twice"
+          },
+          "use": {
+            "vi": "Dùng cùng một khóa chống xử lý trùng cho các lần thử.",
+            "en": "Idempotency keys"
+          },
+          "why": {
+            "vi": "Phản hồi bị mất nên bên gọi gửi lại yêu cầu.",
+            "en": "A retry after the response was lost"
+          },
+          "see": {
+            "lessonId": "timeouts-retries",
+            "step": "key"
+          }
+        },
+        {
+          "when": {
+            "vi": "Trùng và sai thứ tự · Email đến hai lần hoặc sự kiện xóa đến trước sự kiện sửa",
+            "en": "Duplicates and disorder · An email sent twice. “deleted” before “changed”"
+          },
+          "use": {
+            "vi": "Xử lý lặp vẫn cho cùng kết quả và phân vùng theo khóa để giữ thứ tự.",
+            "en": "Idempotent consumers. Partition by key"
+          },
+          "why": {
+            "vi": "Thông điệp có thể được phát nhiều lần và có nhiều bên nhận song song.",
+            "en": "At-least-once delivery and parallel consumers"
+          },
+          "see": {
+            "lessonId": "queues",
+            "step": "ack"
+          }
+        },
+        {
+          "when": {
+            "vi": "Ghi kép · Đơn hàng tồn tại nhưng dịch vụ khác không hay biết",
+            "en": "The dual write · An order exists that no other service heard about"
+          },
+          "use": {
+            "vi": "Ghi sự kiện vào bảng chờ gửi trong cùng giao dịch với đơn hàng.",
+            "en": "A transactional outbox"
+          },
+          "why": {
+            "vi": "Tiến trình dừng giữa lúc lưu đơn và phát sự kiện.",
+            "en": "A crash between saving and publishing"
+          },
+          "see": {
+            "lessonId": "pubsub",
+            "step": "outbox"
+          }
+        },
+        {
+          "when": {
+            "vi": "Saga dang dở · Đã đặt vé máy bay và khách sạn nhưng thiếu xe",
+            "en": "A half-done saga · A flight and a hotel, but no car"
+          },
+          "use": {
+            "vi": "Thực hiện các bước bù trừ theo thứ tự ngược.",
+            "en": "Compensations, run in reverse"
+          },
+          "why": {
+            "vi": "Một nghiệp vụ trải qua nhiều cơ sở dữ liệu và dừng giữa chừng.",
+            "en": "One action across several databases"
+          },
+          "see": {
+            "lessonId": "sagas",
+            "step": "partial"
+          }
+        },
+        {
+          "when": {
+            "vi": "Mã cũ gặp lược đồ mới · Mỗi lần đổi bảng khi triển khai đều phát sinh lỗi",
+            "en": "Old code, new schema · Errors during every rollout that touches a table"
+          },
+          "use": {
+            "vi": "Mở rộng lược đồ trước, chỉ bỏ cấu trúc cũ khi không còn bên dùng.",
+            "en": "Expand, then contract"
+          },
+          "why": {
+            "vi": "Hai phiên bản ứng dụng chạy đồng thời.",
+            "en": "Old and new versions run side by side"
+          },
+          "see": {
+            "lessonId": "cicd",
+            "step": "schema"
+          }
+        },
+        {
+          "when": {
+            "vi": "Sai sót lan qua bản sao · Một lần chuyển đổi làm mất dữ liệu cả cột trên mọi bản sao",
+            "en": "A mistake, replicated · A bad migration empties a column on every replica"
+          },
+          "use": {
+            "vi": "Sao lưu độc lập và hỗ trợ khôi phục về thời điểm trước sự cố.",
+            "en": "Backups and point-in-time recovery"
+          },
+          "why": {
+            "vi": "Bản sao áp dụng cả thay đổi sai của nút chính.",
+            "en": "Replication copies whatever the leader does"
+          },
+          "see": {
+            "lessonId": "replication",
+            "step": "mistake"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Xem thêm biện pháp phòng ngừa",
+        "en": "Further safeguards"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Thứ tự trong từng phân vùng",
+            "en": "Partition order"
+          },
+          "see": {
+            "lessonId": "queues",
+            "step": "order"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "lookup",
+      "title": {
+        "vi": "Truy cập trái phép",
+        "en": "Someone gets in"
+      },
+      "rows": [
+        {
+          "when": {
+            "vi": "Thiếu kiểm tra quyền trên đối tượng · Dữ liệu của người khác xuất hiện khi mã trong URL thay đổi",
+            "en": "Broken object-level authorization · Changing an id in the URL shows someone else’s data"
+          },
+          "use": {
+            "vi": "Giới hạn từng truy vấn theo quyền người gọi và mặc định từ chối.",
+            "en": "Scope every query to the caller. Deny by default"
+          },
+          "why": {
+            "vi": "API xác minh danh tính nhưng bỏ qua quyền trên bản ghi.",
+            "en": "The API checked who you are, not whether it is yours"
+          },
+          "see": {
+            "lessonId": "authorization",
+            "step": "login"
+          }
+        },
+        {
+          "when": {
+            "vi": "Gán hàng loạt · Người dùng tự nâng quyền quản trị",
+            "en": "Mass assignment · A user makes themselves an admin"
+          },
+          "use": {
+            "vi": "Chỉ cho ghi các trường được phép.",
+            "en": "An allow-list of writable fields"
+          },
+          "why": {
+            "vi": "API lưu mọi trường nhận được.",
+            "en": "The API saves every field in the request"
+          },
+          "see": {
+            "lessonId": "authorization",
+            "step": "fields"
+          }
+        },
+        {
+          "when": {
+            "vi": "Dịch vụ dùng nhầm quyền · Báo cáo chứa dữ liệu của tổ chức khác",
+            "en": "Confused deputy · A report includes another tenant’s rows"
+          },
+          "use": {
+            "vi": "Thực thi theo quyền người dùng và áp dụng chính sách truy cập từng hàng.",
+            "en": "Act as the user. Row-level security"
+          },
+          "why": {
+            "vi": "Dịch vụ dùng quyền rộng của chính nó thay cho quyền người yêu cầu.",
+            "en": "A service used its own wide permissions for a user"
+          },
+          "see": {
+            "lessonId": "authorization",
+            "step": "deputy"
+          }
+        },
+        {
+          "when": {
+            "vi": "Cấp quyền quá mức · Một lỗi chèn lệnh làm lộ mọi bảng",
+            "en": "Too much privilege · One injection bug dumps every table"
+          },
+          "use": {
+            "vi": "Chỉ cấp quyền tối thiểu ở từng tầng.",
+            "en": "Least privilege, everywhere"
+          },
+          "why": {
+            "vi": "Dịch vụ kết nối bằng tài khoản quản trị.",
+            "en": "The service connected as admin"
+          },
+          "see": {
+            "lessonId": "authorization",
+            "step": "admin"
+          }
+        },
+        {
+          "when": {
+            "vi": "Tái sử dụng thông tin đăng nhập bị lộ · Hàng nghìn tài khoản bị chiếm dù mã ứng dụng không có lỗi",
+            "en": "Credential stuffing · Thousands of accounts taken over, with no flaw in your code"
+          },
+          "use": {
+            "vi": "Giới hạn tốc độ, kiểm tra mật khẩu đã lộ và yêu cầu yếu tố thứ hai.",
+            "en": "Rate limits, breach checks, a second factor"
+          },
+          "why": {
+            "vi": "Người dùng dùng lại mật khẩu đã lộ ở nơi khác.",
+            "en": "Leaked passwords from elsewhere, reused here"
+          },
+          "see": {
+            "lessonId": "authentication",
+            "step": "reuse"
+          }
+        },
+        {
+          "when": {
+            "vi": "Lừa đảo theo thời gian thực · Người dùng có mã dùng một lần vẫn mất tài khoản",
+            "en": "Real-time phishing · People with one-time codes still lose their accounts"
+          },
+          "use": {
+            "vi": "Dùng khóa truy cập (passkey) gắn với đúng tên miền.",
+            "en": "Passkeys"
+          },
+          "why": {
+            "vi": "Trang giả chuyển tiếp ngay thông tin được nhập.",
+            "en": "A fake page relays whatever is typed"
+          },
+          "see": {
+            "lessonId": "authentication",
+            "step": "phishing"
+          }
+        },
+        {
+          "when": {
+            "vi": "Lộ bí mật · Khóa API bị lạm dụng chỉ vài phút sau khi đưa mã vào kho",
+            "en": "A leaked secret · An API key is abused minutes after a commit"
+          },
+          "use": {
+            "vi": "Thu hồi khóa, dùng kho quản lý bí mật và quét trong quy trình tích hợp liên tục.",
+            "en": "Revoke the key, store secrets separately and scan for leaks in CI"
+          },
+          "why": {
+            "vi": "Khóa nằm trong mã nguồn và cả lịch sử thay đổi.",
+            "en": "It was in the code, and so in the history"
+          },
+          "see": {
+            "lessonId": "encryption",
+            "step": "source"
+          }
+        },
+        {
+          "when": {
+            "vi": "Kho tệp công khai · Ai cũng tải được tệp của người dùng hoặc cả bản sao lưu",
+            "en": "The open bucket · Every upload, or a whole backup, can be downloaded"
+          },
+          "use": {
+            "vi": "Đặt kho ở chế độ riêng tư, cấp URL có chữ ký và mã hóa dữ liệu lưu trữ.",
+            "en": "Private buckets, signed URLs, encryption at rest"
+          },
+          "why": {
+            "vi": "Kho bị mở công khai để hiển thị ảnh và dữ liệu lưu trữ chưa được mã hóa.",
+            "en": "Made public “to get images showing”, and never encrypted"
+          },
+          "see": {
+            "lessonId": "files",
+            "step": "private"
+          }
+        },
+        {
+          "when": {
+            "vi": "Lưu đệm trang riêng tư · Một người thấy giỏ hàng của người khác",
+            "en": "A private page, cached · Someone is shown another person’s cart"
+          },
+          "use": {
+            "vi": "Đặt Cache-Control: private hoặc no-store tùy yêu cầu lưu trữ.",
+            "en": "Cache-Control: private or no-store"
+          },
+          "why": {
+            "vi": "Cache dùng chung đã lưu phản hồi cá nhân.",
+            "en": "A shared cache stored a personal response"
+          },
+          "see": {
+            "lessonId": "cdn",
+            "step": "private"
+          }
+        },
+        {
+          "when": {
+            "vi": "Mã định danh dễ suy đoán · Bên ngoài có thể ước tính số đơn hoặc liệt kê liên kết",
+            "en": "Ids you can walk · A competitor counts your orders. A scraper reads every link"
+          },
+          "use": {
+            "vi": "Dùng mã công khai ngẫu nhiên và luôn kiểm tra quyền truy cập.",
+            "en": "Random public ids, and real access control"
+          },
+          "why": {
+            "vi": "Mã được cấp tuần tự.",
+            "en": "Ids come out in order"
+          },
+          "see": {
+            "lessonId": "unique-ids",
+            "step": "privacy"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Xem thêm biện pháp phòng ngừa",
+        "en": "Further safeguards"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Bảo vệ bản sao lưu",
+            "en": "Backup protection"
+          },
+          "see": {
+            "lessonId": "encryption",
+            "step": "backup"
+          }
+        },
+        {
+          "text": {
+            "vi": "Mã liên kết công khai",
+            "en": "Public link codes"
+          },
+          "see": {
+            "lessonId": "design-url-shortener",
+            "step": "permute"
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — Failure modes",
+      "url": "https://designed-to-scale.vercel.app/",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "OpenTelemetry — Signals",
+      "url": "https://opentelemetry.io/docs/concepts/signals/",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "AWS — Timeouts, retries, and backoff with jitter",
+      "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "OWASP — Authorization Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

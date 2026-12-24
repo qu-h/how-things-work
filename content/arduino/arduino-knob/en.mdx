@@ -1,0 +1,34 @@
+## Learning objectives
+
+- Relate A0 voltage to the measured code.
+- Calculate pulse-width modulation (PWM) from the input code.
+
+## Prerequisites
+
+Identify inputs, outputs and an LED with a series resistor.
+
+## Theory
+
+The potentiometer divides the voltage between 5 V and GND. Its wiper feeds a fraction to A0. The Uno analog-to-digital converter (ADC) returns codes from 0 to 1023. Integer division by four groups four codes into each PWM setting from 0 to 255. More time on per cycle makes the LED brighter.
+
+## Step by step
+
+1. Disconnect the 5 V USB supply before rewiring. Locate the A0 wiper and trace D9 through 220 Ω and the LED to GND.
+2. Turn the knob from 0 to 1023. Compare voltage with the ADC code in the serial monitor.
+3. Set the knob to 620. Predict and check the D9 setting of 155. Advance once to see another sample.
+
+## Experiment
+
+Try 508, 511 and 512. The first two produce 127. The third produces 128. Find the smallest code that lights the simulated LED.
+
+## Common misconceptions
+
+A setting of 128 does not hold D9 at 2.5 V. D9 switches rapidly and stays high for about half of each cycle.
+
+## Glossary
+
+The wiper is a moving contact. Duty cycle is the fraction of a period spent high.
+
+## Model limitations
+
+The model assumes a linear potentiometer and displays average PWM. Sampling starts at 0 ms and repeats every 50 ms. Parameter edits recompute history at the new position.

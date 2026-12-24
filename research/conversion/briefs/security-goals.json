@@ -1,0 +1,453 @@
+{
+  "lessonId": "security-goals",
+  "courseId": "security",
+  "moduleId": "stakes",
+  "order": 3,
+  "kind": "lesson",
+  "action": "new",
+  "family": "scene",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "well-kept-secrets.vercel.app",
+      "sourceId": "security-goals",
+      "url": "https://well-kept-secrets.vercel.app/#/security-goals/1"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "security-goals",
+        "title": "What “Secure” Means",
+        "summary": "Secrecy, tamper-proofing, proof of sender, freshness and staying up: each one shown as an attack, then its fix.",
+        "minutes": 12,
+        "level": "beginner",
+        "metrics": [
+          "goalsMet",
+          "eveReads",
+          "malloryChanges"
+        ],
+        "legend": [
+          "letter",
+          "sealed",
+          "tampered",
+          [
+            "kill",
+            "flood"
+          ]
+        ],
+        "goals": [
+          {
+            "text": "Secrecy: nobody else can read it",
+            "step": 1
+          },
+          {
+            "text": "Integrity: nobody can change it unseen",
+            "step": 3
+          },
+          {
+            "text": "Authenticity: you know who is on the other end",
+            "step": 5
+          },
+          {
+            "text": "Freshness: an old message can’t be replayed",
+            "step": 7
+          },
+          {
+            "text": "Availability: it gets through at all",
+            "step": 9
+          }
+        ],
+        "steps": [
+          {
+            "short": "One payment",
+            "chapter": "setup",
+            "title": "One payment",
+            "body": [
+              "Alice tells her bank: “Pay Bob $10.” The message crosses a network that she doesn’t control.",
+              "“Secure” sounds like one thing, but it is five. Each one is a different way this payment can go wrong, with a different fix. We’ll take them one at a time."
+            ],
+            "metrics": {
+              "goalsMet": "0 of 5",
+              "eveReads": "—",
+              "malloryChanges": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "kind": "letter",
+                  "caption": "Pay Bob $10"
+                }
+              ]
+            }
+          },
+          {
+            "short": "Secrecy",
+            "chapter": "problem",
+            "title": "1. Secrecy: Eve reads it",
+            "body": [
+              "Eve copies the message as it passes. She learns who Alice pays, how much, and when. Over months that adds up to her salary, her doctor and her habits.",
+              "The first goal is <b>confidentiality</b>: only Alice and her bank can read the message."
+            ],
+            "metrics": {
+              "eveReads": "yes"
+            },
+            "scene": {
+              "entities": {},
+              "flows": [
+                {
+                  "kind": "letter"
+                },
+                null
+              ]
+            }
+          },
+          {
+            "short": "Encrypt",
+            "chapter": "solution",
+            "title": "Fix: encrypt it",
+            "body": [
+              "<b>Encryption</b> scrambles the message with a key that only Alice and the bank have. Eve still gets her copy, but it is noise.",
+              "One goal met. It is tempting to stop here, and many systems used to."
+            ],
+            "changes": [
+              "~ the payment is sealed"
+            ],
+            "metrics": {
+              "goalsMet": "1 of 5",
+              "eveReads": "no"
+            },
+            "scene": {
+              "entities": {},
+              "flows": [
+                {
+                  "kind": "sealed"
+                },
+                null
+              ]
+            }
+          },
+          {
+            "short": "Integrity",
+            "chapter": "problem",
+            "title": "2. Integrity: Mallory changes it",
+            "body": [
+              "Mallory can’t read the sealed message, but she can still change it. With many ciphers, flipping a bit of the scrambled message flips the same bit of the message inside. If she knows where the amount sits, one flipped bit turns the “1” of $10 into a “9”.",
+              "The bank unscrambles “Pay Bob $90” and has no way to tell. The second goal is <b>integrity</b>: any change is noticed."
+            ],
+            "callout": {
+              "kind": "warn",
+              "text": "Encryption hides a message. On its own, it does not stop anyone changing it."
+            },
+            "changes": [
+              "+ Mallory on the line"
+            ],
+            "metrics": {
+              "malloryChanges": "yes"
+            },
+            "scene": {
+              "entities": {},
+              "flows": [
+                {
+                  "route": [
+                    "an",
+                    "nm"
+                  ],
+                  "kind": "sealed",
+                  "caption": "$10",
+                  "rate": 0.6
+                },
+                {
+                  "route": [
+                    "mb"
+                  ],
+                  "kind": "tampered",
+                  "caption": "$90",
+                  "rate": 0.6
+                }
+              ]
+            }
+          },
+          {
+            "short": "Seal",
+            "chapter": "solution",
+            "title": "Fix: a tamper seal",
+            "body": [
+              "Alice adds a <b>seal</b>: a short code computed from the whole message and the secret key. Change one bit and the code no longer matches, and without the key Mallory can’t make a new one.",
+              "The bank checks the seal first and throws away anything that fails. Modern encryption does both jobs at once."
+            ],
+            "changes": [
+              "+ a seal on every message",
+              "~ changed messages are thrown away"
+            ],
+            "metrics": {
+              "goalsMet": "2 of 5",
+              "malloryChanges": "detected"
+            },
+            "scene": {
+              "entities": {},
+              "flows": [
+                {
+                  "route": [
+                    "an",
+                    "nm",
+                    "mb"
+                  ],
+                  "kind": "sealed",
+                  "rate": 0.8
+                }
+              ]
+            }
+          },
+          {
+            "short": "Who?",
+            "chapter": "problem",
+            "title": "3. Authenticity: who is on the other end?",
+            "body": [
+              "A seal works if Alice and the bank share a key. But Alice’s phone has never met this bank server. When it asks for a key, Mallory answers first: “I’m the bank, use this one.”",
+              "Now Alice encrypts and seals everything perfectly, to Mallory. The third goal is <b>authenticity</b>: proof of who sent a message, or who you are talking to."
+            ],
+            "changes": [
+              "+ Mallory poses as the bank"
+            ],
+            "metrics": {
+              "malloryChanges": "yes"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "an",
+                    "nm"
+                  ],
+                  "pattern": [
+                    "key",
+                    "sealed",
+                    "sealed"
+                  ],
+                  "rate": 0.8,
+                  "bounce": true
+                }
+              ]
+            }
+          },
+          {
+            "short": "Prove it",
+            "chapter": "solution",
+            "title": "Fix: proof, signed by someone trusted",
+            "body": [
+              "The real bank shows a <b>certificate</b>: its key, with a signature from an authority that Alice’s phone already trusts. Mallory can’t forge that signature, so her key is rejected before anything is sent.",
+              "Signatures prove who wrote something, to anyone, without sharing a secret. They rest on the public-key stones from the first lesson."
+            ],
+            "changes": [
+              "+ the bank’s certificate",
+              "~ Mallory’s key rejected"
+            ],
+            "metrics": {
+              "goalsMet": "3 of 5",
+              "malloryChanges": "detected"
+            },
+            "scene": {
+              "entities": {},
+              "flows": [
+                {
+                  "route": [
+                    "an",
+                    "nm",
+                    "mb"
+                  ],
+                  "kind": "sealed",
+                  "rate": 0.8,
+                  "bounce": true
+                }
+              ]
+            }
+          },
+          {
+            "short": "Replay",
+            "chapter": "problem",
+            "title": "4. Freshness: the same message, again",
+            "body": [
+              "Mallory can’t read, change or fake the payment. So she records it, and sends the bank exact copies. Each one is genuine: Alice’s words, Alice’s seal. “Pay Bob $10”, fifty times.",
+              "The fourth goal is <b>freshness</b>: an old message can’t be played again."
+            ],
+            "callout": {
+              "kind": "tip",
+              "text": "Car remotes learned this early. A remote that sends the same code every time can be recorded once and replayed forever, so remotes moved to codes that change on every press. In 2015 Samy Kamkar showed RollJam, a device that jams one press, keeps its unused code, and replays it later."
+            },
+            "changes": [
+              "~ Mallory replays a recorded payment"
+            ],
+            "metrics": {
+              "malloryChanges": "yes"
+            },
+            "scene": {
+              "entities": {},
+              "flows": [
+                {
+                  "route": [
+                    "an",
+                    "nm"
+                  ],
+                  "kind": "sealed",
+                  "rate": 0.3
+                },
+                {
+                  "route": [
+                    "mb"
+                  ],
+                  "kind": "sealed",
+                  "caption": "copy",
+                  "rate": 2.2
+                }
+              ]
+            }
+          },
+          {
+            "short": "Number it",
+            "chapter": "solution",
+            "title": "Fix: number every message",
+            "body": [
+              "Alice numbers each message, or includes a value used only once, and it sits under the seal so Mallory can’t edit it. The bank remembers the last number it saw.",
+              "Payment #41 arrives: accepted. Payment #41 again: thrown away."
+            ],
+            "changes": [
+              "+ a number under the seal",
+              "~ copies thrown away"
+            ],
+            "metrics": {
+              "goalsMet": "4 of 5",
+              "malloryChanges": "detected"
+            },
+            "scene": {
+              "entities": {},
+              "flows": [
+                {
+                  "route": [
+                    "an",
+                    "nm"
+                  ],
+                  "kind": "sealed",
+                  "caption": "#41",
+                  "rate": 0.3
+                },
+                {
+                  "route": [
+                    "mb"
+                  ],
+                  "kind": "sealed",
+                  "caption": "#41",
+                  "rate": 1.6
+                }
+              ]
+            }
+          },
+          {
+            "short": "Flood",
+            "chapter": "problem",
+            "title": "5. Availability: nothing gets through",
+            "body": [
+              "Every message is now secret, sealed, signed and numbered, and it still can’t reach the bank. Thousands of hacked devices are flooding it with junk, and the real payment waits in the crowd.",
+              "The fifth goal is <b>availability</b>: the service works when it’s needed."
+            ],
+            "callout": {
+              "kind": "warn",
+              "text": "On 21 October 2016, a flood from the Mirai botnet, made of hacked cameras and home routers, knocked out Dyn, a company that tells browsers where websites are. Twitter, Reddit and Spotify were hard to reach for hours across the US."
+            },
+            "changes": [
+              "− Mallory",
+              "+ hacked cameras flooding the bank"
+            ],
+            "metrics": {
+              "malloryChanges": "no"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "kind": "sealed",
+                  "rate": 0.5
+                },
+                {
+                  "route": [
+                    [
+                      "f1",
+                      "f2",
+                      "f3"
+                    ]
+                  ],
+                  "kind": "kill",
+                  "rate": 6
+                }
+              ]
+            }
+          },
+          {
+            "short": "Stay up",
+            "chapter": "solution",
+            "title": "Fix: spare capacity and filters",
+            "body": [
+              "There is no clever maths for this one. The bank sits behind networks built to absorb floods: lots of spare capacity spread around the world, and filters that drop junk before it arrives.",
+              "Alice’s payment gets through. All five goals are met."
+            ],
+            "callout": {
+              "kind": "insight",
+              "text": "Cryptography covers the first four goals. Availability is mostly engineering: spare capacity, filtering and more than one route."
+            },
+            "changes": [
+              "+ a flood shield in front of the bank"
+            ],
+            "metrics": {
+              "goalsMet": "5 of 5"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "kind": "sealed"
+                },
+                {
+                  "route": [
+                    [
+                      "f1",
+                      "f2",
+                      "f3"
+                    ]
+                  ],
+                  "kind": "kill",
+                  "rate": 4
+                }
+              ]
+            }
+          },
+          {
+            "short": "Recap",
+            "chapter": "recap",
+            "title": "Recap: five goals",
+            "body": [
+              "<ul><li><b>Secrecy</b>: encrypt it.</li><li><b>Integrity</b>: seal it with the key.</li><li><b>Authenticity</b>: a signature from someone trusted.</li><li><b>Freshness</b>: a number used once.</li><li><b>Availability</b>: capacity and filters.</li></ul>",
+              "When a lesson says something “breaks”, ask which of these five it breaks. A quantum computer would break proof of sender first. A flood breaks only availability."
+            ],
+            "scene": {
+              "entities": {},
+              "flows": [
+                {
+                  "kind": "sealed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "omittedExpressions": 89
+    }
+  ]
+}

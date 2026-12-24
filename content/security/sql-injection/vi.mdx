@@ -1,0 +1,42 @@
+## Mục tiêu học tập
+
+- Giải thích vì sao nối chuỗi có thể đổi nghĩa câu SQL.
+- Phân biệt vai trò của tham số và quyền truy cập tối thiểu.
+
+## Kiến thức cần có
+
+Biết rằng máy chủ có thể tìm một dòng trong bảng theo tên.
+
+## Lý thuyết
+
+Một người có tên chứa dấu nháy đơn vẫn phải tìm được hồ sơ của mình. Nếu ứng dụng ghép tên vào câu SQL rồi mới gửi đi, bộ phân tích phải đọc cả tên lẫn lệnh trong cùng một chuỗi. Khi dùng tham số, ứng dụng định trước phép so sánh và chỉ truyền tên vào vị trí giá trị.
+
+## Từng bước thực hành
+
+1. **Tìm hồ sơ** — Biểu mẫu gửi tên. Ứng dụng nối tên vào câu hỏi gửi đến cơ sở dữ liệu. Lần này kết quả đúng.
+2. **Ranh giới của tên** — Dấu nháy có thể kết thúc phần văn bản sớm. Trong cảnh này điều kiện bị đổi và ứng dụng trả nhầm hồ sơ đầu tiên.
+3. **Quyền quá rộng** — Cơ sở dữ liệu kiểm tra quyền của ứng dụng. Tài khoản này đọc được mọi bảng dù biểu mẫu chỉ cần một hồ sơ.
+4. **Heartland năm 2008** — Tại Heartland, chèn lệnh SQL là điểm xâm nhập ban đầu. Tách hệ thống thanh toán giúp hạn chế hậu quả khi ứng dụng web gặp lỗi.
+5. **TalkTalk năm 2015** — Sự cố TalkTalk cho thấy trang cũ vẫn có thể dẫn tới dữ liệu khách hàng. Hãy tính cả các trang kế thừa khi rà soát quyền.
+6. **Lọc từng trường** — Xử lý ký tự đặc biệt bằng tay phụ thuộc vào ngữ cảnh. Chỉ một trường bị quên cũng để lại đường ghép chuỗi.
+7. **Truyền riêng giá trị** — Ứng dụng gửi mẫu truy vấn và gắn tên vào tham số. Dấu nháy thuộc về tên nên không thay đổi phép so sánh.
+8. **Thu hẹp quyền** — Một dịch vụ tra hàng chỉ được đọc danh mục. Nếu một đường khác còn lỗi, tài khoản đó vẫn không đọc được bảng khách hàng.
+9. **MOVEit năm 2023** — Sự cố MOVEit cho thấy phần mềm chuyển tệp cũng có thể mắc lỗi SQL. Hãy theo dõi bản vá của nhà cung cấp và rà soát truy cập tệp.
+10. **Mặc định an toàn** — Thư viện gắn tham số mặc định giúp các biểu mẫu mới tránh nối chuỗi. Vẫn cần rà soát nơi dùng SQL thô.
+11. **Hai câu hỏi khi duyệt mã** — Tên có thể đổi cấu trúc lệnh không? Nếu một truy vấn khác sai, tài khoản đó đọc được những bảng nào?
+
+## Thí nghiệm
+
+Dừng ở bước 6. Dự đoán điều gì xảy ra nếu một trường bị bỏ sót. Sang bước 7, kiểm tra cách xử lý đầu vào. Ở bước 8, giả sử một truy vấn khác vẫn lỗi và tìm phần dữ liệu còn trong tầm đọc.
+
+## Ngộ nhận thường gặp
+
+Chặn dấu nháy sẽ loại cả tên hợp lệ. Quyền chỉ đọc vẫn có thể làm lộ hồ sơ.
+
+## Thuật ngữ
+
+SQL là ngôn ngữ truy vấn dữ liệu. Tham số là chỗ nhận giá trị. Quyền tối thiểu giới hạn những thao tác mà một tài khoản được phép làm.
+
+## Giới hạn mô hình
+
+Sơ đồ không chạy SQL. Phạm vi đọc là giả định của từng cảnh, không phải thống kê thiệt hại. Tên bảng động cần được chọn từ danh sách cho phép.

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "closed-loop",
+  "questions": [
+    {
+      "id": "return-wire",
+      "type": "single-choice",
+      "objectiveIds": ["loop"],
+      "prompt": {
+        "vi": "Công tắc đang đóng. Bạn ngắt dây về, nằm sau bóng đèn. Đèn sẽ thế nào?",
+        "en": "The switch is closed. You cut the return wire, after the lamp. What does the lamp do?"
+      },
+      "options": [
+        { "id": "stays-on", "label": { "vi": "Vẫn sáng vì dòng điện đến đèn trước", "en": "Stays on because current reaches it first" } },
+        { "id": "dims", "label": { "vi": "Sáng yếu hơn", "en": "Gets dimmer" } },
+        { "id": "goes-off", "label": { "vi": "Tắt", "en": "Goes off" } }
+      ],
+      "correctAnswers": ["goes-off"],
+      "explanation": {
+        "vi": "Dòng điện có cùng cường độ ở mọi điểm trên vòng. Hở ở bất kỳ đâu thì dòng điện cả vòng bằng 0.",
+        "en": "The current is the same at every point of the loop. A break anywhere makes it zero everywhere."
+      }
+    },
+    {
+      "id": "gap-voltage",
+      "type": "single-choice",
+      "objectiveIds": ["gap"],
+      "prompt": {
+        "vi": "Pin 9 V, dây còn nguyên, chỉ có công tắc mở. Số đo hai đầu công tắc là bao nhiêu?",
+        "en": "A 9 V battery feeds the loop and only the switch is open. What are the readings at the switch?"
+      },
+      "options": [
+        { "id": "nothing", "label": { "vi": "0 V và 0 mA", "en": "0 V and 0 mA" } },
+        { "id": "voltage-only", "label": { "vi": "9 V và 0 mA", "en": "9 V and 0 mA" } },
+        { "id": "both", "label": { "vi": "9 V và 300 mA", "en": "9 V and 300 mA" } }
+      ],
+      "correctAnswers": ["voltage-only"],
+      "explanation": {
+        "vi": "Không có dòng điện nên đèn không sụt áp. Toàn bộ 9 V của pin nằm ở hai đầu khe hở.",
+        "en": "With no current the lamp drops no voltage. The battery’s full 9 V appears across the gap."
+      }
+    },
+    {
+      "id": "two-breaks",
+      "type": "single-choice",
+      "objectiveIds": ["loop"],
+      "prompt": {
+        "vi": "Công tắc mở và dây đi bị ngắt. Bạn chỉ đóng công tắc. Đèn có sáng không?",
+        "en": "The switch is open and the supply wire is cut. You only close the switch. Does the lamp light?"
+      },
+      "options": [
+        { "id": "no", "label": { "vi": "Không, vòng vẫn còn một chỗ hở", "en": "No, the loop still has one break" } },
+        { "id": "yes", "label": { "vi": "Có, công tắc quyết định tất cả", "en": "Yes, the switch decides everything" } },
+        { "id": "half", "label": { "vi": "Có, nhưng sáng một nửa", "en": "Yes, at half brightness" } }
+      ],
+      "correctAnswers": ["no"],
+      "explanation": {
+        "vi": "Mọi chỗ hở phải được nối lại thì vòng mới kín. Sửa một trong hai chỗ là chưa đủ.",
+        "en": "Every break must be repaired before the loop is complete. Fixing one of two is not enough."
+      }
+    }
+  ]
+}

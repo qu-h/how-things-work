@@ -1,0 +1,15 @@
+## Scenario
+
+After a news site features your store, 95% of product page loads finish in 450 ms or less (p95). Database CPU is at 92% while the app server uses 30%. Nine in ten queries read the same small set of products.
+
+## Your task
+
+Predict which intervention will cut query volume. Pick one, trace a request and compare p95, CPU and extra monthly cost. Select **Try again** to compare a larger database machine with an in-memory cache.
+
+## Takeaway
+
+When the cache handles 80% of reads, only 20% reach the database. Invalidate entries after price changes and set a time to live (TTL). CPU, latency and costs illustrate this incident. Animated dots show routes and their speed is illustrative.
+
+## Review
+
+[Caching · step 3](/en/lessons/caching/?step=aside)

@@ -1,0 +1,21 @@
+## Tình huống
+
+Trang tìm kiếm phải chờ nhiều dịch vụ. Để tìm nguyên nhân khiến người dùng chờ lâu, bạn cần tách thời gian truyền tín hiệu, thời gian đọc dữ liệu và ảnh hưởng của tải.
+
+## Nhiệm vụ
+
+Nhập từng kết quả theo đơn vị cạnh ô và chọn **Kiểm tra**. Khoảng chấp nhận là 80–125% đáp án. Thử lại để giữ nguyên đề hoặc chọn **Tạo lượt mới** để đổi số.
+
+- Đổi mili giây sang giây trước khi nhân với số yêu cầu mỗi giây.
+- Chia tải đỉnh cho 65% công suất một máy rồi làm tròn lên.
+- Với n yêu cầu độc lập, xác suất cả nhóm đều nhanh là 0,99^n. Lấy phần bù để tìm xác suất có yêu cầu chậm.
+- Tính tổng thời gian của 100 lượt đọc theo tỷ lệ trúng và trượt bộ nhớ đệm rồi chia cho 100.
+- Tính cả hai chiều đường truyền trước khi chia cho 200 km/ms.
+
+## Bài học rút ra
+
+Ở cùng thông lượng, độ trễ tăng gấp đôi thì số yêu cầu trung bình trong hệ thống cũng tăng gấp đôi. Mức sử dụng 65% là giả định để chừa chỗ cho tải tăng đột ngột. Khi triển khai, hãy đo tải thực tế và kiểm tra lại số máy tối thiểu.
+
+## Xem lại
+
+[Độ trễ và thông lượng · bước 7](/vi/lessons/latency-throughput/?step=flight)

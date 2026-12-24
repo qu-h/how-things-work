@@ -1,0 +1,38 @@
+## Mục tiêu học tập
+
+Đọc số nhị phân từ bốn đèn và dự đoán đèn nào đổi trạng thái khi đếm thêm một xung.
+
+## Kiến thức cần có
+
+Một bit nhận giá trị 0 hoặc 1. Trong bài này, đèn LED (điốt phát sáng) tắt ứng với 0 và sáng ứng với 1.
+
+## Lý thuyết
+
+Mỗi lần nhấn tạo một cạnh xuống, tức tín hiệu chuyển từ mức cao xuống mức thấp. Một nửa của vi mạch 74HC393 đếm các cạnh này. Bốn đầu ra Q3 đến Q0 có trọng số lần lượt là 8, 4, 2 và 1. Đọc từ phải sang trái, mỗi vị trí có giá trị gấp đôi vị trí trước.
+
+Khi cộng 1, các bit 1 liên tiếp ở tận cùng bên phải chuyển thành 0. Bit 0 đầu tiên gặp khi đi sang trái chuyển thành 1. Đó là phép nhớ trong hệ nhị phân. Nếu cả bốn bit đều là 1, không còn chỗ để ghi bit nhớ.
+
+## Từng bước thực hành
+
+1. **Tạo xung.** Chọn Đặt lại rồi nhấn Đếm +1. Chỉ Q0 sáng. Nhấn nữa để thấy 0001 chuyển thành 0010.
+2. **Cộng trọng số.** Dừng khi đủ năm xung. Hai đèn 4 và 1 sáng, nên 0101 biểu diễn 5.
+3. **Theo dõi phép nhớ.** Đếm đến 7. Nhấn thêm một lần và quan sát cả bốn đèn đổi trạng thái từ 0111 sang 1000.
+4. **Tìm điểm quay vòng.** Khi cả bốn đèn sáng, tổng là 15. Xung thứ 16 làm cả bốn đèn tắt.
+
+## Thí nghiệm
+
+Đặt lại rồi ghi riêng Q0 và Q1 sau mỗi lần nhấn trong tám lần. Q0 sáng ở các lần lẻ. Q1 sáng ở lần 2, 3, 6 và 7. Vì sao Q1 đổi trạng thái chậm bằng một nửa Q0? Mỗi hai xung mới có một lần nhớ từ Q0 sang Q1.
+
+## Ngộ nhận thường gặp
+
+- Hai đèn sáng có thể biểu diễn 3 hoặc 12. Vị trí của đèn quyết định giá trị.
+- Mẫu 0000 có thể xuất hiện sau 16 xung. Muốn biết đã nhấn bao nhiêu lần, hãy xem số xung riêng.
+
+## Thuật ngữ
+
+- **Trọng số** là giá trị một bit đóng góp khi bằng 1.
+- **Chu kỳ đếm** là số xung để mẫu ban đầu lặp lại, ở đây là 16.
+
+## Giới hạn mô hình
+
+Mỗi lần nhấn tạo đúng một xung sạch. Mạch thật có thể bị dội tiếp điểm và các đầu ra đổi trạng thái lệch nhau đôi chút. Mô hình chỉ hiện kết quả ổn định, dùng đầu ra lý tưởng 0 V hoặc 5 V và điện trở 1 kΩ riêng cho từng đèn.

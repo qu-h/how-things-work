@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "colour-code",
+  "questions": [
+    {
+      "id": "digits",
+      "type": "single-choice",
+      "objectiveIds": [
+        "digits"
+      ],
+      "prompt": {
+        "vi": "Điện trở năm vạch bắt đầu bằng nâu, đen, đỏ. Ba chữ số là gì?",
+        "en": "A five-band resistor starts brown, black, red. What are the digits?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "120",
+            "en": "120"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "102",
+            "en": "102"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "100",
+            "en": "100"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "second"
+      ],
+      "explanation": {
+        "vi": "Ba vạch đầu lần lượt cho 1, 0 và 2.",
+        "en": "The first three bands encode 1, 0 and 2 in order."
+      }
+    },
+    {
+      "id": "scale",
+      "type": "single-choice",
+      "objectiveIds": [
+        "scale"
+      ],
+      "prompt": {
+        "vi": "Hai chữ số là 47. Chọn hệ số nào để được 4,7 kΩ?",
+        "en": "Which multiplier turns 47 into 4.7 kΩ?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "×10",
+            "en": "×10"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "×1000",
+            "en": "×1000"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "×100",
+            "en": "×100"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "third"
+      ],
+      "explanation": {
+        "vi": "Vạch đỏ nhân 47 với 100 để được 4700 Ω.",
+        "en": "A red multiplier gives 47 times 100, or 4700 Ω."
+      }
+    },
+    {
+      "id": "range",
+      "type": "single-choice",
+      "objectiveIds": [
+        "range"
+      ],
+      "prompt": {
+        "vi": "Giới hạn trên của 220 Ω ±5% là bao nhiêu?",
+        "en": "What is the upper limit for 220 Ω ±5%?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "231 Ω",
+            "en": "231 Ω"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "225 Ω",
+            "en": "225 Ω"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "209 Ω",
+            "en": "209 Ω"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "first"
+      ],
+      "explanation": {
+        "vi": "Năm phần trăm của 220 Ω là 11 Ω. Cộng vào giá trị danh định được 231 Ω.",
+        "en": "Five percent of 220 Ω is 11 Ω. Add it to the nominal value to get 231 Ω."
+      }
+    }
+  ]
+}

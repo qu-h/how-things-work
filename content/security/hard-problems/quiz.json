@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "hard-problems",
+  "questions": [
+    {
+      "id": "first",
+      "type": "single-choice",
+      "objectiveIds": [
+        "concept"
+      ],
+      "prompt": {
+        "vi": "Kho có thể công khai gì?",
+        "en": "What can the archive publish?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Khóa công khai",
+            "en": "Public key"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Khóa ký riêng",
+            "en": "Private signing key"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Khóa mã hóa hồ sơ",
+            "en": "Record encryption key"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Người kiểm tra chỉ cần bản sao đáng tin của khóa công khai.",
+        "en": "A verifier needs a trusted copy of the public key."
+      }
+    },
+    {
+      "id": "second",
+      "type": "single-choice",
+      "objectiveIds": [
+        "concept"
+      ],
+      "prompt": {
+        "vi": "Điều gì giúp so sánh bản tóm lược đáng tin?",
+        "en": "What makes digest comparison trustworthy?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Tệp lớn",
+            "en": "Large file"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Giá trị tham chiếu đã xác thực",
+            "en": "Authenticated reference"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Tên tệp ngắn",
+            "en": "Short filename"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Nguồn tham chiếu phải đáng tin để phép so sánh có ý nghĩa.",
+        "en": "A meaningful comparison requires a trusted reference."
+      }
+    },
+    {
+      "id": "third",
+      "type": "single-choice",
+      "objectiveIds": [
+        "practice"
+      ],
+      "prompt": {
+        "vi": "Dữ liệu nào giúp lập kế hoạch chuyển đổi?",
+        "en": "What aids migration planning?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Màu biểu tượng",
+            "en": "Icon color"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Thứ tự hiển thị",
+            "en": "Display order"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Phiên bản thuật toán từng hồ sơ",
+            "en": "Algorithm version per record"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Phiên bản cho biết hồ sơ nào phụ thuộc vào cấu hình cũ.",
+        "en": "Versions identify records that depend on a legacy profile."
+      }
+    }
+  ]
+}

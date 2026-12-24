@@ -1,0 +1,313 @@
+{
+  "lessonId": "error-correction",
+  "courseId": "security",
+  "moduleId": "quantum",
+  "order": 5,
+  "kind": "lesson",
+  "action": "new",
+  "family": "scene",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "well-kept-secrets.vercel.app",
+      "sourceId": "error-correction",
+      "url": "https://well-kept-secrets.vercel.app/#/error-correction/1"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "error-correction",
+        "title": "Noise & Error Correction",
+        "summary": "Why qubits fail, how a grid of them can act as one reliable qubit, and the threshold every machine must cross.",
+        "minutes": 13,
+        "level": "intermediate",
+        "metrics": [
+          "errorRate",
+          "logical",
+          "qubits"
+        ],
+        "legend": [
+          "qubit",
+          "bit",
+          "req"
+        ],
+        "goals": [
+          {
+            "text": "Why noise is the real obstacle",
+            "step": 0
+          },
+          {
+            "text": "How checks find errors without looking",
+            "step": 3
+          },
+          {
+            "text": "What the threshold is, and who has crossed it",
+            "step": 7
+          },
+          {
+            "text": "What a logical qubit costs",
+            "step": 9
+          }
+        ],
+        "steps": [
+          {
+            "short": "Noise",
+            "chapter": "setup",
+            "title": "Every operation can go wrong",
+            "body": [
+              "Physical qubits are disturbed by stray heat, radiation and imperfect control pulses. The best machines today get roughly 1 operation in 1,000 wrong.",
+              "That sounds good until you multiply. A run of 1,000 operations finishes with no error only about 37% of the time (0.999¹⁰⁰⁰). Shor’s algorithm on a real key needs billions of operations."
+            ],
+            "metrics": {
+              "errorRate": "1 in 1,000",
+              "logical": "—",
+              "qubits": 49
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": []
+            }
+          },
+          {
+            "short": "No copies",
+            "chapter": "problem",
+            "title": "The usual fix doesn’t work",
+            "body": [
+              "Ordinary computers guard against errors with copies: store each bit three times and take a majority vote. If one copy flips, the other two outvote it.",
+              "Qubits resist both halves of that. An unknown qubit cannot be copied, a rule of physics called no-cloning, and reading a qubit to compare copies destroys its amplitudes (lesson 1)."
+            ],
+            "metrics": {
+              "errorRate": "1 in 1,000",
+              "logical": "—",
+              "qubits": 49
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": []
+            }
+          },
+          {
+            "short": "Majority vote",
+            "chapter": "technique",
+            "title": "Why redundancy helps at all",
+            "body": [
+              "First see why redundancy is worth chasing. With three copies and an error chance of 1 in 1,000 each, the vote only fails if two copies flip together.",
+              "That happens about 3 times in a million (3 × 0.001²). Three times the hardware, three hundred times fewer errors. Quantum error correction aims for the same bargain without copying or peeking."
+            ],
+            "metrics": {
+              "errorRate": "3 in a million",
+              "logical": "—",
+              "qubits": 49
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": []
+            }
+          },
+          {
+            "short": "Checks",
+            "chapter": "insight",
+            "title": "Ask “same or different?”, never “what value?”",
+            "body": [
+              "The quantum trick is to measure relationships instead of values. A helper qubit asks two data qubits “are you the same?” and reports only yes or no. The stored information is never read, so the amplitudes survive.",
+              "With checks between neighbours, a single error makes the two checks on either side of it light up. The pattern of lit checks, called the syndrome, points to where the error is."
+            ],
+            "metrics": {
+              "errorRate": "1 in 1,000",
+              "logical": "—",
+              "qubits": 49
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Surface code",
+            "chapter": "technique",
+            "title": "A grid acting as one qubit",
+            "body": [
+              "The leading design, the surface code, lays data qubits out in a square grid with check qubits between them, measuring their neighbours over and over. One whole grid stores one logical qubit.",
+              "A grid of 3 × 3 data qubits needs 17 qubits in all; 5 × 5 needs 49; 7 × 7 needs 97. The wider the grid, called its distance, the more errors it can absorb before the stored value is lost."
+            ],
+            "changes": [
+              "+ one logical qubit"
+            ],
+            "metrics": {
+              "errorRate": "1 in 1,000",
+              "logical": 1,
+              "qubits": 49
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Decoder",
+            "chapter": "technique",
+            "title": "An ordinary computer keeps score",
+            "body": [
+              "Every round of checks produces a fresh syndrome, about a million rounds a second on superconducting chips. An ordinary computer, the decoder, reads them and works out the most likely set of errors.",
+              "It has to keep up in real time: if syndromes pile up faster than they are decoded, the machine stalls. The fix is often just bookkeeping, noting the error and correcting later results."
+            ],
+            "metrics": {
+              "errorRate": "1 in 1,000",
+              "logical": 1,
+              "qubits": 49
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Threshold",
+            "chapter": "insight",
+            "title": "Bigger only helps below a threshold",
+            "body": [
+              "A bigger grid can catch more errors, but it also has more qubits to make them. Which effect wins depends on how good each physical qubit is.",
+              "Below a threshold, around 1 error in 100 operations for the surface code, every step up in grid size makes the logical qubit better. Above it, bigger grids are worse. Crossing that line is the entry ticket."
+            ],
+            "metrics": {
+              "errorRate": "below threshold?",
+              "logical": 1,
+              "qubits": 49
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Willow",
+            "chapter": "insight",
+            "title": "December 2024: below threshold",
+            "body": [
+              "Google’s 105-qubit Willow chip ran surface codes of 3 × 3, 5 × 5 and 7 × 7, published in Nature in December 2024. Each step up cut the logical error rate by a factor of 2.14, to about 0.14% per round at 7 × 7.",
+              "That logical qubit also lasted 2.4 times longer than the best single physical qubit on the chip. It was the first clear proof that adding qubits buys reliability: the threshold every machine must cross."
+            ],
+            "changes": [
+              "~ each bigger grid: errors halved"
+            ],
+            "metrics": {
+              "errorRate": "0.14% per round",
+              "logical": 1,
+              "qubits": 105
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "AlphaQubit",
+            "chapter": "technique",
+            "title": "AI joins the decoder",
+            "body": [
+              "Decoding is a pattern-spotting job, so Google DeepMind trained a neural network for it. Their decoder, AlphaQubit, published in Nature in November 2024, made fewer mistakes on real data from Google’s earlier Sycamore chip than the best hand-built decoders.",
+              "The first version was too slow for real time on a fast chip; a successor described in a December 2025 preprint claims to keep up. Either way, AI is now helping build the machine that threatens today’s encryption."
+            ],
+            "metrics": {
+              "errorRate": "fewer decoding mistakes",
+              "logical": 1,
+              "qubits": 49
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Overhead",
+            "chapter": "tradeoff",
+            "title": "Hundreds of qubits for one",
+            "body": [
+              "Reliability is bought with numbers. To run something as long as Shor’s algorithm on a real key, each logical qubit needs a grid of hundreds of physical qubits, plus extra machinery for some operations.",
+              "Breaking RSA-2048 needs about 1,400 logical qubits, so the machine needs roughly a million physical ones (next lesson). Today’s most accurate machines have about 100 qubits, and the largest about 1,000."
+            ],
+            "metrics": {
+              "errorRate": "1 in 1,000",
+              "logical": "~1,400 needed",
+              "qubits": "~1 million"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Many roads",
+            "chapter": "insight",
+            "title": "Different ways to build a qubit",
+            "body": [
+              "Four leading approaches compete. Google and IBM build qubits from superconducting circuits: fast, but they need deep cold and lots of wiring. Quantinuum and IonQ trap charged atoms: slower, but very accurate.",
+              "Others hold neutral atoms in laser beams; in 2025 a Caltech team trapped 6,100, the largest array yet, though not yet computing. Still others use particles of light, or silicon chips. Nobody knows which road reaches a million good qubits first."
+            ],
+            "metrics": {
+              "errorRate": "varies by design",
+              "logical": "—",
+              "qubits": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": []
+            }
+          },
+          {
+            "short": "Recap",
+            "chapter": "recap",
+            "title": "Recap: noise & error correction",
+            "body": [
+              "Physical qubits fail about once in 1,000 operations, and they can’t be copied or peeked at. Parity checks find errors without reading the data, and a decoder keeps score in real time.",
+              "Below the threshold, bigger grids give better logical qubits, as Willow showed in 2024. The price is hundreds of physical qubits for each logical one."
+            ],
+            "metrics": {
+              "errorRate": "0.14% per round",
+              "logical": 1,
+              "qubits": 105
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": []
+            }
+          }
+        ]
+      },
+      "omittedExpressions": 61
+    }
+  ]
+}

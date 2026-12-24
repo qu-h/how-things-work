@@ -2,10 +2,11 @@
 
 import {
   initialLessonState, recordProgress, toggleBookmark, transitionLesson,
-  type LessonManifest, type Locale, type Quiz, type LessonAction, type LessonState,
+  type LessonManifest, type Locale, type Quiz, type LessonAction, type PracticeType,
 } from "@htw/learning-engine";
 import type { ParameterValues } from "@htw/simulation-engine";
 import { Button } from "@htw/ui";
+import { PracticeLabel } from "@/components/practice-label";
 import Link from "next/link";
 import { useState, useSyncExternalStore, type ReactNode } from "react";
 import { updateProgress, useProgress } from "../lib/use-progress";
@@ -14,7 +15,7 @@ import { Parameters } from "./parameters";
 import { LessonQuiz, type Answers } from "./quiz";
 import { SimulationSlot } from "./simulation-slot";
 
-type Item = { id: string; slug: string; title: string };
+type Item = { id: string; slug: string; title: string; practiceType?: PracticeType };
 type Props = {
   locale: Locale; manifest: LessonManifest; quiz: Quiz; children: ReactNode;
   outline: { id: string; title: string; lessons: Item[] }[];
@@ -27,14 +28,27 @@ function subscribe(listener: () => void) {
   return () => window.removeEventListener("storage", listener);
 }
 
+function subscribeStep(listener: () => void) {
+  window.addEventListener("popstate", listener);
+  window.addEventListener("lesson-step", listener);
+  return () => {
+    window.removeEventListener("popstate", listener);
+    window.removeEventListener("lesson-step", listener);
+  };
+}
+
 export function Lesson({ locale, manifest, quiz, children, outline, prerequisites, neighbors }: Props) {
   const vi = locale === "vi";
   const { id, steps } = manifest;
+  const simulationId = manifest.practiceType === "quiz" ? undefined : manifest.simulationId;
   const progress = useProgress();
   const completed = !!progress.lessons[id]?.completed;
   const saved = progress.bookmarks.includes(id);
-  const [current, setCurrent] = useState<LessonState>();
-  const state = current ?? initialLessonState(manifest, progress.lessons[id]?.stepId);
+  const linkedStep = useSyncExternalStore(subscribeStep,
+    () => new URLSearchParams(window.location.search).get("step"), () => null);
+  const resume = linkedStep && steps.includes(linkedStep) ? linkedStep : progress.lessons[id]?.stepId;
+  const [parameters, setParameters] = useState(() => initialLessonState(manifest).parameters);
+  const state = { parameters, stepId: resume && steps.includes(resume) ? resume : steps[0]! };
   const step = steps.indexOf(state.stepId);
   const [answers, setAnswers] = useState<Answers>({});
   const [failed, setFailed] = useState(false);
@@ -49,8 +63,14 @@ export function Lesson({ locale, manifest, quiz, children, outline, prerequisite
   }
   function dispatch(action: LessonAction) {
     const next = transitionLesson(manifest, state, action);
-    setCurrent(next);
-    if (next.stepId !== state.stepId) record(next.stepId, completed);
+    setParameters(next.parameters);
+    if (next.stepId !== state.stepId) {
+      const url = new URL(window.location.href);
+      url.searchParams.set("step", next.stepId);
+      window.history.replaceState(null, "", url);
+      window.dispatchEvent(new Event("lesson-step"));
+      record(next.stepId, completed);
+    }
   }
   const change = (patch: ParameterValues) => dispatch({ type: "parameters", patch });
   const outlineLabel = vi ? "Danh mục bài học" : "Course outline";
@@ -58,7 +78,7 @@ export function Lesson({ locale, manifest, quiz, children, outline, prerequisite
   function link(item: Item, prefix = "") {
     return <Link href={`/${locale}/lessons/${item.slug}/`} aria-current={item.id === id ? "page" : undefined}
       className="block min-h-11 rounded-lg p-2 text-accent hover:underline aria-[current=page]:bg-tint aria-[current=page]:font-bold">
-      {prefix}{item.title} {progress.lessons[item.id]?.completed && <span aria-label={vi ? "Đã hoàn thành" : "Completed"}>✓</span>}
+      {prefix}{item.title} <PracticeLabel type={item.practiceType} locale={locale} /> {progress.lessons[item.id]?.completed && <span aria-label={vi ? "Đã hoàn thành" : "Completed"}>✓</span>}
     </Link>;
   }
   const previous = items.find(item => item.id === neighbors.previous);
@@ -91,14 +111,15 @@ export function Lesson({ locale, manifest, quiz, children, outline, prerequisite
         <h3 className="my-2 text-muted">{m.title}</h3>
         <ol>{m.lessons.map(item => <li key={item.id}>{link(item)}</li>)}</ol>
       </section>)}</nav>}
-      simulation={<section aria-labelledby="simulation-title" className="min-w-0 overflow-x-auto rounded-2xl border border-line bg-surface p-4">
+      simulation={simulationId && <section aria-labelledby="simulation-title" className="min-w-0 overflow-x-auto rounded-2xl border border-line bg-surface p-4">
         <h2 id="simulation-title" className="mb-4 text-xl font-bold">{vi ? "Mô phỏng" : "Simulation"}</h2>
-        <SimulationSlot id={manifest.simulationId} locale={locale} {...state} onParametersChange={change}
+        <SimulationSlot id={simulationId} locale={locale} {...state} onParametersChange={change}
           description={manifest.learningObjectives.map(o => o.text[locale]).join(" ")} />
       </section>}
       tabs={[
-        { id: "overview", label: vi ? "Tổng quan" : "Overview", content: overview },
-        { id: "theory", label: vi ? "Lý thuyết" : "Theory", content: children },
+        { id: "overview", label: vi ? "Tổng quan" : "Overview", content: simulationId ? overview : children },
+        ...(simulationId ? [{ id: "theory", label: manifest.kind === "practice"
+          ? (vi ? "Tình huống" : "Scenario") : (vi ? "Lý thuyết" : "Theory"), content: children },
         { id: "controls", label: vi ? "Điều khiển" : "Controls", content: <div className="space-y-4">
           <Parameters manifest={manifest} state={state} locale={locale} change={change} />
           <p role="status">{vi ? "Bước" : "Step"} {step + 1}/{steps.length}</p>
@@ -107,7 +128,7 @@ export function Lesson({ locale, manifest, quiz, children, outline, prerequisite
             <Button disabled={step === steps.length - 1} onClick={() => dispatch({ type: "next" })}>{vi ? "Bước sau" : "Next step"}</Button>
             <Button variant="ghost" onClick={() => dispatch({ type: "reset" })}>{vi ? "Đặt lại" : "Reset"}</Button>
           </div>
-        </div> },
+        </div> }] : []),
         { id: "quiz", label: vi ? "Câu hỏi" : "Quiz", content: <>
           {!Object.keys(answers).length && lastScore !== null && <p>{vi ? "Điểm đã lưu" : "Saved score"} · {lastScore}/{quiz.questions.length}</p>}
           <LessonQuiz quiz={quiz} locale={locale} answers={answers} onAnswer={(values, score) => {

@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "bitcoin-keys",
+  "questions": [
+    {
+      "id": "receive",
+      "type": "single-choice",
+      "objectiveIds": [
+        "receive"
+      ],
+      "prompt": {
+        "vi": "Bình cần gì để trả tiền cho An?",
+        "en": "What does Binh need to pay An?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Địa chỉ nhận của An",
+            "en": "An’s receiving address"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Khóa riêng của An",
+            "en": "An’s private key"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Cụm từ khôi phục của An",
+            "en": "An’s recovery phrase"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Địa chỉ đủ để tạo đầu ra cho An. Các bí mật phải ở lại với An.",
+        "en": "The address lets Binh create an output for An. An keeps the secrets."
+      }
+    },
+    {
+      "id": "restore",
+      "type": "single-choice",
+      "objectiveIds": [
+        "restore"
+      ],
+      "prompt": {
+        "vi": "Mất thiết bị và mọi bản sao ở bước 7 thì sao?",
+        "en": "What follows total loss at step 7?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Mã mở ứng dụng tạo lại khóa",
+            "en": "The app PIN regenerates the key"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Sổ cái xóa đầu ra",
+            "en": "The ledger deletes the output"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Đầu ra còn nhưng chủ ví không ký được",
+            "en": "The output remains but the owner cannot sign"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Sổ cái lưu điều kiện chi. Nó không lưu bí mật để khôi phục khóa.",
+        "en": "The ledger records a spending condition without storing the recovery secret."
+      }
+    },
+    {
+      "id": "verify",
+      "type": "single-choice",
+      "objectiveIds": [
+        "verify"
+      ],
+      "prompt": {
+        "vi": "Địa chỉ trên thiết bị khác yêu cầu đã xác minh. Nên làm gì?",
+        "en": "The device address differs from a verified request. What now?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Ký rồi đối chiếu",
+            "en": "Sign and check later"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Dừng và xác minh độc lập",
+            "en": "Stop and verify independently"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Tin trình duyệt",
+            "en": "Trust the browser"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Thiết bị bảo vệ khóa nhưng có thể ký đúng một lệnh sai ý định.",
+        "en": "The device protects the key yet can faithfully sign an unintended instruction."
+      }
+    }
+  ]
+}

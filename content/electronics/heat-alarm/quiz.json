@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "heat-alarm",
+  "questions": [
+    {
+      "id": "room",
+      "type": "single-choice",
+      "objectiveIds": [
+        "sensor"
+      ],
+      "prompt": {
+        "vi": "Làm ấm từ 25 lên 35 °C thì điện trở NTC ra sao?",
+        "en": "What happens to NTC resistance from 25 to 35 °C?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Tăng",
+            "en": "It rises"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Giảm",
+            "en": "It falls"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Giữ ở 10 kΩ",
+            "en": "It stays at 10 kΩ"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Hệ số nhiệt âm nghĩa là điện trở giảm khi nhiệt độ tăng.",
+        "en": "A negative coefficient means resistance falls as temperature rises."
+      }
+    },
+    {
+      "id": "warm",
+      "type": "single-choice",
+      "objectiveIds": [
+        "output"
+      ],
+      "prompt": {
+        "vi": "Ở 25 °C, nguồn 3 V cho điện áp không tải nào?",
+        "en": "At 25 °C with a 3 V supply, what is the unloaded voltage?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "3 V",
+            "en": "3 V"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "1,5 V",
+            "en": "1.5 V"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Khoảng 0,58 V",
+            "en": "About 0.58 V"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Lấy 3 nhân 2,4 rồi chia cho 12,4 vì nhánh dưới là 2,4 kΩ.",
+        "en": "Multiply 3 by 2.4 and divide by 12.4 because the lower arm is 2.4 kΩ."
+      }
+    },
+    {
+      "id": "cool",
+      "type": "single-choice",
+      "objectiveIds": [
+        "output"
+      ],
+      "prompt": {
+        "vi": "Vì sao khi đèn sáng điện áp cực gốc thấp hơn giá trị trên đồ thị?",
+        "en": "Why is the base voltage below the plotted value when the LED is on?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Cực gốc lấy dòng",
+            "en": "The base draws current"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Pin tăng điện áp",
+            "en": "The supply voltage rises"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Điện trở dưới biến mất",
+            "en": "The lower resistor disappears"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Dòng cực gốc làm tăng sụt áp trên NTC.",
+        "en": "Base current increases the voltage drop across the NTC."
+      }
+    }
+  ]
+}

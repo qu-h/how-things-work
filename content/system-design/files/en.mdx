@@ -1,0 +1,49 @@
+## Learning objectives
+
+- Calculate database space saved by separating photos from metadata.
+- Describe direct uploads and part-level retries.
+- Choose how to deliver and protect each file version.
+
+## Prerequisites
+
+Know that a row contains columns. Use decimal units, with 1,000 MB per GB and 1,000 kB per MB.
+
+## Theory
+
+**Metadata** describes a file. Search the table by owner, then use a key to retrieve bytes from **object storage**. A key identifies an object within its bucket.
+
+A **presigned URL** grants a specific operation for a limited time. Separate upload permission from viewing permission. Publish only processed versions and track progress from pending to uploaded to ready.
+
+## Step by step
+
+1. Trace the photo from phone to storage and back.
+2. Multiply photo size by upload count and convert to GB.
+3. Locate the owner lookup and the image read.
+4. Count the hops from phone to storage through the app.
+5. Identify the video route and the authorization route.
+6. Suppose only part 73 fails. Calculate the megabytes to resend.
+7. Locate the thumbnail write and the ready notification.
+8. Which hop disappears on a valid cache hit?
+9. Predict the choice as a train enters a tunnel. The 35 ms metric still measures photos.
+10. What can remain in the database if the phone disconnects after receiving a URL?
+11. Compare costs with step 10 and choose which version to keep hot.
+12. If someone knows the filename, which layer must still enforce access?
+13. Point out two byte paths that bypass the app relay.
+
+## Experiment
+
+Compare steps 2 and 3. Daily database growth falls by 1,999 GB, yet photos still traverse the app. Trace the direct upload in step 5. Why does app traffic fall without shrinking the file?
+
+## Common misconceptions
+
+**An obscure name protects a photo.** Recipients can forward links. Check access, limit validity and keep storage private.
+
+**Deleting the row deletes the photo.** Originals, thumbnails and edge copies have separate lifecycles.
+
+## Glossary
+
+**Multipart upload** allows individual retries. An **edge node** caches copies near viewers. **Adaptive streaming** switches quality between playback segments.
+
+## Model limitations
+
+Each diagram focuses on selected routes. Latencies and monthly costs after one year are scenario assumptions, not quotes. Transfer charges, indexes, replicas and archive retrieval fees are excluded.

@@ -1,0 +1,104 @@
+{
+  "lessonId": "two-way",
+  "courseId": "electronics",
+  "moduleId": "switches",
+  "order": 4,
+  "kind": "lesson",
+  "action": "new",
+  "family": "circuit",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "electronics-101-six.vercel.app",
+      "sourceId": "two-way",
+      "url": "https://electronics-101-six.vercel.app/two-way"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://electronics-101-six.vercel.app/two-way",
+      "sourceUrl": "https://electronics-101-six.vercel.app/",
+      "routeRevalidated": true,
+      "sourceFile": "original/assets/index-D5regKeS.js",
+      "data": {
+        "id": "two-way",
+        "title": "Two-way switch",
+        "cardTitle": "4. Two-way<br />switch",
+        "thumb": "twoway",
+        "heading": "The landing light",
+        "lede": "A light on the stairs can be switched from the top and from the bottom. Two changeover switches are joined by two wires, the travellers: the light is on when both switches point the same way, so flipping either one changes it.",
+        "features": [
+          [
+            "switch",
+            "Two changeover switches"
+          ],
+          [
+            "flow",
+            "Two travellers between them"
+          ],
+          [
+            "bulb",
+            "Either switch turns the light on or off"
+          ]
+        ],
+        "callouts": [
+          {
+            "anchor": "part:battery",
+            "icon": "battery",
+            "title": "Power Supply",
+            "body": "A steady 3 V.<br />Click it to switch on.",
+            "x": -505,
+            "y": -372,
+            "w": 250,
+            "side": "bottom",
+            "at": 90,
+            "leg": 40,
+            "ring": true
+          },
+          {
+            "anchor": "part:s2",
+            "icon": "switch",
+            "title": "Switch 2",
+            "body": "Upstairs. Click<br />it to flip it.",
+            "x": -160,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 150,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:led-red",
+            "icon": "led",
+            "title": "Landing Light",
+            "body": "On when both switches<br />point the same way.",
+            "x": 210,
+            "y": -372,
+            "w": 260,
+            "side": "bottom",
+            "at": 50,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:s1",
+            "icon": "switch",
+            "title": "Switch 1",
+            "body": "Downstairs. Click<br />it to flip it.",
+            "x": -505,
+            "y": 0,
+            "w": 238,
+            "side": "right",
+            "at": 50,
+            "leg": 36,
+            "ring": true
+          }
+        ]
+      },
+      "omittedExpressions": 5
+    }
+  ]
+}

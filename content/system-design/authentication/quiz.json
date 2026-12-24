@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "authentication",
+  "questions": [
+    {
+      "id": "session",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Sau đăng nhập, trình duyệt dùng gì để duy trì phiên?",
+        "en": "What maintains the browser session after login?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Mã phiên",
+            "en": "Session ID"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Muối",
+            "en": "Salt"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Bản băm",
+            "en": "Hash"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Cookie mang mã để máy chủ tra phiên.",
+        "en": "The cookie carries the ID used for session lookup."
+      }
+    },
+    {
+      "id": "rate",
+      "type": "single-choice",
+      "objectiveIds": [
+        "risk"
+      ],
+      "prompt": {
+        "vi": "Ở bước 6, 10.000 cặp cho bao nhiêu lần thành công?",
+        "en": "At step 6 how many of 10,000 pairs succeed?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "50",
+            "en": "50"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "5",
+            "en": "5"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "0",
+            "en": "0"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Nhân 10.000 với 0,05% được 5.",
+        "en": "Multiplying 10,000 by 0.05% gives 5."
+      }
+    },
+    {
+      "id": "domain",
+      "type": "single-choice",
+      "objectiveIds": [
+        "risk"
+      ],
+      "prompt": {
+        "vi": "Điều gì giúp khóa đăng nhập chống trang giả?",
+        "en": "What helps passkeys resist imitation sites?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Mã dài hơn",
+            "en": "Longer codes"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Phiên dài hơn",
+            "en": "Longer sessions"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Ràng buộc với miền",
+            "en": "Domain binding"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Thiết bị chỉ dùng khóa cho miền phù hợp.",
+        "en": "The device uses the credential only for the matching relying party."
+      }
+    }
+  ]
+}

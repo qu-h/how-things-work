@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "arduino-force",
+  "slug": "arduino-force",
+  "courseId": "arduino",
+  "moduleId": "inputs",
+  "order": 5,
+  "title": {
+    "vi": "Đo lực nhấn",
+    "en": "Feel the force"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 12,
+  "prerequisites": [
+    "arduino-board"
+  ],
+  "renderer": "2d",
+  "simulationId": "arduino-force",
+  "parameters": [
+    {
+      "id": "ohms",
+      "label": {
+        "vi": "Điện trở kéo xuống",
+        "en": "Pull-down"
+      },
+      "default": "10000",
+      "type": "select",
+      "options": [
+        {
+          "value": "1000",
+          "label": {
+            "vi": "1 kΩ",
+            "en": "1 kΩ"
+          }
+        },
+        {
+          "value": "10000",
+          "label": {
+            "vi": "10 kΩ",
+            "en": "10 kΩ"
+          }
+        },
+        {
+          "value": "100000",
+          "label": {
+            "vi": "100 kΩ",
+            "en": "100 kΩ"
+          }
+        }
+      ]
+    },
+    {
+      "id": "weight",
+      "label": {
+        "vi": "Vật trên cảm biến",
+        "en": "On the pad"
+      },
+      "default": "0",
+      "type": "select",
+      "options": [
+        {
+          "value": "0",
+          "label": {
+            "vi": "Không đặt vật",
+            "en": "None"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "vi": "50 g",
+            "en": "50 g"
+          }
+        },
+        {
+          "value": "100",
+          "label": {
+            "vi": "100 g",
+            "en": "100 g"
+          }
+        },
+        {
+          "value": "200",
+          "label": {
+            "vi": "200 g",
+            "en": "200 g"
+          }
+        },
+        {
+          "value": "500",
+          "label": {
+            "vi": "500 g",
+            "en": "500 g"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bell",
+      "label": {
+        "vi": "Báo chuông trên mức",
+        "en": "Bell rings above"
+      },
+      "default": 880,
+      "type": "slider",
+      "min": 500,
+      "max": 1000,
+      "step": 10
+    },
+    {
+      "id": "hold",
+      "label": {
+        "vi": "Thời gian giữ đỉnh",
+        "en": "Hold the best for"
+      },
+      "default": 1500,
+      "type": "slider",
+      "min": 0,
+      "max": 3000,
+      "step": 250,
+      "unit": "ms"
+    }
+  ],
+  "steps": [
+    "read",
+    "compare",
+    "predict"
+  ],
+  "learningObjectives": [
+    {
+      "id": "read",
+      "text": {
+        "vi": "Giải thích chiều biến đổi của mã A0.",
+        "en": "Explain how pressure affects A0."
+      }
+    },
+    {
+      "id": "compare",
+      "text": {
+        "vi": "Tính góc kim từ đỉnh.",
+        "en": "Calculate the angle from the peak."
+      }
+    },
+    {
+      "id": "predict",
+      "text": {
+        "vi": "Dự đoán lúc chuông báo lại.",
+        "en": "Predict when the bell can trigger again."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Learn Arduino — Feel the force",
+      "url": "https://learn-arduino-red.vercel.app/#lesson-15",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Arduino — map()",
+      "url": "https://docs.arduino.cc/language-reference/en/functions/math/map/",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Adafruit — Using an FSR",
+      "url": "https://learn.adafruit.com/force-sensitive-resistor-fsr/using-an-fsr",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

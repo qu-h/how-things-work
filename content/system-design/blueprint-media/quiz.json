@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "blueprint-media",
+  "questions": [
+    {
+      "id": "path",
+      "type": "single-choice",
+      "objectiveIds": [
+        "path"
+      ],
+      "prompt": {
+        "vi": "Đổi chú thích cần ghi vào đâu?",
+        "en": "Where does a caption edit go?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Cơ sở dữ liệu siêu dữ liệu",
+            "en": "Metadata database"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Tệp gốc",
+            "en": "Original file"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Máy chuyển mã",
+            "en": "Transcoder"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Chú thích nằm trong bản ghi mô tả video.",
+        "en": "The caption belongs to the video record."
+      }
+    },
+    {
+      "id": "scale",
+      "type": "single-choice",
+      "objectiveIds": [
+        "scale"
+      ],
+      "prompt": {
+        "vi": "Từ 1K lên 10K, đỉnh xấp xỉ bao nhiêu?",
+        "en": "Moving from 1K to 10K, what peak is expected?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "3 Tbit mỗi giây",
+            "en": "3 Tbit per second"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "3 Gbit mỗi giây",
+            "en": "3 Gbit per second"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "30 Mbit mỗi giây",
+            "en": "30 Mbit per second"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Gấp mười lần 300 Mbit mỗi giây là 3 Gbit mỗi giây.",
+        "en": "Ten times 300 Mbit per second is 3 Gbit per second."
+      }
+    },
+    {
+      "id": "choice",
+      "type": "single-choice",
+      "objectiveIds": [
+        "choice"
+      ],
+      "prompt": {
+        "vi": "Hàng đợi chuyển mã tăng liên tục. Nên tăng gì trước nếu kho còn dư tải?",
+        "en": "The encoding backlog grows with spare storage throughput. What should scale first?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Bản sao siêu dữ liệu",
+            "en": "Metadata replicas"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Bộ đệm bảng tin",
+            "en": "Feed cache"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Máy chuyển mã",
+            "en": "Transcoders"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Máy chuyển mã trực tiếp nhận việc đang chờ.",
+        "en": "Transcoders consume the pending jobs."
+      }
+    }
+  ]
+}

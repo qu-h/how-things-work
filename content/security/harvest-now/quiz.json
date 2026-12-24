@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "harvest-now",
+  "questions": [
+    {
+      "id": "compare",
+      "type": "single-choice",
+      "objectiveIds": [
+        "compare"
+      ],
+      "prompt": {
+        "vi": "Với 10 năm giữ kín và 4 năm chuyển đổi, tổng vượt 12 năm bao lâu?",
+        "en": "How far do 10 years of secrecy plus 4 years of migration exceed 12 years?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "2 năm",
+            "en": "2 years"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "4 năm",
+            "en": "4 years"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "14 năm",
+            "en": "14 years"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Lấy 14 trừ 12 được 2 năm.",
+        "en": "Subtracting 12 from 14 gives 2 years."
+      }
+    },
+    {
+      "id": "evidence",
+      "type": "single-choice",
+      "objectiveIds": [
+        "respond"
+      ],
+      "prompt": {
+        "vi": "Sau khi chuyển đổi, điều gì xảy ra với bản sao cũ bên ngoài?",
+        "en": "What happens to old external copies after cutover?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Tự bị xóa",
+            "en": "Automatically deleted"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Vẫn tồn tại",
+            "en": "They persist"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Tự được mã hóa lại",
+            "en": "Automatically re-encrypted"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Thay đổi chỉ áp dụng cho phiên mới.",
+        "en": "The change applies to new sessions only."
+      }
+    },
+    {
+      "type": "single-choice",
+      "objectiveIds": [
+        "respond"
+      ],
+      "prompt": {
+        "vi": "Cơ chế nào xác thực bản cập nhật?",
+        "en": "What authenticates an update?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Thời hạn lưu",
+            "en": "Retention period"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Bản sao lưu",
+            "en": "Backup copy"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Chữ ký đã xác minh bằng khóa tin cậy",
+            "en": "A signature verified with a trusted key"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Chữ ký gắn nội dung với bên ký.",
+        "en": "A signature binds the content to the signer."
+      },
+      "id": "action"
+    }
+  ]
+}

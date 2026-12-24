@@ -1,0 +1,224 @@
+{
+  "lessonId": "arduino-button",
+  "courseId": "arduino",
+  "moduleId": "getting-started",
+  "order": 3,
+  "kind": "lesson",
+  "action": "new",
+  "family": "arduino",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "learn-arduino-red.vercel.app",
+      "sourceId": "button",
+      "url": "https://learn-arduino-red.vercel.app/#button"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://learn-arduino-red.vercel.app/#button",
+      "sourceUrl": "https://learn-arduino-red.vercel.app/",
+      "routeRevalidated": false,
+      "sourceFile": "original/assets/main-3CRPKzgL.js",
+      "data": {
+        "id": "button",
+        "title": "Push a button",
+        "cardTitle": "3. Push a button",
+        "thumb": "button",
+        "heading": "Push a button",
+        "lede": "Inputs let the board sense the world. A push button connects pin 2 to 5 V while you hold it; a pull-down resistor keeps the pin at 0 V when you let go.",
+        "features": [
+          [
+            "button",
+            "Click and hold the button in the scene"
+          ],
+          [
+            "pin",
+            "Read a pin with <code>digitalRead()</code>"
+          ],
+          [
+            "logic",
+            "Switch between “hold” and “toggle” logic"
+          ]
+        ],
+        "pinout": [
+          [
+            "5V",
+            "Button (left)",
+            "One side of the switch.",
+            "#d64a3a"
+          ],
+          [
+            "D2",
+            "Button (right) + 10 kΩ",
+            "Reads HIGH while the button is held.",
+            "#3d6fc4"
+          ],
+          [
+            "GND",
+            "10 kΩ pull-down",
+            "Pulls D2 LOW when the button is up.",
+            "#2f3547"
+          ],
+          [
+            "D13",
+            "220 Ω → LED",
+            "The output you control.",
+            "#f0a53a"
+          ]
+        ],
+        "example": [
+          "<code>pinMode(BUTTON, INPUT)</code> makes pin 2 listen instead of drive.",
+          "<code>digitalRead(BUTTON)</code> returns HIGH while the button is down, LOW otherwise.",
+          "In <b>hold</b> mode the LED simply copies the button.",
+          "In <b>toggle</b> mode the sketch remembers the last reading and flips the LED on each new press."
+        ],
+        "specs": [
+          [
+            "Button",
+            "12 mm tactile switch"
+          ],
+          [
+            "Pull-down",
+            "10 kΩ to GND"
+          ],
+          [
+            "Logic levels",
+            "LOW < 1.5 V, HIGH > 3 V"
+          ],
+          [
+            "Bounce",
+            "Contacts chatter for ~5 ms"
+          ],
+          [
+            "Tip",
+            "<code>INPUT_PULLUP</code> needs no resistor"
+          ]
+        ],
+        "params": [
+          {
+            "key": "mode",
+            "part": "button",
+            "label": "Logic",
+            "type": "choice",
+            "value": "hold",
+            "options": [
+              {
+                "value": "hold",
+                "label": "Hold",
+                "note": "The LED is on only while you hold the button.",
+                "code": {
+                  "globals": "",
+                  "logic": "  int pressed = digitalRead(BUTTON);\n  digitalWrite(LED, pressed);"
+                }
+              },
+              {
+                "value": "toggle",
+                "label": "Toggle",
+                "note": "Each press flips the LED on or off.",
+                "code": {
+                  "globals": "\nint last = LOW;\nbool lit = false;\n",
+                  "logic": "  int now = digitalRead(BUTTON);\n  if (now == HIGH && last == LOW) {\n    lit = !lit;\n    digitalWrite(LED, lit);\n    delay(30);  // debounce\n  }\n  last = now;"
+                }
+              }
+            ]
+          },
+          {
+            "key": "color",
+            "part": "led",
+            "label": "Colour",
+            "type": "swatch",
+            "value": "red",
+            "options": [
+              {
+                "value": "red",
+                "label": "Red",
+                "color": "#e8392e"
+              },
+              {
+                "value": "yellow",
+                "label": "Yellow",
+                "color": "#f2c23a"
+              },
+              {
+                "value": "green",
+                "label": "Green",
+                "color": "#3fbf6a"
+              },
+              {
+                "value": "blue",
+                "label": "Blue",
+                "color": "#3d7be0"
+              },
+              {
+                "value": "white",
+                "label": "White",
+                "color": "#f2efe6"
+              }
+            ]
+          }
+        ],
+        "code": "const int BUTTON = 2;\nconst int LED = 13;\n{{mode.globals}}\nvoid setup() {\n  pinMode(BUTTON, INPUT);\n  pinMode(LED, OUTPUT);\n}\n\nvoid loop() {\n{{mode.logic}}\n}",
+        "callouts": [
+          {
+            "anchor": "part:button",
+            "icon": "button",
+            "title": "Push Button",
+            "body": "Click and hold it — pin 2 reads HIGH.",
+            "x": -162,
+            "y": -350,
+            "w": 256,
+            "side": "bottom",
+            "at": 200,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:pulldown",
+            "icon": "resistor",
+            "wide": true,
+            "title": "Pull-down",
+            "body": "10 kΩ keeps pin 2 LOW when released.",
+            "x": 270,
+            "y": 160,
+            "w": 238,
+            "side": "left",
+            "at": 46,
+            "leg": 40,
+            "ring": true
+          },
+          {
+            "anchor": "part:led",
+            "icon": "led",
+            "title": "LED",
+            "body": "Your sketch decides when it lights.",
+            "x": 290,
+            "y": -350,
+            "w": 238,
+            "side": "bottom",
+            "at": 40,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "pin:D2",
+            "icon": "pin",
+            "title": "Pin 2 (input)",
+            "body": "<code>digitalRead()</code> sees HIGH or LOW.",
+            "x": -498,
+            "y": 130,
+            "w": 250,
+            "side": "top",
+            "at": 150,
+            "leg": 40,
+            "ring": true
+          }
+        ],
+        "sim": "button"
+      },
+      "omittedExpressions": 0
+    }
+  ]
+}

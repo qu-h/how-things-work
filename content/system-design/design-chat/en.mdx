@@ -1,0 +1,42 @@
+## Learning objectives
+
+Trace message delivery across gateways. Distinguish message IDs, sequence numbers and cursors during recovery.
+
+## Prerequisites
+
+A two-way connection lets either endpoint initiate a send. Memory-only data can disappear when a process stops.
+
+## Theory
+
+Gateways hold device connections. The chat service records messages and assigns a sequence per conversation. Devices track the last contiguous sequence. If 43 arrives before 42, the cursor stays at 41 so the next sync can fill the gap.
+
+## Step by step
+
+1. Describe what Bob should see on a new phone.
+2. Distinguish concurrent connections from messages per second.
+3. Trace Alice’s message and look for somewhere to replay it after a crash.
+4. Locate the stopping point and explain the missing latency.
+5. Trace the lookup and predict when a stale mapping expires.
+6. Compare 90 and 110 ms. Identify what survives a gateway 2 crash.
+7. Find the replay path and explain why 110 ms excludes time in the tunnel.
+8. Predict the row count if Alice changes the ID on retry.
+9. Count committed rows and recipient branches.
+10. Check whether typing passes through the message log.
+11. Trace Bob’s new route. Predict the load if everyone retries immediately.
+12. Pick a disconnect point and explain how Bob recovers.
+
+## Experiment
+
+Pause at step 6 and suppose message 42 committed but its acknowledgement vanished. At step 8 predict the outcome of two sends using the same ID. Revisit step 7 with cursor 41. Bob fetches 42 and discards a duplicate if live delivery already supplied it.
+
+## Common misconceptions
+
+One visible message can require multiple transmissions. Phone clocks can disagree, so display order follows server sequences.
+
+## Glossary
+
+WebSocket provides a persistent two-way channel. A heartbeat renews a registry entry. A cursor marks the contiguous history already synchronized.
+
+## Model limitations
+
+Illustrative latency covers online messages. The 20 million figure represents peak demand. The model assumes a working durable store and shows selected gateways. Total storage failure and end-to-end encryption are outside scope.

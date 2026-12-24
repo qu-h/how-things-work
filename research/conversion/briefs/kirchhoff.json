@@ -1,0 +1,131 @@
+{
+  "lessonId": "kirchhoff",
+  "courseId": "electronics",
+  "moduleId": "basics",
+  "order": 9,
+  "kind": "lesson",
+  "action": "new",
+  "family": "circuit",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "electronics-101-six.vercel.app",
+      "sourceId": "kirchhoff",
+      "url": "https://electronics-101-six.vercel.app/kirchhoff"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://electronics-101-six.vercel.app/kirchhoff",
+      "sourceUrl": "https://electronics-101-six.vercel.app/",
+      "routeRevalidated": true,
+      "sourceFile": "original/assets/index-D5regKeS.js",
+      "data": {
+        "id": "kirchhoff",
+        "title": "Kirchhoff’s two rules",
+        "cardTitle": "9. Kirchhoff’s<br />two rules",
+        "thumb": "kirchhoff",
+        "heading": "Kirchhoff’s two rules",
+        "lede": "Two simple rules hold in every circuit. The current rule: at a junction, all the current that flows in flows out again — none is lost and none is made. The voltage rule: going round any loop, the voltages across the parts add up to the battery’s. Here R1 is in series with R2 and R3 side by side: show the currents, then the voltages, and check both rules.",
+        "features": [
+          [
+            "flow",
+            "Current rule: what flows in, flows out"
+          ],
+          [
+            "battery",
+            "Voltage rule: round a loop they add up"
+          ],
+          [
+            "resistor",
+            "Change any resistor: the rules still hold"
+          ]
+        ],
+        "params": [
+          {
+            "key": "show",
+            "part": "circuit",
+            "label": "Show",
+            "type": "choice",
+            "value": "currents",
+            "options": [
+              {
+                "value": "currents",
+                "label": "Currents",
+                "note": "The current through each resistor: at the junction, I1 = I2 + I3."
+              },
+              {
+                "value": "voltages",
+                "label": "Voltages",
+                "note": "The voltage across each part: round a loop, V1 + V2 = the battery’s 3 V."
+              }
+            ]
+          },
+          null,
+          null,
+          null
+        ],
+        "callouts": [
+          {
+            "anchor": "part:battery",
+            "icon": "battery",
+            "title": "Battery",
+            "body": "A steady 3 V.<br />Click it to switch on.",
+            "x": -505,
+            "y": -372,
+            "w": 250,
+            "side": "bottom",
+            "at": 90,
+            "leg": 40,
+            "ring": true
+          },
+          {
+            "anchor": "part:r1",
+            "icon": "resistor",
+            "wide": true,
+            "title": "R1",
+            "body": "All the current<br />flows through it.",
+            "x": -170,
+            "y": -372,
+            "w": 230,
+            "side": "bottom",
+            "at": 140,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:r2",
+            "icon": "resistor",
+            "wide": true,
+            "title": "R2",
+            "body": "One way on from<br />the junction.",
+            "x": 160,
+            "y": -372,
+            "w": 230,
+            "side": "bottom",
+            "at": 60,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:r3",
+            "icon": "resistor",
+            "wide": true,
+            "title": "R3",
+            "body": "The other way:<br />side by side with R2.",
+            "x": 160,
+            "y": 0,
+            "w": 238,
+            "side": "left",
+            "at": 50,
+            "leg": 30,
+            "ring": true
+          }
+        ]
+      },
+      "omittedExpressions": 7
+    }
+  ]
+}

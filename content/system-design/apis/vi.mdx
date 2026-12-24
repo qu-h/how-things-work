@@ -1,0 +1,44 @@
+## Mục tiêu học tập
+
+Phân biệt tài nguyên REST, trường GraphQL và phương thức RPC trong hợp đồng API. So sánh số lượt khứ hồi, dung lượng và thời gian mở hồ sơ. Chọn cách phân trang và thay đổi trường tương thích với ứng dụng cũ.
+
+## Kiến thức cần có
+
+Bạn cần biết ứng dụng gửi yêu cầu và máy chủ trả lời. Một giây bằng 1.000 mili giây (ms).
+
+## Lý thuyết
+
+API là giao diện lập trình ứng dụng. Hãy hình dung màn hình hồ sơ chỉ còn chỗ cho một con số về người theo dõi. Nhận cả danh sách gây thừa dữ liệu. Nếu phản hồi hồ sơ thiếu con số đó, ứng dụng lại phải hỏi thêm. Hai vấn đề có thể xảy ra cùng lúc.
+
+Với REST, địa chỉ xác định tài nguyên và phương thức HTTP diễn tả thao tác. GET đọc, POST có thể tạo, PUT thay thế, PATCH sửa một phần và DELETE xóa. Lặp lại PUT giống hệt có cùng hiệu ứng dự kiến. Với POST tạo mới, cần cơ chế riêng để tránh tạo trùng.
+
+GraphQL cho phép chọn trường. RPC là lời gọi thủ tục từ xa. Dù mã gọi trông như gọi hàm cục bộ, mạng vẫn có thể ngắt trước khi kết quả về.
+
+## Từng bước thực hành
+
+1. Liệt kê bốn phần cần cho hồ sơ trước khi xem số đo.
+2. Đọc ba đường dẫn GET và ghép từng đường với dữ liệu cần lấy.
+3. Giữ nguyên 48 KB và so sánh 210 ms với 420 ms.
+4. Đếm lượt từ điện thoại rồi đếm nhánh ở cổng.
+5. Dự đoán liệu 0% dữ liệu thừa có đảm bảo tải nhanh. Kiểm tra mốc 3.800 ms.
+6. Tìm hai đường gRPC phía sau cổng.
+7. Xác định khóa bắt đầu cho 20 mục kế tiếp.
+8. Thử bỏ trường `name` trên giấy và chỉ ra máy khách bị ảnh hưởng.
+9. Chọn giao diện cho một tài nguyên công khai dễ lưu đệm và giải thích.
+10. Theo dõi một yêu cầu từ điện thoại qua hai nhánh rồi quay lại.
+
+## Thí nghiệm
+
+So sánh bước 3 và 4. Dự đoán thời gian tiết kiệm rồi lấy 420 − 140 = 280 ms. Dữ liệu giảm 45 KB. Sang bước 5, số lượt vẫn là một nhưng phản hồi tăng lên 2,1 MB. Hãy đề xuất giới hạn cho danh sách lồng nhau.
+
+## Ngộ nhận thường gặp
+
+REST cũng có thể trả hồ sơ gọn trong một lần. Ba lượt là hệ quả của cách chia tài nguyên trong ví dụ.
+
+## Thuật ngữ
+
+**Con trỏ** đánh dấu vị trí tiếp tục trong danh sách đã sắp xếp. **Lược đồ** mô tả kiểu và trường hợp lệ. **Lũy đẳng** nghĩa là lặp thao tác có cùng hiệu ứng dự kiến.
+
+## Giới hạn mô hình
+
+Số liệu minh họa từ kịch bản gốc. Hoạt ảnh không đo tốc độ mạng. Các bước từ RPC giữ số đo hồ sơ gọn làm mốc, kể cả khi minh họa phân trang. Không thể quy toàn bộ chênh lệch cho giao thức.

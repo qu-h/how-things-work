@@ -1,0 +1,38 @@
+## Mục tiêu học tập
+
+- Phân biệt đường đi của tệp và yêu cầu API.
+- So sánh tải đỉnh với tải sau thông báo.
+- Chọn nơi xử lý theo phiên bản và vùng.
+
+## Kiến thức cần có
+
+Biết API là giao diện gọi dịch vụ và JSON là định dạng dữ liệu.
+
+## Lý thuyết
+
+Một thông báo rất nhỏ có thể khiến nhiều điện thoại cùng mở bảng tin. Hàng đợi tách lúc lập lịch khỏi lúc gửi. Máy gửi có thể chia người nhận theo múi giờ để giảm số lượt mở trùng nhau.
+
+## Từng bước thực hành
+
+1. **1K** — Theo dõi nơi lưu hồ sơ khi người dùng đổi máy. [Cập nhật theo thời gian thực](/vi/lessons/realtime/?step=offline)
+2. **10K** — Tìm đường tải ảnh không đi qua API. [Tệp và đa phương tiện](/vi/lessons/files/?step=parts)
+3. **100K** — So sánh hai chỉ số tải trước khi quyết định gửi cùng lúc. [Hàng đợi thông điệp](/vi/lessons/queues/?step=enqueue)
+4. **1M** — Chọn nơi đọc hồ sơ và nơi ghi lượt chạm. [Bộ nhớ đệm](/vi/lessons/caching/?step=aside)
+5. **10M** — Tìm nơi đổi định dạng mà không buộc người dùng nâng cấp. [Khám phá dịch vụ và cổng API](/vi/lessons/service-discovery/?step=gateway)
+6. **100M** — Theo dõi một lần mua từ biên đến phân mảnh. [Phân mảnh dữ liệu](/vi/lessons/sharding/?step=hash)
+
+## Thí nghiệm
+
+Quay lại 100K. Chia 800 cho 100 rồi chuyển sang 1M và tính lại với 8 000 và 1 000. Cả hai đều gấp tám lần. Dự đoán tác động của gửi theo đợt khi tổng số người nhận giữ nguyên.
+
+## Ngộ nhận thường gặp
+
+Gửi theo đợt vẫn có thể tạo cùng tổng số yêu cầu. Lợi ích đến từ việc giãn chúng theo thời gian.
+
+## Thuật ngữ
+
+CDN là mạng phân phối nội dung. Phân mảnh chia dữ liệu theo khóa. Vùng nhà chịu trách nhiệm ghi dữ liệu của tài khoản.
+
+## Giới hạn mô hình
+
+Mỗi ngày có một phần năm người dùng tháng hoạt động, mỗi người gửi khoảng 150 yêu cầu. Đỉnh gấp ba trung bình. Giả định 5% quay lại trong một phút sau thông báo toàn hệ thống. Số yêu cầu sau thông báo là kịch bản làm tròn, còn phụ thuộc số yêu cầu mỗi lần mở. Mỗi cảnh chỉ hiện các tuyến đang xét. Chi phí tháng là ước lượng theo giá niêm yết, không phải báo giá.

@@ -1,0 +1,191 @@
+{
+  "lessonId": "rc-circuit",
+  "courseId": "electronics",
+  "moduleId": "capacitors",
+  "order": 2,
+  "kind": "lesson",
+  "action": "enrich",
+  "family": "circuit",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "electronics-101-six.vercel.app",
+      "sourceId": "cap-charge",
+      "url": "https://electronics-101-six.vercel.app/cap-charge"
+    },
+    {
+      "site": "electronics-101-six.vercel.app",
+      "sourceId": "cap-fade",
+      "url": "https://electronics-101-six.vercel.app/cap-fade"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://electronics-101-six.vercel.app/cap-charge",
+      "sourceUrl": "https://electronics-101-six.vercel.app/",
+      "routeRevalidated": true,
+      "sourceFile": "original/assets/index-D5regKeS.js",
+      "data": {
+        "id": "cap-charge",
+        "title": "Charge it up",
+        "cardTitle": "2. Charge<br />it up",
+        "thumb": "cap",
+        "heading": "A capacitor stores charge",
+        "lede": "A capacitor is two metal plates with a thin insulator between them. Connect it to a power supply and charge piles up on the plates until its voltage matches the supply’s. Then it holds that charge, even with the power switched off.",
+        "features": [
+          [
+            "cap",
+            "It fills until it matches the supply"
+          ],
+          [
+            "resistor",
+            "The resistor sets how fast it fills"
+          ],
+          [
+            "button",
+            "Hold the button down to empty it"
+          ]
+        ],
+        "params": [
+          null,
+          null
+        ],
+        "live": true,
+        "chart": true,
+        "callouts": [
+          {
+            "anchor": "part:battery",
+            "icon": "battery",
+            "title": "Power Supply",
+            "body": "Switch it on to fill<br />the capacitor up.",
+            "x": -505,
+            "y": -372,
+            "w": 250,
+            "side": "bottom",
+            "at": 90,
+            "leg": 40,
+            "ring": true
+          },
+          {
+            "anchor": "part:c1",
+            "icon": "cap",
+            "title": "Capacitor",
+            "body": "Its voltage climbs<br />as it fills.",
+            "x": -160,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 150,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:button",
+            "icon": "button",
+            "title": "Push Button",
+            "body": "Hold it down to<br />empty the capacitor.",
+            "x": 210,
+            "y": -372,
+            "w": 250,
+            "side": "bottom",
+            "at": 60,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:r1",
+            "icon": "resistor",
+            "wide": true,
+            "title": "Resistor",
+            "body": "Bigger, and it<br />fills more slowly.",
+            "x": -505,
+            "y": 0,
+            "w": 238,
+            "side": "right",
+            "at": 50,
+            "leg": 36,
+            "ring": true
+          }
+        ]
+      },
+      "omittedExpressions": 8
+    },
+    {
+      "catalogSourceUrl": "https://electronics-101-six.vercel.app/cap-fade",
+      "sourceUrl": "https://electronics-101-six.vercel.app/",
+      "routeRevalidated": true,
+      "sourceFile": "original/assets/index-D5regKeS.js",
+      "data": {
+        "id": "cap-fade",
+        "title": "Fading light",
+        "cardTitle": "3. Fading<br />light",
+        "thumb": "capled",
+        "heading": "A capacitor as a tiny battery",
+        "lede": "With the power on, the capacitor fills up right beside the LED. Switch the power off and the capacitor takes over, pushing its charge through the LED, which fades as the capacitor empties.",
+        "features": [
+          [
+            "cap",
+            "It keeps the LED going for a moment"
+          ],
+          [
+            "led",
+            "The LED fades as it empties"
+          ],
+          [
+            "bolt",
+            "Bigger capacitor, longer glow"
+          ]
+        ],
+        "params": [
+          null
+        ],
+        "live": true,
+        "chart": true,
+        "callouts": [
+          {
+            "anchor": "part:battery",
+            "icon": "battery",
+            "title": "Power Supply",
+            "body": "Switch it off and<br />watch the LED.",
+            "x": -505,
+            "y": -372,
+            "w": 250,
+            "side": "bottom",
+            "at": 90,
+            "leg": 40,
+            "ring": true
+          },
+          {
+            "anchor": "part:c1",
+            "icon": "cap",
+            "title": "Capacitor",
+            "body": "Click it to try a<br />bigger or smaller one.",
+            "x": -160,
+            "y": -372,
+            "w": 250,
+            "side": "bottom",
+            "at": 150,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:led-red",
+            "icon": "led",
+            "title": "LED",
+            "body": "Runs on the capacitor<br />once the power’s off.",
+            "x": 210,
+            "y": -372,
+            "w": 250,
+            "side": "bottom",
+            "at": 50,
+            "leg": 30,
+            "ring": true
+          }
+        ]
+      },
+      "omittedExpressions": 7
+    }
+  ]
+}

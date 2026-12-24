@@ -1,0 +1,48 @@
+## Learning objectives
+
+Distinguish a topic from a work queue. Predict how an email outage affects checkout. Explain how to recover publication and prevent duplicate credits.
+
+## Prerequisites
+
+You should know how one service can call another and wait for a reply.
+
+## Theory
+
+A bookshop can email a receipt minutes after a sale. If checkout waits for the email provider, an outage can prevent the shop from taking orders.
+
+With **publish/subscribe**, the publisher reports a fact. The OrderPlaced topic carries news of accepted orders. Each subscription gets a separate copy. Workers serving the same subscription can share a queue.
+
+Decide which commitments can wait. A shop promising immediate availability must check or reserve stock before making that promise. This example allows reservation after acceptance.
+
+## Step by step
+
+1. Trace four calls from Orders and record the response time.
+2. Select the email outage. Identify who ultimately receives an error.
+3. Find the new topic and count its outgoing branches.
+4. Sketch another email worker. Explain why there are still four subscriptions.
+5. Compare the publisher’s target count before and after risk screening joins.
+6. Find the paused branch and predict what will be waiting at recovery.
+7. Follow the second delivery to loyalty. Choose a record that would identify a duplicate.
+8. Pause at the outbox. Locate the event if the process stops just after commit.
+9. Follow the analytics cursor back through 30 days. Check which branch replays history.
+10. Count five recipients and name one task each can perform after the buyer receives a reply.
+
+## Experiment
+
+Switch between steps 2 and 6. The same outage first rejects checkout and later leaves it running. Now compare steps 1 and 3. Waiting drops from 920 to 140 ms, a saving of 780 ms. Email still takes its own time to finish.
+
+## Common misconceptions
+
+**Does an outbox eliminate duplicates?** A relay can publish successfully and stop before marking the record as sent. Its next attempt may publish the same ID again.
+
+**Is replay always safe?** Rebuilding a report in a fresh table has different consequences from sending customers their old receipts again.
+
+## Glossary
+
+- A **transactional outbox** records an event in the same transaction as the order.
+- **Idempotence** means repeating the same operation leaves the same final result.
+- **Eventual consistency** allows temporary differences while updates propagate and converge.
+
+## Model limitations
+
+Times are illustrative. Step 8 uses 145 ms for the outbox variant. Step 9 returns to the simplified diagram. Repeating arrows show paths rather than exact scheduling. Replay requires adequate retention and access.

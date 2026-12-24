@@ -1,0 +1,50 @@
+## Learning objectives
+
+- Calculate excess payout when accounting lags.
+- Compare two orders of accounting and payment.
+- Choose safeguards for prices, backing and withdrawals.
+
+## Prerequisites
+
+Understand blockchain transactions and ledger entries. ETH is Ethereum’s native asset.
+
+## Theory
+
+Separate two questions. How much does the fund hold and how much may this user withdraw? In a 100 ETH fund one member may claim just 1 ETH. Payment while the claim remains open leaves the records inconsistent.
+
+In decentralized finance (DeFi), contracts also depend on prices and messages from other chains. Each decision needs trusted inputs and conditions that must always hold. Deployed code can be hard to change without an upgrade mechanism.
+
+## Step by step
+
+1. **A fund governed by code.** A user deposits ETH. A smart contract is a program stored on the chain. Execution nodes apply the same rules to compute its new state.
+2. **The DAO fund.** In 2016 investors contributed about 12 million ETH and voted on spending. Distinguish pooled assets from each member’s withdrawal rights.
+3. **A stale ledger.** Return to the 100 ETH example. Passing control outside before updating the ledger lets a nested call see an old entitlement. The fund pays 10 ETH against a claim of 1 ETH.
+4. **The June 17 incident.** In 2016 reentrancy in The DAO’s split mechanism diverted about 3.6 million ETH to a child fund. The remainder is estimated from the initial total.
+5. **Update before paying.** Reset the example. Check the claim, record a zero balance, then transfer 1 ETH. A nested call sees no remaining entitlement. Revert the update if payment fails.
+6. **A network rule change.** In July 2016 one Ethereum branch moved DAO assets into a refund contract by a rule change. The branch retaining the old rules became Ethereum Classic.
+7. **A single-transaction loan.** The lender requires its 10 million USD plus a fee back before the transaction ends. A failed final check reverts the transaction. Execution fees can still apply.
+8. **One unchecked update.** In the 2023 Euler incident one state change lacked a solvency check. About 197 million USD left and was later returned. Check coverage after every relevant change.
+9. **Where does price come from?.** A thin market can quote twice the price even when selling the entire position at that price is unlikely. Mango illustrates valuation risk. Compare sources and check freshness.
+10. **Where is the backing?.** A bridge must verify evidence of locked assets before issuing tokens on another chain. In the Wormhole incident 120,000 wrapped ETH were issued without matching backing.
+11. **Limit outflows.** A sample fund holds 320 million USD. A shared daily limit across all withdrawal paths caps that day’s outflow at 10 million USD. A 48-hour delay allows review of changes.
+12. **Check before relying.** Return to 100 ETH before withdrawal. Reconcile claims, verify external data and limit outflows. Audits can catch mistakes, and monitoring remains necessary after deployment.
+
+## Experiment
+
+Compare steps 3 and 5 from the same starting balance. Subtract 1 ETH from total payouts to find the excess. At step 11, if 7 million USD has already left today, 3 million USD remains available under the cap.
+
+## Common misconceptions
+
+Repaying a flash loan establishes that the lender’s condition passed. Another contract can still misprice collateral. A daily cap also cannot bound cumulative losses over many days.
+
+## Glossary
+
+- Reentrancy means control returns to a contract before an earlier call finishes.
+
+- An oracle supplies data such as prices to a contract.
+
+- A bridge relays information across chains. Wrapped ETH represents ETH.
+
+## Model limitations
+
+Each incident is separate. Historical amounts are rounded as in the source lesson. The 100 ETH fund and daily cap are independent examples. The diagram neither executes contract code nor reproduces exploits.

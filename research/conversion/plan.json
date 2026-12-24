@@ -1,0 +1,4623 @@
+{
+  "generatedAt": "2026-12-24T08:19:38.862Z",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "courses": {
+    "electronics": {
+      "title": {
+        "vi": "Điện tử",
+        "en": "Electronics"
+      },
+      "modules": {
+        "basics": {
+          "vi": "Nền tảng mạch điện",
+          "en": "Circuit basics"
+        },
+        "resistors": {
+          "vi": "Điện trở",
+          "en": "Resistors"
+        },
+        "leds-diodes": {
+          "vi": "LED và diode",
+          "en": "LEDs and diodes"
+        },
+        "capacitors": {
+          "vi": "Tụ điện",
+          "en": "Capacitors"
+        },
+        "switches": {
+          "vi": "Công tắc và nút nhấn",
+          "en": "Switches and buttons"
+        },
+        "transistors": {
+          "vi": "Transistor",
+          "en": "Transistors"
+        },
+        "sensors": {
+          "vi": "Cảm biến",
+          "en": "Sensors"
+        },
+        "op-amps": {
+          "vi": "Op-amp và bộ so sánh",
+          "en": "Op-amps and comparators"
+        },
+        "timer-555": {
+          "vi": "IC định thời 555",
+          "en": "The 555 timer"
+        },
+        "digital-logic": {
+          "vi": "Logic và điện tử số",
+          "en": "Logic and digital"
+        }
+      }
+    },
+    "arduino": {
+      "title": {
+        "vi": "Arduino",
+        "en": "Arduino"
+      },
+      "modules": {
+        "getting-started": {
+          "vi": "Làm quen với bo mạch",
+          "en": "Getting started"
+        },
+        "inputs": {
+          "vi": "Đọc cảm biến và nút nhấn",
+          "en": "Inputs and sensors"
+        },
+        "sound-motion": {
+          "vi": "Âm thanh và chuyển động",
+          "en": "Sound and motion"
+        },
+        "projects": {
+          "vi": "Dự án",
+          "en": "Projects"
+        }
+      }
+    },
+    "system-design": {
+      "title": {
+        "vi": "Thiết kế hệ thống",
+        "en": "System design"
+      },
+      "modules": {
+        "foundations": {
+          "vi": "Nền tảng",
+          "en": "Foundations"
+        },
+        "scaling": {
+          "vi": "Mở rộng quy mô",
+          "en": "Scaling"
+        },
+        "data-storage": {
+          "vi": "Dữ liệu và lưu trữ",
+          "en": "Data and storage"
+        },
+        "communication": {
+          "vi": "Giao tiếp giữa dịch vụ",
+          "en": "Communication"
+        },
+        "reliability": {
+          "vi": "Độ tin cậy",
+          "en": "Reliability"
+        },
+        "architecture": {
+          "vi": "Kiến trúc",
+          "en": "Architecture"
+        },
+        "security": {
+          "vi": "Bảo mật",
+          "en": "Security"
+        },
+        "shipping": {
+          "vi": "Phát hành phần mềm",
+          "en": "Shipping"
+        },
+        "whole-systems": {
+          "vi": "Thiết kế trọn hệ thống",
+          "en": "Whole systems"
+        },
+        "blueprints": {
+          "vi": "Bản thiết kế mẫu",
+          "en": "Blueprints"
+        },
+        "practice-incidents": {
+          "vi": "Thực hành: xử lý sự cố",
+          "en": "Practice: fix the incident"
+        },
+        "practice-weak-points": {
+          "vi": "Thực hành: tìm điểm yếu",
+          "en": "Practice: spot the weak point"
+        },
+        "practice-drills": {
+          "vi": "Thực hành: tính nhanh",
+          "en": "Practice: do the math"
+        },
+        "practice-checks": {
+          "vi": "Thực hành: kiểm tra nhanh",
+          "en": "Practice: quick check"
+        }
+      }
+    },
+    "security": {
+      "title": {
+        "vi": "Bảo mật",
+        "en": "Security"
+      },
+      "modules": {
+        "stakes": {
+          "vi": "Bức tranh toàn cảnh",
+          "en": "The stakes"
+        },
+        "secret-codes": {
+          "vi": "Mã hóa đối xứng và băm",
+          "en": "Secret codes"
+        },
+        "public-keys": {
+          "vi": "Mật mã khóa công khai",
+          "en": "Public keys"
+        },
+        "https-web": {
+          "vi": "HTTPS và web",
+          "en": "HTTPS and the web"
+        },
+        "wifi": {
+          "vi": "Wi-Fi và mạng công cộng",
+          "en": "Wi-Fi and the café"
+        },
+        "identity": {
+          "vi": "Đăng nhập và định danh",
+          "en": "Logins and identity"
+        },
+        "breaking-software": {
+          "vi": "Lỗ hổng phần mềm",
+          "en": "Breaking software"
+        },
+        "money": {
+          "vi": "Thanh toán",
+          "en": "Money"
+        },
+        "cryptocurrency": {
+          "vi": "Tiền mã hóa",
+          "en": "Cryptocurrency"
+        },
+        "infrastructure": {
+          "vi": "Hạ tầng trọng yếu",
+          "en": "Critical infrastructure"
+        },
+        "ai-age": {
+          "vi": "Thời đại AI",
+          "en": "The AI age"
+        },
+        "quantum": {
+          "vi": "Máy tính lượng tử",
+          "en": "Quantum computers"
+        },
+        "post-quantum": {
+          "vi": "Hậu lượng tử",
+          "en": "Post-quantum"
+        },
+        "whole-systems": {
+          "vi": "Trọn hệ thống",
+          "en": "Whole systems"
+        }
+      }
+    }
+  },
+  "lessons": [
+    {
+      "lessonId": "closed-loop",
+      "courseId": "electronics",
+      "moduleId": "basics",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "done",
+      "title": "Open and closed circuits",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "closed-loop",
+          "url": "https://electronics-101-six.vercel.app/closed-loop"
+        }
+      ],
+      "order": 1,
+      "brief": "research/conversion/briefs/closed-loop.json"
+    },
+    {
+      "lessonId": "conductors",
+      "courseId": "electronics",
+      "moduleId": "basics",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "new",
+      "title": "Conductors & insulators",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "conductors",
+          "url": "https://electronics-101-six.vercel.app/conductors"
+        }
+      ],
+      "order": 2,
+      "brief": "research/conversion/briefs/conductors.json"
+    },
+    {
+      "lessonId": "ohms-law",
+      "courseId": "electronics",
+      "moduleId": "basics",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "enrich",
+      "title": "Volts, amps & ohms",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "ohms-law",
+          "url": "https://electronics-101-six.vercel.app/ohms-law"
+        }
+      ],
+      "order": 3,
+      "brief": "research/conversion/briefs/ohms-law.json"
+    },
+    {
+      "lessonId": "circuit-types",
+      "courseId": "electronics",
+      "moduleId": "basics",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "new",
+      "title": "Types of circuit",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "circuit-types",
+          "url": "https://electronics-101-six.vercel.app/circuit-types"
+        }
+      ],
+      "order": 4,
+      "brief": "research/conversion/briefs/circuit-types.json"
+    },
+    {
+      "lessonId": "cells",
+      "courseId": "electronics",
+      "moduleId": "basics",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "new",
+      "title": "Batteries: series & parallel",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "cells",
+          "url": "https://electronics-101-six.vercel.app/cells"
+        }
+      ],
+      "order": 5,
+      "brief": "research/conversion/briefs/cells.json"
+    },
+    {
+      "lessonId": "ac-dc",
+      "courseId": "electronics",
+      "moduleId": "basics",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "new",
+      "title": "AC and DC",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "ac-dc",
+          "url": "https://electronics-101-six.vercel.app/ac-dc"
+        }
+      ],
+      "order": 6,
+      "brief": "research/conversion/briefs/ac-dc.json"
+    },
+    {
+      "lessonId": "breadboard",
+      "courseId": "electronics",
+      "moduleId": "basics",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "new",
+      "title": "Using a breadboard",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "breadboard",
+          "url": "https://electronics-101-six.vercel.app/breadboard"
+        }
+      ],
+      "order": 7,
+      "brief": "research/conversion/briefs/breadboard.json"
+    },
+    {
+      "lessonId": "multimeter",
+      "courseId": "electronics",
+      "moduleId": "basics",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "new",
+      "title": "Using a multimeter",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "multimeter",
+          "url": "https://electronics-101-six.vercel.app/multimeter"
+        }
+      ],
+      "order": 8,
+      "brief": "research/conversion/briefs/multimeter.json"
+    },
+    {
+      "lessonId": "kirchhoff",
+      "courseId": "electronics",
+      "moduleId": "basics",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "new",
+      "title": "Kirchhoff’s two rules",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "kirchhoff",
+          "url": "https://electronics-101-six.vercel.app/kirchhoff"
+        }
+      ],
+      "order": 9,
+      "brief": "research/conversion/briefs/kirchhoff.json"
+    },
+    {
+      "lessonId": "resistor",
+      "courseId": "electronics",
+      "moduleId": "resistors",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "new",
+      "title": "How a resistor works",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "resistor",
+          "url": "https://electronics-101-six.vercel.app/resistor"
+        }
+      ],
+      "order": 1,
+      "brief": "research/conversion/briefs/resistor.json"
+    },
+    {
+      "lessonId": "colour-code",
+      "courseId": "electronics",
+      "moduleId": "resistors",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "new",
+      "title": "Read the colour code",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "colour-code",
+          "url": "https://electronics-101-six.vercel.app/colour-code"
+        }
+      ],
+      "order": 2,
+      "brief": "research/conversion/briefs/colour-code.json"
+    },
+    {
+      "lessonId": "series-parallel",
+      "courseId": "electronics",
+      "moduleId": "resistors",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "enrich",
+      "title": "Resistors in series",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "series",
+          "url": "https://electronics-101-six.vercel.app/series"
+        },
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "parallel",
+          "url": "https://electronics-101-six.vercel.app/parallel"
+        }
+      ],
+      "order": 3,
+      "brief": "research/conversion/briefs/series-parallel.json"
+    },
+    {
+      "lessonId": "e12",
+      "courseId": "electronics",
+      "moduleId": "resistors",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "new",
+      "title": "Standard values (E12)",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "e12",
+          "url": "https://electronics-101-six.vercel.app/e12"
+        }
+      ],
+      "order": 4,
+      "brief": "research/conversion/briefs/e12.json"
+    },
+    {
+      "lessonId": "divider",
+      "courseId": "electronics",
+      "moduleId": "resistors",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "new",
+      "title": "Voltage divider",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "divider",
+          "url": "https://electronics-101-six.vercel.app/divider"
+        }
+      ],
+      "order": 5,
+      "brief": "research/conversion/briefs/divider.json"
+    },
+    {
+      "lessonId": "pot",
+      "courseId": "electronics",
+      "moduleId": "resistors",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "new",
+      "title": "Variable resistor",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "pot",
+          "url": "https://electronics-101-six.vercel.app/pot"
+        }
+      ],
+      "order": 6,
+      "brief": "research/conversion/briefs/pot.json"
+    },
+    {
+      "lessonId": "pullup",
+      "courseId": "electronics",
+      "moduleId": "resistors",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "new",
+      "title": "Pull-up and pull-down",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "pullup",
+          "url": "https://electronics-101-six.vercel.app/pullup"
+        }
+      ],
+      "order": 7,
+      "brief": "research/conversion/briefs/pullup.json"
+    },
+    {
+      "lessonId": "power",
+      "courseId": "electronics",
+      "moduleId": "resistors",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "new",
+      "title": "Power and heat",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "power",
+          "url": "https://electronics-101-six.vercel.app/power"
+        }
+      ],
+      "order": 8,
+      "brief": "research/conversion/briefs/power.json"
+    },
+    {
+      "lessonId": "bridge",
+      "courseId": "electronics",
+      "moduleId": "resistors",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "new",
+      "title": "Wheatstone bridge",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "bridge",
+          "url": "https://electronics-101-six.vercel.app/bridge"
+        }
+      ],
+      "order": 9,
+      "brief": "research/conversion/briefs/bridge.json"
+    },
+    {
+      "lessonId": "led-polarity",
+      "courseId": "electronics",
+      "moduleId": "leds-diodes",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "new",
+      "title": "One way only",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "led-polarity",
+          "url": "https://electronics-101-six.vercel.app/led-polarity"
+        }
+      ],
+      "order": 1,
+      "brief": "research/conversion/briefs/led-polarity.json"
+    },
+    {
+      "lessonId": "led-colours",
+      "courseId": "electronics",
+      "moduleId": "leds-diodes",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "new",
+      "title": "Colours and volts",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "led-colours",
+          "url": "https://electronics-101-six.vercel.app/led-colours"
+        }
+      ],
+      "order": 2,
+      "brief": "research/conversion/briefs/led-colours.json"
+    },
+    {
+      "lessonId": "led-burn",
+      "courseId": "electronics",
+      "moduleId": "leds-diodes",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "new",
+      "title": "Too much current",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "led-burn",
+          "url": "https://electronics-101-six.vercel.app/led-burn"
+        }
+      ],
+      "order": 3,
+      "brief": "research/conversion/briefs/led-burn.json"
+    },
+    {
+      "lessonId": "diode",
+      "courseId": "electronics",
+      "moduleId": "leds-diodes",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "new",
+      "title": "The plain diode",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "diode",
+          "url": "https://electronics-101-six.vercel.app/diode"
+        }
+      ],
+      "order": 4,
+      "brief": "research/conversion/briefs/diode.json"
+    },
+    {
+      "lessonId": "zener",
+      "courseId": "electronics",
+      "moduleId": "leds-diodes",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "new",
+      "title": "Zener diode",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "zener",
+          "url": "https://electronics-101-six.vercel.app/zener"
+        }
+      ],
+      "order": 5,
+      "brief": "research/conversion/briefs/zener.json"
+    },
+    {
+      "lessonId": "rectifier",
+      "courseId": "electronics",
+      "moduleId": "leds-diodes",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "new",
+      "title": "Bridge rectifier",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "rectifier",
+          "url": "https://electronics-101-six.vercel.app/rectifier"
+        }
+      ],
+      "order": 6,
+      "brief": "research/conversion/briefs/rectifier.json"
+    },
+    {
+      "lessonId": "led-series",
+      "courseId": "electronics",
+      "moduleId": "leds-diodes",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "new",
+      "title": "LEDs in series",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "led-series",
+          "url": "https://electronics-101-six.vercel.app/led-series"
+        }
+      ],
+      "order": 7,
+      "brief": "research/conversion/briefs/led-series.json"
+    },
+    {
+      "lessonId": "rgb",
+      "courseId": "electronics",
+      "moduleId": "leds-diodes",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "new",
+      "title": "RGB colour mixing",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "rgb",
+          "url": "https://electronics-101-six.vercel.app/rgb"
+        }
+      ],
+      "order": 8,
+      "brief": "research/conversion/briefs/rgb.json"
+    },
+    {
+      "lessonId": "cap-tank",
+      "courseId": "electronics",
+      "moduleId": "capacitors",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "new",
+      "title": "Like a water tank",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "cap-tank",
+          "url": "https://electronics-101-six.vercel.app/cap-tank"
+        }
+      ],
+      "order": 1,
+      "brief": "research/conversion/briefs/cap-tank.json"
+    },
+    {
+      "lessonId": "rc-circuit",
+      "courseId": "electronics",
+      "moduleId": "capacitors",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "enrich",
+      "title": "Charge it up",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "cap-charge",
+          "url": "https://electronics-101-six.vercel.app/cap-charge"
+        },
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "cap-fade",
+          "url": "https://electronics-101-six.vercel.app/cap-fade"
+        }
+      ],
+      "order": 2,
+      "brief": "research/conversion/briefs/rc-circuit.json"
+    },
+    {
+      "lessonId": "cap-flash",
+      "courseId": "electronics",
+      "moduleId": "capacitors",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "new",
+      "title": "Only while charging",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "cap-flash",
+          "url": "https://electronics-101-six.vercel.app/cap-flash"
+        }
+      ],
+      "order": 3,
+      "brief": "research/conversion/briefs/cap-flash.json"
+    },
+    {
+      "lessonId": "cap-pair",
+      "courseId": "electronics",
+      "moduleId": "capacitors",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "new",
+      "title": "In series & parallel",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "cap-pair",
+          "url": "https://electronics-101-six.vercel.app/cap-pair"
+        }
+      ],
+      "order": 4,
+      "brief": "research/conversion/briefs/cap-pair.json"
+    },
+    {
+      "lessonId": "cap-smooth",
+      "courseId": "electronics",
+      "moduleId": "capacitors",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "new",
+      "title": "Smoothing",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "cap-smooth",
+          "url": "https://electronics-101-six.vercel.app/cap-smooth"
+        }
+      ],
+      "order": 5,
+      "brief": "research/conversion/briefs/cap-smooth.json"
+    },
+    {
+      "lessonId": "cap-delay",
+      "courseId": "electronics",
+      "moduleId": "capacitors",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "new",
+      "title": "Timed delay",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "cap-delay",
+          "url": "https://electronics-101-six.vercel.app/cap-delay"
+        }
+      ],
+      "order": 6,
+      "brief": "research/conversion/briefs/cap-delay.json"
+    },
+    {
+      "lessonId": "cap-code",
+      "courseId": "electronics",
+      "moduleId": "capacitors",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "new",
+      "title": "Reading the code",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "cap-code",
+          "url": "https://electronics-101-six.vercel.app/cap-code"
+        }
+      ],
+      "order": 7,
+      "brief": "research/conversion/briefs/cap-code.json"
+    },
+    {
+      "lessonId": "flasher",
+      "courseId": "electronics",
+      "moduleId": "capacitors",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "new",
+      "title": "Two flashing LEDs",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "flasher",
+          "url": "https://electronics-101-six.vercel.app/flasher"
+        }
+      ],
+      "order": 8,
+      "brief": "research/conversion/briefs/flasher.json"
+    },
+    {
+      "lessonId": "push-button",
+      "courseId": "electronics",
+      "moduleId": "switches",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "new",
+      "title": "Push to light",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "push-button",
+          "url": "https://electronics-101-six.vercel.app/push-button"
+        }
+      ],
+      "order": 1,
+      "brief": "research/conversion/briefs/push-button.json"
+    },
+    {
+      "lessonId": "slide-switch",
+      "courseId": "electronics",
+      "moduleId": "switches",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "new",
+      "title": "Slide switch",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "slide-switch",
+          "url": "https://electronics-101-six.vercel.app/slide-switch"
+        }
+      ],
+      "order": 2,
+      "brief": "research/conversion/briefs/slide-switch.json"
+    },
+    {
+      "lessonId": "and-or",
+      "courseId": "electronics",
+      "moduleId": "switches",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "new",
+      "title": "AND & OR",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "and-or",
+          "url": "https://electronics-101-six.vercel.app/and-or"
+        }
+      ],
+      "order": 3,
+      "brief": "research/conversion/briefs/and-or.json"
+    },
+    {
+      "lessonId": "two-way",
+      "courseId": "electronics",
+      "moduleId": "switches",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "new",
+      "title": "Two-way switch",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "two-way",
+          "url": "https://electronics-101-six.vercel.app/two-way"
+        }
+      ],
+      "order": 4,
+      "brief": "research/conversion/briefs/two-way.json"
+    },
+    {
+      "lessonId": "transistor-control",
+      "courseId": "electronics",
+      "moduleId": "transistors",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "new",
+      "title": "Current control",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "transistor-control",
+          "url": "https://electronics-101-six.vercel.app/transistor-control"
+        }
+      ],
+      "order": 1,
+      "brief": "research/conversion/briefs/transistor-control.json"
+    },
+    {
+      "lessonId": "transistor-switch",
+      "courseId": "electronics",
+      "moduleId": "transistors",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "new",
+      "title": "A current switch",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "transistor-switch",
+          "url": "https://electronics-101-six.vercel.app/transistor-switch"
+        }
+      ],
+      "order": 2,
+      "brief": "research/conversion/briefs/transistor-switch.json"
+    },
+    {
+      "lessonId": "transistor-gain",
+      "courseId": "electronics",
+      "moduleId": "transistors",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "new",
+      "title": "Current gain",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "transistor-gain",
+          "url": "https://electronics-101-six.vercel.app/transistor-gain"
+        }
+      ],
+      "order": 3,
+      "brief": "research/conversion/briefs/transistor-gain.json"
+    },
+    {
+      "lessonId": "npn-pnp",
+      "courseId": "electronics",
+      "moduleId": "transistors",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "new",
+      "title": "NPN and PNP",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "npn-pnp",
+          "url": "https://electronics-101-six.vercel.app/npn-pnp"
+        }
+      ],
+      "order": 4,
+      "brief": "research/conversion/briefs/npn-pnp.json"
+    },
+    {
+      "lessonId": "darlington",
+      "courseId": "electronics",
+      "moduleId": "transistors",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "new",
+      "title": "Touch switch",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "darlington",
+          "url": "https://electronics-101-six.vercel.app/darlington"
+        }
+      ],
+      "order": 5,
+      "brief": "research/conversion/briefs/darlington.json"
+    },
+    {
+      "lessonId": "transistor-not",
+      "courseId": "electronics",
+      "moduleId": "transistors",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "new",
+      "title": "Turn it round: NOT",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "transistor-not",
+          "url": "https://electronics-101-six.vercel.app/transistor-not"
+        }
+      ],
+      "order": 6,
+      "brief": "research/conversion/briefs/transistor-not.json"
+    },
+    {
+      "lessonId": "ldr-meter",
+      "courseId": "electronics",
+      "moduleId": "sensors",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "new",
+      "title": "Light sensor",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "ldr-meter",
+          "url": "https://electronics-101-six.vercel.app/ldr-meter"
+        }
+      ],
+      "order": 1,
+      "brief": "research/conversion/briefs/ldr-meter.json"
+    },
+    {
+      "lessonId": "night-light",
+      "courseId": "electronics",
+      "moduleId": "sensors",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "new",
+      "title": "Night light",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "night-light",
+          "url": "https://electronics-101-six.vercel.app/night-light"
+        }
+      ],
+      "order": 2,
+      "brief": "research/conversion/briefs/night-light.json"
+    },
+    {
+      "lessonId": "thermistor",
+      "courseId": "electronics",
+      "moduleId": "sensors",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "new",
+      "title": "Temperature sensor",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "thermistor",
+          "url": "https://electronics-101-six.vercel.app/thermistor"
+        }
+      ],
+      "order": 3,
+      "brief": "research/conversion/briefs/thermistor.json"
+    },
+    {
+      "lessonId": "reed",
+      "courseId": "electronics",
+      "moduleId": "sensors",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "new",
+      "title": "Reed switch",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "reed",
+          "url": "https://electronics-101-six.vercel.app/reed"
+        }
+      ],
+      "order": 4,
+      "brief": "research/conversion/briefs/reed.json"
+    },
+    {
+      "lessonId": "heat-alarm",
+      "courseId": "electronics",
+      "moduleId": "sensors",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "new",
+      "title": "Heat alarm",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "heat-alarm",
+          "url": "https://electronics-101-six.vercel.app/heat-alarm"
+        }
+      ],
+      "order": 5,
+      "brief": "research/conversion/briefs/heat-alarm.json"
+    },
+    {
+      "lessonId": "night-set",
+      "courseId": "electronics",
+      "moduleId": "sensors",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "new",
+      "title": "Adjustable night light",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "night-set",
+          "url": "https://electronics-101-six.vercel.app/night-set"
+        }
+      ],
+      "order": 6,
+      "brief": "research/conversion/briefs/night-set.json"
+    },
+    {
+      "lessonId": "hall",
+      "courseId": "electronics",
+      "moduleId": "sensors",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "new",
+      "title": "Hall-effect sensor",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "hall",
+          "url": "https://electronics-101-six.vercel.app/hall"
+        }
+      ],
+      "order": 7,
+      "brief": "research/conversion/briefs/hall.json"
+    },
+    {
+      "lessonId": "opamp-compare",
+      "courseId": "electronics",
+      "moduleId": "op-amps",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "new",
+      "title": "An op-amp compares",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "opamp-compare",
+          "url": "https://electronics-101-six.vercel.app/opamp-compare"
+        }
+      ],
+      "order": 1,
+      "brief": "research/conversion/briefs/opamp-compare.json"
+    },
+    {
+      "lessonId": "follower",
+      "courseId": "electronics",
+      "moduleId": "op-amps",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "new",
+      "title": "Voltage follower",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "follower",
+          "url": "https://electronics-101-six.vercel.app/follower"
+        }
+      ],
+      "order": 2,
+      "brief": "research/conversion/briefs/follower.json"
+    },
+    {
+      "lessonId": "amplifier",
+      "courseId": "electronics",
+      "moduleId": "op-amps",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "new",
+      "title": "Amplifier with gain",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "amplifier",
+          "url": "https://electronics-101-six.vercel.app/amplifier"
+        }
+      ],
+      "order": 3,
+      "brief": "research/conversion/briefs/amplifier.json"
+    },
+    {
+      "lessonId": "comparator",
+      "courseId": "electronics",
+      "moduleId": "op-amps",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "new",
+      "title": "Comparator night light",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "comparator",
+          "url": "https://electronics-101-six.vercel.app/comparator"
+        }
+      ],
+      "order": 4,
+      "brief": "research/conversion/briefs/comparator.json"
+    },
+    {
+      "lessonId": "schmitt",
+      "courseId": "electronics",
+      "moduleId": "op-amps",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "new",
+      "title": "Hysteresis (Schmitt trigger)",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "schmitt",
+          "url": "https://electronics-101-six.vercel.app/schmitt"
+        }
+      ],
+      "order": 5,
+      "brief": "research/conversion/briefs/schmitt.json"
+    },
+    {
+      "lessonId": "monostable",
+      "courseId": "electronics",
+      "moduleId": "timer-555",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "new",
+      "title": "One-shot timer",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "monostable",
+          "url": "https://electronics-101-six.vercel.app/monostable"
+        }
+      ],
+      "order": 1,
+      "brief": "research/conversion/briefs/monostable.json"
+    },
+    {
+      "lessonId": "astable",
+      "courseId": "electronics",
+      "moduleId": "timer-555",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "new",
+      "title": "Flasher and duty cycle",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "astable",
+          "url": "https://electronics-101-six.vercel.app/astable"
+        }
+      ],
+      "order": 2,
+      "brief": "research/conversion/briefs/astable.json"
+    },
+    {
+      "lessonId": "tone",
+      "courseId": "electronics",
+      "moduleId": "timer-555",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "new",
+      "title": "Tone generator",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "tone",
+          "url": "https://electronics-101-six.vercel.app/tone"
+        }
+      ],
+      "order": 3,
+      "brief": "research/conversion/briefs/tone.json"
+    },
+    {
+      "lessonId": "pwm",
+      "courseId": "electronics",
+      "moduleId": "timer-555",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "new",
+      "title": "PWM dimmer",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "pwm",
+          "url": "https://electronics-101-six.vercel.app/pwm"
+        }
+      ],
+      "order": 4,
+      "brief": "research/conversion/briefs/pwm.json"
+    },
+    {
+      "lessonId": "logic-gates",
+      "courseId": "electronics",
+      "moduleId": "digital-logic",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "enrich",
+      "title": "Logic gates",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "gates",
+          "url": "https://electronics-101-six.vercel.app/gates"
+        }
+      ],
+      "order": 1,
+      "brief": "research/conversion/briefs/logic-gates.json"
+    },
+    {
+      "lessonId": "nand",
+      "courseId": "electronics",
+      "moduleId": "digital-logic",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "new",
+      "title": "NAND builds everything",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "nand",
+          "url": "https://electronics-101-six.vercel.app/nand"
+        }
+      ],
+      "order": 2,
+      "brief": "research/conversion/briefs/nand.json"
+    },
+    {
+      "lessonId": "logic-levels",
+      "courseId": "electronics",
+      "moduleId": "digital-logic",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "new",
+      "title": "What counts as a 1",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "logic-levels",
+          "url": "https://electronics-101-six.vercel.app/logic-levels"
+        }
+      ],
+      "order": 3,
+      "brief": "research/conversion/briefs/logic-levels.json"
+    },
+    {
+      "lessonId": "latch",
+      "courseId": "electronics",
+      "moduleId": "digital-logic",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "new",
+      "title": "A latch that remembers",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "latch",
+          "url": "https://electronics-101-six.vercel.app/latch"
+        }
+      ],
+      "order": 4,
+      "brief": "research/conversion/briefs/latch.json"
+    },
+    {
+      "lessonId": "counter",
+      "courseId": "electronics",
+      "moduleId": "digital-logic",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "new",
+      "title": "Binary counter",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "counter",
+          "url": "https://electronics-101-six.vercel.app/counter"
+        }
+      ],
+      "order": 5,
+      "brief": "research/conversion/briefs/counter.json"
+    },
+    {
+      "lessonId": "display",
+      "courseId": "electronics",
+      "moduleId": "digital-logic",
+      "family": "circuit",
+      "renderer": "2d",
+      "action": "new",
+      "title": "7-segment display",
+      "sources": [
+        {
+          "site": "electronics-101-six.vercel.app",
+          "sourceId": "display",
+          "url": "https://electronics-101-six.vercel.app/display"
+        }
+      ],
+      "order": 6,
+      "brief": "research/conversion/briefs/display.json"
+    },
+    {
+      "lessonId": "arduino-board",
+      "courseId": "arduino",
+      "moduleId": "getting-started",
+      "family": "arduino",
+      "renderer": "2d",
+      "action": "new",
+      "title": "Meet the board",
+      "sources": [
+        {
+          "site": "learn-arduino-red.vercel.app",
+          "sourceId": "board",
+          "url": "https://learn-arduino-red.vercel.app/"
+        }
+      ],
+      "order": 1,
+      "brief": "research/conversion/briefs/arduino-board.json"
+    },
+    {
+      "lessonId": "arduino-blink",
+      "courseId": "arduino",
+      "moduleId": "getting-started",
+      "family": "arduino",
+      "renderer": "2d",
+      "action": "new",
+      "title": "Blink an LED",
+      "sources": [
+        {
+          "site": "learn-arduino-red.vercel.app",
+          "sourceId": "blink",
+          "url": "https://learn-arduino-red.vercel.app/#blink"
+        }
+      ],
+      "order": 2,
+      "brief": "research/conversion/briefs/arduino-blink.json"
+    },
+    {
+      "lessonId": "arduino-button",
+      "courseId": "arduino",
+      "moduleId": "getting-started",
+      "family": "arduino",
+      "renderer": "2d",
+      "action": "new",
+      "title": "Push a button",
+      "sources": [
+        {
+          "site": "learn-arduino-red.vercel.app",
+          "sourceId": "button",
+          "url": "https://learn-arduino-red.vercel.app/#button"
+        }
+      ],
+      "order": 3,
+      "brief": "research/conversion/briefs/arduino-button.json"
+    },
+    {
+      "lessonId": "arduino-knob",
+      "courseId": "arduino",
+      "moduleId": "getting-started",
+      "family": "arduino",
+      "renderer": "2d",
+      "action": "new",
+      "title": "Turn a knob",
+      "sources": [
+        {
+          "site": "learn-arduino-red.vercel.app",
+          "sourceId": "knob",
+          "url": "https://learn-arduino-red.vercel.app/#lesson-4"
+        }
+      ],
+      "order": 4,
+      "brief": "research/conversion/briefs/arduino-knob.json"
+    },
+    {
+      "lessonId": "arduino-rgb",
+      "courseId": "arduino",
+      "moduleId": "getting-started",
+      "family": "arduino",
+      "renderer": "2d",
+      "action": "new",
+      "title": "Mix colours",
+      "sources": [
+        {
+          "site": "learn-arduino-red.vercel.app",
+          "sourceId": "rgb",
+          "url": "https://learn-arduino-red.vercel.app/#lesson-5"
+        }
+      ],
+      "order": 5,
+      "brief": "research/conversion/briefs/arduino-rgb.json"
+    },
+    {
+      "lessonId": "arduino-light",
+      "courseId": "arduino",
+      "moduleId": "inputs",
+      "family": "arduino",
+      "renderer": "2d",
+      "action": "new",
+      "title": "Sense light",
+      "sources": [
+        {
+          "site": "learn-arduino-red.vercel.app",
+          "sourceId": "light",
+          "url": "https://learn-arduino-red.vercel.app/#lesson-6"
+        }
+      ],
+      "order": 1,
+      "brief": "research/conversion/briefs/arduino-light.json"
+    },
+    {
+      "lessonId": "arduino-sensor",
+      "courseId": "arduino",
+      "moduleId": "inputs",
+      "family": "arduino",
+      "renderer": "2d",
+      "action": "new",
+      "title": "Read a sensor",
+      "sources": [
+        {
+          "site": "learn-arduino-red.vercel.app",
+          "sourceId": "sensor",
+          "url": "https://learn-arduino-red.vercel.app/#lesson-7"
+        }
+      ],
+      "order": 2,
+      "brief": "research/conversion/briefs/arduino-sensor.json"
+    },
+    {
+      "lessonId": "arduino-sound",
+      "courseId": "arduino",
+      "moduleId": "sound-motion",
+      "family": "arduino",
+      "renderer": "2d",
+      "action": "new",
+      "title": "Make a sound",
+      "sources": [
+        {
+          "site": "learn-arduino-red.vercel.app",
+          "sourceId": "sound",
+          "url": "https://learn-arduino-red.vercel.app/#lesson-8"
+        }
+      ],
+      "order": 1,
+      "brief": "research/conversion/briefs/arduino-sound.json"
+    },
+    {
+      "lessonId": "arduino-piano",
+      "courseId": "arduino",
+      "moduleId": "sound-motion",
+      "family": "arduino",
+      "renderer": "2d",
+      "action": "new",
+      "title": "Mini piano",
+      "sources": [
+        {
+          "site": "learn-arduino-red.vercel.app",
+          "sourceId": "piano",
+          "url": "https://learn-arduino-red.vercel.app/#lesson-9"
+        }
+      ],
+      "order": 2,
+      "brief": "research/conversion/briefs/arduino-piano.json"
+    },
+    {
+      "lessonId": "arduino-motor",
+      "courseId": "arduino",
+      "moduleId": "sound-motion",
+      "family": "arduino",
+      "renderer": "2d",
+      "action": "new",
+      "title": "Control a motor",
+      "sources": [
+        {
+          "site": "learn-arduino-red.vercel.app",
+          "sourceId": "motor",
+          "url": "https://learn-arduino-red.vercel.app/#lesson-10"
+        }
+      ],
+      "order": 3,
+      "brief": "research/conversion/briefs/arduino-motor.json"
+    },
+    {
+      "lessonId": "arduino-heat",
+      "courseId": "arduino",
+      "moduleId": "inputs",
+      "family": "arduino",
+      "renderer": "2d",
+      "action": "new",
+      "title": "Sense heat",
+      "sources": [
+        {
+          "site": "learn-arduino-red.vercel.app",
+          "sourceId": "heat",
+          "url": "https://learn-arduino-red.vercel.app/#lesson-11"
+        }
+      ],
+      "order": 3,
+      "brief": "research/conversion/briefs/arduino-heat.json"
+    },
+    {
+      "lessonId": "arduino-servo",
+      "courseId": "arduino",
+      "moduleId": "sound-motion",
+      "family": "arduino",
+      "renderer": "2d",
+      "action": "new",
+      "title": "Sweep a servo",
+      "sources": [
+        {
+          "site": "learn-arduino-red.vercel.app",
+          "sourceId": "servo",
+          "url": "https://learn-arduino-red.vercel.app/#lesson-12"
+        }
+      ],
+      "order": 4,
+      "brief": "research/conversion/briefs/arduino-servo.json"
+    },
+    {
+      "lessonId": "arduino-stepper",
+      "courseId": "arduino",
+      "moduleId": "sound-motion",
+      "family": "arduino",
+      "renderer": "2d",
+      "action": "new",
+      "title": "Spin the wheel",
+      "sources": [
+        {
+          "site": "learn-arduino-red.vercel.app",
+          "sourceId": "stepper",
+          "url": "https://learn-arduino-red.vercel.app/#lesson-13"
+        }
+      ],
+      "order": 5,
+      "brief": "research/conversion/briefs/arduino-stepper.json"
+    },
+    {
+      "lessonId": "arduino-plant",
+      "courseId": "arduino",
+      "moduleId": "inputs",
+      "family": "arduino",
+      "renderer": "2d",
+      "action": "new",
+      "title": "Smart plant",
+      "sources": [
+        {
+          "site": "learn-arduino-red.vercel.app",
+          "sourceId": "plant",
+          "url": "https://learn-arduino-red.vercel.app/#lesson-14"
+        }
+      ],
+      "order": 4,
+      "brief": "research/conversion/briefs/arduino-plant.json"
+    },
+    {
+      "lessonId": "arduino-force",
+      "courseId": "arduino",
+      "moduleId": "inputs",
+      "family": "arduino",
+      "renderer": "2d",
+      "action": "new",
+      "title": "Feel the force",
+      "sources": [
+        {
+          "site": "learn-arduino-red.vercel.app",
+          "sourceId": "force",
+          "url": "https://learn-arduino-red.vercel.app/#lesson-15"
+        }
+      ],
+      "order": 5,
+      "brief": "research/conversion/briefs/arduino-force.json"
+    },
+    {
+      "lessonId": "arduino-project",
+      "courseId": "arduino",
+      "moduleId": "projects",
+      "family": "arduino",
+      "renderer": "2d",
+      "action": "new",
+      "title": "Build a project",
+      "sources": [
+        {
+          "site": "learn-arduino-red.vercel.app",
+          "sourceId": "project",
+          "url": "https://learn-arduino-red.vercel.app/#lesson-16"
+        }
+      ],
+      "order": 1,
+      "brief": "research/conversion/briefs/arduino-project.json"
+    },
+    {
+      "lessonId": "request-lifecycle",
+      "courseId": "system-design",
+      "moduleId": "foundations",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "How a Request Travels",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "request-lifecycle",
+          "url": "https://designed-to-scale.vercel.app/#/request-lifecycle/1"
+        }
+      ],
+      "order": 1,
+      "brief": "research/conversion/briefs/request-lifecycle.json"
+    },
+    {
+      "lessonId": "latency-throughput",
+      "courseId": "system-design",
+      "moduleId": "foundations",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Latency & Throughput",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "latency-throughput",
+          "url": "https://designed-to-scale.vercel.app/#/latency-throughput/1"
+        }
+      ],
+      "order": 2,
+      "brief": "research/conversion/briefs/latency-throughput.json"
+    },
+    {
+      "lessonId": "napkin-math",
+      "courseId": "system-design",
+      "moduleId": "foundations",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Napkin Math",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "napkin-math",
+          "url": "https://designed-to-scale.vercel.app/#/napkin-math/1"
+        }
+      ],
+      "order": 3,
+      "brief": "research/conversion/briefs/napkin-math.json"
+    },
+    {
+      "lessonId": "vertical-horizontal",
+      "courseId": "system-design",
+      "moduleId": "scaling",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Vertical vs Horizontal",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "vertical-horizontal",
+          "url": "https://designed-to-scale.vercel.app/#/vertical-horizontal/1"
+        }
+      ],
+      "order": 1,
+      "brief": "research/conversion/briefs/vertical-horizontal.json"
+    },
+    {
+      "lessonId": "load-balancing",
+      "courseId": "system-design",
+      "moduleId": "scaling",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Load Balancing",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "load-balancing",
+          "url": "https://designed-to-scale.vercel.app/#/load-balancing/1"
+        }
+      ],
+      "order": 2,
+      "brief": "research/conversion/briefs/load-balancing.json"
+    },
+    {
+      "lessonId": "stateless",
+      "courseId": "system-design",
+      "moduleId": "scaling",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Stateless Services",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "stateless",
+          "url": "https://designed-to-scale.vercel.app/#/stateless/1"
+        }
+      ],
+      "order": 3,
+      "brief": "research/conversion/briefs/stateless.json"
+    },
+    {
+      "lessonId": "caching",
+      "courseId": "system-design",
+      "moduleId": "scaling",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Caching",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "caching",
+          "url": "https://designed-to-scale.vercel.app/#/caching/1"
+        }
+      ],
+      "order": 4,
+      "brief": "research/conversion/briefs/caching.json"
+    },
+    {
+      "lessonId": "cdn",
+      "courseId": "system-design",
+      "moduleId": "scaling",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Content Delivery",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "cdn",
+          "url": "https://designed-to-scale.vercel.app/#/cdn/1"
+        }
+      ],
+      "order": 5,
+      "brief": "research/conversion/briefs/cdn.json"
+    },
+    {
+      "lessonId": "sql-nosql",
+      "courseId": "system-design",
+      "moduleId": "data-storage",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "SQL vs NoSQL",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "sql-nosql",
+          "url": "https://designed-to-scale.vercel.app/#/sql-nosql/1"
+        }
+      ],
+      "order": 1,
+      "brief": "research/conversion/briefs/sql-nosql.json"
+    },
+    {
+      "lessonId": "indexes",
+      "courseId": "system-design",
+      "moduleId": "data-storage",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Indexes",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "indexes",
+          "url": "https://designed-to-scale.vercel.app/#/indexes/1"
+        }
+      ],
+      "order": 2,
+      "brief": "research/conversion/briefs/indexes.json"
+    },
+    {
+      "lessonId": "storage-engines",
+      "courseId": "system-design",
+      "moduleId": "data-storage",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Storage Engines",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "storage-engines",
+          "url": "https://designed-to-scale.vercel.app/#/storage-engines/1"
+        }
+      ],
+      "order": 3,
+      "brief": "research/conversion/briefs/storage-engines.json"
+    },
+    {
+      "lessonId": "replication",
+      "courseId": "system-design",
+      "moduleId": "data-storage",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Replication",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "replication",
+          "url": "https://designed-to-scale.vercel.app/#/replication/1"
+        }
+      ],
+      "order": 4,
+      "brief": "research/conversion/briefs/replication.json"
+    },
+    {
+      "lessonId": "sharding",
+      "courseId": "system-design",
+      "moduleId": "data-storage",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Sharding",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "sharding",
+          "url": "https://designed-to-scale.vercel.app/#/sharding/1"
+        }
+      ],
+      "order": 5,
+      "brief": "research/conversion/briefs/sharding.json"
+    },
+    {
+      "lessonId": "consistent-hashing",
+      "courseId": "system-design",
+      "moduleId": "data-storage",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Consistent Hashing",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "consistent-hashing",
+          "url": "https://designed-to-scale.vercel.app/#/consistent-hashing/1"
+        }
+      ],
+      "order": 6,
+      "brief": "research/conversion/briefs/consistent-hashing.json"
+    },
+    {
+      "lessonId": "unique-ids",
+      "courseId": "system-design",
+      "moduleId": "data-storage",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Unique IDs at Scale",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "unique-ids",
+          "url": "https://designed-to-scale.vercel.app/#/unique-ids/1"
+        }
+      ],
+      "order": 7,
+      "brief": "research/conversion/briefs/unique-ids.json"
+    },
+    {
+      "lessonId": "cap",
+      "courseId": "system-design",
+      "moduleId": "data-storage",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "CAP & Consistency",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "cap",
+          "url": "https://designed-to-scale.vercel.app/#/cap/1"
+        }
+      ],
+      "order": 8,
+      "brief": "research/conversion/briefs/cap.json"
+    },
+    {
+      "lessonId": "consensus",
+      "courseId": "system-design",
+      "moduleId": "data-storage",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Consensus & Leaders",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "consensus",
+          "url": "https://designed-to-scale.vercel.app/#/consensus/1"
+        }
+      ],
+      "order": 9,
+      "brief": "research/conversion/briefs/consensus.json"
+    },
+    {
+      "lessonId": "transactions",
+      "courseId": "system-design",
+      "moduleId": "data-storage",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Transactions & Isolation",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "transactions",
+          "url": "https://designed-to-scale.vercel.app/#/transactions/1"
+        }
+      ],
+      "order": 10,
+      "brief": "research/conversion/briefs/transactions.json"
+    },
+    {
+      "lessonId": "files",
+      "courseId": "system-design",
+      "moduleId": "data-storage",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Files & Media",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "files",
+          "url": "https://designed-to-scale.vercel.app/#/files/1"
+        }
+      ],
+      "order": 11,
+      "brief": "research/conversion/briefs/files.json"
+    },
+    {
+      "lessonId": "apis",
+      "courseId": "system-design",
+      "moduleId": "communication",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "REST, RPC & GraphQL",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "apis",
+          "url": "https://designed-to-scale.vercel.app/#/apis/1"
+        }
+      ],
+      "order": 1,
+      "brief": "research/conversion/briefs/apis.json"
+    },
+    {
+      "lessonId": "queues",
+      "courseId": "system-design",
+      "moduleId": "communication",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Message Queues",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "queues",
+          "url": "https://designed-to-scale.vercel.app/#/queues/1"
+        }
+      ],
+      "order": 2,
+      "brief": "research/conversion/briefs/queues.json"
+    },
+    {
+      "lessonId": "pubsub",
+      "courseId": "system-design",
+      "moduleId": "communication",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Pub/Sub & Events",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "pubsub",
+          "url": "https://designed-to-scale.vercel.app/#/pubsub/1"
+        }
+      ],
+      "order": 3,
+      "brief": "research/conversion/briefs/pubsub.json"
+    },
+    {
+      "lessonId": "realtime",
+      "courseId": "system-design",
+      "moduleId": "communication",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Real-time Updates",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "realtime",
+          "url": "https://designed-to-scale.vercel.app/#/realtime/1"
+        }
+      ],
+      "order": 4,
+      "brief": "research/conversion/briefs/realtime.json"
+    },
+    {
+      "lessonId": "redundancy",
+      "courseId": "system-design",
+      "moduleId": "reliability",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Redundancy & Failover",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "redundancy",
+          "url": "https://designed-to-scale.vercel.app/#/redundancy/1"
+        }
+      ],
+      "order": 1,
+      "brief": "research/conversion/briefs/redundancy.json"
+    },
+    {
+      "lessonId": "rate-limiting",
+      "courseId": "system-design",
+      "moduleId": "reliability",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Rate Limiting",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "rate-limiting",
+          "url": "https://designed-to-scale.vercel.app/#/rate-limiting/1"
+        }
+      ],
+      "order": 2,
+      "brief": "research/conversion/briefs/rate-limiting.json"
+    },
+    {
+      "lessonId": "timeouts-retries",
+      "courseId": "system-design",
+      "moduleId": "reliability",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Timeouts & Retries",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "timeouts-retries",
+          "url": "https://designed-to-scale.vercel.app/#/timeouts-retries/1"
+        }
+      ],
+      "order": 3,
+      "brief": "research/conversion/briefs/timeouts-retries.json"
+    },
+    {
+      "lessonId": "observability",
+      "courseId": "system-design",
+      "moduleId": "reliability",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Observability",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "observability",
+          "url": "https://designed-to-scale.vercel.app/#/observability/1"
+        }
+      ],
+      "order": 4,
+      "brief": "research/conversion/briefs/observability.json"
+    },
+    {
+      "lessonId": "microservices",
+      "courseId": "system-design",
+      "moduleId": "architecture",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Monolith vs Microservices",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "microservices",
+          "url": "https://designed-to-scale.vercel.app/#/microservices/1"
+        }
+      ],
+      "order": 1,
+      "brief": "research/conversion/briefs/microservices.json"
+    },
+    {
+      "lessonId": "service-discovery",
+      "courseId": "system-design",
+      "moduleId": "architecture",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Service Discovery",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "service-discovery",
+          "url": "https://designed-to-scale.vercel.app/#/service-discovery/1"
+        }
+      ],
+      "order": 2,
+      "brief": "research/conversion/briefs/service-discovery.json"
+    },
+    {
+      "lessonId": "sagas",
+      "courseId": "system-design",
+      "moduleId": "architecture",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Sagas & Distributed Tx",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "sagas",
+          "url": "https://designed-to-scale.vercel.app/#/sagas/1"
+        }
+      ],
+      "order": 3,
+      "brief": "research/conversion/briefs/sagas.json"
+    },
+    {
+      "lessonId": "batch-stream",
+      "courseId": "system-design",
+      "moduleId": "architecture",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Batch & Stream Processing",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "batch-stream",
+          "url": "https://designed-to-scale.vercel.app/#/batch-stream/1"
+        }
+      ],
+      "order": 4,
+      "brief": "research/conversion/briefs/batch-stream.json"
+    },
+    {
+      "lessonId": "authentication",
+      "courseId": "system-design",
+      "moduleId": "security",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Authentication",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "authentication",
+          "url": "https://designed-to-scale.vercel.app/#/authentication/1"
+        }
+      ],
+      "order": 1,
+      "brief": "research/conversion/briefs/authentication.json"
+    },
+    {
+      "lessonId": "authorization",
+      "courseId": "system-design",
+      "moduleId": "security",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Authorization",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "authorization",
+          "url": "https://designed-to-scale.vercel.app/#/authorization/1"
+        }
+      ],
+      "order": 2,
+      "brief": "research/conversion/briefs/authorization.json"
+    },
+    {
+      "lessonId": "encryption",
+      "courseId": "system-design",
+      "moduleId": "security",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Encryption & Secrets",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "encryption",
+          "url": "https://designed-to-scale.vercel.app/#/encryption/1"
+        }
+      ],
+      "order": 3,
+      "brief": "research/conversion/briefs/encryption.json"
+    },
+    {
+      "lessonId": "testing",
+      "courseId": "system-design",
+      "moduleId": "shipping",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Testing",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "testing",
+          "url": "https://designed-to-scale.vercel.app/#/testing/1"
+        }
+      ],
+      "order": 1,
+      "brief": "research/conversion/briefs/testing.json"
+    },
+    {
+      "lessonId": "cicd",
+      "courseId": "system-design",
+      "moduleId": "shipping",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "CI/CD & Deployments",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "cicd",
+          "url": "https://designed-to-scale.vercel.app/#/cicd/1"
+        }
+      ],
+      "order": 2,
+      "brief": "research/conversion/briefs/cicd.json"
+    },
+    {
+      "lessonId": "hld-lld",
+      "courseId": "system-design",
+      "moduleId": "whole-systems",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "HLD & LLD",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "hld-lld",
+          "url": "https://designed-to-scale.vercel.app/#/hld-lld/1"
+        }
+      ],
+      "order": 1,
+      "brief": "research/conversion/briefs/hld-lld.json"
+    },
+    {
+      "lessonId": "design-url-shortener",
+      "courseId": "system-design",
+      "moduleId": "whole-systems",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Design a URL Shortener",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "design-url-shortener",
+          "url": "https://designed-to-scale.vercel.app/#/design-url-shortener/1"
+        }
+      ],
+      "order": 2,
+      "brief": "research/conversion/briefs/design-url-shortener.json"
+    },
+    {
+      "lessonId": "design-news-feed",
+      "courseId": "system-design",
+      "moduleId": "whole-systems",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Design a News Feed",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "design-news-feed",
+          "url": "https://designed-to-scale.vercel.app/#/design-news-feed/1"
+        }
+      ],
+      "order": 3,
+      "brief": "research/conversion/briefs/design-news-feed.json"
+    },
+    {
+      "lessonId": "design-chat",
+      "courseId": "system-design",
+      "moduleId": "whole-systems",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Design a Chat System",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "design-chat",
+          "url": "https://designed-to-scale.vercel.app/#/design-chat/1"
+        }
+      ],
+      "order": 4,
+      "brief": "research/conversion/briefs/design-chat.json"
+    },
+    {
+      "lessonId": "what-runs-on-crypto",
+      "courseId": "security",
+      "moduleId": "stakes",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "What Runs on Cryptography",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "what-runs-on-crypto",
+          "url": "https://well-kept-secrets.vercel.app/#/what-runs-on-crypto/1"
+        }
+      ],
+      "order": 1,
+      "brief": "research/conversion/briefs/what-runs-on-crypto.json"
+    },
+    {
+      "lessonId": "who-is-on-the-wire",
+      "courseId": "security",
+      "moduleId": "stakes",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Who’s on the Wire",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "who-is-on-the-wire",
+          "url": "https://well-kept-secrets.vercel.app/#/who-is-on-the-wire/1"
+        }
+      ],
+      "order": 2,
+      "brief": "research/conversion/briefs/who-is-on-the-wire.json"
+    },
+    {
+      "lessonId": "security-goals",
+      "courseId": "security",
+      "moduleId": "stakes",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "What “Secure” Means",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "security-goals",
+          "url": "https://well-kept-secrets.vercel.app/#/security-goals/1"
+        }
+      ],
+      "order": 3,
+      "brief": "research/conversion/briefs/security-goals.json"
+    },
+    {
+      "lessonId": "hard-problems",
+      "courseId": "security",
+      "moduleId": "stakes",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "The Math the World Bets On",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "hard-problems",
+          "url": "https://well-kept-secrets.vercel.app/#/hard-problems/1"
+        }
+      ],
+      "order": 4,
+      "brief": "research/conversion/briefs/hard-problems.json"
+    },
+    {
+      "lessonId": "caesar-to-enigma",
+      "courseId": "security",
+      "moduleId": "secret-codes",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "From Caesar to Enigma",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "caesar-to-enigma",
+          "url": "https://well-kept-secrets.vercel.app/#/caesar-to-enigma/1"
+        }
+      ],
+      "order": 1,
+      "brief": "research/conversion/briefs/caesar-to-enigma.json"
+    },
+    {
+      "lessonId": "keys-brute-force",
+      "courseId": "security",
+      "moduleId": "secret-codes",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Keys & Brute Force",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "keys-brute-force",
+          "url": "https://well-kept-secrets.vercel.app/#/keys-brute-force/1"
+        }
+      ],
+      "order": 2,
+      "brief": "research/conversion/briefs/keys-brute-force.json"
+    },
+    {
+      "lessonId": "block-modes",
+      "courseId": "security",
+      "moduleId": "secret-codes",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "The ECB Penguin",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "block-modes",
+          "url": "https://well-kept-secrets.vercel.app/#/block-modes/1"
+        }
+      ],
+      "order": 3,
+      "brief": "research/conversion/briefs/block-modes.json"
+    },
+    {
+      "lessonId": "hashing",
+      "courseId": "security",
+      "moduleId": "secret-codes",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Hash Functions",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "hashing",
+          "url": "https://well-kept-secrets.vercel.app/#/hashing/1"
+        }
+      ],
+      "order": 4,
+      "brief": "research/conversion/briefs/hashing.json"
+    },
+    {
+      "lessonId": "tamper-seals",
+      "courseId": "security",
+      "moduleId": "secret-codes",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Tamper Seals",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "tamper-seals",
+          "url": "https://well-kept-secrets.vercel.app/#/tamper-seals/1"
+        }
+      ],
+      "order": 5,
+      "brief": "research/conversion/briefs/tamper-seals.json"
+    },
+    {
+      "lessonId": "randomness",
+      "courseId": "security",
+      "moduleId": "secret-codes",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Randomness",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "randomness",
+          "url": "https://well-kept-secrets.vercel.app/#/randomness/1"
+        }
+      ],
+      "order": 6,
+      "brief": "research/conversion/briefs/randomness.json"
+    },
+    {
+      "lessonId": "public-key",
+      "courseId": "security",
+      "moduleId": "public-keys",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "done",
+      "title": "Public-key cryptography",
+      "sources": [],
+      "order": 1
+    },
+    {
+      "lessonId": "key-exchange",
+      "courseId": "security",
+      "moduleId": "public-keys",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Diffie–Hellman Key Exchange",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "key-exchange",
+          "url": "https://well-kept-secrets.vercel.app/#/key-exchange/1"
+        }
+      ],
+      "order": 2,
+      "brief": "research/conversion/briefs/key-exchange.json"
+    },
+    {
+      "lessonId": "rsa",
+      "courseId": "security",
+      "moduleId": "public-keys",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "RSA Step by Step",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "rsa",
+          "url": "https://well-kept-secrets.vercel.app/#/rsa/1"
+        }
+      ],
+      "order": 3,
+      "brief": "research/conversion/briefs/rsa.json"
+    },
+    {
+      "lessonId": "factoring",
+      "courseId": "security",
+      "moduleId": "public-keys",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Why Factoring Is Hard",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "factoring",
+          "url": "https://well-kept-secrets.vercel.app/#/factoring/1"
+        }
+      ],
+      "order": 4,
+      "brief": "research/conversion/briefs/factoring.json"
+    },
+    {
+      "lessonId": "elliptic-curves",
+      "courseId": "security",
+      "moduleId": "public-keys",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Elliptic Curves",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "elliptic-curves",
+          "url": "https://well-kept-secrets.vercel.app/#/elliptic-curves/1"
+        }
+      ],
+      "order": 5,
+      "brief": "research/conversion/briefs/elliptic-curves.json"
+    },
+    {
+      "lessonId": "signatures",
+      "courseId": "security",
+      "moduleId": "public-keys",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Digital Signatures",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "signatures",
+          "url": "https://well-kept-secrets.vercel.app/#/signatures/1"
+        }
+      ],
+      "order": 6,
+      "brief": "research/conversion/briefs/signatures.json"
+    },
+    {
+      "lessonId": "http-in-the-clear",
+      "courseId": "security",
+      "moduleId": "https-web",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "HTTP in the Clear",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "http-in-the-clear",
+          "url": "https://well-kept-secrets.vercel.app/#/http-in-the-clear/1"
+        }
+      ],
+      "order": 1,
+      "brief": "research/conversion/briefs/http-in-the-clear.json"
+    },
+    {
+      "lessonId": "certificates",
+      "courseId": "security",
+      "moduleId": "https-web",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Certificates & Authorities",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "certificates",
+          "url": "https://well-kept-secrets.vercel.app/#/certificates/1"
+        }
+      ],
+      "order": 2,
+      "brief": "research/conversion/briefs/certificates.json"
+    },
+    {
+      "lessonId": "tls-handshake",
+      "courseId": "security",
+      "moduleId": "https-web",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "enrich",
+      "title": "The TLS 1.3 Handshake",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "tls-handshake",
+          "url": "https://well-kept-secrets.vercel.app/#/tls-handshake/1"
+        }
+      ],
+      "order": 3,
+      "brief": "research/conversion/briefs/tls-handshake.json"
+    },
+    {
+      "lessonId": "dns-spoofing",
+      "courseId": "security",
+      "moduleId": "https-web",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Forging the Internet’s Phone Book",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "dns",
+          "url": "https://well-kept-secrets.vercel.app/#/dns/1"
+        }
+      ],
+      "order": 4,
+      "brief": "research/conversion/briefs/dns-spoofing.json"
+    },
+    {
+      "lessonId": "ssl-stripping",
+      "courseId": "security",
+      "moduleId": "https-web",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "SSL Stripping & HSTS",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "ssl-stripping",
+          "url": "https://well-kept-secrets.vercel.app/#/ssl-stripping/1"
+        }
+      ],
+      "order": 5,
+      "brief": "research/conversion/briefs/ssl-stripping.json"
+    },
+    {
+      "lessonId": "how-wifi-works",
+      "courseId": "security",
+      "moduleId": "wifi",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Radio Anyone Can Hear",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "how-wifi-works",
+          "url": "https://well-kept-secrets.vercel.app/#/how-wifi-works/1"
+        }
+      ],
+      "order": 1,
+      "brief": "research/conversion/briefs/how-wifi-works.json"
+    },
+    {
+      "lessonId": "wep",
+      "courseId": "security",
+      "moduleId": "wifi",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "WEP: Broken by Design",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "wep",
+          "url": "https://well-kept-secrets.vercel.app/#/wep/1"
+        }
+      ],
+      "order": 2,
+      "brief": "research/conversion/briefs/wep.json"
+    },
+    {
+      "lessonId": "wpa2",
+      "courseId": "security",
+      "moduleId": "wifi",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "WPA2 & the 4-Way Handshake",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "wpa2",
+          "url": "https://well-kept-secrets.vercel.app/#/wpa2/1"
+        }
+      ],
+      "order": 3,
+      "brief": "research/conversion/briefs/wpa2.json"
+    },
+    {
+      "lessonId": "wifi-cracking",
+      "courseId": "security",
+      "moduleId": "wifi",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Cracking Wi-Fi Passwords",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "wifi-cracking",
+          "url": "https://well-kept-secrets.vercel.app/#/wifi-cracking/1"
+        }
+      ],
+      "order": 4,
+      "brief": "research/conversion/briefs/wifi-cracking.json"
+    },
+    {
+      "lessonId": "cafe-mitm",
+      "courseId": "security",
+      "moduleId": "wifi",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "The Café Attacker",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "cafe-mitm",
+          "url": "https://well-kept-secrets.vercel.app/#/cafe-mitm/1"
+        }
+      ],
+      "order": 5,
+      "brief": "research/conversion/briefs/cafe-mitm.json"
+    },
+    {
+      "lessonId": "password-storage",
+      "courseId": "security",
+      "moduleId": "identity",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Storing & Cracking Passwords",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "password-storage",
+          "url": "https://well-kept-secrets.vercel.app/#/password-storage/1"
+        }
+      ],
+      "order": 1,
+      "brief": "research/conversion/briefs/password-storage.json"
+    },
+    {
+      "lessonId": "sessions-cookies",
+      "courseId": "security",
+      "moduleId": "identity",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Sessions & Cookies",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "sessions-cookies",
+          "url": "https://well-kept-secrets.vercel.app/#/sessions-cookies/1"
+        }
+      ],
+      "order": 2,
+      "brief": "research/conversion/briefs/sessions-cookies.json"
+    },
+    {
+      "lessonId": "phishing-2fa",
+      "courseId": "security",
+      "moduleId": "identity",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Phishing & Two-Factor",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "phishing-2fa",
+          "url": "https://well-kept-secrets.vercel.app/#/phishing-2fa/1"
+        }
+      ],
+      "order": 3,
+      "brief": "research/conversion/briefs/phishing-2fa.json"
+    },
+    {
+      "lessonId": "passkeys",
+      "courseId": "security",
+      "moduleId": "identity",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Passkeys",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "passkeys",
+          "url": "https://well-kept-secrets.vercel.app/#/passkeys/1"
+        }
+      ],
+      "order": 4,
+      "brief": "research/conversion/briefs/passkeys.json"
+    },
+    {
+      "lessonId": "oauth",
+      "courseId": "security",
+      "moduleId": "identity",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Log in with Google",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "oauth",
+          "url": "https://well-kept-secrets.vercel.app/#/oauth/1"
+        }
+      ],
+      "order": 5,
+      "brief": "research/conversion/briefs/oauth.json"
+    },
+    {
+      "lessonId": "sql-injection",
+      "courseId": "security",
+      "moduleId": "breaking-software",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "SQL Injection",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "sql-injection",
+          "url": "https://well-kept-secrets.vercel.app/#/sql-injection/1"
+        }
+      ],
+      "order": 1,
+      "brief": "research/conversion/briefs/sql-injection.json"
+    },
+    {
+      "lessonId": "xss",
+      "courseId": "security",
+      "moduleId": "breaking-software",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Cross-Site Scripting",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "xss",
+          "url": "https://well-kept-secrets.vercel.app/#/xss/1"
+        }
+      ],
+      "order": 2,
+      "brief": "research/conversion/briefs/xss.json"
+    },
+    {
+      "lessonId": "memory-bugs",
+      "courseId": "security",
+      "moduleId": "breaking-software",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Memory Bugs & Heartbleed",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "memory-bugs",
+          "url": "https://well-kept-secrets.vercel.app/#/memory-bugs/1"
+        }
+      ],
+      "order": 3,
+      "brief": "research/conversion/briefs/memory-bugs.json"
+    },
+    {
+      "lessonId": "zero-days",
+      "courseId": "security",
+      "moduleId": "breaking-software",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Zero-Days & Spyware",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "zero-days",
+          "url": "https://well-kept-secrets.vercel.app/#/zero-days/1"
+        }
+      ],
+      "order": 4,
+      "brief": "research/conversion/briefs/zero-days.json"
+    },
+    {
+      "lessonId": "supply-chain",
+      "courseId": "security",
+      "moduleId": "breaking-software",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Supply-Chain Attacks",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "supply-chain",
+          "url": "https://well-kept-secrets.vercel.app/#/supply-chain/1"
+        }
+      ],
+      "order": 5,
+      "brief": "research/conversion/briefs/supply-chain.json"
+    },
+    {
+      "lessonId": "card-payment",
+      "courseId": "security",
+      "moduleId": "money",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Anatomy of a Card Payment",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "card-payment",
+          "url": "https://well-kept-secrets.vercel.app/#/card-payment/1"
+        }
+      ],
+      "order": 1,
+      "brief": "research/conversion/briefs/card-payment.json"
+    },
+    {
+      "lessonId": "stripe-to-chip",
+      "courseId": "security",
+      "moduleId": "money",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "From Stripe to Chip",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "stripe-to-chip",
+          "url": "https://well-kept-secrets.vercel.app/#/stripe-to-chip/1"
+        }
+      ],
+      "order": 2,
+      "brief": "research/conversion/briefs/stripe-to-chip.json"
+    },
+    {
+      "lessonId": "contactless",
+      "courseId": "security",
+      "moduleId": "money",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Tap to Pay & Wallets",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "contactless",
+          "url": "https://well-kept-secrets.vercel.app/#/contactless/1"
+        }
+      ],
+      "order": 3,
+      "brief": "research/conversion/briefs/contactless.json"
+    },
+    {
+      "lessonId": "online-payments",
+      "courseId": "security",
+      "moduleId": "money",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Paying Online",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "online-payments",
+          "url": "https://well-kept-secrets.vercel.app/#/online-payments/1"
+        }
+      ],
+      "order": 4,
+      "brief": "research/conversion/briefs/online-payments.json"
+    },
+    {
+      "lessonId": "bank-heists",
+      "courseId": "security",
+      "moduleId": "money",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Bank Heists",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "bank-heists",
+          "url": "https://well-kept-secrets.vercel.app/#/bank-heists/1"
+        }
+      ],
+      "order": 5,
+      "brief": "research/conversion/briefs/bank-heists.json"
+    },
+    {
+      "lessonId": "double-spend",
+      "courseId": "security",
+      "moduleId": "cryptocurrency",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Money Without a Bank",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "double-spend",
+          "url": "https://well-kept-secrets.vercel.app/#/double-spend/1"
+        }
+      ],
+      "order": 1,
+      "brief": "research/conversion/briefs/double-spend.json"
+    },
+    {
+      "lessonId": "blockchain",
+      "courseId": "security",
+      "moduleId": "cryptocurrency",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Blocks & Proof of Work",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "blockchain",
+          "url": "https://well-kept-secrets.vercel.app/#/blockchain/1"
+        }
+      ],
+      "order": 2,
+      "brief": "research/conversion/briefs/blockchain.json"
+    },
+    {
+      "lessonId": "bitcoin-keys",
+      "courseId": "security",
+      "moduleId": "cryptocurrency",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Keys, Wallets & Seed Phrases",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "bitcoin-keys",
+          "url": "https://well-kept-secrets.vercel.app/#/bitcoin-keys/1"
+        }
+      ],
+      "order": 3,
+      "brief": "research/conversion/briefs/bitcoin-keys.json"
+    },
+    {
+      "lessonId": "bitcoin-transaction",
+      "courseId": "security",
+      "moduleId": "cryptocurrency",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Anatomy of a Bitcoin Transaction",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "bitcoin-transaction",
+          "url": "https://well-kept-secrets.vercel.app/#/bitcoin-transaction/1"
+        }
+      ],
+      "order": 4,
+      "brief": "research/conversion/briefs/bitcoin-transaction.json"
+    },
+    {
+      "lessonId": "smart-contracts",
+      "courseId": "security",
+      "moduleId": "cryptocurrency",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Smart Contracts & DeFi Hacks",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "smart-contracts",
+          "url": "https://well-kept-secrets.vercel.app/#/smart-contracts/1"
+        }
+      ],
+      "order": 5,
+      "brief": "research/conversion/briefs/smart-contracts.json"
+    },
+    {
+      "lessonId": "breaking-bitcoin",
+      "courseId": "security",
+      "moduleId": "cryptocurrency",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "What Could Break Bitcoin",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "breaking-bitcoin",
+          "url": "https://well-kept-secrets.vercel.app/#/breaking-bitcoin/1"
+        }
+      ],
+      "order": 6,
+      "brief": "research/conversion/briefs/breaking-bitcoin.json"
+    },
+    {
+      "lessonId": "crypto-heists",
+      "courseId": "security",
+      "moduleId": "cryptocurrency",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Crypto Heists",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "crypto-heists",
+          "url": "https://well-kept-secrets.vercel.app/#/crypto-heists/1"
+        }
+      ],
+      "order": 7,
+      "brief": "research/conversion/briefs/crypto-heists.json"
+    },
+    {
+      "lessonId": "bgp",
+      "courseId": "security",
+      "moduleId": "infrastructure",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Hijacking the Internet’s Map",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "bgp",
+          "url": "https://well-kept-secrets.vercel.app/#/bgp/1"
+        }
+      ],
+      "order": 1,
+      "brief": "research/conversion/briefs/bgp.json"
+    },
+    {
+      "lessonId": "cables-satellites",
+      "courseId": "security",
+      "moduleId": "infrastructure",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Cables, Satellites & GPS",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "cables-satellites",
+          "url": "https://well-kept-secrets.vercel.app/#/cables-satellites/1"
+        }
+      ],
+      "order": 2,
+      "brief": "research/conversion/briefs/cables-satellites.json"
+    },
+    {
+      "lessonId": "telecom",
+      "courseId": "security",
+      "moduleId": "infrastructure",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Phone Networks & SS7",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "telecom",
+          "url": "https://well-kept-secrets.vercel.app/#/telecom/1"
+        }
+      ],
+      "order": 3,
+      "brief": "research/conversion/briefs/telecom.json"
+    },
+    {
+      "lessonId": "power-grid",
+      "courseId": "security",
+      "moduleId": "infrastructure",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Turning Off the Lights",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "power-grid",
+          "url": "https://well-kept-secrets.vercel.app/#/power-grid/1"
+        }
+      ],
+      "order": 4,
+      "brief": "research/conversion/briefs/power-grid.json"
+    },
+    {
+      "lessonId": "stuxnet",
+      "courseId": "security",
+      "moduleId": "infrastructure",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Stuxnet",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "stuxnet",
+          "url": "https://well-kept-secrets.vercel.app/#/stuxnet/1"
+        }
+      ],
+      "order": 5,
+      "brief": "research/conversion/briefs/stuxnet.json"
+    },
+    {
+      "lessonId": "ransomware",
+      "courseId": "security",
+      "moduleId": "infrastructure",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Ransomware Meets the Real World",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "ransomware",
+          "url": "https://well-kept-secrets.vercel.app/#/ransomware/1"
+        }
+      ],
+      "order": 6,
+      "brief": "research/conversion/briefs/ransomware.json"
+    },
+    {
+      "lessonId": "one-bad-update",
+      "courseId": "security",
+      "moduleId": "infrastructure",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "One Bad Update",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "one-bad-update",
+          "url": "https://well-kept-secrets.vercel.app/#/one-bad-update/1"
+        }
+      ],
+      "order": 7,
+      "brief": "research/conversion/briefs/one-bad-update.json"
+    },
+    {
+      "lessonId": "ai-vs-encryption",
+      "courseId": "security",
+      "moduleId": "ai-age",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Can AI Break Encryption?",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "ai-vs-encryption",
+          "url": "https://well-kept-secrets.vercel.app/#/ai-vs-encryption/1"
+        }
+      ],
+      "order": 1,
+      "brief": "research/conversion/briefs/ai-vs-encryption.json"
+    },
+    {
+      "lessonId": "ai-bug-hunters",
+      "courseId": "security",
+      "moduleId": "ai-age",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "AI Bug Hunters",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "ai-bug-hunters",
+          "url": "https://well-kept-secrets.vercel.app/#/ai-bug-hunters/1"
+        }
+      ],
+      "order": 2,
+      "brief": "research/conversion/briefs/ai-bug-hunters.json"
+    },
+    {
+      "lessonId": "deepfakes",
+      "courseId": "security",
+      "moduleId": "ai-age",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Deepfakes & AI Phishing",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "deepfakes",
+          "url": "https://well-kept-secrets.vercel.app/#/deepfakes/1"
+        }
+      ],
+      "order": 3,
+      "brief": "research/conversion/briefs/deepfakes.json"
+    },
+    {
+      "lessonId": "prompt-injection",
+      "courseId": "security",
+      "moduleId": "ai-age",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Prompt Injection",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "prompt-injection",
+          "url": "https://well-kept-secrets.vercel.app/#/prompt-injection/1"
+        }
+      ],
+      "order": 4,
+      "brief": "research/conversion/briefs/prompt-injection.json"
+    },
+    {
+      "lessonId": "ai-agents",
+      "courseId": "security",
+      "moduleId": "ai-age",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "AI Agents With Keys",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "ai-agents",
+          "url": "https://well-kept-secrets.vercel.app/#/ai-agents/1"
+        }
+      ],
+      "order": 5,
+      "brief": "research/conversion/briefs/ai-agents.json"
+    },
+    {
+      "lessonId": "poisoned-models",
+      "courseId": "security",
+      "moduleId": "ai-age",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Poisoned Models & Data",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "poisoned-models",
+          "url": "https://well-kept-secrets.vercel.app/#/poisoned-models/1"
+        }
+      ],
+      "order": 6,
+      "brief": "research/conversion/briefs/poisoned-models.json"
+    },
+    {
+      "lessonId": "guarding-models",
+      "courseId": "security",
+      "moduleId": "ai-age",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Guarding the Models",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "guarding-models",
+          "url": "https://well-kept-secrets.vercel.app/#/guarding-models/1"
+        }
+      ],
+      "order": 7,
+      "brief": "research/conversion/briefs/guarding-models.json"
+    },
+    {
+      "lessonId": "qubits",
+      "courseId": "security",
+      "moduleId": "quantum",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Bits & Qubits",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "qubits",
+          "url": "https://well-kept-secrets.vercel.app/#/qubits/1"
+        }
+      ],
+      "order": 1,
+      "brief": "research/conversion/briefs/qubits.json"
+    },
+    {
+      "lessonId": "interference",
+      "courseId": "security",
+      "moduleId": "quantum",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Interference",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "interference",
+          "url": "https://well-kept-secrets.vercel.app/#/interference/1"
+        }
+      ],
+      "order": 2,
+      "brief": "research/conversion/briefs/interference.json"
+    },
+    {
+      "lessonId": "shor",
+      "courseId": "security",
+      "moduleId": "quantum",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Shor’s Algorithm",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "shor",
+          "url": "https://well-kept-secrets.vercel.app/#/shor/1"
+        }
+      ],
+      "order": 3,
+      "brief": "research/conversion/briefs/shor.json"
+    },
+    {
+      "lessonId": "grover",
+      "courseId": "security",
+      "moduleId": "quantum",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Grover’s Algorithm",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "grover",
+          "url": "https://well-kept-secrets.vercel.app/#/grover/1"
+        }
+      ],
+      "order": 4,
+      "brief": "research/conversion/briefs/grover.json"
+    },
+    {
+      "lessonId": "error-correction",
+      "courseId": "security",
+      "moduleId": "quantum",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Noise & Error Correction",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "error-correction",
+          "url": "https://well-kept-secrets.vercel.app/#/error-correction/1"
+        }
+      ],
+      "order": 5,
+      "brief": "research/conversion/briefs/error-correction.json"
+    },
+    {
+      "lessonId": "breaking-rsa-2048",
+      "courseId": "security",
+      "moduleId": "quantum",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "How Big a Machine Breaks RSA?",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "breaking-rsa-2048",
+          "url": "https://well-kept-secrets.vercel.app/#/breaking-rsa-2048/1"
+        }
+      ],
+      "order": 6,
+      "brief": "research/conversion/briefs/breaking-rsa-2048.json"
+    },
+    {
+      "lessonId": "quantum-headlines",
+      "courseId": "security",
+      "moduleId": "quantum",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Headlines vs Reality",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "quantum-headlines",
+          "url": "https://well-kept-secrets.vercel.app/#/quantum-headlines/1"
+        }
+      ],
+      "order": 7,
+      "brief": "research/conversion/briefs/quantum-headlines.json"
+    },
+    {
+      "lessonId": "harvest-now",
+      "courseId": "security",
+      "moduleId": "quantum",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Harvest Now, Decrypt Later",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "harvest-now",
+          "url": "https://well-kept-secrets.vercel.app/#/harvest-now/1"
+        }
+      ],
+      "order": 8,
+      "brief": "research/conversion/briefs/harvest-now.json"
+    },
+    {
+      "lessonId": "bitcoin-vs-quantum",
+      "courseId": "security",
+      "moduleId": "quantum",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Bitcoin vs Quantum",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "bitcoin-vs-quantum",
+          "url": "https://well-kept-secrets.vercel.app/#/bitcoin-vs-quantum/1"
+        }
+      ],
+      "order": 9,
+      "brief": "research/conversion/briefs/bitcoin-vs-quantum.json"
+    },
+    {
+      "lessonId": "lattices",
+      "courseId": "security",
+      "moduleId": "post-quantum",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Lattices",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "lattices",
+          "url": "https://well-kept-secrets.vercel.app/#/lattices/1"
+        }
+      ],
+      "order": 1,
+      "brief": "research/conversion/briefs/lattices.json"
+    },
+    {
+      "lessonId": "ml-kem",
+      "courseId": "security",
+      "moduleId": "post-quantum",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "ML-KEM Step by Step",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "ml-kem",
+          "url": "https://well-kept-secrets.vercel.app/#/ml-kem/1"
+        }
+      ],
+      "order": 2,
+      "brief": "research/conversion/briefs/ml-kem.json"
+    },
+    {
+      "lessonId": "pq-tls",
+      "courseId": "security",
+      "moduleId": "post-quantum",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "X25519MLKEM768: Post-Quantum TLS",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "pq-tls",
+          "url": "https://well-kept-secrets.vercel.app/#/pq-tls/1"
+        }
+      ],
+      "order": 3,
+      "brief": "research/conversion/briefs/pq-tls.json"
+    },
+    {
+      "lessonId": "pq-signatures",
+      "courseId": "security",
+      "moduleId": "post-quantum",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Post-Quantum Signatures",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "pq-signatures",
+          "url": "https://well-kept-secrets.vercel.app/#/pq-signatures/1"
+        }
+      ],
+      "order": 4,
+      "brief": "research/conversion/briefs/pq-signatures.json"
+    },
+    {
+      "lessonId": "pq-messaging",
+      "courseId": "security",
+      "moduleId": "post-quantum",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Post-Quantum Chat & SSH",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "pq-messaging",
+          "url": "https://well-kept-secrets.vercel.app/#/pq-messaging/1"
+        }
+      ],
+      "order": 5,
+      "brief": "research/conversion/briefs/pq-messaging.json"
+    },
+    {
+      "lessonId": "pq-migration",
+      "courseId": "security",
+      "moduleId": "post-quantum",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "The Great Migration",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "pq-migration",
+          "url": "https://well-kept-secrets.vercel.app/#/pq-migration/1"
+        }
+      ],
+      "order": 6,
+      "brief": "research/conversion/briefs/pq-migration.json"
+    },
+    {
+      "lessonId": "e2e-encryption",
+      "courseId": "security",
+      "moduleId": "whole-systems",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "End-to-End Encryption",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "e2e-encryption",
+          "url": "https://well-kept-secrets.vercel.app/#/e2e-encryption/1"
+        }
+      ],
+      "order": 1,
+      "brief": "research/conversion/briefs/e2e-encryption.json"
+    },
+    {
+      "lessonId": "vpn-tor",
+      "courseId": "security",
+      "moduleId": "whole-systems",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "VPNs & Tor",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "vpn-tor",
+          "url": "https://well-kept-secrets.vercel.app/#/vpn-tor/1"
+        }
+      ],
+      "order": 2,
+      "brief": "research/conversion/briefs/vpn-tor.json"
+    },
+    {
+      "lessonId": "anatomy-of-a-breach",
+      "courseId": "security",
+      "moduleId": "whole-systems",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "Anatomy of a Breach",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "anatomy-of-a-breach",
+          "url": "https://well-kept-secrets.vercel.app/#/anatomy-of-a-breach/1"
+        }
+      ],
+      "order": 3,
+      "brief": "research/conversion/briefs/anatomy-of-a-breach.json"
+    },
+    {
+      "lessonId": "what-breaks-the-world",
+      "courseId": "security",
+      "moduleId": "whole-systems",
+      "family": "scene",
+      "renderer": "graph",
+      "action": "new",
+      "title": "What Would Break the World?",
+      "sources": [
+        {
+          "site": "well-kept-secrets.vercel.app",
+          "sourceId": "what-breaks-the-world",
+          "url": "https://well-kept-secrets.vercel.app/#/what-breaks-the-world/1"
+        }
+      ],
+      "order": 4,
+      "brief": "research/conversion/briefs/what-breaks-the-world.json"
+    },
+    {
+      "lessonId": "blueprint-saas",
+      "courseId": "system-design",
+      "moduleId": "blueprints",
+      "family": "scene",
+      "renderer": "graph",
+      "kind": "lesson",
+      "action": "new",
+      "title": "A SaaS web app",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "saas",
+          "url": "https://designed-to-scale.vercel.app/#/blueprints/saas"
+        }
+      ],
+      "order": 1,
+      "brief": "research/conversion/briefs/blueprint-saas.json"
+    },
+    {
+      "lessonId": "blueprint-shop",
+      "courseId": "system-design",
+      "moduleId": "blueprints",
+      "family": "scene",
+      "renderer": "graph",
+      "kind": "lesson",
+      "action": "new",
+      "title": "An online shop",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "shop",
+          "url": "https://designed-to-scale.vercel.app/#/blueprints/shop"
+        }
+      ],
+      "order": 2,
+      "brief": "research/conversion/briefs/blueprint-shop.json"
+    },
+    {
+      "lessonId": "blueprint-marketplace",
+      "courseId": "system-design",
+      "moduleId": "blueprints",
+      "family": "scene",
+      "renderer": "graph",
+      "kind": "lesson",
+      "action": "new",
+      "title": "A marketplace",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "marketplace",
+          "url": "https://designed-to-scale.vercel.app/#/blueprints/marketplace"
+        }
+      ],
+      "order": 3,
+      "brief": "research/conversion/briefs/blueprint-marketplace.json"
+    },
+    {
+      "lessonId": "blueprint-mobile",
+      "courseId": "system-design",
+      "moduleId": "blueprints",
+      "family": "scene",
+      "renderer": "graph",
+      "kind": "lesson",
+      "action": "new",
+      "title": "A mobile app backend",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "mobile",
+          "url": "https://designed-to-scale.vercel.app/#/blueprints/mobile"
+        }
+      ],
+      "order": 4,
+      "brief": "research/conversion/briefs/blueprint-mobile.json"
+    },
+    {
+      "lessonId": "blueprint-media",
+      "courseId": "system-design",
+      "moduleId": "blueprints",
+      "family": "scene",
+      "renderer": "graph",
+      "kind": "lesson",
+      "action": "new",
+      "title": "A media-sharing app",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "media",
+          "url": "https://designed-to-scale.vercel.app/#/blueprints/media"
+        }
+      ],
+      "order": 5,
+      "brief": "research/conversion/briefs/blueprint-media.json"
+    },
+    {
+      "lessonId": "blueprint-realtime",
+      "courseId": "system-design",
+      "moduleId": "blueprints",
+      "family": "scene",
+      "renderer": "graph",
+      "kind": "lesson",
+      "action": "new",
+      "title": "A real-time app",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "realtime",
+          "url": "https://designed-to-scale.vercel.app/#/blueprints/realtime"
+        }
+      ],
+      "order": 6,
+      "brief": "research/conversion/briefs/blueprint-realtime.json"
+    },
+    {
+      "lessonId": "practice-db-melting",
+      "courseId": "system-design",
+      "moduleId": "practice-incidents",
+      "family": "practice",
+      "renderer": "graph",
+      "kind": "practice",
+      "practiceType": "incident",
+      "action": "new",
+      "title": "The database is melting",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "db-melting",
+          "url": "https://designed-to-scale.vercel.app/#/practice/db-melting"
+        }
+      ],
+      "order": 1,
+      "brief": "research/conversion/briefs/practice-db-melting.json"
+    },
+    {
+      "lessonId": "practice-retry-storm",
+      "courseId": "system-design",
+      "moduleId": "practice-incidents",
+      "family": "practice",
+      "renderer": "graph",
+      "kind": "practice",
+      "practiceType": "incident",
+      "action": "new",
+      "title": "The retry storm",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "retry-storm",
+          "url": "https://designed-to-scale.vercel.app/#/practice/retry-storm"
+        }
+      ],
+      "order": 2,
+      "brief": "research/conversion/briefs/practice-retry-storm.json"
+    },
+    {
+      "lessonId": "practice-replica-lag",
+      "courseId": "system-design",
+      "moduleId": "practice-incidents",
+      "family": "practice",
+      "renderer": "graph",
+      "kind": "practice",
+      "practiceType": "incident",
+      "action": "new",
+      "title": "“I saved it, and it’s gone”",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "replica-lag",
+          "url": "https://designed-to-scale.vercel.app/#/practice/replica-lag"
+        }
+      ],
+      "order": 3,
+      "brief": "research/conversion/briefs/practice-replica-lag.json"
+    },
+    {
+      "lessonId": "practice-hot-shard",
+      "courseId": "system-design",
+      "moduleId": "practice-incidents",
+      "family": "practice",
+      "renderer": "graph",
+      "kind": "practice",
+      "practiceType": "incident",
+      "action": "new",
+      "title": "One shard is melting",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "hot-shard",
+          "url": "https://designed-to-scale.vercel.app/#/practice/hot-shard"
+        }
+      ],
+      "order": 4,
+      "brief": "research/conversion/briefs/practice-hot-shard.json"
+    },
+    {
+      "lessonId": "practice-poison-message",
+      "courseId": "system-design",
+      "moduleId": "practice-incidents",
+      "family": "practice",
+      "renderer": "graph",
+      "kind": "practice",
+      "practiceType": "incident",
+      "action": "new",
+      "title": "The job that kills its workers",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "poison-message",
+          "url": "https://designed-to-scale.vercel.app/#/practice/poison-message"
+        }
+      ],
+      "order": 5,
+      "brief": "research/conversion/briefs/practice-poison-message.json"
+    },
+    {
+      "lessonId": "practice-half-trip",
+      "courseId": "system-design",
+      "moduleId": "practice-incidents",
+      "family": "practice",
+      "renderer": "graph",
+      "kind": "practice",
+      "practiceType": "incident",
+      "action": "new",
+      "title": "A flight, a hotel and no car",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "half-trip",
+          "url": "https://designed-to-scale.vercel.app/#/practice/half-trip"
+        }
+      ],
+      "order": 6,
+      "brief": "research/conversion/briefs/practice-half-trip.json"
+    },
+    {
+      "lessonId": "practice-bad-deploy",
+      "courseId": "system-design",
+      "moduleId": "practice-incidents",
+      "family": "practice",
+      "renderer": "graph",
+      "kind": "practice",
+      "practiceType": "incident",
+      "action": "new",
+      "title": "A release with a hidden bug",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "bad-deploy",
+          "url": "https://designed-to-scale.vercel.app/#/practice/bad-deploy"
+        }
+      ],
+      "order": 7,
+      "brief": "research/conversion/briefs/practice-bad-deploy.json"
+    },
+    {
+      "lessonId": "practice-invoice-1043",
+      "courseId": "system-design",
+      "moduleId": "practice-incidents",
+      "family": "practice",
+      "renderer": "graph",
+      "kind": "practice",
+      "practiceType": "incident",
+      "action": "new",
+      "title": "Invoice 1043",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "invoice-1043",
+          "url": "https://designed-to-scale.vercel.app/#/practice/invoice-1043"
+        }
+      ],
+      "order": 8,
+      "brief": "research/conversion/briefs/practice-invoice-1043.json"
+    },
+    {
+      "lessonId": "practice-spof",
+      "courseId": "system-design",
+      "moduleId": "practice-weak-points",
+      "family": "practice",
+      "renderer": "graph",
+      "kind": "practice",
+      "practiceType": "spot",
+      "action": "new",
+      "title": "Find the single points of failure",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "spof",
+          "url": "https://designed-to-scale.vercel.app/#/practice/spof"
+        }
+      ],
+      "order": 1,
+      "brief": "research/conversion/briefs/practice-spof.json"
+    },
+    {
+      "lessonId": "practice-bottleneck",
+      "courseId": "system-design",
+      "moduleId": "practice-weak-points",
+      "family": "practice",
+      "renderer": "graph",
+      "kind": "practice",
+      "practiceType": "spot",
+      "action": "new",
+      "title": "One upgrade to spend",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "bottleneck",
+          "url": "https://designed-to-scale.vercel.app/#/practice/bottleneck"
+        }
+      ],
+      "order": 2,
+      "brief": "research/conversion/briefs/practice-bottleneck.json"
+    },
+    {
+      "lessonId": "practice-pinned-state",
+      "courseId": "system-design",
+      "moduleId": "practice-weak-points",
+      "family": "practice",
+      "renderer": "graph",
+      "kind": "practice",
+      "practiceType": "spot",
+      "action": "new",
+      "title": "What stops this from autoscaling?",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "pinned-state",
+          "url": "https://designed-to-scale.vercel.app/#/practice/pinned-state"
+        }
+      ],
+      "order": 3,
+      "brief": "research/conversion/briefs/practice-pinned-state.json"
+    },
+    {
+      "lessonId": "practice-napkin",
+      "courseId": "system-design",
+      "moduleId": "practice-drills",
+      "family": "practice",
+      "renderer": "graph",
+      "kind": "practice",
+      "practiceType": "drill",
+      "action": "new",
+      "title": "Napkin math: five estimates",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "napkin",
+          "url": "https://designed-to-scale.vercel.app/#/practice/napkin"
+        }
+      ],
+      "order": 1,
+      "brief": "research/conversion/briefs/practice-napkin.json"
+    },
+    {
+      "lessonId": "practice-latency-math",
+      "courseId": "system-design",
+      "moduleId": "practice-drills",
+      "family": "practice",
+      "renderer": "graph",
+      "kind": "practice",
+      "practiceType": "drill",
+      "action": "new",
+      "title": "Latency math: five sums",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "latency-math",
+          "url": "https://designed-to-scale.vercel.app/#/practice/latency-math"
+        }
+      ],
+      "order": 2,
+      "brief": "research/conversion/briefs/practice-latency-math.json"
+    },
+    {
+      "lessonId": "practice-nines",
+      "courseId": "system-design",
+      "moduleId": "practice-drills",
+      "family": "practice",
+      "renderer": "graph",
+      "kind": "practice",
+      "practiceType": "drill",
+      "action": "new",
+      "title": "Nines and downtime",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "nines",
+          "url": "https://designed-to-scale.vercel.app/#/practice/nines"
+        }
+      ],
+      "order": 3,
+      "brief": "research/conversion/briefs/practice-nines.json"
+    },
+    {
+      "lessonId": "practice-check-scaling",
+      "courseId": "system-design",
+      "moduleId": "practice-checks",
+      "family": "practice-quiz",
+      "renderer": "graph",
+      "kind": "practice",
+      "practiceType": "quiz",
+      "action": "new",
+      "title": "Quick check: Scaling",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "check-scaling",
+          "url": "https://designed-to-scale.vercel.app/#/practice/check-scaling"
+        }
+      ],
+      "order": 1,
+      "brief": "research/conversion/briefs/practice-check-scaling.json"
+    },
+    {
+      "lessonId": "practice-check-foundations",
+      "courseId": "system-design",
+      "moduleId": "practice-checks",
+      "family": "practice-quiz",
+      "renderer": "graph",
+      "kind": "practice",
+      "practiceType": "quiz",
+      "action": "new",
+      "title": "Quick check: Foundations",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "check-foundations",
+          "url": "https://designed-to-scale.vercel.app/#/practice/check-foundations"
+        }
+      ],
+      "order": 2,
+      "brief": "research/conversion/briefs/practice-check-foundations.json"
+    },
+    {
+      "lessonId": "practice-check-data",
+      "courseId": "system-design",
+      "moduleId": "practice-checks",
+      "family": "practice-quiz",
+      "renderer": "graph",
+      "kind": "practice",
+      "practiceType": "quiz",
+      "action": "new",
+      "title": "Quick check: Data & Storage",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "check-data",
+          "url": "https://designed-to-scale.vercel.app/#/practice/check-data"
+        }
+      ],
+      "order": 3,
+      "brief": "research/conversion/briefs/practice-check-data.json"
+    },
+    {
+      "lessonId": "practice-check-communication",
+      "courseId": "system-design",
+      "moduleId": "practice-checks",
+      "family": "practice-quiz",
+      "renderer": "graph",
+      "kind": "practice",
+      "practiceType": "quiz",
+      "action": "new",
+      "title": "Quick check: Communication",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "check-communication",
+          "url": "https://designed-to-scale.vercel.app/#/practice/check-communication"
+        }
+      ],
+      "order": 4,
+      "brief": "research/conversion/briefs/practice-check-communication.json"
+    },
+    {
+      "lessonId": "practice-check-reliability",
+      "courseId": "system-design",
+      "moduleId": "practice-checks",
+      "family": "practice-quiz",
+      "renderer": "graph",
+      "kind": "practice",
+      "practiceType": "quiz",
+      "action": "new",
+      "title": "Quick check: Reliability",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "check-reliability",
+          "url": "https://designed-to-scale.vercel.app/#/practice/check-reliability"
+        }
+      ],
+      "order": 5,
+      "brief": "research/conversion/briefs/practice-check-reliability.json"
+    },
+    {
+      "lessonId": "practice-check-architecture",
+      "courseId": "system-design",
+      "moduleId": "practice-checks",
+      "family": "practice-quiz",
+      "renderer": "graph",
+      "kind": "practice",
+      "practiceType": "quiz",
+      "action": "new",
+      "title": "Quick check: Architecture",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "check-architecture",
+          "url": "https://designed-to-scale.vercel.app/#/practice/check-architecture"
+        }
+      ],
+      "order": 6,
+      "brief": "research/conversion/briefs/practice-check-architecture.json"
+    },
+    {
+      "lessonId": "practice-check-security",
+      "courseId": "system-design",
+      "moduleId": "practice-checks",
+      "family": "practice-quiz",
+      "renderer": "graph",
+      "kind": "practice",
+      "practiceType": "quiz",
+      "action": "new",
+      "title": "Quick check: Security",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "check-security",
+          "url": "https://designed-to-scale.vercel.app/#/practice/check-security"
+        }
+      ],
+      "order": 7,
+      "brief": "research/conversion/briefs/practice-check-security.json"
+    },
+    {
+      "lessonId": "practice-check-shipping",
+      "courseId": "system-design",
+      "moduleId": "practice-checks",
+      "family": "practice-quiz",
+      "renderer": "graph",
+      "kind": "practice",
+      "practiceType": "quiz",
+      "action": "new",
+      "title": "Quick check: Shipping",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "check-shipping",
+          "url": "https://designed-to-scale.vercel.app/#/practice/check-shipping"
+        }
+      ],
+      "order": 8,
+      "brief": "research/conversion/briefs/practice-check-shipping.json"
+    },
+    {
+      "lessonId": "practice-check-design",
+      "courseId": "system-design",
+      "moduleId": "practice-checks",
+      "family": "practice-quiz",
+      "renderer": "graph",
+      "kind": "practice",
+      "practiceType": "quiz",
+      "action": "new",
+      "title": "Quick check: Whole Systems",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "check-design",
+          "url": "https://designed-to-scale.vercel.app/#/practice/check-design"
+        }
+      ],
+      "order": 9,
+      "brief": "research/conversion/briefs/practice-check-design.json"
+    }
+  ],
+  "references": [
+    {
+      "referenceId": "cheatsheet-foundations",
+      "courseId": "system-design",
+      "kind": "cheatsheet",
+      "title": "Foundations",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "foundations",
+          "url": "https://designed-to-scale.vercel.app/"
+        }
+      ],
+      "brief": "research/conversion/briefs/cheatsheet-foundations.json"
+    },
+    {
+      "referenceId": "cheatsheet-scaling",
+      "courseId": "system-design",
+      "kind": "cheatsheet",
+      "title": "Scaling",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "scaling",
+          "url": "https://designed-to-scale.vercel.app/"
+        }
+      ],
+      "brief": "research/conversion/briefs/cheatsheet-scaling.json"
+    },
+    {
+      "referenceId": "cheatsheet-data",
+      "courseId": "system-design",
+      "kind": "cheatsheet",
+      "title": "Data & Storage",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "data",
+          "url": "https://designed-to-scale.vercel.app/"
+        }
+      ],
+      "brief": "research/conversion/briefs/cheatsheet-data.json"
+    },
+    {
+      "referenceId": "cheatsheet-communication",
+      "courseId": "system-design",
+      "kind": "cheatsheet",
+      "title": "Communication",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "communication",
+          "url": "https://designed-to-scale.vercel.app/"
+        }
+      ],
+      "brief": "research/conversion/briefs/cheatsheet-communication.json"
+    },
+    {
+      "referenceId": "cheatsheet-reliability",
+      "courseId": "system-design",
+      "kind": "cheatsheet",
+      "title": "Reliability",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "reliability",
+          "url": "https://designed-to-scale.vercel.app/"
+        }
+      ],
+      "brief": "research/conversion/briefs/cheatsheet-reliability.json"
+    },
+    {
+      "referenceId": "cheatsheet-architecture",
+      "courseId": "system-design",
+      "kind": "cheatsheet",
+      "title": "Architecture",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "architecture",
+          "url": "https://designed-to-scale.vercel.app/"
+        }
+      ],
+      "brief": "research/conversion/briefs/cheatsheet-architecture.json"
+    },
+    {
+      "referenceId": "cheatsheet-security",
+      "courseId": "system-design",
+      "kind": "cheatsheet",
+      "title": "Security",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "security",
+          "url": "https://designed-to-scale.vercel.app/"
+        }
+      ],
+      "brief": "research/conversion/briefs/cheatsheet-security.json"
+    },
+    {
+      "referenceId": "cheatsheet-shipping",
+      "courseId": "system-design",
+      "kind": "cheatsheet",
+      "title": "Shipping",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "shipping",
+          "url": "https://designed-to-scale.vercel.app/"
+        }
+      ],
+      "brief": "research/conversion/briefs/cheatsheet-shipping.json"
+    },
+    {
+      "referenceId": "cheatsheet-design",
+      "courseId": "system-design",
+      "kind": "cheatsheet",
+      "title": "Whole Systems",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "design",
+          "url": "https://designed-to-scale.vercel.app/"
+        }
+      ],
+      "brief": "research/conversion/briefs/cheatsheet-design.json"
+    },
+    {
+      "referenceId": "cheatsheet-numbers",
+      "courseId": "system-design",
+      "kind": "cheatsheet",
+      "title": "Numbers to know",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "numbers",
+          "url": "https://designed-to-scale.vercel.app/"
+        }
+      ],
+      "brief": "research/conversion/briefs/cheatsheet-numbers.json"
+    },
+    {
+      "referenceId": "cheatsheet-pick",
+      "courseId": "system-design",
+      "kind": "cheatsheet",
+      "title": "Which one do I pick?",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "pick",
+          "url": "https://designed-to-scale.vercel.app/"
+        }
+      ],
+      "brief": "research/conversion/briefs/cheatsheet-pick.json"
+    },
+    {
+      "referenceId": "cheatsheet-failures",
+      "courseId": "system-design",
+      "kind": "cheatsheet",
+      "title": "Failure modes",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "failures",
+          "url": "https://designed-to-scale.vercel.app/"
+        }
+      ],
+      "brief": "research/conversion/briefs/cheatsheet-failures.json"
+    },
+    {
+      "referenceId": "cheatsheet-interview",
+      "courseId": "system-design",
+      "kind": "cheatsheet",
+      "title": "Design interview",
+      "sources": [
+        {
+          "site": "designed-to-scale.vercel.app",
+          "sourceId": "interview",
+          "url": "https://designed-to-scale.vercel.app/"
+        }
+      ],
+      "brief": "research/conversion/briefs/cheatsheet-interview.json"
+    }
+  ]
+}

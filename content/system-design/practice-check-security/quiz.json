@@ -1,0 +1,486 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "practice-check-security",
+  "questions": [
+    {
+      "id": "password",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Nên lưu mật khẩu để kiểm tra khi đăng nhập như thế nào?",
+        "en": "Which is the right way to store a password?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Mã hóa rồi giữ khóa trong ứng dụng",
+            "en": "Encrypted, with the key kept in the app"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Băm một lần bằng SHA-256",
+            "en": "As a SHA-256 hash"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Băm bằng Argon2id hoặc bcrypt với chuỗi ngẫu nhiên riêng cho từng mật khẩu",
+            "en": "As a salted hash from argon2id or bcrypt"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Lưu nguyên văn trong bảng chỉ quản trị viên đọc được",
+            "en": "As typed, in a table only admins can read"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Chuỗi ngẫu nhiên riêng (salt) khiến hai mật khẩu giống nhau có giá trị băm khác nhau. Hàm băm mật khẩu có chi phí tính toán điều chỉnh được giúp hạn chế việc đoán hàng loạt. Xem bài Xác thực danh tính, bước 2.",
+        "en": "A distinct random salt makes identical passwords produce different hashes. Password hashing functions have an adjustable cost that makes repeated guesses expensive. See Authentication, step 2."
+      },
+      "objectiveIds": [
+        "identity"
+      ]
+    },
+    {
+      "id": "reuse",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Hệ thống băm mật khẩu đúng cách. Vì sao hàng nghìn tài khoản vẫn bị chiếm khi có người thử một tỷ cặp email và mật khẩu bị lộ từ nơi khác?",
+        "en": "A bot tries a billion leaked email and password pairs on your login form. Your hashing is perfect. Why do thousands of accounts still fall?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Người dùng đặt lại cùng mật khẩu ở nhiều nơi",
+            "en": "People reuse passwords, so some pairs are simply correct"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Các giá trị băm đã bị giải mã",
+            "en": "The hashes were cracked"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Chuỗi salt đã bị đoán ra",
+            "en": "The bot worked out the salts"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Cookie phiên bị đánh cắp",
+            "en": "Session cookies were stolen"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Nếu mật khẩu dùng lại vẫn đúng, hệ thống sẽ chấp nhận nó. Giới hạn số lần thử và thêm yếu tố xác thực giúp giảm rủi ro này. Xem bài Xác thực danh tính, bước 5.",
+        "en": "Credential stuffing needs no flaw in your code. Defend the form itself: rate limits per account and per IP, a check against known breaches at signup, and a second factor. See Authentication, step 5."
+      },
+      "objectiveIds": [
+        "identity"
+      ]
+    },
+    {
+      "id": "phishing",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Alice dùng mã một lần từ ứng dụng nhưng vẫn mất tài khoản sau khi vào trang đăng nhập giả. Vì sao?",
+        "en": "Alice uses one-time codes from an app, and still loses her account to a fake login page. How?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Mã bị đoán trúng",
+            "en": "The code was guessed"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Salt bị lộ",
+            "en": "Her salt had leaked"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Mã không bảo vệ đăng nhập trên điện thoại",
+            "en": "Codes don’t protect logins on phones"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Trang giả chuyển ngay mật khẩu và mã tới trang thật",
+            "en": "The fake page passed her password and code to the real site within seconds"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": {
+        "vi": "Mã một lần vẫn hợp lệ trong một khoảng ngắn và không gắn với tên miền mà Alice đang xem. Xem bài Xác thực danh tính, bước 8.",
+        "en": "Anything a person can read and type, a fake page can ask for and relay. Codes and push approvals stop a stolen password, not a site that forwards them in real time. See Authentication, step 8."
+      },
+      "objectiveIds": [
+        "identity"
+      ]
+    },
+    {
+      "id": "passkey",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Vì sao khóa truy cập (passkey) bảo vệ Alice trước trang giả có tên miền khác?",
+        "en": "Why does a passkey defeat that fake page?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Khóa dài hơn mật khẩu",
+            "en": "It is much longer than a password"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Khóa hết hạn sau vài giây",
+            "en": "It expires after a few seconds"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Trình duyệt chỉ cho dùng khóa với miền đã đăng ký phù hợp",
+            "en": "The browser restricts the credential to the registered relying party domain"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Có cửa sổ riêng để nhập khóa",
+            "en": "It is typed in a separate window"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Trình duyệt kiểm tra miền yêu cầu xác thực. Trang giả ở miền khác không thể yêu cầu chữ ký hợp lệ cho trang thật. Xem bài Xác thực danh tính, bước 9.",
+        "en": "The signature is tied to shop.example. On shop-example.co the device has no passkey to offer: nothing to type, nothing to relay. And the server only stores public keys. See Authentication, step 9."
+      },
+      "objectiveIds": [
+        "identity"
+      ]
+    },
+    {
+      "id": "owner",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Eve đã đăng nhập. Khi đổi /invoices/1042 thành /invoices/1043, cô thấy hóa đơn của công ty khác. Máy chủ thiếu bước nào?",
+        "en": "Eve changes /invoices/1042 to /invoices/1043 and sees another company’s invoice. She was logged in. What was missing?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Kiểm tra quyền xem hóa đơn cụ thể",
+            "en": "A check that this invoice belongs to the caller"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Mã hóa hóa đơn",
+            "en": "Encryption of the invoice"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Dùng mã hóa đơn dài hơn",
+            "en": "A longer invoice id"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Yêu cầu yếu tố thứ hai khi đăng nhập",
+            "en": "A second factor at login"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Máy chủ biết Eve là ai nhưng vẫn phải đối chiếu quyền của cô với công ty sở hữu từng hóa đơn. Xem bài Phân quyền truy cập, bước 2.",
+        "en": "Knowing who someone is doesn’t tell you what they may see. Every lookup must be scoped to the caller. Random ids make guessing harder, and are no substitute for the check. See Authorization, step 2."
+      },
+      "objectiveIds": [
+        "access"
+      ]
+    },
+    {
+      "id": "conceal",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "API cần giấu cả sự tồn tại của tài nguyên thuộc người khác. Nếu tài nguyên không tồn tại trả về 404, yêu cầu không có quyền xem nên nhận mã nào?",
+        "en": "An API returns 404 for missing objects and must hide whether another user’s object exists. What should it return for that object?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "200 với nội dung trống",
+            "en": "200, with an empty body"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "403 (bị cấm)",
+            "en": "403 Forbidden"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "404 (không tìm thấy)",
+            "en": "404 Not Found"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "500 (lỗi máy chủ)",
+            "en": "500"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Phản hồi giống nhau giúp tránh tiết lộ mã nào tồn tại. Có thể dùng 403 khi chính sách cho phép xác nhận tài nguyên có thật. Xem bài Phân quyền truy cập, bước 2.",
+        "en": "Matching the missing-object response avoids disclosing existence through the status code. A 403 may be appropriate when existence can be disclosed. See Authorization, step 2."
+      },
+      "objectiveIds": [
+        "access"
+      ]
+    },
+    {
+      "id": "privilege",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Dịch vụ báo cáo kết nối cơ sở dữ liệu bằng tài khoản quản trị và có lỗi chèn lệnh SQL. Điều gì chi phối phạm vi dữ liệu có thể bị đọc?",
+        "en": "A reporting service connects as database admin and has a SQL injection flaw. What limits the scope of data exposure?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Tốc độ cơ sở dữ liệu",
+            "en": "How fast the database is"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Số báo cáo",
+            "en": "How many reports exist"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Thời gian lỗi đã tồn tại",
+            "en": "How old the bug is"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Quyền đọc của tài khoản dịch vụ",
+            "en": "What the service’s account is allowed to read"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": {
+        "vi": "Truy vấn chạy với quyền của dịch vụ. Chỉ cấp quyền đọc các bảng hoặc khung nhìn phục vụ báo cáo sẽ giới hạn dữ liệu có thể bị lộ. Xem bài Phân quyền truy cập, bước 8.",
+        "en": "A component’s permissions are the blast radius of its bugs. With a read-only account that sees only the invoices view, the same bug leaks at worst what the service could already read. See Authorization, step 8."
+      },
+      "objectiveIds": [
+        "access"
+      ]
+    },
+    {
+      "id": "backup",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Một bản sao lưu bị tải từ vùng lưu trữ vô tình mở công khai. Vì sao bật TLS cho mọi kết nối vẫn chưa đủ?",
+        "en": "A database backup is copied from a bucket that was public by mistake. TLS was on everywhere. Why didn’t that help?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "TLS cấu hình sai",
+            "en": "TLS was misconfigured"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "TLS bảo vệ đường truyền, không tự mã hóa dữ liệu lưu trên đĩa",
+            "en": "TLS protects data on the wire, not on disk"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Vùng lưu trữ dùng HTTP",
+            "en": "The bucket was served over HTTP"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Chứng chỉ hết hạn",
+            "en": "The certificate had expired"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Một kết nối an toàn vẫn có thể chuyển tệp cho nhầm người nếu quyền truy cập quá rộng. Bản sao lưu cần được kiểm soát quyền và mã hóa riêng. Xem bài Mã hóa và quản lý bí mật, bước 5.",
+        "en": "Encryption in transit ends when the bytes arrive. Disks, snapshots and backups need encryption at rest, with the keys held somewhere else: a key management service. See Encryption & Secrets, step 5."
+      },
+      "objectiveIds": [
+        "keys"
+      ]
+    },
+    {
+      "id": "revoke",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Một lập trình viên đưa khóa API lên kho mã công khai rồi xóa dòng đó sau một phút. Khóa đã an toàn chưa?",
+        "en": "A developer commits an API key to a public repository, notices a minute later, and deletes the line. Is the key safe?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Rồi vì dòng đó đã biến mất",
+            "en": "Yes: the line is gone"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Rồi nếu chưa ai sao chép kho mã",
+            "en": "Yes, if nobody forked the repository"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Chưa, phải thu hồi và cấp khóa mới vì lịch sử vẫn giữ khóa",
+            "en": "No: it is in the history, and bots scan for keys. Revoke it and issue a new one"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Chưa, nhưng bản phát hành tiếp theo sẽ giải quyết",
+            "en": "No, but only until the next release"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Khóa có thể đã bị sao chép ngay khi công khai. Thu hồi khóa cũ, thay khóa và kiểm tra nhật ký sử dụng. Xem bài Mã hóa và quản lý bí mật, bước 8.",
+        "en": "Treat any secret that touched git as compromised. Keep secrets in a secrets manager, and let scanners in CI block commits that look like keys. See Encryption & Secrets, step 8."
+      },
+      "objectiveIds": [
+        "keys"
+      ]
+    },
+    {
+      "id": "rotate",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Trong mã hóa phong bì, làm sao thay khóa chính bảo vệ hàng terabyte dữ liệu khi các khóa dữ liệu vẫn an toàn?",
+        "en": "With envelope encryption, how do you change the master key that protects terabytes of data?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Dùng khóa chính mới để bọc lại các khóa dữ liệu nhỏ",
+            "en": "Re-wrap the small data keys with the new master key"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Giải mã rồi mã hóa lại toàn bộ dữ liệu",
+            "en": "Decrypt and re-encrypt all the data"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Không thể thay khóa trong vòng đời dữ liệu",
+            "en": "You can’t: the key is fixed for the life of the data"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Xóa các bản sao lưu cũ",
+            "en": "Delete the old backups"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Khóa chính chỉ bảo vệ các khóa dữ liệu. Có thể giữ nguyên dữ liệu đã mã hóa và kiểm tra khả năng mở các khóa vừa bọc lại trước khi ngừng dùng khóa cũ. Xem bài Mã hóa và quản lý bí mật, bước 7.",
+        "en": "The data is encrypted with data keys, and only those are encrypted by the master key. Rotation rewrites kilobytes of keys and never touches the data itself. See Encryption & Secrets, step 7."
+      },
+      "objectiveIds": [
+        "keys"
+      ]
+    }
+  ]
+}

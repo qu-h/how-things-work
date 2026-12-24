@@ -1,0 +1,43 @@
+## Mục tiêu học tập
+
+- Tính xác suất từ biên độ.
+- Dự đoán phép đo lặp.
+- Phân biệt kích thước trạng thái và đầu ra.
+
+## Kiến thức cần có
+
+Chỉ cần biết 50% nghĩa là một nửa.
+
+## Lý thuyết
+
+Qubit là đơn vị thông tin lượng tử. Trong cơ sở đo 0 và 1, trạng thái thuần có hai biên độ phức. Tổng bình phương độ lớn bằng 1. Một lần đo chọn đúng một kết quả.
+
+## Từng bước thực hành
+
+1. Đọc lại bit đang ở 1 và dự đoán giá trị.
+2. Hình dung mũi tên rời cực bắc đến xích đạo.
+3. Cộng hai xác suất và kiểm tra tổng bằng 1.
+4. So sánh cặp biên độ trước và sau phép đo.
+5. Liệt kê 00, 01, 10, 11 rồi suy ra số thành phần cho 300 qubit.
+6. Đối chiếu số bit thu được với số biên độ.
+7. Nếu bit đầu là 0, hãy loại chuỗi không thể xảy ra.
+8. Xác định lúc cần tác động để đổi xác suất.
+9. Tìm nơi lưu trạng thái trên đường đi của tín hiệu.
+10. So sánh đường có nhiễu với phép đo lý tưởng.
+11. Phân biệt đo lại với chuẩn bị lại.
+
+## Thí nghiệm
+
+Dừng ở bước 3. Trong 100 lần chuẩn bị mới, số lần ra 1 kỳ vọng là 50. Sang bước 4, nếu chỉ đo lại nhánh 1 lý tưởng 100 lần thì cả 100 đều ra 1. Vì sao hai cách đếm khác nhau?
+
+## Ngộ nhận thường gặp
+
+Có nhiều biên độ không có nghĩa là đọc được mọi đáp án. Tương quan của cặp Bell cũng không cho phép chọn bit gửi đi.
+
+## Thuật ngữ
+
+Chồng chập là tổ hợp các trạng thái cơ sở. Rối lượng tử nghĩa là trạng thái thuần chung không tách được thành các trạng thái riêng.
+
+## Giới hạn mô hình
+
+Các mũi tên chỉ trình tự. Hai nhánh Bell là các khả năng loại trừ nhau. Cảnh không lấy mẫu ngẫu nhiên hay lưu vectơ 300 qubit. Quy mô chip chỉ để minh họa.

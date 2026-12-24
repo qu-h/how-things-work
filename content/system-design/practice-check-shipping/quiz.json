@@ -1,0 +1,438 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "practice-check-shipping",
+  "questions": [
+    {
+      "id": "pyramid",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Theo mô hình kim tự tháp kiểm thử, nên phân bổ số bài kiểm thử thế nào?",
+        "en": "Under the testing pyramid model, where should most tests live?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Chủ yếu kiểm thử xuyên suốt vì sát người dùng nhất",
+            "en": "End-to-end, because they are closest to what users do"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Nhiều kiểm thử đơn vị, ít kiểm thử tích hợp hơn và vài kiểm thử xuyên suốt",
+            "en": "Unit tests, with fewer integration tests and a handful end-to-end"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Chủ yếu kiểm tra thủ công trước khi phát hành",
+            "en": "Manual checks before each release"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Số lượng bằng nhau ở mọi tầng",
+            "en": "The same number at every level"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Kiểm thử đơn vị cho phản hồi nhanh về nhiều trường hợp. Dùng kiểm thử tích hợp cho các điểm kết nối và kiểm thử xuyên suốt cho hành trình quan trọng. Xem bài Kiểm thử phần mềm, bước 8.",
+        "en": "Lower layers are fast, precise and cheap to run on every change. Push each check as low as it can go; an upside-down pyramid is slow, flaky and soon ignored. See Testing, step 8."
+      },
+      "objectiveIds": [
+        "tests"
+      ]
+    },
+    {
+      "id": "stub",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Mọi kiểm thử đơn vị đều đạt nhưng thanh toán lỗi vì nhà cung cấp đổi tên một trường. Vì sao bản giả lập không phát hiện ra?",
+        "en": "Every unit test passes, yet checkout breaks in production because the payment provider renamed a field. Why did the tests miss it?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Kiểm thử lúc đạt lúc trượt",
+            "en": "They were flaky"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Kiểm thử chạy quá nhanh",
+            "en": "They ran too fast to notice"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Bản giả lập chỉ trả về dữ liệu đã được lập trình sẵn",
+            "en": "The stub only knows what it was told"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Dùng sai dữ liệu đầu vào",
+            "en": "They used the wrong test data"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Bản giả lập vẫn trả trường cũ dù hệ thống thật đã đổi. Cần đối chiếu giả định đó với giao diện thực tế. Xem bài Kiểm thử phần mềm, bước 4.",
+        "en": "Doubles make tests fast and repeatable, and they can quietly drift from reality. Something has to run against the real thing too: an integration test, or the provider’s sandbox. See Testing, step 4."
+      },
+      "objectiveIds": [
+        "tests"
+      ]
+    },
+    {
+      "id": "contract",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Dịch vụ Thanh toán phụ thuộc vào Kho hàng do nhóm khác quản lý. Làm sao phát hiện việc đổi tên in_stock trước khi Kho hàng phát hành?",
+        "en": "Checkout depends on Inventory, which another team owns. What catches Inventory renaming in_stock before it ships?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Chạy kiểm thử hợp đồng trong quy trình của Kho hàng",
+            "en": "A contract test run in Inventory’s own pipeline"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Chạy kiểm thử đơn vị của Thanh toán",
+            "en": "Checkout’s unit tests"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Kiểm thử tải",
+            "en": "A load test"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Nhóm Thanh toán rà soát mã của mình",
+            "en": "A code review in the Checkout team"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Hợp đồng ghi rõ trường mà Thanh toán cần. Chạy nó với phiên bản Kho hàng sắp phát hành sẽ phát hiện trường bị thiếu trước khi triển khai. Xem bài Kiểm thử phần mềm, bước 6.",
+        "en": "Checkout writes down what it expects, and Inventory’s build checks every change against it. The breaking change fails there, in their build, before it reaches anyone. See Testing, step 6."
+      },
+      "objectiveIds": [
+        "tests"
+      ]
+    },
+    {
+      "id": "flaky",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Một bài kiểm thử trượt khoảng một lần trong 20 lượt. Nhóm quen bấm chạy lại. Rủi ro lớn nhất là gì?",
+        "en": "A test fails about one run in twenty, and the team has learned to press “re-run”. What is the real cost?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Tốn tài nguyên tính toán",
+            "en": "Wasted compute"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Bản dựng mất nhiều thời gian hơn",
+            "en": "Slower builds"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Không có vì đa số lần đều đạt",
+            "en": "Nothing, since it usually passes"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Lỗi thật cũng bị chạy lại rồi bỏ qua",
+            "en": "A real failure gets re-run too, and ignored"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": {
+        "vi": "Khi cảnh báo thiếu tin cậy, nhóm dễ bỏ qua cả dấu hiệu hồi quy. Hãy tìm nguồn bất định thay vì coi một lần chạy lại thành công là đủ. Xem bài Kiểm thử phần mềm, bước 9.",
+        "en": "Unreliable failures teach people to ignore real regressions. Find the source of variability, for example by waiting for a condition instead of sleeping for a fixed interval. See Testing, step 9."
+      },
+      "objectiveIds": [
+        "tests"
+      ]
+    },
+    {
+      "id": "artifact",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Môi trường thử nghiệm đã kiểm tra ảnh container checkout:3f9c2a1. Nên đưa gì lên môi trường thật?",
+        "en": "Staging has tested the image checkout:3f9c2a1. What should go to production?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Bản dựng mới từ cùng phiên bản mã",
+            "en": "A fresh build of the same commit"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Chính ảnh đã kiểm tra với cấu hình môi trường thật",
+            "en": "That exact image, with production’s configuration"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Mã mới nhất trên nhánh chính",
+            "en": "The latest commit on main"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Bản dựng trên máy người phụ trách phát hành",
+            "en": "A build made on the release manager’s machine"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Dựng lại có thể lấy phiên bản phụ thuộc khác. Dùng đúng ảnh đã kiểm tra, xác định bằng mã băm nội dung, giúp giữ nguyên phần mềm. Xem bài CI/CD và triển khai phần mềm, bước 4.",
+        "en": "A rebuild can pull different dependencies and produce a different program. Build once and promote the same artifact: what you tested is what you ship. See CI/CD & Deployments, step 4."
+      },
+      "objectiveIds": [
+        "release"
+      ]
+    },
+    {
+      "id": "schema",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Phiên bản v42 đổi ngay tên cột name thành full_name. Điều gì xảy ra khi v41 vẫn đang chạy?",
+        "en": "v42 renames the column name to full_name in a single migration. What happens during the rollout?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Không có vấn đề vì thao tác đổi tên là nguyên tử",
+            "en": "Nothing: the migration is atomic"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "v42 không khởi động được",
+            "en": "v42 fails to start"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Các máy v41 truy vấn name và gặp lỗi",
+            "en": "Servers still running v41 ask for name and fail"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Cơ sở dữ liệu từ chối đổi tên",
+            "en": "The database rejects the migration"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Thêm cột mới, đồng bộ dữ liệu và chuyển dần bên đọc sang cột mới. Chỉ bỏ cột cũ khi không còn phiên bản cần nó. Xem bài CI/CD và triển khai phần mềm, bước 8.",
+        "en": "During any deploy, old and new code run side by side against the same database. Expand first (add the column, write both, backfill, switch reads) and contract only when nothing uses the old one. See CI/CD & Deployments, step 8."
+      },
+      "objectiveIds": [
+        "release"
+      ]
+    },
+    {
+      "id": "canary",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Bản mới nhận 5% lưu lượng. Hệ thống so sánh tỷ lệ lỗi với bản cũ và tự quay lui nếu bản mới tệ hơn. Đây là cách nào?",
+        "en": "A new version gets 5% of traffic, its error rate is compared with the old version’s, and it is rolled back automatically if it is worse. What is that?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Phát hành thăm dò (canary)",
+            "en": "A canary release"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Triển khai xanh lam – xanh lục",
+            "en": "A blue-green deployment"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Cờ tính năng",
+            "en": "A feature flag"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Thay dần từng máy",
+            "en": "A rolling deploy"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Nhóm nhỏ nhận bản mới trước để có thể so sánh với nhóm đối chứng. Nếu lỗi tăng, chỉ một phần lưu lượng đã chịu ảnh hưởng. Xem bài CI/CD và triển khai phần mềm, bước 7.",
+        "en": "A canary limits the damage to a few users and lets production itself do the testing. Blue-green switches everyone at once, with a very fast way back. See CI/CD & Deployments, step 7."
+      },
+      "objectiveIds": [
+        "release"
+      ]
+    },
+    {
+      "id": "flag",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Trang thanh toán mới đã chạy trên môi trường thật hai tuần mà chưa người dùng nào thấy. Vì sao?",
+        "en": "The new checkout page has been running in production for two weeks, and no user has seen it. How?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Trang chỉ có trên môi trường thử nghiệm",
+            "en": "It is only on the staging servers"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Lần phát hành thăm dò đã thất bại",
+            "en": "It failed its canary"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Trang đang chờ trên cụm máy xanh lục",
+            "en": "It is waiting on the green servers"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Cờ tính năng vẫn tắt",
+            "en": "It was deployed behind a feature flag that is off"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": {
+        "vi": "Cờ tính năng quyết định người dùng đi theo nhánh mã nào. Nhóm có thể triển khai mã trước rồi mở dần tính năng sau. Xem bài CI/CD và triển khai phần mềm, bước 9.",
+        "en": "Deploying moves code to servers; releasing shows it to users. A flag separates the two decisions, and turning a feature off becomes a setting instead of a deploy. See CI/CD & Deployments, step 9."
+      },
+      "objectiveIds": [
+        "release"
+      ]
+    },
+    {
+      "id": "frequency",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Khi đã có kiểm thử và khả năng quay lui đáng tin cậy, cách làm nào giúp giảm rủi ro mỗi lần phát hành?",
+        "en": "With reliable checks and rollback in place, which habit helps reduce risk per release?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Hiếm khi phát hành và kiểm tra thật kỹ",
+            "en": "Those that release rarely and carefully"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Thường xuyên phát hành thay đổi nhỏ",
+            "en": "Those that ship small changes most often"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Kiểm tra thủ công nhiều nhất",
+            "en": "Those with the most manual testing"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Dùng quy trình dài nhất",
+            "en": "Those with the longest pipelines"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Thay đổi nhỏ giúp khoanh vùng nguyên nhân và quay lui dễ hơn. Tần suất cao tự nó không bảo đảm chất lượng. Xem bài CI/CD và triển khai phần mềm, bước 10.",
+        "en": "Small changes are easier to review, diagnose and undo. Frequency alone does not guarantee safety. See CI/CD & Deployments, step 10."
+      },
+      "objectiveIds": [
+        "release"
+      ]
+    }
+  ]
+}

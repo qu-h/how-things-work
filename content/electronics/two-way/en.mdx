@@ -1,0 +1,38 @@
+## Learning objectives
+
+Trace two wires between switches to predict the lamp state. Explain why someone at either end of the stairs can change it.
+
+## Prerequisites
+
+Recall how to trace a complete loop from a source through a lamp and back.
+
+## Theory
+
+Downstairs, S1 connects the positive supply terminal to one of two wires called travellers. Upstairs, S2 connects the lamp to one of those wires. Each switch always selects one wire. The travellers run side by side on the diagram, but their ends are separate.
+
+When both switches select upper or both select lower, current passes through the selected traveller, the lamp and the resistor back to the supply. Different selections leave a gap in that path.
+
+## Step by step
+
+1. **Trace the upper route.** Turn on the 3 V supply. Leave both lower-traveller toggles off. Both arms point up and the light is on.
+2. **Switch downstairs.** Move S1 down. Follow the lower wire to the gap at S2.
+3. **Switch upstairs.** Move S2 down. The lower path is complete and the light comes back on.
+4. **Reverse the order.** Move S2 up first and then S1 up. Observe the light after each change.
+
+## Experiment
+
+Hold S1 down and flip S2 back and forth. Record which S2 position lights the lamp. Move S1 up and repeat. The required S2 position changes because the supply now feeds the other wire.
+
+## Common misconceptions
+
+Up has no fixed meaning of “on”. It identifies a wire. With power enabled, flipping either switch alone always reverses the lamp state. Flipping each switch once restores the initial lamp state.
+
+## Glossary
+
+- A **changeover switch** joins a common terminal to one of two contacts.
+- A **traveller** carries the lamp current when selected at both ends.
+- An **LED** is a light-emitting diode representing the landing light.
+
+## Model limitations
+
+This is a 3 V DC simulation with a 220 Ω resistor. It is unsuitable as a mains wiring guide. Closed contacts have 0.1 Ω resistance and open contacts have 100 MΩ. Leakage can round to 0 mA. The LED appears lit at 0.1 mA and above. Switching time is omitted.

@@ -1,0 +1,46 @@
+## Mục tiêu học tập
+
+Xác định điểm lỗi đơn và các nguyên nhân gây lỗi đồng thời. Đánh giá chuyển đổi dự phòng theo thời gian và dữ liệu mất.
+
+## Kiến thức cần có
+
+Biết tính phần trăm. Bộ cân tải chọn máy ứng dụng để xử lý mỗi yêu cầu.
+
+## Lý thuyết
+
+Khi mọi tầng đều cần thiết và độc lập, ta nhân các xác suất sẵn sàng. Với hai máy thay thế được nhau, hãy tính xác suất cả hai cùng hỏng. Nếu độc lập và chuyển đổi tức thì, hai máy có xác suất hỏng 0,001 mỗi máy sẽ cùng hỏng với xác suất 0,000001. Chung nguồn điện làm giả thiết này mất hiệu lực.
+
+Chuyển đổi dự phòng đưa lưu lượng sang nhánh còn khỏe. RTO là thời gian gián đoạn tối đa chấp nhận được. RPO giới hạn khoảng dữ liệu gần nhất có thể mất, tính theo thời gian.
+
+## Từng bước thực hành
+
+1. Lần theo ba tầng sau máy khách và nhân 0,999 ba lần.
+2. Đếm các vị trí mà chỉ một lỗi cũng làm mất dịch vụ.
+3. Tìm mũi tên sao chép và xác định máy giữ bản ghi đầu tiên.
+4. So sánh số máy với bước trước. Vì sao mọi luồng đều dừng?
+5. Chọn nhánh có thể giữ dữ liệu nếu mất điện ở A.
+6. Kiểm tra đường đi mới và nêu điều kiện về công suất của B.
+7. Với RTO 60 giây và RPO 2 giây, mục tiêu nào bị vượt?
+8. So sánh đích ghi với bước mất cả vùng.
+9. Tìm nguyên nhân mà việc tách nguồn điện không loại bỏ được.
+10. Tính số lượt thử trong 10.000 yêu cầu nếu chia đúng tỷ lệ.
+11. Dự đoán ảnh hưởng đến thời gian ghi nếu phải chờ xác nhận từ xa.
+12. Nêu một sự cố mà cấu hình này chịu được và một sự cố vẫn cần kế hoạch riêng.
+
+## Thí nghiệm
+
+So sánh bước 4 và 6. Che hàng A rồi lần theo yêu cầu đến dữ liệu B. Ở bước 4 nguồn điện chung làm B tắt theo. Ở bước 6 B còn chạy, nhưng nếu chỉ đủ sức phục vụ nửa tải thì hàng đợi vẫn tăng.
+
+## Ngộ nhận thường gặp
+
+Hai bản sao chưa chắc độc lập. Một bản phát hành lỗi có thể làm cả hai dừng. Khôi phục nhanh cũng không bảo đảm giữ đủ bản ghi nếu sao chép bất đồng bộ.
+
+## Thuật ngữ
+
+- SPOF là điểm mà chỉ cần nó hỏng thì dịch vụ dừng.
+- Vùng sẵn sàng là miền hạ tầng có nguồn điện và mạng riêng trong một khu vực.
+- Canary là cách thử bản mới trên một phần nhỏ lưu lượng.
+
+## Giới hạn mô hình
+
+Mức sẵn sàng là giả định của kịch bản. Số phút mỗi năm bằng 525.600 nhân tỷ lệ gián đoạn làm tròn theo mức hiển thị. Dấu cộng chỉ một sự cố riêng. Sơ đồ minh họa đường ghi tiêu biểu, không mô phỏng bầu máy chính hay đo tải.

@@ -27,6 +27,7 @@ export function availableContent(tree: ContentTree): ContentTree {
     return modules.length ? [{ ...doc, data: { ...course, modules } }] : [];
   });
   return {
+    ...tree,
     courses,
     issues: tree.issues.filter(issue => !missing.has(issue.filePath)),
     lessons: lessons.map((entry, i) => {

@@ -1,0 +1,36 @@
+## Mục tiêu học tập
+
+Tách tải xem hàng khỏi đường ghi đơn. Giải thích cách tránh bán vượt tồn khi mở bán.
+
+## Kiến thức cần có
+
+Cần biết cách ứng dụng đọc và ghi cơ sở dữ liệu. Theo dõi các mũi tên cho tác vụ đang chọn.
+
+## Lý thuyết
+
+Ở tỷ lệ mua 2%, trung bình cần 50 lượt ghé cho một đơn. Mỗi lần ghé, khách xem khoảng mười trang nên một đơn đi kèm khoảng 500 lượt xem trang. Ảnh có thể dùng chung, còn việc giữ hàng phải dựa trên số tồn hiện hành.
+
+## Từng bước thực hành
+
+1. **Giữ món cuối cùng** — Cho hai người cùng mua món cuối. Xác định nơi quyết định ai lấy được hàng. [Giao dịch và mức cô lập](/vi/lessons/transactions/?step=atomic)
+2. **Đưa ảnh ra biên** — Đối chiếu đường tải ảnh với đường ghi đơn. Đường nào bỏ qua máy cửa hàng? [Phân phối nội dung](/vi/lessons/cdn/?step=edges)
+3. **Gửi thư sau khi ghi đơn** — Giả sử dịch vụ thư ngừng chạy. Tìm nơi công việc tích lại. [Hàng đợi thông điệp](/vi/lessons/queues/?step=spike)
+4. **Đọc trang từ bộ nhớ đệm** — Dự đoán kết quả khi trang còn hiện hàng nhưng đơn khác vừa lấy món cuối. [Bộ nhớ đệm](/vi/lessons/caching/?step=stale)
+5. **Tách danh mục và thanh toán** — So hai nhánh từ cổng. Nhánh nào có thể chấp nhận giá hiển thị cũ một phút? [Giao dịch và mức cô lập](/vi/lessons/transactions/?step=hold)
+6. **Điều tiết đợt mở bán** — So đỉnh ngày thường và ngày giảm giá. Chỉ chia mảnh theo mã đơn có giải quyết tranh chấp một sản phẩm không? [Phân mảnh dữ liệu](/vi/lessons/sharding/?step=split)
+
+## Thí nghiệm
+
+Dừng ở bước 4. Với 10.000 đơn mỗi ngày, tính 5 triệu lượt xem chia cho 86.400 giây rồi nhân 5 và nhân tiếp 10. So kết quả làm tròn với hai đỉnh 300 và 3.000 lượt mỗi giây. Sang bước 6, giải thích vì sao phải giới hạn số người mua cùng lúc.
+
+## Ngộ nhận thường gặp
+
+Trang tải nhanh vẫn có thể hiện tồn cũ. Chỉ xác nhận khi thao tác giữ hàng có điều kiện thành công. Khi thử lại thanh toán, dùng cùng khóa cho cùng lần mua để tránh thu trùng.
+
+## Thuật ngữ
+
+Cache là bộ nhớ đệm lưu kết quả dùng lại. CDN là mạng phân phối nội dung từ các bản sao gần người dùng. Phân mảnh là chia bản ghi giữa các kho. Phòng chờ giới hạn số khách được vào mua cùng lúc.
+
+## Giới hạn mô hình
+
+Khoảng hai đơn trên 100 lượt ghé, mỗi lượt khoảng mười trang. Đỉnh tối thường gấp năm trung bình, đỉnh khuyến mãi gấp mười đỉnh thường. Chi phí tháng chỉ minh họa bậc chi phí theo giá niêm yết giả định của một nhà cung cấp. Sơ đồ chỉ hiện các tuyến đang xét. Biểu tượng máy thể hiện vai trò, còn chỉ số cho biết số máy.

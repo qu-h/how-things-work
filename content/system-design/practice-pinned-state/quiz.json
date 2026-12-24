@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "practice-pinned-state",
+  "questions": [
+    {
+      "id": "cart",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Vì sao B yêu cầu An đăng nhập lại?",
+        "en": "Why does B ask An to sign in again?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Phiên chỉ ở RAM của A",
+            "en": "Only A holds the session in RAM"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "B đọc được kho phiên chung",
+            "en": "B can read a shared session store"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Ảnh nằm trong kho đối tượng",
+            "en": "The avatar is in object storage"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "B không tra được phiên của An trong bộ nhớ riêng của mình.",
+        "en": "B cannot look up An’s session in its own memory."
+      },
+      "objectiveIds": [
+        "local"
+      ]
+    },
+    {
+      "id": "avatar",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Làm sao để B vẫn tải được ảnh sau khi thu hồi A?",
+        "en": "How can B fetch the avatar after A retires?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Ghim yêu cầu vào A",
+            "en": "Pin requests to A"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Tăng RAM cho B",
+            "en": "Give B more RAM"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Lưu ảnh vào kho đối tượng chung",
+            "en": "Use shared object storage"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Kho đối tượng tồn tại độc lập với ổ đĩa tạm của A.",
+        "en": "Object storage survives the loss of A’s temporary disk."
+      },
+      "objectiveIds": [
+        "shared"
+      ]
+    },
+    {
+      "id": "orders",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Đơn hàng đã lưu ở cơ sở dữ liệu chung sẽ ra sao khi A bị thu hồi?",
+        "en": "What happens to orders saved in the shared database when A retires?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "B phải chờ A khởi động lại",
+            "en": "B must wait for A to restart"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "B vẫn đọc được đơn hàng",
+            "en": "B can still read the orders"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Đơn hàng mất cùng phiên",
+            "en": "Orders disappear with the session"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "B truy cập trực tiếp kho dữ liệu độc lập với A.",
+        "en": "B accesses the database independently of A."
+      },
+      "objectiveIds": [
+        "shared"
+      ]
+    }
+  ]
+}

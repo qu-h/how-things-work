@@ -1,0 +1,42 @@
+## Learning objectives
+
+Identify the gap before HTTPS begins. Predict the first request with and without an HSTS policy.
+
+## Prerequisites
+
+Know that browsers send requests and receive responses. HTTPS uses TLS to authenticate the server and protect data in transit.
+
+## Theory
+
+Follow the first contact with bank.example. A redirect is a server instruction issued after a request arrives. When the request uses HTTP, the returned instructions are exposed too. Keeping the user on HTTP this way is known as SSL stripping.
+
+HTTP Strict Transport Security (HSTS) requires HTTPS for covered hosts. A browser learns the policy from a valid HTTPS response. For example, a max-age of 31,536,000 seconds lasts 365 days from receipt unless refreshed.
+
+## Step by step
+
+1. **Entering a bank name** — Read the protocol of the first outgoing request.
+2. **An exposed redirect** — Pause before the second connection and identify the vulnerable message.
+3. **Two different hops** — Read both hop labels from left to right.
+4. **Where protection ends** — Trace the response and locate the end of TLS protection.
+5. **A familiar page** — Check connection status independently of the page design.
+6. **Remembering HTTPS** — Locate the upgrade on a return visit.
+7. **A fresh device** — Predict the effect of switching devices and check the first request.
+8. **The preload list** — Compare with step 7 while both devices have no visit history.
+9. **HTTPS first** — Identify why HTTPS is attempted for an unlisted domain.
+10. **Before sending** — Return to step 1 and compare when the upgrade occurs.
+
+## Experiment
+
+Select steps 6, 7 and 8. Predict the first protocol before each change. The sequence is HTTPS, HTTP and HTTPS. Explain why the device in step 8 knows the rule before hearing from the bank.
+
+## Common misconceptions
+
+A redirect cannot protect an earlier request. HTTPS at the bank alone gives no assurance about the browser’s hop. A familiar design is insufficient reason to sign in.
+
+## Glossary
+
+A redirect asks a browser to open another URL. Preloading distributes HTTPS requirements with the browser. TLS stands for Transport Layer Security.
+
+## Model limitations
+
+Steps compare independent scenarios. Address bar labels are simplified. The model allows HTTP at steps 1 and 7 and omits browser-specific settings and warnings.

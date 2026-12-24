@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "night-set",
+  "questions": [
+    {
+      "id": "divider",
+      "type": "single-choice",
+      "objectiveIds": [
+        "sensor"
+      ],
+      "prompt": {
+        "vi": "Giảm ánh sáng khi giữ nguyên biến trở thì sao?",
+        "en": "What happens when light falls at fixed trim?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Điện trở nhánh dưới giảm",
+            "en": "Lower resistance falls"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Điện trở nhánh dưới tăng",
+            "en": "Lower resistance rises"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Điện trở nhánh trên tăng",
+            "en": "Upper resistance rises"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Quang trở ở nhánh dưới dẫn điện kém hơn khi tối.",
+        "en": "The lower LDR conducts less in the dark."
+      }
+    },
+    {
+      "id": "trim",
+      "type": "single-choice",
+      "objectiveIds": [
+        "output"
+      ],
+      "prompt": {
+        "vi": "Biến trở ở 50% thì tổng điện trở nhánh trên là bao nhiêu?",
+        "en": "What is the upper resistance at 50% trim?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "50 kΩ",
+            "en": "50 kΩ"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "110 kΩ",
+            "en": "110 kΩ"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "60 kΩ",
+            "en": "60 kΩ"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Cộng 50 kΩ của biến trở với 10 kΩ cố định.",
+        "en": "Add the 50 kΩ trimmer setting to the fixed 10 kΩ."
+      }
+    },
+    {
+      "id": "dark",
+      "type": "single-choice",
+      "objectiveIds": [
+        "output"
+      ],
+      "prompt": {
+        "vi": "Muốn đèn bật khi trời tối hơn, cần làm gì?",
+        "en": "How can you make the lamp wait for a darker room?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Tăng biến trở",
+            "en": "Increase trim"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Giảm biến trở",
+            "en": "Decrease trim"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Tắt nguồn",
+            "en": "Turn off power"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Nhánh trên lớn hơn đòi hỏi quang trở lớn hơn để đạt cùng điện áp không tải.",
+        "en": "A larger upper resistance requires a larger LDR resistance to reach the same unloaded voltage."
+      }
+    }
+  ]
+}

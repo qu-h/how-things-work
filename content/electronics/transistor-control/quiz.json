@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "transistor-control",
+  "questions": [
+    {
+      "id": "trace",
+      "type": "single-choice",
+      "objectiveIds": [
+        "predict"
+      ],
+      "prompt": {
+        "vi": "Ở 50%, IC gần giá trị nào?",
+        "en": "At 50%, which value is closest to IC?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "12,3 µA",
+            "en": "12.3 µA"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "2,46 mA",
+            "en": "2.46 mA"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "200 mA",
+            "en": "200 mA"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "second"
+      ],
+      "explanation": {
+        "vi": "Nhân 12,3 µA với 200 được 2 460 µA.",
+        "en": "Multiplying 12.3 µA by 200 gives 2,460 µA."
+      }
+    },
+    {
+      "id": "adjust",
+      "type": "single-choice",
+      "objectiveIds": [
+        "explain"
+      ],
+      "prompt": {
+        "vi": "Hai dòng cùng đi ra qua cực nào?",
+        "en": "Which terminal carries both currents out?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "B",
+            "en": "B"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "C",
+            "en": "C"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "E",
+            "en": "E"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "third"
+      ],
+      "explanation": {
+        "vi": "Cực phát E nối về cực âm của pin.",
+        "en": "The emitter E returns both currents to battery negative."
+      }
+    },
+    {
+      "id": "limit",
+      "type": "single-choice",
+      "objectiveIds": [
+        "explain"
+      ],
+      "prompt": {
+        "vi": "Ở 100%, linh kiện nào vẫn hạn chế dòng cực gốc?",
+        "en": "At 100%, what still limits base current?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "Điện trở 100 kΩ",
+            "en": "100 kΩ resistor"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "Đèn LED",
+            "en": "LED"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "Điện trở 220 Ω",
+            "en": "220 Ω resistor"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "first"
+      ],
+      "explanation": {
+        "vi": "Điện trở cố định nối tiếp biến trở trên nhánh B.",
+        "en": "The fixed resistor is in series with the adjustable one on branch B."
+      }
+    }
+  ]
+}

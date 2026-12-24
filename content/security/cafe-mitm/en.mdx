@@ -1,0 +1,42 @@
+## Learning objectives
+
+Distinguish a forwarder from a data endpoint. Identify when to stop before submitting a form.
+
+## Prerequisites
+
+Review the [TLS handshake](/en/lessons/tls-handshake) for the role of certificates.
+
+## Theory
+
+An intermediary can keep a connection working by relaying traffic. Properly authenticated HTTPS keeps the content private from that relay. Whoever controls the form destination can read submissions sent to that site.
+
+## Step by step
+
+1. **Picking a seat** — An opens a booking site over café Wi-Fi. Locate the two endpoints and the device forwarding traffic between them.
+2. **Password on the board** — Every customer knows the network password. Joining successfully does not establish who runs the access point.
+3. **Gateway address** — On a local IPv4 network, ARP resolves the gateway IP address to a hardware address. Ordinary replies lack authentication.
+4. **A detour** — If the laptop trusts a false mapping, traffic can pass through a third party before reaching the gateway. The page still loads, hiding the change from An.
+5. **Duplicate names** — Another access point uses the café name. Ask staff about the official network and avoid automatically joining by name.
+6. **Unexpected welcome page** — A portal requests an email password for network access. An closes it because the form recipient would receive that secret.
+7. **At the airport** — An airport logo on a portal proves little. An checks the address against official signage before continuing.
+8. **Outside the building** — A device outside can still be within radio range. Administrators separate guests from internal systems to limit exposure.
+9. **Across an untrusted network** — With the intended domain and a valid certificate, HTTPS protects content between An and the real site. An intermediary may still observe timing or interrupt service.
+10. **Valid certificate, wrong site** — A lookalike can have a valid certificate for its own domain. If An submits its form, that site is the endpoint and can read the data.
+11. **Switch networks** — An switches to cellular data and opens a saved bookmark. The gateway now belongs to the carrier. An still stops at certificate warnings.
+12. **Before booking** — An checks the domain and HTTPS connection and gives the booking site only necessary information. The café has no need for An’s email password.
+
+## Experiment
+
+Toggle between steps 9 and 10. Follow the arrows to the end. When can the impostor read the form? In step 10 the connection ends at their site.
+
+## Common misconceptions
+
+HTTPS does not establish a seller’s honesty. Compare the domain with a known address.
+
+## Glossary
+
+A gateway forwards packets beyond the local network. A captive portal appears before network access is granted.
+
+## Model limitations
+
+Scenes are separate scenarios. The diagram omits internet routers and assumes a secure browser and genuine server.

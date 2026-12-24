@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "ssl-stripping",
+  "slug": "ssl-stripping",
+  "courseId": "security",
+  "moduleId": "https-web",
+  "order": 5,
+  "title": {
+    "vi": "Hạ cấp kết nối và HSTS",
+    "en": "SSL stripping and HSTS"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 10,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "ssl-stripping",
+  "parameters": [],
+  "steps": [
+    "visit",
+    "gap",
+    "strip",
+    "impact",
+    "absence",
+    "hsts",
+    "first",
+    "preload",
+    "priority",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "mechanism",
+      "text": {
+        "vi": "Nhận ra khoảng trống trước khi kết nối HTTPS bắt đầu.",
+        "en": "Identify the gap before HTTPS begins."
+      }
+    },
+    {
+      "id": "defense",
+      "text": {
+        "vi": "Dự đoán yêu cầu đầu tiên khi trình duyệt có hoặc chưa có chính sách HSTS.",
+        "en": "Predict the first request with and without an HSTS policy."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — SSL Stripping & HSTS",
+      "url": "https://well-kept-secrets.vercel.app/#/ssl-stripping/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "RFC 6797 — HTTP Strict Transport Security (HSTS)",
+      "url": "https://www.rfc-editor.org/rfc/rfc6797",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

@@ -1,0 +1,112 @@
+{
+  "lessonId": "astable",
+  "courseId": "electronics",
+  "moduleId": "timer-555",
+  "order": 2,
+  "kind": "lesson",
+  "action": "new",
+  "family": "circuit",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "electronics-101-six.vercel.app",
+      "sourceId": "astable",
+      "url": "https://electronics-101-six.vercel.app/astable"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://electronics-101-six.vercel.app/astable",
+      "sourceUrl": "https://electronics-101-six.vercel.app/",
+      "routeRevalidated": true,
+      "sourceFile": "original/assets/index-D5regKeS.js",
+      "data": {
+        "id": "astable",
+        "title": "Flasher and duty cycle",
+        "cardTitle": "2. Flasher &<br />duty cycle",
+        "thumb": "timer",
+        "heading": "The 555 as a flasher",
+        "lede": "Wire the 555 so that it starts itself again every time, and it never stops: the LED flashes on its own. While the LED is on, the capacitor fills; at two-thirds full the 555 switches the LED off and lets the capacitor empty; at one-third it switches the LED back on, and the capacitor fills again — over and over. R1, R2 and the capacitor set how long each part takes. The chart shows the capacitor’s voltage rising and falling between the two lines.",
+        "features": [
+          [
+            "clock",
+            "It starts itself again: a flasher"
+          ],
+          [
+            "cap",
+            "The capacitor fills and empties, over and over"
+          ],
+          [
+            "resistor",
+            "R1, R2 and C set the timing"
+          ]
+        ],
+        "params": [
+          null,
+          null,
+          null
+        ],
+        "live": true,
+        "chart": true,
+        "callouts": [
+          {
+            "anchor": "part:u1",
+            "icon": "clock",
+            "title": "555 Timer",
+            "body": "Switches the LED<br />on and off.",
+            "x": -505,
+            "y": -372,
+            "w": 250,
+            "side": "bottom",
+            "at": 90,
+            "leg": 40,
+            "ring": true
+          },
+          {
+            "anchor": "part:c1",
+            "icon": "cap",
+            "title": "Capacitor",
+            "body": "Fills and empties<br />between ⅓ and ⅔.",
+            "x": -160,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 150,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:r2",
+            "icon": "resistor",
+            "wide": true,
+            "title": "R2",
+            "body": "Click it for another<br />value.",
+            "x": 210,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 50,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:led-red",
+            "icon": "led",
+            "title": "LED",
+            "body": "On while the<br />output is high.",
+            "x": -505,
+            "y": 0,
+            "w": 238,
+            "side": "right",
+            "at": 50,
+            "leg": 36,
+            "ring": true
+          }
+        ]
+      },
+      "omittedExpressions": 9
+    }
+  ]
+}

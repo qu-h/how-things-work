@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "arduino-plant",
+  "slug": "arduino-plant",
+  "courseId": "arduino",
+  "moduleId": "inputs",
+  "order": 4,
+  "title": {
+    "vi": "Cây báo khát",
+    "en": "Smart plant"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 12,
+  "prerequisites": [
+    "arduino-board"
+  ],
+  "renderer": "2d",
+  "simulationId": "arduino-plant",
+  "parameters": [
+    {
+      "id": "thirsty",
+      "label": {
+        "vi": "Báo khát dưới mức",
+        "en": "“Water me!” below"
+      },
+      "default": 30,
+      "type": "slider",
+      "min": 10,
+      "max": 50,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "id": "soggy",
+      "label": {
+        "vi": "Báo quá ướt trên mức",
+        "en": "“Too wet!” above"
+      },
+      "default": 85,
+      "type": "slider",
+      "min": 60,
+      "max": 95,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "id": "dry",
+      "label": {
+        "vi": "Mã khi khô",
+        "en": "Reading in dry air"
+      },
+      "default": 520,
+      "type": "slider",
+      "min": 400,
+      "max": 700,
+      "step": 10
+    },
+    {
+      "id": "wet",
+      "label": {
+        "vi": "Mã khi ướt",
+        "en": "Reading in water"
+      },
+      "default": 260,
+      "type": "slider",
+      "min": 150,
+      "max": 400,
+      "step": 10
+    },
+    {
+      "id": "sun",
+      "label": {
+        "vi": "Vị trí chậu",
+        "en": "Where it stands"
+      },
+      "default": "window",
+      "type": "select",
+      "options": [
+        {
+          "value": "shade",
+          "label": {
+            "vi": "Bóng râm",
+            "en": "Shade"
+          }
+        },
+        {
+          "value": "window",
+          "label": {
+            "vi": "Cửa sổ",
+            "en": "Window"
+          }
+        },
+        {
+          "value": "sun",
+          "label": {
+            "vi": "Ngoài nắng",
+            "en": "Full sun"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    "read",
+    "compare",
+    "predict"
+  ],
+  "learningObjectives": [
+    {
+      "id": "read",
+      "text": {
+        "vi": "Đổi mã A0 thành phần trăm.",
+        "en": "Convert A0 codes to percentages."
+      }
+    },
+    {
+      "id": "compare",
+      "text": {
+        "vi": "Phân biệt ba trạng thái của cây.",
+        "en": "Distinguish three plant states."
+      }
+    },
+    {
+      "id": "predict",
+      "text": {
+        "vi": "Dự đoán tác dụng của tưới nước.",
+        "en": "Predict the effect of watering."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Learn Arduino — Smart plant",
+      "url": "https://learn-arduino-red.vercel.app/#lesson-14",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Arduino — map()",
+      "url": "https://docs.arduino.cc/language-reference/en/functions/math/map/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

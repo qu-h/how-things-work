@@ -1,0 +1,41 @@
+## Learning objectives
+
+Separate a mathematical assumption from a protocol guarantee. Choose safeguards for long-lived records.
+
+## Prerequisites
+
+Know the difference between a message and a secret key.
+
+## Theory
+
+Imagine a hospital sending signed records to an archive. The archivist needs to identify the signer while the courier must not read the contents. Those goals need separate controls. Review Public Key (public-key) before tracing the diagram.
+
+## Step by step
+
+1. **Different directions** — The hospital signs with a private key. The archive verifies with an authenticated public key without holding the private key.
+2. **Multiplication** — In RSA the public modulus is formed from secret primes. Multiplication is only part of key generation.
+3. **What we assume** — RSA relies on computational assumptions. Publishing the modulus is intentional. Its factors must stay protected.
+4. **Choosing parameters** — Key sizes have meaning within an algorithm family. The archive uses standard library profiles instead of choosing primes itself.
+5. **Key agreement** — Some protocols use mathematical groups and assumptions related to discrete logarithms. The parties still need authentication.
+6. **Digital fingerprint** — The archive compares a digest with an authenticated reference. A digest attached to a file alone cannot prove its origin.
+7. **Symmetric key** — The hospital uses authenticated encryption for privacy and tamper detection. Its random key needs separate storage.
+8. **Scope of a proof** — A conditional proof depends on assumptions and a model. It cannot certify the deployed software.
+9. **Retiring old algorithms** — When a profile is retired, the archive must locate affected records. Recording the version at creation makes each batch traceable.
+10. **Confidentiality lifetime** — Records that must stay private for years call for post-quantum migration planning. Inventory both key exchange and signatures.
+11. **Handover review** — The archive checks signature validity, read permissions and protocol version separately. Each result answers a different question.
+
+## Experiment
+
+Compare steps 6 and 7. If a file and its digest arrive over the same unauthenticated channel, can the archive identify the sender? Return to step 6 and identify the missing trust anchor.
+
+## Common misconceptions
+
+A valid signature leaves the text readable. Confidentiality requires encryption.
+
+## Glossary
+
+An assumption is a condition a security argument relies on. A digest is the output of a hash function.
+
+## Model limitations
+
+The arrows highlight one aspect at a time. They do not implement encryption or measure security.

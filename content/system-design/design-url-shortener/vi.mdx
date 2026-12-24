@@ -1,0 +1,42 @@
+## Mục tiêu học tập
+
+Thiết kế đường tạo mã duy nhất và đường chuyển hướng. Ước tính tải kho và giải thích cách đếm lượt mở.
+
+## Kiến thức cần có
+
+Biết trình duyệt gửi yêu cầu HTTP và cơ sở dữ liệu tra cứu theo khóa.
+
+## Lý thuyết
+
+URL là địa chỉ tài nguyên. API là giao diện nhận yêu cầu tạo và tra mã. Mã ngắn là khóa trỏ tới địa chỉ dài. Hai người có thể tạo hai mã cho cùng địa chỉ để quản lý hạn riêng. Với 100 lượt đọc cho mỗi lượt ghi, giảm số lần tra kho là ưu tiên lớn.
+
+## Từng bước thực hành
+
+1. **Tạo một lần, mở nhiều lần** — Phân biệt yêu cầu tạo với yêu cầu mở.
+2. **Ước tính tải và dung lượng** — Nhân 60 tháng với số liên kết mới rồi tính dung lượng theo 500 byte mỗi bản ghi.
+3. **Tra trực tiếp bằng mã** — Ghi lại độ trễ và số lượt đọc kho làm mốc.
+4. **Hai URL trùng mã** — Dự đoán liên kết cũ sẽ đi đâu nếu ghi đè mã.
+5. **Cấp các dải số riêng** — Giải thích vì sao hai máy chủ không được nhận dải chồng nhau.
+6. **Ẩn thứ tự cấp mã** — So sánh tính duy nhất và khả năng đoán mã với bước trước.
+7. **Giữ các đích phổ biến trong bộ nhớ** — Tính lại số lượt trượt ở tải trung bình.
+8. **Trình duyệt có hỏi lại không?** — Theo phản hồi về trình duyệt và tìm nơi trả trường Location.
+9. **Chia kho theo mã** — Tìm đường đọc khi thiếu bản sao trong bộ nhớ.
+10. **Đếm sau khi chuyển hướng** — Tìm nhánh có thể chậm vài giây mà vẫn trả được 302.
+11. **Bảo vệ tên miền chung** — Xác định nơi chặn đích nguy hiểm trước khi lưu.
+12. **Ghép các quyết định** — Kể lại một lần mở trúng bộ nhớ đệm từ đầu đến cuối.
+
+## Thí nghiệm
+
+So sánh bước 3 và 7. Từ 4.000 lượt đọc mỗi giây, loại 90% lượt trúng còn 400 lượt đọc kho. Độ trễ minh họa giảm từ 25 xuống 5 ms. Nếu tỷ lệ trúng chỉ còn 75%, dự đoán kho phải đọc 1.000 lần mỗi giây. Không thể suy ra độ trễ mới chỉ từ tỷ lệ đó.
+
+## Ngộ nhận thường gặp
+
+Mã khó đoán không thay thế quyền truy cập. Chỉ dùng 302 cũng chưa bảo đảm mọi lượt mở quay lại nếu phản hồi cho phép lưu đệm.
+
+## Thuật ngữ
+
+TTL là thời gian bản sao được phép tồn tại, cần giới hạn theo hạn liên kết. Phân vùng chia dữ liệu theo khóa. Nhân bản giữ nhiều bản của từng phần.
+
+## Giới hạn mô hình
+
+Số liệu là giả định, không phải phép đo. Mỗi cảnh chọn một nhánh, còn chỉ số là trung bình của tình huống. Dung lượng bỏ qua chỉ mục và chi phí quản lý. Mô hình chưa xử lý sự kiện lặp.

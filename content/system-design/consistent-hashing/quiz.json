@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "consistent-hashing",
+  "questions": [
+    {
+      "id": "owner",
+      "type": "single-choice",
+      "objectiveIds": [
+        "routing"
+      ],
+      "prompt": {
+        "vi": "E ở 162°. Máy nào giữ khóa 160°?",
+        "en": "E sits at 162°. Who owns key 160°?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "E",
+            "en": "E"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "C",
+            "en": "C"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "B",
+            "en": "B"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Theo chiều kim đồng hồ, E đứng trước C kể từ 160°.",
+        "en": "Clockwise from 160°, E comes before C."
+      }
+    },
+    {
+      "id": "arc",
+      "type": "single-choice",
+      "objectiveIds": [
+        "tradeoffs"
+      ],
+      "prompt": {
+        "vi": "Đoạn dài 72° chiếm bao nhiêu phần vòng?",
+        "en": "What fraction of the ring spans 72°?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "25%",
+            "en": "25%"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "20%",
+            "en": "20%"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "80%",
+            "en": "80%"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Chia 72 cho 360 được một phần năm.",
+        "en": "Dividing 72 by 360 gives one fifth."
+      }
+    },
+    {
+      "id": "failure",
+      "type": "single-choice",
+      "objectiveIds": [
+        "tradeoffs"
+      ],
+      "prompt": {
+        "vi": "Trên vòng gốc, C mất thì khóa 160° đi đâu?",
+        "en": "On the original ring, where does 160° go if C fails?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "A",
+            "en": "A"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "B",
+            "en": "B"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "D",
+            "en": "D"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Sau khi bỏ C, D tại 270° là máy kế tiếp.",
+        "en": "Skipping C makes D at 270° the successor."
+      }
+    }
+  ]
+}

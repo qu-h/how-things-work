@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "blueprint-media",
+  "slug": "blueprint-media",
+  "courseId": "system-design",
+  "moduleId": "blueprints",
+  "order": 5,
+  "title": {
+    "vi": "Thiết kế ứng dụng chia sẻ video",
+    "en": "A media-sharing app"
+  },
+  "difficulty": "advanced",
+  "estimatedMinutes": 12,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "blueprint-media",
+  "parameters": [],
+  "steps": [
+    "original",
+    "pipeline",
+    "segments",
+    "archive",
+    "signals",
+    "edge"
+  ],
+  "learningObjectives": [
+    {
+      "id": "path",
+      "text": {
+        "vi": "Theo dõi tệp gốc và siêu dữ liệu.",
+        "en": "Trace originals and metadata."
+      }
+    },
+    {
+      "id": "scale",
+      "text": {
+        "vi": "Ước lượng băng thông từ số lượt xem.",
+        "en": "Estimate bandwidth from views."
+      }
+    },
+    {
+      "id": "choice",
+      "text": {
+        "vi": "Chọn cách giảm tải xử lý và lưu trữ.",
+        "en": "Choose how to relieve processing and storage pressure."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — A media-sharing app",
+      "url": "https://designed-to-scale.vercel.app/#/blueprints/media",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Amazon S3 — Presigned URLs",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Amazon CloudFront — How CloudFront delivers content",
+      "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Amazon SQS visibility timeout",
+      "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

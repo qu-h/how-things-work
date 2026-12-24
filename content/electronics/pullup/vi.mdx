@@ -1,0 +1,37 @@
+## Mục tiêu học tập
+
+Dự đoán mức điện áp khi dùng điện trở kéo xuống. Giải thích vì sao kéo lên đảo tác dụng của nút nhấn. Nhận biết đầu vào thả nổi.
+
+## Kiến thức cần có
+
+Biết công tắc hở ngắt đường dẫn điện và hai cực nguồn có điện áp khác nhau.
+
+## Lý thuyết
+
+Cổng của transistor hiệu ứng trường MOSFET là đầu vào điều khiển bằng điện áp. Trong mô hình, cổng không hút dòng điện ổn định. Cổng ở 3 V làm kênh dẫn đóng mạch qua đèn LED và điện trở 220 Ω. Ở 0 V kênh ngắt, đèn tắt.
+
+Điện trở kéo xuống (pull-down) nối cổng với 0 V. Điện trở kéo lên (pull-up) nối cổng với 3 V. Khi thả nút, không có dòng qua điện trở kéo nên hai đầu điện trở cùng điện thế. Nhấn nút nối trực tiếp cổng với cực đối diện. Khi đó điện trở 10 kΩ giới hạn dòng qua nút ở 3 / 10 000 A, tức 0,3 mA.
+
+## Từng bước thực hành
+
+1. Chọn kéo xuống. Thả nút để thấy 0 V rồi nhấn giữ. Cổng lên 3 V và đèn sáng.
+2. Chọn kéo lên. Khi thả, cổng ở 3 V. Nhấn nút nối cổng xuống 0 V và đèn tắt. So sánh dòng qua điện trở kéo với dòng qua đèn.
+3. Bỏ điện trở kéo. Nhấn nút để nối cổng với 3 V rồi thả. Dấu hỏi xuất hiện vì cổng không còn đường nối với cực nào.
+
+## Thí nghiệm
+
+Dùng tùy chọn giữ nút để ghi lại điện áp và trạng thái đèn khi nhấn và khi thả cho cả ba cách mắc. Tìm hai trường hợp đèn sáng ở 3 V nhưng dòng qua điện trở kéo khác nhau. So sánh kéo xuống khi nhấn với kéo lên khi thả.
+
+## Ngộ nhận thường gặp
+
+Một nút đang mở không tự tạo mức thấp. Điện tích còn lại và nhiễu có thể ảnh hưởng đến cổng thả nổi. Dòng qua điện trở kéo cũng không phải dòng cấp cho đèn vì hai nhánh có đường dẫn riêng.
+
+## Thuật ngữ
+
+- **Mức mặc định** là mức điện áp khi không nhấn nút.
+- **Thả nổi** nghĩa là không có đường dẫn xác lập điện áp đầu vào.
+- **Kênh dẫn** là đường dòng điện đi qua MOSFET khi được bật.
+
+## Giới hạn mô hình
+
+Mô hình thay MOSFET bằng công tắc lý tưởng điều khiển bằng điện áp. Chỉ xét hai mức 0 V và 3 V, bỏ qua điện dung cổng, dòng rò và hiện tượng dội tiếp điểm. Dấu hỏi không mô tả đèn nhấp nháy hay chắc chắn tắt.

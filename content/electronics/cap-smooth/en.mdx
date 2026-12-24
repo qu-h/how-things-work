@@ -1,0 +1,36 @@
+## Learning objectives
+
+- Explain why one diode produces pulses 20 ms apart.
+- Predict how capacitance affects voltage ripple.
+
+## Prerequisites
+
+Recall that a diode conducts mainly one way and a capacitor can store charge.
+
+## Theory
+
+The AC source peaks at 6 V and runs at 50 Hz. Each cycle lasts 1/50 of a second. The diode blocks the negative half-cycle. Without a capacitor, the light-emitting diode (LED) gets appreciable current for only part of each cycle.
+
+Place the capacitor across the load. Near each positive peak the source charges it through the diode. As the source falls, the diode stops conducting appreciably and the capacitor feeds the load. For the same charge lost, a larger capacitance means a smaller voltage drop because ΔV = ΔQ/C.
+
+## Step by step
+
+1. Select No capacitor. Count the peaks on the output voltage graph over 80 ms.
+2. Select 100 µF and press Play. Pause between peaks to read the LED current.
+3. Try 470 µF and then 2200 µF. Record the last cycle’s ripple.
+
+## Experiment
+
+Keep 470 µF and switch from 25× slower playback to real time. Replay at 1×. Does the ripple change? Both runs display the same readings over different viewing times.
+
+## Common misconceptions
+
+A DC output can still vary. The diode sets the direction of conduction and the capacitor reduces the drop between peaks. Even a large capacitor loses charge while supplying current.
+
+## Glossary
+
+**Half-wave rectification** passes one half of the waveform. **Peak-to-peak ripple** is the maximum voltage minus the minimum in one cycle.
+
+## Model limitations
+
+The graph skips six startup cycles. The circuit uses a 330 Ω current limiter and a 100 kΩ bleed path omitted from the drawing. Brightness illustrates LED current without modelling human vision.

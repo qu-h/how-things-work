@@ -1,0 +1,33 @@
+## Learning objectives
+
+Predict the logic level and frequency after a key press or octave change.
+
+## Prerequisites
+
+Review HIGH and LOW logic levels and zero-based indexing.
+
+## Theory
+
+Each input from D2 to D9 uses an internal pull-up resistor enabled by `INPUT_PULLUP`. Pressing a key grounds its pin. The loop subtracts two from the pin number to index the frequency table and drive D10. Serial prints only when a new note starts.
+
+## Step by step
+
+1. Choose manual input and C4–C5. Check that all eight inputs are high.
+2. Hold D7 by touch or with Space. Look for LOW and a reading of 440 Hz.
+3. Release the key and switch to C5–C6. Hold D7 again and compare readings.
+
+## Experiment
+
+Select automatic Scale and reset. After six steps the pulses stop. Two steps later D3 goes low. Change the naming system and check the frequency.
+
+## Common misconceptions
+
+A low input can trigger the buzzer. The pull-up holds the released input high.
+
+## Glossary
+
+An octave spans a frequency ratio of two to one. Serial carries note names as text.
+
+## Model limitations
+
+The silent model accepts one key, rounds to whole hertz and ignores contact bounce. Manual key changes replay the session with the new input. Automatic input holds for 300 ms and releases for 100 ms.

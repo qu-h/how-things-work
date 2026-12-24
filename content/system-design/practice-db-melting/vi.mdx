@@ -1,0 +1,15 @@
+## Tình huống
+
+Sau khi cửa hàng lên trang nhất một báo lớn, 95% lượt tải trang sản phẩm hoàn tất trong 450 ms hoặc ít hơn (p95). CPU cơ sở dữ liệu đã ở mức 92% trong khi máy ứng dụng chỉ dùng 30%. Chín trên mười truy vấn đọc cùng một nhóm nhỏ sản phẩm.
+
+## Nhiệm vụ
+
+Dự đoán phương án nào giảm số truy vấn. Chọn một cách xử lý, theo dõi đường đi của yêu cầu rồi so sánh p95, CPU và chi phí tăng thêm. Nhấn **Thử lại** và so sánh máy cơ sở dữ liệu lớn hơn với bộ nhớ đệm (cache).
+
+## Bài học rút ra
+
+Khi cache trả lời 80% lượt đọc, chỉ 20% còn lại cần truy vấn. Xóa bản đệm khi giá thay đổi và giới hạn thời gian lưu bằng TTL. Các mức CPU, độ trễ và chi phí là số liệu minh họa cho sự cố này. Tốc độ chấm chạy trên sơ đồ chỉ minh họa luồng.
+
+## Xem lại
+
+[Bộ nhớ đệm · bước 3](/vi/lessons/caching/?step=aside)

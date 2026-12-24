@@ -14,7 +14,10 @@
     "content:import": "tsx tools/content-importer/src/cli.ts",
     "content:generate": "tsx tools/content-generator/src/cli.ts",
     "content:translate": "tsx tools/translator/src/cli.ts",
-    "research:crawl": "pnpm --filter @htw/crawler start"
+    "research:crawl": "pnpm --filter @htw/crawler start",
+    "research:inspect": "pnpm --filter @htw/crawler exec tsx src/inspect-cli.ts",
+    "research:snapshot": "pnpm --filter @htw/crawler exec tsx src/snapshot-cli.ts",
+    "research:recover": "node tools/source-recovery/recover.mjs"
   },
   "devDependencies": {
     "typescript": "5.9.3",

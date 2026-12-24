@@ -1,0 +1,46 @@
+## Mục tiêu học tập
+
+- Phân biệt tính hợp lệ và tổng công.
+- Giải thích vì sao xác nhận có thể mất.
+- Nhận ra nguy cơ phụ thuộc một nguồn dữ liệu.
+
+## Kiến thức cần có
+
+Ôn bài Chuỗi khối và Chữ ký số. Bài này xét quyết định của một nút kiểm tra đầy đủ.
+
+## Lý thuyết
+
+Một cửa hàng thấy giao dịch đã có xác nhận. Điều đó cho biết giao dịch nằm trong chuỗi mà nút đang chọn. Khi nhận thêm khối, nút có thể đổi lựa chọn.
+
+Nút loại các nhánh vi phạm quy tắc đang thực thi rồi so tổng công của các nhánh hợp lệ đã biết. Công tích lũy phản ánh độ khó của các khối. Đếm số khối đơn thuần có thể dẫn đến kết luận khác nếu độ khó thay đổi.
+
+## Từng bước thực hành
+
+1. **Ai kiểm tra khối?** — Chỉ ra nơi có thể từ chối đề xuất của thợ đào.
+2. **Tổng vượt giới hạn** — Giải thích vì sao kiểm tra từng khoản riêng lẻ chưa đủ.
+3. **Sửa lỗi và hội tụ** — So sánh lịch sử được chấp nhận trước và sau cập nhật.
+4. **Một đầu vào chỉ tính một lần** — Nêu điều kiện cần kiểm tra ngoài tổng giá trị.
+5. **Hai phiên bản bất đồng** — Dự đoán kết quả khi cùng một khối đến hai phiên bản.
+6. **Lịch sử có thể đổi** — Theo dõi điều gì xảy ra với khoản chỉ có trên nhánh cũ.
+7. **Giới hạn của đa số** — Xác định phép kiểm tra diễn ra trước khi so tổng công.
+8. **Góc nhìn bị cô lập** — Phân biệt dữ liệu cũ với dữ liệu vi phạm quy tắc.
+9. **Đa dạng kết nối** — So sánh số kết nối với số nguồn thực sự độc lập.
+10. **Ai chọn quy tắc?** — Phân biệt đề xuất bản sửa với việc chấp nhận bản sửa.
+11. **Chuẩn bị chuyển đổi** — Liệt kê phần cần cập nhật ở nút và ở ví.
+12. **Ba câu hỏi khi có sự cố** — Gán từng câu hỏi cho sự cố ở bước 6, 7 và 8.
+
+## Thí nghiệm
+
+Chuyển giữa bước 6 và 7. Giả sử nhánh mới luôn có nhiều công hơn. Lần đầu, cả hai nhánh hợp lệ. Lần sau, nhánh mới thiếu chữ ký bắt buộc. Dự đoán khi nào cửa hàng phải kiểm tra lại xác nhận. Chỉ lần đầu nút có thể chuyển sang nhánh mới.
+
+## Ngộ nhận thường gặp
+
+Nhiều sức đào không cho phép thay đổi mọi quy tắc. Ngược lại, nút kiểm tra đúng vẫn có thể thiếu thông tin mới nếu bị cô lập.
+
+## Thuật ngữ
+
+Tái tổ chức chuỗi là đổi nhánh đang được chọn. Nút ngang hàng là nút trao đổi dữ liệu trực tiếp. Tràn số xảy ra khi kết quả vượt miền biểu diễn của kiểu số.
+
+## Giới hạn mô hình
+
+Các cảnh là tình huống riêng. Sơ đồ không tính xác suất tái tổ chức, mô phỏng khai thác hay dự báo năng lực máy tính lượng tử. Khoản phát hành sai năm 2010 là số làm tròn trong lịch sử sự cố.

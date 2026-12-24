@@ -1,0 +1,244 @@
+{
+  "lessonId": "arduino-blink",
+  "courseId": "arduino",
+  "moduleId": "getting-started",
+  "order": 2,
+  "kind": "lesson",
+  "action": "new",
+  "family": "arduino",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "learn-arduino-red.vercel.app",
+      "sourceId": "blink",
+      "url": "https://learn-arduino-red.vercel.app/#blink"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://learn-arduino-red.vercel.app/#blink",
+      "sourceUrl": "https://learn-arduino-red.vercel.app/",
+      "routeRevalidated": false,
+      "sourceFile": "original/assets/main-3CRPKzgL.js",
+      "data": {
+        "id": "blink",
+        "title": "Blink an LED",
+        "cardTitle": "2. Blink an LED",
+        "thumb": "led",
+        "heading": "Blink an LED",
+        "lede": "Your first circuit: an LED and a resistor on a breadboard, driven by pin 13. Switching the pin on and off with a pause in between makes it blink.",
+        "features": [
+          [
+            "pin",
+            "Digital output with <code>digitalWrite()</code>"
+          ],
+          [
+            "resistor",
+            "Click the resistor to try other values"
+          ],
+          [
+            "clock",
+            "Click the LED to change its colour and timing"
+          ]
+        ],
+        "pinout": [
+          [
+            "D13",
+            "Resistor → LED (+)",
+            "The sketch switches this pin HIGH and LOW.",
+            "#f0a53a"
+          ],
+          [
+            "GND",
+            "LED (−)",
+            "The short leg returns current to the board.",
+            "#2f3547"
+          ]
+        ],
+        "example": [
+          "<code>const int LED_PIN = 13;</code> gives the pin a readable name.",
+          "In <code>setup()</code>, <code>pinMode(LED_PIN, OUTPUT)</code> lets the pin drive current.",
+          "<code>loop()</code> writes HIGH, waits, writes LOW, waits again. The two delays set the rhythm.",
+          "A bigger resistor lets less current through: try 10 kΩ and watch the LED dim."
+        ],
+        "specs": [
+          [
+            "LED",
+            "5 mm, 1.8–3.2 V forward"
+          ],
+          [
+            "Max current",
+            "20 mA"
+          ],
+          [
+            "Resistor",
+            "220 Ω (red-red-brown)"
+          ],
+          [
+            "LED current",
+            "≈ (5 − 2) ÷ 220 ≈ 14 mA"
+          ],
+          [
+            "Pin 13 limit",
+            "40 mA absolute max"
+          ]
+        ],
+        "params": [
+          {
+            "key": "color",
+            "part": "led",
+            "label": "Colour",
+            "type": "swatch",
+            "value": "red",
+            "options": [
+              {
+                "value": "red",
+                "label": "Red",
+                "color": "#e8392e"
+              },
+              {
+                "value": "yellow",
+                "label": "Yellow",
+                "color": "#f2c23a"
+              },
+              {
+                "value": "green",
+                "label": "Green",
+                "color": "#3fbf6a"
+              },
+              {
+                "value": "blue",
+                "label": "Blue",
+                "color": "#3d7be0"
+              },
+              {
+                "value": "white",
+                "label": "White",
+                "color": "#f2efe6"
+              }
+            ]
+          },
+          {
+            "key": "on",
+            "part": "led",
+            "label": "On for",
+            "type": "range",
+            "min": 50,
+            "max": 2000,
+            "step": 50,
+            "value": 500,
+            "unit": "ms"
+          },
+          {
+            "key": "off",
+            "part": "led",
+            "label": "Off for",
+            "type": "range",
+            "min": 50,
+            "max": 2000,
+            "step": 50,
+            "value": 500,
+            "unit": "ms"
+          },
+          {
+            "key": "ohms",
+            "part": "resistor",
+            "label": "Resistance",
+            "type": "choice",
+            "value": 220,
+            "options": [
+              {
+                "value": 220,
+                "label": "220 Ω",
+                "note": "About 14 mA: bright and safe."
+              },
+              {
+                "value": 1000,
+                "label": "1 kΩ",
+                "note": "About 3 mA: noticeably dimmer."
+              },
+              {
+                "value": 10000,
+                "label": "10 kΩ",
+                "note": "About 0.3 mA: barely glowing."
+              }
+            ]
+          }
+        ],
+        "code": "const int LED_PIN = 13;\n\nvoid setup() {\n  pinMode(LED_PIN, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(LED_PIN, HIGH);\n  delay({{on}});\n  digitalWrite(LED_PIN, LOW);\n  delay({{off}});\n}",
+        "callouts": [
+          {
+            "anchor": "part:led",
+            "icon": "led",
+            "title": "LED",
+            "body": "Lights up whenever pin 13 goes HIGH.",
+            "x": 290,
+            "y": -350,
+            "w": 238,
+            "side": "bottom",
+            "at": 40,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "pin:D13",
+            "icon": "pin",
+            "title": "Pin 13",
+            "body": "Your sketch switches it HIGH and LOW.",
+            "x": -162,
+            "y": -350,
+            "w": 250,
+            "side": "bottom",
+            "at": 40,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "pin:GND",
+            "icon": "ground",
+            "title": "GND",
+            "body": "The short leg (−) returns current here.",
+            "x": -498,
+            "y": -330,
+            "w": 236,
+            "side": "right",
+            "at": 46,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:resistor",
+            "icon": "resistor",
+            "wide": true,
+            "title": "Resistor",
+            "body": "Stops the LED drawing too much current.",
+            "x": 270,
+            "y": 160,
+            "w": 238,
+            "side": "left",
+            "at": 46,
+            "leg": 40,
+            "ring": true
+          },
+          {
+            "anchor": "ledL",
+            "icon": "bulb",
+            "title": "Built-in LED",
+            "body": "The “L” LED mirrors pin 13 on the board.",
+            "x": -498,
+            "y": 130,
+            "w": 250,
+            "side": "top",
+            "at": 150,
+            "leg": 40,
+            "ring": true
+          }
+        ],
+        "sim": "blink"
+      },
+      "omittedExpressions": 0
+    }
+  ]
+}

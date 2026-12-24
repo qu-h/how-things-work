@@ -1,0 +1,45 @@
+## Mục tiêu học tập
+
+- Phân biệt rủi ro mất bí mật với gián đoạn dịch vụ.
+- Chọn biện pháp giới hạn phạm vi sự cố.
+
+## Kiến thức cần có
+
+Ôn hai bài TLS hậu lượng tử và Chữ ký hậu lượng tử.
+
+## Lý thuyết
+
+Một cửa hàng có thể mất khả năng thu tiền trong khi ngân hàng vẫn phục vụ khách khác. Để đánh giá sự cố, hãy theo dõi một giao dịch từ đầu đến cuối rồi tìm các dịch vụ cùng dùng một thành phần.
+
+Ba câu hỏi giúp tách nguyên nhân. Ai có thể đọc dữ liệu? Ai được sửa dữ liệu? Người dùng có nhận được dịch vụ khi cần không? Mỗi câu cần một phép kiểm tra riêng.
+
+## Từng bước thực hành
+
+1. **Bảy dịch vụ** — Đếm các dịch vụ trên đường thanh toán.
+2. **Khóa ngẫu nhiên** — Xem số dịch vụ còn hoạt động có đổi không.
+3. **Thời hạn bảo mật** — Phân biệt thời gian hoạt động và thời hạn giữ bí mật.
+4. **Nâng cấp lệch nhịp** — Tìm đầu kết nối chưa sẵn sàng.
+5. **Lỗi thư viện** — Trừ hai dịch vụ khỏi số ở bước trước.
+6. **Xác nhận độc lập** — Giải thích vì sao tạm dừng có thể là biện pháp bảo vệ.
+7. **Giọng nói quen thuộc** — Chọn bằng chứng độc lập với cuộc gọi đến.
+8. **Một nguồn cập nhật** — Tìm dịch vụ được bảo vệ nhờ triển khai theo đợt.
+9. **Đọc bản đồ** — Kể tên bốn dịch vụ đang tạm dừng.
+10. **Diễn tập khôi phục** — Nêu điều kiện để mở lại thư điện tử.
+11. **Bảo vệ tài khoản gốc** — Xác định tài khoản cần bảo vệ trước nếu mất điện thoại.
+12. **Kiểm tra trước khi mở lại** — So sánh đường thanh toán với bước đầu.
+
+## Thí nghiệm
+
+Dừng ở bước 4. Dự đoán số dịch vụ còn chạy nếu chỉ thư điện tử dùng thư viện lỗi. Chuyển sang bước 5. Giả định riêng lẻ cho 5 dịch vụ, còn phụ thuộc chung khiến chỉ còn 4. Thử giải thích chênh lệch bằng sơ đồ.
+
+## Ngộ nhận thường gặp
+
+Một hệ thống vẫn phản hồi có thể đã mất bí mật. Ngược lại, đội vận hành có thể chủ động ngắt dịch vụ để bảo vệ dữ liệu.
+
+## Thuật ngữ
+
+Phụ thuộc chung là thành phần nhiều dịch vụ cùng cần. Triển khai theo đợt là chỉ mở rộng sau khi kiểm tra nhóm nhỏ.
+
+## Giới hạn mô hình
+
+Các lần dừng cộng dồn trong một kịch bản giả định. Mũi tên chỉ quan hệ đang xét, kể cả khi dịch vụ đã dừng. Số đếm không phải thống kê thực tế hay xác suất an toàn.

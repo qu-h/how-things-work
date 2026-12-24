@@ -1,0 +1,119 @@
+{
+  "lessonId": "cap-pair",
+  "courseId": "electronics",
+  "moduleId": "capacitors",
+  "order": 4,
+  "kind": "lesson",
+  "action": "new",
+  "family": "circuit",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "electronics-101-six.vercel.app",
+      "sourceId": "cap-pair",
+      "url": "https://electronics-101-six.vercel.app/cap-pair"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://electronics-101-six.vercel.app/cap-pair",
+      "sourceUrl": "https://electronics-101-six.vercel.app/",
+      "routeRevalidated": true,
+      "sourceFile": "original/assets/index-D5regKeS.js",
+      "data": {
+        "id": "cap-pair",
+        "title": "In series & parallel",
+        "cardTitle": "5. Series &<br />parallel",
+        "thumb": "cappair",
+        "heading": "Two capacitors: series and parallel",
+        "lede": "Side by side — in parallel — two capacitors act like one bigger one: their capacitances add, so together they hold more and take longer to fill. One after the other — in series — they act like a smaller one: two the same make half the capacitance, and fill twice as fast. It is the opposite of resistors.",
+        "features": [
+          [
+            "parallel",
+            "Parallel: the capacitances add"
+          ],
+          [
+            "series",
+            "Series: smaller than either one"
+          ],
+          [
+            "wave",
+            "The chart shows how fast they fill"
+          ]
+        ],
+        "params": [
+          {
+            "key": "pair",
+            "part": "c1",
+            "also": [
+              "c2"
+            ],
+            "label": "Capacitors",
+            "type": "choice",
+            "value": "parallel",
+            "options": [
+              {
+                "value": "one",
+                "label": "One"
+              },
+              {
+                "value": "series",
+                "label": "Two in series"
+              },
+              {
+                "value": "parallel",
+                "label": "Two in parallel"
+              }
+            ]
+          }
+        ],
+        "live": true,
+        "chart": true,
+        "callouts": [
+          {
+            "anchor": "part:battery",
+            "icon": "battery",
+            "title": "Power Supply",
+            "body": "Switch it on to fill<br />the capacitors up.",
+            "x": -505,
+            "y": -372,
+            "w": 250,
+            "side": "bottom",
+            "at": 90,
+            "leg": 40,
+            "ring": true
+          },
+          {
+            "anchor": "part:c1",
+            "icon": "cap",
+            "title": "Capacitors",
+            "body": "Click one to wire them<br />in series or parallel.",
+            "x": -160,
+            "y": -372,
+            "w": 260,
+            "side": "bottom",
+            "at": 150,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:button",
+            "icon": "button",
+            "title": "Push Button",
+            "body": "Hold it down to<br />empty them.",
+            "x": 210,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 60,
+            "leg": 30,
+            "ring": true
+          }
+        ]
+      },
+      "omittedExpressions": 9
+    }
+  ]
+}

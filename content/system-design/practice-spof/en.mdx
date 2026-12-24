@@ -1,0 +1,18 @@
+## Scenario
+
+Every request passes through one load balancer, reaches A or B and queries the same database. One machine will fail tonight. Either app server can handle the entire load.
+
+## Your task
+
+Select a node to simulate a failure. Record how many apps receive traffic and what fraction of requests succeed after detection. Use **Try again** to find both failures that bring success to 0%.
+
+## Takeaway
+
+A single point of failure can stop the entire service. Trace both routes. Where both require the same node, plan a backup and rehearse the switchover.
+
+## Review
+
+- [A broken link](/en/lessons/redundancy/?step=break)
+- [Losing the balancer](/en/lessons/load-balancing/?step=lost)
+- [Health checks](/en/lessons/load-balancing/?step=checks)
+- [Standby machines](/en/lessons/redundancy/?step=spares)

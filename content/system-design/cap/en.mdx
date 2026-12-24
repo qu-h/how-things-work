@@ -1,0 +1,45 @@
+## Learning objectives
+
+- Recognize a network partition.
+- Compare rejected sales with conflicting bookings.
+- Find the intersection of read and write sets.
+
+## Prerequisites
+
+Know that a value can be replicated across servers.
+
+## Theory
+
+In CAP, C means linearizability. Each operation appears to occur at one instant between invocation and response, respecting real-time order. A requires every request to a non-failing node to eventually receive a valid result. P covers network partitions.
+
+For N fixed replicas, writes wait for W and reads query R. If W + R > N, the sets overlap. Counting alone cannot ensure linearizability under concurrent writes.
+
+## Step by step
+
+1. **One remaining seat** — Trace the link between stores.
+2. **Partition** — Find the missing route.
+3. **Only the primary writes** — Compute failures with one request per region.
+4. **Both regions sell** — Compare tickets sold with seats.
+5. **Reconcile after recovery** — Identify who needs a notification.
+6. **Clock skew** — Order writes by real time and then by timestamp.
+7. **When is a choice forced?** — Contrast with the broken link in step 2.
+8. **Intersecting groups** — Find the shared replica in the write and read sets.
+9. **Payments and likes** — Predict which operation waits with one replica.
+10. **Session guarantees** — Follow the editor’s next read.
+11. **Choose by consequence** — Revisit steps 3 and 4 and choose a ticket policy.
+
+## Experiment
+
+Compare steps 3 and 4 with two buyers. Reducing errors from 50% to zero introduces one conflict. At step 8 imagine reading one copy instead of two. It may still hold v1.
+
+## Common misconceptions
+
+Convergence cannot undo a promise. Causal reads also require seeing an original message before its reply.
+
+## Glossary
+
+A partition breaks communication between groups. A quorum is the required participation threshold. Eventual consistency means replicas converge if updates stop and synchronization resumes.
+
+## Model limitations
+
+Metrics describe separate scenarios. Errors assume equal load. Step 6 counts a resolved conflict. The US read path illustrates result aggregation.

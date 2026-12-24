@@ -1,0 +1,18 @@
+## Tình huống
+
+Mọi yêu cầu đi qua một bộ cân bằng tải, tới A hoặc B rồi truy vấn cùng một cơ sở dữ liệu. Tối nay một máy sẽ hỏng. Mỗi máy ứng dụng đủ sức gánh toàn bộ tải.
+
+## Nhiệm vụ
+
+Chọn một nút để mô phỏng sự cố. Ghi lại số máy nhận yêu cầu và tỷ lệ yêu cầu được trả lời sau khi hệ thống phát hiện lỗi. Chọn **Thử lại** để tìm cả hai trường hợp tỷ lệ này về 0%.
+
+## Bài học rút ra
+
+Điểm lỗi đơn là thành phần mà khi hỏng sẽ làm dịch vụ ngừng hoạt động. Hãy lần theo cả hai tuyến. Nếu chúng đều cần cùng một nút, hãy chuẩn bị phương án dự phòng và diễn tập chuyển đổi.
+
+## Xem lại
+
+- [Khi một mắt xích hỏng](/vi/lessons/redundancy/?step=break)
+- [Mất bộ cân bằng tải](/vi/lessons/load-balancing/?step=lost)
+- [Kiểm tra sức khỏe](/vi/lessons/load-balancing/?step=checks)
+- [Máy dự phòng](/vi/lessons/redundancy/?step=spares)

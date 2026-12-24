@@ -1,0 +1,178 @@
+{
+  "lessonId": "colour-code",
+  "courseId": "electronics",
+  "moduleId": "resistors",
+  "order": 2,
+  "kind": "lesson",
+  "action": "new",
+  "family": "circuit",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "electronics-101-six.vercel.app",
+      "sourceId": "colour-code",
+      "url": "https://electronics-101-six.vercel.app/colour-code"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://electronics-101-six.vercel.app/colour-code",
+      "sourceUrl": "https://electronics-101-six.vercel.app/",
+      "routeRevalidated": true,
+      "sourceFile": "original/assets/index-D5regKeS.js",
+      "data": {
+        "id": "colour-code",
+        "title": "Read the colour code",
+        "cardTitle": "2. Colour<br />code",
+        "thumb": "bands",
+        "heading": "Read the colour code",
+        "lede": "Resistors are too small for printed numbers, so their value is painted on in coloured bands. On the usual four-band kind: two digits, then the multiplier — how many zeros follow — then the tolerance, how far the real value may be from it. Click a band to pick it up, then dip it in a paint pot.",
+        "features": [
+          [
+            "bands",
+            "Click a band, then a paint pot"
+          ],
+          [
+            "ruler",
+            "Read from the end the bands crowd towards"
+          ],
+          [
+            "check",
+            "Set yourself a value to make"
+          ]
+        ],
+        "params": [
+          {
+            "key": "bands",
+            "part": "circuit",
+            "label": "Bands",
+            "type": "choice",
+            "value": 4,
+            "options": [
+              {
+                "value": 4,
+                "label": "4 bands",
+                "note": "The usual kind: two digits, then the multiplier and tolerance."
+              },
+              {
+                "value": 5,
+                "label": "5 bands",
+                "note": "Precision resistors: three digits, then the multiplier and tolerance."
+              }
+            ]
+          },
+          {
+            "key": "goal",
+            "part": "circuit",
+            "label": "Challenge",
+            "type": "choice",
+            "value": 0,
+            "options": [
+              {
+                "value": 0,
+                "label": "Free painting",
+                "note": "Paint any value you like."
+              },
+              {
+                "value": 220,
+                "label": "Make 220 Ω",
+                "note": "The resistor that keeps an LED safe on 3 V."
+              },
+              {
+                "value": 4700,
+                "label": "Make 4.7 kΩ",
+                "note": "Two digits, 4 and 7, then two zeros."
+              },
+              {
+                "value": 47000,
+                "label": "Make 47 kΩ",
+                "note": "The same digits, one more zero."
+              },
+              {
+                "value": 1000000,
+                "label": "Make 1 MΩ",
+                "note": "One million ohms: 1, 0 and five zeros."
+              }
+            ]
+          },
+          {
+            "key": "brush",
+            "part": "r1",
+            "label": "Painting",
+            "type": "choice",
+            "value": "band1"
+          },
+          {
+            "key": "band1",
+            "part": "band1",
+            "label": "1st band · digit",
+            "type": "swatch",
+            "value": "brown"
+          },
+          {
+            "key": "band2",
+            "part": "band2",
+            "label": "2nd band · digit",
+            "type": "swatch",
+            "value": "black"
+          },
+          {
+            "key": "band3",
+            "part": "band3",
+            "label": "3rd band · digit",
+            "type": "swatch",
+            "value": "black"
+          },
+          {
+            "key": "mult",
+            "part": "mult",
+            "label": "Multiplier · ×",
+            "type": "swatch",
+            "value": "red"
+          },
+          {
+            "key": "tol",
+            "part": "tol",
+            "label": "Tolerance · ±",
+            "type": "swatch",
+            "value": "gold"
+          }
+        ],
+        "power": "none",
+        "callouts": [
+          {
+            "anchor": "part:r1",
+            "icon": "bands",
+            "wide": true,
+            "title": "Bands",
+            "body": "Click one to pick<br />it up.",
+            "x": -170,
+            "y": -372,
+            "w": 250,
+            "side": "bottom",
+            "at": 190,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:sign",
+            "icon": "resistor",
+            "wide": true,
+            "title": "Its Value",
+            "body": "Digits × multiplier,<br />± its tolerance.",
+            "x": -505,
+            "y": 0,
+            "w": 238,
+            "side": "right",
+            "at": 50,
+            "leg": 36,
+            "ring": true
+          }
+        ]
+      },
+      "omittedExpressions": 11
+    }
+  ]
+}

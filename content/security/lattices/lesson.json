@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "lattices",
+  "slug": "lattices",
+  "courseId": "security",
+  "moduleId": "post-quantum",
+  "order": 1,
+  "title": {
+    "vi": "Mạng điểm",
+    "en": "Lattices"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 13,
+  "prerequisites": [
+    "public-key"
+  ],
+  "renderer": "graph",
+  "simulationId": "lattices",
+  "parameters": [],
+  "steps": [
+    "intro",
+    "basis",
+    "short",
+    "skew",
+    "target",
+    "round",
+    "dimension",
+    "equation",
+    "noise",
+    "relation",
+    "quantum",
+    "review",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "mechanism",
+      "text": {
+        "vi": "Nhận ra hai cơ sở sinh cùng mạng điểm.",
+        "en": "Recognize two bases for the same lattice."
+      }
+    },
+    {
+      "id": "tradeoffs",
+      "text": {
+        "vi": "Giải thích vì sao làm tròn theo từng trục có thể sai.",
+        "en": "Explain why rounding each coordinate can miss."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — Lattices",
+      "url": "https://well-kept-secrets.vercel.app/#/lattices/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "NIST FIPS 203 — Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+      "url": "https://csrc.nist.gov/pubs/fips/203/final",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

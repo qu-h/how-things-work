@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "practice-check-data",
+  "slug": "practice-check-data",
+  "courseId": "system-design",
+  "moduleId": "practice-checks",
+  "order": 3,
+  "kind": "practice",
+  "practiceType": "quiz",
+  "title": {
+    "vi": "Kiểm tra nhanh: Dữ liệu và lưu trữ",
+    "en": "Quick check: Data & Storage"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 6,
+  "prerequisites": [],
+  "steps": [
+    "stores",
+    "prefix",
+    "wal",
+    "lag",
+    "recovery",
+    "skew",
+    "remap",
+    "collision",
+    "quorum",
+    "majority",
+    "atomic",
+    "upload"
+  ],
+  "learningObjectives": [
+    {
+      "id": "layout",
+      "text": {
+        "vi": "Chọn cấu trúc lưu trữ theo cách truy cập.",
+        "en": "Match storage layout to access patterns."
+      }
+    },
+    {
+      "id": "durability",
+      "text": {
+        "vi": "Phân biệt phục hồi, sao chép và độ bền dữ liệu.",
+        "en": "Distinguish recovery, replication and durability."
+      }
+    },
+    {
+      "id": "distribution",
+      "text": {
+        "vi": "Dự đoán cách phân bổ khóa và tải giữa các máy.",
+        "en": "Predict key and load distribution across machines."
+      }
+    },
+    {
+      "id": "consistency",
+      "text": {
+        "vi": "Xác định điều kiện để đọc và ghi nhất quán.",
+        "en": "Identify conditions for consistent reads and writes."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — Quick check: Data & Storage",
+      "url": "https://designed-to-scale.vercel.app/#/practice/check-data",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "PostgreSQL — Transactions",
+      "url": "https://www.postgresql.org/docs/current/tutorial-transactions.html",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "MongoDB — Data Modeling",
+      "url": "https://www.mongodb.com/docs/manual/data-modeling/",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "PostgreSQL — Introduction to Indexes",
+      "url": "https://www.postgresql.org/docs/current/indexes-intro.html",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "PostgreSQL — Write-Ahead Logging",
+      "url": "https://www.postgresql.org/docs/current/wal-intro.html",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "RocksDB Overview",
+      "url": "https://github.com/facebook/rocksdb/wiki/RocksDB-Overview",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "PostgreSQL — Log-Shipping Standby Servers",
+      "url": "https://www.postgresql.org/docs/current/warm-standby.html",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Microsoft Azure Architecture Center — Sharding Pattern",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/sharding",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Apache Cassandra — Dynamo",
+      "url": "https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "RFC 9562 — Universally Unique IDentifiers (UUIDs)",
+      "url": "https://www.rfc-editor.org/rfc/rfc9562.html",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Dynamo — Amazon’s Highly Available Key-value Store",
+      "url": "https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "In Search of an Understandable Consensus Algorithm",
+      "url": "https://raft.github.io/raft.pdf",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "PostgreSQL — Transaction Isolation",
+      "url": "https://www.postgresql.org/docs/current/transaction-iso.html",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Amazon S3 — Presigned URLs",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Amazon S3 — Multipart upload overview",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

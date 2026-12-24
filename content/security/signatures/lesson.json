@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "signatures",
+  "slug": "signatures",
+  "courseId": "security",
+  "moduleId": "public-keys",
+  "order": 6,
+  "title": {
+    "vi": "Chữ ký số",
+    "en": "Digital Signatures"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 12,
+  "prerequisites": [
+    "public-key"
+  ],
+  "renderer": "graph",
+  "simulationId": "signatures",
+  "parameters": [],
+  "steps": [
+    "update",
+    "mirror",
+    "sign",
+    "verify",
+    "byte",
+    "identity",
+    "mac",
+    "stolen",
+    "vault",
+    "uses",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "verify",
+      "text": {
+        "vi": "Dùng ví dụ số để giải thích phép ký và dự đoán kết quả khi tệp đổi một byte.",
+        "en": "Use a numerical example to explain signing and predict verification after a one-byte edit."
+      }
+    },
+    {
+      "id": "trust",
+      "text": {
+        "vi": "Phân biệt chữ ký hợp lệ với danh tính đã xác minh của nhà phát hành.",
+        "en": "Distinguish signature validity from verified publisher identity."
+      }
+    },
+    {
+      "id": "protect",
+      "text": {
+        "vi": "Giải thích cách bảo vệ, thay thế và chuyển đổi khóa ký trên thiết bị dùng lâu dài.",
+        "en": "Explain how to protect, replace and migrate signing keys for long-lived devices."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — Digital Signatures",
+      "url": "https://well-kept-secrets.vercel.app/#/signatures/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "NIST — Digital Signature",
+      "url": "https://csrc.nist.gov/glossary/term/digital_signature",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "RFC 8017 — PKCS #1: RSA Cryptography Specifications Version 2.2",
+      "url": "https://www.rfc-editor.org/rfc/rfc8017.html",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "NIST FIPS 204 — Module-Lattice-Based Digital Signature Standard",
+      "url": "https://csrc.nist.gov/pubs/fips/204/final",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "hall",
+  "slug": "hall",
+  "courseId": "electronics",
+  "moduleId": "sensors",
+  "order": 7,
+  "title": {
+    "vi": "Cảm biến hiệu ứng Hall",
+    "en": "Hall-effect sensor"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 7,
+  "prerequisites": [],
+  "renderer": "2d",
+  "simulationId": "hall",
+  "parameters": [
+    {
+      "id": "magnet",
+      "type": "select",
+      "default": "away",
+      "label": {
+        "vi": "Nam châm",
+        "en": "Magnet"
+      },
+      "options": [
+        {
+          "value": "away",
+          "label": {
+            "vi": "Ở xa",
+            "en": "Away"
+          }
+        },
+        {
+          "value": "south",
+          "label": {
+            "vi": "Cực Nam ở gần",
+            "en": "South pole close"
+          }
+        },
+        {
+          "value": "north",
+          "label": {
+            "vi": "Cực Bắc ở gần",
+            "en": "North pole close"
+          }
+        }
+      ]
+    },
+    {
+      "id": "powered",
+      "type": "toggle",
+      "default": true,
+      "label": {
+        "vi": "Cấp nguồn 3 V",
+        "en": "Supply 3 V"
+      }
+    }
+  ],
+  "steps": [
+    "away",
+    "south",
+    "north",
+    "power"
+  ],
+  "learningObjectives": [
+    {
+      "id": "pole",
+      "text": {
+        "vi": "Dự đoán trạng thái LED khi lật nam châm.",
+        "en": "Predict the LED state when the magnet flips."
+      }
+    },
+    {
+      "id": "output",
+      "text": {
+        "vi": "Giải thích vai trò của nguồn và đường dẫn từ OUT về GND.",
+        "en": "Explain the roles of the supply and the path from OUT to GND."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Electronics 101 — Hall-effect sensor",
+      "url": "https://electronics-101-six.vercel.app/hall",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Texas Instruments — DRV5023 digital unipolar Hall switch",
+      "url": "https://www.ti.com/product/DRV5023",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

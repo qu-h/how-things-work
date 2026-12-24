@@ -1,0 +1,41 @@
+## Mục tiêu học tập
+
+Dự đoán điện áp khi nguồn thấp hơn ngưỡng Zener.
+
+Giải thích vai trò của điện trở khi điốt ổn áp.
+
+Phân biệt dẫn thuận với đánh thủng ngược.
+
+## Kiến thức cần có
+
+Cần biết vạch trên điốt đánh dấu catốt K và cách tính dòng qua điện trở.
+
+## Lý thuyết
+
+Để ổn áp, ta đặt catốt về phía cực dương qua điện trở 220 Ω. Khi nguồn chỉ có 3 V, dòng ngược rất nhỏ. Điện trở gần như không sụt áp nên đồng hồ đo hai đầu Zener chỉ gần 3 V.
+
+Gần 4,7 V, dòng ngược tăng nhanh. Khi tăng nguồn thêm, phần điện áp tăng chủ yếu nằm trên điện trở. Đường cong biểu diễn điện áp hai đầu Zener theo điện áp nguồn. Chấm tròn đánh dấu điểm đang đo.
+
+## Từng bước thực hành
+
+1. Hướng vạch về cực dương. Tăng nguồn từ 3 lên 4 V và xem số đo tăng gần 1 V.
+2. So sánh 6 V và 9 V. Số đo trên Zener gần 4,7 V ở cả hai lần nhưng dòng tăng rõ rệt.
+3. Trở về 6 V rồi đảo điốt. Khi vạch về cực âm, điện áp chỉ còn khoảng 0,7 V.
+
+## Thí nghiệm
+
+Ở chiều ngược, dự đoán dòng khi nguồn là 9 V. Lấy (9 − 4,7) / 220 được khoảng 19,5 mA. So sánh với đồng hồ và dùng giá trị điện áp thực trên hình để tính lại.
+
+## Ngộ nhận thường gặp
+
+- Zener không tự nâng nguồn 3 V lên 4,7 V.
+- Điện áp gần như giữ nguyên vẫn có thể đi kèm dòng và công suất tăng mạnh. Điện trở hạn dòng rất quan trọng.
+
+## Thuật ngữ
+
+- Đánh thủng ngược là vùng dòng ngược tăng mạnh khi điện áp tăng ít.
+- Ổn áp là giữ điện áp gần một giá trị khi điều kiện đầu vào thay đổi.
+
+## Giới hạn mô hình
+
+Đồng hồ lý tưởng không hút dòng. Mô phỏng không có tải ngoài, không xét sai số chế tạo, nhiệt độ hay giới hạn công suất. Đường cong lấy mẫu cách nhau 0,5 V.

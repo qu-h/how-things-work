@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "sql-nosql",
+  "slug": "sql-nosql",
+  "courseId": "system-design",
+  "moduleId": "data-storage",
+  "order": 1,
+  "title": {
+    "vi": "SQL và NoSQL",
+    "en": "SQL vs NoSQL"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 11,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "sql-nosql",
+  "parameters": [],
+  "steps": [
+    "tables",
+    "transfer",
+    "catalog",
+    "documents",
+    "session",
+    "cost",
+    "mix",
+    "search",
+    "special",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "mechanism",
+      "text": {
+        "vi": "Chọn bảng, tài liệu hoặc cặp khóa–giá trị theo cách đọc dữ liệu.",
+        "en": "Choose tables, documents or key–value pairs by access pattern."
+      }
+    },
+    {
+      "id": "tradeoffs",
+      "text": {
+        "vi": "Đánh giá phạm vi giao dịch và độ trễ giữa các bản sao.",
+        "en": "Evaluate transaction scope and replication lag."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — SQL vs NoSQL",
+      "url": "https://designed-to-scale.vercel.app/#/sql-nosql/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "PostgreSQL — Transactions",
+      "url": "https://www.postgresql.org/docs/current/tutorial-transactions.html",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "MongoDB — Data Modeling",
+      "url": "https://www.mongodb.com/docs/manual/data-modeling/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

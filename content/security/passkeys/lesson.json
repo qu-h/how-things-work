@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "passkeys",
+  "slug": "passkeys",
+  "courseId": "security",
+  "moduleId": "identity",
+  "order": 4,
+  "title": {
+    "vi": "Khóa truy cập",
+    "en": "Passkeys"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 11,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "passkeys",
+  "parameters": [],
+  "steps": [
+    "password",
+    "register",
+    "challenge",
+    "records",
+    "origin",
+    "local",
+    "standard",
+    "sync",
+    "nearby",
+    "recovery",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "mechanism",
+      "text": {
+        "vi": "Phân biệt khóa để ký và khóa để kiểm tra chữ ký.",
+        "en": "Identify the signing key and the verification key."
+      }
+    },
+    {
+      "id": "defense",
+      "text": {
+        "vi": "Dự đoán hậu quả khi lộ bản ghi hoặc mất máy.",
+        "en": "Predict the impact of exposed records or a lost device."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — Passkeys",
+      "url": "https://well-kept-secrets.vercel.app/#/passkeys/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "NIST SP 800-63B",
+      "url": "https://pages.nist.gov/800-63-4/sp800-63b.html",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "W3C Web Authentication Level 2",
+      "url": "https://www.w3.org/TR/webauthn-2/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

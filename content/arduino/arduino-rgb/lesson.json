@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "arduino-rgb",
+  "slug": "arduino-rgb",
+  "courseId": "arduino",
+  "moduleId": "getting-started",
+  "order": 5,
+  "title": {
+    "vi": "Pha màu bằng LED RGB",
+    "en": "Mix colours"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 10,
+  "prerequisites": [
+    "arduino-knob"
+  ],
+  "renderer": "2d",
+  "simulationId": "arduino-rgb",
+  "parameters": [
+    {
+      "id": "r",
+      "type": "slider",
+      "label": {
+        "vi": "Đỏ",
+        "en": "Red"
+      },
+      "min": 0,
+      "max": 255,
+      "step": 1,
+      "default": 170
+    },
+    {
+      "id": "g",
+      "type": "slider",
+      "label": {
+        "vi": "Xanh lá",
+        "en": "Green"
+      },
+      "min": 0,
+      "max": 255,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "id": "b",
+      "type": "slider",
+      "label": {
+        "vi": "Xanh dương",
+        "en": "Blue"
+      },
+      "min": 0,
+      "max": 255,
+      "step": 1,
+      "default": 255
+    }
+  ],
+  "steps": [
+    "wire",
+    "duty",
+    "mix"
+  ],
+  "learningObjectives": [
+    {
+      "id": "duty",
+      "text": {
+        "vi": "Tính phần thời gian sáng của từng kênh PWM.",
+        "en": "Calculate the on-time fraction of each PWM channel."
+      }
+    },
+    {
+      "id": "mix",
+      "text": {
+        "vi": "Dự đoán màu khi phối ba kênh ánh sáng.",
+        "en": "Predict the colour produced by three light channels."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Learn Arduino — Mix colours",
+      "url": "https://learn-arduino-red.vercel.app/#lesson-5",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Arduino — UNO R3",
+      "url": "https://docs.arduino.cc/hardware/uno-rev3/",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Arduino — Fade",
+      "url": "https://docs.arduino.cc/built-in-examples/basics/Fade/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

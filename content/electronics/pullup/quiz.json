@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "pullup",
+  "questions": [
+    {
+      "id": "down",
+      "type": "single-choice",
+      "objectiveIds": [
+        "down"
+      ],
+      "prompt": {
+        "vi": "Kéo xuống và nhấn nút. Dòng qua điện trở 10 kΩ là bao nhiêu?",
+        "en": "With pull-down and the button pressed, what current crosses 10 kΩ?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "0 mA",
+            "en": "0 mA"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "3 mA",
+            "en": "3 mA"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "0,3 mA",
+            "en": "0.3 mA"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Khi nhấn, cả 3 V đặt lên 10 kΩ nên dòng là 0,3 mA.",
+        "en": "Pressing places 3 V across 10 kΩ, giving 0.3 mA."
+      }
+    },
+    {
+      "id": "up",
+      "type": "single-choice",
+      "objectiveIds": [
+        "up"
+      ],
+      "prompt": {
+        "vi": "Kéo lên rồi thả nút. Đèn thế nào?",
+        "en": "Release the button with a pull-up. What happens?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Đèn sáng",
+            "en": "LED on"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Đèn tắt",
+            "en": "LED off"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Không xác định",
+            "en": "Unknown"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Điện trở nối cổng với 3 V nên kênh dẫn đóng mạch đèn.",
+        "en": "The resistor holds the gate at 3 V, completing the LED path."
+      }
+    },
+    {
+      "id": "float",
+      "type": "single-choice",
+      "objectiveIds": [
+        "float"
+      ],
+      "prompt": {
+        "vi": "Bỏ điện trở rồi thả nút. Điện áp cổng là bao nhiêu?",
+        "en": "Remove the resistor and release the button. What is the gate voltage?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "0 V",
+            "en": "0 V"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Không xác định",
+            "en": "Undetermined"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "3 V",
+            "en": "3 V"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Cả hai cực đều không nối với cổng nên không thể suy ra điện áp ổn định.",
+        "en": "Neither rail is connected to the gate, so no unique steady voltage follows."
+      }
+    }
+  ]
+}

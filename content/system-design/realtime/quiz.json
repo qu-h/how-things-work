@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "realtime",
+  "questions": [
+    {
+      "id": "duplex",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Alice cần gửi và nhận liên tục trên cùng kết nối. Chọn cách nào?",
+        "en": "Alice needs to send and receive frequently on the same connection. Which option fits?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Hỏi định kỳ",
+            "en": "Polling"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Luồng SSE đơn thuần",
+            "en": "SSE stream alone"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "WebSocket",
+            "en": "WebSocket"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Sau khi kết nối WebSocket được thiết lập, mỗi bên có thể chủ động gửi. Luồng SSE chỉ đưa sự kiện xuống máy khách.",
+        "en": "Once a WebSocket is established either endpoint can send. An SSE stream carries events toward the client only."
+      }
+    },
+    {
+      "id": "interval",
+      "type": "single-choice",
+      "objectiveIds": [
+        "tradeoffs"
+      ],
+      "prompt": {
+        "vi": "Một triệu máy tăng khoảng cách giữa hai lần hỏi từ 2 lên 4 giây. Tải trung bình mới là bao nhiêu?",
+        "en": "A million devices extend their polling interval from 2 to 4 seconds. What is the new average load?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "250 000 lượt/giây",
+            "en": "250,000 checks/s"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "500 000 lượt/giây",
+            "en": "500,000 checks/s"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "1 triệu lượt/giây",
+            "en": "1 million checks/s"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Chia một triệu máy cho bốn giây. Tải giảm một nửa nhưng thời gian đợi tối đa tăng gấp đôi.",
+        "en": "Divide one million devices by four seconds. Load halves while the maximum polling wait doubles."
+      }
+    },
+    {
+      "id": "resume",
+      "type": "single-choice",
+      "objectiveIds": [
+        "recovery"
+      ],
+      "prompt": {
+        "vi": "Alice đã nhận đến mã 1041. Kho có thêm 1042 và 1043. Khi kết nối lại cần lấy gì?",
+        "en": "Alice has received through ID 1041. The store now includes 1042 and 1043. What should she fetch on reconnect?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Chỉ 1043",
+            "en": "Only 1043"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "1042 và 1043",
+            "en": "1042 and 1043"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Chỉ trạng thái trực tuyến",
+            "en": "Only presence"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Mã cuối đã nhận đánh dấu vị trí đọc. Lấy tất cả tin sau đó để không bỏ sót 1042.",
+        "en": "The last received ID marks the cursor. Fetching everything after it avoids skipping 1042."
+      }
+    }
+  ]
+}

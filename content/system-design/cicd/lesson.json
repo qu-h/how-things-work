@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "cicd",
+  "slug": "cicd",
+  "courseId": "system-design",
+  "moduleId": "shipping",
+  "order": 2,
+  "title": {
+    "vi": "CI/CD và triển khai phần mềm",
+    "en": "CI/CD & Deployments"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 13,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "cicd",
+  "parameters": [],
+  "steps": [
+    "manual",
+    "drift",
+    "integrate",
+    "artifact",
+    "delivery",
+    "switch",
+    "canary",
+    "schema",
+    "flag",
+    "metrics",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "pipeline",
+      "text": {
+        "vi": "Theo dõi một bản dựng từ lúc tích hợp đến khi triển khai.",
+        "en": "Trace one build from integration to deployment."
+      }
+    },
+    {
+      "id": "release",
+      "text": {
+        "vi": "Chọn cách chia lưu lượng và thay đổi dữ liệu để còn có thể quay lui.",
+        "en": "Choose traffic and data changes that preserve rollback."
+      }
+    },
+    {
+      "id": "measure",
+      "text": {
+        "vi": "Đọc các chỉ số về tốc độ và độ ổn định khi phát hành.",
+        "en": "Interpret delivery speed and stability indicators."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — CI/CD & Deployments",
+      "url": "https://designed-to-scale.vercel.app/#/cicd/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Google SRE Workbook — Canarying Releases",
+      "url": "https://sre.google/workbook/canarying-releases/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

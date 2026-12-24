@@ -1,0 +1,42 @@
+## Learning objectives
+
+Choose a routing policy for uneven job durations. Distinguish removing failed servers from switching to a standby balancer.
+
+## Prerequisites
+
+Know that a client sends a request to an address and waits for a reply.
+
+## Theory
+
+A load balancer sends each request to an eligible server. Round robin counts turns. Least connections uses active connections as an estimate of unfinished work.
+
+## Step by step
+
+1. Identify the two idle servers and read the error rate.
+2. Compare p95 before and after changing the destination.
+3. Write down the destinations for turns four and five.
+4. Compare the durations of a report and a page view.
+5. Compare p95 with the previous step at the same arrival rate.
+6. Distinguish the probe to C from the two application paths.
+7. Explain why all requests fail with three ready servers.
+8. Identify which unit accepts external traffic.
+9. Trace the new path after unit 1 fails.
+10. Predict the destination for a file under /images/.
+11. Find the two destinations for new work while B drains.
+12. Compare failures in steps 6 and 7 and decide where redundancy is needed.
+
+## Experiment
+
+Switch between steps 4 and 5 at 6,000 requests per second. Record the p95 drop from 1,200 to 140 ms and errors from 3% to 0%. Predict what changes if a connection carries many requests.
+
+## Common misconceptions
+
+A server with few connections can be busy if each carries many jobs. Backend checks alone cannot detect every entry failure.
+
+## Glossary
+
+A virtual IP is an address transferable between balancers. Draining stops new admissions while existing work finishes. At p95, 95% of successful responses finish within that time.
+
+## Model limitations
+
+Routes illustrate possible paths, not packet timing. Errors and delays are examples. Failover may interrupt connections and surviving servers need spare capacity.

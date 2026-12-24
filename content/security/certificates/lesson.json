@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "certificates",
+  "slug": "certificates",
+  "courseId": "security",
+  "moduleId": "https-web",
+  "order": 2,
+  "title": {
+    "vi": "Chứng chỉ và tổ chức cấp chứng chỉ",
+    "en": "Certificates & Authorities"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 12,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "certificates",
+  "parameters": [],
+  "steps": [
+    "key",
+    "swap",
+    "binding",
+    "control",
+    "chain",
+    "alternate",
+    "diginotar",
+    "logs",
+    "lookalike",
+    "lifetime",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "exposure",
+      "text": {
+        "vi": "Giải thích vì sao cần gắn khóa công khai với tên miền.",
+        "en": "Explain why a public key needs a domain binding."
+      }
+    },
+    {
+      "id": "trust",
+      "text": {
+        "vi": "Lần theo chuỗi chứng chỉ tới gốc tin cậy.",
+        "en": "Trace a certificate chain to a trusted root."
+      }
+    },
+    {
+      "id": "limits",
+      "text": {
+        "vi": "Phân biệt xác thực tên miền với đánh giá uy tín.",
+        "en": "Distinguish domain authentication from reputation."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — Certificates & Authorities",
+      "url": "https://well-kept-secrets.vercel.app/#/certificates/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "RFC 5280 — Internet X.509 Public Key Infrastructure",
+      "url": "https://www.rfc-editor.org/rfc/rfc5280.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

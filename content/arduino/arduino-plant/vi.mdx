@@ -1,0 +1,35 @@
+## Mục tiêu học tập
+
+Đọc thanh độ ẩm và dự đoán khi nào cây cần tưới.
+
+## Kiến thức cần có
+
+Biết chân A0 đọc điện áp và vòng lặp lặp lại sau một khoảng chờ.
+
+## Lý thuyết
+
+Cảm biến điện dung cho điện áp thấp hơn khi đất ướt hơn. Bộ chuyển đổi tương tự sang số (ADC) của Uno biến điện áp thành mã từ 0 đến 1023. Với hai mốc mặc định, lấy 520 trừ mã đo, nhân 100 rồi chia 260. Hàm `map()` bỏ phần lẻ, còn `constrain()` giới hạn kết quả từ 0 đến 100.
+
+Mỗi 500 ms, chương trình gửi kết quả qua cổng nối tiếp và cập nhật màn hình OLED 128 × 64 ở địa chỉ 0x3C. Đường truyền I²C dùng A4 cho dữ liệu và A5 cho xung đồng hồ.
+
+## Từng bước thực hành
+
+1. Đặt lại ở cấu hình mặc định. Đối chiếu mã 390 với vạch 50%.
+2. Chạy đến 2000 ms. Ở 30% cây vẫn vừa đủ nước. Tiến thêm 500 ms để thấy báo khát.
+3. Bấm tưới một lần rồi chạy đến mẫu kế tiếp. So sánh số mới với dòng cuối của cổng nối tiếp.
+
+## Thí nghiệm
+
+Đặt lại trước mỗi lượt. Sau 500 ms trong bóng râm, bên cửa sổ và ngoài nắng, dự đoán lần lượt 49%, 45% và 40%. Thử tưới hai lần trước mẫu đầu bên cửa sổ để thấy cảnh báo quá ướt ở 95%.
+
+## Ngộ nhận thường gặp
+
+Mã cao hơn ở cảm biến này nghĩa là đất khô hơn. Thay mốc hiệu chuẩn làm đổi cách diễn giải cùng một mã. Hai mốc trùng nhau sẽ khiến phép chia vô nghĩa.
+
+## Thuật ngữ
+
+Hiệu chuẩn là chọn hai giá trị tham chiếu. OLED là màn hình dùng điốt hữu cơ phát sáng.
+
+## Giới hạn mô hình
+
+Đất bắt đầu ở 50 điểm, mất 1, 5 hoặc 10 điểm mỗi mẫu. Mỗi lần tưới thêm 25 điểm ở mẫu tới. Mô hình chặn ở 0 và 100, dùng mã gần nhất với 520 trừ 2,6 lần số điểm. Đây là thang tương đối với thời gian tăng tốc. Đổi tham số sẽ tính lại từ đầu và xóa các lần tưới.

@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "arduino-servo",
+  "slug": "arduino-servo",
+  "courseId": "arduino",
+  "moduleId": "sound-motion",
+  "order": 4,
+  "title": {
+    "vi": "Quét góc bằng servo",
+    "en": "Sweep a servo"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 12,
+  "prerequisites": [
+    "arduino-blink"
+  ],
+  "renderer": "2d",
+  "simulationId": "arduino-servo",
+  "parameters": [
+    {
+      "id": "from",
+      "min": 0,
+      "max": 175,
+      "step": 5,
+      "default": 0,
+      "unit": "°",
+      "type": "slider",
+      "label": {
+        "vi": "Góc đầu",
+        "en": "From"
+      }
+    },
+    {
+      "id": "to",
+      "min": 5,
+      "max": 180,
+      "step": 5,
+      "default": 180,
+      "unit": "°",
+      "type": "slider",
+      "label": {
+        "vi": "Góc cuối",
+        "en": "To"
+      }
+    },
+    {
+      "id": "wait",
+      "min": 2,
+      "max": 40,
+      "step": 1,
+      "default": 12,
+      "unit": "ms",
+      "type": "slider",
+      "label": {
+        "vi": "Thời gian chờ mỗi độ",
+        "en": "Step delay"
+      }
+    }
+  ],
+  "steps": [
+    "signal",
+    "sweep",
+    "delay"
+  ],
+  "learningObjectives": [
+    {
+      "id": "signal",
+      "text": {
+        "vi": "Xác định chân tín hiệu.",
+        "en": "Identify the signal pin."
+      }
+    },
+    {
+      "id": "sweep",
+      "text": {
+        "vi": "Dự đoán góc khi đảo chiều.",
+        "en": "Predict the angle at reversal."
+      }
+    },
+    {
+      "id": "delay",
+      "text": {
+        "vi": "Tính chu kỳ quét.",
+        "en": "Calculate the sweep period."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Learn Arduino — Sweep a servo",
+      "url": "https://learn-arduino-red.vercel.app/#lesson-12",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Arduino Servo — Servo.h",
+      "url": "https://raw.githubusercontent.com/arduino-libraries/Servo/master/src/Servo.h",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

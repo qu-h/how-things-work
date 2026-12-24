@@ -1,0 +1,33 @@
+## Mục tiêu học tập
+
+Dự đoán mức logic và tần số khi nhấn phím hoặc đổi quãng tám.
+
+## Kiến thức cần có
+
+Ôn mức cao HIGH, mức thấp LOW và cách đọc mảng từ chỉ số 0.
+
+## Lý thuyết
+
+Mỗi chân D2 đến D9 có điện trở kéo lên bên trong nhờ `INPUT_PULLUP`. Phím nối chân xuống GND khi nhấn. Vòng lặp lấy số chân trừ 2 làm chỉ số trong bảng tần số rồi điều khiển còi D10. Cổng nối tiếp chỉ ghi tên khi chuyển sang một nốt mới.
+
+## Từng bước thực hành
+
+1. Chọn tự nhấn phím và quãng C4–C5. Kiểm tra cả tám chân đều ở mức cao.
+2. Giữ phím D7 bằng cách chạm hoặc dùng phím cách. Tìm mức thấp và số đo 440 Hz.
+3. Thả phím rồi đổi sang C5–C6. Giữ lại D7 và so sánh hai tần số.
+
+## Thí nghiệm
+
+Chọn âm giai tự động và đặt lại. Sau sáu bước, còi ngừng nhận xung. Sau hai bước nữa, D3 xuống mức thấp. Đổi cách ghi tên và kiểm tra tần số.
+
+## Ngộ nhận thường gặp
+
+Mức thấp ở đầu vào có thể kích hoạt còi. Điện trở kéo lên giữ chân ở mức cao khi thả phím.
+
+## Thuật ngữ
+
+Quãng tám là khoảng cao độ có tỉ lệ tần số 2 trên 1. Cổng nối tiếp truyền tên nốt dưới dạng văn bản.
+
+## Giới hạn mô hình
+
+Mô hình im lặng chỉ nhận một phím, làm tròn đến Hz và bỏ qua rung tiếp điểm. Mỗi lần đổi phím thủ công tạo lại phiên mô phỏng với trạng thái phím mới. Chế độ tự động giữ 300 ms rồi thả 100 ms.

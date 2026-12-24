@@ -1,16 +1,22 @@
 # R03 — Nguồn và quyền sử dụng
 
-Ngày kiểm tra 2026-12-24. **Chỉ tham khảo (reference)** cả năm URL trong [catalog](../../research/catalog.json). Tự viết bài, mô hình và giao diện. Không đưa mã, bản dịch, hình, phông chữ, mô hình 3D hay ảnh chụp của các trang này vào bản phát hành.
-
 Mỗi liên kết dưới đây trỏ tới HTML đã kiểm tra (HTTP 200). Cả thẻ `meta[name=author]` và trường `author` trong JSON-LD đều ghi cùng tên. [Bằng chứng giao diện](../../research/evidence/index.json) cũng ghi công thiết kế cho [@DilumSanjaya](https://x.com/DilumSanjaya). Tác giả trang chưa xác định được chủ quyền từng tệp. Không thấy điều khoản cấp phép trong HTML đã đọc. Xem thêm [phạm vi tìm kho nguồn](SITE_ANALYSIS.md).
 
 | URL và bằng chứng | Tác giả trang | Mã | Nội dung | Tài sản | Sửa đổi | Phân phối | Ghi công bắt buộc | Quyết định |
 |---|---|---|---|---|---|---|---|---|
 | [Well-Kept Secrets](https://well-kept-secrets.vercel.app/) | Dilum Sanjaya | unknown | unknown | unknown | unknown | unknown | unknown | reference |
 | [Electronics 101](https://electronics-101-six.vercel.app/) | Dilum Sanjaya | unknown | unknown | unknown | unknown | unknown | unknown | reference |
+| [Designed to Scale](https://designed-to-scale.vercel.app/) | Dilum Sanjaya | unknown | unknown | unknown | unknown | unknown | unknown | reference; có xác nhận riêng bên dưới |
+| [Learn Arduino](https://learn-arduino-red.vercel.app/) | Dilum Sanjaya | unknown | unknown | unknown | unknown | unknown | unknown | reference; có xác nhận riêng bên dưới |
 | [Open and closed circuits](https://electronics-101-six.vercel.app/closed-loop) | Dilum Sanjaya | unknown | unknown | unknown | unknown | unknown | unknown | reference |
 | [Conductors & insulators](https://electronics-101-six.vercel.app/conductors) | Dilum Sanjaya | unknown | unknown | unknown | unknown | unknown | unknown | reference |
 | [Volts, amps & ohms](https://electronics-101-six.vercel.app/ohms-law) | Dilum Sanjaya | unknown | unknown | unknown | unknown | unknown | unknown | reference |
+
+## Xác nhận quyền trong phiên làm việc 2026-12-24
+
+Người dùng xác nhận có quyền đối với cả bốn site và trả lời **“toàn bộ”** khi được hỏi về mã JavaScript, văn bản, hình ảnh/mô hình, quyền sửa đổi/dịch và phân phối trong How Things Work. Đã ghi nguyên văn câu trả lời cùng phạm vi câu hỏi trong [source-permission.json](../../research/source-permission.json). Đây là sự cho phép do người dùng cung cấp, chưa được xác minh độc lập; không phải bằng chứng rằng website có giấy phép mở. Chưa được cung cấp tên giấy phép công khai hay điều kiện ghi công bổ sung. Giữ thông báo gốc và thông tin tác giả quan sát được.
+
+Trên cơ sở xác nhận đó đã tạo bản lưu tài nguyên và dữ liệu tại `research/source-snapshots/`; xem [báo cáo](SOURCE_RECOVERY_REPORT.md) để biết phạm vi và phần không thu thập. Các ô `unknown` trong bảng và catalog tiếp tục mô tả giấy phép **công khai**, không xóa lịch sử khảo sát. Nếu nhập vào ứng dụng, phải mang theo bằng chứng cho phép này, provenance và trạng thái draft; bản lưu nghiên cứu chưa phải một bài học theo schema.
 
 ## Nguồn đối chiếu bổ sung của R01
 

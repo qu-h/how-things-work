@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "counter",
+  "questions": [
+    {
+      "id": "lit",
+      "type": "single-choice",
+      "objectiveIds": [
+        "read"
+      ],
+      "prompt": {
+        "vi": "Chỉ đèn 8 và 2 sáng. Giá trị là bao nhiêu?",
+        "en": "Only 8 and 2 are lit. What is the count?"
+      },
+      "options": [
+        {
+          "id": "choice-0",
+          "label": {
+            "vi": "2",
+            "en": "2"
+          }
+        },
+        {
+          "id": "choice-1",
+          "label": {
+            "vi": "10",
+            "en": "10"
+          }
+        },
+        {
+          "id": "choice-2",
+          "label": {
+            "vi": "12",
+            "en": "12"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "choice-1"
+      ],
+      "explanation": {
+        "vi": "Cộng hai trọng số đang sáng được 8 + 2 = 10.",
+        "en": "Add the lit weights to get 8 + 2 = 10."
+      }
+    },
+    {
+      "id": "carry",
+      "type": "single-choice",
+      "objectiveIds": [
+        "advance"
+      ],
+      "prompt": {
+        "vi": "Sau 0111, nhấn thêm một lần được gì?",
+        "en": "What follows 0111 after one press?"
+      },
+      "options": [
+        {
+          "id": "choice-0",
+          "label": {
+            "vi": "0110",
+            "en": "0110"
+          }
+        },
+        {
+          "id": "choice-1",
+          "label": {
+            "vi": "1111",
+            "en": "1111"
+          }
+        },
+        {
+          "id": "choice-2",
+          "label": {
+            "vi": "1000",
+            "en": "1000"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "choice-2"
+      ],
+      "explanation": {
+        "vi": "Ba bit thấp trở về 0 và phép nhớ bật bit 8.",
+        "en": "The three low bits clear and the carry sets the 8 bit."
+      }
+    },
+    {
+      "id": "cycle",
+      "type": "single-choice",
+      "objectiveIds": [
+        "advance"
+      ],
+      "prompt": {
+        "vi": "Sau khi đặt lại và nhấn 17 lần, đèn nào sáng?",
+        "en": "Which light is on after reset and 17 presses?"
+      },
+      "options": [
+        {
+          "id": "choice-0",
+          "label": {
+            "vi": "1",
+            "en": "1"
+          }
+        },
+        {
+          "id": "choice-1",
+          "label": {
+            "vi": "8",
+            "en": "8"
+          }
+        },
+        {
+          "id": "choice-2",
+          "label": {
+            "vi": "4",
+            "en": "4"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "choice-0"
+      ],
+      "explanation": {
+        "vi": "Xung thứ 16 đưa số đếm về 0. Xung kế tiếp bật đèn 1.",
+        "en": "Pulse 16 wraps to zero. The next pulse lights the 1 indicator."
+      }
+    }
+  ]
+}

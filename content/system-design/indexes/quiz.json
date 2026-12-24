@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "indexes",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Bước 3 xét bao nhiêu hàng dữ liệu?",
+        "en": "How many data rows are examined at step 3?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Một hàng",
+            "en": "One row"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Ba hàng",
+            "en": "Three rows"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "50 triệu hàng",
+            "en": "50 million rows"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Lá chỉ đến một hàng dù đường đi qua nhiều trang.",
+        "en": "The leaf points to one row even though the path visits multiple pages."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single-choice",
+      "objectiveIds": [
+        "tradeoffs"
+      ],
+      "prompt": {
+        "vi": "Bước 7 còn tốn bao nhiêu đơn vị ghi?",
+        "en": "What is the write cost at step 7?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "1×",
+            "en": "1×"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "2×",
+            "en": "2×"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "3×",
+            "en": "3×"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Chỉ mục vẫn phải cập nhật khi thêm hàng dù truy vấn đuôi email bỏ qua nó.",
+        "en": "Inserts still update the index even when suffix searches bypass it."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single-choice",
+      "objectiveIds": [
+        "tradeoffs"
+      ],
+      "prompt": {
+        "vi": "Bước 10 bỏ được thao tác nào?",
+        "en": "Which operation disappears at step 10?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Tra gốc",
+            "en": "Root lookup"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Đọc lá",
+            "en": "Leaf read"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Đọc hàng từ bảng",
+            "en": "Table fetch"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Lá có đủ trường và điều kiện hiển thị đã được đáp ứng.",
+        "en": "The leaf covers the fields and visibility requirements are met."
+      }
+    }
+  ]
+}

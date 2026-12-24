@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "bgp",
+  "questions": [
+    {
+      "id": "match",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Địa chỉ khớp cả hai tuyến đã cài sẽ dùng tuyến nào?",
+        "en": "Which installed route carries an address matching both?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "/24",
+            "en": "/24"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "/22",
+            "en": "/22"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Luôn chia đều",
+            "en": "Always split evenly"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "/24 cố định nhiều bit đầu hơn nên khớp cụ thể hơn.",
+        "en": "The /24 fixes more leading bits and is more specific."
+      }
+    },
+    {
+      "id": "export",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Nguồn đúng nhưng quảng bá vượt thỏa thuận là gì?",
+        "en": "What describes a correct origin exported beyond agreement?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Rút tuyến",
+            "en": "Withdrawal"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Rò rỉ tuyến",
+            "en": "Route leak"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Lỗi chứng chỉ",
+            "en": "Certificate error"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Phạm vi xuất tuyến vi phạm chính sách dù AS gốc đúng.",
+        "en": "Export scope violates policy despite the correct origin."
+      }
+    },
+    {
+      "id": "coverage",
+      "type": "single-choice",
+      "objectiveIds": [
+        "defense"
+      ],
+      "prompt": {
+        "vi": "Sau khi nguồn hợp lệ, điều gì vẫn chưa chắc chắn?",
+        "en": "What remains uncertain after successful origin validation?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Có bản ghi bao phủ",
+            "en": "A covering record exists"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "AS gốc được phép",
+            "en": "The origin AS is authorized"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Mọi chặng đều đúng",
+            "en": "Every hop is genuine"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "ROA giới hạn nguồn và tiền tố nhưng không chứng thực từng chặng.",
+        "en": "A ROA constrains the origin and prefix without certifying every hop."
+      }
+    }
+  ]
+}

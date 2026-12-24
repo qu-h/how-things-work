@@ -1,0 +1,429 @@
+{
+  "referenceId": "cheatsheet-interview",
+  "courseId": "system-design",
+  "kind": "cheatsheet",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. \"see\" values are \"<source lesson id>/<step number>\".",
+  "sources": [
+    {
+      "site": "designed-to-scale.vercel.app",
+      "sourceId": "interview",
+      "url": "https://designed-to-scale.vercel.app/"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "interview",
+        "icon": "clipboard",
+        "title": "Design interview",
+        "summary": "The six steps of a design session, what to say at each one, and how long to stay there. The same order works for a real design review.",
+        "sections": [
+          {
+            "kind": "path",
+            "title": "Forty-five minutes, six steps",
+            "note": "A common split. Bend it to the interviewer, but don’t skip the first two.",
+            "steps": [
+              {
+                "title": "Requirements · 5 min",
+                "text": "What must it do, and what matters most?",
+                "see": "design-url-shortener/1"
+              },
+              {
+                "title": "Estimates · 5 min",
+                "text": "Requests a second, bytes a year, reads per write.",
+                "see": "design-url-shortener/2"
+              },
+              {
+                "title": "API and data · 5 min",
+                "text": "Two or three endpoints, and the table behind them.",
+                "see": "design-url-shortener/3"
+              },
+              {
+                "title": "High-level · 10 min",
+                "text": "The simplest boxes and arrows that meet the brief.",
+                "see": "hld-lld/2"
+              },
+              {
+                "title": "Deep dives · 15 min",
+                "text": "The one or two places where it gets hard.",
+                "see": "design-news-feed/7"
+              },
+              {
+                "title": "Failures · 5 min",
+                "text": "What breaks, what is lost, what you traded away.",
+                "see": "design-chat/11"
+              }
+            ]
+          },
+          {
+            "title": "What to do at each step",
+            "icon": "listChecks",
+            "tone": "blue",
+            "cards": [
+              {
+                "title": "1 · Requirements",
+                "blocks": [
+                  {
+                    "list": [
+                      "Split <b>must</b> from <b>should</b>: create a link and redirect, as against expiry and click counts.",
+                      "Name the qualities: what has to be fast, what may never be lost, what may be late or approximate.",
+                      "Say what is out of scope, and move on."
+                    ]
+                  },
+                  {
+                    "tip": "The freedom you find here, such as “a few seconds late is fine”, is what makes the design possible."
+                  }
+                ],
+                "see": [
+                  "design-url-shortener/1",
+                  "design-news-feed/1",
+                  "design-chat/1"
+                ]
+              },
+              {
+                "title": "2 · Estimates",
+                "blocks": [
+                  {
+                    "list": [
+                      "Users × actions a day ÷ 100,000 = requests a second. Times three for the peak.",
+                      "Reads per write: 100 to 1 says cache, 40 to 1 says precompute.",
+                      "Storage: items a day × size × 365 × copies.",
+                      "Look for the one unusual number: 20 million open connections, 50 million followers."
+                    ]
+                  }
+                ],
+                "see": [
+                  "napkin-math/2",
+                  "design-url-shortener/2",
+                  "design-news-feed/2",
+                  "design-chat/2"
+                ]
+              },
+              {
+                "title": "3 · API and data model",
+                "blocks": [
+                  {
+                    "list": [
+                      "Two or three endpoints: what goes in, what comes back.",
+                      "One table or key layout, with its primary key and the index for the main query.",
+                      "Say how every query reaches its data: by one key, by a range, or by a join."
+                    ]
+                  },
+                  {
+                    "p": "The access pattern picks the store. “Get this one code” wants key–value; “the latest 50 of conversation 88” wants a partition key and a sort key."
+                  }
+                ],
+                "see": [
+                  "design-url-shortener/3",
+                  "design-url-shortener/9",
+                  "design-chat/6"
+                ]
+              },
+              {
+                "title": "4 · High-level design",
+                "blocks": [
+                  {
+                    "list": [
+                      "Draw the simplest thing that works: stateless servers, a load balancer, one database.",
+                      "Then ask what breaks first, and change only that.",
+                      "Every arrow is a decision: a call or an event? Every store too: which kind, and why?",
+                      "With each choice, say what you gave up."
+                    ]
+                  }
+                ],
+                "see": [
+                  "design-url-shortener/3",
+                  "hld-lld/2",
+                  "hld-lld/3"
+                ]
+              },
+              {
+                "title": "5 · Deep dives",
+                "blocks": [
+                  {
+                    "list": [
+                      "Pick the one or two places where the hard problem lives, and go down to low-level design there.",
+                      "Follow the skew: the hot key, the celebrity, the viral link.",
+                      "Walk one request through from end to end, including the retry."
+                    ]
+                  },
+                  {
+                    "p": "Averages hide the trouble. The typical account has 200 followers; a few thousand have millions."
+                  }
+                ],
+                "see": [
+                  "hld-lld/7",
+                  "design-news-feed/7",
+                  "design-chat/8"
+                ]
+              },
+              {
+                "title": "6 · Failures and trade-offs",
+                "blocks": [
+                  {
+                    "list": [
+                      "Kill each box in turn. What do users see?",
+                      "Which data is the source of truth, and which can be rebuilt?",
+                      "What happens on a retry, a duplicate, a message out of order?",
+                      "How would someone abuse it?"
+                    ]
+                  },
+                  {
+                    "p": "End where you began: read the requirements back, and say which ones the design meets."
+                  }
+                ],
+                "see": [
+                  "design-chat/11",
+                  "design-news-feed/11",
+                  "design-url-shortener/11"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "lookup",
+            "title": "What the brief is telling you",
+            "icon": "bulb",
+            "tone": "amber",
+            "table": {
+              "head": [
+                "You find",
+                "It suggests",
+                "And costs"
+              ],
+              "rows": [
+                [
+                  "Reads far outnumber writes, and data rarely changes",
+                  "A cache; work done at write time",
+                  "Staleness, and something to invalidate",
+                  {
+                    "see": [
+                      "caching/3",
+                      "design-news-feed/5"
+                    ]
+                  }
+                ],
+                [
+                  "Writes or storage beyond one machine",
+                  "Partitioning by a hash of the key",
+                  "Queries off the key touch every shard",
+                  {
+                    "see": [
+                      "sharding/4",
+                      "sharding/7"
+                    ]
+                  }
+                ],
+                [
+                  "Every query is by one key",
+                  "A key–value store",
+                  "No joins, no multi-row transactions",
+                  {
+                    "see": [
+                      "design-url-shortener/9"
+                    ]
+                  }
+                ],
+                [
+                  "Money, stock, bookings",
+                  "A relational database, transactions, constraints",
+                  "Writes go through one leader",
+                  {
+                    "see": [
+                      "transactions/10"
+                    ]
+                  }
+                ],
+                [
+                  "Work slower than a person will wait",
+                  "A queue and workers",
+                  "Jobs can run twice: make them idempotent",
+                  {
+                    "see": [
+                      "queues/2",
+                      "queues/6"
+                    ]
+                  }
+                ],
+                [
+                  "Several things must react to one event",
+                  "A topic to publish it on",
+                  "The flow is spread over many services",
+                  {
+                    "see": [
+                      "pubsub/3",
+                      "pubsub/7"
+                    ]
+                  }
+                ],
+                [
+                  "The server must tell the client",
+                  "WebSockets or SSE, and store-then-sync",
+                  "Stateful servers and a registry",
+                  {
+                    "see": [
+                      "realtime/6",
+                      "design-chat/5"
+                    ]
+                  }
+                ],
+                [
+                  "Large files",
+                  "Object storage, presigned uploads, a CDN",
+                  "Rows and files to keep in step",
+                  {
+                    "see": [
+                      "files/5",
+                      "files/10"
+                    ]
+                  }
+                ],
+                [
+                  "A few keys far heavier than the rest",
+                  "Treating them separately: cache, split or pull",
+                  "Two code paths",
+                  {
+                    "see": [
+                      "sharding/6",
+                      "design-news-feed/8"
+                    ]
+                  }
+                ],
+                [
+                  "People on several continents",
+                  "A CDN, then regions",
+                  "About 100 ms of replication lag across an ocean",
+                  {
+                    "see": [
+                      "cdn/3",
+                      "redundancy/11"
+                    ]
+                  }
+                ],
+                [
+                  "“It must never be down”",
+                  "No single point of failure; zones; rehearsed failover",
+                  "Twice the machines, and a spare that can carry everything",
+                  {
+                    "see": [
+                      "redundancy/5",
+                      "redundancy/6"
+                    ]
+                  }
+                ],
+                [
+                  "“It must never be wrong”",
+                  "Consistency over availability; majorities; idempotency",
+                  "Latency, and refusing requests during a partition",
+                  {
+                    "see": [
+                      "cap/3",
+                      "consensus/10"
+                    ]
+                  }
+                ]
+              ]
+            }
+          },
+          {
+            "title": "Habits",
+            "icon": "sparkles",
+            "tone": "green",
+            "cards": [
+              {
+                "title": "Do",
+                "blocks": [
+                  {
+                    "list": [
+                      "State an assumption and move on. Correct it when the numbers arrive.",
+                      "Put a number on everything: “about 4,000 reads a second”.",
+                      "Start simple, and grow the design in front of them.",
+                      "Name the alternative with every choice, and what you gave up.",
+                      "Use a measured number where you can: “a load test shows 1,000 requests a second per server”."
+                    ]
+                  }
+                ],
+                "see": [
+                  "napkin-math/4",
+                  "design-url-shortener/3",
+                  "hld-lld/3"
+                ]
+              },
+              {
+                "title": "Avoid",
+                "blocks": [
+                  {
+                    "list": [
+                      "Twenty minutes of class diagrams before a single number.",
+                      "Microservices, Kafka and sharding before the brief needs them.",
+                      "Boxes with no answer to “what happens when this one fails?”",
+                      "A design in which nothing is the source of truth.",
+                      "Calling an unguessable id security."
+                    ]
+                  }
+                ],
+                "see": [
+                  "hld-lld/7",
+                  "microservices/10",
+                  "design-news-feed/11",
+                  "design-url-shortener/6"
+                ]
+              },
+              {
+                "title": "Trade-offs worth naming",
+                "blocks": [
+                  {
+                    "kv": [
+                      [
+                        "A cache",
+                        "speed for freshness"
+                      ],
+                      [
+                        "Replicas",
+                        "read capacity for lag"
+                      ],
+                      [
+                        "Sharding",
+                        "write capacity for simple queries"
+                      ],
+                      [
+                        "A queue",
+                        "a quick reply for a later result"
+                      ],
+                      [
+                        "Events",
+                        "loose coupling for a clear flow"
+                      ],
+                      [
+                        "Microservices",
+                        "team independence for network calls"
+                      ],
+                      [
+                        "A saga",
+                        "availability for isolation"
+                      ],
+                      [
+                        "Consensus",
+                        "correctness for latency"
+                      ]
+                    ]
+                  }
+                ],
+                "see": [
+                  "caching/5",
+                  "replication/4",
+                  "sharding/7",
+                  "queues/2",
+                  "pubsub/7",
+                  "microservices/5",
+                  "sagas/7",
+                  "consensus/10"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

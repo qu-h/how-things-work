@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "anatomy-of-a-breach",
+  "questions": [
+    {
+      "id": "risk-mail",
+      "type": "single-choice",
+      "objectiveIds": [
+        "observe"
+      ],
+      "prompt": {
+        "vi": "Ở bước 4 phạm vi đã mở rộng tới đâu?",
+        "en": "Where has access expanded at step 4?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Mạng lõi",
+            "en": "Core network"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Chỉ hộp thư",
+            "en": "Inbox alone"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Chỉ cổng đối tác",
+            "en": "Portal alone"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Phân vùng yếu khiến phạm vi vượt quá nghiệp vụ hóa đơn.",
+        "en": "Weak segmentation extended reach beyond billing."
+      }
+    },
+    {
+      "id": "risk-portal",
+      "type": "single-choice",
+      "objectiveIds": [
+        "protect"
+      ],
+      "prompt": {
+        "vi": "Điều gì thay đổi ở bước 10?",
+        "en": "What changes at step 10?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Không cần giám sát",
+            "en": "Monitoring is unnecessary"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Quyền giới hạn tại cổng",
+            "en": "Access stops at the portal"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Mật khẩu chưa từng lộ",
+            "en": "No password was exposed"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Giả định vẫn giữ sự cố tài khoản nhưng giới hạn quyền.",
+        "en": "The scenario retains account exposure while restricting permissions."
+      }
+    },
+    {
+      "id": "risk-scope",
+      "type": "single-choice",
+      "objectiveIds": [
+        "protect"
+      ],
+      "prompt": {
+        "vi": "Làm gì khi cảnh báo chưa có phản hồi?",
+        "en": "What helps when an alert goes unanswered?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Tắt cảnh báo",
+            "en": "Silence alerts"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Cấp thêm quyền đối tác",
+            "en": "Expand vendor access"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Chuyển cấp theo thời hạn",
+            "en": "Escalate on deadline"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Chuyển cấp giúp người có trách nhiệm tiếp nhận sự cố.",
+        "en": "Escalation brings the incident to an accountable responder."
+      }
+    }
+  ]
+}

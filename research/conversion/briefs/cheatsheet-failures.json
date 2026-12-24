@@ -1,0 +1,638 @@
+{
+  "referenceId": "cheatsheet-failures",
+  "courseId": "system-design",
+  "kind": "cheatsheet",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. \"see\" values are \"<source lesson id>/<step number>\".",
+  "sources": [
+    {
+      "site": "designed-to-scale.vercel.app",
+      "sourceId": "failures",
+      "url": "https://designed-to-scale.vercel.app/"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "failures",
+        "icon": "siren",
+        "title": "Failure modes",
+        "summary": "The classic ways systems break, by name: what you see, why it happens and what stops it. Each one links to the step where it goes wrong on screen.",
+        "sections": [
+          {
+            "kind": "path",
+            "title": "In an incident",
+            "note": "The order matters more than the tools.",
+            "steps": [
+              {
+                "title": "Mitigate",
+                "text": "Roll back, fail over, shed load. Restore service first.",
+                "see": "observability/7"
+              },
+              {
+                "title": "What changed?",
+                "text": "A deploy or a config push is the usual suspect.",
+                "see": "observability/7"
+              },
+              {
+                "title": "Metrics",
+                "text": "Rate, errors, duration: where does it hurt?",
+                "see": "observability/2"
+              },
+              {
+                "title": "A trace",
+                "text": "Follow one slow request through every hop.",
+                "see": "observability/5"
+              },
+              {
+                "title": "Logs",
+                "text": "Filter by its request id: what happened, and why?",
+                "see": "observability/4"
+              },
+              {
+                "title": "Write it up",
+                "text": "Blameless, with actions that stop a repeat.",
+                "see": "observability/8"
+              }
+            ]
+          },
+          {
+            "kind": "lookup",
+            "title": "Too much load",
+            "icon": "flame",
+            "tone": "red",
+            "table": {
+              "head": [
+                "It is called",
+                "What you see",
+                "Why it happens",
+                "The fix"
+              ],
+              "rows": [
+                [
+                  "<b>The hockey stick</b>",
+                  "Traffic up a third, latency up sevenfold",
+                  "Near 100% busy there is no headroom, and every burst queues behind the last",
+                  "Plan for 60–70% busy at peak",
+                  {
+                    "see": [
+                      "latency-throughput/3"
+                    ]
+                  }
+                ],
+                [
+                  "<b>Cache stampede</b>",
+                  "A hot entry expires and the database is flattened",
+                  "Every request misses at the same moment and runs the same query",
+                  "Let one request refill it while the others wait",
+                  {
+                    "see": [
+                      "caching/8"
+                    ]
+                  }
+                ],
+                [
+                  "<b>Cache penetration</b>",
+                  "Requests for things that don’t exist always reach the database",
+                  "There is nothing to cache, so nothing is",
+                  "Cache the “no” as well; screen keys with a Bloom filter",
+                  {
+                    "see": [
+                      "caching/10"
+                    ]
+                  }
+                ],
+                [
+                  "<b>Retry storm</b>",
+                  "A struggling service never recovers",
+                  "Every caller retries at once, multiplying its load fourfold",
+                  "Backoff with jitter, a retry budget, a circuit breaker",
+                  {
+                    "see": [
+                      "timeouts-retries/4"
+                    ]
+                  }
+                ],
+                [
+                  "<b>Reconnect storm</b>",
+                  "One gateway dies and the next one falls over",
+                  "200,000 clients reconnect in the same second",
+                  "Clients back off with jitter; drain before deploys",
+                  {
+                    "see": [
+                      "design-chat/11"
+                    ]
+                  }
+                ],
+                [
+                  "<b>Noisy neighbour</b>",
+                  "One customer’s script slows the API for everyone",
+                  "Shared capacity with no fairness rule",
+                  "Rate limits per client and per tenant",
+                  {
+                    "see": [
+                      "rate-limiting/1",
+                      "rate-limiting/7"
+                    ]
+                  }
+                ],
+                [
+                  "<b>Hot key</b>",
+                  "One shard melts while the others idle",
+                  "One key, a celebrity, is busier than a machine can bear",
+                  "Cache its reads, split its writes",
+                  {
+                    "see": [
+                      "sharding/5"
+                    ]
+                  }
+                ],
+                [
+                  "<b>The flash sale</b>",
+                  "Errors for the first minutes of a spike",
+                  "Autoscaling reacts after the fact, and new servers take minutes",
+                  "Scale ahead on a schedule; keep headroom",
+                  {
+                    "see": [
+                      "vertical-horizontal/9"
+                    ]
+                  }
+                ],
+                [
+                  "<b>A backlog that never drains</b>",
+                  "The oldest job in the queue keeps getting older",
+                  "Jobs arrive faster than workers finish them",
+                  "More workers; cap the queue and push back",
+                  {
+                    "see": [
+                      "queues/10"
+                    ]
+                  }
+                ],
+                [
+                  "<b>Data skew</b>",
+                  "One task runs for hours while 99 finish in minutes",
+                  "Work was split by a key that isn’t balanced",
+                  "Combine early; salt the hot key",
+                  {
+                    "see": [
+                      "batch-stream/4"
+                    ]
+                  }
+                ]
+              ]
+            }
+          },
+          {
+            "kind": "lookup",
+            "title": "One failure becomes many",
+            "icon": "unplug",
+            "tone": "amber",
+            "table": {
+              "head": [
+                "It is called",
+                "What you see",
+                "Why it happens",
+                "The fix"
+              ],
+              "rows": [
+                [
+                  "<b>Single point of failure</b>",
+                  "One box dies and everything is down",
+                  "There is only one of it",
+                  "A second copy, and a way to switch",
+                  {
+                    "see": [
+                      "redundancy/2"
+                    ]
+                  }
+                ],
+                [
+                  "<b>Correlated failure</b>",
+                  "Every “redundant” copy goes down together",
+                  "They share a building, a network or a config",
+                  "Spread copies across zones",
+                  {
+                    "see": [
+                      "redundancy/4"
+                    ]
+                  }
+                ],
+                [
+                  "<b>A bad change, everywhere</b>",
+                  "Every copy crashes minutes after a release",
+                  "Identical copies fail identically",
+                  "Canary releases, feature flags, fast rollback",
+                  {
+                    "see": [
+                      "redundancy/9",
+                      "cicd/7"
+                    ]
+                  }
+                ],
+                [
+                  "<b>Cascading failure</b>",
+                  "A slow dependency takes down pages that don’t use it",
+                  "Calls with no timeout hold every thread",
+                  "Timeouts, fallbacks, bulkheads",
+                  {
+                    "see": [
+                      "timeouts-retries/1"
+                    ]
+                  }
+                ],
+                [
+                  "<b>Poison message</b>",
+                  "Workers crash in a loop on the same job",
+                  "A job that always fails is redelivered for ever",
+                  "Count attempts; a dead-letter queue",
+                  {
+                    "see": [
+                      "queues/7"
+                    ]
+                  }
+                ],
+                [
+                  "<b>Cold start</b>",
+                  "Timeouts for 30 seconds after each deploy",
+                  "Traffic arrives before the instance is ready",
+                  "Readiness checks, slow start, draining",
+                  {
+                    "see": [
+                      "service-discovery/7"
+                    ]
+                  }
+                ],
+                [
+                  "<b>Stale addresses</b>",
+                  "Half the calls go where nothing answers",
+                  "Instances were replaced; the config or DNS cache wasn’t",
+                  "A registry with heartbeats; short TTLs",
+                  {
+                    "see": [
+                      "service-discovery/2",
+                      "service-discovery/6"
+                    ]
+                  }
+                ],
+                [
+                  "<b>Pool exhaustion</b>",
+                  "The whole site stalls on sale day",
+                  "A lock or connection held across a slow call",
+                  "Short transactions: reserve, pay, then confirm",
+                  {
+                    "see": [
+                      "transactions/11"
+                    ]
+                  }
+                ],
+                [
+                  "<b>A blocked coordinator</b>",
+                  "Seats and rooms stay locked for minutes",
+                  "Two-phase commit waits for a coordinator that died",
+                  "A saga: no locks held across services",
+                  {
+                    "see": [
+                      "sagas/3"
+                    ]
+                  }
+                ],
+                [
+                  "<b>An expired certificate</b>",
+                  "A full-page browser warning at 3 a.m.",
+                  "Renewed by hand, once a year",
+                  "Automatic renewal; expiry alerts",
+                  {
+                    "see": [
+                      "encryption/3"
+                    ]
+                  }
+                ],
+                [
+                  "<b>Untested failover</b>",
+                  "The spare doesn’t take over when it matters",
+                  "A path that never runs quietly rots",
+                  "Game days; break things on purpose",
+                  {
+                    "see": [
+                      "redundancy/8"
+                    ]
+                  }
+                ]
+              ]
+            }
+          },
+          {
+            "kind": "lookup",
+            "title": "The data is wrong",
+            "icon": "bug",
+            "tone": "violet",
+            "table": {
+              "head": [
+                "It is called",
+                "What you see",
+                "Why it happens",
+                "The fix"
+              ],
+              "rows": [
+                [
+                  "<b>Replication lag</b>",
+                  "“I saved it, and it shows the old value”",
+                  "The read went to a follower that hasn’t caught up",
+                  "Read your own writes from the leader",
+                  {
+                    "see": [
+                      "replication/4"
+                    ]
+                  }
+                ],
+                [
+                  "<b>A stale cache</b>",
+                  "The price changed and the page didn’t",
+                  "The cached copy outlived the truth",
+                  "Invalidate on write, with a TTL as a backstop",
+                  {
+                    "see": [
+                      "caching/5"
+                    ]
+                  }
+                ],
+                [
+                  "<b>Lost update</b>",
+                  "One seat, two tickets",
+                  "Two requests read, decide and write at the same instant",
+                  "A row lock, an atomic update or a version check",
+                  {
+                    "see": [
+                      "transactions/2"
+                    ]
+                  }
+                ],
+                [
+                  "<b>Phantom</b>",
+                  "Two bookings, though both checked first",
+                  "You can’t lock a row that doesn’t exist yet",
+                  "Lock the parent row; a unique constraint",
+                  {
+                    "see": [
+                      "transactions/8"
+                    ]
+                  }
+                ],
+                [
+                  "<b>Deadlock</b>",
+                  "Transactions abort at random under load",
+                  "Each holds the lock the other wants",
+                  "Always take locks in the same order",
+                  {
+                    "see": [
+                      "transactions/9"
+                    ]
+                  }
+                ],
+                [
+                  "<b>Split brain</b>",
+                  "Two leaders, two histories",
+                  "Failover decided by a timeout alone",
+                  "Nothing counts without a majority",
+                  {
+                    "see": [
+                      "consensus/2"
+                    ]
+                  }
+                ],
+                [
+                  "<b>A zombie leader</b>",
+                  "An old leader overwrites the new one’s work",
+                  "It was paused, and doesn’t know it lost the job",
+                  "Fencing tokens, checked by the storage",
+                  {
+                    "see": [
+                      "consensus/8"
+                    ]
+                  }
+                ],
+                [
+                  "<b>Clock skew</b>",
+                  "A correction is silently thrown away",
+                  "Last write wins, by clocks that disagree",
+                  "Version numbers or logical clocks",
+                  {
+                    "see": [
+                      "cap/6"
+                    ]
+                  }
+                ],
+                [
+                  "<b>Duplicate ids</b>",
+                  "Two orders share one number",
+                  "A counter in every shard",
+                  "UUID v7, Snowflake ids or a ticket server",
+                  {
+                    "see": [
+                      "unique-ids/2"
+                    ]
+                  }
+                ],
+                [
+                  "<b>A double charge</b>",
+                  "The customer pays twice",
+                  "A retry after the response was lost",
+                  "Idempotency keys",
+                  {
+                    "see": [
+                      "timeouts-retries/8"
+                    ]
+                  }
+                ],
+                [
+                  "<b>Duplicates and disorder</b>",
+                  "An email sent twice; “deleted” before “changed”",
+                  "At-least-once delivery and parallel consumers",
+                  "Idempotent consumers; partition by key",
+                  {
+                    "see": [
+                      "queues/6",
+                      "queues/8"
+                    ]
+                  }
+                ],
+                [
+                  "<b>The dual write</b>",
+                  "An order exists that no other service heard about",
+                  "A crash between saving and publishing",
+                  "A transactional outbox",
+                  {
+                    "see": [
+                      "pubsub/8"
+                    ]
+                  }
+                ],
+                [
+                  "<b>A half-done saga</b>",
+                  "A flight and a hotel, but no car",
+                  "One action across several databases",
+                  "Compensations, run in reverse",
+                  {
+                    "see": [
+                      "sagas/1"
+                    ]
+                  }
+                ],
+                [
+                  "<b>Old code, new schema</b>",
+                  "Errors during every rollout that touches a table",
+                  "Old and new versions run side by side",
+                  "Expand, then contract",
+                  {
+                    "see": [
+                      "cicd/8"
+                    ]
+                  }
+                ],
+                [
+                  "<b>A mistake, replicated</b>",
+                  "A bad migration empties a column on every replica",
+                  "Replication copies whatever the leader does",
+                  "Backups and point-in-time recovery",
+                  {
+                    "see": [
+                      "replication/9"
+                    ]
+                  }
+                ]
+              ]
+            }
+          },
+          {
+            "kind": "lookup",
+            "title": "Someone gets in",
+            "icon": "eyeOff",
+            "tone": "blue",
+            "table": {
+              "head": [
+                "It is called",
+                "What you see",
+                "Why it happens",
+                "The fix"
+              ],
+              "rows": [
+                [
+                  "<b>Broken object-level authorization</b>",
+                  "Changing an id in the URL shows someone else’s data",
+                  "The API checked who you are, not whether it is yours",
+                  "Scope every query to the caller; deny by default",
+                  {
+                    "see": [
+                      "authorization/1"
+                    ]
+                  }
+                ],
+                [
+                  "<b>Mass assignment</b>",
+                  "A user makes themselves an admin",
+                  "The API saves every field in the request",
+                  "An allow-list of writable fields",
+                  {
+                    "see": [
+                      "authorization/3"
+                    ]
+                  }
+                ],
+                [
+                  "<b>Confused deputy</b>",
+                  "A report includes another tenant’s rows",
+                  "A service used its own wide permissions for a user",
+                  "Act as the user; row-level security",
+                  {
+                    "see": [
+                      "authorization/10"
+                    ]
+                  }
+                ],
+                [
+                  "<b>Too much privilege</b>",
+                  "One injection bug dumps every table",
+                  "The service connected as admin",
+                  "Least privilege, everywhere",
+                  {
+                    "see": [
+                      "authorization/8"
+                    ]
+                  }
+                ],
+                [
+                  "<b>Credential stuffing</b>",
+                  "Thousands of accounts taken over, with no flaw in your code",
+                  "Leaked passwords from elsewhere, reused here",
+                  "Rate limits, breach checks, a second factor",
+                  {
+                    "see": [
+                      "authentication/5"
+                    ]
+                  }
+                ],
+                [
+                  "<b>Real-time phishing</b>",
+                  "People with one-time codes still lose their accounts",
+                  "A fake page relays whatever is typed",
+                  "Passkeys",
+                  {
+                    "see": [
+                      "authentication/8"
+                    ]
+                  }
+                ],
+                [
+                  "<b>A leaked secret</b>",
+                  "An API key is abused minutes after a commit",
+                  "It was in the code, and so in the history",
+                  "Revoke it; a secrets manager; scanners in CI",
+                  {
+                    "see": [
+                      "encryption/8"
+                    ]
+                  }
+                ],
+                [
+                  "<b>The open bucket</b>",
+                  "Every upload, or a whole backup, can be downloaded",
+                  "Made public “to get images showing”, and never encrypted",
+                  "Private buckets, signed URLs, encryption at rest",
+                  {
+                    "see": [
+                      "files/12",
+                      "encryption/5"
+                    ]
+                  }
+                ],
+                [
+                  "<b>A private page, cached</b>",
+                  "Someone is shown another person’s cart",
+                  "A shared cache stored a personal response",
+                  "<code>Cache-Control: private</code> or <code>no-store</code>",
+                  {
+                    "see": [
+                      "cdn/8"
+                    ]
+                  }
+                ],
+                [
+                  "<b>Ids you can walk</b>",
+                  "A competitor counts your orders; a scraper reads every link",
+                  "Ids come out in order",
+                  "Random public ids, and real access control",
+                  {
+                    "see": [
+                      "unique-ids/10",
+                      "design-url-shortener/6"
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

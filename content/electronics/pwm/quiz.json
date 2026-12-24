@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "pwm",
+  "questions": [
+    {
+      "id": "width",
+      "type": "single-choice",
+      "objectiveIds": [
+        "ratio"
+      ],
+      "prompt": {
+        "vi": "Đặt núm ở 0%. LED ra sao?",
+        "en": "At 0% knob position, what happens to the LED?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Tắt hẳn",
+            "en": "Fully off"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Vẫn sáng yếu",
+            "en": "Still dimly lit"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Sáng tối đa",
+            "en": "Full brightness"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "R1 giữ đường nạp ở 1 kΩ nên LED bật khoảng 9,1% thời gian.",
+        "en": "R1 keeps 1 kΩ in the charging path, giving about 9.1% on time."
+      }
+    },
+    {
+      "id": "paths",
+      "type": "single-choice",
+      "objectiveIds": [
+        "ratio"
+      ],
+      "prompt": {
+        "vi": "Ở vị trí nào hai khoảng thời gian bằng nhau?",
+        "en": "Which knob setting gives equal high and low times?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "45%",
+            "en": "45%"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "50%",
+            "en": "50%"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "55%",
+            "en": "55%"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Ở 45%, điện trở nạp là 1 + 4,5 = 5,5 kΩ, bằng điện trở xả.",
+        "en": "At 45%, charging resistance is 1 + 4.5 = 5.5 kΩ, equal to discharge resistance."
+      }
+    },
+    {
+      "id": "current",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mean"
+      ],
+      "prompt": {
+        "vi": "Từ 45% lên 100%, dòng trung bình thay đổi thế nào?",
+        "en": "From 45% to 100%, how does mean current change?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Giảm một nửa",
+            "en": "It halves"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Giữ nguyên",
+            "en": "It stays constant"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Tăng gấp đôi",
+            "en": "It doubles"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Thời gian bật tăng từ nửa chu kỳ lên toàn bộ chu kỳ trong khi dòng lúc bật giữ nguyên.",
+        "en": "On time rises from half to all of the cycle with unchanged on current."
+      }
+    }
+  ]
+}

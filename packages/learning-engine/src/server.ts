@@ -1,7 +1,7 @@
 import { existsSync, lstatSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import {
-  courseManifestSchema, lessonManifestSchema, quizSchema, validateContent,
+  cheatsheetSchema, courseManifestSchema, lessonManifestSchema, quizSchema, validateContent,
   type ContentDocument, type ContentIssue, type LessonContent, type Locale,
 } from "@htw/content-schema";
 import type { Catalog } from "./catalog";
@@ -18,7 +18,7 @@ export function workspaceRoot(start = process.cwd()): string {
 }
 
 export interface ContentOptions {
-  simulationIds: Iterable<string>;
+  simulationIds: Iterable<string | undefined>;
   includeDrafts?: boolean;
   /** Trusted workspace root, for fixture trees and build tools only. */
   root?: string;
@@ -38,6 +38,7 @@ export function formatIssue(issue: ContentIssue) {
 // Walk directory entries only. Never interpolate content IDs into file paths.
 export function readContentTree(root = workspaceRoot()) {
   const issues: ContentIssue[] = [];
+  const cheatsheets: ContentDocument[] = [];
   const courses: ContentDocument[] = [];
   const lessons: LessonContent[] = [];
   function problem(filePath: string, message: string, fixHint: string) {
@@ -90,6 +91,18 @@ export function readContentTree(root = workspaceRoot()) {
     for (const lesson of files) {
       if (!lesson.isDirectory()) continue;
       const folder = join(dir, lesson.name);
+      if (lesson.name === "cheatsheets") {
+        for (const file of entries(folder)) {
+          if (!file.name.endsWith(".json")) continue;
+          const document = json(join(folder, file.name));
+          cheatsheets.push(document);
+          const parsed = cheatsheetSchema.safeParse(document.data);
+          if (parsed.success && (parsed.data.courseId !== course.name || parsed.data.id + ".json" !== file.name)) {
+            problem(document.filePath, "Cheatsheet path does not match IDs.", "Use content/<courseId>/cheatsheets/<id>.json.");
+          }
+        }
+        continue;
+      }
       const names = new Set(entries(folder).map(f => f.name));
       if (![...names].some(name => !name.startsWith("."))) continue;
       const manifest = json(join(folder, "lesson.json"));
@@ -106,20 +119,22 @@ export function readContentTree(root = workspaceRoot()) {
       }
     }
   }
-  return { courses, lessons, issues };
+  return { courses, lessons, issues, ...(cheatsheets.length ? { cheatsheets } : {}) };
 }
 
 export type ContentTree = ReturnType<typeof readContentTree>;
 
 export function parseContent(input: ContentTree, { simulationIds, includeDrafts = false }: Omit<ContentOptions, "root">): Catalog {
-  const issues = [...input.issues, ...validateContent({ ...input, simulationIds })];
+  const issues = [...input.issues, ...validateContent({ ...input, simulationIds: Array.from(simulationIds).filter(id => id !== undefined) })];
   if (issues.length) throw new ContentError(issues);
 
   const lessons = input.lessons.map(entry => ({
-    manifest: lessonManifestSchema.parse(entry.manifest.data),
+    manifest: { kind: "lesson" as const, ...lessonManifestSchema.parse(entry.manifest.data) },
     quiz: quizSchema.parse(entry.quiz?.data),
     translations: entry.translations as Record<Locale, string>,
   })).filter(({ manifest }) => includeDrafts || manifest.reviewStatus !== "draft");
+  const cheatsheets = (input.cheatsheets ?? []).map(doc => cheatsheetSchema.parse(doc.data))
+    .filter(sheet => includeDrafts || sheet.reviewStatus !== "draft");
   const visible = new Set(lessons.map(entry => entry.manifest.id));
   const courses = input.courses.map(doc => {
     const course = courseManifestSchema.parse(doc.data);
@@ -129,8 +144,8 @@ export function parseContent(input: ContentTree, { simulationIds, includeDrafts 
         ...module, lessonIds: module.lessonIds.filter(id => visible.has(id)),
       })).filter(module => module.lessonIds.length),
     };
-  }).filter(course => course.modules.length);
-  return { courses, lessons };
+  }).filter(course => course.modules.length || cheatsheets.some(sheet => sheet.courseId === course.id));
+  return { courses, lessons, ...(cheatsheets.length ? { cheatsheets } : {}) };
 }
 
 export function loadContent({ root, ...options }: ContentOptions): Catalog {

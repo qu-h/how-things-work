@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "redundancy",
+  "slug": "redundancy",
+  "courseId": "system-design",
+  "moduleId": "reliability",
+  "order": 1,
+  "title": {
+    "vi": "Dự phòng và chuyển đổi khi gặp sự cố",
+    "en": "Redundancy & Failover"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 12,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "redundancy",
+  "parameters": [],
+  "steps": [
+    "chain",
+    "break",
+    "spares",
+    "power",
+    "zones",
+    "switch",
+    "targets",
+    "drill",
+    "release",
+    "canary",
+    "regions",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "risk",
+      "text": {
+        "vi": "Xác định điểm lỗi đơn và các nguyên nhân gây lỗi đồng thời.",
+        "en": "Identify single points of failure and shared causes of outages."
+      }
+    },
+    {
+      "id": "recover",
+      "text": {
+        "vi": "Đánh giá chuyển đổi dự phòng theo thời gian và dữ liệu mất.",
+        "en": "Evaluate failover against time and data loss targets."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — Redundancy & Failover",
+      "url": "https://designed-to-scale.vercel.app/#/redundancy/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "AWS Well-Architected — REL10-BP01 Deploy the workload to multiple locations",
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_fault_isolation_multiaz_region_system.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

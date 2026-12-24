@@ -1,0 +1,36 @@
+## Mục tiêu học tập
+
+- Giải thích vì sao một điốt tạo ra các xung cách nhau 20 ms.
+- Dự đoán ảnh hưởng của điện dung đến độ gợn điện áp.
+
+## Kiến thức cần có
+
+Bạn cần biết điốt dẫn chủ yếu theo một chiều và tụ có thể tích điện.
+
+## Lý thuyết
+
+Nguồn xoay chiều có biên độ 6 V và tần số 50 Hz. Mỗi chu kỳ kéo dài 1/50 giây. Điốt chặn nửa chu kỳ âm nên đèn LED (điốt phát sáng) chỉ nhận dòng đáng kể trong một phần của chu kỳ nếu thiếu tụ.
+
+Mắc tụ song song với tải. Gần đỉnh dương, nguồn nạp tụ qua điốt. Khi điện áp nguồn hạ xuống, điốt ngừng dẫn đáng kể và tụ cấp dòng cho tải. Với cùng lượng điện tích mất đi, tụ có điện dung lớn hơn sẽ sụt áp ít hơn vì ΔV = ΔQ/C.
+
+## Từng bước thực hành
+
+1. Chọn Không mắc tụ. Đếm số đỉnh trên đồ thị điện áp ra trong 80 ms.
+2. Chọn 100 µF và nhấn Phát. Tạm dừng giữa hai đỉnh để đọc dòng LED.
+3. Đổi sang 470 µF rồi 2200 µF. Ghi độ gợn của chu kỳ cuối.
+
+## Thí nghiệm
+
+Giữ tụ 470 µF rồi chuyển từ chế độ chậm 25 lần sang thời gian thực. Phát lại ở tốc độ 1×. Độ gợn có đổi không? Hai lần phát dùng cùng số đo, chỉ khác thời gian hiển thị.
+
+## Ngộ nhận thường gặp
+
+Điện áp một chiều vẫn có thể nhấp nhô. Điốt quyết định chiều dẫn, còn tụ làm giảm độ sụt giữa các đỉnh. Tụ lớn vẫn mất điện tích khi cấp dòng.
+
+## Thuật ngữ
+
+**Chỉnh lưu nửa chu kỳ** chỉ cho một nửa dạng sóng đi qua. **Độ gợn đỉnh–đỉnh** là hiệu giữa điện áp lớn nhất và nhỏ nhất trong một chu kỳ.
+
+## Giới hạn mô hình
+
+Đồ thị bỏ qua sáu chu kỳ đầu. Mạch dùng điện trở hạn dòng 330 Ω và nhánh xả 100 kΩ không vẽ trên hình. Độ sáng chỉ minh họa dòng LED, không mô phỏng cảm nhận của mắt.

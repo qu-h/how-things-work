@@ -1,0 +1,126 @@
+{
+  "lessonId": "darlington",
+  "courseId": "electronics",
+  "moduleId": "transistors",
+  "order": 5,
+  "kind": "lesson",
+  "action": "new",
+  "family": "circuit",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "electronics-101-six.vercel.app",
+      "sourceId": "darlington",
+      "url": "https://electronics-101-six.vercel.app/darlington"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://electronics-101-six.vercel.app/darlington",
+      "sourceUrl": "https://electronics-101-six.vercel.app/",
+      "routeRevalidated": true,
+      "sourceFile": "original/assets/index-D5regKeS.js",
+      "data": {
+        "id": "darlington",
+        "title": "Touch switch",
+        "cardTitle": "5. Touch<br />switch",
+        "thumb": "touch",
+        "heading": "A touch switch",
+        "lede": "Your skin conducts, just badly: across a touch pad, a few microamps get through your finger. One transistor turns that into a faint glow. Two in a row — a Darlington pair — multiply their gains, and the same touch lights the LED fully.",
+        "features": [
+          [
+            "button",
+            "Hold your finger on the pad"
+          ],
+          [
+            "npn",
+            "One transistor: 200 × the current"
+          ],
+          [
+            "series",
+            "Two: 200 × 200 = 40,000 ×"
+          ]
+        ],
+        "params": [
+          {
+            "key": "pair",
+            "part": "t1",
+            "label": "Transistors",
+            "type": "choice",
+            "value": "one",
+            "options": [
+              {
+                "value": "one",
+                "label": "One",
+                "note": "A gain of about 200."
+              },
+              {
+                "value": "two",
+                "label": "Two (Darlington)",
+                "note": "The first feeds the second: about 200 × 200 = 40,000."
+              }
+            ]
+          }
+        ],
+        "live": true,
+        "callouts": [
+          {
+            "anchor": "part:battery",
+            "icon": "battery",
+            "title": "Power Supply",
+            "body": "A steady 4.5 V.<br />Click it to switch on.",
+            "x": -505,
+            "y": -372,
+            "w": 250,
+            "side": "bottom",
+            "at": 90,
+            "leg": 40,
+            "ring": true
+          },
+          {
+            "anchor": "part:t1",
+            "icon": "npn",
+            "title": "Transistor",
+            "body": "Click it to add<br />a second one.",
+            "x": -160,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 150,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:touch",
+            "icon": "button",
+            "title": "Touch Pad",
+            "body": "Hold your finger<br />down on it.",
+            "x": 210,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 50,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:led-red",
+            "icon": "led",
+            "title": "LED",
+            "body": "Faint with one transistor,<br />bright with two.",
+            "x": -505,
+            "y": 0,
+            "w": 260,
+            "side": "right",
+            "at": 50,
+            "leg": 36,
+            "ring": true
+          }
+        ]
+      },
+      "omittedExpressions": 6
+    }
+  ]
+}

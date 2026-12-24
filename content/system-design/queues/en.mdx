@@ -1,0 +1,45 @@
+## Learning objectives
+
+Distinguish response time from completion time and recognize overload. Predict what happens when a worker crashes or encounters a corrupt file. Explain how partitions preserve per-account order.
+
+## Prerequisites
+
+Imagine a site that accepts videos and produces several resolutions. One second equals 1,000 ms.
+
+## Theory
+
+The server is the producer. Once it stores a video, it queues a small message containing a job ID and file location. A background worker is the consumer. Separating these roles lets the page report pending work while another machine transcodes.
+
+Compute waiting jobs by adding accepted arrivals to the initial backlog and subtracting departures. If 12 arrive and 10 leave each minute, five minutes add 10 waiting jobs. To drain a backlog, increase capacity or reduce admissions.
+
+A completion acknowledgement (ack) lets the queue discard a message. Losing that acknowledgement can trigger another delivery. Associate one output with the job ID so a retry cannot create an extra video.
+
+## Step by step
+
+1. Convert 30,000 ms to seconds and identify who waits.
+2. Follow the video ID from the server to one of two workers. Read the 80 ms value.
+3. Compare 85 ms with 1,200 waiting jobs. Can the uploader count on watching the video yet?
+4. Advance from two to five workers. Record the remaining backlog.
+5. Identify why 12 jobs disappear when one worker crashes.
+6. Predict what happens after 60 seconds if the acknowledgement is lost.
+7. Trace the corrupt file’s branch after three failures.
+8. Compare creation, email change and deletion with their completion order.
+9. Pick an account and follow it through one of four partitions.
+10. Find the retry-later signal at 50,000 waiting jobs.
+11. Identify the recipient of each confirmation once load settles.
+
+## Experiment
+
+Compare steps 5 and 6 as alternative responses to the same failure. Both have four workers. Lost jobs fall from 12 to zero while the backlog rises from 300 to 320. Why might queue length alone lead to the wrong choice?
+
+## Common misconceptions
+
+A fast acceptance response only confirms admission. Ordered delivery can still yield out-of-order completion when workers process one account concurrently.
+
+## Glossary
+
+A **dead-letter queue (DLQ)** holds repeated failures. **Idempotence** makes repeated processing preserve the same result. **Backpressure** asks producers to slow down.
+
+## Model limitations
+
+Steps are independent snapshots rather than a continuous log. The first shows a 25% loss rate and subsequent steps count jobs. One node represents the worker pool. The 60-second timeout, three attempts and queue cap are illustrative choices. Account examples retain the scenario’s baseline readings.

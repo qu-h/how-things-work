@@ -1,0 +1,36 @@
+## Learning objectives
+
+Predict the LED state when pressing and releasing the button. Explain why the current ratio falls below 200 in saturation.
+
+## Prerequisites
+
+Identify the base B, collector C and emitter E of an NPN transistor. Recall that 1 mA equals 1,000 µA.
+
+## Theory
+
+The button sits in the base branch. Holding it connects the 3 V battery to B through 47 kΩ. The transistor conducts a larger current from the battery through 220 Ω, the LED and the collector, returning through the emitter.
+
+Active gain would predict 50 µA times 200, or 10 mA. The 220 Ω resistor alone would then need 2.2 V. The remaining supply voltage cannot support the red LED and transistor at that current. The transistor enters saturation.
+
+## Step by step
+
+1. **Release.** Turn the supply on. With the base branch open both current readings are zero.
+2. **Hold.** Use a finger or focus the button and hold Space. Read about 50 µA at B and 4.18 mA at C.
+3. **Compare.** Divide 4,180 µA by 50 µA to get about 84. Release the button and watch the LED go dark.
+
+## Experiment
+
+Turn the supply off and hold the button. Predict whether the LED will light. Restore power and repeat. The button connects the control branch while the battery supplies the energy.
+
+## Common misconceptions
+
+**Must the button carry the entire LED current?** The branches split at battery positive. LED current passes through the collector while the button carries only base current.
+
+## Glossary
+
+- **Cutoff** means collector current is close to zero.
+- **Saturation** means strong conduction with current limited by the load branch.
+
+## Model limitations
+
+The model ignores switching delays and contact bounce. The ratio near 84 depends on this load and supply.

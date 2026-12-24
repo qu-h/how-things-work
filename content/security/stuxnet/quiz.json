@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "stuxnet",
+  "questions": [
+    {
+      "id": "media",
+      "type": "single-choice",
+      "objectiveIds": [
+        "impact"
+      ],
+      "prompt": {
+        "vi": "Ở bước 7, màn hình báo gì khi tốc độ tăng?",
+        "en": "At step 7 what does the display show as speed rises?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Bình thường",
+            "en": "Normal"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Quá nhanh",
+            "en": "Too fast"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Mất tín hiệu",
+            "en": "Signal lost"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Màn hình nhận dữ liệu cũ trong khi rôto đã đổi tốc độ.",
+        "en": "The display receives old readings while rotor speed has changed."
+      }
+    },
+    {
+      "id": "high",
+      "type": "single-choice",
+      "objectiveIds": [
+        "defense"
+      ],
+      "prompt": {
+        "vi": "Cách nào giúp kiểm tra số đo đáng ngờ?",
+        "en": "Which check helps verify a suspect reading?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Nhân đôi màn hình",
+            "en": "Mirror the display"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Dùng thiết bị đo riêng",
+            "en": "Use a separate meter"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Đổi màu cảnh báo",
+            "en": "Change alert colors"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Đường đo độc lập tránh phụ thuộc vào cùng nguồn dữ liệu.",
+        "en": "An independent measurement avoids reliance on the same source."
+      }
+    },
+    {
+      "id": "independent",
+      "type": "single-choice",
+      "objectiveIds": [
+        "defense"
+      ],
+      "prompt": {
+        "vi": "Mạng đã cách ly vẫn cần biện pháp nào khi bảo trì?",
+        "en": "What safeguard still matters during isolated network maintenance?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Chỉ xem biểu tượng chữ ký",
+            "en": "Check only the signature icon"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Bỏ nhật ký thay đổi",
+            "en": "Discard change logs"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Kiểm soát thiết bị lưu trữ ngoài",
+            "en": "Control removable media"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Dữ liệu vẫn có thể đi qua ranh giới bằng thiết bị rời.",
+        "en": "Removable devices can still carry data across the boundary."
+      }
+    }
+  ]
+}

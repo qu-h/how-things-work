@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "ml-kem",
+  "questions": [
+    {
+      "id": "kem",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Bob gửi gì sau khi đóng gói?",
+        "en": "What does Bob send after encapsulation?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Bản mã",
+            "en": "Ciphertext"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Bí mật chung",
+            "en": "Shared secret"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Khóa riêng của Alice",
+            "en": "Alice’s private key"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Bob giữ bí mật cục bộ và gửi bản mã.",
+        "en": "Bob retains the secret locally and transmits the ciphertext."
+      }
+    },
+    {
+      "id": "public",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Phần dư của −8 theo môđun 17 là bao nhiêu?",
+        "en": "What is −8 modulo 17?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "−8",
+            "en": "−8"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "9",
+            "en": "9"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "8",
+            "en": "8"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Cộng 17 một lần để được 9.",
+        "en": "Add 17 once to obtain 9."
+      }
+    },
+    {
+      "id": "encode",
+      "type": "single-choice",
+      "objectiveIds": [
+        "tradeoffs"
+      ],
+      "prompt": {
+        "vi": "Nếu đã có khóa đóng gói ML-KEM-768, riêng bản mã dài bao nhiêu?",
+        "en": "With the ML-KEM-768 encapsulation key already available, how large is the ciphertext alone?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "2272 byte",
+            "en": "2272 bytes"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "32 byte",
+            "en": "32 bytes"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "1088 byte",
+            "en": "1088 bytes"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Tổng 2272 byte gồm cả khóa công khai 1184 byte.",
+        "en": "The 2272-byte sum includes the 1184-byte public key."
+      }
+    }
+  ]
+}

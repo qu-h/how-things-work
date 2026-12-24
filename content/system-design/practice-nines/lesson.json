@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "practice-nines",
+  "slug": "practice-nines",
+  "courseId": "system-design",
+  "moduleId": "practice-drills",
+  "order": 3,
+  "kind": "practice",
+  "practiceType": "drill",
+  "title": {
+    "vi": "Số chữ số 9 và thời gian ngừng dịch vụ",
+    "en": "Nines and downtime"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 4,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "practice-nines",
+  "parameters": [],
+  "steps": [
+    "round"
+  ],
+  "learningObjectives": [
+    {
+      "id": "budget",
+      "text": {
+        "vi": "Đổi mục tiêu dịch vụ thành số phút hoặc số yêu cầu được phép lỗi và tính phần đã dùng.",
+        "en": "Convert a service target into allowed downtime or failed requests and calculate the share consumed."
+      }
+    },
+    {
+      "id": "availability",
+      "text": {
+        "vi": "Tính thời gian ngừng dự kiến của chuỗi và cặp dự phòng độc lập.",
+        "en": "Calculate expected downtime for independent components in series or in parallel."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — Nines and downtime",
+      "url": "https://designed-to-scale.vercel.app/#/practice/nines",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "AWS Well-Architected — REL10-BP01 Deploy the workload to multiple locations",
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_fault_isolation_multiaz_region_system.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

@@ -1,0 +1,125 @@
+{
+  "lessonId": "pot",
+  "courseId": "electronics",
+  "moduleId": "resistors",
+  "order": 6,
+  "kind": "lesson",
+  "action": "new",
+  "family": "circuit",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "electronics-101-six.vercel.app",
+      "sourceId": "pot",
+      "url": "https://electronics-101-six.vercel.app/pot"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://electronics-101-six.vercel.app/pot",
+      "sourceUrl": "https://electronics-101-six.vercel.app/",
+      "routeRevalidated": true,
+      "sourceFile": "original/assets/index-D5regKeS.js",
+      "data": {
+        "id": "pot",
+        "title": "Variable resistor",
+        "cardTitle": "7. Variable<br />resistor",
+        "thumb": "pot",
+        "heading": "Variable resistor",
+        "lede": "A potentiometer is a resistor with a slider inside. Turn the knob and the resistance between its middle leg and an end changes smoothly — like turning a volume knob, or an old-fashioned dimmer.",
+        "features": [
+          [
+            "knob",
+            "Drag around the knob to turn it"
+          ],
+          [
+            "resistor",
+            "0 to 10 kΩ, plus 220 Ω to be safe"
+          ],
+          [
+            "bulb",
+            "The LED follows the knob"
+          ]
+        ],
+        "params": [
+          {
+            "key": "view",
+            "part": "circuit",
+            "label": "Build it",
+            "type": "choice",
+            "value": "picture",
+            "options": [
+              {
+                "value": "picture",
+                "label": "Without a breadboard",
+                "note": "Big parts and thick wires, laid out like the circuit diagram."
+              },
+              {
+                "value": "board",
+                "label": "On a breadboard",
+                "note": "The same circuit as you would really build it: a power supply, a breadboard and jumper wires."
+              }
+            ]
+          },
+          {
+            "key": "pot",
+            "part": "pot",
+            "label": "Knob",
+            "type": "range",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "value": 50,
+            "unit": "%"
+          }
+        ],
+        "chart": true,
+        "callouts": [
+          {
+            "anchor": "part:pot",
+            "icon": "knob",
+            "title": "Potentiometer",
+            "body": "Drag around the<br />knob to turn it.",
+            "x": -170,
+            "y": -372,
+            "w": 250,
+            "side": "bottom",
+            "at": 170,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:r1",
+            "icon": "resistor",
+            "wide": true,
+            "title": "220 Ω",
+            "body": "Keeps the LED safe<br />at full turn.",
+            "x": -505,
+            "y": 0,
+            "w": 230,
+            "side": "right",
+            "at": 50,
+            "leg": 36,
+            "ring": true
+          },
+          {
+            "anchor": "part:led-red",
+            "icon": "led",
+            "title": "LED",
+            "body": "Dims and brightens<br />with the knob.",
+            "x": 240,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 50,
+            "leg": 30,
+            "ring": true
+          }
+        ]
+      },
+      "omittedExpressions": 4
+    }
+  ]
+}

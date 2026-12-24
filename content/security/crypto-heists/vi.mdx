@@ -1,0 +1,46 @@
+## Mục tiêu học tập
+
+- Dự đoán khả năng duyệt theo ngưỡng.
+- Nhận ra nguồn sai lệch dùng chung.
+- Đối chiếu tác động của lệnh với ý định.
+
+## Kiến thức cần có
+
+Ôn Chữ ký số và Khóa, ví và cụm từ khôi phục. Hãy hình dung một sàn phải đáp ứng yêu cầu rút tiền của nhiều khách hàng.
+
+## Lý thuyết
+
+Một yêu cầu rút tiền đi qua ba lần diễn giải. Khách hàng nêu ý định, phần mềm tạo lệnh và thiết bị trình bày lệnh để người ký duyệt. Chữ ký hợp lệ gắn với dữ liệu được ký. Muốn xác nhận ý định, cần so dữ liệu đó với yêu cầu gốc qua một kênh độc lập.
+
+Ngưỡng ký quy định số phê duyệt tối thiểu. Tính độc lập phụ thuộc cả người quản trị khóa lẫn nguồn thông tin mà mỗi người dùng để quyết định.
+
+## Từng bước thực hành
+
+1. **Ai có thể chuyển tiền?** — Tìm nơi yêu cầu của khách hàng trở thành lệnh ký.
+2. **Mt. Gox và khoản thiếu hụt** — Nêu hai số liệu cần đối chiếu ngoài số dư một ví.
+3. **Tách quỹ dự trữ** — Chỉ ra phần quỹ cần phê duyệt riêng để chuyển.
+4. **Dấu vết sau vụ Bitfinex** — Phân biệt theo dõi dòng tiền với quyền hoàn tác.
+5. **Hai trong ba** — Đếm số người còn lại khi một người vắng mặt.
+6. **Ronin và quyền tập trung** — So sánh số khóa với số bên thực sự kiểm soát chúng.
+7. **Tách quyền quản trị** — Tìm quyền dùng chung có thể làm mất tính độc lập.
+8. **Bybit và lệnh bị hiểu sai** — Nêu sự khác nhau giữa chuyển tiền và đổi quyền kiểm soát.
+9. **Ba người cùng nhìn một nguồn** — Đếm số nguồn thông tin thay vì số người duyệt.
+10. **Đọc lệnh trước khi ký** — Quyết định có duyệt khi số tiền đúng nhưng quyền bị đổi.
+11. **Một tệp trên máy làm việc** — Chọn nơi xử lý thư điện tử tách khỏi thiết bị ký.
+12. **Kiểm tra trước và sau** — Gắn mỗi biện pháp với thời điểm có thể phát hiện sai lệch.
+
+## Thí nghiệm
+
+Ở bước 5, giả sử một người đi vắng. Hai người còn lại vẫn đủ ngưỡng. Sang bước 9, cho cả ba người có mặt nhưng cùng đọc một màn hình sai. Ghi riêng số chữ ký có thể thu được và số nguồn kiểm tra độc lập. Đến bước 10, thêm một kênh giải nghĩa riêng rồi xem sai lệch nào có thể lộ ra.
+
+## Ngộ nhận thường gặp
+
+Ví lạnh giảm thời gian khóa tiếp xúc với hệ thống trực tuyến. Khi người giữ khóa chủ động duyệt lệnh, nội dung lệnh vẫn cần kiểm tra. Sổ cái công khai cũng không tự hoàn tiền.
+
+## Thuật ngữ
+
+Lưu ký là giữ tài sản thay người khác. Ví nóng có khả năng ký trực tuyến. Ví lạnh giữ khóa ngoại tuyến. Đối soát là so bản ghi độc lập để tìm sai lệch.
+
+## Giới hạn mô hình
+
+Sơ đồ dùng chung biểu tượng kho dự trữ cho các cơ chế phê duyệt khác nhau. Xác nhận của cầu nối Ronin khác chữ ký ví Bitcoin. Ví dụ ba người ký minh họa sự phụ thuộc chung, không tái hiện đầy đủ hệ thống Bybit.

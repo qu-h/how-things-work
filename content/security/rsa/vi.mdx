@@ -1,0 +1,43 @@
+## Mục tiêu học tập
+
+Theo dõi một số qua hai phép toán RSA. Phân biệt RSA thô, RSA-OAEP và chữ ký RSA-PSS.
+
+## Kiến thức cần có
+
+Ôn [Mật mã khóa công khai](/vi/lessons/public-key) và phép chia lấy dư.
+
+## Lý thuyết
+
+Có hai phép chia lấy dư dễ nhầm. Khi chọn cặp số mũ, Bob kiểm tra ed mod 3120 = 1. Khi xử lý thông điệp, cả hai bên lại lấy dư theo 3233. Alice tính c = mᵉ mod n và Bob tính m = cᵈ mod n. Số m nằm từ 0 đến n − 1. Đây là phép toán trên số nguyên, chưa phải cách mã hóa tệp.
+
+## Từng bước thực hành
+
+1. **Ổ khóa mở** — Chỉ ra ai giữ chìa mở khóa.
+2. **Hai số nguyên tố** — Nhân 61 với 53 rồi đối chiếu.
+3. **Đếm phần dư** — So sánh φ(n) với n.
+4. **Công bố khóa** — Khoanh hai giá trị Alice cần.
+5. **Số mũ riêng** — Kiểm tra phần dư của 46801 khi chia cho 3120.
+6. **Mã hóa số 65** — Ghi bản mã để dùng ở bước kế tiếp.
+7. **Khôi phục thông điệp** — So sánh kết quả với đầu vào của Alice.
+8. **Vì sao quay về 65?** — Tìm số mũ còn lại sau 15 nhóm.
+9. **Lặp thông điệp** — Đối chiếu bản mã với bước 6.
+10. **Thêm ngẫu nhiên** — Dự đoán hai lần mã hóa với hạt giống mới.
+11. **Chia việc** — Chọn thành phần xử lý tệp lớn.
+12. **Vai trò trong TLS** — Phân biệt ký bản ghi với bọc khóa.
+13. **Ranh giới mô hình** — Nêu hai điều phép tính chưa chứng minh.
+
+## Thí nghiệm
+
+Dừng ở bước 6 và ghi 2790. Sang bước 7 để kiểm tra số 65. Nhảy đến bước 9 và tìm dấu hiệu lặp. Ở bước 10, hãy giải thích vì sao không còn một bản mã cố định để ghi vào bảng khi mỗi lần dùng hạt giống OAEP mới.
+
+## Ngộ nhận thường gặp
+
+Giải mã đúng chưa chứng minh tính bí mật. Mã hóa bằng khóa công khai cũng không xác nhận người gửi vì bất kỳ ai có khóa đó đều mã hóa được. Xem [bắt tay TLS](/vi/lessons/tls-handshake) để phân biệt với xác thực.
+
+## Thuật ngữ
+
+Môđun là số chia khi lấy dư. Bản mã là đầu ra của mã hóa. Bọc khóa là bảo vệ một khóa bằng cơ chế mật mã khác.
+
+## Giới hạn mô hình
+
+Các số nhỏ và RSA thô đều không an toàn. Cảnh chỉ tính ví dụ số học. OAEP, mã hóa tệp và chữ ký được mô tả bằng sơ đồ. Lập luận Euler ở đây xét riêng thông điệp nguyên tố cùng nhau với n.

@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "arduino-rgb",
+  "questions": [
+    {
+      "id": "wire",
+      "type": "single-choice",
+      "objectiveIds": [
+        "duty"
+      ],
+      "prompt": {
+        "vi": "Kênh đỏ ở mức 170 bật bao nhiêu phần chu kỳ?",
+        "en": "What fraction of a cycle is red on at 170?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "2/3",
+            "en": "2/3"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "1/3",
+            "en": "1/3"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "1/2",
+            "en": "1/2"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Lấy 170 chia 255 được hai phần ba.",
+        "en": "170 divided by 255 is two thirds."
+      }
+    },
+    {
+      "id": "duty",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mix"
+      ],
+      "prompt": {
+        "vi": "Tổ hợp nào tạo màu vàng?",
+        "en": "Which combination gives yellow?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "255, 0, 255",
+            "en": "255, 0, 255"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "255, 255, 0",
+            "en": "255, 255, 0"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "0, 255, 255",
+            "en": "0, 255, 255"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Đỏ và xanh lá cộng lại thành vàng khi tắt xanh dương.",
+        "en": "Red and green add to yellow with blue off."
+      }
+    },
+    {
+      "id": "mix",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mix"
+      ],
+      "prompt": {
+        "vi": "Từ màu trắng, đưa D10 về 0. Còn kênh nào sáng?",
+        "en": "Starting from white, set D10 to zero. Which channels stay lit?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Chỉ đỏ",
+            "en": "Red only"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Chỉ xanh lá",
+            "en": "Green only"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Đỏ và xanh dương",
+            "en": "Red and blue"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "D10 điều khiển xanh lá. D9 và D11 vẫn ở mức 255.",
+        "en": "D10 controls green. D9 and D11 remain at 255."
+      }
+    }
+  ]
+}

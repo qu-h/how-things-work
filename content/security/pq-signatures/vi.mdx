@@ -1,0 +1,43 @@
+## Mục tiêu học tập
+
+- So sánh dung lượng của các họ chữ ký.
+- Chọn nơi cần nâng cấp bộ xác minh trước.
+
+## Kiến thức cần có
+
+Ôn bài Chữ ký số và TLS hậu lượng tử.
+
+## Lý thuyết
+
+Hãy hình dung trình duyệt vừa nhận một khóa mới. Ai xác nhận khóa đó thuộc ngân hàng? Chứng thư nối tên miền với khóa công khai, còn chữ ký trong phiên nối khóa ấy với lần kết nối này. Đổi cách thiết lập bí mật chung chỉ giải quyết một phần của bài toán.
+
+ML-DSA và SLH-DSA dựa vào các giả định khác nhau. Khi chọn bộ tham số, cần tính cả dung lượng đường truyền lẫn khả năng xác minh trên máy cũ.
+
+## Từng bước thực hành
+
+1. **Ai đang trả lời?** — Tìm hai bên ký trên đường tới trình duyệt.
+2. **Rủi ro mạo danh** — Chỉ ra bên mà trình duyệt phải tin cậy.
+3. **Chữ ký dựa trên lưới** — So sánh số byte với bước đầu.
+4. **Chữ ký dựa trên hàm băm** — Tính số byte tăng thêm khi đổi họ thuật toán.
+5. **Chữ ký gọn** — Xác định điều mà kích thước không cho biết.
+6. **Chi phí cộng dồn** — Nhân số byte trên bảng với ba.
+7. **Dùng chung bằng chứng** — Tìm nơi cung cấp bằng chứng và nêu điều kiện để tin gốc.
+8. **Hai vòng đời** — Dự đoán phản ứng của máy chỉ hiểu Ed25519.
+9. **Khóa tin cậy khi khởi động** — Ưu tiên thiết bị khó thay bộ xác minh nhất.
+10. **Kiểm tra cả hai đầu** — Đối chiếu khả năng cập nhật của trình duyệt và thiết bị.
+
+## Thí nghiệm
+
+So sánh bước 3 và 4. Nếu gửi ba chữ ký cùng loại, phần tăng là 3 × (7.856 − 2.420) = 16.308 byte. Quay lại bước 6 và kể tên hai khoản còn thiếu trong phép tính.
+
+## Ngộ nhận thường gặp
+
+Chữ ký ngắn hơn không đảm bảo phần mềm ký dễ bảo vệ hơn. Chữ ký hợp lệ cũng không đảm bảo bản cập nhật không có lỗi.
+
+## Thuật ngữ
+
+Chứng thư gắn danh tính với khóa. Gốc tin cậy là điểm xuất phát được bên xác minh chấp nhận sẵn.
+
+## Giới hạn mô hình
+
+Cảnh không tạo khóa hay ký dữ liệu. Ví dụ ba chữ ký không đại diện cho mọi phiên TLS. Kích thước Falcon áp dụng cho dạng đệm đã nêu.

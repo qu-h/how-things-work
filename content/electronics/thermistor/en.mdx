@@ -1,0 +1,39 @@
+## Learning objectives
+
+Predict how resistance and voltage change when you touch the sensor. Explain why the direction of the meter reading depends on where you put the probes.
+
+## Prerequisites
+
+Two series resistors carry the same current. Their voltage drops add up to the supply voltage.
+
+## Theory
+
+An NTC thermistor has a negative temperature coefficient of resistance. Warming it lowers its resistance. At 25 °C this sensor measures 10 kΩ, matching the fixed resistor below it.
+
+The voltmeter sits across the fixed resistor. With a 3 V supply it reads 3 V × 10 kΩ / (NTC resistance + 10 kΩ). Warming the NTC reduces total resistance. More current flows through both parts, raising the voltage across the fixed resistor.
+
+## Step by step
+
+1. **Measure at room temperature.** Turn on the 3 V supply and leave the sensor at 25 °C. The equal resistances split the supply into two 1.5 V drops.
+2. **Warm the sensor.** Hold the sensor or the warming button until it reaches 35 °C. Resistance falls to about 6.51 kΩ. The meter reads about 1.82 V.
+3. **Let it cool.** Release the control. Follow successive readings on the chart until the voltage returns to 1.5 V.
+
+## Experiment
+
+Hold the sensor at 35 °C. What would a meter across the NTC read? Subtract the displayed reading from 3 V to get about 1.18 V. On release the NTC voltage rises as the displayed reading falls.
+
+## Common misconceptions
+
+**Does falling resistance mean a falling meter reading?** The upper resistance changes while the meter monitors the fixed lower resistor.
+
+**Do all thermistors behave alike?** A PTC thermistor increases in resistance as it warms in its operating range.
+
+## Glossary
+
+- **NTC** stands for negative temperature coefficient.
+- **Midpoint** is the junction of the two resistors.
+- **Voltmeter** measures potential difference between two points.
+
+## Model limitations
+
+The model uses the beta equation with B = 3,950 K. Temperature rises uniformly from 25 to 35 °C while held and falls uniformly on release. The chart shows readings in sequence. The rates are illustrative and the model ignores self-heating and component tolerances.

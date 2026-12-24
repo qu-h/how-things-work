@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "how-wifi-works",
+  "questions": [
+    {
+      "id": "discover",
+      "type": "single-choice",
+      "objectiveIds": [
+        "radio"
+      ],
+      "prompt": {
+        "vi": "Alice chưa chọn mạng. Vì sao tên quán đã hiện lên?",
+        "en": "Alice has not selected a network. Why is the café already listed?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Máy đã gửi đơn hàng",
+            "en": "The phone has sent an order"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Máy nhận khung thông báo từ điểm phát",
+            "en": "The phone received a beacon from the access point"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Quán đã cấp khóa cho máy",
+            "en": "The café issued a key to the phone"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Điểm phát quảng bá tên mạng định kỳ. Nhận thông báo này không đòi hỏi liên kết trước.",
+        "en": "The access point advertises its name periodically. Receiving this announcement requires no prior association."
+      }
+    },
+    {
+      "id": "repeat",
+      "type": "single-choice",
+      "objectiveIds": [
+        "tracking"
+      ],
+      "prompt": {
+        "vi": "Từ bước 8 sang bước 9, vì sao cảm biến khó nhận ra máy quay lại hơn?",
+        "en": "From step 8 to step 9, why is a return visit harder to recognize?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Máy dùng địa chỉ quét tạm và bỏ tên mạng đã lưu",
+            "en": "The phone uses a temporary scan address and omits saved names"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Máy ngừng phát sóng hoàn toàn",
+            "en": "All radio transmissions stop"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "HTTPS mã hóa địa chỉ MAC",
+            "en": "HTTPS encrypts the MAC address"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Cảm biến vẫn nhận khung nhưng có ít thông tin ổn định để so khớp giữa hai lượt.",
+        "en": "The sensor still receives frames but has fewer stable clues to match across visits."
+      }
+    },
+    {
+      "id": "bench",
+      "type": "single-choice",
+      "objectiveIds": [
+        "protection"
+      ],
+      "prompt": {
+        "vi": "Giữ Eve ở chỗ cũ rồi chuyển từ bước 4 sang bước 10. Điều gì thay đổi?",
+        "en": "Leave Eve on the same bench and switch from step 4 to step 10. What changes?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Sóng dừng ở cửa quán",
+            "en": "The signal stops at the door"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Tên mạng chứng minh chủ quán sở hữu điểm phát",
+            "en": "The name proves the café owns the access point"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Eve thu được bản mã thay cho đơn hàng đọc được",
+            "en": "Eve receives ciphertext instead of a readable order"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "OWE mã hóa liên kết mà không xác thực chủ điểm phát. HTTPS vẫn cần để bảo vệ nội dung sau điểm phát.",
+        "en": "OWE encrypts the link without authenticating its owner. HTTPS still protects content beyond the access point."
+      }
+    }
+  ]
+}

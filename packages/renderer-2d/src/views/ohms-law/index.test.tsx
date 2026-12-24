@@ -37,6 +37,7 @@ it('keeps Vietnamese readings without motion and releases the listener', () => {
   vi.stubGlobal('matchMedia', () => ({ matches: true, addEventListener: vi.fn(), removeEventListener }));
   const view = render(<OhmView {...props} locale="vi" />);
   view.getByText('P = 0,25 W');
+  expect(view.getByRole('meter').getAttribute('value')).toBe('0.05');
   expect(view.container.querySelector('animate')).toBeNull();
   view.unmount();
   expect(removeEventListener).toHaveBeenCalledWith('change', expect.any(Function));

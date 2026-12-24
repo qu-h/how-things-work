@@ -1,0 +1,38 @@
+## Mục tiêu học tập
+
+Lần theo hai dây nối giữa các công tắc để dự đoán trạng thái đèn. Giải thích vì sao người ở mỗi đầu cầu thang đều có thể đổi trạng thái đèn.
+
+## Kiến thức cần có
+
+Hãy nhớ cách lần theo một vòng kín từ nguồn qua đèn rồi trở về nguồn.
+
+## Lý thuyết
+
+S1 ở chân cầu thang nối cực dương của nguồn với một trong hai dây. S2 ở đầu trên cầu thang nối đèn với một trong hai dây đó. Mỗi công tắc luôn chọn một dây. Hai dây được vẽ song song nhưng không nối chung hai đầu.
+
+Khi cả hai cùng chọn dây trên hoặc cùng chọn dây dưới, dòng điện đi qua dây được chọn, đèn và điện trở rồi trở về nguồn. Nếu hai đầu chọn khác dây, đường dẫn qua đèn bị ngắt.
+
+## Từng bước thực hành
+
+1. **Tìm đường trên.** Bật nguồn 3 V. Để cả hai nút chọn dây dưới ở trạng thái tắt. Hai cần đều hướng lên và đèn sáng.
+2. **Gạt ở chân cầu thang.** Chuyển S1 xuống dưới. Lần theo dây dưới đến chỗ hở tại S2.
+3. **Gạt ở đầu trên.** Chuyển S2 xuống dưới. Đường dưới đã kín và đèn sáng lại.
+4. **Đổi thứ tự.** Gạt S2 lên trước rồi gạt S1 lên. Quan sát đèn sau mỗi lần gạt.
+
+## Thí nghiệm
+
+Giữ S1 ở dưới và gạt S2 qua lại. Ghi vị trí S2 làm đèn sáng. Chuyển S1 lên rồi lặp lại. Vị trí cần chọn ở S2 đã đổi vì đầu cấp nguồn vừa chuyển sang dây khác.
+
+## Ngộ nhận thường gặp
+
+Vị trí trên không có nghĩa là bật đèn. Nó chỉ cho biết công tắc đang chọn dây nào. Khi có nguồn, gạt riêng một công tắc luôn đảo trạng thái đèn. Gạt mỗi công tắc một lần đưa đèn về trạng thái ban đầu.
+
+## Thuật ngữ
+
+- **Công tắc chuyển mạch** nối một chân chung với một trong hai tiếp điểm.
+- **Dây nối giữa hai công tắc** dẫn dòng khi cả hai đầu cùng chọn dây đó.
+- **LED** là điốt phát quang đại diện cho đèn cầu thang.
+
+## Giới hạn mô hình
+
+Đây là mô phỏng nguồn một chiều 3 V với điện trở 220 Ω, không phải hướng dẫn đấu điện lưới. Tiếp điểm đóng có điện trở 0,1 Ω và tiếp điểm mở có điện trở 100 MΩ. Dòng rò có thể làm tròn thành 0 mA. Đèn được vẽ sáng từ 0,1 mA. Mô hình bỏ qua thời gian chuyển tiếp.

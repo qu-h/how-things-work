@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "practice-invoice-1043",
+  "questions": [
+    {
+      "id": "predict",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Eve vượt qua hai yếu tố. API chỉ kiểm tra đăng nhập sẽ trả gì cho yêu cầu 1043?",
+        "en": "Eve passes both factors. What does a login-only API return for 1043?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "404",
+            "en": "404"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Hóa đơn Acme",
+            "en": "Acme invoice"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Hóa đơn Globex",
+            "en": "Globex invoice"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Xác thực thêm không thay đổi quyền mà API kiểm tra.",
+        "en": "Another login factor leaves the access check unchanged."
+      },
+      "objectiveIds": [
+        "diagnose"
+      ]
+    },
+    {
+      "id": "compare",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Khi nào mã ngẫu nhiên vẫn để lộ hóa đơn nếu API chỉ kiểm tra đăng nhập?",
+        "en": "When can a random ID still expose an invoice with login-only checks?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Khi API từ chối",
+            "en": "When access is denied"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Khi hóa đơn đã xóa",
+            "en": "When the invoice was deleted"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Khi liên kết bị chia sẻ",
+            "en": "When a link is shared"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Người đã đăng nhập có mã vẫn đọc được vì thiếu kiểm tra tổ chức.",
+        "en": "A signed-in recipient has the ID and faces no organisation check."
+      },
+      "objectiveIds": [
+        "resolve"
+      ]
+    },
+    {
+      "id": "apply",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Sau khi lọc theo tổ chức, ai đọc được 1043?",
+        "en": "After organisation filtering, who can read 1043?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Alice · Acme",
+            "en": "Alice · Acme"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Eve · Globex",
+            "en": "Eve · Globex"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Cả hai",
+            "en": "Both"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Hóa đơn thuộc Acme nên truy vấn của Globex trả 404.",
+        "en": "The invoice belongs to Acme, so the Globex request returns 404."
+      },
+      "objectiveIds": [
+        "resolve"
+      ]
+    }
+  ]
+}

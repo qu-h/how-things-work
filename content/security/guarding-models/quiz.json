@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "guarding-models",
+  "questions": [
+    {
+      "id": "release",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Sau khi khóa tải ở bước 2, điều gì còn tồn tại?",
+        "en": "What remains after downloads are disabled at step 2?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Bản sao đã lưu",
+            "en": "Saved copies"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Quyền tải mới cho mọi người",
+            "en": "New downloads for everyone"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Khả năng tự xóa mọi bản sao",
+            "en": "Automatic deletion of every copy"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Khóa kho không thay đổi tệp đã lưu bên ngoài.",
+        "en": "Restricting the hub leaves external files untouched."
+      }
+    },
+    {
+      "id": "egress",
+      "type": "single-choice",
+      "objectiveIds": [
+        "defense"
+      ],
+      "prompt": {
+        "vi": "Với hạn mức tổng 1 GB mỗi giờ, thời gian tối thiểu cho 140 GB là bao lâu?",
+        "en": "At a total cap of 1 GB per hour, how long must 140 GB take?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "14 giờ",
+            "en": "14 hours"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "140 giờ",
+            "en": "140 hours"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "70 giờ",
+            "en": "70 hours"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Chia 140 GB cho 1 GB mỗi giờ được 140 giờ.",
+        "en": "Dividing 140 GB by 1 GB per hour gives 140 hours."
+      }
+    },
+    {
+      "id": "chips",
+      "type": "single-choice",
+      "objectiveIds": [
+        "defense"
+      ],
+      "prompt": {
+        "vi": "Biện pháp nào trực tiếp giúp nhận ra tình huống ở bước 6?",
+        "en": "Which safeguard directly helps detect the step 6 scenario?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Dự phòng điện",
+            "en": "Backup power"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Đánh dấu tệp trọng số",
+            "en": "Watermark weight files"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Theo dõi lượng phản hồi tổng hợp",
+            "en": "Monitor aggregate response volume"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Dịch vụ có thể trả rất nhiều câu trả lời trong khi tệp vẫn ở nội bộ.",
+        "en": "A service can return many answers while the file stays in the lab."
+      }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+## Mục tiêu học tập
+
+Nhận ra tăng tốc bậc hai. Phân biệt xác suất và sự chắc chắn. Giải thích lý do chọn AES-256.
+
+## Kiến thức cần có
+
+Ôn [qubit](/vi/lessons/qubits) và [trao đổi khóa](/vi/lessons/key-exchange).
+
+## Lý thuyết
+
+Một tủ có nhiều ngăn giống nhau, chỉ một ngăn chứa vé trúng thưởng. Không có mục lục. Trong mô hình lý tưởng, Grover giúp số lần hỏi cần thiết tăng theo căn bậc hai của số ngăn thay vì tăng tuyến tính. Đây là tăng tốc bậc hai. Mỗi lần hỏi vẫn cần một phép tính lượng tử hoàn chỉnh.
+
+## Từng bước thực hành
+
+1. **Tủ không nhãn** — Mỗi ô có vẻ như nhau. Nhìn bên ngoài không giúp chọn ô chứa vé.
+
+2. **Ánh sáng đều** — Hãy tưởng tượng mọi ô sáng như nhau. Ban đầu không ô nào có lợi thế khi quan sát.
+
+3. **Dấu hiệu ẩn** — Bộ kiểm tra lý tưởng có thể phân biệt vé đúng. Dấu hiệu lượng tử này chưa phải là nhãn đọc được trên ngăn tủ.
+
+4. **Tăng tương phản** — Giao thoa có thể làm khả năng quan sát ô đúng tăng lên. Hãy hình dung ánh sáng tập trung dần vào một ô.
+
+5. **Điểm sáng** — Ô sáng dễ xuất hiện hơn trong phép đo. Một lần đọc vẫn chỉ cho một kết quả.
+
+6. **Quá đà** — Độ sáng có thể giảm trở lại. Kéo dài quá trình không đảm bảo tăng cơ hội thấy vé.
+
+7. **Đếm lần hỏi** — Với một vé đúng, số lần hỏi lý tưởng tăng theo căn bậc hai của số ô. Đó là quy luật tăng trưởng, chưa phải thời lượng.
+
+8. **Đồng hồ** — Các phép tính phụ thuộc vào kết quả xử lý trước đó. Muốn biết thời gian còn phải biết chi phí của từng phép tính.
+
+9. **Nhiều máy** — Chia tủ thành các phần nhỏ làm thay đổi kích thước từng phần. Không thể mặc định số máy tăng bao nhiêu thì thời gian giảm bấy nhiêu.
+
+10. **Dự phòng** — Trong mô hình truy vấn lý tưởng, tăng gấp đôi số bit khóa ngẫu nhiên bù lại lợi thế căn bậc hai về bậc tăng trưởng. AES-256 là lựa chọn có thêm dự phòng.
+
+11. **Đổi câu hỏi** — Tìm một vé đã định khác với tìm hai vé giống nhau. Không chuyển kết luận sang mọi bài toán về hàm băm.
+
+12. **Xem lại dịch vụ** — Kiểm tra cách tạo và lưu khóa AES. Đánh giá riêng cơ chế khóa công khai dùng để thiết lập phiên.
+
+## Thí nghiệm
+
+Chuyển qua lại giữa “Điểm sáng” và “Quá đà”. Hãy dự đoán cảnh nào cho cơ hội thấy vé cao hơn. Sau đó tìm thông tin còn thiếu để đổi số lần hỏi thành giây.
+
+## Ngộ nhận thường gặp
+
+Tăng tốc bậc hai không có nghĩa mọi việc nhanh gấp đôi. Lợi thế thay đổi theo kích thước bài toán.
+
+## Thuật ngữ
+
+Truy vấn là một lần hỏi bộ kiểm tra lý tưởng. Biên độ là đại lượng lượng tử góp phần quyết định xác suất của kết quả.
+
+## Giới hạn mô hình
+
+Độ sáng là phép ví von. Cảnh không tính xác suất, dựng mạch hay đo tốc độ AES.

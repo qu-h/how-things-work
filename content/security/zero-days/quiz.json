@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "zero-days",
+  "questions": [
+    {
+      "id": "tap",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Vì sao tin chưa mở vẫn có thể gây rủi ro?",
+        "en": "Why might an unopened message pose a risk?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Máy tự tạo bản xem trước",
+            "en": "Automatic preview generation"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Máy đã tắt nguồn",
+            "en": "The phone is powered off"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Người dùng đã trả lời",
+            "en": "The user has replied"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Mã xử lý chạy trước thao tác chạm.",
+        "en": "Processing can precede a tap."
+      }
+    },
+    {
+      "id": "patch",
+      "type": "single-choice",
+      "objectiveIds": [
+        "defense"
+      ],
+      "prompt": {
+        "vi": "Bước 9 xác nhận thêm điều gì so với bước 6?",
+        "en": "What does step 9 establish beyond step 6?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Đã có báo cáo",
+            "en": "A report exists"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Máy đã cài bản sửa",
+            "en": "The device installed the fix"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Mọi lỗi đã biến mất",
+            "en": "All defects are gone"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Phát hành chỉ giúp bản sửa sẵn có để cài.",
+        "en": "Release only makes installation possible."
+      }
+    },
+    {
+      "id": "trade",
+      "type": "single-choice",
+      "objectiveIds": [
+        "defense"
+      ],
+      "prompt": {
+        "vi": "Tệp hợp lệ cùng loại ở bước 11 sẽ ra sao?",
+        "en": "What happens to a legitimate file of the same type at step 11?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Luôn hiện đầy đủ",
+            "en": "Always fully displayed"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Tự sửa lỗi hệ thống",
+            "en": "It patches the system"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Cũng bị hạn chế",
+            "en": "Restricted too"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Quy tắc giới hạn loại nội dung, kể cả tệp lành tính.",
+        "en": "The rule limits a content type, including benign files."
+      }
+    }
+  ]
+}

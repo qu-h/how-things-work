@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "practice-check-architecture",
+  "slug": "practice-check-architecture",
+  "courseId": "system-design",
+  "moduleId": "practice-checks",
+  "order": 6,
+  "kind": "practice",
+  "practiceType": "quiz",
+  "title": {
+    "vi": "Kiểm tra nhanh: Kiến trúc hệ thống",
+    "en": "Quick check: Architecture"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 5,
+  "prerequisites": [],
+  "steps": [
+    "modules",
+    "coupling",
+    "projection",
+    "addresses",
+    "ready",
+    "compensate",
+    "sequence",
+    "timeout",
+    "skew",
+    "late"
+  ],
+  "learningObjectives": [
+    {
+      "id": "boundaries",
+      "text": {
+        "vi": "Chọn ranh giới dịch vụ và cách tìm máy sẵn sàng.",
+        "en": "Choose service boundaries and locate ready instances."
+      }
+    },
+    {
+      "id": "recovery",
+      "text": {
+        "vi": "Xử lý lỗi từng phần trong một saga.",
+        "en": "Handle partial failures in a saga."
+      }
+    },
+    {
+      "id": "events",
+      "text": {
+        "vi": "Nhận ra tải lệch và phân loại sự kiện đến muộn.",
+        "en": "Recognize skew and assign late events to windows."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — Quick check: Architecture",
+      "url": "https://designed-to-scale.vercel.app/#/practice/check-architecture",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Microsoft Azure Architecture Center — Microservices architecture style",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/microservices",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Kubernetes — Service",
+      "url": "https://kubernetes.io/docs/concepts/services-networking/service/",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Kubernetes — Liveness, Readiness, and Startup Probes",
+      "url": "https://kubernetes.io/docs/concepts/workloads/pods/probes/",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Microsoft Azure Architecture Center — Saga distributed transactions pattern",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/saga",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "PostgreSQL — PREPARE TRANSACTION",
+      "url": "https://www.postgresql.org/docs/current/sql-prepare-transaction.html",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Apache Beam Programming Guide — Windowing, watermarks and late data",
+      "url": "https://beam.apache.org/documentation/programming-guide/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

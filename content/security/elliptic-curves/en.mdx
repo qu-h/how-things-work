@@ -1,0 +1,43 @@
+## Learning objectives
+
+- Distinguish base point, private scalar and public point.
+- Explain why ECDH needs authentication.
+
+## Prerequisites
+
+Review Public-key cryptography and modular remainders.
+
+## Theory
+
+Point addition forms a group with identity O. Since kG sums k copies of G, multiplying again by m gives (mk)G. This explains why peers can agree on a point without sending their private scalars.
+
+## Step by step
+
+1. **Sending a key** — Find the node that may be published.
+2. **A valid point** — Try replacing the ordinate with −2.
+3. **Adding points** — Predict the sum of (1, 2) and (1, −2).
+4. **Scalar multiplication** — Distinguish the scalar from the point coordinates.
+5. **What is published?** — Identify which end of the arrow needs secrecy.
+6. **Modular coordinates** — Check that 16² and 1² have the same remainder.
+7. **Two paths to one point** — Name the two values exchanged in place of a and b.
+8. **Reading key sizes** — Distinguish 256 from certificate size in bytes.
+9. **Two jobs** — Choose the mechanism for verifying an update signature.
+10. **Parameter provenance** — Locate the base point among the parameters.
+11. **Planning migration** — Classify a certificate and an ECDH session.
+12. **Secret boundaries** — Name two values that stay on the device.
+
+## Experiment
+
+Compare steps 3 and 6. Negate the ordinate over the reals. Modulo 17 choose the residue that makes the ordinates sum to a multiple of 17. Both opposite pairs sum to O.
+
+## Common misconceptions
+
+Agreement on a point alone does not prove identity. Each peer must verify who owns the public key.
+
+## Glossary
+
+G is the base point. A scalar is an integer multiplying a point. ECDH means elliptic-curve Diffie–Hellman.
+
+## Model limitations
+
+The equations describe separate insecure examples. The diagram neither generates real keys nor measures speed.

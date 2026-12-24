@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "led-polarity",
+  "slug": "led-polarity",
+  "courseId": "electronics",
+  "moduleId": "leds-diodes",
+  "order": 1,
+  "title": {
+    "vi": "Chiều mắc LED",
+    "en": "LED polarity"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 7,
+  "prerequisites": [
+    "closed-loop"
+  ],
+  "renderer": "2d",
+  "simulationId": "led-polarity",
+  "parameters": [
+    {
+      "id": "flip",
+      "type": "select",
+      "default": "forward",
+      "label": {
+        "vi": "Chiều mắc LED",
+        "en": "LED orientation"
+      },
+      "options": [
+        {
+          "value": "forward",
+          "label": {
+            "vi": "Chân dài về cực dương",
+            "en": "Long lead towards positive"
+          }
+        },
+        {
+          "value": "reverse",
+          "label": {
+            "vi": "Chân dài về cực âm",
+            "en": "Long lead towards negative"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    "pins",
+    "flip",
+    "restore"
+  ],
+  "learningObjectives": [
+    {
+      "id": "pins",
+      "text": {
+        "vi": "Nhận biết hai chân LED.",
+        "en": "Identify the two LED leads."
+      }
+    },
+    {
+      "id": "flip",
+      "text": {
+        "vi": "Dự đoán dòng khi đảo LED.",
+        "en": "Predict current after reversing an LED."
+      }
+    },
+    {
+      "id": "restore",
+      "text": {
+        "vi": "Phân biệt mắc ngược với hỏng đèn.",
+        "en": "Distinguish reversal from failure."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Electronics 101 — One way only",
+      "url": "https://electronics-101-six.vercel.app/led-polarity",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Adafruit — All About LEDs: What is an LED?",
+      "url": "https://learn.adafruit.com/all-about-leds/what-is-an-led",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

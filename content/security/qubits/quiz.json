@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "qubits",
+  "questions": [
+    {
+      "id": "question-1",
+      "type": "single-choice",
+      "objectiveIds": [
+        "goal-1"
+      ],
+      "prompt": {
+        "vi": "Biên độ 1/√2 cho xác suất nào?",
+        "en": "What probability follows from amplitude 1/√2?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "50%",
+            "en": "50%"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "71%",
+            "en": "71%"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "100%",
+            "en": "100%"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Bình phương 1/√2 được 1/2.",
+        "en": "Squaring 1/√2 gives 1/2."
+      }
+    },
+    {
+      "id": "question-2",
+      "type": "single-choice",
+      "objectiveIds": [
+        "goal-2"
+      ],
+      "prompt": {
+        "vi": "Đã đo được 1 ở bước 4. Đo ngay cùng cơ sở cho gì?",
+        "en": "Step 4 gave 1. What does an immediate repeat in the same basis give?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "50% 0",
+            "en": "50% 0"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "1",
+            "en": "1"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "0",
+            "en": "0"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Trạng thái sau đo là 1 nên phép đo lý tưởng lặp lại cho 1.",
+        "en": "The post-measurement state is 1 so the ideal repeat yields 1."
+      }
+    },
+    {
+      "id": "question-3",
+      "type": "single-choice",
+      "objectiveIds": [
+        "goal-3"
+      ],
+      "prompt": {
+        "vi": "Đo toàn bộ 300 qubit một lần thu được gì?",
+        "en": "What does one full measurement of 300 qubits yield?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "2³⁰⁰ bit",
+            "en": "2³⁰⁰ bits"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "1 bit",
+            "en": "1 bit"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "300 bit",
+            "en": "300 bits"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Mỗi qubit đóng góp một bit vào một chuỗi duy nhất.",
+        "en": "Each qubit contributes one bit to a single string."
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+## Mục tiêu học tập
+
+Lần theo mã băm từ giao dịch đến khối kế tiếp. Giải thích cách nút chọn nhánh và đếm xác nhận.
+
+## Kiến thức cần có
+
+Biết sổ cái ghi lại giao dịch. Hàm băm biến dữ liệu thành một mã có độ dài cố định.
+
+## Lý thuyết
+
+Có thể kiểm tra một khoản trả ở hai cấp. Trong khối, các cặp mã giao dịch được băm rồi ghép dần thành gốc Merkle. Trong chuỗi, đầu khối sau ghi mã băm đầu khối trước. Vì vậy thay đổi một giao dịch có thể được phát hiện ngay cả khi số lượng giao dịch giữ nguyên.
+
+Bằng chứng công việc yêu cầu giá trị băm đầu khối không vượt ngưỡng. Ngưỡng càng thấp, càng ít kết quả đạt yêu cầu. Các nút chỉ so sánh tổng công sau khi kiểm tra tính hợp lệ.
+
+## Từng bước thực hành
+
+1. Tìm khối mới nhất trong bốn khối.
+2. Theo mũi tên từ khối 4 và đọc tên ba khối trước.
+3. Chỉ ra liên kết sai đầu tiên và đếm các khối bị ảnh hưởng.
+4. Nếu A thay đổi, dự đoán cặp nào vẫn giữ nguyên mã băm.
+5. Kiểm tra vì sao sơ đồ có khối 5 mà bộ đếm vẫn là 4.
+6. Tiến một bước từ cảnh ứng viên và ghi mức tăng của bộ đếm.
+7. Dự đoán chiều thay đổi của ngưỡng nếu các khối đến quá chậm.
+8. Tìm cha chung và so sánh hai đường về khối 3.
+9. So sánh số khối từ khối 2 trở đi với bước 3.
+10. Đếm từ khối 5 về khối 2, tính cả hai đầu.
+11. So sánh công việc của thợ đào với nút ở bước 6.
+12. Lần về khối 1 và giải thích từng liên kết.
+
+## Thí nghiệm
+
+Ở bước 3, giả sử Bob được trả trong khối 2 gốc. Đếm các khối 2, 3, 4 trước khi sửa. Chuyển sang bước 10 và đếm lại. Khối 5 nâng số xác nhận từ ba lên bốn. Nếu Bob được trả ở khối 4 thì chỉ có hai xác nhận.
+
+## Ngộ nhận thường gặp
+
+Sáu xác nhận không đảm bảo tuyệt đối. Mười phút là khoảng cách trung bình mục tiêu nên sáu khối không nhất thiết mất đúng một giờ.
+
+## Thuật ngữ
+
+**Nonce** là trường có thể thay đổi trong đầu khối. **Nhánh** là một đường qua các khối có chung một phần lịch sử. **Xác nhận** được tính từ khối chứa giao dịch đến đỉnh nhánh đang chọn.
+
+## Giới hạn mô hình
+
+Năm khối được đánh số cục bộ. Cảnh rẽ nhánh giả định độ khó bằng nhau. Bốn số 0 chỉ minh họa ngưỡng. Mô hình không đào thật, đo điện năng hay ước lượng xác suất đổi nhánh.

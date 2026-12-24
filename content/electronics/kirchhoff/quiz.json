@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "kirchhoff",
+  "questions": [
+    {
+      "id": "junction",
+      "type": "single-choice",
+      "objectiveIds": [
+        "junction"
+      ],
+      "prompt": {
+        "vi": "Nếu I1 là 12 mA và I2 là 8 mA thì I3 bằng bao nhiêu?",
+        "en": "If I1 is 12 mA and I2 is 8 mA, what is I3?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "4 mA",
+            "en": "4 mA"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "12 mA",
+            "en": "12 mA"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "20 mA",
+            "en": "20 mA"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "first"
+      ],
+      "explanation": {
+        "vi": "Lấy dòng vào trừ dòng nhánh đã biết.",
+        "en": "Subtract the known branch current from the incoming current."
+      }
+    },
+    {
+      "id": "loops",
+      "type": "single-choice",
+      "objectiveIds": [
+        "loops"
+      ],
+      "prompt": {
+        "vi": "V1 bằng 1 V khi bật nguồn. V3 bằng bao nhiêu?",
+        "en": "With power on and V1 at 1 V, what is V3?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "1 V",
+            "en": "1 V"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "2 V",
+            "en": "2 V"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "3 V",
+            "en": "3 V"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "second"
+      ],
+      "explanation": {
+        "vi": "Vòng qua R3 có tổng sụt áp 3 V.",
+        "en": "The drops in the R3 loop total 3 V."
+      }
+    },
+    {
+      "id": "balance",
+      "type": "single-choice",
+      "objectiveIds": [
+        "balance"
+      ],
+      "prompt": {
+        "vi": "Nếu hai nhánh cùng 220 Ω khi bật nguồn thì sao?",
+        "en": "With power on and both branches at 220 Ω, what happens?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "I2 lớn hơn I3",
+            "en": "I2 exceeds I3"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "I3 bằng 0",
+            "en": "I3 is zero"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "I2 bằng I3",
+            "en": "I2 equals I3"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "third"
+      ],
+      "explanation": {
+        "vi": "Cùng điện áp và điện trở thì dòng bằng nhau.",
+        "en": "Equal voltage and resistance give equal currents."
+      }
+    }
+  ]
+}

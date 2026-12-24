@@ -1,0 +1,43 @@
+## Learning objectives
+
+Calculate admissions from the available tokens. Distinguish per-client quotas from system-wide load shedding.
+
+## Prerequisites
+
+An API is an interface through which software requests a service. A gateway receives requests before application servers do.
+
+## Theory
+
+Each client has a token bucket. Its capacity sets the immediate burst after an idle period. Its refill rate sets sustainable throughput. Refills beyond capacity are discarded.
+
+A sliding window counts recent arrivals to avoid boundary resets. A bounded queue draining at a fixed pace can smooth traffic for a sensitive downstream service. Shared counters preserve a single allowance across gateways at the cost of extra communication.
+
+## Step by step
+
+1. Record the success rate at 99% CPU.
+2. Subtract rejections from attempts to find admitted job traffic.
+3. Predict what happens to 12 simultaneous requests with a full bucket.
+4. Count ten requests just before and ten just after a second boundary.
+5. Compare two independent allowances of ten with a shared allowance.
+6. Check drops after the job paces itself.
+7. Explain why a user with tokens left can still get 429.
+8. Find the path still reaching the API when background work is dropped.
+9. Compare CPU and success rate with the runaway loop.
+
+## Experiment
+
+Compare steps 1 and 2 while the job still sends 5,000 requests per second. Regular user success rises from 61% to 99%, a gain of 38 percentage points. Jump to step 6 and explain why drops reach zero.
+
+## Common misconceptions
+
+Zero rejections can coexist with timeouts, as the first step shows. Individual quotas can still leave total demand above capacity.
+
+## Glossary
+
+- HTTP 429 signals too many requests.
+- Retry-After is a response field suggesting when to retry.
+- Load shedding deliberately drops work to protect critical operations.
+
+## Model limitations
+
+Metrics are illustrative steady states rather than server measurements. Steps 3–5 hold load constant to compare mechanisms. The two gateways show possible routes. A single job rate no longer applies in aggregate scenarios.

@@ -1,0 +1,651 @@
+{
+  "lessonId": "blueprint-mobile",
+  "courseId": "system-design",
+  "moduleId": "blueprints",
+  "order": 4,
+  "kind": "lesson",
+  "action": "new",
+  "family": "scene",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "designed-to-scale.vercel.app",
+      "sourceId": "mobile",
+      "url": "https://designed-to-scale.vercel.app/#/blueprints/mobile"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "mobile",
+        "title": "A mobile app backend",
+        "blurb": "An API for phones on slow networks: media, push notifications, and old versions of your app that never go away.",
+        "example": "Think of a fitness tracker, a social app or a delivery app.",
+        "icon": "smartphone",
+        "tone": "violet",
+        "traits": [
+          "You don’t control the client",
+          "Slow, flaky networks",
+          "A push brings everyone at once"
+        ],
+        "scale": {
+          "label": "Monthly users",
+          "unit": "users",
+          "icon": "smartphone"
+        },
+        "assumes": "A fifth of monthly users open the app on a given day and make about 150 requests; the peak is three times the average. A push to everyone is assumed to bring 5% of them back within a minute. Bills are rough guesses for one cloud at list prices: read them as “tens” or “thousands”, not as quotes.",
+        "legend": [
+          "req",
+          "res",
+          [
+            "write",
+            "write · copy"
+          ],
+          [
+            "msg",
+            "notification · event"
+          ]
+        ],
+        "gauges": [
+          {
+            "key": "users",
+            "label": "Monthly users",
+            "icon": "smartphone"
+          },
+          {
+            "key": "peak",
+            "label": "Requests, peak",
+            "icon": "activity"
+          },
+          {
+            "key": "push",
+            "label": "Right after a push",
+            "icon": "bell"
+          },
+          {
+            "key": "servers",
+            "label": "API servers",
+            "icon": "server"
+          },
+          {
+            "key": "bill",
+            "label": "Cloud bill, roughly",
+            "icon": "dollar"
+          }
+        ],
+        "parts": {
+          "a1": {
+            "name": "API server",
+            "icon": "server",
+            "what": "Answers the app’s requests with small pieces of JSON. The screens are built on the phone, not here. Later it splits into services owned by different teams.",
+            "see": "apis/2"
+          },
+          "a2": {
+            "name": "API server",
+            "icon": "server",
+            "what": "A second copy of the same API, behind the load balancer. Neither holds anything the other would miss.",
+            "see": "stateless/6"
+          },
+          "db": {
+            "name": "Database",
+            "icon": "database",
+            "what": "Accounts, and everything each user has made. The source of truth that every phone syncs against.",
+            "see": "sql-nosql/1"
+          },
+          "rep": {
+            "name": "Database followers",
+            "icon": "database",
+            "what": "Copies of the database: a standby first, then where feeds and profiles are read.",
+            "see": "replication/3"
+          },
+          "files": {
+            "name": "Object storage",
+            "icon": "package",
+            "what": "Photos and videos. Phones upload straight here, in parts that can be retried when the connection drops.",
+            "see": "files/6"
+          },
+          "cdn": {
+            "name": "CDN",
+            "icon": "globe",
+            "what": "Media and avatars, served from near each phone. Later it also ends connections close to the user and answers public requests itself.",
+            "see": "cdn/3"
+          },
+          "lb": {
+            "name": "Load balancer",
+            "icon": "split",
+            "what": "One address for the API. Later the gateway that signs requests in, limits each device and shapes responses for each kind of client.",
+            "see": "load-balancing/2"
+          },
+          "q": {
+            "name": "Push queue",
+            "icon": "inbox",
+            "what": "Notifications waiting to be sent, in batches. Nothing that talks to Apple or Google happens inside a request.",
+            "see": "queues/2"
+          },
+          "w": {
+            "name": "Push workers",
+            "icon": "workflow",
+            "what": "They send notifications at a steady pace, so the wave of app-opens that follows is one the API can serve.",
+            "see": "queues/3"
+          },
+          "push": {
+            "name": "Push services",
+            "icon": "bell",
+            "what": "Apple’s and Google’s notification services. Only they can wake a phone: you hand them a device token and a few words.",
+            "see": "realtime/8"
+          },
+          "cache": {
+            "name": "Cache",
+            "icon": "zap",
+            "what": "Profiles, feeds and settings in memory. Most of what an app asks for when it opens was asked for a minute ago.",
+            "see": "caching/3"
+          },
+          "ev": {
+            "name": "Event stream",
+            "icon": "waves",
+            "what": "Taps, views and timings from every phone, appended in batches. Far too many, and too unimportant, for the database.",
+            "see": "batch-stream/7"
+          },
+          "wh": {
+            "name": "Warehouse",
+            "icon": "chart",
+            "what": "Where the events end up, for product analytics, experiments and recommendations.",
+            "see": "batch-stream/2"
+          },
+          "eu": {
+            "name": "Other regions",
+            "icon": "globe",
+            "what": "The same stack on other continents. Each user has a home region, and their data lives there.",
+            "see": "redundancy/11"
+          }
+        },
+        "stages": [
+          {
+            "users": "1K",
+            "size": "1,000 users",
+            "title": "One small API",
+            "scene": {
+              "entities": {},
+              "flows": [
+                null,
+                null
+              ]
+            },
+            "values": {
+              "users": "1,000",
+              "peak": "≈ 1 / s",
+              "push": "≈ 8 / s",
+              "servers": "1",
+              "bill": "≈ $20 / mo"
+            },
+            "story": [
+              "A thousand people have the app. The backend’s job is small: sign them in, keep their data, send the odd notification. A backend-as-a-service does all three, and so does one server with a database.",
+              "One thing already differs from a website: you don’t control the client. A version you ship today will still be calling your API in three years."
+            ],
+            "adds": [
+              {
+                "part": "a1",
+                "why": "One process answering JSON. Plain endpoints, one per thing the app shows.",
+                "see": "apis/2"
+              },
+              {
+                "part": "db",
+                "why": "Accounts and what each user has made. A relational database is a safe start.",
+                "see": "sql-nosql/1"
+              },
+              {
+                "part": "push",
+                "why": "Apple and Google deliver the notifications. You hand over a device token and a message.",
+                "see": "realtime/8"
+              }
+            ],
+            "also": [
+              {
+                "text": "Only ever add fields to the API. Renaming one breaks every phone that hasn’t updated.",
+                "see": "apis/8"
+              },
+              {
+                "text": "Short-lived access tokens and a refresh token that can be revoked.",
+                "see": "authentication/11"
+              },
+              {
+                "text": "Page every list with a cursor.",
+                "see": "apis/7"
+              }
+            ],
+            "skip": [
+              {
+                "name": "GraphQL",
+                "why": "One app and a dozen screens: plain endpoints are simpler to cache and to debug."
+              },
+              {
+                "name": "Your own push delivery",
+                "why": "There is no such thing. Only Apple and Google can wake their phones."
+              },
+              {
+                "name": "Microservices",
+                "why": "One codebase is the fastest way to follow the app as it changes."
+              }
+            ],
+            "next": [
+              "Photos and videos travel through the API server, and time out on mobile networks.",
+              "The same avatar is downloaded a hundred times a day by the same phone.",
+              "One bad server release, and every phone shows an error."
+            ]
+          },
+          {
+            "users": "10K",
+            "size": "10,000 users",
+            "title": "Big bytes go around the API",
+            "scene": {
+              "entities": {},
+              "flows": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            "values": {
+              "users": "10,000",
+              "peak": "≈ 10 / s",
+              "push": "≈ 80 / s",
+              "servers": "1",
+              "bill": "≈ $150 / mo"
+            },
+            "story": [
+              "Ten thousand users, and what they send and fetch is mostly media. A phone on a train will drop a 20 MB upload halfway through. The API server should never be in that path.",
+              "Uploads go straight to object storage in parts that can be resumed, downloads come from a CDN, and the API only ever passes small JSON."
+            ],
+            "adds": [
+              {
+                "part": "files",
+                "why": "The phone asks for an upload link and sends the file straight here, in parts that are retried one by one.",
+                "see": "files/6"
+              },
+              {
+                "part": "cdn",
+                "why": "Media and avatars come from near each phone, and are cached on the device as well.",
+                "see": "cdn/3"
+              },
+              {
+                "part": "db",
+                "name": "A managed database",
+                "why": "On its own machine, with backups and restores to any moment.",
+                "see": "replication/9"
+              }
+            ],
+            "also": [
+              {
+                "text": "Shape each response for its screen: three round trips on 4G cost more than one.",
+                "see": "apis/3"
+              },
+              {
+                "text": "Let the app say “I have everything up to here”, and send only what changed.",
+                "see": "design-chat/7"
+              },
+              {
+                "text": "Cache on the phone whatever rarely changes.",
+                "see": "caching/12"
+              }
+            ],
+            "skip": [
+              {
+                "name": "A cache on the server",
+                "why": "The database is idle. The slow part is the network between you and the phone."
+              },
+              {
+                "name": "A socket to every phone",
+                "why": "Unless the product is live, a notification to wake the app and a fetch are enough."
+              },
+              {
+                "name": "Full offline editing",
+                "why": "Queue changes on the phone and replay them. Merging two people’s edits is a project of its own."
+              }
+            ],
+            "next": [
+              "A notification to everyone brings everyone back in the same minute.",
+              "Sending ten thousand notifications inside one request times out.",
+              "A deploy drops requests from phones in the middle of a sync."
+            ]
+          },
+          {
+            "users": "100K",
+            "size": "100,000 users",
+            "title": "A push is a spike you send yourself",
+            "scene": {
+              "entities": {},
+              "flows": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            "values": {
+              "users": "100,000",
+              "peak": "≈ 100 / s",
+              "push": "≈ 800 / s",
+              "servers": "2 to 8",
+              "bill": "≈ $1,500 / mo"
+            },
+            "story": [
+              "A hundred thousand users. On a website, traffic arrives when people feel like it. On mobile you can summon it: one notification, and a share of your users open the app within the same minute.",
+              "So sending becomes background work that is spread out on purpose, and the API runs on more than one server, behind a load balancer."
+            ],
+            "adds": [
+              {
+                "part": "q",
+                "why": "“Notify these 100,000 devices” becomes jobs, in batches.",
+                "see": "queues/2"
+              },
+              {
+                "part": "w",
+                "why": "They send at a steady pace, so the wave of app-opens that follows is one you can serve.",
+                "see": "queues/3"
+              },
+              {
+                "part": "lb",
+                "why": "One address for the API, and deploys that roll through the servers one at a time.",
+                "see": "load-balancing/11"
+              },
+              {
+                "part": "a2",
+                "name": "More API servers",
+                "why": "Two on a quiet day, more before a planned push. Any of them can take any request.",
+                "see": "stateless/5"
+              },
+              {
+                "part": "rep",
+                "name": "A standby database",
+                "why": "A follower in another zone, promoted if the leader dies.",
+                "see": "redundancy/6"
+              }
+            ],
+            "also": [
+              {
+                "text": "Phones retry by themselves. Build backoff and jitter into the app, or an outage ends in a stampede.",
+                "see": "timeouts-retries/5"
+              },
+              {
+                "text": "An idempotency key on every write: a retried tap must not post twice.",
+                "see": "timeouts-retries/8"
+              },
+              {
+                "text": "A dead-letter queue for notifications that keep failing.",
+                "see": "queues/7"
+              }
+            ],
+            "skip": [
+              {
+                "name": "A cache",
+                "why": "Feeds are personal and the database is still comfortable. Measure before adding one."
+              },
+              {
+                "name": "Sockets for everything",
+                "why": "An open connection per phone drains batteries and servers. Push to wake, HTTP to fetch."
+              },
+              {
+                "name": "Microservices",
+                "why": "The app team and the backend team are still the same dozen people."
+              }
+            ],
+            "next": [
+              "Every app-open asks for the same feed and profile as the last one.",
+              "Analytics events outnumber real requests ten to one, and all of them land in the database.",
+              "One old app version makes five calls where one would do, and you can’t update it."
+            ]
+          },
+          {
+            "users": "1M",
+            "size": "1 million users",
+            "title": "Reads from memory, events to a stream",
+            "scene": {
+              "entities": {},
+              "flows": [
+                null,
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            "values": {
+              "users": "1 million",
+              "peak": "≈ 1,000 / s",
+              "push": "≈ 8,000 / s",
+              "servers": "≈ 10",
+              "bill": "≈ $15,000 / mo"
+            },
+            "story": [
+              "A million users, a thousand requests a second at the daily peak and several times that after a push. Two kinds of traffic have grown out of proportion: the same reads over and over, and a flood of tiny analytics events.",
+              "Neither belongs in the database. Reads go to a cache, events go to a stream, and limits at the front door keep one broken app version from hurting everyone else."
+            ],
+            "adds": [
+              {
+                "part": "cache",
+                "why": "Profiles, feeds and settings, answered from memory in a millisecond.",
+                "see": "caching/3"
+              },
+              {
+                "part": "ev",
+                "why": "Taps, views and timings are appended here in batches, instead of being written to the database.",
+                "see": "batch-stream/7"
+              },
+              {
+                "part": "rep",
+                "name": "Reads from followers",
+                "why": "Feeds and profiles read from followers. A read straight after a write goes to the leader.",
+                "see": "replication/5"
+              },
+              {
+                "part": "lb",
+                "name": "Limits per device",
+                "why": "A budget for each device and each app version, so a release that loops can’t take the API down.",
+                "see": "rate-limiting/2"
+              }
+            ],
+            "also": [
+              {
+                "text": "Feature flags the server controls: switch a feature off without waiting for an app review.",
+                "see": "cicd/9"
+              },
+              {
+                "text": "A minimum supported version, and a polite “please update” screen for anything older.",
+                "see": "apis/8"
+              },
+              {
+                "text": "Batch events on the phone and send them once a minute, not one by one.",
+                "see": "latency-throughput/9"
+              }
+            ],
+            "skip": [
+              {
+                "name": "Sharding",
+                "why": "One leader still takes the writes easily, now that events no longer land on it."
+              },
+              {
+                "name": "A separate backend per platform",
+                "why": "One API with careful versioning is half the work of two."
+              },
+              {
+                "name": "Exact counts of active users",
+                "why": "An estimate within 1% is plenty for a dashboard."
+              }
+            ],
+            "next": [
+              "iOS, Android and the web each need a slightly different shape of the same data.",
+              "Every product team waits on one backend release.",
+              "The events are piling up, and nobody can ask them a question."
+            ]
+          },
+          {
+            "users": "10M",
+            "size": "10 million users",
+            "title": "A front door shaped for each client",
+            "scene": {
+              "entities": {},
+              "flows": [
+                null,
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            "values": {
+              "users": "10 million",
+              "peak": "≈ 10,000 / s",
+              "push": "≈ 80,000 / s",
+              "servers": "≈ 100",
+              "bill": "≈ $150,000 / mo"
+            },
+            "story": [
+              "Ten million users, several client apps, a dozen teams. The API that began as one process is now the busiest contract in the company, and old versions of every app still depend on it.",
+              "A gateway takes over the front door. It signs requests in, limits them, and gives each kind of client the shape it needs, while the services behind it change freely."
+            ],
+            "adds": [
+              {
+                "part": "lb",
+                "name": "An API gateway",
+                "why": "Sign-in, limits and routing in one place, with a response shaped for each client: a backend for each frontend.",
+                "see": "service-discovery/12"
+              },
+              {
+                "part": "a1",
+                "name": "Services, by team",
+                "why": "Feed, profiles, messaging: each owned by one team, with its own data and its own releases.",
+                "see": "microservices/3"
+              },
+              {
+                "part": "wh",
+                "why": "The events land here for product analytics, experiments and recommendations.",
+                "see": "batch-stream/2"
+              },
+              {
+                "part": "w",
+                "name": "Pushes, in waves",
+                "why": "Sends are staggered by time zone and segment, and slow down when the API is busy.",
+                "see": "queues/10"
+              }
+            ],
+            "also": [
+              {
+                "text": "Contract tests against every app version still in use.",
+                "see": "testing/6"
+              },
+              {
+                "text": "A deadline passed along with each request, so no service works on an answer the phone has given up on.",
+                "see": "timeouts-retries/9"
+              },
+              {
+                "text": "Canary every backend release. The phones can’t be rolled back.",
+                "see": "cicd/7"
+              }
+            ],
+            "skip": [
+              {
+                "name": "Rewriting the API as GraphQL",
+                "why": "The gateway can shape responses per client without a migration every old app must survive."
+              },
+              {
+                "name": "Sharding the main database",
+                "why": "Followers and the cache still carry the reads. Wait for the writes to demand it."
+              },
+              {
+                "name": "Writing in two regions",
+                "why": "Two leaders mean conflicts to resolve. Read from many places first."
+              }
+            ],
+            "next": [
+              "Users on other continents wait half a second before any work is done.",
+              "The user tables no longer fit one machine comfortably.",
+              "One region failing would take every user offline at once."
+            ]
+          },
+          {
+            "users": "100M",
+            "size": "100 million users",
+            "title": "Near every phone",
+            "scene": {
+              "entities": {},
+              "flows": [
+                null,
+                null,
+                {
+                  "route": [
+                    "away"
+                  ],
+                  "rate": 1.4,
+                  "bounce": true
+                },
+                null,
+                null,
+                null
+              ]
+            },
+            "values": {
+              "users": "100 million",
+              "peak": "≈ 100,000 / s",
+              "push": "≈ 800,000 / s",
+              "servers": "≈ 1,000",
+              "bill": "≈ $1.5 million / mo"
+            },
+            "story": [
+              "A hundred million users on every continent. Distance is now the largest part of every request: no server answers in 50 ms from ten thousand kilometres away.",
+              "The stack is repeated in several regions, and each user has a home region where their data lives. Connections end close to the phone, and only a few things, such as sign-in and usernames, stay global."
+            ],
+            "adds": [
+              {
+                "part": "eu",
+                "why": "The whole stack in several regions. A user’s requests go to their home region.",
+                "see": "redundancy/11"
+              },
+              {
+                "part": "db",
+                "name": "Users, in shards",
+                "why": "Split by a hash of the user id, so everything one person needs sits on one shard.",
+                "see": "sharding/4"
+              },
+              {
+                "part": "cdn",
+                "name": "An edge that does more",
+                "why": "Connections end near the phone, and public data is answered there without the trip to a region.",
+                "see": "cdn/1"
+              }
+            ],
+            "also": [
+              {
+                "text": "Ids that are unique across shards and regions, and sort by time.",
+                "see": "unique-ids/8"
+              },
+              {
+                "text": "Decide per feature what may be stale. A like count, yes. A purchase, no.",
+                "see": "cap/9"
+              },
+              {
+                "text": "Rehearse moving a region’s users to another one.",
+                "see": "redundancy/8"
+              }
+            ],
+            "skip": [
+              {
+                "name": "One database for the world",
+                "why": "A write that waits for another continent adds 100 ms to every tap."
+              },
+              {
+                "name": "A push to everyone at once",
+                "why": "That is 800,000 requests a second you would be sending yourself. Always in waves."
+              }
+            ],
+            "next": [
+              "From here the moves repeat: bring the work closer to the phone, split along the user, and never break a version that is still out there."
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

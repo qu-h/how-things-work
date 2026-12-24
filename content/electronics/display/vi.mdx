@@ -1,0 +1,40 @@
+## Mục tiêu học tập
+
+Đọc mã bốn bit của một chữ số, xác định các đoạn cần bật và so sánh tổng dòng điện giữa hai mẫu hiển thị.
+
+## Kiến thức cần có
+
+Một điốt phát sáng (LED) phát sáng khi có đủ dòng điện thuận. Điện trở nối tiếp hạn chế dòng qua đèn. Bốn bit có trọng số 8, 4, 2 và 1.
+
+## Lý thuyết
+
+Hãy hình dung số 8 ghép từ bảy thanh. Đi theo chiều kim đồng hồ từ thanh trên cùng, ta gặp a, b, c, d, e và f. Thanh giữa là g. Mỗi thanh là một đèn riêng. Bảy cực âm nối chung về 0 V, nên ta gọi đây là loại **catốt chung**.
+
+Mã BCD dùng bốn bit để biểu diễn từng chữ số thập phân. Bộ giải mã như 74HC4511 nhận bốn bit và chọn bảy tín hiệu điều khiển. Chẳng hạn, 0101 biểu diễn 5. Muốn vẽ số 5, bộ giải mã bật a, c, d, f và g.
+
+Trong hình, mỗi hàng bên trái ứng với thanh mang cùng chữ cái bên phải. Mức 1 nối điện trở của nhánh với 5 V. Mức 0 nối điện trở với 0 V nên hai đầu nhánh cùng điện thế và đèn tắt.
+
+## Từng bước thực hành
+
+1. **Lần theo số 5.** Giữ thanh trượt ở 5. Tìm hai hàng b và e có giá trị 0 rồi xác định hai đoạn tối trên hình.
+2. **Thêm một đoạn.** Chọn 1 để thấy b và c sáng. Đổi sang 7 và kiểm tra xem chỉ thanh trên cùng a sáng thêm hay không.
+3. **Kiểm tra thanh giữa.** Chọn 0 rồi chọn 8. Đoạn g sáng thêm và tổng dòng tăng dù sáu đoạn còn lại giữ nguyên.
+
+## Thí nghiệm
+
+Ghi tổng dòng khi chọn 1. Dự đoán số đo khi chọn 0 trước khi kéo thanh trượt. Số 0 dùng sáu nhánh thay vì hai, nên tổng dòng gấp ba. Thử tiếp với 2 và 5. Hai hình khác nhau nhưng đều dùng năm nhánh, do đó số đo bằng nhau.
+
+## Ngộ nhận thường gặp
+
+- Mã 0000 vẫn làm sáu đèn sáng vì bộ giải mã phải vẽ chữ số 0.
+- Chữ số lớn hơn chưa chắc cần nhiều dòng hơn. Số 9 có ít hơn số 8 một đoạn sáng.
+
+## Thuật ngữ
+
+- **BCD** là cách mã hóa riêng từng chữ số thập phân bằng bốn bit.
+- **Bộ giải mã** chuyển một mã đầu vào thành mẫu đầu ra tương ứng.
+- **Catốt chung** nghĩa là các cực âm của đèn nối với nhau.
+
+## Giới hạn mô hình
+
+Mô hình dùng bảy đèn đỏ giống nhau, mỗi đèn có điện trở riêng 1 kΩ. Các đầu ra lý tưởng giữ mức 0 V hoặc 5 V. Số đo chỉ tính dòng qua đèn. Mô hình bỏ qua dòng nuôi vi mạch, chế độ chốt dữ liệu, thử đèn và các mã ngoài khoảng 0 đến 9.

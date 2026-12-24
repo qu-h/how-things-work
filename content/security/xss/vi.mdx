@@ -1,0 +1,43 @@
+## Mục tiêu học tập
+
+- Giải thích khi nào bình luận có thể trở thành mã chạy trong trình duyệt.
+- Chọn cách hiển thị văn bản và các lớp bảo vệ bổ sung.
+
+## Kiến thức cần có
+
+Biết trình duyệt đọc HTML để dựng trang và dùng JavaScript để xử lý tương tác.
+
+## Lý thuyết
+
+Trong một diễn đàn, chủ trang chọn bố cục còn độc giả viết bình luận. Trình duyệt chỉ thấy kết quả ghép lại. XSS xảy ra khi dữ liệu không đáng tin được diễn giải thành mã trong ngữ cảnh của trang. Khi cần hiện chữ, hãy dùng giao diện chỉ nhận văn bản như textContent.
+
+## Từng bước thực hành
+
+1. **Ai viết trang này?** — Theo dõi một bình luận từ tác giả tới trình duyệt. Nội dung bình thường chưa cho thấy trang có xử lý văn bản an toàn hay không.
+2. **Khi chữ trở thành mã** — Trang đưa bình luận vào HTML mà không bảo vệ đúng ngữ cảnh. Trình duyệt có thể hiểu một phần nội dung là chỉ dẫn thực thi.
+3. **Quyền của người đọc** — Mã chạy trong trang có thể gửi yêu cầu bằng phiên của Alice. Máy chủ vẫn phải kiểm tra quyền cho từng thao tác.
+4. **Ba đường dữ liệu** — XSS lưu trữ xuất hiện khi mở lại nội dung đã lưu. XSS phản chiếu đi theo phản hồi tức thời. Với XSS dựa trên DOM, mã phía trình duyệt xử lý dữ liệu sai cách.
+5. **Samy năm 2005** — Trên MySpace, việc xem hồ sơ có thể khiến hồ sơ người xem cũng mang nội dung gây hại. Mỗi hồ sơ mới lại có thêm độc giả.
+6. **TweetDeck năm 2014** — TweetDeck từng hiển thị bài đăng theo cách khiến mã lạ chạy và bài bị chia sẻ lại. Điểm chung với Samy là hành động phát sinh khi đọc.
+7. **Giữ bình luận ở dạng chữ** — Mã hóa đầu ra theo ngữ cảnh HTML khiến ký tự đặc biệt hiện thành chữ. Với thuộc tính hoặc URL, cần quy tắc phù hợp riêng.
+8. **British Airways năm 2018** — Ở đây tệp mã của trang thanh toán bị sửa. Đây là đường khác với XSS qua bình luận nên mã hóa bình luận không ngăn được sự cố.
+9. **Chính sách chạy mã** — CSP nghiêm ngặt chặn đoạn mã không được cấp phép trong ví dụ mới này. Một tệp đã được tin cậy nhưng bị sửa vẫn cần kiểm tra tính toàn vẹn.
+10. **Kiểm soát nơi nhận HTML** — Khi bật chế độ bắt buộc, Trusted Types chặn chuỗi thường tại một số giao diện nhạy cảm. Chính sách tạo giá trị tin cậy cần được duyệt kỹ.
+11. **Phối hợp nhiều lớp** — Hiển thị văn bản an toàn xử lý bình luận ngay từ đầu. CSP giới hạn mã chạy và Trusted Types kiểm soát những nơi khác có thể nhận HTML.
+12. **Kiểm tra nơi hiển thị** — Hãy hỏi trình duyệt sẽ đọc dữ liệu như chữ, URL hay HTML. Chọn cách xử lý tại điểm đó rồi kiểm tra chính sách dự phòng.
+
+## Thí nghiệm
+
+So sánh bước 2 và 7 với cùng một bình luận. Đọc trạng thái chạy mã rồi chuyển sang bước 8. Vì sao cách hiển thị bình luận không kiểm soát được tệp mã của trang? Ở bước 9, tìm lớp kiểm soát mới.
+
+## Ngộ nhận thường gặp
+
+Cookie có HttpOnly vẫn đi kèm yêu cầu hợp lệ. Mã chạy trong trang có thể gây tác động mà không cần đọc cookie.
+
+## Thuật ngữ
+
+DOM là cây đối tượng biểu diễn trang. CSP là chính sách bảo mật nội dung. Trusted Types quy định kiểu giá trị được phép đi vào một số giao diện DOM nhạy cảm.
+
+## Giới hạn mô hình
+
+Mỗi cảnh theo một đường dữ liệu. Không có mã lạ nào được chạy. Kết quả chặn giả định trình duyệt hỗ trợ và chính sách được cấu hình đúng.

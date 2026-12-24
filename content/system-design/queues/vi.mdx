@@ -1,0 +1,45 @@
+## Mục tiêu học tập
+
+Phân biệt thời gian phản hồi với thời gian hoàn tất và nhận biết quá tải. Dự đoán kết quả khi máy xử lý dừng hoặc gặp tệp hỏng. Giải thích cách phân vùng giữ thứ tự theo tài khoản.
+
+## Kiến thức cần có
+
+Hãy hình dung một trang nhận video và tạo nhiều bản có độ phân giải khác nhau. Một giây bằng 1.000 ms.
+
+## Lý thuyết
+
+Máy chủ là bên phát. Sau khi lưu video, nó đưa một thông điệp nhỏ chứa mã việc và vị trí tệp vào hàng đợi. Bên nhận là máy xử lý nền (worker). Nhờ tách hai vai trò, trang có thể báo đang xử lý trong khi máy khác chuyển mã.
+
+Hãy tính số việc chờ bằng cách cộng số việc mới nhận vào lượng tồn đầu kỳ rồi trừ số việc rời hàng. Nếu mỗi phút có 12 việc đến và chỉ 10 việc rời hàng, sau năm phút sẽ có thêm 10 việc chờ. Muốn giảm tồn, cần tăng năng lực xử lý hoặc giảm lượng nhận vào.
+
+Xác nhận hoàn tất (ack) cho phép hàng đợi bỏ thông điệp. Nếu mất xác nhận, cùng việc có thể được giao lần nữa. Hãy gắn mã việc với kết quả duy nhất để lần thử lại không tạo thêm video.
+
+## Từng bước thực hành
+
+1. Đổi 30.000 ms sang giây và xác định ai đang chờ.
+2. Theo mã video từ máy chủ tới một trong hai máy xử lý. Đọc mốc 80 ms.
+3. So sánh 85 ms với 1.200 việc đang chờ. Người gửi đã xem được video chưa?
+4. Tăng từ hai lên năm máy bằng cách chuyển bước. Ghi lại số việc còn chờ.
+5. Tìm lý do 12 việc biến mất khi một máy dừng.
+6. Dự đoán điều gì xảy ra sau 60 giây nếu mất xác nhận.
+7. Lần theo nhánh của tệp hỏng sau ba lần thất bại.
+8. So sánh thứ tự tạo, đổi địa chỉ thư và xóa với thứ tự hoàn tất.
+9. Chọn một tài khoản và theo dõi đường qua một trong bốn phân vùng.
+10. Tìm đường báo thử lại khi số việc chờ đạt 50.000.
+11. Chỉ ra bên nhận từng lời xác nhận khi hệ thống ổn định.
+
+## Thí nghiệm
+
+So sánh bước 5 và 6 như hai cách xử lý cùng sự cố. Cả hai còn bốn máy. Số việc mất giảm từ 12 xuống 0 dù hàng chờ tăng từ 300 lên 320. Tại sao chỉ nhìn độ dài hàng có thể khiến bạn chọn nhầm cách?
+
+## Ngộ nhận thường gặp
+
+Phản hồi nhanh chỉ báo đã tiếp nhận. Giao theo thứ tự cũng chưa đảm bảo hoàn tất theo thứ tự nếu nhiều máy cùng xử lý một tài khoản.
+
+## Thuật ngữ
+
+**Hàng lỗi (DLQ)** giữ thông điệp thất bại nhiều lần. **Tính lũy đẳng** giúp lặp lại công việc mà vẫn giữ nguyên kết quả. **Điều tiết ngược** là tín hiệu yêu cầu bên phát giảm tốc.
+
+## Giới hạn mô hình
+
+Các bước là ảnh chụp tình huống độc lập, không phải nhật ký liên tục. Bước đầu dùng 25% cho tỷ lệ mất, các bước sau đếm việc. Một nút đại diện cả nhóm máy. Mốc 60 giây, ba lần thử và giới hạn hàng là lựa chọn minh họa. Bước tài khoản giữ số đo nền của kịch bản.

@@ -19,6 +19,9 @@ export const learningObjectiveSchema = z.strictObject({
   text: localizedStringSchema,
 });
 
+export const practiceTypeSchema = z.enum(["incident", "spot", "drill", "quiz"]);
+export type PracticeType = z.infer<typeof practiceTypeSchema>;
+
 export const lessonManifestSchema = z.strictObject({
   schemaVersion: z.literal(1),
   id: idSchema,
@@ -30,9 +33,11 @@ export const lessonManifestSchema = z.strictObject({
   difficulty: difficultySchema,
   estimatedMinutes: z.int().positive(),
   prerequisites: z.array(idSchema),
-  renderer: rendererSchema,
-  simulationId: idSchema,
-  parameters: z.array(parameterSchema),
+  kind: z.enum(["lesson", "practice"]).optional(),
+  practiceType: practiceTypeSchema.optional(),
+  renderer: rendererSchema.optional(),
+  simulationId: idSchema.optional(),
+  parameters: z.array(parameterSchema).optional(),
   steps: z.array(idSchema).min(1),
   learningObjectives: z.array(learningObjectiveSchema).min(1),
   glossary: z.array(localizedStringSchema).optional(),
@@ -41,9 +46,19 @@ export const lessonManifestSchema = z.strictObject({
   contentVersion: z.int().positive(),
   assets: z.array(assetPathSchema).optional(),
 }).superRefine((lesson, ctx) => {
+  if ((lesson.kind === "practice") !== (lesson.practiceType !== undefined)) {
+    ctx.addIssue({ code: "custom", path: ["practiceType"], message: "Specify practiceType exactly for practice." });
+  }
+  if (lesson.practiceType !== "quiz") {
+    for (const key of ["renderer", "simulationId", "parameters"] as const) {
+      if (lesson[key] === undefined) {
+        ctx.addIssue({ code: "custom", path: [key], message: "Required for simulated content." });
+      }
+    }
+  }
   const uniqueLists = [
     { path: ["prerequisites"], values: lesson.prerequisites },
-    { path: ["parameters"], values: lesson.parameters.map(({ id }) => id), key: "id" },
+    { path: ["parameters"], values: (lesson.parameters ?? []).map(({ id }) => id), key: "id" },
     { path: ["steps"], values: lesson.steps },
     { path: ["learningObjectives"], values: lesson.learningObjectives.map(({ id }) => id), key: "id" },
     { path: ["assets"], values: lesson.assets ?? [] },
@@ -60,7 +75,7 @@ export const lessonManifestSchema = z.strictObject({
   if (lesson.reviewStatus !== "draft" && lesson.sources.length === 0) {
     ctx.addIssue({ code: "custom", path: ["sources"], message: "Cite at least one verified source." });
   }
-});
+}).transform(lesson => ({ ...lesson, parameters: lesson.parameters ?? [] }));
 
 export const courseModuleSchema = z.strictObject({
   id: idSchema,

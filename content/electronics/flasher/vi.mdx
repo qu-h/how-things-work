@@ -1,0 +1,39 @@
+## Mục tiêu học tập
+
+Giải thích vì sao hai đèn LED tự đổi lượt dù nguồn cung cấp điện áp không đổi. Dự đoán cách kéo dài riêng một lượt sáng và tính chu kỳ từ hai lượt.
+
+## Kiến thức cần có
+
+LED là điốt phát quang. Hãy nhớ rằng khi tụ nạp qua điện trở, điện áp trên tụ thay đổi dần. Transistor NPN trong bài đóng vai trò công tắc điều khiển bằng tín hiệu ở cực gốc.
+
+## Lý thuyết
+
+Nguồn 3 V cấp điện cho hai nhánh. Mỗi đèn có điện trở 220 Ω để hạn dòng. Khi Q1 dẫn, dòng qua đèn đỏ đi về cực âm. Điện áp cực góp Q1 hạ nhanh. Vì điện áp giữa hai bản tụ không thể đổi tức thời với dòng hữu hạn, C1 kéo điện áp cực gốc Q2 xuống theo.
+
+Q2 tạm ngắt. Qua điện trở 47 kΩ, điện áp cực gốc Q2 tăng dần về phía 3 V. Vừa đến ngưỡng 0,7 V thì Q2 dẫn, đèn xanh sáng. Lúc này C2 truyền bước giảm điện áp ở cực góp Q2 sang cực gốc Q1, làm đèn đỏ tắt. Hai nhánh cứ thế đổi vai.
+
+Với tụ 47 µF, hằng số thời gian τ = RC = 47 000 × 0,000047 ≈ 2,21 s. Đèn chỉ sáng trong phần thời gian cần để cực gốc bên kia đạt ngưỡng. Chu kỳ T bằng thời gian sáng đỏ cộng thời gian sáng xanh.
+
+## Từng bước thực hành
+
+1. Bật nguồn với hai tụ 47 µF rồi nhấn Phát. Đèn đỏ sáng trước. Đọc điện áp cực gốc Q2 trên đường đứt nét.
+2. Nhấn Đặt lại rồi chọn Đến lần đổi đèn kế tiếp. Q2 vừa dẫn. Lùi 0,01 s và tiến lại một bước để so sánh điện áp hai cực gốc ngay trước và sau khi chuyển.
+3. Ghi thời gian sáng của từng đèn. Tăng C1 lên 94 µF, giữ C2 ở 47 µF. So sánh hai số đo mới với dự đoán của bạn.
+
+## Thí nghiệm
+
+Đổi C1 về 47 µF rồi tăng C2 lên 94 µF. Khoảng xanh dài gần gấp đôi, còn khoảng đỏ giữ nguyên. Đọc T trên đồ thị một chu kỳ và tính số lần đèn đỏ bắt đầu sáng mỗi giây bằng 1/T. Thử tắt nguồn để xem điều gì duy trì dao động.
+
+## Ngộ nhận thường gặp
+
+Hai tụ bằng nhau chưa chắc cho hai khoảng sáng bằng nhau. Trong mô hình, LED đỏ có điện áp thuận thấp hơn nên cực góp Q1 hạ nhiều hơn. Cực gốc Q2 xuất phát thấp hơn và cần thêm thời gian để trở lại ngưỡng.
+
+## Thuật ngữ
+
+- **Mạch đa hài tự dao động** là mạch tự chuyển qua lại giữa hai trạng thái khi còn nguồn.
+- **Ghép chéo** là cách nối đầu ra mỗi nhánh với đầu vào nhánh kia qua tụ.
+- **Chu kỳ** là khoảng thời gian từ đầu một lượt đỏ đến đầu lượt đỏ tiếp theo.
+
+## Giới hạn mô hình
+
+Mô hình chọn Q1 dẫn trước, coi transistor chuyển tức thời ở 0,7 V và điện áp cực góp khi dẫn là 0,2 V. Để ước lượng bước giảm điện áp, mô hình dùng điện áp thuận cố định 1,8 V cho đèn đỏ và 2,2 V cho đèn xanh. Bộ giải tính quá trình nạp từng nhánh theo bước 0,01 s, bỏ qua dòng rò, sai số linh kiện và quá trình khởi động thực tế.

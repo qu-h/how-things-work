@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "indexes",
+  "slug": "indexes",
+  "courseId": "system-design",
+  "moduleId": "data-storage",
+  "order": 2,
+  "title": {
+    "vi": "Chỉ mục cơ sở dữ liệu",
+    "en": "Indexes"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 12,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "indexes",
+  "parameters": [],
+  "steps": [
+    "scan",
+    "order",
+    "tree",
+    "depth",
+    "write",
+    "prefix",
+    "suffix",
+    "selectivity",
+    "plan",
+    "cover",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "mechanism",
+      "text": {
+        "vi": "Dự đoán khi nào cây B giúp tránh quét bảng.",
+        "en": "Predict when a B-tree can avoid a table scan."
+      }
+    },
+    {
+      "id": "tradeoffs",
+      "text": {
+        "vi": "Cân đối chi phí ghi với số hàng cần đọc.",
+        "en": "Balance write cost against rows examined."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — Indexes",
+      "url": "https://designed-to-scale.vercel.app/#/indexes/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "PostgreSQL — Introduction to Indexes",
+      "url": "https://www.postgresql.org/docs/current/indexes-intro.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

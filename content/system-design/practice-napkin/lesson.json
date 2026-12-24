@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "practice-napkin",
+  "slug": "practice-napkin",
+  "courseId": "system-design",
+  "moduleId": "practice-drills",
+  "order": 1,
+  "kind": "practice",
+  "practiceType": "drill",
+  "title": {
+    "vi": "Ước lượng nhanh với năm phép tính",
+    "en": "Napkin math: five estimates"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 4,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "practice-napkin",
+  "parameters": [],
+  "steps": [
+    "round"
+  ],
+  "learningObjectives": [
+    {
+      "id": "rate",
+      "text": {
+        "vi": "Đổi lượng yêu cầu và dữ liệu hằng ngày sang tốc độ mỗi giây.",
+        "en": "Convert daily requests and data volumes into per-second rates."
+      }
+    },
+    {
+      "id": "capacity",
+      "text": {
+        "vi": "Ước lượng số máy, dung lượng lưu trữ và RAM theo đơn vị thập phân.",
+        "en": "Estimate server count, storage and RAM using decimal units."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — Napkin math: five estimates",
+      "url": "https://designed-to-scale.vercel.app/#/practice/napkin",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Google SRE — Software Engineering in SRE",
+      "url": "https://sre.google/sre-book/software-engineering-in-sre/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

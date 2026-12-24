@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "transistor-switch",
+  "slug": "transistor-switch",
+  "courseId": "electronics",
+  "moduleId": "transistors",
+  "order": 2,
+  "title": {
+    "vi": "Transistor làm công tắc",
+    "en": "Using a transistor as a switch"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 7,
+  "prerequisites": [
+    "transistor-control"
+  ],
+  "renderer": "2d",
+  "simulationId": "transistor-switch",
+  "parameters": [
+    {
+      "id": "power",
+      "type": "toggle",
+      "default": true,
+      "label": {
+        "vi": "Nguồn 3 V",
+        "en": "3 V supply"
+      }
+    }
+  ],
+  "steps": [
+    "release",
+    "hold",
+    "compare"
+  ],
+  "learningObjectives": [
+    {
+      "id": "predict",
+      "text": {
+        "vi": "Dự đoán trạng thái đèn khi nhấn và nhả nút.",
+        "en": "Predict the LED state when pressing and releasing the button."
+      }
+    },
+    {
+      "id": "explain",
+      "text": {
+        "vi": "Giải thích vì sao tỉ số dòng khi bão hòa nhỏ hơn 200.",
+        "en": "Explain why the current ratio falls below 200 in saturation."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Electronics 101 — A current switch",
+      "url": "https://electronics-101-six.vercel.app/transistor-switch",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "onsemi — 2N3903, 2N3904 General Purpose Transistors",
+      "url": "https://www.onsemi.com/pdf/datasheet/2n3903-d.pdf",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

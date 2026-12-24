@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "consistent-hashing",
+  "slug": "consistent-hashing",
+  "courseId": "system-design",
+  "moduleId": "data-storage",
+  "order": 6,
+  "title": {
+    "vi": "Băm nhất quán",
+    "en": "Consistent Hashing"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 10,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "consistent-hashing",
+  "parameters": [],
+  "steps": [
+    "modulo",
+    "ring",
+    "owner",
+    "join",
+    "leave",
+    "imbalance",
+    "virtual",
+    "copies",
+    "cache",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "routing",
+      "text": {
+        "vi": "Tìm máy giữ khóa bằng cách đi theo chiều kim đồng hồ.",
+        "en": "Locate a key’s owner by walking clockwise."
+      }
+    },
+    {
+      "id": "tradeoffs",
+      "text": {
+        "vi": "Tính phần khóa đổi đích và phân biệt nút ảo với bản sao.",
+        "en": "Estimate remapping and distinguish virtual nodes from replicas."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — Consistent Hashing",
+      "url": "https://designed-to-scale.vercel.app/#/consistent-hashing/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Apache Cassandra — Dynamo",
+      "url": "https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

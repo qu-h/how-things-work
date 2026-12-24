@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "amplifier",
+  "slug": "amplifier",
+  "courseId": "electronics",
+  "moduleId": "op-amps",
+  "order": 3,
+  "title": {
+    "vi": "Mạch khuếch đại không đảo",
+    "en": "Non-inverting amplifier"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 8,
+  "prerequisites": [],
+  "renderer": "2d",
+  "simulationId": "amplifier",
+  "parameters": [
+    {
+      "id": "vin",
+      "label": {
+        "vi": "Núm chỉnh đầu vào",
+        "en": "Input knob"
+      },
+      "default": 30,
+      "type": "slider",
+      "unit": "%",
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "rf",
+      "label": {
+        "vi": "Điện trở hồi tiếp Rf",
+        "en": "Feedback resistance Rf"
+      },
+      "default": "r22k",
+      "type": "select",
+      "options": [
+        {
+          "value": "r10k",
+          "label": {
+            "vi": "10 kΩ",
+            "en": "10 kΩ"
+          }
+        },
+        {
+          "value": "r22k",
+          "label": {
+            "vi": "22 kΩ",
+            "en": "22 kΩ"
+          }
+        },
+        {
+          "value": "r47k",
+          "label": {
+            "vi": "47 kΩ",
+            "en": "47 kΩ"
+          }
+        },
+        {
+          "value": "r100k",
+          "label": {
+            "vi": "100 kΩ",
+            "en": "100 kΩ"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    "gain",
+    "scale",
+    "limit"
+  ],
+  "learningObjectives": [
+    {
+      "id": "gain",
+      "text": {
+        "vi": "Tính độ lợi vòng kín.",
+        "en": "Calculate closed-loop gain."
+      }
+    },
+    {
+      "id": "scale",
+      "text": {
+        "vi": "Dự đoán điện áp ra trong vùng tuyến tính.",
+        "en": "Predict output in the linear region."
+      }
+    },
+    {
+      "id": "limit",
+      "text": {
+        "vi": "Nhận biết bão hòa.",
+        "en": "Recognize saturation."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Electronics 101 — Amplifier with gain",
+      "url": "https://electronics-101-six.vercel.app/amplifier",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "All About Circuits — Divided Feedback",
+      "url": "https://www.allaboutcircuits.com/textbook/semiconductors/chpt-8/divided-feedback/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

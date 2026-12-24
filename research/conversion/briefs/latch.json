@@ -1,0 +1,94 @@
+{
+  "lessonId": "latch",
+  "courseId": "electronics",
+  "moduleId": "digital-logic",
+  "order": 4,
+  "kind": "lesson",
+  "action": "new",
+  "family": "circuit",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "electronics-101-six.vercel.app",
+      "sourceId": "latch",
+      "url": "https://electronics-101-six.vercel.app/latch"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://electronics-101-six.vercel.app/latch",
+      "sourceUrl": "https://electronics-101-six.vercel.app/",
+      "routeRevalidated": true,
+      "sourceFile": "original/assets/index-D5regKeS.js",
+      "data": {
+        "id": "latch",
+        "title": "A latch that remembers",
+        "cardTitle": "4. A latch that<br />remembers",
+        "thumb": "latch",
+        "heading": "The latch: a circuit that remembers",
+        "lede": "Gates can remember. Join two NAND gates in a loop — each one’s output into the other’s input — and they hold each other steady. Press set: the LED comes on, and stays on when you let go. Press reset: it goes off, and stays off. The circuit remembers which button you pressed last. That is one bit of memory; a computer’s fastest memory is built from loops like this one.",
+        "features": [
+          [
+            "button",
+            "Set turns it on, reset turns it off"
+          ],
+          [
+            "logic",
+            "Two gates holding each other"
+          ],
+          [
+            "lock",
+            "It remembers: one bit of memory"
+          ]
+        ],
+        "params": [],
+        "live": true,
+        "chart": true,
+        "callouts": [
+          {
+            "anchor": "part:set",
+            "icon": "button",
+            "title": "Set",
+            "body": "Hold it down:<br />the LED comes on.",
+            "x": -505,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 90,
+            "leg": 40,
+            "ring": true
+          },
+          {
+            "anchor": "part:reset",
+            "icon": "button",
+            "title": "Reset",
+            "body": "Hold it down:<br />the LED goes off.",
+            "x": -160,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 150,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:led-red",
+            "icon": "led",
+            "title": "LED (Q)",
+            "body": "Stays as it was<br />when you let go.",
+            "x": 210,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 50,
+            "leg": 30,
+            "ring": true
+          }
+        ]
+      },
+      "omittedExpressions": 6
+    }
+  ]
+}

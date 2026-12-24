@@ -1,0 +1,361 @@
+{
+  "lessonId": "cafe-mitm",
+  "courseId": "security",
+  "moduleId": "wifi",
+  "order": 5,
+  "kind": "lesson",
+  "action": "new",
+  "family": "scene",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "well-kept-secrets.vercel.app",
+      "sourceId": "cafe-mitm",
+      "url": "https://well-kept-secrets.vercel.app/#/cafe-mitm/1"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "cafe-mitm",
+        "title": "The Café Attacker",
+        "summary": "ARP tricks, evil twins and fake login pages, and what still protects you.",
+        "minutes": 12,
+        "level": "intermediate",
+        "metrics": [
+          "airLock",
+          "trafficVia",
+          "malloryChanges"
+        ],
+        "legend": [
+          "letter",
+          "sealed",
+          "tampered"
+        ],
+        "goals": [
+          {
+            "text": "Why a shared password doesn’t protect you from other customers",
+            "step": 1
+          },
+          {
+            "text": "How Mallory gets into the middle",
+            "step": 3
+          },
+          {
+            "text": "Evil twins and fake login pages",
+            "step": 4
+          },
+          {
+            "text": "What HTTPS still protects, and what it can’t",
+            "step": 8
+          },
+          {
+            "text": "The everyday fixes",
+            "step": 10
+          }
+        ],
+        "steps": [
+          {
+            "short": "The café",
+            "chapter": "setup",
+            "title": "Same café, same network",
+            "body": [
+              "Alice reads the Wi-Fi password off the board by the till and joins. So does everyone else, including Mallory at table 4.",
+              "In the last lessons the attacker was outside, trying to get in. Now she is already on the network, sitting a few metres away."
+            ],
+            "metrics": {
+              "airLock": "WPA2, password on the board",
+              "trafficVia": "the café’s router",
+              "malloryChanges": "no"
+            },
+            "scene": {
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Shared password",
+            "chapter": "problem",
+            "title": "The password on the board",
+            "body": [
+              "WPA2 gives each phone its own session key, but that key is made from the shared master key plus numbers the handshake sends in the clear. Anyone who knows the password and records Alice joining can work out her key.",
+              "So the password on the board keeps out the street, not the customers. WPA3’s handshake fixes this: knowing the password no longer reveals anyone else’s key."
+            ],
+            "changes": [
+              "~ Mallory knows the password too"
+            ],
+            "metrics": {
+              "malloryChanges": "can read it"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                {
+                  "route": [
+                    "overhear"
+                  ],
+                  "kind": "key",
+                  "caption": "handshake",
+                  "rate": 0.6
+                }
+              ]
+            }
+          },
+          {
+            "short": "ARP",
+            "chapter": "technique",
+            "title": "Who is the router?",
+            "body": [
+              "Inside the network, Alice’s phone sends everything bound for the internet to the router. To find it, the phone asks the room: “who has 192.168.1.1?” and takes whichever answer comes back.",
+              "This is <b>ARP</b>, written up in 1982 as RFC 826 for networks where every machine was trusted. Any device may answer, and nothing checks that the answer is true."
+            ],
+            "changes": [
+              "+ “who has 192.168.1.1?”"
+            ],
+            "metrics": {},
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "ar"
+                  ],
+                  "kind": "ping",
+                  "caption": "who has .1.1?",
+                  "rate": 0.8,
+                  "bounce": true
+                }
+              ]
+            }
+          },
+          {
+            "short": "ARP spoofing",
+            "chapter": "problem",
+            "title": "Mallory answers for the router",
+            "body": [
+              "Mallory’s laptop keeps sending Alice’s phone the same answer: “192.168.1.1 is me”. Now everything Alice sends goes to Mallory first.",
+              "Mallory passes it on to the real router so nothing seems broken. Alice sees no change, and Mallory can read and change anything that isn’t sealed end to end."
+            ],
+            "changes": [
+              "~ Alice’s traffic now goes through Mallory"
+            ],
+            "metrics": {
+              "trafficVia": "Mallory, then the router",
+              "malloryChanges": "yes"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Evil twin",
+            "chapter": "problem",
+            "title": "A second Café Wi-Fi",
+            "body": [
+              "Mallory can skip the tricks and bring her own access point. Her laptop announces a network with the same name, Café Wi-Fi, and because she’s sitting nearer, her signal is louder.",
+              "Phones remember networks by name. One that joined an open Café Wi-Fi before will join any open network with that name, and two open networks with the same name can’t be told apart."
+            ],
+            "changes": [
+              "+ Mallory’s access point, same name"
+            ],
+            "metrics": {
+              "airLock": "open (Mallory’s)",
+              "trafficVia": "Mallory’s access point",
+              "malloryChanges": "yes"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Fake login",
+            "chapter": "problem",
+            "title": "The login page is hers",
+            "body": [
+              "Real café networks often show a login page before letting you online. So does Mallory’s: “sign in with your email or social media account to continue”.",
+              "Whatever Alice types goes to Mallory. If she uses the same password elsewhere, Mallory now has that too."
+            ],
+            "changes": [
+              "+ Mallory’s login page"
+            ],
+            "metrics": {},
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Airports",
+            "chapter": "problem",
+            "title": "Free Wi-Fi at the airport",
+            "body": [
+              "In 2024 police charged a man with running fake free Wi-Fi networks at three airports and on domestic flights. An airline had reported a suspicious network found on one of its planes.",
+              "The networks showed a login page asking for email or social media details. He pleaded guilty, and in November 2025 was sentenced to 7 years and 4 months in prison."
+            ],
+            "changes": [],
+            "metrics": {},
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "The Hague",
+            "chapter": "problem",
+            "title": "A hire car outside the OPCW",
+            "body": [
+              "In April 2018 Dutch military intelligence stopped four officers of Russia’s GRU in a hire car parked next to the Organisation for the Prohibition of Chemical Weapons in The Hague. In the back was Wi-Fi equipment, its antenna hidden under a jacket and pointed at the building.",
+              "They were trying to break into the OPCW’s Wi-Fi from outside, and were sent back to Russia the same day. The Dutch government made it public on 4 October 2018."
+            ],
+            "changes": [
+              "+ a car in the car park"
+            ],
+            "metrics": {},
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                {
+                  "route": [
+                    "aim"
+                  ],
+                  "kind": "ping",
+                  "rate": 1
+                }
+              ]
+            }
+          },
+          {
+            "short": "HTTPS",
+            "chapter": "insight",
+            "title": "What HTTPS still protects",
+            "body": [
+              "Back in the café, Alice’s banking app and browser use HTTPS, and the bank uses HSTS. Mallory is in the middle, but everything reaches her already sealed for the bank.",
+              "She can see which sites Alice visits and how much she sends, but not what. If she offers a fake certificate, the browser shows a full-page warning instead of the bank."
+            ],
+            "changes": [
+              "~ every connection sealed for the bank"
+            ],
+            "metrics": {
+              "malloryChanges": "no"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Where she wins",
+            "chapter": "tradeoff",
+            "title": "What HTTPS can’t fix",
+            "body": [
+              "Mallory still wins when Alice clicks through a warning, when an app doesn’t check certificates properly, when a look-alike site has a valid certificate of its own, or when Alice types into a page Mallory wrote.",
+              "In November 2014 Kaspersky described <b>DarkHotel</b>: on luxury hotel Wi-Fi, chosen guests who logged in were prompted to install updates for well-known software. The updates were malware."
+            ],
+            "changes": [
+              "+ a fake update prompt"
+            ],
+            "metrics": {
+              "malloryChanges": "only if Alice lets her"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "The fixes",
+            "chapter": "solution",
+            "title": "Fix it: don’t share the network",
+            "body": [
+              "The simplest fix is to stay off the shared network: use the phone’s mobile data, or a VPN that seals everything to a server Alice trusts. Set the phone not to join open networks on its own, and a twin has nothing to catch.",
+              "A password manager only fills in a password on the real site, so a fake login page gets nothing. Cafés can help too: WPA3 stops customers working out each other’s keys, and client isolation stops their devices talking to each other."
+            ],
+            "changes": [
+              "~ mobile data instead of the café Wi-Fi",
+              "~ no auto-join for open networks"
+            ],
+            "metrics": {
+              "airLock": "mobile data",
+              "trafficVia": "the phone’s own data",
+              "malloryChanges": "no"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "at4",
+                    "tw"
+                  ],
+                  "kind": "sealed",
+                  "rate": 0.6,
+                  "bounce": true
+                }
+              ]
+            }
+          },
+          {
+            "short": "Recap",
+            "chapter": "recap",
+            "title": "Recap",
+            "body": [
+              "On a shared network the attacker sits a few metres away. A shared WPA2 password lets her read other customers’ traffic, ARP lets her answer for the router, and an evil twin with a fake login page gets her in the middle without any trick at all. HTTPS still seals what matters; what it can’t stop is a person typing into the wrong page.",
+              "The scorecard: brute force and quantum computers play no part, apps that skip certificate checks bend it, and people clicking through warnings and typing into fake pages break it."
+            ],
+            "metrics": {
+              "airLock": "mobile data",
+              "trafficVia": "the phone’s own data",
+              "malloryChanges": "no"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "at4",
+                    "tw"
+                  ],
+                  "kind": "sealed",
+                  "rate": 0.6,
+                  "bounce": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "omittedExpressions": 59
+    }
+  ]
+}

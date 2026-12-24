@@ -1,0 +1,114 @@
+{
+  "lessonId": "diode",
+  "courseId": "electronics",
+  "moduleId": "leds-diodes",
+  "order": 4,
+  "kind": "lesson",
+  "action": "new",
+  "family": "circuit",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "electronics-101-six.vercel.app",
+      "sourceId": "diode",
+      "url": "https://electronics-101-six.vercel.app/diode"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://electronics-101-six.vercel.app/diode",
+      "sourceUrl": "https://electronics-101-six.vercel.app/",
+      "routeRevalidated": true,
+      "sourceFile": "original/assets/index-D5regKeS.js",
+      "data": {
+        "id": "diode",
+        "title": "The plain diode",
+        "cardTitle": "4. The plain<br />diode",
+        "thumb": "diode",
+        "heading": "The plain diode",
+        "lede": "A plain diode is an LED without the light: a one-way valve for current. The black band marks the cathode, and current flows towards it. Getting through costs about 0.7 V — on a 3 V supply that is a big part of what the LED’s resistor had, so the LED gets much less current.",
+        "features": [
+          [
+            "diode",
+            "Current flows towards the band"
+          ],
+          [
+            "flow",
+            "Turn it round and it blocks"
+          ],
+          [
+            "bolt",
+            "It keeps about 0.7 V for itself"
+          ]
+        ],
+        "params": [
+          {
+            "key": "dir",
+            "part": "d1",
+            "label": "Which way round",
+            "type": "choice",
+            "value": "forward",
+            "options": [
+              {
+                "value": "forward",
+                "label": "Band to the LED",
+                "note": "Current flows towards the band: it goes through."
+              },
+              {
+                "value": "reverse",
+                "label": "Band to +",
+                "note": "Backwards: the diode blocks."
+              }
+            ]
+          }
+        ],
+        "callouts": [
+          {
+            "anchor": "part:d1",
+            "icon": "diode",
+            "wide": true,
+            "title": "Diode",
+            "body": "The band is the cathode.<br />Click to turn it round.",
+            "x": -170,
+            "y": -372,
+            "w": 272,
+            "side": "bottom",
+            "at": 160,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:led-red",
+            "icon": "led",
+            "title": "LED",
+            "body": "Dimmer: the diode<br />took 0.7 V.",
+            "x": 210,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 50,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:r1",
+            "icon": "resistor",
+            "wide": true,
+            "title": "100 Ω",
+            "body": "Gets what the diode<br />and LED leave.",
+            "x": -505,
+            "y": 0,
+            "w": 238,
+            "side": "right",
+            "at": 50,
+            "leg": 36,
+            "ring": true
+          }
+        ]
+      },
+      "omittedExpressions": 4
+    }
+  ]
+}

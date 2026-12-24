@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "load-balancing",
+  "slug": "load-balancing",
+  "courseId": "system-design",
+  "moduleId": "scaling",
+  "order": 2,
+  "title": {
+    "vi": "Cân bằng tải",
+    "en": "Load Balancing"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 15,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "load-balancing",
+  "parameters": [],
+  "steps": [
+    "hotspot",
+    "front",
+    "rotate",
+    "heavy",
+    "least",
+    "checks",
+    "lost",
+    "standby",
+    "takeover",
+    "path",
+    "drain",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "strategy",
+      "text": {
+        "vi": "Chọn cách chia tải khi thời gian xử lý khác nhau.",
+        "en": "Choose a routing policy for uneven job durations."
+      }
+    },
+    {
+      "id": "failure",
+      "text": {
+        "vi": "Phân biệt loại máy lỗi khỏi nhóm với chuyển sang cửa vào dự phòng.",
+        "en": "Distinguish removing failed servers from switching to a standby balancer."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — Load Balancing",
+      "url": "https://designed-to-scale.vercel.app/#/load-balancing/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Using nginx as HTTP load balancer",
+      "url": "https://nginx.org/en/docs/http/load_balancing.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

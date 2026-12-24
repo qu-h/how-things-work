@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "e12",
+  "questions": [
+    {
+      "id": "nearest",
+      "type": "single-choice",
+      "objectiveIds": [
+        "nearest"
+      ],
+      "prompt": {
+        "vi": "Giá trị đơn nào gần 5000 Ω nhất trong bộ?",
+        "en": "Which single value in the kit is closest to 5000 Ω?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "5600 Ω",
+            "en": "5600 Ω"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "4700 Ω",
+            "en": "4700 Ω"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "3900 Ω",
+            "en": "3900 Ω"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "second"
+      ],
+      "explanation": {
+        "vi": "4700 Ω lệch 300 Ω, còn 5600 Ω lệch 600 Ω.",
+        "en": "4700 Ω misses by 300 Ω while 5600 Ω misses by 600 Ω."
+      }
+    },
+    {
+      "id": "parallel",
+      "type": "single-choice",
+      "objectiveIds": [
+        "parallel"
+      ],
+      "prompt": {
+        "vi": "Hai điện trở 1200 Ω song song cho số đo nào?",
+        "en": "What does the meter read for two 1200 Ω resistors in parallel?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "2400 Ω",
+            "en": "2400 Ω"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "1200 Ω",
+            "en": "1200 Ω"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "600 Ω",
+            "en": "600 Ω"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "third"
+      ],
+      "explanation": {
+        "vi": "Hai nhánh giống nhau làm điện trở tương đương bằng một nửa mỗi nhánh.",
+        "en": "Two identical branches give half the resistance of one branch."
+      }
+    },
+    {
+      "id": "series",
+      "type": "single-choice",
+      "objectiveIds": [
+        "series"
+      ],
+      "prompt": {
+        "vi": "Đã có 6800 Ω. Cần thêm bao nhiêu nối tiếp để đạt 9000 Ω?",
+        "en": "What goes in series with 6800 Ω to reach 9000 Ω?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "2200 Ω",
+            "en": "2200 Ω"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "2700 Ω",
+            "en": "2700 Ω"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "1800 Ω",
+            "en": "1800 Ω"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "first"
+      ],
+      "explanation": {
+        "vi": "Lấy 9000 trừ 6800 được 2200 Ω, đúng một giá trị E12.",
+        "en": "Subtracting 6800 from 9000 gives 2200 Ω, an E12 value."
+      }
+    }
+  ]
+}

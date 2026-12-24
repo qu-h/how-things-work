@@ -1,0 +1,15 @@
+## Scenario
+
+Payments slowed for one minute. An hour later all 200 order threads are still busy. Each failed call triggers up to three immediate retries. Only 18% of orders succeed.
+
+## Your task
+
+Predict the calls with five retries. Try that policy, then try two servers. Compare per-server load and busy threads when disabling retries or spacing them out.
+
+## Takeaway
+
+Retries add work when capacity is scarce. Increase the delay, randomize it and cap attempts. In this scenario 96% of orders succeed with that policy versus 92% with retries disabled.
+
+## Review
+
+[Timeouts & Retries · step 5](/en/lessons/timeouts-retries/?step=backoff)

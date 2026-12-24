@@ -1,0 +1,47 @@
+## Mục tiêu học tập
+
+Giải thích cách một giá trị bị thiếu có thể làm gián đoạn dịch vụ thiết yếu, nhận biết khi nào có thể sửa từ xa và ước lượng số máy nhận bản lỗi khi triển khai theo đợt.
+
+## Kiến thức cần có
+
+Máy tính cần khởi động được các dịch vụ mạng trước khi có thể tải bản cập nhật.
+
+## Lý thuyết
+
+Phần mềm phát hiện và ứng phó trên thiết bị đầu cuối (EDR) theo dõi hoạt động đáng ngờ trên từng máy. Trình điều khiển trong nhân Windows quan sát được sự kiện từ nhiều ứng dụng. Lỗi nghiêm trọng ở đây có thể làm cả hệ điều hành dừng hoạt động.
+
+Ngày 19/7/2024, CrowdStrike cập nhật nội dung phát hiện. Quy tắc mới cần xét một trường trước đó chưa dùng. Mẫu khai báo 21 trường nhưng bộ cảm biến chỉ truyền 20 giá trị. Khi các quy tắc cũ bỏ qua trường cuối, sự chênh lệch này chưa bộc lộ.
+
+## Từng bước thực hành
+
+1. **Bộ cảm biến.** Lần theo ba mũi tên để tìm nguồn dữ liệu mà cả ba nhóm cùng phụ thuộc.
+2. **Phát hành.** Tính thời gian từ 04:09 đến 05:27 UTC. Trong 78 phút đó, những nhóm nào có thể nhận tệp?
+3. **Thiếu dữ liệu.** Đánh số các giá trị từ một. Tìm vị trí đầu tiên không có giá trị tương ứng.
+4. **Quy mô.** So sánh ước tính 8,5 triệu máy của Microsoft với tổng số máy Windows toàn cầu. Vì sao tỷ lệ tại một công ty có thể cao hơn nhiều so với 1%?
+5. **Dịch vụ.** Khi các mũi tên biến mất, dự đoán xem quầy làm thủ tục có thể mở lại ngay không.
+6. **Khôi phục.** Tìm nút nguồn vừa biến mất. Máy phải khởi động được dịch vụ nào để tải bản sửa từ xa?
+7. **Tính sẵn sàng.** Hồ sơ còn nguyên nhưng nhân viên điều phối không mở được. Thuộc tính bảo mật nào bị ảnh hưởng?
+8. **Fastly.** Đọc lại đơn vị. Con số 85% chỉ tỷ lệ mạng gặp lỗi trong một sự cố khác.
+9. **Nhóm thử.** Đếm số nhóm nhận tệp lỗi. Dự đoán số máy tối đa nhận tệp nếu dừng ở đây.
+10. **Mở rộng.** Theo dõi bản đã sửa sau một giờ máy thử báo hoạt động tốt. Nhóm nào vẫn thiếu quy tắc mới?
+11. **Chính sách nội bộ.** Giải thích vì sao máy điều phối nhận sau cùng và cách nhân viên lấy khóa khôi phục khi có sự cố.
+12. **Tổng kết.** Xếp từng biện pháp vào thời điểm trước khi đọc, trong lúc phát hành hoặc sau khi khởi động thất bại.
+
+## Thí nghiệm — dừng sau đợt đầu
+
+So sánh bước 2 với bước 9. Số đường đang truyền tệp giảm từ ba xuống một. Nếu chỉ có 1.000 máy thử và cơ chế dừng hoạt động đúng, tối đa 1.000 máy nhận tệp lỗi. Sang bước 10, đợt hai mở trong lần thử khác với bản đã sửa. Nếu mọi máy thử đều ngừng gửi báo cáo, liệu đã đủ bằng chứng để mở đợt hai chưa?
+
+## Ngộ nhận thường gặp
+
+- **Thu hồi là sửa xong mọi máy.** Thu hồi ngăn phát tán thêm. Máy vẫn có thể nạp bản cục bộ trước khi kết nối mạng.
+- **Không có cảnh báo nghĩa là an toàn.** Máy đã dừng có thể không gửi gì. Cần xác nhận các máy dự kiến đều báo hoạt động bình thường.
+
+## Thuật ngữ
+
+- **Nhân hệ điều hành** — phần lõi có đặc quyền của hệ điều hành.
+- **Canary** — máy đại diện được chọn để nhận thay đổi sớm.
+- **Tính sẵn sàng** — người có quyền sử dụng được dịch vụ khi cần.
+
+## Giới hạn mô hình
+
+Ba nhóm minh họa sự phụ thuộc chung, không mô tả số máy thực tế của khách hàng. Con số 8,5 triệu là ước tính số thiết bị bị ảnh hưởng trong toàn sự cố, không phải số máy ngừng hoạt động tại từng thời điểm. Một giờ chờ và nhóm 1.000 máy là giả định. Mũi tên biểu diễn đường truyền hoặc tác động, không mô phỏng tốc độ thực.

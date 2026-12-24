@@ -1,0 +1,129 @@
+{
+  "lessonId": "opamp-compare",
+  "courseId": "electronics",
+  "moduleId": "op-amps",
+  "order": 1,
+  "kind": "lesson",
+  "action": "new",
+  "family": "circuit",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "electronics-101-six.vercel.app",
+      "sourceId": "opamp-compare",
+      "url": "https://electronics-101-six.vercel.app/opamp-compare"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://electronics-101-six.vercel.app/opamp-compare",
+      "sourceUrl": "https://electronics-101-six.vercel.app/",
+      "routeRevalidated": true,
+      "sourceFile": "original/assets/index-D5regKeS.js",
+      "data": {
+        "id": "opamp-compare",
+        "title": "An op-amp compares",
+        "cardTitle": "1. An op-amp<br />compares",
+        "thumb": "opamp",
+        "heading": "The op-amp: which voltage is higher?",
+        "lede": "An op-amp is a chip with two inputs, marked + and −, and one output. It compares the voltages on its two inputs. When the + input is higher, its output goes high — all the way up to 3 V. When the − input is higher, its output goes low, to 0 V. Two knobs set the two inputs, and the LED shows the output. Turn either knob and watch the LED switch the moment one voltage passes the other.",
+        "features": [
+          [
+            "knob",
+            "Two knobs: the + and − inputs"
+          ],
+          [
+            "opamp",
+            "+ higher: the output goes high"
+          ],
+          [
+            "led",
+            "The LED shows the output"
+          ]
+        ],
+        "params": [
+          {
+            "key": "va",
+            "part": "pot-a",
+            "label": "+ input knob",
+            "type": "range",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "value": 60,
+            "unit": "%"
+          },
+          {
+            "key": "vb",
+            "part": "pot-b",
+            "label": "− input knob",
+            "type": "range",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "value": 40,
+            "unit": "%"
+          }
+        ],
+        "chart": true,
+        "callouts": [
+          {
+            "anchor": "part:pot-a",
+            "icon": "knob",
+            "title": "+ Input Knob",
+            "body": "Sets the<br />+ input.",
+            "x": -505,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 90,
+            "leg": 40,
+            "ring": true
+          },
+          {
+            "anchor": "part:u1",
+            "icon": "opamp",
+            "title": "Op-amp",
+            "body": "Compares<br />+ and −.",
+            "x": -160,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 150,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:led-red",
+            "icon": "led",
+            "title": "Output",
+            "body": "Lit while + is<br />the higher.",
+            "x": 210,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 50,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:pot-b",
+            "icon": "knob",
+            "title": "− Input Knob",
+            "body": "Sets the<br />− input.",
+            "x": -505,
+            "y": 0,
+            "w": 238,
+            "side": "right",
+            "at": 50,
+            "leg": 36,
+            "ring": true
+          }
+        ]
+      },
+      "omittedExpressions": 4
+    }
+  ]
+}

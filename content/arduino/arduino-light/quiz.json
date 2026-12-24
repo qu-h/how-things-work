@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "arduino-light",
+  "questions": [
+    {
+      "id": "divider",
+      "type": "single-choice",
+      "objectiveIds": [
+        "sample"
+      ],
+      "prompt": {
+        "vi": "Khi R bằng 10 kΩ, A0 bằng bao nhiêu?",
+        "en": "What is A0 when R is 10 kΩ?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "0 V",
+            "en": "0 V"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "2.5 V",
+            "en": "2.5 V"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "5 V",
+            "en": "5 V"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Hai điện trở bằng nhau chia đôi 5 V.",
+        "en": "Equal resistors split 5 V in half."
+      }
+    },
+    {
+      "id": "equal",
+      "type": "single-choice",
+      "objectiveIds": [
+        "compare"
+      ],
+      "prompt": {
+        "vi": "Mã và ngưỡng đều là 930. D9 ở mức nào?",
+        "en": "Reading and threshold are both 930. What is D9?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "LOW",
+            "en": "LOW"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "HIGH",
+            "en": "HIGH"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "PWM 128",
+            "en": "PWM 128"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Mã phải nhỏ hơn ngưỡng thì LED mới sáng.",
+        "en": "The reading must be strictly below the threshold to light the LED."
+      }
+    },
+    {
+      "id": "dark",
+      "type": "single-choice",
+      "objectiveIds": [
+        "compare"
+      ],
+      "prompt": {
+        "vi": "Tắt đèn bàn ở ngưỡng 400. Điều gì xảy ra?",
+        "en": "Turn off the lamp at threshold 400. What happens?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "LED tắt",
+            "en": "LED off"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Uno tắt",
+            "en": "Uno off"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "LED sáng",
+            "en": "LED on"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Mã tối 10 nhỏ hơn 400 nên D9 lên mức cao.",
+        "en": "The dark code of 10 is below 400, so D9 goes high."
+      }
+    }
+  ]
+}

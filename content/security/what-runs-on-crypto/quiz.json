@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "what-runs-on-crypto",
+  "questions": [
+    {
+      "id": "scope",
+      "type": "single-choice",
+      "objectiveIds": [
+        "trace"
+      ],
+      "prompt": {
+        "vi": "Lớp nào đi từ điện thoại đến ngân hàng?",
+        "en": "Which layer spans phone to bank?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "HTTPS",
+            "en": "HTTPS"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Vô tuyến",
+            "en": "Radio"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Chữ ký của ví",
+            "en": "Wallet signature"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Phiên HTTPS kết thúc tại máy chủ ngân hàng trong sơ đồ.",
+        "en": "The HTTPS session ends at the bank server in this diagram."
+      }
+    },
+    {
+      "id": "pause",
+      "type": "single-choice",
+      "objectiveIds": [
+        "protect"
+      ],
+      "prompt": {
+        "vi": "Khi bảo trì, lớp nào vẫn hoạt động?",
+        "en": "Which protection remains during maintenance?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Phiên ngân hàng",
+            "en": "Bank session"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Liên kết vô tuyến",
+            "en": "Radio link"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Xác thực thẻ",
+            "en": "Card authentication"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "SIM đã có bí mật dùng chung với nhà mạng.",
+        "en": "The SIM already shares a secret with the carrier."
+      }
+    },
+    {
+      "id": "public",
+      "type": "single-choice",
+      "objectiveIds": [
+        "protect"
+      ],
+      "prompt": {
+        "vi": "Cần gì để kiểm tra giao dịch công khai do khóa tương ứng ký?",
+        "en": "What lets peers verify a public transaction against its signing key?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Ẩn số tiền",
+            "en": "Hide the amount"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Đếm số trạm",
+            "en": "Count towers"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Kiểm tra chữ ký",
+            "en": "Verify the signature"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Người nhận dùng khóa công khai để kiểm tra chữ ký trên dữ liệu.",
+        "en": "Recipients use the public key to verify the signature over the data."
+      }
+    }
+  ]
+}

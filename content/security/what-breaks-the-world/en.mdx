@@ -1,0 +1,45 @@
+## Learning objectives
+
+- Distinguish confidentiality risks from outages.
+- Choose controls that limit the impact of failure.
+
+## Prerequisites
+
+Review Post-Quantum TLS and Post-Quantum Signatures.
+
+## Theory
+
+A shop can lose the ability to take payments while the bank still serves other customers. Trace one transaction end to end, then look for services that share a component.
+
+Separate three questions. Who can read the data? Who can change it? Can users get service when needed? Each question requires its own check.
+
+## Step by step
+
+1. **Seven services** — Count the services along the payment path.
+2. **Random keys** — Check whether the service count changes.
+3. **Protection lifetime** — Distinguish uptime from confidentiality lifetime.
+4. **Uneven rollout** — Find the endpoint that is not ready.
+5. **Library defect** — Subtract two services from the previous count.
+6. **Independent confirmation** — Explain how a pause can be protective.
+7. **A familiar voice** — Choose evidence independent of the incoming call.
+8. **One update source** — Find the service protected by staged deployment.
+9. **Read the map** — Name the four paused services.
+10. **Recovery rehearsal** — State a condition for reopening email.
+11. **Protect the recovery account** — Identify the priority account if a phone is lost.
+12. **Verify before reopening** — Compare the payment path with the opening step.
+
+## Experiment
+
+Pause at step 4. Predict the count if only email used the faulty library. Advance to step 5. An isolated defect would leave 5 services online, while the shared dependency leaves 4. Explain the difference using the diagram.
+
+## Common misconceptions
+
+A responsive system can lose confidentiality. Conversely, operators may deliberately pause a service to protect data.
+
+## Glossary
+
+A shared dependency supports multiple services. A staged rollout expands only after checks on a smaller group.
+
+## Model limitations
+
+Pauses accumulate in one hypothetical scenario. Arrows indicate dependencies under discussion even for paused services. Counts are neither real-world statistics nor safety probabilities.

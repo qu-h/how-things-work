@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "quantum-headlines",
+  "questions": [
+    {
+      "id": "compare",
+      "type": "single-choice",
+      "objectiveIds": [
+        "compare"
+      ],
+      "prompt": {
+        "vi": "Dấu hiệu nào cho biết đây là dự báo?",
+        "en": "What signals a projection?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Điều kiện về thiết bị tương lai",
+            "en": "A future hardware condition"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Bảng đo đã công bố",
+            "en": "Published measurements"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Tên tác giả",
+            "en": "An author name"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Kết quả phụ thuộc thiết bị giả định.",
+        "en": "The result depends on assumed hardware."
+      }
+    },
+    {
+      "id": "evidence",
+      "type": "single-choice",
+      "objectiveIds": [
+        "respond"
+      ],
+      "prompt": {
+        "vi": "Ba trang đăng lại một ảnh cho ta mấy lần tái lập độc lập?",
+        "en": "How many independent replications do three reposts provide?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Ba",
+            "en": "Three"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Không lần nào",
+            "en": "None"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Hai",
+            "en": "Two"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Đăng lại không tạo phép đo mới.",
+        "en": "Reposting creates no new measurement."
+      }
+    },
+    {
+      "type": "single-choice",
+      "objectiveIds": [
+        "respond"
+      ],
+      "prompt": {
+        "vi": "Khi còn thiếu dữ liệu, nên làm gì?",
+        "en": "What can a team do while evidence is missing?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Xác nhận tin đồn",
+            "en": "Confirm the rumor"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Dừng mọi dịch vụ",
+            "en": "Stop all services"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Kiểm kê nơi dùng mật mã",
+            "en": "Inventory cryptographic uses"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Kiểm kê hỗ trợ chuyển đổi ngay cả khi tin sai.",
+        "en": "An inventory supports migration even if the story is false."
+      },
+      "id": "action"
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "lessonId": "flasher",
+  "courseId": "electronics",
+  "moduleId": "capacitors",
+  "order": 8,
+  "kind": "lesson",
+  "action": "new",
+  "family": "circuit",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "electronics-101-six.vercel.app",
+      "sourceId": "flasher",
+      "url": "https://electronics-101-six.vercel.app/flasher"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://electronics-101-six.vercel.app/flasher",
+      "sourceUrl": "https://electronics-101-six.vercel.app/",
+      "routeRevalidated": true,
+      "sourceFile": "original/assets/index-D5regKeS.js",
+      "data": {
+        "id": "flasher",
+        "title": "Two flashing LEDs",
+        "cardTitle": "9. Two flashing<br />LEDs",
+        "thumb": "flasher",
+        "heading": "Two flashing LEDs: the astable",
+        "lede": "With two transistors and two capacitors, two LEDs take turns on their own for as long as the power is on. While one transistor is on, the other’s base slowly climbs back up through its 47 kΩ as a capacitor charges; at 0.7 V it switches on, and its capacitor kicks the first one off. Bigger capacitors, slower flashing — and each capacitor sets how long one LED stays lit.",
+        "features": [
+          [
+            "transistor",
+            "Two transistors switching each other"
+          ],
+          [
+            "cap",
+            "Each capacitor sets one LED’s time"
+          ],
+          [
+            "wave",
+            "The chart shows both bases climbing to 0.7 V"
+          ]
+        ],
+        "params": [
+          null,
+          null
+        ],
+        "live": true,
+        "chart": true,
+        "callouts": [
+          {
+            "anchor": "part:battery",
+            "icon": "battery",
+            "title": "Power Supply",
+            "body": "A steady 3 V.<br />Click it to switch on.",
+            "x": -505,
+            "y": -372,
+            "w": 250,
+            "side": "bottom",
+            "at": 90,
+            "leg": 40,
+            "ring": true
+          },
+          {
+            "anchor": "part:t1",
+            "icon": "npn",
+            "title": "Q1",
+            "body": "On while the red<br />LED is lit.",
+            "x": -170,
+            "y": -372,
+            "w": 230,
+            "side": "bottom",
+            "at": 140,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:t2",
+            "icon": "npn",
+            "title": "Q2",
+            "body": "On while the green<br />LED is lit.",
+            "x": 160,
+            "y": -372,
+            "w": 230,
+            "side": "bottom",
+            "at": 60,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:c1",
+            "icon": "cap",
+            "title": "C1",
+            "body": "Sets how long the<br />red LED stays on.",
+            "x": -505,
+            "y": 0,
+            "w": 238,
+            "side": "right",
+            "at": 50,
+            "leg": 36,
+            "ring": true
+          },
+          {
+            "anchor": "part:c2",
+            "icon": "cap",
+            "title": "C2",
+            "body": "Sets the green<br />LED’s time.",
+            "x": 250,
+            "y": 0,
+            "w": 238,
+            "side": "left",
+            "at": 50,
+            "leg": 30,
+            "ring": true
+          }
+        ]
+      },
+      "omittedExpressions": 8
+    }
+  ]
+}

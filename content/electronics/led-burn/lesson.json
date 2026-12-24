@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "led-burn",
+  "slug": "led-burn",
+  "courseId": "electronics",
+  "moduleId": "leds-diodes",
+  "order": 3,
+  "title": {
+    "vi": "Khi dòng qua LED quá lớn",
+    "en": "LED overcurrent"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 7,
+  "prerequisites": [
+    "led-colours"
+  ],
+  "renderer": "2d",
+  "simulationId": "led-burn",
+  "parameters": [
+    {
+      "id": "ohms",
+      "type": "select",
+      "default": "r220",
+      "label": {
+        "vi": "Điện trở nối tiếp",
+        "en": "Series resistance"
+      },
+      "options": [
+        {
+          "value": "r220",
+          "label": {
+            "vi": "220 Ω",
+            "en": "220 Ω"
+          }
+        },
+        {
+          "value": "r100",
+          "label": {
+            "vi": "100 Ω",
+            "en": "100 Ω"
+          }
+        },
+        {
+          "value": "r47",
+          "label": {
+            "vi": "47 Ω",
+            "en": "47 Ω"
+          }
+        },
+        {
+          "value": "wire",
+          "label": {
+            "vi": "Dây nối",
+            "en": "Wire link"
+          }
+        }
+      ]
+    },
+    {
+      "id": "after",
+      "type": "toggle",
+      "default": false,
+      "label": {
+        "vi": "Quan sát sau một giây",
+        "en": "Observe after one second"
+      }
+    }
+  ],
+  "steps": [
+    "limit",
+    "edge",
+    "link"
+  ],
+  "learningObjectives": [
+    {
+      "id": "limit",
+      "text": {
+        "vi": "Chọn điện trở để giảm dòng.",
+        "en": "Choose a resistor to reduce current."
+      }
+    },
+    {
+      "id": "edge",
+      "text": {
+        "vi": "Nhận biết khi vượt dòng tham chiếu.",
+        "en": "Recognise when current exceeds the reference."
+      }
+    },
+    {
+      "id": "link",
+      "text": {
+        "vi": "Giải thích hậu quả khi bỏ điện trở.",
+        "en": "Explain the effect of removing the resistor."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Electronics 101 — Too much current",
+      "url": "https://electronics-101-six.vercel.app/led-burn",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Adafruit — All About LEDs: Forward Voltage and KVL",
+      "url": "https://learn.adafruit.com/all-about-leds/forward-voltage-and-kvl",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

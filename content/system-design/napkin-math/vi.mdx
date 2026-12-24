@@ -1,0 +1,39 @@
+## Mục tiêu học tập
+
+Ước lượng tải đỉnh, số máy và dung lượng ảnh từ hoạt động hằng ngày.
+
+## Kiến thức cần có
+
+Dùng đơn vị thập phân. Mỗi bậc từ KB đến MB, GB, TB và PB lớn gấp 1.000 lần bậc trước.
+
+## Lý thuyết
+
+Lấy số người nhân số thao tác rồi chia cho thời gian quan sát. Dùng tải đỉnh để chọn số máy. Tính riêng lượng dữ liệu giữ lại và lượng gửi đi vì cùng một ảnh có thể được xem nhiều lần.
+
+## Từng bước thực hành
+
+1. Xác định dữ kiện còn thiếu để tính tải.
+2. Kiểm tra phép chia bằng số giây thật trong ngày.
+3. Nhân trung bình chưa làm tròn với ba.
+4. Tính tải mỗi máy nếu một máy dừng.
+5. Đọc chỉ số trước khi nhân ba bản.
+6. Thử chia lại cho 86.400 giây để được khoảng 18,5 Gbit/s.
+7. Tách phần mô tả khỏi tệp ảnh gốc.
+8. Đổi hai thời gian đọc sang nano giây rồi so sánh.
+9. Nêu chỉ số thay đổi khi tăng gấp đôi kích thước ảnh gốc.
+
+## Thí nghiệm
+
+So sánh cảnh cao điểm và cảnh cụm máy. Nếu mất một máy, chín máy còn lại nhận khoảng 778 lượt mỗi giây mỗi máy. Thử mất bốn máy và đối chiếu với giới hạn 1.000.
+
+## Ngộ nhận thường gặp
+
+730 TB chỉ tính một bản. Nhân bản tăng dung lượng lưu trữ dù số ảnh người dùng thấy không đổi.
+
+## Thuật ngữ
+
+DAU là số người dùng hoạt động mỗi ngày. Băng thông đo lượng dữ liệu truyền mỗi giây. Một byte có tám bit.
+
+## Giới hạn mô hình
+
+Hệ số đỉnh, công suất máy và thời gian đọc đều là giả định minh họa. Mô hình tách yêu cầu ứng dụng khỏi lượt tải ảnh và bỏ qua chi phí quản lý bộ nhớ, xóa ảnh và nén.

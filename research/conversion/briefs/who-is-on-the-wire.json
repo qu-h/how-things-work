@@ -1,0 +1,411 @@
+{
+  "lessonId": "who-is-on-the-wire",
+  "courseId": "security",
+  "moduleId": "stakes",
+  "order": 2,
+  "kind": "lesson",
+  "action": "new",
+  "family": "scene",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "well-kept-secrets.vercel.app",
+      "sourceId": "who-is-on-the-wire",
+      "url": "https://well-kept-secrets.vercel.app/#/who-is-on-the-wire/1"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "who-is-on-the-wire",
+        "title": "Who’s on the Wire",
+        "summary": "Follow one message from a café to a bank, and meet everyone who handles it.",
+        "minutes": 10,
+        "level": "beginner",
+        "metrics": [
+          "hops",
+          "eveReads",
+          "malloryChanges"
+        ],
+        "legend": [
+          "letter",
+          "tampered",
+          "sealed"
+        ],
+        "goals": [
+          {
+            "text": "The hands a message passes through",
+            "step": 1
+          },
+          {
+            "text": "Eve, who listens",
+            "step": 3
+          },
+          {
+            "text": "Mallory, who changes, fakes and blocks",
+            "step": 4
+          },
+          {
+            "text": "Why the internet started without locks",
+            "step": 7
+          },
+          {
+            "text": "Locking the message, not the wire",
+            "step": 8
+          }
+        ],
+        "steps": [
+          {
+            "short": "One message",
+            "chapter": "setup",
+            "title": "One message",
+            "body": [
+              "Alice is in a café, on the café’s Wi-Fi. She asks her bank for her balance, and a moment later the answer is on her screen.",
+              "It feels like a private line from her phone to the bank. It isn’t."
+            ],
+            "metrics": {
+              "hops": 1,
+              "eveReads": "—",
+              "malloryChanges": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "direct"
+                  ],
+                  "kind": "letter",
+                  "caption": "balance?",
+                  "rate": 0.6,
+                  "bounce": true
+                }
+              ]
+            }
+          },
+          {
+            "short": "Never one wire",
+            "chapter": "insight",
+            "title": "It’s never one wire",
+            "body": [
+              "The message goes from Alice’s phone to the café’s Wi-Fi router, to the café’s internet provider (ISP), to an <b>internet exchange</b> where networks hand traffic to each other, to the bank’s provider, and finally to the bank.",
+              "Each of those is a machine run by people Alice will never meet. Across the world there can be many more hops."
+            ],
+            "changes": [
+              "+ four networks in between"
+            ],
+            "metrics": {
+              "hops": 4
+            },
+            "scene": {
+              "entities": {},
+              "flows": [
+                {
+                  "route": [
+                    "ar",
+                    "ri",
+                    "ix",
+                    "ib",
+                    "bb"
+                  ],
+                  "kind": "letter",
+                  "rate": 0.8,
+                  "bounce": true
+                }
+              ]
+            }
+          },
+          {
+            "short": "Every hop",
+            "chapter": "problem",
+            "title": "Every hop can read it",
+            "body": [
+              "To pass a message on, each machine has to look at where it is going. If the message itself is an open letter, each one can read the rest too: the balance, the password, the payment.",
+              "Usually nobody looks. But nothing stops them, and any one of these machines can be hacked."
+            ],
+            "callout": {
+              "kind": "warn",
+              "text": "A message is only as private as the least trustworthy machine on its path, and Alice can’t choose the path."
+            },
+            "metrics": {
+              "eveReads": "yes"
+            },
+            "scene": {
+              "entities": {},
+              "flows": [
+                {
+                  "route": [
+                    "ar",
+                    "ri",
+                    "ix",
+                    "ib",
+                    "bb"
+                  ],
+                  "kind": "letter",
+                  "rate": 0.8,
+                  "bounce": true
+                }
+              ]
+            }
+          },
+          {
+            "short": "Eve",
+            "chapter": "setup",
+            "title": "Meet Eve",
+            "body": [
+              "Eve sits at the next table, on the same Wi-Fi, with headphones on. Radio goes everywhere in range, so she can record every message in the air without touching anything.",
+              "Her box of copies fills up. Alice notices nothing, because nothing about her messages has changed."
+            ],
+            "changes": [
+              "+ Eve, copying the Wi-Fi"
+            ],
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "ar",
+                    "ri",
+                    "ix",
+                    "ib",
+                    "bb"
+                  ],
+                  "kind": "letter",
+                  "rate": 0.8,
+                  "bounce": true
+                },
+                {
+                  "route": [
+                    "ar",
+                    "tap"
+                  ],
+                  "kind": "letter",
+                  "rate": 0.8
+                }
+              ]
+            }
+          },
+          {
+            "short": "Mallory",
+            "chapter": "setup",
+            "title": "Meet Mallory",
+            "body": [
+              "Mallory doesn’t just listen. She tricks Alice’s phone into sending everything through her first, then passes it on, so the connection still works.",
+              "Now she can rewrite what passes. Alice sends “Pay Bob $10”. The bank receives “Pay Mallory $1,000”."
+            ],
+            "changes": [
+              "+ Mallory in the middle",
+              "~ the route bends through her"
+            ],
+            "metrics": {
+              "hops": 5,
+              "malloryChanges": "yes"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "am"
+                  ],
+                  "kind": "letter",
+                  "caption": "Pay Bob $10",
+                  "rate": 0.6
+                },
+                {
+                  "route": [
+                    "mr",
+                    "ri",
+                    "ix",
+                    "ib",
+                    "bb"
+                  ],
+                  "kind": "tampered",
+                  "caption": "Pay Mallory $1,000",
+                  "rate": 0.6
+                }
+              ]
+            }
+          },
+          {
+            "short": "Pretend",
+            "chapter": "problem",
+            "title": "…who can also pretend",
+            "body": [
+              "Mallory doesn’t even have to pass the message on. She can answer it herself, with a page that looks exactly like the bank’s: “Please log in again.”",
+              "If nothing proves which bank is on the other end, Alice types her password into Mallory’s fake."
+            ],
+            "changes": [
+              "+ a fake bank, run by Mallory"
+            ],
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "am"
+                  ],
+                  "kind": "letter",
+                  "caption": "log in again?",
+                  "rate": 0.7,
+                  "bounce": true
+                }
+              ]
+            }
+          },
+          {
+            "short": "Block",
+            "chapter": "problem",
+            "title": "…or just block",
+            "body": [
+              "Or Mallory can simply drop everything. The messages leave Alice and never arrive, and the bank is unreachable from this café.",
+              "So the person in the middle can do three things: read, change (or fake), and block."
+            ],
+            "changes": [
+              "~ Mallory drops every message"
+            ],
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "am"
+                  ],
+                  "kind": "letter",
+                  "rate": 0.8
+                }
+              ]
+            }
+          },
+          {
+            "short": "Built on trust",
+            "chapter": "insight",
+            "title": "Built on trust",
+            "body": [
+              "Why is it like this? In 1969 the <b>ARPANET</b>, the network the internet grew from, linked four sites: UCLA, the Stanford Research Institute, UC Santa Barbara and the University of Utah. Its users were researchers who knew and trusted each other.",
+              "So it carried open letters, with no lock and no proof of who sent what. Locks were added on top, decades later, while the network underneath still passes messages along by trust."
+            ],
+            "changes": [
+              "− Mallory"
+            ],
+            "metrics": {
+              "hops": 4
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "ar",
+                    "ri",
+                    "ix",
+                    "ib",
+                    "bb"
+                  ],
+                  "kind": "letter",
+                  "rate": 0.8,
+                  "bounce": true
+                },
+                {
+                  "route": [
+                    "ar",
+                    "tap"
+                  ],
+                  "kind": "letter",
+                  "rate": 0.8
+                }
+              ]
+            }
+          },
+          {
+            "short": "Lock it",
+            "chapter": "solution",
+            "title": "Lock the message, not the wire",
+            "body": [
+              "Nobody can make every network on the path trustworthy. So Alice’s phone and the bank seal the message themselves, end to end, with <b>HTTPS</b>: everyone on the way still carries it, but sees only noise.",
+              "If Mallory changes a sealed message, the seal breaks and the bank throws it away. A fake bank can’t prove it is the bank. What Mallory can still do is block."
+            ],
+            "callout": {
+              "kind": "next",
+              "text": "How two strangers can seal a message without ever meeting is the story of the next two modules."
+            },
+            "changes": [
+              "+ a seal from Alice to the bank",
+              "~ every hop sees noise"
+            ],
+            "metrics": {
+              "hops": 5,
+              "eveReads": "no",
+              "malloryChanges": "detected"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "am",
+                    "mr",
+                    "ri",
+                    "ix",
+                    "ib",
+                    "bb"
+                  ],
+                  "kind": "sealed",
+                  "rate": 0.8,
+                  "bounce": true
+                },
+                {
+                  "route": [
+                    "tap"
+                  ],
+                  "kind": "sealed",
+                  "rate": 0.5
+                }
+              ]
+            }
+          },
+          {
+            "short": "Recap",
+            "chapter": "recap",
+            "title": "Recap",
+            "body": [
+              "A message passes through many hands. <b>Eve</b> reads, <b>Mallory</b> changes, fakes or blocks, and Alice can’t pick the path. So the message is sealed end to end, and the path doesn’t need to be trusted.",
+              "The scorecard: a seal holds against brute force. A future quantum computer could open messages recorded today, unless the seal is post-quantum. Bugs, and people tricked into ignoring warnings, still get around it."
+            ],
+            "metrics": {
+              "hops": 4
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "ar",
+                    "ri",
+                    "ix",
+                    "ib",
+                    "bb"
+                  ],
+                  "kind": "sealed",
+                  "rate": 0.8,
+                  "bounce": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "omittedExpressions": 67
+    }
+  ]
+}

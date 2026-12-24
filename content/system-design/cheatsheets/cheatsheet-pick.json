@@ -1,0 +1,1219 @@
+{
+  "schemaVersion": 1,
+  "id": "cheatsheet-pick",
+  "courseId": "system-design",
+  "title": {
+    "vi": "Nên chọn phương án nào?",
+    "en": "Which one do I pick?"
+  },
+  "summary": {
+    "vi": "So sánh các lựa chọn thiết kế qua câu hỏi quyết định từng trường hợp. Hãy dựa vào đặc tính hệ thống cần đảm bảo.",
+    "en": "The choices that come up in every design, each with the question that decides it. There is rarely a best answer, only the properties your system needs."
+  },
+  "sections": [
+    {
+      "kind": "path",
+      "title": {
+        "vi": "Sáu câu hỏi trước khi chọn",
+        "en": "Six questions before any choice"
+      },
+      "note": {
+        "vi": "Trả lời sáu câu này thường đủ để thu hẹp lựa chọn.",
+        "en": "Most “which one?” questions answer themselves once these are settled."
+      },
+      "steps": [
+        {
+          "title": {
+            "vi": "Hệ thống phải làm gì?",
+            "en": "What must it do?"
+          },
+          "text": {
+            "vi": "Tách yêu cầu bắt buộc, yêu cầu nên có và phần ngoài phạm vi.",
+            "en": "Musts, shoulds, and what is out of scope."
+          },
+          "see": {
+            "lessonId": "design-url-shortener",
+            "step": "brief"
+          }
+        },
+        {
+          "title": {
+            "vi": "Quy mô bao nhiêu?",
+            "en": "How much of it?"
+          },
+          "text": {
+            "vi": "Ước tính số yêu cầu mỗi giây lúc cao điểm và số byte mỗi năm.",
+            "en": "Requests a second, at peak. Bytes a year."
+          },
+          "see": {
+            "lessonId": "napkin-math",
+            "step": "average"
+          }
+        },
+        {
+          "title": {
+            "vi": "Đọc nhiều hay ghi nhiều?",
+            "en": "Reads or writes?"
+          },
+          "text": {
+            "vi": "Tỷ lệ đọc trên ghi định hướng kiến trúc.",
+            "en": "The ratio picks the shape of the design."
+          },
+          "see": {
+            "lessonId": "design-url-shortener",
+            "step": "volume"
+          }
+        },
+        {
+          "title": {
+            "vi": "Việc nào có thể chờ?",
+            "en": "What may be late?"
+          },
+          "text": {
+            "vi": "Đưa việc chưa cần kết quả ngay vào hàng đợi.",
+            "en": "Anything that can wait can be queued."
+          },
+          "see": {
+            "lessonId": "design-news-feed",
+            "step": "goal"
+          }
+        },
+        {
+          "title": {
+            "vi": "Điều gì tuyệt đối không được sai?",
+            "en": "What may never be wrong?"
+          },
+          "text": {
+            "vi": "Xác định yêu cầu nhất quán cho tiền, tồn kho và tin nhắn.",
+            "en": "Money, stock, messages: pay for consistency there."
+          },
+          "see": {
+            "lessonId": "design-chat",
+            "step": "goal"
+          }
+        },
+        {
+          "title": {
+            "vi": "Đâu là điểm nghẽn đầu tiên?",
+            "en": "What breaks first?"
+          },
+          "text": {
+            "vi": "Bắt đầu đơn giản, xử lý điểm nghẽn rồi đánh giá lại.",
+            "en": "Start simple. Fix that one thing. Repeat."
+          },
+          "see": {
+            "lessonId": "design-url-shortener",
+            "step": "baseline"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "lookup",
+      "title": {
+        "vi": "Công suất · Nâng cấp máy hay thêm máy?",
+        "en": "Capacity · Scale up or scale out?"
+      },
+      "note": {
+        "vi": "Ưu tiên nâng cấp khi còn rẻ và đơn giản. Khi chạm giới hạn, hãy thêm máy.",
+        "en": "Scale up while it is cheap and simple, then scale out."
+      },
+      "rows": [
+        {
+          "when": {
+            "vi": "Cần thêm công suất ngay, chi phí còn thấp và chưa muốn sửa mã.",
+            "en": "It is still cheap, and you need capacity today with no code changes"
+          },
+          "use": {
+            "vi": "Nâng cấp máy hiện có",
+            "en": "Up: a bigger machine"
+          },
+          "see": {
+            "lessonId": "vertical-horizontal",
+            "step": "upgrade"
+          }
+        },
+        {
+          "when": {
+            "vi": "Đã gần chạm cấu hình lớn nhất hoặc cần duy trì dịch vụ khi một máy hỏng.",
+            "en": "You are near the biggest machine, or one failure must not be an outage"
+          },
+          "use": {
+            "vi": "Thêm máy",
+            "en": "Out: more machines"
+          },
+          "see": {
+            "lessonId": "vertical-horizontal",
+            "step": "pool"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Xem thêm · Nâng cấp máy hay thêm máy?",
+        "en": "Further reading · Scale up or scale out?"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Tổng kết cách mở rộng",
+            "en": "Scaling recap"
+          },
+          "see": {
+            "lessonId": "vertical-horizontal",
+            "step": "recap"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "lookup",
+      "title": {
+        "vi": "Công suất · Cache, bản sao đọc, CDN hay phân mảnh?",
+        "en": "Capacity · Cache, replica, CDN or shard?"
+      },
+      "note": {
+        "vi": "Xác định tài nguyên nào cạn trước. Thêm máy chạy ứng dụng không giải quyết được cơ sở dữ liệu quá tải.",
+        "en": "Ask what is out of capacity first. More app servers do nothing for a busy database."
+      },
+      "rows": [
+        {
+          "when": {
+            "vi": "Một số ít kết quả được đọc đi đọc lại.",
+            "en": "The same few answers are read over and over"
+          },
+          "use": {
+            "vi": "Bộ nhớ đệm (cache)",
+            "en": "A cache"
+          },
+          "see": {
+            "lessonId": "caching",
+            "step": "repeat"
+          }
+        },
+        {
+          "when": {
+            "vi": "Tổng tải đọc từ nhiều loại truy vấn vượt sức một cơ sở dữ liệu.",
+            "en": "Reads of all kinds outgrow one database"
+          },
+          "use": {
+            "vi": "Bản sao phục vụ đọc",
+            "en": "Read replicas"
+          },
+          "see": {
+            "lessonId": "replication",
+            "step": "route"
+          }
+        },
+        {
+          "when": {
+            "vi": "Nhiều người ở xa máy chủ cùng tải những tệp giống nhau.",
+            "en": "The same files, far from the people asking"
+          },
+          "use": {
+            "vi": "Mạng phân phối nội dung (CDN)",
+            "en": "A CDN"
+          },
+          "see": {
+            "lessonId": "cdn",
+            "step": "distance"
+          }
+        },
+        {
+          "when": {
+            "vi": "Lượng ghi hoặc dung lượng dữ liệu vượt giới hạn một máy.",
+            "en": "Writes or data outgrow one machine"
+          },
+          "use": {
+            "vi": "Phân mảnh",
+            "en": "Shards"
+          },
+          "see": {
+            "lessonId": "sharding",
+            "step": "single"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "lookup",
+      "title": {
+        "vi": "Công suất · Giữ phiên trên một máy hay chia sẻ trạng thái?",
+        "en": "Capacity · Sticky sessions or shared state?"
+      },
+      "note": {
+        "vi": "Muốn thêm bớt máy tùy ý, hãy đưa trạng thái phiên ra ngoài máy ứng dụng.",
+        "en": "If servers should come and go freely, the state has to live outside them."
+      },
+      "rows": [
+        {
+          "when": {
+            "vi": "Cần giải pháp tạm chỉ đổi cấu hình cân bằng tải và chấp nhận người dùng mất phiên nếu máy hỏng.",
+            "en": "A stopgap: only a load balancer setting changes, and a dead server logs its users out"
+          },
+          "use": {
+            "vi": "Gắn phiên với một máy",
+            "en": "Sticky sessions"
+          },
+          "see": {
+            "lessonId": "stateless",
+            "step": "sticky"
+          }
+        },
+        {
+          "when": {
+            "vi": "Cần thu hồi phiên ngay và chấp nhận thêm một lần tra cứu mỗi yêu cầu.",
+            "en": "You want to revoke sessions at once, and one more lookup per request is fine"
+          },
+          "use": {
+            "vi": "Kho phiên dùng chung",
+            "en": "A session store"
+          },
+          "see": {
+            "lessonId": "stateless",
+            "step": "shared"
+          }
+        },
+        {
+          "when": {
+            "vi": "Muốn xác minh tại chỗ và chấp nhận token còn hiệu lực đến khi hết hạn.",
+            "en": "You want no lookup at all, and can live with tokens that last until they expire"
+          },
+          "use": {
+            "vi": "Token có chữ ký",
+            "en": "Signed tokens"
+          },
+          "see": {
+            "lessonId": "stateless",
+            "step": "token"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "lookup",
+      "title": {
+        "vi": "Dữ liệu · Chọn cơ sở dữ liệu nào?",
+        "en": "Data · Which database?"
+      },
+      "note": {
+        "vi": "Dữ liệu cần liên kết, cấu trúc linh hoạt hay tốc độ tra cứu theo khóa?",
+        "en": "What does this data need: relations, flexibility, or raw lookup speed?"
+      },
+      "rows": [
+        {
+          "when": {
+            "vi": "Cần nối bảng, giao dịch trên nhiều hàng hoặc chưa rõ kiểu truy cập.",
+            "en": "You need joins or transactions across rows. Also when unsure"
+          },
+          "use": {
+            "vi": "Cơ sở dữ liệu quan hệ",
+            "en": "Relational"
+          },
+          "see": {
+            "lessonId": "sql-nosql",
+            "step": "cost"
+          }
+        },
+        {
+          "when": {
+            "vi": "Các bản ghi có cấu trúc khác nhau và thường được đọc trọn vẹn.",
+            "en": "Records have different shapes and are read whole"
+          },
+          "use": {
+            "vi": "Kho tài liệu",
+            "en": "Document"
+          },
+          "see": {
+            "lessonId": "sql-nosql",
+            "step": "mix"
+          }
+        },
+        {
+          "when": {
+            "vi": "Mọi lượt truy cập đều dựa vào một khóa.",
+            "en": "Every access is by one key"
+          },
+          "use": {
+            "vi": "Kho khóa–giá trị",
+            "en": "Key–value"
+          }
+        },
+        {
+          "when": {
+            "vi": "Có nhu cầu đặc thù như tìm kiếm, phân tích, chuỗi thời gian hoặc lưu tệp.",
+            "en": "One workload clearly doesn’t fit: search, analytics, time series, files"
+          },
+          "use": {
+            "vi": "Kho chuyên dụng",
+            "en": "A specialist"
+          },
+          "see": {
+            "lessonId": "sql-nosql",
+            "step": "special"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "lookup",
+      "title": {
+        "vi": "Dữ liệu · Sao chép đồng bộ hay bất đồng bộ?",
+        "en": "Data · Asynchronous or synchronous replication?"
+      },
+      "note": {
+        "vi": "Mục tiêu điểm khôi phục (RPO) cho biết có thể mất tối đa bao nhiêu dữ liệu tính theo thời gian.",
+        "en": "How much confirmed data can you afford to lose? That is your RPO."
+      },
+      "rows": [
+        {
+          "when": {
+            "vi": "Cần ghi nhanh và chấp nhận mất những thay đổi cuối cùng khi máy gặp sự cố.",
+            "en": "Fast writes matter, and losing the last moments in a crash is acceptable"
+          },
+          "use": {
+            "vi": "Bất đồng bộ",
+            "en": "Asynchronous"
+          },
+          "see": {
+            "lessonId": "replication",
+            "step": "own"
+          }
+        },
+        {
+          "when": {
+            "vi": "Dữ liệu đã xác nhận phải còn trên bản sao khi mất nút chính.",
+            "en": "A confirmed write must survive losing the leader"
+          },
+          "use": {
+            "vi": "Đồng bộ",
+            "en": "Synchronous"
+          },
+          "see": {
+            "lessonId": "redundancy",
+            "step": "targets"
+          }
+        },
+        {
+          "when": {
+            "vi": "Dùng một bản sao đồng bộ để bảo vệ dữ liệu và các bản bất đồng bộ để phục vụ đọc.",
+            "en": "The common middle: one synchronous follower for safety, the rest for speed"
+          },
+          "use": {
+            "vi": "Kết hợp",
+            "en": "One of each"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "lookup",
+      "title": {
+        "vi": "Dữ liệu · Chia theo khoảng hay theo hàm băm?",
+        "en": "Data · Shard by range or by hash?"
+      },
+      "note": {
+        "vi": "Cố gắng để truy vấn quan trọng nhất chỉ cần đọc một phân mảnh.",
+        "en": "Which query matters most? It should touch one shard."
+      },
+      "rows": [
+        {
+          "when": {
+            "vi": "Cần truy vấn một khoảng khóa và các lượt ghi không dồn về một đầu.",
+            "en": "You need range queries on the key, and writes don’t all land at one end"
+          },
+          "use": {
+            "vi": "Theo khoảng",
+            "en": "Range"
+          },
+          "see": {
+            "lessonId": "sharding",
+            "step": "skew"
+          }
+        },
+        {
+          "when": {
+            "vi": "Khóa tăng tuần tự như mã số hoặc ngày tháng nhưng tải cần phân bố đều.",
+            "en": "Keys arrive in order (ids, dates) and must spread evenly"
+          },
+          "use": {
+            "vi": "Theo hàm băm",
+            "en": "Hash"
+          },
+          "see": {
+            "lessonId": "sharding",
+            "step": "hash"
+          }
+        },
+        {
+          "when": {
+            "vi": "Thường xuyên thêm bớt máy và muốn trung bình chỉ khoảng 1/N số khóa phải chuyển.",
+            "en": "Servers change often and roughly 1/N of keys should move on average."
+          },
+          "use": {
+            "vi": "Vòng băm",
+            "en": "A hash ring"
+          },
+          "see": {
+            "lessonId": "consistent-hashing",
+            "step": "join"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Xem thêm · Chia theo khoảng hay theo hàm băm?",
+        "en": "Further reading · Shard by range or by hash?"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Truy vấn qua nhiều phân mảnh",
+            "en": "Cross-shard queries"
+          },
+          "see": {
+            "lessonId": "sharding",
+            "step": "gather"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "lookup",
+      "title": {
+        "vi": "Dữ liệu · Nhất quán hay sẵn sàng khi mạng bị chia cắt?",
+        "en": "Data · Consistent or available?"
+      },
+      "note": {
+        "vi": "Chọn cho từng thao tác. Chỉ yêu cầu mức đảm bảo đủ để giữ đúng cam kết với người dùng.",
+        "en": "Pick per operation, not per system. Choose the weakest promise your users won’t notice."
+      },
+      "rows": [
+        {
+          "when": {
+            "vi": "Câu trả lời sai gây thiệt hại khi thanh toán, xem số dư, kiểm kho hoặc đặt chỗ.",
+            "en": "A wrong answer costs money: payments, balances, stock, bookings"
+          },
+          "use": {
+            "vi": "Ưu tiên nhất quán, có thể từ chối",
+            "en": "Consistent: refuse"
+          },
+          "see": {
+            "lessonId": "cap",
+            "step": "consistent"
+          }
+        },
+        {
+          "when": {
+            "vi": "Có thể chấp nhận sai khác ngắn hạn ở lượt thích, lượt xem, giỏ hàng hoặc bảng tin.",
+            "en": "A brief disagreement is fine: likes, view counts, carts, feeds"
+          },
+          "use": {
+            "vi": "Ưu tiên sẵn sàng, tiếp tục trả lời",
+            "en": "Available: answer"
+          },
+          "see": {
+            "lessonId": "cap",
+            "step": "available"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Xem thêm · Nhất quán hay sẵn sàng khi mạng bị chia cắt?",
+        "en": "Further reading · Consistent or available?"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Chọn theo thao tác",
+            "en": "Per-operation choices"
+          },
+          "see": {
+            "lessonId": "cap",
+            "step": "operations"
+          }
+        },
+        {
+          "text": {
+            "vi": "Nhất quán trong phiên",
+            "en": "Session consistency"
+          },
+          "see": {
+            "lessonId": "cap",
+            "step": "session"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "lookup",
+      "title": {
+        "vi": "Dữ liệu · Khóa, cập nhật nguyên tử hay kiểm tra phiên bản?",
+        "en": "Data · Lock, atomic update or version check?"
+      },
+      "note": {
+        "vi": "Dù chọn cách nào, hãy thêm ràng buộc tại cơ sở dữ liệu để bảo vệ quy tắc nghiệp vụ.",
+        "en": "Whichever you pick, back the rule with a constraint in the database."
+      },
+      "rows": [
+        {
+          "when": {
+            "vi": "Cần đọc, quyết định trong mã rồi ghi ngay trong một giao dịch ngắn.",
+            "en": "You must read, decide in code, then write, and it is quick"
+          },
+          "use": {
+            "vi": "Khóa hàng",
+            "en": "A row lock"
+          },
+          "see": {
+            "lessonId": "transactions",
+            "step": "lock"
+          }
+        },
+        {
+          "when": {
+            "vi": "Điều kiện cập nhật bộ đếm, tồn kho hoặc số dư có thể viết trong WHERE.",
+            "en": "The rule fits in a WHERE: counters, stock, balances"
+          },
+          "use": {
+            "vi": "Một câu lệnh nguyên tử",
+            "en": "One atomic statement"
+          },
+          "see": {
+            "lessonId": "transactions",
+            "step": "atomic"
+          }
+        },
+        {
+          "when": {
+            "vi": "Người dùng chỉnh sửa hàng phút và hiếm khi xung đột.",
+            "en": "People edit for minutes, and conflicts are rare"
+          },
+          "use": {
+            "vi": "Kiểm tra phiên bản",
+            "en": "A version check"
+          },
+          "see": {
+            "lessonId": "transactions",
+            "step": "version"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Xem thêm · Khóa, cập nhật nguyên tử hay kiểm tra phiên bản?",
+        "en": "Further reading · Lock, atomic update or version check?"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Ràng buộc duy nhất",
+            "en": "Unique constraints"
+          },
+          "see": {
+            "lessonId": "transactions",
+            "step": "unique"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "lookup",
+      "title": {
+        "vi": "Dữ liệu · Chọn mã định danh nào?",
+        "en": "Data · Which id?"
+      },
+      "note": {
+        "vi": "Cần mã ngắn, sắp theo thời gian, tạo ở mọi nơi hay khó đoán? Mã định danh không thay thế kiểm tra quyền.",
+        "en": "Which do you need: small, sortable by time, made anywhere, or secret?"
+      },
+      "rows": [
+        {
+          "when": {
+            "vi": "Chỉ có một cơ sở dữ liệu cấp mã.",
+            "en": "There is one database"
+          },
+          "use": {
+            "vi": "Bộ đếm của cơ sở dữ liệu",
+            "en": "The database’s counter"
+          }
+        },
+        {
+          "when": {
+            "vi": "Nhiều bên cùng tạo mã mà không dùng chung bộ đếm.",
+            "en": "Many writers and nothing shared"
+          },
+          "use": {
+            "vi": "UUID v7",
+            "en": "UUID v7"
+          },
+          "see": {
+            "lessonId": "unique-ids",
+            "step": "v-seven"
+          }
+        },
+        {
+          "when": {
+            "vi": "Cần cấp lượng lớn mã gọn trong 64 bit.",
+            "en": "Compact 64-bit ids at very high volume"
+          },
+          "use": {
+            "vi": "Snowflake",
+            "en": "Snowflake"
+          },
+          "see": {
+            "lessonId": "unique-ids",
+            "step": "choice"
+          }
+        },
+        {
+          "when": {
+            "vi": "Cần mã ngẫu nhiên khó đoán. Với bí mật truy cập, dùng cơ chế cấp token bảo mật chuyên dụng.",
+            "en": "You need an unpredictable random identifier. Use dedicated secure tokens for access secrets."
+          },
+          "use": {
+            "vi": "UUID v4",
+            "en": "UUID v4"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "lookup",
+      "title": {
+        "vi": "Giao tiếp · REST, GraphQL hay gRPC?",
+        "en": "Talking · REST, GraphQL or gRPC?"
+      },
+      "note": {
+        "vi": "Bên gọi là trình duyệt, điện thoại dùng 4G hay một dịch vụ khác?",
+        "en": "Who is calling: a browser, a phone on 4G, or another service?"
+      },
+      "rows": [
+        {
+          "when": {
+            "vi": "API công khai, đọc ghi đơn giản, phản hồi đọc có thể lưu ở CDN.",
+            "en": "A public API, simple reads and writes, responses a CDN can cache"
+          },
+          "use": {
+            "vi": "REST",
+            "en": "REST"
+          },
+          "see": {
+            "lessonId": "apis",
+            "step": "choose"
+          }
+        },
+        {
+          "when": {
+            "vi": "Mỗi ứng dụng cần một phần khác nhau của cùng tập dữ liệu.",
+            "en": "Many clients, each needing a different slice of the same data"
+          },
+          "use": {
+            "vi": "GraphQL",
+            "en": "GraphQL"
+          }
+        },
+        {
+          "when": {
+            "vi": "Các dịch vụ gọi nhau trong mạng nội bộ.",
+            "en": "Service to service, inside your network"
+          },
+          "use": {
+            "vi": "gRPC",
+            "en": "gRPC"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "lookup",
+      "title": {
+        "vi": "Giao tiếp · Gọi trực tiếp, dùng hàng đợi hay phát theo chủ đề?",
+        "en": "Talking · Call, queue or topic?"
+      },
+      "note": {
+        "vi": "Chỉ để bên gọi chờ nếu cần kết quả để tiếp tục.",
+        "en": "Does the caller need the result? If not, don’t make it wait."
+      },
+      "rows": [
+        {
+          "when": {
+            "vi": "Bên gọi cần câu trả lời trước khi làm tiếp.",
+            "en": "The caller needs the answer to carry on"
+          },
+          "use": {
+            "vi": "Gọi trực tiếp",
+            "en": "A direct call"
+          }
+        },
+        {
+          "when": {
+            "vi": "Một tiến trình có thể nhận việc sau. Cần xử lý an toàn nếu việc được giao lại.",
+            "en": "One worker should handle each job later. Allow for redelivery."
+          },
+          "use": {
+            "vi": "Hàng đợi",
+            "en": "A queue"
+          },
+          "see": {
+            "lessonId": "pubsub",
+            "step": "queue"
+          }
+        },
+        {
+          "when": {
+            "vi": "Một sự kiện vừa xảy ra và nhiều dịch vụ có thể quan tâm.",
+            "en": "Something happened, and any number of services may care"
+          },
+          "use": {
+            "vi": "Chủ đề sự kiện",
+            "en": "A topic"
+          },
+          "see": {
+            "lessonId": "pubsub",
+            "step": "publish"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Xem thêm · Gọi trực tiếp, dùng hàng đợi hay phát theo chủ đề?",
+        "en": "Further reading · Call, queue or topic?"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Đưa việc vào hàng đợi",
+            "en": "Enqueue a job"
+          },
+          "see": {
+            "lessonId": "queues",
+            "step": "enqueue"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "lookup",
+      "title": {
+        "vi": "Giao tiếp · Hỏi định kỳ, SSE hay WebSocket?",
+        "en": "Talking · Polling, SSE or WebSocket?"
+      },
+      "note": {
+        "vi": "Dữ liệu cần mới đến mức nào và bên nào cần gửi tin?",
+        "en": "How fresh must it be, and who speaks?"
+      },
+      "rows": [
+        {
+          "when": {
+            "vi": "Trạng thái thay đổi chậm, chẳng hạn tiến độ đơn hàng hoặc quá trình biên dịch.",
+            "en": "It changes slowly: a build status, an order’s progress"
+          },
+          "use": {
+            "vi": "Hỏi định kỳ",
+            "en": "Polling"
+          },
+          "see": {
+            "lessonId": "realtime",
+            "step": "poll"
+          }
+        },
+        {
+          "when": {
+            "vi": "Tin chỉ đi một chiều từ máy chủ tới màn hình.",
+            "en": "News flows one way, server to screen"
+          },
+          "use": {
+            "vi": "Sự kiện do máy chủ gửi (SSE)",
+            "en": "Server-Sent Events"
+          },
+          "see": {
+            "lessonId": "realtime",
+            "step": "sse"
+          }
+        },
+        {
+          "when": {
+            "vi": "Hai bên trao đổi thường xuyên như khi trò chuyện, chơi game hoặc cùng sửa tài liệu.",
+            "en": "The client talks back often: chat, games, shared editing"
+          },
+          "use": {
+            "vi": "WebSocket",
+            "en": "A WebSocket"
+          },
+          "see": {
+            "lessonId": "realtime",
+            "step": "socket"
+          }
+        },
+        {
+          "when": {
+            "vi": "Mạng không hỗ trợ các cách đẩy tin khác.",
+            "en": "Nothing else gets through"
+          },
+          "use": {
+            "vi": "Hỏi chờ dài",
+            "en": "Long polling"
+          },
+          "see": {
+            "lessonId": "realtime",
+            "step": "recap"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "lookup",
+      "title": {
+        "vi": "Kiến trúc và phát hành · Ứng dụng nguyên khối hay vi dịch vụ?",
+        "en": "Structure and shipping · Monolith or microservices?"
+      },
+      "note": {
+        "vi": "Điều gì gây khó khăn hơn, cấu trúc mã hay số người cùng sửa mã?",
+        "en": "Is the problem the code, or the number of people changing it?"
+      },
+      "rows": [
+        {
+          "when": {
+            "vi": "Một hoặc vài nhóm cùng làm. Bắt đầu bằng các mô-đun có ranh giới rõ.",
+            "en": "One to a few teams. Start here, with clear modules inside"
+          },
+          "use": {
+            "vi": "Ứng dụng nguyên khối",
+            "en": "A monolith"
+          },
+          "see": {
+            "lessonId": "microservices",
+            "step": "teams"
+          }
+        },
+        {
+          "when": {
+            "vi": "Nhiều nhóm phải chờ nhau mới phát hành được.",
+            "en": "Many teams are waiting on each other’s releases"
+          },
+          "use": {
+            "vi": "Vi dịch vụ",
+            "en": "Microservices"
+          },
+          "see": {
+            "lessonId": "microservices",
+            "step": "choice"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "lookup",
+      "title": {
+        "vi": "Kiến trúc và phát hành · Cam kết hai pha hay saga?",
+        "en": "Structure and shipping · Two-phase commit or a saga?"
+      },
+      "note": {
+        "vi": "Từng bước có thể bù trừ không? Nếu có một bước không thể đảo ngược, hãy để bước đó cuối cùng.",
+        "en": "Can each step be compensated? Put the one that can’t last."
+      },
+      "rows": [
+        {
+          "when": {
+            "vi": "Dữ liệu cùng nằm trong một cơ sở dữ liệu. Nên giữ như vậy nếu có thể.",
+            "en": "It all lives in one database. Keep it there if you can"
+          },
+          "use": {
+            "vi": "Một giao dịch",
+            "en": "One transaction"
+          }
+        },
+        {
+          "when": {
+            "vi": "Mọi bên đều hỗ trợ và chấp nhận bị chặn trong thời gian ngắn.",
+            "en": "Every participant supports it, and brief blocking is acceptable"
+          },
+          "use": {
+            "vi": "Cam kết hai pha",
+            "en": "Two-phase commit"
+          },
+          "see": {
+            "lessonId": "sagas",
+            "step": "prepare"
+          }
+        },
+        {
+          "when": {
+            "vi": "Các dịch vụ độc lập và có cách bù trừ cho từng bước đã hoàn tất.",
+            "en": "Separate services, and every step can be undone"
+          },
+          "use": {
+            "vi": "Saga",
+            "en": "A saga"
+          },
+          "see": {
+            "lessonId": "sagas",
+            "step": "compensate"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Xem thêm · Cam kết hai pha hay saga?",
+        "en": "Further reading · Two-phase commit or a saga?"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Trạng thái chờ khi bù trừ",
+            "en": "Pending state during compensation"
+          },
+          "see": {
+            "lessonId": "sagas",
+            "step": "pending"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "lookup",
+      "title": {
+        "vi": "Kiến trúc và phát hành · Điều phối tập trung hay phối hợp qua sự kiện?",
+        "en": "Structure and shipping · Orchestration or choreography?"
+      },
+      "note": {
+        "vi": "Người mới có thể tìm thấy toàn bộ quy trình ở một nơi không?",
+        "en": "Could a newcomer find the whole flow in one place?"
+      },
+      "rows": [
+        {
+          "when": {
+            "vi": "Quy trình dài hoặc cần theo dõi chính xác đang ở bước nào.",
+            "en": "The flow is long, or someone must be able to see where it is"
+          },
+          "use": {
+            "vi": "Điều phối tập trung",
+            "en": "Orchestration"
+          },
+          "see": {
+            "lessonId": "sagas",
+            "step": "orchestrate"
+          }
+        },
+        {
+          "when": {
+            "vi": "Chỉ có hai hoặc ba bước và không muốn thêm bộ điều phối chung.",
+            "en": "Two or three steps, and no central component is wanted"
+          },
+          "use": {
+            "vi": "Phối hợp qua sự kiện",
+            "en": "Choreography"
+          },
+          "see": {
+            "lessonId": "sagas",
+            "step": "events"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "lookup",
+      "title": {
+        "vi": "Kiến trúc và phát hành · Xử lý theo lô hay theo luồng?",
+        "en": "Structure and shipping · Batch or stream?"
+      },
+      "note": {
+        "vi": "Sau một giờ, kết quả này còn giá trị đến đâu?",
+        "en": "What is this answer worth an hour from now?"
+      },
+      "rows": [
+        {
+          "when": {
+            "vi": "Có thể dùng dữ liệu cũ vài giờ. Đây là điểm khởi đầu đơn giản.",
+            "en": "Hours old is fine. The default"
+          },
+          "use": {
+            "vi": "Theo lô",
+            "en": "Batch"
+          },
+          "see": {
+            "lessonId": "batch-stream",
+            "step": "stale"
+          }
+        },
+        {
+          "when": {
+            "vi": "Kết quả mất giá trị sau vài phút như khi theo dõi xu hướng hoặc phát hiện gian lận.",
+            "en": "The answer loses its value in minutes: trending, fraud"
+          },
+          "use": {
+            "vi": "Theo luồng",
+            "en": "Stream"
+          }
+        },
+        {
+          "when": {
+            "vi": "Cần số gần đúng ngay và số chính xác sau khi chạy lô ban đêm.",
+            "en": "Fast approximate numbers now, exact ones overnight"
+          },
+          "use": {
+            "vi": "Kết hợp",
+            "en": "Both"
+          },
+          "see": {
+            "lessonId": "batch-stream",
+            "step": "both"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "lookup",
+      "title": {
+        "vi": "Kiến trúc và phát hành · Tính khi đọc hay khi ghi?",
+        "en": "Structure and shipping · Do the work on read or on write?"
+      },
+      "note": {
+        "vi": "Thao tác nào diễn ra thường xuyên hơn? Thử chuyển phần việc nặng sang thao tác còn lại.",
+        "en": "Which path runs more often? Put the work on the other one."
+      },
+      "rows": [
+        {
+          "when": {
+            "vi": "Ghi thường xuyên ngang đọc hoặc ít khi cần kết quả.",
+            "en": "Writes are as common as reads, or the result is rarely asked for"
+          },
+          "use": {
+            "vi": "Tính khi đọc (pull)",
+            "en": "On read (pull)"
+          },
+          "see": {
+            "lessonId": "design-news-feed",
+            "step": "pull"
+          }
+        },
+        {
+          "when": {
+            "vi": "Số lượt đọc vượt xa số lượt ghi.",
+            "en": "Reads far outnumber writes"
+          },
+          "use": {
+            "vi": "Tính khi ghi (push)",
+            "en": "On write (push)"
+          },
+          "see": {
+            "lessonId": "design-news-feed",
+            "step": "push"
+          }
+        },
+        {
+          "when": {
+            "vi": "Một vài khóa chịu tải gấp hàng nghìn lần các khóa còn lại.",
+            "en": "A few keys are thousands of times heavier than the rest"
+          },
+          "use": {
+            "vi": "Kết hợp",
+            "en": "A hybrid"
+          },
+          "see": {
+            "lessonId": "design-news-feed",
+            "step": "hybrid"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "lookup",
+      "title": {
+        "vi": "Kiến trúc và phát hành · Triển khai lần lượt, xanh–lục hay thăm dò?",
+        "en": "Structure and shipping · Rolling, blue-green or canary?"
+      },
+      "note": {
+        "vi": "Bao nhiêu người có thể gặp phiên bản lỗi và trong bao lâu?",
+        "en": "How many people may see a bad release, and for how long?"
+      },
+      "rows": [
+        {
+          "when": {
+            "vi": "Công suất dự phòng ít và có thể chờ lâu hơn khi quay lui.",
+            "en": "Capacity is tight and a slower undo is acceptable"
+          },
+          "use": {
+            "vi": "Lần lượt (rolling)",
+            "en": "Rolling"
+          },
+          "see": {
+            "lessonId": "load-balancing",
+            "step": "drain"
+          }
+        },
+        {
+          "when": {
+            "vi": "Cần chuyển về bản cũ trong vài giây và đủ ngân sách cho công suất gấp đôi.",
+            "en": "You want to switch back in seconds, and can pay for double capacity"
+          },
+          "use": {
+            "vi": "Hai môi trường (blue-green)",
+            "en": "Blue-green"
+          },
+          "see": {
+            "lessonId": "cicd",
+            "step": "switch"
+          }
+        },
+        {
+          "when": {
+            "vi": "Có chỉ số để so sánh và muốn giới hạn số người gặp lỗi nếu bản mới có vấn đề.",
+            "en": "You have metrics to compare, and want few users to meet a bad release"
+          },
+          "use": {
+            "vi": "Thăm dò (canary)",
+            "en": "Canary"
+          },
+          "see": {
+            "lessonId": "cicd",
+            "step": "canary"
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — Which one do I pick?",
+      "url": "https://designed-to-scale.vercel.app/",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "PostgreSQL — Transactions",
+      "url": "https://www.postgresql.org/docs/current/tutorial-transactions.html",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "PostgreSQL — Transaction Isolation",
+      "url": "https://www.postgresql.org/docs/current/transaction-iso.html",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "IETF — RFC 6455, The WebSocket Protocol",
+      "url": "https://www.rfc-editor.org/rfc/rfc6455.html",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Google SRE Workbook — Canarying Releases",
+      "url": "https://sre.google/workbook/canarying-releases/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "cables-satellites",
+  "slug": "cables-satellites",
+  "courseId": "security",
+  "moduleId": "infrastructure",
+  "order": 2,
+  "title": {
+    "vi": "Cáp biển, vệ tinh và GPS",
+    "en": "Cables, Satellites & GPS"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 13,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "cables-satellites",
+  "parameters": [],
+  "steps": [
+    "fiber",
+    "fault",
+    "baltic",
+    "corridor",
+    "diversity",
+    "terminal",
+    "turbines",
+    "timing",
+    "false",
+    "loss",
+    "check",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "mechanism",
+      "text": {
+        "vi": "Phân biệt lỗi đường truyền, lỗi thiết bị và sai số định vị.",
+        "en": "Distinguish link failures, equipment failures and misleading positions."
+      }
+    },
+    {
+      "id": "defense",
+      "text": {
+        "vi": "Chọn dự phòng độc lập cho đường truyền và dữ liệu định vị.",
+        "en": "Choose independent backups for connectivity and navigation."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — Cables, Satellites & GPS",
+      "url": "https://well-kept-secrets.vercel.app/#/cables-satellites/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "ITU — Submarine cable resilience",
+      "url": "https://www.itu.int/en/mediacentre/backgrounders/Pages/submarine-cable-resilience.aspx",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "GPS.gov — GPS Accuracy",
+      "url": "https://www.gps.gov/gps-accuracy",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

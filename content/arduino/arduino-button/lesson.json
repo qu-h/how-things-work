@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "arduino-button",
+  "slug": "arduino-button",
+  "courseId": "arduino",
+  "moduleId": "getting-started",
+  "order": 3,
+  "title": {
+    "vi": "Điều khiển LED bằng nút nhấn",
+    "en": "Push a button"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 10,
+  "prerequisites": [
+    "arduino-blink"
+  ],
+  "renderer": "2d",
+  "simulationId": "arduino-button",
+  "parameters": [
+    {
+      "id": "mode",
+      "type": "select",
+      "label": {
+        "vi": "Cách điều khiển",
+        "en": "Logic"
+      },
+      "default": "hold",
+      "options": [
+        {
+          "value": "hold",
+          "label": {
+            "vi": "Nhấn giữ",
+            "en": "Hold"
+          }
+        },
+        {
+          "value": "toggle",
+          "label": {
+            "vi": "Đảo trạng thái",
+            "en": "Toggle"
+          }
+        }
+      ]
+    },
+    {
+      "id": "color",
+      "type": "select",
+      "label": {
+        "vi": "Màu LED",
+        "en": "LED colour"
+      },
+      "default": "red",
+      "options": [
+        {
+          "value": "red",
+          "label": {
+            "vi": "Đỏ",
+            "en": "Red"
+          }
+        },
+        {
+          "value": "yellow",
+          "label": {
+            "vi": "Vàng",
+            "en": "Yellow"
+          }
+        },
+        {
+          "value": "green",
+          "label": {
+            "vi": "Xanh lá",
+            "en": "Green"
+          }
+        },
+        {
+          "value": "blue",
+          "label": {
+            "vi": "Xanh dương",
+            "en": "Blue"
+          }
+        },
+        {
+          "value": "white",
+          "label": {
+            "vi": "Trắng",
+            "en": "White"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    "wire",
+    "hold",
+    "toggle"
+  ],
+  "learningObjectives": [
+    {
+      "id": "hold",
+      "text": {
+        "vi": "Dự đoán mức D2 và D13 khi nhấn giữ.",
+        "en": "Predict D2 and D13 while holding the button."
+      }
+    },
+    {
+      "id": "toggle",
+      "text": {
+        "vi": "Giải thích vì sao mỗi lần nhấn chỉ đảo đèn một lần.",
+        "en": "Explain why each press toggles the LED only once."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Learn Arduino — Push a button",
+      "url": "https://learn-arduino-red.vercel.app/#button",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Arduino — UNO R3",
+      "url": "https://docs.arduino.cc/hardware/uno-rev3/",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Arduino — Button",
+      "url": "https://docs.arduino.cc/built-in-examples/digital/Button/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

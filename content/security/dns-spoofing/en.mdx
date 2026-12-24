@@ -1,0 +1,43 @@
+## Learning objectives
+
+Explain how a shared DNS cache can give several users the same wrong address. Distinguish the roles of DNSSEC, encrypted DNS and HTTPS.
+
+## Prerequisites
+
+Know that browsers accept domain names and computers connect using IP addresses.
+
+## Theory
+
+DNS is the Domain Name System. Imagine two devices looking up bank.example. A resolver keeps an answer in a cache for its time to live (TTL). A bad entry can misdirect both devices even if both users typed the right name.
+
+Ask three separate questions. Who sees the query? Does the record match what the zone signed? Can the destination prove the site’s identity through Transport Layer Security (TLS)? Each requires a different check.
+
+## Step by step
+
+1. **From names to numbers** — Identify the first recipient of the browser’s question.
+2. **Following referrals** — Record the correct address and predict a repeat lookup before expiry.
+3. **Visible names** — Separate the visible domain name from the page contents.
+4. **Conflicting replies** — Pause and locate the component that decides which reply to store.
+5. **A shared error** — Predict the result for a second user sharing this resolver.
+6. **Checking identity** — Check whether the DNS result itself has been corrected.
+7. **Validating records** — Read the visibility indicator after validation starts.
+8. **Private queries** — Compare a network observer with the resolver itself.
+9. **Choosing a resolver** — Identify who still reads the name and inspect the model’s resolver choice.
+10. **Zone administration** — Locate where bad data enters before signing.
+11. **Layers of protection** — Match each risk to the layer that addresses it.
+
+## Experiment
+
+At step 7 record validation and visibility. At step 8 only visibility changes. At step 9 the name remains hidden locally while the address becomes wrong. Explain why the choice of resolver matters.
+
+## Common misconceptions
+
+DNSSEC signatures leave names visible. A certificate warning also leaves a bad DNS cache entry intact. Stop before entering credentials.
+
+## Glossary
+
+A resolver looks up addresses on behalf of a client. DNSSEC authenticates DNS data origin and integrity. DoH means DNS over HTTPS.
+
+## Model limitations
+
+The name bank.example and address 203.0.113.7 are illustrative. The diagram groups exchanges and measures neither forgery probability nor expiry time. Step 6 assumes the impostor lacks a valid certificate.

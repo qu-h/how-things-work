@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "http-in-the-clear",
+  "questions": [
+    {
+      "id": "exposure",
+      "type": "single-choice",
+      "objectiveIds": [
+        "exposure"
+      ],
+      "prompt": {
+        "vi": "Sau đăng nhập, dữ liệu nào trên HTTP có thể làm lộ phiên?",
+        "en": "After login, what can expose the session over HTTP?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Tên trình duyệt",
+            "en": "Browser name"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Cookie chứa mã phiên còn hiệu lực",
+            "en": "Cookie with a valid session ID"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Màu nút mua",
+            "en": "Buy button color"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Cửa hàng dựa vào mã này để nhận ra phiên của Alice.",
+        "en": "The shop recognizes Alice’s session by this ID."
+      }
+    },
+    {
+      "id": "trust",
+      "type": "single-choice",
+      "objectiveIds": [
+        "trust"
+      ],
+      "prompt": {
+        "vi": "Ở bước 7, bản tin bị sửa sẽ ra sao?",
+        "en": "At step 7 what happens to an altered message?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Bên nhận loại bỏ",
+            "en": "The receiver rejects it"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Trình duyệt tự sửa giá",
+            "en": "The browser repairs the price"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Máy chủ đổi tên miền",
+            "en": "The server changes domain"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "TLS kiểm tra tính toàn vẹn trước khi chuyển nội dung cho ứng dụng.",
+        "en": "TLS checks integrity before delivering content to the application."
+      }
+    },
+    {
+      "id": "limits",
+      "type": "single-choice",
+      "objectiveIds": [
+        "limits"
+      ],
+      "prompt": {
+        "vi": "Eve vẫn quan sát được gì ở bước 8?",
+        "en": "What can Eve still observe at step 8?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Mật khẩu",
+            "en": "Password"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Mã phiên",
+            "en": "Session ID"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Thời điểm truyền",
+            "en": "Transmission timing"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Mã hóa che nội dung nhưng các gói tin vẫn đi qua mạng ở những thời điểm quan sát được.",
+        "en": "Encryption hides content while packets still cross the network at observable times."
+      }
+    }
+  ]
+}

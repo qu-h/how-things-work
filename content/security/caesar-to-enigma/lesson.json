@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "caesar-to-enigma",
+  "slug": "caesar-to-enigma",
+  "courseId": "security",
+  "moduleId": "secret-codes",
+  "order": 1,
+  "title": {
+    "vi": "Từ Caesar đến Enigma",
+    "en": "From Caesar to Enigma"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 12,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "caesar-to-enigma",
+  "parameters": [],
+  "steps": [
+    "courier",
+    "shift",
+    "choices",
+    "table",
+    "repeat",
+    "keyword",
+    "cycle",
+    "pad",
+    "rotor",
+    "operators",
+    "discipline",
+    "compare"
+  ],
+  "learningObjectives": [
+    {
+      "id": "concept",
+      "text": {
+        "vi": "Phân biệt phép thay thế cố định với phép thay thế phụ thuộc trạng thái.",
+        "en": "Distinguish fixed substitution from state-dependent substitution."
+      }
+    },
+    {
+      "id": "practice",
+      "text": {
+        "vi": "Giải thích vì sao hai máy cần đồng bộ.",
+        "en": "Explain why two machines need synchronization."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — From Caesar to Enigma",
+      "url": "https://well-kept-secrets.vercel.app/#/caesar-to-enigma/1",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "The National Museum of Computing — The Enigma Machine",
+      "url": "https://www.tnmoc.org/bh-2-the-enigma-machine",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

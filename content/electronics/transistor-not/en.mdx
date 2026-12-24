@@ -1,0 +1,35 @@
+## Learning objectives
+
+Predict the light state with the button released. Explain why pressing turns the LED off. Build the inverter truth table.
+
+## Prerequisites
+
+Parallel branches share a voltage. An NPN transistor can act as a switch.
+
+## Theory
+
+Current from the 3 V supply passes through 220 Ω to a junction. Two paths lead back to 0 V, one through a red LED and one through the transistor. With the button released the NPN is off, so current takes the LED path.
+
+Pressing sends current through 10 kΩ into the base. The conducting NPN pulls the shared voltage down to about 0.21 V. That is too low for visible red light. Current still flows through the 220 Ω resistor and NPN.
+
+## Step by step
+
+1. Power on, clear the latch and read LED current. Record 0 for the released input.
+2. Press and hold. Read the junction voltage and compare the two branch currents.
+3. Release. Record 1 for light and 0 for darkness, then pair each input with its output.
+
+## Experiment
+
+Read NPN current while pressing. Subtract the junction voltage from 3 V and divide by 220 Ω to estimate resistor current. Expect nearly 13 mA even with the LED dark. Compare with power off.
+
+## Common misconceptions
+
+A dark LED does not prove that power consumption has stopped. Pressing increases the voltage across the resistor, so its current actually rises.
+
+## Glossary
+
+A **NOT gate** maps 0 to 1 and 1 to 0. A **truth table** lists the output for each possible input.
+
+## Model limitations
+
+A lit LED represents 1 while powered. The LED limits the high voltage, so it may not qualify as a high input for another logic family. Switching delay is omitted.

@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "schmitt",
+  "questions": [
+    {
+      "id": "flicker",
+      "type": "single-choice",
+      "objectiveIds": [
+        "explain"
+      ],
+      "prompt": {
+        "vi": "Khi có hồi tiếp và đầu ra ở 3 V, V+ bằng bao nhiêu?",
+        "en": "With feedback and a 3 V output, what is V+?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "1,2 V",
+            "en": "1.2 V"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "1,5 V",
+            "en": "1.5 V"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "1,8 V",
+            "en": "1.8 V"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Điện trở hồi tiếp kéo điểm giữa về phía 3 V, nâng điện áp chuẩn lên 1,8 V.",
+        "en": "The feedback resistor pulls the midpoint toward 3 V, raising the reference to 1.8 V."
+      }
+    },
+    {
+      "id": "feedback",
+      "type": "single-choice",
+      "objectiveIds": [
+        "predict"
+      ],
+      "prompt": {
+        "vi": "Có hồi tiếp, đèn đang sáng. V− tăng đến 1,6 V. Đèn thế nào?",
+        "en": "With feedback the LED is on. V− rises to 1.6 V. What happens?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Vẫn sáng",
+            "en": "Stays on"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Tắt",
+            "en": "Turns off"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Mờ dần",
+            "en": "Fades"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "V− vẫn thấp hơn ngưỡng tắt 1,8 V.",
+        "en": "V− remains below the 1.8 V turn-off threshold."
+      }
+    },
+    {
+      "id": "memory",
+      "type": "single-choice",
+      "objectiveIds": [
+        "predict"
+      ],
+      "prompt": {
+        "vi": "Đèn đang tắt khi có hồi tiếp. V− giảm đến mức nào sau đây thì đèn bật?",
+        "en": "With feedback the LED is off. Which falling V− value turns it on?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "1,4 V",
+            "en": "1.4 V"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "1,1 V",
+            "en": "1.1 V"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "1,7 V",
+            "en": "1.7 V"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Khi đầu ra thấp, V+ bằng 1,2 V. Chỉ 1,1 V thấp hơn ngưỡng này.",
+        "en": "With low output, V+ is 1.2 V. Only 1.1 V falls below it."
+      }
+    }
+  ]
+}

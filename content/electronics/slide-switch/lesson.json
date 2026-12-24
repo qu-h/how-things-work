@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "slide-switch",
+  "slug": "slide-switch",
+  "courseId": "electronics",
+  "moduleId": "switches",
+  "order": 2,
+  "title": {
+    "vi": "Công tắc trượt ba chân",
+    "en": "Slide switch"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 6,
+  "prerequisites": [
+    "push-button"
+  ],
+  "renderer": "2d",
+  "simulationId": "slide-switch",
+  "parameters": [
+    {
+      "id": "power",
+      "type": "toggle",
+      "default": false,
+      "label": {
+        "vi": "Bật nguồn 3 V",
+        "en": "Enable 3 V supply"
+      }
+    },
+    {
+      "id": "sw",
+      "type": "select",
+      "default": "red",
+      "label": {
+        "vi": "Vị trí con trượt",
+        "en": "Slider position"
+      },
+      "options": [
+        {
+          "value": "red",
+          "label": {
+            "vi": "Trái (đỏ)",
+            "en": "Left (red)"
+          }
+        },
+        {
+          "value": "green",
+          "label": {
+            "vi": "Phải (xanh lá)",
+            "en": "Right (green)"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    "left",
+    "right",
+    "restore"
+  ],
+  "learningObjectives": [
+    {
+      "id": "route",
+      "text": {
+        "vi": "Lần theo đường dẫn từ chân chung tới LED được chọn.",
+        "en": "Trace the path from the common terminal to the selected LED."
+      }
+    },
+    {
+      "id": "stay",
+      "text": {
+        "vi": "Dự đoán vị trí con trượt sau khi nhả tay hoặc tắt nguồn.",
+        "en": "Predict the position after release or loss of power."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Electronics 101 — Slide switch",
+      "url": "https://electronics-101-six.vercel.app/slide-switch",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "College Physics 20.2 — Ohm’s Law: Resistance and Simple Circuits",
+      "url": "https://pressbooks.bccampus.ca/collegephysics/chapter/ohms-law-resistance-and-simple-circuits/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

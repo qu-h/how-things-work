@@ -1,0 +1,38 @@
+## Learning objectives
+
+Read a binary number from four LEDs and predict which lights will change on the next pulse.
+
+## Prerequisites
+
+A bit holds either 0 or 1. Here an unlit LED (light-emitting diode) represents 0 and a lit LED represents 1.
+
+## Theory
+
+Each press produces one falling edge, a transition from high to low. One half of a 74HC393 counts these edges. Its outputs Q3 through Q0 have weights 8, 4, 2 and 1. Moving left doubles the weight at each position.
+
+To add one, start at the right. Clear each consecutive 1 and set the first 0 you encounter. This is how a carry moves through a binary number. When all four bits are set, there is no fifth position to hold the carry.
+
+## Step by step
+
+1. **Send a pulse.** Choose Reset and press Count +1. Only Q0 lights. Press again to see 0001 become 0010.
+2. **Add the weights.** Stop at five pulses. The lit weights are 4 and 1, so 0101 represents 5.
+3. **Follow a carry.** Count to 7. Press once more and watch all four lights change as 0111 becomes 1000.
+4. **Find the rollover.** With every light on, the sum is 15. Pulse 16 turns every light off.
+
+## Experiment
+
+Reset and record Q0 and Q1 separately after each of eight presses. Q0 lights on odd presses. Q1 lights on presses 2, 3, 6 and 7. Why does Q1 switch half as often? Only every second pulse carries from Q0 into Q1.
+
+## Common misconceptions
+
+- Two lit LEDs could mean 3 or 12. Their positions determine the value.
+- Seeing 0000 is possible after 16 presses. The separate pulse total tells you how many presses have occurred.
+
+## Glossary
+
+- **Weight** is the value a bit contributes when set.
+- **Count period** is the number of pulses before the original pattern repeats, here 16.
+
+## Model limitations
+
+Each press produces one clean pulse. Real contacts can bounce and outputs can change at slightly different times. The model shows settled results with ideal 0 V or 5 V outputs and a separate 1 kΩ resistor for each LED.

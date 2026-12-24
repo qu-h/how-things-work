@@ -1,4 +1,4 @@
-## Mục tiêu
+## Mục tiêu học tập
 
 Tính điện trở tương đương và dùng số đo để kiểm tra hai định luật Kirchhoff. Dự đoán dòng qua R1 khi thêm R3.
 
@@ -8,11 +8,13 @@ Tính điện trở tương đương và dùng số đo để kiểm tra hai đ�
 
 ## Lý thuyết
 
+Trên bảng cắm thử, mỗi nhóm lỗ nối sẵn tạo một nút điện. Để nhận ra cách mắc, hãy lần theo các nút ở hai đầu mỗi điện trở. Hai linh kiện đặt cạnh nhau vẫn có thể nối tiếp.
+
 **Nối tiếp.** Điện tích chỉ có một đường đi nên dòng qua các điện trở bằng nhau. Theo định luật điện áp Kirchhoff (KVL), tổng độ sụt áp trong vòng này bằng điện áp nguồn. Cộng từng tích I × R cho ta R tương đương = R1 + R2, cộng thêm R3 nếu có.
 
 **Song song.** Các nhánh nối vào cùng hai nút nên đều nhận toàn bộ điện áp nguồn. Theo định luật dòng điện Kirchhoff (KCL), dòng đi vào nút bằng tổng dòng đi ra. Cộng các dòng U/R cho ta 1/R tương đương = 1/R1 + 1/R2, cộng thêm 1/R3 nếu có.
 
-## Từng bước
+## Từng bước thực hành
 
 1. Tắt cả hai công tắc tùy chọn. Đặt nguồn 6 V, R1 = 100 Ω và R2 = 200 Ω. Điện trở tổng là 300 Ω nên dòng qua mỗi điện trở là 20 mA. Kiểm tra xem 2 V và 4 V cộng lại có bằng điện áp nguồn không.
 2. Bật **Mắc song song**. Điện trở tương đương còn khoảng 66,67 Ω. Nhánh 100 Ω dẫn 60 mA và nhánh 200 Ω dẫn 30 mA. Đối chiếu tổng với dòng nguồn.
@@ -20,9 +22,13 @@ Tính điện trở tương đương và dùng số đo để kiểm tra hai đ�
 
 ## Thí nghiệm
 
+Tắt R3, chọn 6 V, R1 = 100 Ω và R2 = 200 Ω. Nối tiếp cho 20 mA qua cả hai. Chuyển sang song song, đọc 60 và 30 mA. Đổi R2 thành 100 Ω. Nhánh R1 vẫn nhận 60 mA, còn dòng tổng lên 120 mA. So sánh độ sáng của đèn báo dòng tổng.
+
 Giữ nguồn ở 6 V. Khi mắc song song, R3 góp thêm 20 mA, nâng dòng tổng lên 110 mA. Dòng qua R1 vẫn là 60 mA vì điện áp hai đầu R1 không đổi. Giữ R3 và tắt **Mắc song song**. Lúc này dòng qua cả ba điện trở đều là 10 mA. Thử tăng riêng R3 và giải thích vì sao chỉ một cách mắc làm đổi dòng qua R1.
 
 ## Ngộ nhận thường gặp
+
+Dòng không chỉ chọn nhánh dễ đi nhất. Khi hai nhánh cùng chịu 6 V, ngay cả nhánh 200 Ω vẫn dẫn 30 mA. Đèn báo chỉ minh họa dòng tổng, không thêm sụt áp LED vào phép tính.
 
 Dòng điện không bị tiêu hao dần qua các điện trở nối tiếp. Điện trở chuyển điện năng thành nhiệt. Trong mạch song song, dòng chỉ chia đều khi các nhánh có điện trở bằng nhau hoặc điện áp bằng 0.
 

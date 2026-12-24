@@ -2,12 +2,166 @@
   "schemaVersion": 1,
   "id": "electronics",
   "slug": "electronics",
-  "title": { "vi": "Điện tử", "en": "Electronics" },
+  "title": {
+    "vi": "Điện tử",
+    "en": "Electronics"
+  },
   "modules": [
     {
-      "id": "fundamentals",
-      "title": { "vi": "Kiến thức cơ bản", "en": "Fundamentals" },
-      "lessonIds": ["ohms-law", "series-parallel", "rc-circuit", "logic-gates"]
+      "id": "basics",
+      "title": {
+        "vi": "Nền tảng mạch điện",
+        "en": "Circuit basics"
+      },
+      "lessonIds": [
+        "closed-loop",
+        "conductors",
+        "ohms-law",
+        "circuit-types",
+        "cells",
+        "ac-dc",
+        "breadboard",
+        "multimeter",
+        "kirchhoff"
+      ]
+    },
+    {
+      "id": "resistors",
+      "title": {
+        "vi": "Điện trở",
+        "en": "Resistors"
+      },
+      "lessonIds": [
+        "resistor",
+        "colour-code",
+        "series-parallel",
+        "e12",
+        "divider",
+        "pot",
+        "pullup",
+        "power",
+        "bridge"
+      ]
+    },
+    {
+      "id": "leds-diodes",
+      "title": {
+        "vi": "LED và diode",
+        "en": "LEDs and diodes"
+      },
+      "lessonIds": [
+        "led-polarity",
+        "led-colours",
+        "led-burn",
+        "diode",
+        "zener",
+        "rectifier",
+        "led-series",
+        "rgb"
+      ]
+    },
+    {
+      "id": "capacitors",
+      "title": {
+        "vi": "Tụ điện",
+        "en": "Capacitors"
+      },
+      "lessonIds": [
+        "cap-tank",
+        "rc-circuit",
+        "cap-flash",
+        "cap-pair",
+        "cap-smooth",
+        "cap-delay",
+        "cap-code",
+        "flasher"
+      ]
+    },
+    {
+      "id": "switches",
+      "title": {
+        "vi": "Công tắc và nút nhấn",
+        "en": "Switches and buttons"
+      },
+      "lessonIds": [
+        "push-button",
+        "slide-switch",
+        "and-or",
+        "two-way"
+      ]
+    },
+    {
+      "id": "transistors",
+      "title": {
+        "vi": "Transistor",
+        "en": "Transistors"
+      },
+      "lessonIds": [
+        "transistor-control",
+        "transistor-switch",
+        "transistor-gain",
+        "npn-pnp",
+        "darlington",
+        "transistor-not"
+      ]
+    },
+    {
+      "id": "sensors",
+      "title": {
+        "vi": "Cảm biến",
+        "en": "Sensors"
+      },
+      "lessonIds": [
+        "ldr-meter",
+        "night-light",
+        "thermistor",
+        "reed",
+        "heat-alarm",
+        "night-set",
+        "hall"
+      ]
+    },
+    {
+      "id": "op-amps",
+      "title": {
+        "vi": "Op-amp và bộ so sánh",
+        "en": "Op-amps and comparators"
+      },
+      "lessonIds": [
+        "opamp-compare",
+        "follower",
+        "amplifier",
+        "comparator",
+        "schmitt"
+      ]
+    },
+    {
+      "id": "timer-555",
+      "title": {
+        "vi": "IC định thời 555",
+        "en": "The 555 timer"
+      },
+      "lessonIds": [
+        "monostable",
+        "astable",
+        "tone",
+        "pwm"
+      ]
+    },
+    {
+      "id": "digital-logic",
+      "title": {
+        "vi": "Logic và điện tử số",
+        "en": "Logic and digital"
+      },
+      "lessonIds": [
+        "logic-gates",
+        "nand",
+        "logic-levels",
+        "latch",
+        "counter",
+        "display"
+      ]
     }
   ]
 }

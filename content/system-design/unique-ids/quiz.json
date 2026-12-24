@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "unique-ids",
+  "questions": [
+    {
+      "id": "duplicate",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Hai mảnh cùng cấp 1004. Thiếu gì khi tra đơn?",
+        "en": "Both shards issue 1004. What is missing for lookup?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Tên mảnh",
+            "en": "Shard identity"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Giá đơn",
+            "en": "Price"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Kích thước trang",
+            "en": "Page size"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Tên mảnh cùng số cục bộ tạo thành khóa ghép duy nhất trong ví dụ.",
+        "en": "Shard identity plus local number forms a unique composite key here."
+      }
+    },
+    {
+      "id": "width",
+      "type": "single-choice",
+      "objectiveIds": [
+        "tradeoffs"
+      ],
+      "prompt": {
+        "vi": "Đổi UUID v4 sang v7 làm độ dài thành bao nhiêu?",
+        "en": "How wide is a UUID after switching from v4 to v7?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "64 bit",
+            "en": "64 bits"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "128 bit",
+            "en": "128 bits"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "48 bit",
+            "en": "48 bits"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Tiền tố thời gian nằm trong 128 bit.",
+        "en": "The time prefix fits within the 128 bits."
+      }
+    },
+    {
+      "id": "pause",
+      "type": "single-choice",
+      "objectiveIds": [
+        "application"
+      ],
+      "prompt": {
+        "vi": "A vừa lùi đồng hồ. Cách nào tránh lặp trong mô hình?",
+        "en": "A’s clock went back. Which action prevents reuse here?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Đặt lại bộ đếm ngay",
+            "en": "Reset the sequence immediately"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Dùng mã máy B",
+            "en": "Use B’s ID"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Chờ vượt mốc cũ",
+            "en": "Wait past the previous time"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Mốc mới giúp bộ ba khác các mã cũ.",
+        "en": "A later time distinguishes the tuple from previous IDs."
+      }
+    }
+  ]
+}

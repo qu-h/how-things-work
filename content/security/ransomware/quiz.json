@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "ransomware",
+  "questions": [
+    {
+      "id": "nhs",
+      "type": "single-choice",
+      "objectiveIds": [
+        "impact"
+      ],
+      "prompt": {
+        "vi": "Sau khi WannaCry ngừng lan, điều gì còn tồn tại?",
+        "en": "What remains after WannaCry stops spreading?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Tệp đã bị khóa",
+            "en": "Previously locked files"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Mọi tệp tự mở",
+            "en": "All files unlock automatically"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Mọi lịch khám tự phục hồi",
+            "en": "All bookings return automatically"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Ngăn ca mới không phục hồi hồ sơ cũ.",
+        "en": "Preventing new infections does not restore existing records."
+      }
+    },
+    {
+      "id": "claims",
+      "type": "single-choice",
+      "objectiveIds": [
+        "defense"
+      ],
+      "prompt": {
+        "vi": "Khôi phục tệp chưa xử lý được rủi ro nào ở bước 8?",
+        "en": "Which step 8 risk remains after restoring files?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Thiếu bản đọc được",
+            "en": "No readable copy"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Lộ hồ sơ đã bị lấy",
+            "en": "Disclosure of stolen records"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Không thể đọc tệp đã phục hồi thành công",
+            "en": "Successfully restored files are unreadable"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Bản sao bên ngoài vẫn tồn tại sau phục hồi.",
+        "en": "External copies persist after restoration."
+      }
+    },
+    {
+      "id": "recover",
+      "type": "single-choice",
+      "objectiveIds": [
+        "defense"
+      ],
+      "prompt": {
+        "vi": "Điều gì thay đổi ngay ở bước 10?",
+        "en": "What changes immediately at step 10?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Máy trạm đã mở khóa",
+            "en": "Workstations unlock"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Dịch vụ hoạt động lại",
+            "en": "Service resumes"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Có bản còn nguyên để kiểm tra",
+            "en": "An intact copy is available to check"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Bản tách rời còn nguyên nhưng việc phục hồi diễn ra sau đó.",
+        "en": "The isolated copy survives, but restoration comes later."
+      }
+    }
+  ]
+}

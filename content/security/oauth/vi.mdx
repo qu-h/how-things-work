@@ -1,0 +1,43 @@
+## Mục tiêu học tập
+
+- Phân biệt mã cấp quyền, thẻ truy cập và thẻ định danh.
+- Giải thích cách bảo vệ mã và nhận ra yêu cầu vượt phạm vi.
+
+## Kiến thức cần có
+
+Bạn biết trình duyệt có thể chuyển giữa các trang và một tài khoản có thể kết nối nhiều ứng dụng.
+
+## Lý thuyết
+
+OAuth cho phép ủy quyền có giới hạn. Hãy tách hai câu hỏi khi thấy nút đăng nhập bằng Google. Ứng dụng cần biết bạn là ai để mở phiên hay cần đọc ảnh để in? OpenID Connect bổ sung thông tin danh tính cho OAuth. Hai nhu cầu có thể đi cùng nhau và cần được kiểm tra riêng.
+
+## Từng bước thực hành
+
+1. **Ứng dụng hỏi mật khẩu.** Tìm bên nhận mật khẩu. Liệt kê một việc ngoài in ảnh mà bạn muốn ngăn.
+2. **Google hỏi người dùng.** So sánh nơi nhập mật khẩu với bước đầu. Nếu từ chối, ứng dụng có quyền mới nào?
+3. **Mã rồi đến thẻ.** Theo đường qua trình duyệt rồi tìm đường trao đổi trực tiếp. Vật nào đi qua trình duyệt?
+4. **Chỉ đọc ảnh.** Dự đoán kết quả nếu ứng dụng dùng quyền này để gửi thư.
+5. **Sai địa chỉ trả về.** So đường đi với bước 3. Tìm nơi đáng lẽ phải nhận mã.
+6. **Ràng buộc bằng PKCE.** Giữ giả định mã đi lạc. Nêu bằng chứng còn thiếu trước khi được cấp thẻ.
+7. **Đúng địa chỉ đăng ký.** Xác định biện pháp nào kiểm tra đích và biện pháp nào kiểm tra lúc đổi mã.
+8. **Xác nhận danh tính.** Chọn thẻ dùng để mở phiên và thẻ dùng để gọi kho ảnh.
+9. **Màn hình thật, yêu cầu đáng ngờ.** Tìm quyền không phục vụ việc in rồi quyết định có tiếp tục hay không.
+10. **Bảo vệ thẻ truy cập.** Nếu thẻ đọc ảnh bị lộ, phạm vi nào vẫn nằm ngoài quyền của người giữ thẻ?
+11. **Rà soát kết nối.** Nêu một việc thu hồi ngăn được và một việc đã xảy ra mà nó không đảo ngược được.
+12. **Đủ quyền để in.** Kể lại luồng từ lúc đồng ý đến khi in. Chỉ ra thời điểm người dùng có thể dừng cấp quyền.
+
+## Thí nghiệm
+
+So bước 5 và 6 với giả định cùng một mã bị gửi nhầm. Ghi lý do thẻ không được cấp ở bước 6. Đến bước 9, dự đoán PKCE có ngăn việc tự nguyện cấp quyền thư hay không rồi đối chiếu chỉ số quyền bị lạm dụng.
+
+## Ngộ nhận thường gặp
+
+“Google hiện hộp thoại nên ứng dụng an toàn.” Nhà cung cấp hiển thị yêu cầu. Bạn vẫn cần kiểm tra tên ứng dụng và quyền có phù hợp với việc định làm hay không.
+
+## Thuật ngữ
+
+**Phạm vi** giới hạn thao tác được phép. **PKCE** ràng buộc việc đổi mã với lượt yêu cầu ban đầu. **Thẻ bearer** trao quyền cho người giữ thẻ còn hiệu lực.
+
+## Giới hạn mô hình
+
+Ứng dụng in và quyền ảnh là giả định minh họa. Bước 5 dùng trường hợp ứng dụng công khai. Sơ đồ bỏ qua gia hạn thẻ, độ trễ thu hồi và chi tiết từng nhà cung cấp.

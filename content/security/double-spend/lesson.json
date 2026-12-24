@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "double-spend",
+  "slug": "double-spend",
+  "courseId": "security",
+  "moduleId": "cryptocurrency",
+  "order": 1,
+  "title": {
+    "vi": "Tiền không qua ngân hàng",
+    "en": "Money Without a Bank"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 13,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "double-spend",
+  "parameters": [],
+  "steps": [
+    "bank",
+    "trust",
+    "file",
+    "copy",
+    "nodes",
+    "delay",
+    "sybil",
+    "work",
+    "origin",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "mechanism",
+      "text": {
+        "vi": "Phân biệt xác thực chữ ký với kiểm tra đồng tiền đã được chi hay chưa.",
+        "en": "Distinguish signature verification from checking whether a coin has been spent."
+      }
+    },
+    {
+      "id": "consensus",
+      "text": {
+        "vi": "Giải thích vì sao Bitcoin so sánh công tích lũy giữa các lịch sử hợp lệ.",
+        "en": "Explain why Bitcoin compares cumulative work across valid histories."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — Money Without a Bank",
+      "url": "https://well-kept-secrets.vercel.app/#/double-spend/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Bitcoin Developer Guide — Block Chain",
+      "url": "https://developer.bitcoin.org/devguide/block_chain.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "crypto-heists",
+  "slug": "crypto-heists",
+  "courseId": "security",
+  "moduleId": "cryptocurrency",
+  "order": 7,
+  "title": {
+    "vi": "Các vụ trộm tiền mã hóa",
+    "en": "Crypto Heists"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 13,
+  "prerequisites": [
+    "bitcoin-keys",
+    "signatures"
+  ],
+  "renderer": "graph",
+  "simulationId": "crypto-heists",
+  "parameters": [],
+  "steps": [
+    "authority",
+    "gox",
+    "reserve",
+    "trail",
+    "threshold",
+    "ronin",
+    "separation",
+    "bybit",
+    "shared",
+    "clear",
+    "endpoint",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "threshold",
+      "text": {
+        "vi": "Dự đoán khả năng duyệt theo ngưỡng.",
+        "en": "Predict availability under a signing threshold."
+      }
+    },
+    {
+      "id": "independence",
+      "text": {
+        "vi": "Nhận ra nguồn sai lệch dùng chung.",
+        "en": "Recognize a shared source of error."
+      }
+    },
+    {
+      "id": "intent",
+      "text": {
+        "vi": "Đối chiếu tác động của lệnh với ý định.",
+        "en": "Compare instruction effects with intent."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — Crypto Heists",
+      "url": "https://well-kept-secrets.vercel.app/#/crypto-heists/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "OWASP — Transaction Authorization Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Transaction_Authorization_Cheat_Sheet.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

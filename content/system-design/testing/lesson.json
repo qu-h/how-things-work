@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "testing",
+  "slug": "testing",
+  "courseId": "system-design",
+  "moduleId": "shipping",
+  "order": 1,
+  "title": {
+    "vi": "Kiểm thử phần mềm",
+    "en": "Testing"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 12,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "testing",
+  "parameters": [],
+  "steps": [
+    "manual",
+    "cent",
+    "unit",
+    "doubles",
+    "integration",
+    "contract",
+    "journey",
+    "pyramid",
+    "flaky",
+    "load",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "scope",
+      "text": {
+        "vi": "Chọn tầng kiểm thử phù hợp cho lỗi tính tiền, truy vấn và giao tiếp giữa dịch vụ.",
+        "en": "Choose a test layer for arithmetic, query and service interface failures."
+      }
+    },
+    {
+      "id": "signal",
+      "text": {
+        "vi": "Phân biệt lỗi chập chờn với giới hạn chịu tải và thiết kế phép kiểm tra tương ứng.",
+        "en": "Distinguish intermittent failures from load limits and design a check for each."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — Testing",
+      "url": "https://designed-to-scale.vercel.app/#/testing/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Google SRE — Testing for Reliability",
+      "url": "https://sre.google/sre-book/testing-reliability/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "cap-delay",
+  "slug": "cap-delay",
+  "courseId": "electronics",
+  "moduleId": "capacitors",
+  "order": 6,
+  "title": {
+    "vi": "Đèn hẹn giờ bằng tụ điện",
+    "en": "A capacitor timer for an LED"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 7,
+  "prerequisites": [],
+  "renderer": "2d",
+  "simulationId": "cap-delay",
+  "parameters": [
+    {
+      "id": "capacitance",
+      "type": "select",
+      "default": "470",
+      "label": {
+        "vi": "Điện dung",
+        "en": "Capacitance"
+      },
+      "options": [
+        {
+          "value": "100",
+          "label": {
+            "vi": "100 µF",
+            "en": "100 µF"
+          }
+        },
+        {
+          "value": "470",
+          "label": {
+            "vi": "470 µF",
+            "en": "470 µF"
+          }
+        },
+        {
+          "value": "1000",
+          "label": {
+            "vi": "1000 µF",
+            "en": "1000 µF"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    "charge",
+    "release",
+    "compare"
+  ],
+  "learningObjectives": [
+    {
+      "id": "drive",
+      "text": {
+        "vi": "Phân biệt dòng điều khiển transistor với dòng cấp cho đèn.",
+        "en": "Distinguish transistor drive current from the current supplying the lamp."
+      }
+    },
+    {
+      "id": "duration",
+      "text": {
+        "vi": "Dự đoán thời gian duy trì ánh sáng khi thay đổi điện dung.",
+        "en": "Predict how capacitance changes how long the light lasts."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Electronics 101 — Timed delay",
+      "url": "https://electronics-101-six.vercel.app/cap-delay",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "OpenStax College Physics 21.6 — DC Circuits Containing Resistors and Capacitors",
+      "url": "https://pressbooks.bccampus.ca/collegephysics/chapter/dc-circuits-containing-resistors-and-capacitors/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

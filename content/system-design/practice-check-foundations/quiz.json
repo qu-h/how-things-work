@@ -1,0 +1,294 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "practice-check-foundations",
+  "questions": [
+    {
+      "id": "network",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Trang tải trong 155 ms, trong đó máy chủ và cơ sở dữ liệu xử lý khoảng 25 ms. Theo biểu đồ thời gian của ví dụ, phần còn lại chủ yếu dành cho việc gì?",
+        "en": "A page loads in 155 ms. The server and database were busy for only about 25 ms of it. Where did the rest go?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Vẽ trang trong trình duyệt",
+            "en": "Rendering in the browser"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Truyền tin qua mạng",
+            "en": "Messages crossing the network"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Chờ luồng xử lý rảnh",
+            "en": "Waiting for a free thread"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Chỉ tra cứu DNS",
+            "en": "The DNS lookup alone"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Trong bài Hành trình của yêu cầu, 155 − 25 = 130 ms dành cho DNS, bắt tay, gửi yêu cầu và nhận dữ liệu. Tối ưu mã máy chủ chỉ tác động trực tiếp đến 25 ms xử lý.",
+        "en": "Request lifecycle accounts for the remaining 130 ms in DNS, handshakes, the request and the download. Faster application code directly affects only the 25 ms of processing."
+      },
+      "objectiveIds": [
+        "timing"
+      ]
+    },
+    {
+      "id": "handshakes",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Đã biết địa chỉ IP. Với kết nối TCP mới và bắt tay TLS 1.3 đầy đủ, cần bao nhiêu lượt khứ hồi trước khi gửi yêu cầu HTTP?",
+        "en": "DNS is complete. With new TCP and a full TLS 1.3 handshake, how many round trips precede the HTTP request?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Không cần lượt nào",
+            "en": "None"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Một lượt",
+            "en": "One"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Hai lượt, một cho TCP và một cho TLS",
+            "en": "Two: one for TCP, one for TLS"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Mỗi tệp một lượt",
+            "en": "One per file on the page"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Bài Hành trình của yêu cầu dành một lượt để thiết lập TCP và một lượt để thiết lập khóa TLS. Dùng lại kết nối giúp bỏ qua cả hai lượt này.",
+        "en": "Request lifecycle budgets one round trip for TCP and one for TLS 1.3. Reusing the connection skips both."
+      },
+      "objectiveIds": [
+        "timing"
+      ]
+    },
+    {
+      "id": "bursts",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Máy chủ bận 96% thời gian. Thông lượng gần như không đổi nhưng độ trễ tăng gấp bảy. Cơ chế nào giải thích hiện tượng này trong ví dụ?",
+        "en": "A server is 96% busy. Throughput has hardly changed since last week, but latency is seven times higher. Why?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Mạng chậm đi",
+            "en": "The network got slower"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Có quá nhiều luồng",
+            "en": "It has too many threads"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Các đợt yêu cầu dồn lại vì công suất dự phòng quá ít",
+            "en": "Bursts now pile up: there is no headroom to absorb them"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Đĩa đầy",
+            "en": "Its disk is full"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Trong bài Độ trễ và thông lượng, khi chỉ còn 4% công suất dự phòng, hàng đợi chưa kịp vơi thì đợt mới đã đến. Số yêu cầu hoàn tất mỗi giây có thể vẫn gần như cũ.",
+        "en": "Latency and throughput shows bursts arriving before the previous queue clears. Only 4% spare capacity remains, even though completions per second look steady."
+      },
+      "objectiveIds": [
+        "tail"
+      ]
+    },
+    {
+      "id": "percentiles",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Thời gian phản hồi trung bình là 180 ms nhưng một số người dùng thấy ứng dụng chậm. Chỉ số nào giúp kiểm tra nhóm chậm nhất?",
+        "en": "The average response time is a healthy 180 ms, yet users complain that the app is slow. Which number do you look at next?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Phân vị 50 (p50)",
+            "en": "The p50"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Phân vị 99 (p99)",
+            "en": "The p99"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Thông lượng",
+            "en": "The throughput"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Nhiệt độ CPU",
+            "en": "The CPU temperature"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Bài Độ trễ và thông lượng cho thấy trung bình có thể che khuất các yêu cầu chậm. Khoảng 1% yêu cầu mất nhiều thời gian hơn p99.",
+        "en": "In Latency and throughput, the average hides slow responses. Roughly 1% of requests take longer than the p99."
+      },
+      "objectiveIds": [
+        "tail"
+      ]
+    },
+    {
+      "id": "fan-out",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Một truy vấn chờ đủ kết quả từ 100 máy. Mỗi máy có xác suất chậm 1%, độc lập với các máy khác. Xác suất ít nhất một máy chậm là bao nhiêu?",
+        "en": "A search page asks 100 servers at once and waits for all of them. Each is independently slow 1% of the time. How often does a search wait on at least one slow server?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Khoảng 1%",
+            "en": "About 1% of the time"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Khoảng 10%",
+            "en": "About 10%"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Khoảng 63%",
+            "en": "About 63%"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Luôn có máy chậm",
+            "en": "Every time"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Trong bài Độ trễ và thông lượng, xác suất cả 100 máy đều nhanh là 0,99¹⁰⁰. Lấy 1 trừ đi xác suất đó được khoảng 63%.",
+        "en": "In Latency and throughput, all 100 servers respond quickly with probability 0.99¹⁰⁰. Its complement is about 63%."
+      },
+      "objectiveIds": [
+        "tail"
+      ]
+    },
+    {
+      "id": "average",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Mỗi ngày có 10 triệu người dùng, mỗi người gửi khoảng 20 yêu cầu. Trung bình mỗi giây hệ thống nhận bao nhiêu yêu cầu?",
+        "en": "10 million people use your app every day and make about 20 requests each. Roughly how many requests per second is that, on average?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Khoảng 230",
+            "en": "About 230"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Khoảng 2.300",
+            "en": "About 2,300"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Khoảng 23.000",
+            "en": "About 23,000"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Khoảng 230.000",
+            "en": "About 230,000"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Theo bài Ước lượng nhanh, 200 triệu yêu cầu chia cho 86.400 giây được khoảng 2.315 yêu cầu mỗi giây. Cần ước tính riêng tải cao điểm.",
+        "en": "Napkin math divides 200 million daily requests by 86,400 seconds to get about 2,315 per second. Estimate the peak separately."
+      },
+      "objectiveIds": [
+        "capacity"
+      ]
+    }
+  ]
+}

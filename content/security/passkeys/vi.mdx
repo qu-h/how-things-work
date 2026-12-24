@@ -1,0 +1,42 @@
+## Mục tiêu học tập
+
+- Phân biệt khóa để ký và khóa để kiểm tra chữ ký.
+- Dự đoán hậu quả khi lộ bản ghi hoặc mất máy.
+
+## Kiến thức cần có
+
+Bạn biết cách mở khóa điện thoại và nhận ra tên miền trên trình duyệt.
+
+## Lý thuyết
+
+Khóa truy cập (passkey) là thông tin đăng nhập dùng một cặp khóa cho dịch vụ. Hãy hình dung ngân hàng đặt một câu hỏi mới mỗi lần. Chữ ký chứng minh quyền sử dụng khóa riêng cho câu hỏi ấy. Ngân hàng còn kiểm tra nguồn yêu cầu để biết câu trả lời thuộc đúng trang.
+
+## Từng bước thực hành
+
+1. **Bí mật nhập bằng tay.** Phân biệt thứ Alice nhập với bản ghi ở cuối đường đi.
+2. **Đăng ký cặp khóa.** Theo đường đăng ký và gọi tên khóa đến kho dữ liệu.
+3. **Thử thách mới.** Lần theo hai chiều trao đổi. Dự đoán điều xảy ra nếu phản hồi cũ gặp thử thách mới.
+4. **Bản sao kho dữ liệu.** Khoanh vùng dữ liệu bị lộ. Thiếu thành phần nào để đăng nhập?
+5. **Trang giả khác miền.** Tìm nơi luồng dừng trước khi có chữ ký cho ngân hàng.
+6. **Xác minh tại máy.** Nêu hai cách mở khóa tại máy. Cách nào buộc ngân hàng lưu vân tay?
+7. **Một giao diện chung.** Đổi thiết bị trong tưởng tượng. Tìm dữ liệu kiểm tra vẫn giữ nguyên ở ngân hàng.
+8. **Đồng bộ hay giữ tại máy.** Chỉ ra nhánh đồng bộ. Nếu bỏ nhánh này và mất máy, bạn sẽ cần gì?
+9. **Dùng máy tính khác.** So với bước đồng bộ, thiết bị nào thực hiện ký lần này?
+10. **Mất quyền truy cập.** Giải thích vì sao hai chỉ số cuối có thể khác nhau. Đề xuất cách bảo vệ tài khoản đồng bộ.
+11. **Kiểm tra trước khi đổi máy.** Kể lại một lượt đăng nhập bằng ba từ khóa gồm miền, thử thách và chữ ký.
+
+## Thí nghiệm
+
+So sánh bước 4 với bước 10. Ghi lại dữ liệu ngân hàng lưu ở cả hai bước. Khi kết quả mạo danh thay đổi, hãy chỉ ra quyết định cho phép đăng ký khóa mới đã làm thay đổi kết quả ra sao.
+
+## Ngộ nhận thường gặp
+
+“Dùng vân tay nghĩa là gửi vân tay cho ngân hàng.” Điện thoại kiểm tra tại chỗ rồi mới cho phép ký. Mã mở máy cũng có thể đảm nhiệm việc này.
+
+## Thuật ngữ
+
+**Bộ xác thực** quản lý khóa và ký. **Thử thách** là dữ liệu mới do dịch vụ gửi để phân biệt từng lượt. **WebAuthn** là giao diện xác thực trên web.
+
+## Giới hạn mô hình
+
+Sơ đồ minh họa một lượt trao đổi, bỏ qua định dạng dữ liệu và chi tiết kết nối gần. Khả năng đồng bộ và khôi phục tùy nhà cung cấp.

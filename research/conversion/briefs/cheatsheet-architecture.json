@@ -1,0 +1,835 @@
+{
+  "referenceId": "cheatsheet-architecture",
+  "courseId": "system-design",
+  "kind": "cheatsheet",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. \"see\" values are \"<source lesson id>/<step number>\".",
+  "sources": [
+    {
+      "site": "designed-to-scale.vercel.app",
+      "sourceId": "architecture",
+      "url": "https://designed-to-scale.vercel.app/"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "architecture",
+        "module": "architecture",
+        "title": "Architecture",
+        "summary": "One codebase or many services: where to draw the lines, how services find each other, how to keep data right across them, and how to crunch what they all produce.",
+        "sections": [
+          {
+            "kind": "path",
+            "title": "From one app to many services",
+            "note": "Take each step only when a team clearly needs it.",
+            "steps": [
+              {
+                "title": "Monolith",
+                "text": "One codebase, one deploy. Start here.",
+                "see": "microservices/1"
+              },
+              {
+                "title": "Modules",
+                "text": "Strict boundaries inside one deployable.",
+                "see": "microservices/10"
+              },
+              {
+                "title": "Strangle",
+                "text": "A gateway in front; move one capability out.",
+                "see": "microservices/11"
+              },
+              {
+                "title": "Own the data",
+                "text": "A database per service. Ask, or listen.",
+                "see": "microservices/4"
+              },
+              {
+                "title": "Discover",
+                "text": "A registry, so services can find each other.",
+                "see": "service-discovery/3"
+              },
+              {
+                "title": "Saga",
+                "text": "Steps that commit, and undo on failure.",
+                "see": "sagas/4"
+              }
+            ]
+          },
+          {
+            "title": "Monolith vs microservices",
+            "lesson": "microservices",
+            "icon": "puzzle",
+            "tone": "blue",
+            "cards": [
+              {
+                "title": "Which one",
+                "blocks": [
+                  {
+                    "table": {
+                      "head": [
+                        "",
+                        "Monolith",
+                        "Microservices"
+                      ],
+                      "rows": [
+                        [
+                          "Teams",
+                          "One to a few",
+                          "Many"
+                        ],
+                        [
+                          "Deploys",
+                          "Together",
+                          "Independent"
+                        ],
+                        [
+                          "Calls",
+                          "In-process, fast",
+                          "Network, can fail"
+                        ],
+                        [
+                          "Data",
+                          "One database, joins, transactions",
+                          "A database per service, sagas"
+                        ],
+                        [
+                          "Ops",
+                          "Simple",
+                          "Needs good tooling"
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "tip": "Microservices solve an organisational scaling problem. If you don’t have that problem yet, they mostly add cost."
+                  }
+                ],
+                "see": [
+                  "microservices/2",
+                  "microservices/5",
+                  "microservices/10"
+                ]
+              },
+              {
+                "title": "Drawing the lines",
+                "blocks": [
+                  {
+                    "list": [
+                      "Split by <b>business capability</b> (Users, Catalog, Orders, Payments), not by technical layer.",
+                      "<b>Database per service:</b> no shared tables, no joins across services. Ask the owner through its API, or listen to its events.",
+                      "An <b>API gateway</b> gives clients one front door."
+                    ]
+                  },
+                  {
+                    "warn": "<b>Distributed monolith:</b> services that read each other’s tables and must be released together. The network costs of microservices with the coupling of a monolith."
+                  }
+                ],
+                "see": [
+                  "microservices/3",
+                  "microservices/4",
+                  "microservices/6"
+                ]
+              },
+              {
+                "title": "Screens that join data",
+                "blocks": [
+                  {
+                    "list": [
+                      "Order history needs orders and product names: 20 orders, 20 calls to Catalog. The <b>N+1 problem</b>.",
+                      "Keep a <b>local read copy</b> of the few fields you display, updated from <code>ProductUpdated</code> events.",
+                      "It is one query again, and it still works when Catalog is down.",
+                      "The copy is eventually consistent. For a history page, that is fine."
+                    ]
+                  }
+                ],
+                "see": [
+                  "microservices/7",
+                  "microservices/8"
+                ]
+              },
+              {
+                "title": "Not breaking the neighbours",
+                "blocks": [
+                  {
+                    "list": [
+                      "Payments renames <code>amount</code> to <code>amount_cents</code>. Its own tests pass, and every checkout fails.",
+                      "<b>Consumer-driven contract tests:</b> each consumer publishes the fields it relies on, and the provider’s build runs those contracts before every release.",
+                      "Add fields freely. Remove one only when no contract needs it."
+                    ]
+                  }
+                ],
+                "see": [
+                  "microservices/9"
+                ]
+              },
+              {
+                "title": "Migrating: the strangler fig",
+                "span": 2,
+                "blocks": [
+                  {
+                    "steps": [
+                      "Put a gateway in front of the monolith.",
+                      "Build one new service and route only its paths to it, say <code>/payments/*</code>. Everything else still goes to the monolith.",
+                      "Move one capability at a time. Each step is shippable and reversible.",
+                      "Retire the monolith when it is small enough."
+                    ]
+                  },
+                  {
+                    "tip": "A common path: start with a <b>modular monolith</b>, one deployable with strict internal boundaries, and split a module out only when a team clearly needs independence."
+                  }
+                ],
+                "see": [
+                  "microservices/10",
+                  "microservices/11"
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Service discovery & gateways",
+            "lesson": "service-discovery",
+            "icon": "signpost",
+            "tone": "orange",
+            "cards": [
+              {
+                "title": "The registry",
+                "blocks": [
+                  {
+                    "list": [
+                      "Addresses in a config file go stale: autoscaling, deploys and crashes replace instances many times a day.",
+                      "Every instance <b>registers</b> when it starts and sends <b>heartbeats</b>. Three missed, and it is dropped.",
+                      "Callers ask “where is payments?” and cache the list for a few seconds.",
+                      "The registry is a cluster of 3 or 5 nodes that agree by majority (etcd, Consul, ZooKeeper). While it is unreachable, callers carry on with their last known list."
+                    ]
+                  }
+                ],
+                "see": [
+                  "service-discovery/2",
+                  "service-discovery/3",
+                  "service-discovery/4",
+                  "service-discovery/9"
+                ]
+              },
+              {
+                "title": "Who picks the instance?",
+                "blocks": [
+                  {
+                    "table": {
+                      "head": [
+                        "",
+                        "Client-side",
+                        "Server-side"
+                      ],
+                      "rows": [
+                        [
+                          "How",
+                          "The caller gets the list and balances itself",
+                          "The caller uses one stable name; a proxy picks"
+                        ],
+                        [
+                          "Extra hop",
+                          "None",
+                          "One"
+                        ],
+                        [
+                          "Clients",
+                          "Each needs the logic",
+                          "Stay simple"
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "p": "<b>DNS</b> works too: <code>payments.internal</code> returns the healthy IPs. Keep TTLs short and retry on connection errors, because some runtimes cache answers for ever."
+                  }
+                ],
+                "see": [
+                  "service-discovery/5",
+                  "service-discovery/6"
+                ]
+              },
+              {
+                "title": "Alive is not ready",
+                "blocks": [
+                  {
+                    "kv": [
+                      [
+                        "Liveness",
+                        "the process is running"
+                      ],
+                      [
+                        "Readiness",
+                        "it can serve requests now"
+                      ]
+                    ]
+                  },
+                  {
+                    "list": [
+                      "List an instance only once it is ready, and ramp its share up gradually: <b>slow start</b>.",
+                      "Stopping is the mirror image: deregister, let requests in flight finish (<b>draining</b>), then stop."
+                    ]
+                  },
+                  {
+                    "p": "Skip it, and for 30 seconds after every deploy a share of calls time out."
+                  }
+                ],
+                "see": [
+                  "service-discovery/7",
+                  "service-discovery/8"
+                ]
+              },
+              {
+                "title": "A service mesh",
+                "span": 2,
+                "blocks": [
+                  {
+                    "list": [
+                      "Every call between services needs timeouts, retries, circuit breakers, encryption and metrics. Services in five languages means five versions of all that, each with its own bugs and defaults.",
+                      "A mesh runs a small proxy, a <b>sidecar</b>, next to every service. The service talks to its sidecar; the sidecars find instances, retry, time out, encrypt (mTLS) and report metrics.",
+                      "A <b>control plane</b> pushes the current instances and policies to every sidecar."
+                    ]
+                  },
+                  {
+                    "warn": "Two extra local hops on every call, and real operational complexity. Worth it with many services, overkill for a handful."
+                  }
+                ],
+                "see": [
+                  "service-discovery/10",
+                  "service-discovery/11"
+                ]
+              },
+              {
+                "title": "An API gateway",
+                "blocks": [
+                  {
+                    "list": [
+                      "The one front door for apps and browsers.",
+                      "It authenticates, applies rate limits, terminates TLS and routes each path to the right service.",
+                      "Clients never learn your internal layout, so you can split, merge or move services freely.",
+                      "<b>Backend-for-frontend:</b> a gateway per kind of client, shaping responses for mobile or web."
+                    ]
+                  }
+                ],
+                "see": [
+                  "service-discovery/12"
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Sagas & distributed transactions",
+            "lesson": "sagas",
+            "icon": "workflow",
+            "tone": "violet",
+            "cards": [
+              {
+                "title": "Two-phase commit or a saga",
+                "span": 2,
+                "blocks": [
+                  {
+                    "table": {
+                      "head": [
+                        "",
+                        "Two-phase commit",
+                        "Saga"
+                      ],
+                      "rows": [
+                        [
+                          "How",
+                          "Everyone prepares and locks; then all commit, or all roll back",
+                          "Each step commits at once; on failure, earlier steps are undone"
+                        ],
+                        [
+                          "Half-done work",
+                          "Never visible",
+                          "Visible for a moment"
+                        ],
+                        [
+                          "Locks",
+                          "Held across services until the decision",
+                          "None held across services"
+                        ],
+                        [
+                          "A crash in the middle",
+                          "Participants wait, holding their locks",
+                          "The orchestrator resumes from its saved state"
+                        ],
+                        [
+                          "Needs",
+                          "Every participant to support it",
+                          "A compensating action for every step"
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "p": "<code>BEGIN … COMMIT</code> only works inside one database. Across services there is no built-in “undo everything”."
+                  }
+                ],
+                "see": [
+                  "sagas/1",
+                  "sagas/2",
+                  "sagas/3",
+                  "sagas/4"
+                ]
+              },
+              {
+                "title": "A saga, step by step",
+                "blocks": [
+                  {
+                    "steps": [
+                      "Book the flight. <em>Undo: cancel the flight.</em>",
+                      "Book the hotel. <em>Undo: cancel the hotel.</em>",
+                      "Rent the car: none left.",
+                      "Run the undos in reverse: cancel the hotel, then the flight."
+                    ]
+                  },
+                  {
+                    "warn": "A compensation is a new action, not a rollback. A refund is not the same as never having charged."
+                  }
+                ],
+                "see": [
+                  "sagas/4",
+                  "sagas/7"
+                ]
+              },
+              {
+                "title": "Who runs it",
+                "blocks": [
+                  {
+                    "table": {
+                      "head": [
+                        "",
+                        "Orchestration",
+                        "Choreography"
+                      ],
+                      "rows": [
+                        [
+                          "Drives",
+                          "One orchestrator, a durable state machine",
+                          "Nobody: services react to events"
+                        ],
+                        [
+                          "The flow lives",
+                          "In one place",
+                          "Spread across every service"
+                        ],
+                        [
+                          "Suits",
+                          "Longer sagas",
+                          "Short ones, few steps"
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "p": "Workflow engines such as Temporal, AWS Step Functions and Camunda are orchestrators: durable, resumable, observable."
+                  }
+                ],
+                "see": [
+                  "sagas/5",
+                  "sagas/6"
+                ]
+              },
+              {
+                "title": "Order the steps",
+                "blocks": [
+                  {
+                    "steps": [
+                      "Most likely to fail first: check the car.",
+                      "Reserve the flight and hotel as <b>pending</b>, not confirmed.",
+                      "Hardest to undo last: charge the card.",
+                      "Then confirm, and send the email."
+                    ]
+                  },
+                  {
+                    "p": "Others can see a saga’s half-done state, and some steps can’t be taken back: an email has already gone out."
+                  }
+                ],
+                "see": [
+                  "sagas/7"
+                ]
+              },
+              {
+                "title": "Three rules for every step",
+                "blocks": [
+                  {
+                    "list": [
+                      "<b>Safe to repeat.</b> A restarted orchestrator sends the step again. Send the saga id and step as an idempotency key, and return the existing booking.",
+                      "<b>Undos must succeed eventually.</b> Retry them with backoff. Still stuck after a few hours? A queue for a person.",
+                      "<b>A timeout means unknown</b>, not failed. Ask the service, or retry with the same key."
+                    ]
+                  }
+                ],
+                "see": [
+                  "sagas/8",
+                  "sagas/9",
+                  "sagas/10"
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Batch & stream processing",
+            "lesson": "batch-stream",
+            "icon": "waves",
+            "tone": "green",
+            "cards": [
+              {
+                "title": "Batch or stream",
+                "blocks": [
+                  {
+                    "table": {
+                      "head": [
+                        "",
+                        "Batch",
+                        "Stream"
+                      ],
+                      "rows": [
+                        [
+                          "Answers",
+                          "“What happened?”",
+                          "“What is happening?”"
+                        ],
+                        [
+                          "Freshness",
+                          "Hours",
+                          "Seconds"
+                        ],
+                        [
+                          "Complexity",
+                          "Low",
+                          "Higher"
+                        ],
+                        [
+                          "To fix a bug",
+                          "Rerun over the same files",
+                          "Replay the retained log"
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "tip": "Start with batch unless you clearly need seconds. Add streaming for the few results that do."
+                  },
+                  {
+                    "p": "Either way, keep heavy analytics off the production database: append events to cheap object storage or a stream."
+                  }
+                ],
+                "see": [
+                  "batch-stream/1",
+                  "batch-stream/2",
+                  "batch-stream/7",
+                  "batch-stream/13"
+                ]
+              },
+              {
+                "title": "Map, shuffle, reduce",
+                "blocks": [
+                  {
+                    "steps": [
+                      "<b>Map:</b> each worker reads its own chunk and counts.",
+                      "<b>Shuffle:</b> counts for the same key go to the same worker.",
+                      "<b>Reduce:</b> that worker adds them up."
+                    ]
+                  },
+                  {
+                    "p": "2 billion events on 100 workers: about 20 minutes."
+                  },
+                  {
+                    "warn": "<b>Skew:</b> one viral video sends 40% of the rows to one reducer, and the job waits for the slowest. A <b>combiner</b> pre-aggregates on each mapper; <b>salting</b> splits a hot key over ten reducers."
+                  }
+                ],
+                "see": [
+                  "batch-stream/3",
+                  "batch-stream/4",
+                  "batch-stream/5"
+                ]
+              },
+              {
+                "title": "Windows",
+                "blocks": [
+                  {
+                    "p": "A stream never ends, so every count needs a time frame."
+                  },
+                  {
+                    "kv": [
+                      [
+                        "Tumbling",
+                        "fixed slices: views per minute"
+                      ],
+                      [
+                        "Sliding",
+                        "the last 10 min, every minute"
+                      ],
+                      [
+                        "Session",
+                        "bursts of activity"
+                      ]
+                    ]
+                  },
+                  {
+                    "p": "A sudden jump between windows is exactly what “trending”, or fraud, looks like."
+                  }
+                ],
+                "see": [
+                  "batch-stream/8"
+                ]
+              },
+              {
+                "title": "Late and duplicate events",
+                "blocks": [
+                  {
+                    "list": [
+                      "<b>Event time</b> is when it happened, not when it arrived. A phone in the subway uploads its views two hours later.",
+                      "A <b>watermark</b> (“events up to 5 minutes late”) decides when a window is complete enough to publish.",
+                      "Stragglers correct their window afterwards.",
+                      "An <b>event id</b> drops duplicates. “Exactly-once” means checkpoints plus idempotent writes."
+                    ]
+                  }
+                ],
+                "see": [
+                  "batch-stream/9"
+                ]
+              },
+              {
+                "title": "Falling behind",
+                "blocks": [
+                  {
+                    "list": [
+                      "<b>Consumer lag</b> is the health metric of a streaming system. Alert on it, in seconds or in events.",
+                      "Nothing is lost, since the stream keeps everything, but “live” is now minutes old.",
+                      "Partition the stream by key. Each processor owns some partitions, so adding processors adds throughput.",
+                      "Partitions cap the parallelism: create more than you need today."
+                    ]
+                  }
+                ],
+                "see": [
+                  "batch-stream/10",
+                  "batch-stream/11"
+                ]
+              },
+              {
+                "title": "Counting unique viewers",
+                "blocks": [
+                  {
+                    "kv": [
+                      [
+                        "Exact: 50M ids × 16 bytes",
+                        "≈ 800 MB"
+                      ],
+                      [
+                        "HyperLogLog",
+                        "12 KB, ≈ 1% error"
+                      ]
+                    ]
+                  },
+                  {
+                    "p": "That is per video, per window. Sketches from different machines and windows simply merge."
+                  },
+                  {
+                    "p": "Related: a count-min sketch for frequencies, a t-digest for percentiles. Dashboards rarely need the last 1%."
+                  }
+                ],
+                "see": [
+                  "batch-stream/12"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "numbers",
+            "title": "Numbers to remember",
+            "items": [
+              {
+                "n": "20 calls",
+                "text": "for 20 orders: the N+1 problem"
+              },
+              {
+                "n": "3 missed",
+                "text": "heartbeats, and an instance is dropped"
+              },
+              {
+                "n": "3 or 5",
+                "text": "registry nodes: survive 1 or 2 failures"
+              },
+              {
+                "n": "2 hops",
+                "text": "a service mesh adds to every call"
+              },
+              {
+                "n": "3 outcomes",
+                "text": "of a remote step: yes, no, unknown"
+              },
+              {
+                "n": "≈ 20 min",
+                "text": "2 billion events on 100 workers"
+              },
+              {
+                "n": "12 KB",
+                "text": "a HyperLogLog: 50M ids at ≈ 1% error"
+              },
+              {
+                "n": "hours · seconds",
+                "text": "how old batch · stream results are"
+              }
+            ]
+          },
+          {
+            "kind": "lookup",
+            "title": "If you see this",
+            "table": {
+              "head": [
+                "You see",
+                "Likely cause",
+                "Reach for"
+              ],
+              "rows": [
+                [
+                  "A bug in reports crashes checkout, and six teams wait on one weekly release",
+                  "Many teams in one deployable",
+                  "Services split by business capability",
+                  {
+                    "see": [
+                      "microservices/2"
+                    ]
+                  }
+                ],
+                [
+                  "Every feature needs five services released together",
+                  "A distributed monolith: shared tables, wrong boundaries",
+                  "Fix the boundaries first; a database per service",
+                  {
+                    "see": [
+                      "microservices/6"
+                    ]
+                  }
+                ],
+                [
+                  "A page makes one call per row to another service",
+                  "N+1 across services",
+                  "A local read copy fed by events",
+                  {
+                    "see": [
+                      "microservices/7"
+                    ]
+                  }
+                ],
+                [
+                  "A neighbour’s deploy breaks your calls",
+                  "A field you rely on was renamed",
+                  "Consumer-driven contract tests",
+                  {
+                    "see": [
+                      "microservices/9"
+                    ]
+                  }
+                ],
+                [
+                  "Half the calls go to an address where nothing answers",
+                  "Addresses written into config",
+                  "A service registry with heartbeats",
+                  {
+                    "see": [
+                      "service-discovery/2"
+                    ]
+                  }
+                ],
+                [
+                  "Calls still go to an instance that is gone",
+                  "DNS answers cached too long",
+                  "Short TTLs; retry on connection errors",
+                  {
+                    "see": [
+                      "service-discovery/6"
+                    ]
+                  }
+                ],
+                [
+                  "Timeouts for 30 seconds after each deploy or scale-up",
+                  "Traffic arrives before the instance is ready",
+                  "Readiness checks, slow start, draining",
+                  {
+                    "see": [
+                      "service-discovery/7"
+                    ]
+                  }
+                ],
+                [
+                  "A flight and a hotel booked, but no car",
+                  "One action across several databases",
+                  "A saga with compensations",
+                  {
+                    "see": [
+                      "sagas/1"
+                    ]
+                  }
+                ],
+                [
+                  "Seats stay locked while a coordinator is down",
+                  "Two-phase commit blocks",
+                  "A saga: no locks held across services",
+                  {
+                    "see": [
+                      "sagas/3"
+                    ]
+                  }
+                ],
+                [
+                  "A traveller charged for two rooms",
+                  "A saga step repeated after a crash",
+                  "An idempotency key on every step",
+                  {
+                    "see": [
+                      "sagas/8"
+                    ]
+                  }
+                ],
+                [
+                  "The dashboard query slows the whole app",
+                  "Analytics on the production database",
+                  "A batch job into a warehouse",
+                  {
+                    "see": [
+                      "batch-stream/1"
+                    ]
+                  }
+                ],
+                [
+                  "One task runs for hours while 99 finish in minutes",
+                  "A skewed key",
+                  "Combiners; salt the hot key",
+                  {
+                    "see": [
+                      "batch-stream/4"
+                    ]
+                  }
+                ],
+                [
+                  "The “live” dashboard is minutes old",
+                  "Consumer lag",
+                  "More partitions and processors",
+                  {
+                    "see": [
+                      "batch-stream/10"
+                    ]
+                  }
+                ],
+                [
+                  "Counts are wrong for phones that were offline",
+                  "Counting by arrival time",
+                  "Event time, watermarks and event ids",
+                  {
+                    "see": [
+                      "batch-stream/9"
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

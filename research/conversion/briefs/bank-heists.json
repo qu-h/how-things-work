@@ -1,0 +1,428 @@
+{
+  "lessonId": "bank-heists",
+  "courseId": "security",
+  "moduleId": "money",
+  "order": 5,
+  "kind": "lesson",
+  "action": "new",
+  "family": "scene",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "well-kept-secrets.vercel.app",
+      "sourceId": "bank-heists",
+      "url": "https://well-kept-secrets.vercel.app/#/bank-heists/1"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "bank-heists",
+        "title": "Bank Heists",
+        "summary": "SWIFT messages, cash machines on a timer and a bank that switched everything off.",
+        "minutes": 13,
+        "level": "intermediate",
+        "metrics": [
+          "ordered",
+          "lostFor"
+        ],
+        "legend": [
+          "letter",
+          "tampered",
+          "card",
+          "cash",
+          "malware"
+        ],
+        "goals": [
+          {
+            "text": "How banks move money between each other",
+            "step": 1
+          },
+          {
+            "text": "How attackers inside a bank take money out",
+            "step": 4
+          },
+          {
+            "text": "What caught a €13 million theft in time",
+            "step": 7
+          },
+          {
+            "text": "What banks changed afterwards",
+            "step": 10
+          }
+        ],
+        "steps": [
+          {
+            "short": "Money by message",
+            "chapter": "setup",
+            "title": "Banks move money by message",
+            "body": [
+              "Banks rarely move cash. When Alice’s bank in London pays $1 million to a company in America, it sends an instruction to a bank in New York where it keeps dollars. The instruction travels over <b>SWIFT</b>, the network more than 11,500 banks and other institutions in over 200 countries and territories use to send each other payment messages: about 60 million a day in 2025.",
+              "SWIFT carries messages, not money. The New York bank reads the instruction, checks it came from Alice’s bank’s own SWIFT connection, takes $1 million out of that account and pays. A confirmation comes back to London."
+            ],
+            "metrics": {
+              "ordered": "—",
+              "lostFor": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Inside",
+            "chapter": "problem",
+            "title": "A message from the right computer",
+            "body": [
+              "The New York bank trusts an instruction because it arrives over Alice’s bank’s own connection, with valid credentials. It can’t see who is sitting at the keyboard in London.",
+              "So an attacker doesn’t need to break SWIFT, or any encryption. They need to get inside one bank’s network, reach the computers that send payments, and use them the way staff do."
+            ],
+            "changes": [
+              "+ Mallory, outside the bank"
+            ],
+            "metrics": {
+              "ordered": "—",
+              "lostFor": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "One email",
+            "chapter": "technique",
+            "title": "An email to one employee",
+            "body": [
+              "From late 2013 one gang did exactly this to more than 100 banks and other financial firms in over 40 countries. It became known as <b>Carbanak</b>, after its malware. The way in was an email to bank staff with a booby-trapped attachment: one click put the malware on one computer.",
+              "From there the gang moved through the network to the machines that handle money, and watched, often for two to four months. When Kaspersky exposed it in February 2015, it found the gang had recorded staff screens to learn the bank’s routine, so its own actions would look normal."
+            ],
+            "changes": [
+              "+ Mallory inside the bank"
+            ],
+            "metrics": {
+              "ordered": "—",
+              "lostFor": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "hack"
+                  ],
+                  "kind": "malware",
+                  "caption": "email attachment",
+                  "rate": 0.5
+                },
+                {
+                  "route": [
+                    "desk"
+                  ],
+                  "kind": "malware",
+                  "caption": "spreads",
+                  "rate": 0.4
+                }
+              ]
+            }
+          },
+          {
+            "short": "Three ways out",
+            "chapter": "problem",
+            "title": "Cash machines on a timer",
+            "body": [
+              "Then the gang took money three ways. It told cash machines to pay out at a set time, with a gang member waiting beside the machine to collect. It sent transfers to its own accounts. And it raised balances so <b>money mules</b> could take the extra: say an account holds $1,000; set it to $10,000, take $9,000, and the customer still sees $1,000, so nobody complains.",
+              "Kaspersky put the haul at up to $10 million a raid. By 2018 Europol counted over €1 billion in all."
+            ],
+            "changes": [
+              "+ cash machines and a money mule"
+            ],
+            "metrics": {
+              "ordered": "cash machines, transfers",
+              "lostFor": "over €1bn"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "tell"
+                  ],
+                  "kind": "tampered",
+                  "caption": "pay out now",
+                  "rate": 0.45
+                },
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Arrested",
+            "chapter": "insight",
+            "title": "Caught in Spain",
+            "body": [
+              "On 26 March 2018 Europol announced that the gang’s leader had been arrested in Alicante, Spain, after an investigation by the Spanish National Police with Europol, the FBI and police in several other countries.",
+              "It took more than four years. A gang can rob banks in 40 countries from one laptop, but an arrest needs police in each of them to share what they know. Banks can’t wait for that: the defence has to be inside the bank."
+            ],
+            "metrics": {
+              "ordered": "cash machines, transfers",
+              "lostFor": "over €1bn"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Valletta",
+            "chapter": "problem",
+            "title": "€13 million on a Wednesday",
+            "body": [
+              "On 13 February 2019 staff at <b>Bank of Valletta</b>, in Malta, found eleven international payments nobody at the bank had made, worth about €13 million in all. They were heading to banks in the UK, the US, the Czech Republic and elsewhere.",
+              "Attackers inside the bank’s network had sent them from the bank’s own systems, the way real payments go out. To the receiving banks they looked like any other."
+            ],
+            "changes": [
+              "~ a real bank: Bank of Valletta"
+            ],
+            "metrics": {
+              "ordered": "fake payments, €13m",
+              "lostFor": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Switch off",
+            "chapter": "insight",
+            "title": "Switch everything off",
+            "body": [
+              "Staff spotted the payments the same day, during the routine check of the bank’s records against what had actually been sent. The bank then did something drastic: it shut down everything, branches, cash machines, online banking and email, so the attackers couldn’t send any more. Most services were back the next day.",
+              "Malta’s prime minister told parliament the payments had been traced and were being reversed. By May the bank said it had recovered a substantial part; its chairman put it at about €10 million. Speed is the point: money still sitting in an account can be sent back; money taken out as cash can’t."
+            ],
+            "metrics": {
+              "ordered": "fake payments, €13m",
+              "lostFor": "recovered: about €10m of €13m"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "c1",
+                    "c2"
+                  ],
+                  "kind": "letter",
+                  "caption": "send it back",
+                  "rate": 0.36
+                }
+              ]
+            }
+          },
+          {
+            "short": "RBS WorldPay",
+            "chapter": "problem",
+            "title": "$9 million in 12 hours",
+            "body": [
+              "In November 2008 attackers got inside <b>RBS WorldPay</b>, the Atlanta-based card-processing arm of the Royal Bank of Scotland. They broke the encryption protecting its payroll cards, the debit cards some employers pay wages onto, and raised the cards’ cash limits.",
+              "On 8 November cashers with 44 copied cards went to cash machines. In under 12 hours they took over $9 million from more than 2,100 machines in at least 280 cities. That’s about $4,300 a machine, and about three machines a minute."
+            ],
+            "changes": [
+              "~ a card processor and its cash machines"
+            ],
+            "metrics": {
+              "ordered": "2,100 cash machines",
+              "lostFor": "over $9m"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "ask"
+                  ],
+                  "kind": "card",
+                  "caption": "withdraw?",
+                  "rate": 0.6
+                },
+                {
+                  "route": [
+                    "tell"
+                  ],
+                  "kind": "tampered",
+                  "caption": "approved",
+                  "rate": 0.6
+                },
+                null
+              ]
+            }
+          },
+          {
+            "short": "Logs",
+            "chapter": "technique",
+            "title": "Records they can’t delete",
+            "body": [
+              "Prosecutors said the attackers watched the withdrawals live from inside the network, then tried to delete data to hide what they had done.",
+              "Defenders plan for that. Each system sends a copy of its records, as they happen, to a separate log store with its own logins, where entries can be added but not changed. An attacker can wipe the original; the copy has already left, so the trail survives."
+            ],
+            "changes": [
+              "~ the PC now keeps a copy of every record"
+            ],
+            "metrics": {
+              "ordered": "2,100 cash machines",
+              "lostFor": "over $9m"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "desk"
+                  ],
+                  "kind": "sealed",
+                  "caption": "every record, copied",
+                  "rate": 0.5
+                },
+                {
+                  "route": [
+                    "ask"
+                  ],
+                  "kind": "card",
+                  "caption": "withdraw?",
+                  "rate": 0.6
+                }
+              ]
+            }
+          },
+          {
+            "short": "SWIFT’s rules",
+            "chapter": "technique",
+            "title": "Rules for every SWIFT user",
+            "body": [
+              "SWIFT can’t fix one bank’s network, so it set rules for all of them. Its <b>Customer Security Programme</b>, launched in 2016 after a string of thefts through banks’ SWIFT computers, lists mandatory controls: keep the SWIFT computers in their own walled-off zone, use multi-factor logins, limit powerful accounts, log everything, and check payments for anything unusual.",
+              "Every SWIFT user must confirm each year that it meets them, and since 2021 have that checked independently. Unusual amounts, new recipients and messages sent at strange hours get held for a human."
+            ],
+            "changes": [
+              "~ the SWIFT computers walled off from the rest of the bank"
+            ],
+            "metrics": {
+              "ordered": "—",
+              "lostFor": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "hack"
+                  ],
+                  "kind": "malware",
+                  "caption": "blocked",
+                  "rate": 0.5
+                },
+                null
+              ]
+            }
+          },
+          {
+            "short": "The PIN",
+            "chapter": "technique",
+            "title": "A PIN no one can read",
+            "body": [
+              "Cash machines protect the PIN well. The keypad encrypts it the moment it’s typed, into a scrambled block, and it’s checked inside tamper-resistant hardware, the bank’s <b>hardware security module</b> (HSM), or by the card’s own chip. The rules say the plain PIN must never appear outside such hardware.",
+              "That’s why attackers go around it. At RBS WorldPay they didn’t guess PINs at the machines: from inside the processor they broke the encryption around its card data, handed the cashers card numbers with their PINs, and raised the limits. A strong vault is no help if someone can change who it opens for."
+            ],
+            "metrics": {
+              "ordered": "—",
+              "lostFor": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "ask"
+                  ],
+                  "kind": "sealed",
+                  "caption": "encrypted PIN",
+                  "rate": 0.6
+                },
+                {
+                  "route": [
+                    "desk"
+                  ],
+                  "kind": "sealed",
+                  "caption": "check it",
+                  "rate": 0.5
+                },
+                {
+                  "route": [
+                    "tell"
+                  ],
+                  "kind": "letter",
+                  "caption": "approved",
+                  "rate": 0.6
+                }
+              ]
+            }
+          },
+          {
+            "short": "Recap",
+            "chapter": "recap",
+            "title": "Recap",
+            "body": [
+              "Banks move money by SWIFT message, and a message from a bank’s own computer is trusted. Carbanak got into more than 100 banks through staff email and took over €1 billion, partly through cash machines paying out on a timer. Bank of Valletta spotted €13 million of fake payments the same day and switched everything off. RBS WorldPay lost over $9 million to 2,100 cash machines in under 12 hours. The fixes: records copied out of reach, SWIFT’s yearly rules, and checks on every unusual payment.",
+              "The scorecard: no guessing was needed, because the attackers used real logins; SWIFT’s signatures would need replacing against a quantum computer. Booby-trapped attachments got the malware onto staff computers, and one click by one person was the way in. Automated payment checks, which flag the unusual for a human, are on the defenders’ side."
+            ],
+            "metrics": {
+              "ordered": "—",
+              "lostFor": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                {
+                  "route": [
+                    "ask"
+                  ],
+                  "kind": "card",
+                  "caption": "withdraw?",
+                  "rate": 0.6
+                },
+                null
+              ]
+            }
+          }
+        ]
+      },
+      "omittedExpressions": 66
+    }
+  ]
+}

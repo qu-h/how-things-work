@@ -1,0 +1,40 @@
+## Mục tiêu học tập
+
+Đếm chặng và phân biệt quan sát với can thiệp. Dự đoán điều HTTPS bảo vệ khi có bên trung gian.
+
+## Kiến thức cần có
+
+Hãy hình dung bộ định tuyến là thiết bị chuyển dữ liệu từ mạng của quán sang mạng khác.
+
+## Lý thuyết
+
+Mỗi chặng nối hai nút liên tiếp trên tuyến dự kiến. Nhánh sao chép không nằm trên tuyến ấy. Eve chỉ quan sát, còn Mallory có thể thay đổi việc chuyển tiếp. HTTPS dùng TLS để bảo vệ dữ liệu web và kiểm tra danh tính máy chủ mà ứng dụng định liên hệ.
+
+## Từng bước thực hành
+
+1. **Một yêu cầu ở quán cà phê.** Tìm hai đầu của đường nối rút gọn.
+2. **Bốn chặng.** Đếm đoạn đường giữa các nút, kể cả đoạn cuối.
+3. **Nội dung để ngỏ.** Phân biệt địa chỉ đích với nội dung yêu cầu.
+4. **Eve chỉ quan sát.** Kiểm tra xem nhánh sao chép có tăng số chặng đến ngân hàng không.
+5. **Mallory can thiệp.** So sánh chú thích trước và sau Mallory.
+6. **Sai đối tác.** Tìm nút quay đầu của luồng phản hồi giả.
+7. **Thư không đến.** Tìm đoạn không còn mũi tên đi tiếp.
+8. **Giới hạn của lòng tin.** Quay về tuyến bốn chặng và tìm rủi ro còn lại.
+9. **Bảo vệ hai đầu.** So sánh khả năng đọc và sửa với bước 5.
+10. **Đường đi và nội dung.** Đối chiếu hai tuyến bốn chặng ở bước 4 và bước cuối.
+
+## Thí nghiệm
+
+Chọn bước 5, ghi số chặng và dự đoán điều gì thay đổi ở bước 9. Cả hai đều có năm chặng. Ở bước 9, Eve không đọc được nội dung và bên nhận phát hiện sửa đổi. Quay lại bước 7 để giải thích vì sao phát hiện sửa đổi vẫn chưa đủ để bảo đảm giao hàng.
+
+## Ngộ nhận thường gặp
+
+Wi-Fi có mật khẩu chỉ bảo vệ một phần đường truyền. Kiểm tra máy chủ vẫn cần thiết sau khi dữ liệu rời quán.
+
+## Thuật ngữ
+
+Bản rõ là dữ liệu đọc được trước mã hóa. Bản mã là dữ liệu sau mã hóa. Điểm trao đổi lưu lượng là nơi các mạng trao đổi dữ liệu.
+
+## Giới hạn mô hình
+
+Số chặng là số đoạn dự kiến trên sơ đồ, kể cả khi thư dừng sớm. Mô hình gộp mạng phía ngân hàng và giả định hai thiết bị đầu cuối đáng tin. Chỉ số sửa đổi mô tả khả năng nếu có người can thiệp.

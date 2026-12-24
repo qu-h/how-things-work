@@ -1,0 +1,42 @@
+## Learning objectives
+
+Design a unique code allocation path and a redirect path. Estimate store load and explain click counting.
+
+## Prerequisites
+
+Know how browsers send HTTP requests and databases look up keys.
+
+## Theory
+
+A URL identifies a resource. The API accepts creation and lookup requests. Each short code points to a long address. Two creators can use distinct codes for one destination with independent expiry. At 100 reads per write, reducing lookups matters.
+
+## Step by step
+
+1. **Create once, open often** — Separate creation from opening.
+2. **Estimate traffic and storage** — Multiply monthly creation by 60 months and allow 500 bytes per record.
+3. **Look up a code directly** — Record latency and store reads as a baseline.
+4. **Two URLs share a code** — Predict what overwriting a code would do to the old link.
+5. **Allocate disjoint ranges** — Explain why two servers must never receive overlapping ranges.
+6. **Hide allocation order** — Compare uniqueness and predictability with the previous step.
+7. **Keep popular destinations in memory** — Recompute misses at average load.
+8. **Will the browser ask again?** — Trace the response and identify who supplies Location.
+9. **Partition by code** — Locate the lookup on a cache miss.
+10. **Aggregate clicks separately** — Find the branch that can lag by seconds without holding up a 302.
+11. **Protect the shared domain** — Locate the check that blocks unsafe destinations before storage.
+12. **Connect the decisions** — Narrate a cache hit from request to response.
+
+## Experiment
+
+Compare steps 3 and 7. Removing 90% hits from 4,000 reads per second leaves 400 store reads. Illustrative latency falls from 25 to 5 ms. At 75% hits expect 1,000 store reads per second. The new latency cannot be inferred from hit rate alone.
+
+## Common misconceptions
+
+An obscure code cannot replace authorization. A 302 alone does not ensure repeat visits reach the service if caching is explicitly allowed.
+
+## Glossary
+
+TTL limits cache lifetime and must respect link expiry. Partitioning divides keys among stores. Replication keeps copies of each part.
+
+## Model limitations
+
+Values are scenario assumptions, not measurements. Scenes highlight individual paths while metrics describe the overall workload. Storage excludes indexes and overhead. Duplicate event handling is omitted.

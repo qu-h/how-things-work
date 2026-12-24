@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "factoring",
+  "slug": "factoring",
+  "courseId": "security",
+  "moduleId": "public-keys",
+  "order": 4,
+  "title": {
+    "vi": "Vì sao phân tích thừa số lại khó",
+    "en": "Why Factoring Is Hard"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 12,
+  "prerequisites": [
+    "rsa"
+  ],
+  "renderer": "graph",
+  "simulationId": "factoring",
+  "parameters": [],
+  "steps": [
+    "one-way",
+    "trial-division",
+    "squares",
+    "sieves",
+    "challenge-1977",
+    "rsa-129",
+    "rsa-155",
+    "rsa-768",
+    "rsa-250",
+    "too-small",
+    "key-sizes",
+    "quantum",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "one-way",
+      "text": {
+        "vi": "Giải thích vì sao nhân hai số nguyên tố thì dễ còn tách ngược thì khó.",
+        "en": "Explain why multiplying two primes is easy but undoing it is hard."
+      }
+    },
+    {
+      "id": "history",
+      "text": {
+        "vi": "Mô tả cách phương pháp tốt hơn và nhiều máy hơn đẩy các kỷ lục công khai, từ RSA-129 đến RSA-250.",
+        "en": "Describe how better methods and more computers pushed public records from RSA-129 to RSA-250."
+      }
+    },
+    {
+      "id": "key-size",
+      "text": {
+        "vi": "Rút ra hệ quả cho độ dài khóa và nhận ra ngoại lệ lượng tử.",
+        "en": "Draw the consequence for key sizes and recognize the quantum exception."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — Why Factoring Is Hard",
+      "url": "https://well-kept-secrets.vercel.app/#/factoring/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Wikipedia — RSA Factoring Challenge",
+      "url": "https://en.wikipedia.org/wiki/RSA_Factoring_Challenge",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "NIST SP 800-57 Part 1 Rev. 5 — Recommendation for Key Management: Part 1 – General",
+      "url": "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

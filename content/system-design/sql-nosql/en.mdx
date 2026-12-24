@@ -1,0 +1,40 @@
+## Learning objectives
+
+Choose tables, documents or key–value pairs by access pattern. Evaluate transaction scope and replication lag.
+
+## Prerequisites
+
+Picture a shop with customers, carts and orders.
+
+## Theory
+
+SQL is a query language commonly used with relational tables. NoSQL covers several families of stores. Ask which values travel together on reads and which changes must succeed together on writes.
+
+## Step by step
+
+1. **Match orders to buyers** — Locate the record to edit when a buyer changes their name.
+2. **Transfer 50 dollars** — Predict the combined balance if only the debit survived.
+3. **Add shoes and books** — Consider adding a laptop processor to the table.
+4. **Group by product** — Compare transaction scope with step 2.
+5. **Look up a session** — Identify the key sent on a return visit.
+6. **Partition by product** — Compare scale-out and join support.
+7. **Split three duties** — Count the stores to operate after the split.
+8. **Find red shoes** — Trace the arrow from catalog to copy.
+9. **Choose a specialist** — Name a query that follows relationships instead of words.
+10. **Choose the authoritative store** — Trace order writes and search updates separately.
+
+## Experiment
+
+Pause at step 4 and put the balances of Ana and Ben in separate documents. At step 7 move payment to SQL. Single-document atomicity alone cannot protect both balances. Wrap the two SQL writes in one transaction.
+
+## Common misconceptions
+
+Flexible schemas still need type checks. Some document stores also support multi-document transactions.
+
+## Glossary
+
+A **schema** describes record structure. A **transaction** groups operations into one unit. **Scaling out** distributes load across more machines.
+
+## Model limitations
+
+Easy and hard describe the assumed partitioning strategy. Combined capabilities reflect individual stores and do not guarantee cross-store transactions.

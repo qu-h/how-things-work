@@ -1,0 +1,42 @@
+## Mục tiêu học tập
+
+Chọn cách chia tải khi thời gian xử lý khác nhau. Phân biệt loại máy lỗi khỏi nhóm với chuyển sang cửa vào dự phòng.
+
+## Kiến thức cần có
+
+Biết máy khách gửi yêu cầu tới một địa chỉ và đợi phản hồi.
+
+## Lý thuyết
+
+Bộ cân bằng tải (load balancer) chuyển yêu cầu đến một máy đủ điều kiện. Chia vòng tròn đếm lượt. Chọn máy ít kết nối dựa vào số kết nối đang mở, một cách ước lượng lượng việc còn lại.
+
+## Từng bước thực hành
+
+1. Tìm hai máy không nhận yêu cầu và đọc tỷ lệ lỗi.
+2. So sánh p95 trước và sau khi đổi địa chỉ đích.
+3. Viết tên máy nhận lượt thứ tư và thứ năm.
+4. So sánh thời gian của một báo cáo với một lượt xem trang.
+5. Đối chiếu p95 với bước trước khi giữ nguyên lưu lượng.
+6. Phân biệt đường kiểm tra C với hai đường nhận việc.
+7. Giải thích vì sao cả ba máy sẵn sàng mà lỗi vẫn là 100%.
+8. Xác định bộ nào đang nhận yêu cầu từ bên ngoài.
+9. Lần theo đường đi mới sau khi bộ 1 ngừng chạy.
+10. Dự đoán đích của yêu cầu lấy ảnh trong thư mục /images/.
+11. Tìm hai máy nhận việc mới khi B còn xử lý việc cũ.
+12. So sánh sự cố ở bước 6 và 7 rồi chọn vị trí cần dự phòng.
+
+## Thí nghiệm
+
+Chuyển giữa bước 4 và 5 ở mức 6.000 yêu cầu mỗi giây. Ghi p95 giảm từ 1.200 xuống 140 ms và lỗi từ 3% xuống 0%. Dự đoán điều gì xảy ra nếu một kết nối chứa nhiều yêu cầu.
+
+## Ngộ nhận thường gặp
+
+Máy ít kết nối vẫn có thể bận vì một kết nối có thể mang nhiều việc. Kiểm tra máy chủ cũng không phát hiện được mọi lỗi của cửa vào.
+
+## Thuật ngữ
+
+IP ảo là địa chỉ có thể chuyển giữa hai bộ cân bằng tải. Xả tải là ngừng nhận việc mới trong khi hoàn tất việc cũ. p95 là thời gian mà 95% phản hồi thành công hoàn tất trong khoảng đó hoặc nhanh hơn.
+
+## Giới hạn mô hình
+
+Sơ đồ minh họa các tuyến, không phát lại thứ tự từng gói. Tỷ lệ lỗi và độ trễ là ví dụ. Chuyển dự phòng có thể làm gián đoạn kết nối và hai máy còn lại phải đủ công suất.

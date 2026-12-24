@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "id": "system-design",
+  "slug": "system-design",
+  "title": {
+    "vi": "Thiết kế hệ thống",
+    "en": "System design"
+  },
+  "modules": [
+    {
+      "id": "foundations",
+      "title": {
+        "vi": "Nền tảng",
+        "en": "Foundations"
+      },
+      "lessonIds": [
+        "request-lifecycle",
+        "latency-throughput",
+        "napkin-math"
+      ]
+    },
+    {
+      "id": "scaling",
+      "title": {
+        "vi": "Mở rộng quy mô",
+        "en": "Scaling"
+      },
+      "lessonIds": [
+        "vertical-horizontal",
+        "load-balancing",
+        "stateless",
+        "caching",
+        "cdn"
+      ]
+    },
+    {
+      "id": "data-storage",
+      "title": {
+        "vi": "Dữ liệu và lưu trữ",
+        "en": "Data and storage"
+      },
+      "lessonIds": [
+        "sql-nosql",
+        "indexes",
+        "storage-engines",
+        "replication",
+        "sharding",
+        "consistent-hashing",
+        "unique-ids",
+        "cap",
+        "consensus",
+        "transactions",
+        "files"
+      ]
+    },
+    {
+      "id": "communication",
+      "title": {
+        "vi": "Giao tiếp giữa dịch vụ",
+        "en": "Communication"
+      },
+      "lessonIds": [
+        "apis",
+        "queues",
+        "pubsub",
+        "realtime"
+      ]
+    },
+    {
+      "id": "reliability",
+      "title": {
+        "vi": "Độ tin cậy",
+        "en": "Reliability"
+      },
+      "lessonIds": [
+        "redundancy",
+        "rate-limiting",
+        "timeouts-retries",
+        "observability"
+      ]
+    },
+    {
+      "id": "architecture",
+      "title": {
+        "vi": "Kiến trúc",
+        "en": "Architecture"
+      },
+      "lessonIds": [
+        "microservices",
+        "service-discovery",
+        "sagas",
+        "batch-stream"
+      ]
+    },
+    {
+      "id": "security",
+      "title": {
+        "vi": "Bảo mật",
+        "en": "Security"
+      },
+      "lessonIds": [
+        "authentication",
+        "authorization",
+        "encryption"
+      ]
+    },
+    {
+      "id": "shipping",
+      "title": {
+        "vi": "Phát hành phần mềm",
+        "en": "Shipping"
+      },
+      "lessonIds": [
+        "testing",
+        "cicd"
+      ]
+    },
+    {
+      "id": "whole-systems",
+      "title": {
+        "vi": "Thiết kế trọn hệ thống",
+        "en": "Whole systems"
+      },
+      "lessonIds": [
+        "hld-lld",
+        "design-url-shortener",
+        "design-news-feed",
+        "design-chat"
+      ]
+    },
+    {
+      "id": "blueprints",
+      "title": {
+        "vi": "Bản thiết kế mẫu",
+        "en": "Blueprints"
+      },
+      "lessonIds": [
+        "blueprint-saas",
+        "blueprint-shop",
+        "blueprint-marketplace",
+        "blueprint-mobile",
+        "blueprint-media",
+        "blueprint-realtime"
+      ]
+    },
+    {
+      "id": "practice-incidents",
+      "title": {
+        "vi": "Thực hành: xử lý sự cố",
+        "en": "Practice: fix the incident"
+      },
+      "lessonIds": [
+        "practice-db-melting",
+        "practice-retry-storm",
+        "practice-replica-lag",
+        "practice-hot-shard",
+        "practice-poison-message",
+        "practice-half-trip",
+        "practice-bad-deploy",
+        "practice-invoice-1043"
+      ]
+    },
+    {
+      "id": "practice-weak-points",
+      "title": {
+        "vi": "Thực hành: tìm điểm yếu",
+        "en": "Practice: spot the weak point"
+      },
+      "lessonIds": [
+        "practice-spof",
+        "practice-bottleneck",
+        "practice-pinned-state"
+      ]
+    },
+    {
+      "id": "practice-drills",
+      "title": {
+        "vi": "Thực hành: tính nhanh",
+        "en": "Practice: do the math"
+      },
+      "lessonIds": [
+        "practice-napkin",
+        "practice-latency-math",
+        "practice-nines"
+      ]
+    },
+    {
+      "id": "practice-checks",
+      "title": {
+        "vi": "Thực hành: kiểm tra nhanh",
+        "en": "Practice: quick check"
+      },
+      "lessonIds": [
+        "practice-check-scaling",
+        "practice-check-foundations",
+        "practice-check-data",
+        "practice-check-communication",
+        "practice-check-reliability",
+        "practice-check-architecture",
+        "practice-check-security",
+        "practice-check-shipping",
+        "practice-check-design"
+      ]
+    }
+  ]
+}

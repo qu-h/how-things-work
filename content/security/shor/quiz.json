@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "shor",
+  "questions": [
+    {
+      "id": "pattern",
+      "type": "single-choice",
+      "objectiveIds": [
+        "pattern"
+      ],
+      "prompt": {
+        "vi": "Khoảng lặp trên thảm tượng trưng cho gì?",
+        "en": "What does motif spacing represent?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Cấu trúc tuần hoàn",
+            "en": "Periodic structure"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Tuổi khóa",
+            "en": "Key age"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Số máy",
+            "en": "Device count"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Các họa tiết lặp theo một khoảng xác định.",
+        "en": "Motifs recur at a regular interval."
+      }
+    },
+    {
+      "id": "scope",
+      "type": "single-choice",
+      "objectiveIds": [
+        "scope"
+      ],
+      "prompt": {
+        "vi": "Thành phần nào cần xem xét vì Shor?",
+        "en": "Which component merits review because of Shor?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Nén ảnh",
+            "en": "Image compression"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Trao đổi khóa Diffie–Hellman",
+            "en": "Diffie–Hellman key agreement"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "AES-256",
+            "en": "AES-256"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Diffie–Hellman dựa vào giả định liên quan đến logarit rời rạc.",
+        "en": "Diffie–Hellman relies on assumptions involving discrete logarithms."
+      }
+    },
+    {
+      "id": "role",
+      "type": "single-choice",
+      "objectiveIds": [
+        "role"
+      ],
+      "prompt": {
+        "vi": "Để ký bản cập nhật, nhóm nên đánh giá gì?",
+        "en": "What should the team evaluate for signing updates?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "ML-KEM",
+            "en": "ML-KEM"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Nén tệp",
+            "en": "File compression"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "ML-DSA",
+            "en": "ML-DSA"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "ML-DSA là cơ chế chữ ký số.",
+        "en": "ML-DSA is a digital signature scheme."
+      }
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "sagas",
+  "questions": [
+    {
+      "id": "locks",
+      "type": "single-choice",
+      "objectiveIds": [
+        "atomicity"
+      ],
+      "prompt": {
+        "vi": "Cả ba đã chuẩn bị nhưng mất quyết định 2PC. Điều gì có thể xảy ra?",
+        "en": "All three prepared but lost contact before learning the 2PC decision. What can happen?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Tự xác nhận ngay",
+            "en": "Immediate automatic confirmation"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Ba bên chờ và giữ khóa",
+            "en": "Three participants wait with locks held"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Tự hủy sau một giây",
+            "en": "Automatic abort after one second"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Các bên đã hứa có thể cam kết nên vẫn phải giữ tài nguyên.",
+        "en": "Prepared participants must preserve their ability to commit."
+      }
+    },
+    {
+      "id": "events",
+      "type": "single-choice",
+      "objectiveIds": [
+        "coordination"
+      ],
+      "prompt": {
+        "vi": "Ở bước 6, ai phản ứng với tin hết xe?",
+        "en": "At step 6, who reacts to the rental failure?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Chỉ hành khách",
+            "en": "Only the traveller"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Chỉ bộ điều phối",
+            "en": "Only the orchestrator"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Khách sạn và hãng bay",
+            "en": "Hotels and Flights"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Cả hai nơi đã nhận đặt chỗ đều nghe sự kiện để bù trừ.",
+        "en": "Both earlier services subscribe to the event to compensate."
+      }
+    },
+    {
+      "id": "repeat",
+      "type": "single-choice",
+      "objectiveIds": [
+        "recovery"
+      ],
+      "prompt": {
+        "vi": "Gửi lại 81-hotel khi khách sạn còn lưu kết quả. Có mấy phòng?",
+        "en": "Retry 81-hotel while Hotels retains the result. How many rooms are booked?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Một phòng",
+            "en": "One room"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Hai phòng",
+            "en": "Two rooms"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Không còn phòng nào được đặt",
+            "en": "No room remains booked"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Khóa cũ trả về đặt chỗ đã có.",
+        "en": "The same key returns the existing booking."
+      }
+    },
+    {
+      "id": "timeout",
+      "type": "single-choice",
+      "objectiveIds": [
+        "recovery"
+      ],
+      "prompt": {
+        "vi": "Chưa nhận phản hồi thuê xe. Nên làm gì trước?",
+        "en": "No rental reply arrived. What comes first?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Hủy phòng",
+            "en": "Cancel the room"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Tra mã 81-car",
+            "en": "Look up 81-car"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Đặt bằng mã mới",
+            "en": "Book with a new key"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Tra cứu xác nhận xe đã được đặt dù mất phản hồi.",
+        "en": "The lookup confirms a booking despite the lost reply."
+      }
+    }
+  ]
+}

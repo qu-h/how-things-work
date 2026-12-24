@@ -1,0 +1,358 @@
+{
+  "lessonId": "bgp",
+  "courseId": "security",
+  "moduleId": "infrastructure",
+  "order": 1,
+  "kind": "lesson",
+  "action": "new",
+  "family": "scene",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "well-kept-secrets.vercel.app",
+      "sourceId": "bgp",
+      "url": "https://well-kept-secrets.vercel.app/#/bgp/1"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "bgp",
+        "title": "Hijacking the Internet’s Map",
+        "summary": "BGP trusts every network’s word, so one false route can swallow YouTube.",
+        "minutes": 13,
+        "level": "intermediate",
+        "metrics": [
+          "routeTo",
+          "originCheck"
+        ],
+        "legend": [
+          "req",
+          "route",
+          "badroute"
+        ],
+        "goals": [
+          {
+            "text": "How networks share the internet’s map",
+            "step": 2
+          },
+          {
+            "text": "Why the most specific route wins",
+            "step": 3
+          },
+          {
+            "text": "How a hijack and a leak differ",
+            "step": 6
+          },
+          {
+            "text": "What RPKI checks, and what it doesn’t",
+            "step": 10
+          }
+        ],
+        "steps": [
+          {
+            "short": "The map",
+            "chapter": "setup",
+            "title": "Who knows the way to YouTube?",
+            "body": [
+              "The internet isn’t one network. It’s about 80,000 separate ones, called <b>autonomous systems</b>, run by ISPs, cloud providers, universities and companies. Each has a number: YouTube’s is AS 36561.",
+              "They tell each other which addresses they can reach using the <b>Border Gateway Protocol</b>, BGP. No central map exists. Every router builds its own from what its neighbours tell it, and Alice’s requests follow that map."
+            ],
+            "metrics": {
+              "routeTo": "YouTube",
+              "originCheck": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Announce",
+            "chapter": "technique",
+            "title": "“These addresses are here”",
+            "body": [
+              "YouTube’s network announces a block of addresses: <b>208.65.152.0/22</b>. The /22 means every address whose first 22 bits match, and 32 − 22 = 10 bits are left over, so the block holds 2<sup>10</sup> = 1,024 addresses.",
+              "The transit network hears the announcement, adds its own number to the path, and passes it on. Alice’s ISP now knows: for those 1,024 addresses, send traffic to the transit network, which will take it to AS 36561."
+            ],
+            "metrics": {
+              "routeTo": "YouTube",
+              "originCheck": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Trust",
+            "chapter": "problem",
+            "title": "An announcement is a claim, not a proof",
+            "body": [
+              "BGP was designed when the networks on it knew each other. By default no router checks that the network announcing a block actually holds it: an announcement is believed because a neighbour passed it on.",
+              "And routers always prefer the <b>most specific</b> route. If YouTube announces a /22 (1,024 addresses) and Mallory announces a /24 inside it (2<sup>8</sup> = 256 addresses), traffic for those 256 goes to Mallory. This rule, longest-prefix match, is normally what lets networks split up blocks sensibly."
+            ],
+            "changes": [
+              "+ Mallory’s network"
+            ],
+            "metrics": {
+              "routeTo": "Mallory, for those 256",
+              "originCheck": "nobody checks"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "YouTube, 2008",
+            "chapter": "problem",
+            "title": "YouTube vanishes for two hours",
+            "body": [
+              "On 24 February 2008 a telecom company trying to block YouTube in its own country did it by announcing a more specific /24 of YouTube’s addresses and sending that traffic nowhere. The route was meant to stay inside its own network.",
+              "Its upstream provider passed the announcement on to the world without checking. Within minutes most of the internet’s YouTube traffic was going to a network that threw it away. YouTube was unreachable for just over two hours. About 80 minutes in, it started announcing more specific routes of its own, and the provider finally removed the bad one."
+            ],
+            "changes": [
+              "~ Mallory’s network becomes the telecom company"
+            ],
+            "metrics": {
+              "routeTo": "nowhere: dropped",
+              "originCheck": "nobody checks"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "MyEtherWallet",
+            "chapter": "problem",
+            "title": "Hijack the phone book, steal the coins",
+            "body": [
+              "On 24 April 2018 attackers had routes announced through eNet, an internet provider in Ohio, for more specific pieces of Amazon’s DNS service, Route 53. For about two hours, some people asking where <b>myetherwallet.com</b> lived got the attackers’ answer instead of Amazon’s.",
+              "The answer pointed to a copy of the site run by the attackers. Its certificate wasn’t valid, so browsers warned; people who clicked past the warning and logged in lost about $150,000 of ether."
+            ],
+            "changes": [
+              "~ the destination becomes Amazon’s DNS"
+            ],
+            "metrics": {
+              "routeTo": "a phishing site",
+              "originCheck": "nobody checks"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Leaks",
+            "chapter": "insight",
+            "title": "A leak: right routes, wrong place",
+            "body": [
+              "Not every bad route is a lie. On 24 June 2019 a small ISP in Pennsylvania used a route optimiser that split real routes into more specific pieces, for its own use only. One of its customers passed them to Verizon, and Verizon passed them to the world without filtering.",
+              "For about two hours, traffic for about 2,400 networks, Cloudflare and Amazon among them, squeezed through links built for a few small companies’ own traffic. Cloudflare lost about 15% of its global traffic at the worst point. Nobody lied about who held the addresses; the routes just went where they should never have been."
+            ],
+            "changes": [
+              "~ Mallory’s network becomes a small ISP and its customer"
+            ],
+            "metrics": {
+              "routeTo": "lost in a small network",
+              "originCheck": "nobody checks"
+            },
+            "scene": {
+              "entities": {},
+              "links": {
+                "h3": {
+                  "fail": 0.6
+                }
+              },
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Facebook",
+            "chapter": "insight",
+            "title": "The map can go blank too",
+            "body": [
+              "On 4 October 2021 a command run during routine maintenance cut the links between Facebook’s data centres. Its DNS servers, unable to reach the data centres, did what they were built to do and withdrew their BGP announcements.",
+              "With no route to them, Facebook, Instagram and WhatsApp vanished from the internet for about six hours. The tools staff would normally use to fix it ran over the same network, so engineers had to go to the data centres in person."
+            ],
+            "changes": [
+              "− Mallory’s network",
+              "~ the destination becomes Facebook"
+            ],
+            "metrics": {
+              "routeTo": "nowhere: no route",
+              "originCheck": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "a1"
+                  ],
+                  "kind": "req",
+                  "caption": "facebook.com",
+                  "rate": 0.4
+                }
+              ]
+            }
+          },
+          {
+            "short": "RPKI",
+            "chapter": "solution",
+            "title": "Sign who may announce what",
+            "body": [
+              "The fix is <b>RPKI</b>, the Resource Public Key Infrastructure. The registries that hand out addresses issue certificates for them, and a holder uses theirs to sign a small record called a <b>ROA</b>: which network may announce a block, and how specific its routes may be.",
+              "YouTube’s would say: only AS 36561 may announce 208.65.152.0/22, and nothing longer than /22. Mallory can still announce a /24, but now it contradicts a signed record anyone can check."
+            ],
+            "changes": [
+              "+ a signed record for YouTube’s block"
+            ],
+            "metrics": {
+              "routeTo": "YouTube",
+              "originCheck": "signed record published"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Drop invalid",
+            "chapter": "technique",
+            "title": "Check every route, drop the invalid",
+            "body": [
+              "Routers doing <b>route origin validation</b> compare each announcement with the signed records. A route is valid if a record allows it, invalid if a record contradicts it, and unknown if there’s no record. Invalid routes are dropped.",
+              "Mallory’s /24 fails twice: wrong network, and longer than /22. The transit network drops it, and Alice’s traffic keeps going to YouTube. By late 2026 about 70% of routed IPv4 blocks had a signed record. But a record only helps where routers check it, and many networks still don’t."
+            ],
+            "changes": [
+              "+ Mallory’s network"
+            ],
+            "metrics": {
+              "routeTo": "YouTube",
+              "originCheck": "RPKI: invalid route dropped"
+            },
+            "scene": {
+              "entities": {},
+              "links": {
+                "mn": {
+                  "style": "cut"
+                }
+              },
+              "flows": [
+                null,
+                {
+                  "route": [
+                    "mn"
+                  ],
+                  "kind": "badroute",
+                  "caption": "/24: dropped",
+                  "rate": 0.3
+                },
+                null
+              ]
+            }
+          },
+          {
+            "short": "The path",
+            "chapter": "tradeoff",
+            "title": "The origin is checked, the path isn’t",
+            "body": [
+              "RPKI checks only the network at the end of a route, not the path to it. A network can still claim to be next door to AS 36561 with a route that ends in the right number; the origin looks valid, and nothing checks the hop before it.",
+              "Signing every hop, called BGPsec, was standardised in 2017 but barely used, because every router on a path must take part. A lighter check, ASPA, still being standardised, lets each network publish who its real providers are. Until that spreads, networks filter what customers may announce and watch for their own addresses appearing from strange places."
+            ],
+            "metrics": {
+              "routeTo": "Mallory, via a false path",
+              "originCheck": "origin only; path unchecked"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "HTTPS",
+            "chapter": "insight",
+            "title": "Moving traffic isn’t reading it",
+            "body": [
+              "A hijack moves packets, but encryption decides what they’re worth. Mallory doesn’t have YouTube’s private key, so she can’t produce its certificate; Alice’s browser connects to her and shows an error instead of a page.",
+              "MyEtherWallet’s losses came from people who clicked past that error. Sites using HSTS remove the button. So the layers stack: RPKI makes hijacks harder, and HTTPS makes the ones that still happen far less useful."
+            ],
+            "metrics": {
+              "routeTo": "Mallory, but only an error page",
+              "originCheck": "nobody checks"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Recap",
+            "chapter": "recap",
+            "title": "Recap",
+            "body": [
+              "About 80,000 networks build the internet’s map from each other’s announcements, and the most specific route wins. By default nobody checks who holds the addresses, so one escaped /24 took YouTube offline in 2008, a hijack of Amazon’s DNS stole ether in 2018, and a leak through Verizon lost traffic in 2019. RPKI lets holders sign who may announce their blocks, and routers drop invalid routes; the path itself is still unchecked, and HTTPS limits what a hijack can get.",
+              "The scorecard: brute force holds, since there’s nothing to guess, and quantum bends it because RPKI’s records are signed with RSA. Bugs bend it, from a route optimiser to a maintenance command. People break it: one wrong filter spreads worldwide in minutes. AI holds, since routing mistakes need no help."
+            ],
+            "metrics": {
+              "routeTo": "YouTube",
+              "originCheck": "RPKI: invalid route dropped"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          }
+        ]
+      },
+      "omittedExpressions": 105
+    }
+  ]
+}

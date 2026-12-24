@@ -1,0 +1,53 @@
+## Mục tiêu học tập
+
+Phân biệt qubit logic với qubit vật lý trong các ước tính tài nguyên. Mô tả xu hướng các ước tính công bố từ 2012 đến 2025 và khoảng cách với máy hiện nay. Giải thích vì sao tổ chức nên bắt đầu chuyển sang mật mã hậu lượng tử ngay bây giờ.
+
+## Kiến thức cần có
+
+Học trước bài Vì sao phân tích thừa số lại khó và bài Sửa lỗi lượng tử. Bài Shor giải thích ý tưởng thuật toán.
+
+## Lý thuyết
+
+Bài học không ước tính gì mới; nó đọc lại các con số đã công bố. Nhà nghiên cứu đếm số qubit logic (đã sửa lỗi) cần cho thuật toán Shor, rồi nhân lên thành qubit vật lý. Ước tính công bố giảm từ khoảng một tỷ qubit vật lý (2012) xuống 20 triệu (2019) và dưới một triệu (2025), một phần nhờ đánh đổi qubit lấy thời gian chạy. Máy chính xác nhất hiện nay có khoảng 100 qubit. Khoảng cách còn lớn, nhưng việc thay mật mã trong cả hệ thống mất nhiều năm và dữ liệu ghi hôm nay có thể bị giải mã sau, nên người phòng thủ bắt đầu chuyển đổi từ bây giờ.
+
+## Từng bước thực hành
+
+1. **Cần những gì?** — Về nguyên tắc, thuật toán Shor phá được RSA. Câu hỏi thực tế là máy lượng tử phải lớn cỡ nào và chạy bao lâu với một khóa 2048 bit thật. Câu trả lời đến từ các ước tính tài nguyên do nhà nghiên cứu công bố. Bài này chỉ đọc lại các con số đã công bố để hiểu vì sao việc chuyển đổi đang diễn ra.
+
+2. **Đếm qubit logic trước, rồi qubit vật lý** — Qubit logic là qubit đã được sửa lỗi (xem bài Sửa lỗi lượng tử). Các ước tính công bố cho RSA-2048 dao động khoảng 1.400 đến 4.100 qubit logic. Mỗi qubit logic cần hàng trăm qubit vật lý, cộng thêm phần tạo trạng thái đặc biệt. Việc chạy kéo dài hàng tỷ thao tác, sửa lỗi liên tục.
+
+3. **2012: khoảng một tỷ qubit** — Năm 2012, Austin Fowler và cộng sự phân tích bài toán cho số khoảng 2.000 bit với mã bề mặt: khoảng một tỷ qubit vật lý, chạy khoảng một ngày. Khi đó máy tốt nhất chỉ có vài qubit, nên mối đe dọa trông rất xa.
+
+4. **2019: 20 triệu qubit, 8 giờ** — Năm 2019, Craig Gidney và Martin Ekerå công bố ước tính khoảng 8 giờ trên máy 20 triệu qubit có nhiễu; bài báo đăng trên tạp chí Quantum năm 2021. Họ giả định cổng lỗi khoảng 1 trên 1.000 thao tác. Số học và bố trí tốt hơn giúp giảm khoảng 50 lần so với 2012.
+
+5. **2025: dưới một triệu, dưới một tuần** — Tháng 5/2025, Gidney công bố bản thảo (chưa bình duyệt): dưới một triệu qubit có nhiễu, chạy dưới một tuần (897.864 qubit, khoảng 5 ngày). Cùng giả định phần cứng, khoảng 1.400 qubit logic. Ít qubit hơn khoảng 20 lần so với 2019, đổi lại thời gian chạy dài hơn.
+
+6. **2026: các tuyên bố dưới 100.000** — Theo bài gốc, năm 2026 có các bản thảo từ công ty khởi nghiệp và nhóm đại học tuyên bố cần dưới khoảng 100.000 qubit vật lý, chạy vài tuần đến vài tháng, với mã sửa lỗi mới hoặc máy nguyên tử trung hòa. Đây là bản thảo chưa bình duyệt và giả định phần cứng chưa ai chế tạo. Đọc chúng như dấu hiệu xu hướng, không phải lịch hẹn.
+
+7. **Ít qubit hơn, chạy lâu hơn** — Con số giảm một phần là sự đánh đổi: 20 triệu qubit trong 8 giờ, dưới một triệu trong khoảng 5 ngày. Máy nhỏ hơn vẫn có thể đủ nếu chạy được đủ lâu. Mọi ước tính đều giả định sửa lỗi chạy liên tục nhiều ngày trên cả cỗ máy, điều chưa ai làm được.
+
+8. **Đường cong elliptic còn rẻ hơn** — Khóa đường cong elliptic 256 bit (dùng trong TLS hiện đại và trong Bitcoin) cần ít tài nguyên hơn RSA-2048 trong các ước tính công bố, vì khóa ngắn hơn nhiều. Vì vậy chuyển đổi hậu lượng tử không chỉ là chuyện RSA: chữ ký và trao đổi khóa đường cong elliptic cũng phải thay (xem bài Bitcoin và máy lượng tử).
+
+9. **Máy hiện nay: khoảng 100 qubit tốt** — Các máy chính xác nhất hiện có khoảng 100 qubit; máy lớn nhất khoảng 1.000 qubit nhưng nhiều lỗi hơn. Tỷ lệ lỗi đã gần mức 1/1.000 mà các ước tính giả định. Khoảng cách là kích thước (nhỏ hơn hàng nghìn lần) và độ bền: chạy sửa lỗi liên tục nhiều ngày.
+
+10. **Lộ trình hướng tới 2029** — IBM nói sẽ có máy Starling với 200 qubit logic chạy 100 triệu thao tác vào năm 2029; Quantinuum và Google cũng nhắm tới máy chịu lỗi vào cuối thập kỷ. Đó là mục tiêu của công ty, không phải cam kết, và vẫn thấp hơn mức cần cho RSA-2048: 200 so với khoảng 1.400 qubit logic.
+
+11. **Người phòng thủ không chờ** — Khảo sát chuyên gia hằng năm của Global Risk Institute cho thấy khả năng có máy như vậy trong 10–15 năm tới đủ lớn để không thể bỏ qua. Đó là ý kiến, không phải phép đo. Vì dữ liệu ghi lại hôm nay có thể bị giải mã về sau, các tổ chức đang chuyển sang ML-KEM và ML-DSA đã chuẩn hóa, ưu tiên dữ liệu cần giữ kín lâu.
+
+12. **Tóm tắt: máy lớn cỡ nào?** — Ước tính công bố giảm từ khoảng một tỷ qubit (2012) xuống 20 triệu (2019) và dưới một triệu (2025); đường cong elliptic còn rẻ hơn. Máy chính xác hiện nay có khoảng 100 qubit và chưa chạy sửa lỗi được nhiều ngày. Khoảng cách còn lớn, nhưng chuyển đổi mất nhiều năm, nên thời điểm bắt đầu là bây giờ.
+
+## Thí nghiệm
+
+So sánh trên giấy: 1 tỷ ÷ 20 triệu = 50 lần (2012 → 2019); 20 triệu ÷ 897.864 ≈ 22 lần (2019 → 2025). Rồi lấy khoảng 1.400 qubit logic chia cho 200 qubit logic của lộ trình IBM 2029: vẫn thiếu khoảng 7 lần. Với dữ liệu cần giữ kín 10 năm, kết luận nào hợp lý hơn: chờ máy xuất hiện, hay chuyển đổi ngay?
+
+## Ngộ nhận thường gặp
+
+“Số qubit trên tin tức là đủ để phá RSA” — tin tức thường nói qubit vật lý có nhiễu; ước tính cần hàng nghìn qubit logic chạy sửa lỗi nhiều ngày. “Còn xa nên chưa cần làm gì” — chuyển đổi mất nhiều năm, và dữ liệu bị ghi lại hôm nay vẫn có thể bị đọc về sau. “Bản thảo năm 2026 đã chứng minh RSA sắp vỡ” — chúng chưa được bình duyệt và giả định phần cứng chưa tồn tại.
+
+## Thuật ngữ
+
+Qubit vật lý: phần tử phần cứng, dễ lỗi. Qubit logic: một qubit đã sửa lỗi, tạo từ nhiều qubit vật lý. Ước tính tài nguyên: bài nghiên cứu đếm qubit và thao tác cần cho một thuật toán. Bản thảo (preprint): bài chưa qua bình duyệt. ML-KEM, ML-DSA: chuẩn mật mã hậu lượng tử của NIST.
+
+## Giới hạn mô hình
+
+Mô hình là chuỗi cảnh kể chuyện; mọi con số được trích từ ước tính, lộ trình hoặc khảo sát đã công bố, không do mô hình tính ra. Các tuyên bố năm 2026 chỉ theo bài gốc và chưa được kiểm chứng độc lập. Bài không dự đoán ngày xuất hiện máy lượng tử.

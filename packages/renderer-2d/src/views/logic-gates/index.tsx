@@ -65,6 +65,16 @@ export default function LogicGates({ parameters, locale, onParametersChange, ste
           );
         })}</tbody>
       </table>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center' }}>
+        {(['a', 'b'] as const).map(key => unary && key === 'b' ? null :
+          <button type="button" key={key} aria-pressed={p[key]} className="rounded-lg bg-[var(--tint)] p-3"
+            onClick={() => onParametersChange({ [key]: !p[key] })}>
+            {vi ? 'Đảo' : 'Flip'} {key.toUpperCase()}
+          </button>)}
+        <span><span aria-hidden style={{ color: 'var(--accent)' }}>{y ? '●' : '○'}</span>
+          {' LED '}{y ? (vi ? 'sáng' : 'on') : (vi ? 'tắt' : 'off')} · {y ? 3 : 0} V
+          {vi ? ' (ví dụ)' : ' (example)'}</span>
+      </div>
     </figure>
   );
 }

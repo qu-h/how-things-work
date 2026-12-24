@@ -1,0 +1,49 @@
+## Mục tiêu học tập
+
+Theo dấu số thẻ và mã đại diện khi đổi cách thu tiền. Chọn cách bảo vệ trang thanh toán và xác minh người mua.
+
+## Kiến thức cần có
+
+Biết trình duyệt tải trang từ máy chủ và ngân hàng phát hành thẻ cho người mua.
+
+## Lý thuyết
+
+Hãy tách hai câu hỏi. Nếu mất cơ sở dữ liệu cửa hàng, người ngoài lấy được gì? Nếu trang bị thay đổi ngay hôm nay, khách sẽ gõ số thẻ vào đâu? Mã đại diện giảm thiệt hại trong tình huống đầu. Tình huống sau đòi hỏi kiểm soát chính trang mà người mua nhìn thấy.
+
+Ngân hàng còn phải quyết định có cấp phép giao dịch hay không. Xác minh người mua là một đầu vào cho quyết định đó. Ngay cả khi Alice xác nhận, hạn mức vẫn có thể khiến giao dịch bị từ chối.
+
+## Từng bước thực hành
+
+1. **Chiếc áo giá 60 bảng** — Xem ai đã xác minh Alice khi cô đặt áo.
+2. **Kho số thẻ** — Tìm dữ liệu mới trong kho của cửa hàng.
+3. **Đổi số thẻ lấy mã** — Theo hai mũi tên để tìm nơi nhận số thẻ.
+4. **Trang bị sửa** — So sánh thời điểm nhập thẻ với lúc nhận mã.
+5. **Tiện ích trò chuyện** — Xác định thành phần ngoài luồng thu tiền.
+6. **Kiểm tra mã trên trang** — Tìm bên chịu trách nhiệm duyệt tiện ích.
+7. **Nhiều lỗi nhỏ** — Dự đoán ai thấy lỗi ở nhiều cửa hàng.
+8. **Bài học từ Tesco Bank** — Tìm điểm có thể đối chiếu loại giao dịch với hồ sơ thẻ.
+9. **Ngân hàng hỏi Alice** — So sánh cả hai chỉ số với bước trước.
+10. **Hai yếu tố** — Chỉ ra yếu tố nào gắn với thiết bị.
+11. **Một lần chạm đáng giá** — Dừng trước khi duyệt và đối chiếu người nhận.
+12. **Ba lớp bảo vệ** — Ghép mỗi lớp bảo vệ với một thời điểm mua hàng.
+
+## Thí nghiệm
+
+Dừng ở bước 2 và ghi lại hai chỉ số. Sang bước 3, thử dự đoán chỉ số nào giữ nguyên. Cửa hàng chỉ còn mã đại diện nhưng chưa ai xác minh Alice. Chuyển đến bước 9 để thấy ngân hàng bắt đầu hỏi mà cửa hàng vẫn giữ cùng loại dữ liệu.
+
+## Ngộ nhận thường gặp
+
+**Có token thì trang luôn an toàn?** Trang có thể bị sửa trước lúc cổng tạo mã.
+
+**Mọi giao dịch đều có thông báo?** Giao dịch rủi ro thấp có thể qua 3-D Secure mà không cần người mua thao tác.
+
+## Thuật ngữ
+
+- **Token** là mã thay cho số thẻ trong phạm vi cho phép.
+- **CSP** là chính sách bảo mật nội dung, giới hạn nguồn và đích được phép.
+- **SRI** là cơ chế kiểm tra tính toàn vẹn của tài nguyên tải về.
+- **3-D Secure** là giao thức hỗ trợ xác thực người mua trực tuyến.
+
+## Giới hạn mô hình
+
+Các vụ việc là ví dụ riêng. Hai chỉ số luôn mô tả đơn áo của Alice. Sơ đồ lược bỏ mạng thẻ và khâu quyết toán, chỉ minh họa nhánh có yêu cầu xác nhận.

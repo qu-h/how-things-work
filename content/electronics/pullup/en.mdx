@@ -1,0 +1,37 @@
+## Learning objectives
+
+Predict the input level with a pull-down. Explain why the pull-up circuit reverses the button action. Recognize a floating input.
+
+## Prerequisites
+
+Know that an open switch breaks a path and that the two supply terminals have different potentials.
+
+## Theory
+
+The gate of a MOSFET, a field-effect transistor, is a voltage-controlled input. In this model the gate draws no steady current. At 3 V the channel completes a path through the LED and its 220 Ω resistor. At 0 V the channel opens and the LED goes out.
+
+A pull-down connects the gate to 0 V through a resistor. A pull-up connects it to 3 V instead. With the button released, no current flows through the resistor, so both ends sit at the same voltage. Pressing connects the gate directly to the opposite rail. The 10 kΩ resistor then limits button current to 3 / 10,000 A, or 0.3 mA.
+
+## Step by step
+
+1. Choose pull-down. Release the button to see 0 V, then hold it down. The gate rises to 3 V and the LED lights.
+2. Choose pull-up. The released gate sits at 3 V. Pressing connects it to 0 V and turns the LED off. Compare the pull current with the LED current.
+3. Remove the resistor. Press to connect the gate to 3 V, then release. A question mark appears because neither rail now sets the gate voltage.
+
+## Experiment
+
+Use the keep-pressed control to record gate voltage and LED state for all three configurations, both pressed and released. Find two cases with a lit LED at 3 V but different pull currents. Compare pull-down pressed with pull-up released.
+
+## Common misconceptions
+
+An open button does not establish a low level. Residual charge and noise can affect a floating gate. The pull resistor and the LED carry separate branch currents.
+
+## Glossary
+
+- **Default level** means the voltage level with the button released.
+- **Floating** means there is no conducting path to establish the input voltage.
+- **Channel** means the path through the MOSFET when it is on.
+
+## Model limitations
+
+An ideal voltage-controlled switch stands in for the MOSFET. Only 0 V and 3 V drives are considered. Gate capacitance, leakage and contact bounce are omitted. The question mark predicts neither flicker nor a definite off state.

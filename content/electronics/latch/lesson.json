@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "latch",
+  "slug": "latch",
+  "courseId": "electronics",
+  "moduleId": "digital-logic",
+  "order": 4,
+  "title": {
+    "vi": "Chốt NAND ghi nhớ một bit",
+    "en": "A NAND latch remembers one bit"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 8,
+  "prerequisites": [
+    "logic-gates"
+  ],
+  "renderer": "2d",
+  "simulationId": "latch",
+  "parameters": [],
+  "steps": [
+    "set",
+    "hold",
+    "reset"
+  ],
+  "learningObjectives": [
+    {
+      "id": "write",
+      "text": {
+        "vi": "Dùng hai nút Đặt và Xóa để ghi một bit.",
+        "en": "Write a bit using Set and Reset."
+      }
+    },
+    {
+      "id": "feedback",
+      "text": {
+        "vi": "Giải thích vì sao hồi tiếp giữ được Q sau khi thả nút.",
+        "en": "Explain how feedback preserves Q after release."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Electronics 101 — A latch that remembers",
+      "url": "https://electronics-101-six.vercel.app/latch",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "All About Circuits — The S-R Latch",
+      "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-10/s-r-latch/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

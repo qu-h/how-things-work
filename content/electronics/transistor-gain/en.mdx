@@ -1,0 +1,36 @@
+## Learning objectives
+
+Calculate gain from two current readings. Distinguish active operation from saturation as resistance changes.
+
+## Prerequisites
+
+Use Ohm’s law and convert mA to µA by multiplying by 1,000.
+
+## Theory
+
+Keep the 3 V supply and LED branch unchanged. Replace only the base resistor RB. The base-emitter voltage stays near 0.65 V, so base current IB is approximately 2.35 V divided by RB. Higher resistance gives less current.
+
+In the active region gain β equals collector current IC divided by IB in matching units. On the graph each extra 1 µA of IB adds about 0.2 mA to IC until the curve levels off.
+
+## Step by step
+
+1. **Measure the ratio.** Turn on the supply and select 220 kΩ. With IB near 10.68 µA and IC near 2.14 mA, dividing 2,140 by 10.68 gives nearly 200.
+2. **Increase resistance.** Tap the resistor or select 470 kΩ. IB falls to about 5 µA and IC to about 1 mA. Both decrease in the same proportion.
+3. **Try saturation.** Select 47 kΩ. IB approaches 50 µA but IC reaches only about 4.18 mA. The LED and 220 Ω resistor limit current with this 3 V supply.
+
+## Experiment
+
+Before selecting 1 MΩ, estimate IB and multiply by 200. Compare your prediction of 0.47 mA with the IC reading. Switch to 47 kΩ and identify which calculation stops working.
+
+## Common misconceptions
+
+**Does every transistor have a β of 200?** This value makes the effect easy to see. Real gain varies with current and temperature. In saturation the measured IC/IB ratio no longer tells you the active gain.
+
+## Glossary
+
+- **Current gain** is a dimensionless ratio of currents in matching units.
+- **Operating point** here means the pair of IB and IC values for a particular circuit setting.
+
+## Model limitations
+
+The model fixes active gain and uses a 100 Ω incremental input resistance. The graph shows steady states and omits switching speed.

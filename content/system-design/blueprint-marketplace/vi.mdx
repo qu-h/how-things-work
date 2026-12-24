@@ -1,0 +1,36 @@
+## Mục tiêu học tập
+
+Lần theo luồng ảnh và tìm kiếm theo vùng. Phân biệt lỗi thanh toán xác định với kết quả chưa rõ.
+
+## Kiến thức cần có
+
+Cần biết cách ứng dụng đọc và ghi cơ sở dữ liệu. Theo dõi các mũi tên cho tác vụ đang chọn.
+
+## Lý thuyết
+
+Một tin có thể xuất hiện trong hàng trăm lần tìm kiếm nhưng chỉ bán một lần. Chỉ mục giúp người mua tìm tin gần mình. Khi đặt hàng, dịch vụ đơn phải xác nhận lại món hàng và ghi nhận kết quả thu tiền riêng cho giao dịch đó.
+
+## Từng bước thực hành
+
+1. **Hai phía cùng một hệ thống** — Tìm nơi kiểm tra quyền sửa tin và nơi chuyển tiền cho người bán. [Phân quyền truy cập](/vi/lessons/authorization/?step=owner)
+2. **Ảnh đi thẳng vào kho** — Lần theo ảnh từ điện thoại. Nếu xử lý chậm, ảnh gốc nằm ở đâu? [Tệp và đa phương tiện](/vi/lessons/files/?step=signed)
+3. **Tìm đúng tin ngay trang đầu** — So đường tìm tin với đường lưu tin. Vì sao một tin mới có thể chưa xuất hiện? [Nhân bản dữ liệu](/vi/lessons/replication/?step=route)
+4. **Một món, hai người mua** — Chọn nơi quyết định giao dịch khi hai người cùng bấm mua. [Giao dịch và mức cô lập](/vi/lessons/transactions/?step=atomic)
+5. **Tách luồng tiền khỏi tìm kiếm** — Phân biệt giao dịch bị từ chối với mất phản hồi sau khi gửi lệnh thu tiền. [Saga và giao dịch phân tán](/vi/lessons/sagas/?step=compensate)
+6. **Tìm gần nhà, đối soát toàn sàn** — Tìm đường cho truy vấn tại Lisbon. Khi mở rộng ra nhiều vùng, phải hợp nhất kết quả nào? [Phân mảnh dữ liệu](/vi/lessons/sharding/?step=gather)
+
+## Thí nghiệm
+
+Ở bước 3, lấy 10.000 tin chia cho 50 rồi nhân 150. Chia 30.000 lượt tìm mỗi ngày cho 86.400 giây và nhân 5. So với đỉnh xấp xỉ hai lượt mỗi giây. Sang bước 6, dự đoán vùng nào chịu tải nếu mọi người cùng tìm ở Lisbon.
+
+## Ngộ nhận thường gặp
+
+Mất phản hồi không chứng minh thu tiền thất bại. Tra cứu kết quả theo mã giao dịch trước khi bù trừ hoặc gửi lại với cùng khóa chống trùng.
+
+## Thuật ngữ
+
+Cache là bộ nhớ đệm lưu kết quả dùng lại. CDN là mạng phân phối nội dung từ các bản sao gần người dùng. Phân mảnh là chia bản ghi giữa các kho. Bù trừ là thao tác đảo ngược tác động nghiệp vụ của bước đã hoàn tất.
+
+## Giới hạn mô hình
+
+Mỗi tin bán khoảng một lần trong 50 ngày. Mỗi đơn tương ứng khoảng 50 lượt ghé và 150 lượt tìm kiếm. Đỉnh buổi tối gấp năm lần trung bình. Chi phí tháng chỉ minh họa bậc chi phí theo giá niêm yết giả định của một nhà cung cấp. Sơ đồ chỉ hiện các tuyến đang xét. Biểu tượng máy thể hiện vai trò, còn chỉ số cho biết số máy.

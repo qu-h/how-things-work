@@ -1,0 +1,33 @@
+## Mục tiêu học tập
+
+Xác định chân tín hiệu. Dự đoán góc khi đảo chiều. Tính chu kỳ quét.
+
+## Kiến thức cần có
+
+Ôn cách dùng hàm delay trong bài LED nhấp nháy.
+
+## Lý thuyết
+
+Hãy hình dung một kim chỉ mức nước. Servo định vị dùng phản hồi bên trong để giữ kim ở góc yêu cầu. Dây cam nhận xung từ D9, dây nâu nối GND và dây đỏ là đường nguồn 5 V trong sơ đồ. Thư viện Servo tạo xung khoảng mỗi 20 ms. Mô hình ánh xạ 0–180° thành độ rộng 544–2400 µs.
+
+## Từng bước thực hành
+
+1. Tìm lệnh arm.attach(9) và đối chiếu với dây tín hiệu D9.
+2. Đặt hai góc ở 0° và 5°, chờ 10 ms. Đặt lại rồi tiến hai bước 50 ms để thấy 5° rồi 1°.
+3. Tăng thời gian chờ lên 20 ms và đọc chu kỳ mới.
+
+## Thí nghiệm
+
+Quét từ 30° đến 90°. Đếm cả hai đầu được 61 góc mỗi lượt. Thử đổi thời gian chờ từ 10 sang 20 ms và kiểm tra xem chu kỳ có tăng từ 1220 lên 2440 ms không.
+
+## Ngộ nhận thường gặp
+
+Giảm thời gian chờ làm đổi lệnh góc nhanh hơn. Nhịp tạo xung của thư viện vẫn giữ nguyên. Hai vòng lặp đều ghi góc ở điểm quay đầu.
+
+## Thuật ngữ
+
+Độ rộng xung là thời gian tín hiệu ở mức cao. Chu kỳ quét là thời gian đi và về một lần.
+
+## Giới hạn mô hình
+
+Mỗi khung 50 ms chỉ hiện lệnh gần nhất. Kim biểu diễn góc đặt, bỏ qua tải và độ trễ cơ học. Hai mốc được sắp từ nhỏ đến lớn. Chỉ thử trên mô phỏng, không cấp nguồn động cơ từ D9.

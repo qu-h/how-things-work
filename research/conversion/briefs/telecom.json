@@ -1,0 +1,381 @@
+{
+  "lessonId": "telecom",
+  "courseId": "security",
+  "moduleId": "infrastructure",
+  "order": 3,
+  "kind": "lesson",
+  "action": "new",
+  "family": "scene",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "well-kept-secrets.vercel.app",
+      "sourceId": "telecom",
+      "url": "https://well-kept-secrets.vercel.app/#/telecom/1"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "telecom",
+        "title": "Phone Networks & SS7",
+        "summary": "The phone network trusts every carrier, so your location and your SMS codes can be taken.",
+        "minutes": 13,
+        "level": "intermediate",
+        "metrics": [
+          "smsGoesTo",
+          "locationTo"
+        ],
+        "legend": [
+          "letter",
+          "req",
+          "tampered",
+          "sealed"
+        ],
+        "goals": [
+          {
+            "text": "Why SS7 believes any network",
+            "step": 2
+          },
+          {
+            "text": "How phones are tracked and texts redirected",
+            "step": 4
+          },
+          {
+            "text": "How a SIM swap gets the same result",
+            "step": 6
+          },
+          {
+            "text": "What to use instead of SMS codes",
+            "step": 9
+          }
+        ],
+        "steps": [
+          {
+            "short": "Roaming",
+            "chapter": "setup",
+            "title": "Carriers talk to each other",
+            "body": [
+              "When Alice’s bank texts her a login code, it goes to her carrier, which sends it to the cell tower her phone is using. When she travels, the carrier abroad asks her home carrier who she is and where to send her calls and texts.",
+              "Carriers have those conversations over <b>SS7</b>, Signalling System No. 7, developed from the mid-1970s and standardised from 1980. It joins carriers around the world, and it’s still in use alongside the newer 4G and 5G systems."
+            ],
+            "metrics": {
+              "smsGoesTo": "Alice",
+              "locationTo": "only her carrier"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Trust",
+            "chapter": "problem",
+            "title": "A club that checks nothing",
+            "body": [
+              "SS7 was designed for a small, closed group of national phone companies who knew each other. The EU’s cyber agency ENISA puts it plainly: networks were connected “based on trust”. A request is believed because it arrived on the network.",
+              "Today far more companies have access than that original club, and some rent it out. So the question “where is this phone?” is answered for whoever asks, if they can reach the network at all."
+            ],
+            "changes": [
+              "+ Mallory, with rented access"
+            ],
+            "metrics": {
+              "smsGoesTo": "Alice",
+              "locationTo": "anyone with access"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Track",
+            "chapter": "problem",
+            "title": "Where is Alice?",
+            "body": [
+              "Mallory sends Alice’s carrier the same question a roaming partner would: where is this subscriber? The carrier answers with the cell her phone is using, which in a city can narrow her down to a neighbourhood.",
+              "At a Hamburg hacker congress on 27 December 2014, the researcher Tobias Engel showed this working and warned that “companies are now selling the ability to track your phone number wherever you go.” Repeat the question every few minutes and you have a map of Alice’s day."
+            ],
+            "metrics": {
+              "smsGoesTo": "Alice",
+              "locationTo": "Mallory"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Intercept",
+            "chapter": "problem",
+            "title": "Your texts, delivered to Mallory",
+            "body": [
+              "The same trust redirects texts. Mallory tells Alice’s carrier that Alice has just roamed onto her network. The carrier updates its records, and Alice’s incoming texts now go to Mallory instead of to the cell tower.",
+              "At the same congress in 2014, Karsten Nohl’s team showed interception too. The Washington Post’s headline that month: “German researchers discover a flaw that could let anyone listen to your cell calls”. For a text with a login code, a few minutes of redirection is all it takes."
+            ],
+            "changes": [
+              "~ Alice’s phone waits for a code that never comes"
+            ],
+            "metrics": {
+              "smsGoesTo": "Mallory",
+              "locationTo": "Mallory"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Germany 2017",
+            "chapter": "problem",
+            "title": "Bank codes, redirected",
+            "body": [
+              "In January 2017 criminals emptied accounts belonging to customers of the carrier O2 in Germany. First they stole online banking logins with malware and phishing. That wasn’t enough: each transfer needed a one-time code the bank sent by text.",
+              "So, using SS7 access through a foreign carrier, they redirected those texts to their own phones and approved the transfers themselves. O2 confirmed it; no victim count or total was ever published. The password and the code were meant to be two factors, but both could be taken from a distance."
+            ],
+            "metrics": {
+              "smsGoesTo": "the criminals",
+              "locationTo": "the criminals"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "SIM swap",
+            "chapter": "problem",
+            "title": "Or just phone the carrier",
+            "body": [
+              "A <b>SIM swap</b> needs no SS7 access at all. Mallory calls Alice’s carrier, claims to be Alice with a lost phone, and asks for her number on a new SIM card. If the carrier agrees, every call and text goes to Mallory.",
+              "The FBI received 1,611 SIM-swap complaints in 2021, with losses over $68 million, against 320 complaints and about $12 million in the three years before. In August 2019 Twitter’s own chief executive, Jack Dorsey, had tweets posted from his account by text message after what Twitter called “a security oversight by the mobile provider”."
+            ],
+            "changes": [
+              "+ Mallory calls the carrier"
+            ],
+            "metrics": {
+              "smsGoesTo": "Mallory’s new SIM",
+              "locationTo": "only her carrier"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "call"
+                  ],
+                  "kind": "tampered",
+                  "caption": "“I’m Alice”",
+                  "rate": 0.25
+                },
+                null
+              ]
+            }
+          },
+          {
+            "short": "Salt Typhoon",
+            "chapter": "insight",
+            "title": "Inside the carriers",
+            "body": [
+              "Some attackers skip the signalling and go inside. On 13 November 2024 the FBI and CISA said hackers linked to China had broken into several US telecoms, stealing call records, reading the communications of a limited number of people in government and politics, and copying data on US law-enforcement requests made under court orders.",
+              "The campaign, known as Salt Typhoon, hit at least nine US telecoms. In August 2025 agencies from 13 countries named three Chinese companies behind it, and the FBI said more than 200 US companies and organisations, in 80 countries, had been hit."
+            ],
+            "changes": [
+              "~ Mallory is now inside the carrier"
+            ],
+            "metrics": {
+              "smsGoesTo": "Alice, and the attackers",
+              "locationTo": "state spies"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                {
+                  "route": [
+                    "r1",
+                    "r2"
+                  ],
+                  "kind": "letter",
+                  "caption": "call records",
+                  "rate": 0.3
+                }
+              ]
+            }
+          },
+          {
+            "short": "Firewalls",
+            "chapter": "solution",
+            "title": "Check who’s asking",
+            "body": [
+              "Carriers now put <b>signalling firewalls</b> at their borders, following the GSM industry body’s guidelines. They drop a request that has no business arriving: a location query about a subscriber who isn’t roaming, or a roaming update that can’t be true.",
+              "Small numbers catch the impossible. Alice’s phone was in Paris ten minutes ago; now a network claims she’s in New York, about 5,800 km away. That’s 5,800 ÷ (10 ÷ 60) ≈ 35,000 km/h, so the update is dropped. But each carrier’s firewall protects only its own customers."
+            ],
+            "changes": [
+              "~ Mallory back outside"
+            ],
+            "metrics": {
+              "smsGoesTo": "Alice",
+              "locationTo": "only her carrier"
+            },
+            "scene": {
+              "entities": {},
+              "links": {
+                "q1": {
+                  "style": "cut"
+                }
+              },
+              "flows": [
+                null,
+                {
+                  "route": [
+                    "q1"
+                  ],
+                  "kind": "tampered",
+                  "caption": "dropped",
+                  "rate": 0.3
+                }
+              ]
+            }
+          },
+          {
+            "short": "Off SMS",
+            "chapter": "solution",
+            "title": "Codes that never cross the phone network",
+            "body": [
+              "The fix Alice controls is to stop relying on texts. NIST has listed SMS codes as “restricted” since 2017 and still did in its 2025 revision. CISA’s December 2024 advice to people likely to be targeted says: “Do not use SMS as a second factor for authentication.”",
+              "An authenticator app makes codes on the phone itself, and a <b>passkey</b> signs the login on the phone; neither travels through SS7, so redirecting texts or swapping the SIM gets Mallory nothing."
+            ],
+            "changes": [
+              "~ the bank sends no text"
+            ],
+            "metrics": {
+              "smsGoesTo": "no SMS: a passkey instead",
+              "locationTo": "only her carrier"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "The fallback",
+            "chapter": "tradeoff",
+            "title": "The weakest way in wins",
+            "body": [
+              "SMS lingers because it works on every phone, with no app. So services keep it as a fallback for lost devices, and the fallback is exactly what Mallory aims for: a passkey with SMS recovery is only as strong as SMS.",
+              "Remove the SMS fallback where you can, and ask your carrier for a port-out PIN or SIM lock, so moving your number takes more than a convincing phone call."
+            ],
+            "metrics": {
+              "smsGoesTo": "Mallory, via “recover account”",
+              "locationTo": "only her carrier"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "call"
+                  ],
+                  "kind": "tampered",
+                  "caption": "“I’m Alice”",
+                  "rate": 0.25
+                },
+                null
+              ]
+            }
+          },
+          {
+            "short": "Encrypt",
+            "chapter": "insight",
+            "title": "The carrier sees where, not what",
+            "body": [
+              "Salt Typhoon showed the carrier itself can be inside the attack. End-to-end encrypted apps such as Signal, WhatsApp and iMessage keep the content out of its reach: the carrier carries only ciphertext. CISA’s advice: “Only use end-to-end encrypted communications.”",
+              "What encryption can’t hide is the metadata. To reach Alice’s phone, the carrier has to know which cell she’s in and who she calls, so location and call records stay exposed to anyone inside it."
+            ],
+            "changes": [
+              "~ messages travel end-to-end encrypted"
+            ],
+            "metrics": {
+              "smsGoesTo": "no SMS: a passkey instead",
+              "locationTo": "her carrier, and anyone inside it"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "s1",
+                    "s2",
+                    "s3"
+                  ],
+                  "kind": "sealed",
+                  "caption": "encrypted",
+                  "rate": 0.35
+                },
+                {
+                  "route": [
+                    "r1",
+                    "r2"
+                  ],
+                  "kind": "req",
+                  "caption": "cell + call log",
+                  "rate": 0.3
+                }
+              ]
+            }
+          },
+          {
+            "short": "Recap",
+            "chapter": "recap",
+            "title": "Recap",
+            "body": [
+              "SS7 lets carriers ask each other where a subscriber is and where to send their texts, and it believes whoever asks. That let researchers track phones and redirect texts in 2014, and criminals drain German bank accounts in 2017. A SIM swap gets the same result with one convincing call, and Salt Typhoon went inside the carriers themselves. Signalling firewalls drop the impossible requests; for you, the fix is codes that never travel by SMS, no SMS fallback, a SIM lock, and end-to-end encrypted apps.",
+              "The scorecard: brute force and quantum hold, since nothing was guessed or decrypted. Bugs break it, because SS7 checks nothing by design. People break it too, through one convincing call to a carrier, and AI bends it further with cloned voices for that call."
+            ],
+            "metrics": {
+              "smsGoesTo": "no SMS: a passkey instead",
+              "locationTo": "only her carrier"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          }
+        ]
+      },
+      "omittedExpressions": 78
+    }
+  ]
+}

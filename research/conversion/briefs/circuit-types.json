@@ -1,0 +1,89 @@
+{
+  "lessonId": "circuit-types",
+  "courseId": "electronics",
+  "moduleId": "basics",
+  "order": 4,
+  "kind": "lesson",
+  "action": "new",
+  "family": "circuit",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "electronics-101-six.vercel.app",
+      "sourceId": "circuit-types",
+      "url": "https://electronics-101-six.vercel.app/circuit-types"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://electronics-101-six.vercel.app/circuit-types",
+      "sourceUrl": "https://electronics-101-six.vercel.app/",
+      "routeRevalidated": true,
+      "sourceFile": "original/assets/index-D5regKeS.js",
+      "data": {
+        "id": "circuit-types",
+        "title": "Types of circuit",
+        "cardTitle": "4. Types of<br />circuit",
+        "thumb": "types",
+        "heading": "Six kinds of circuit",
+        "lede": "Open or closed, shorted, in series, in parallel or a mix: the same battery and bulbs behave very differently depending on how they are wired. Pick a type and watch where the current goes.",
+        "features": [
+          [
+            "switch",
+            "Open and closed: a gap, or none"
+          ],
+          [
+            "series",
+            "Series: one path, the same current through all"
+          ],
+          [
+            "parallel",
+            "Parallel: a path each, each fully lit"
+          ]
+        ],
+        "params": [
+          {
+            "key": "type",
+            "part": "circuit",
+            "label": "Circuit",
+            "type": "choice",
+            "value": "closed"
+          }
+        ],
+        "power": "none",
+        "live": true,
+        "callouts": [
+          {
+            "anchor": "part:battery",
+            "icon": "battery",
+            "title": "Battery",
+            "body": "The same 3 V<br />every time.",
+            "x": -505,
+            "y": -372,
+            "w": 250,
+            "side": "bottom",
+            "at": 90,
+            "leg": 40,
+            "ring": true
+          },
+          {
+            "anchor": "part:bulb1",
+            "icon": "bulb",
+            "title": "Bulb",
+            "body": "How bright shows<br />how much current.",
+            "x": -160,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 150,
+            "leg": 30,
+            "ring": true
+          }
+        ]
+      },
+      "omittedExpressions": 7
+    }
+  ]
+}

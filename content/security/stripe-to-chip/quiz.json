@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "stripe-to-chip",
+  "questions": [
+    {
+      "id": "swipe",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Quẹt hai lần cùng thẻ thì dữ liệu dải từ thế nào?",
+        "en": "What does the same stripe yield on two swipes?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Cùng bản ghi",
+            "en": "The same record"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Hai khóa mới",
+            "en": "Two fresh keys"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Hai bộ đếm mới",
+            "en": "Two new counters"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Dải từ chứa bản ghi cố định.",
+        "en": "The stripe holds a static record."
+      }
+    },
+    {
+      "id": "replay",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Cùng giá nhưng bộ đếm mới thì mã cũ ra sao?",
+        "en": "Same price but a new counter. What happens to the old code?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Trở thành PIN",
+            "en": "It becomes a PIN"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Không khớp",
+            "en": "It mismatches"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Luôn được duyệt",
+            "en": "Always accepted"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Bộ đếm là một phần ngữ cảnh kiểm tra.",
+        "en": "The check includes the counter."
+      }
+    },
+    {
+      "id": "pin",
+      "type": "single-choice",
+      "objectiveIds": [
+        "tradeoffs"
+      ],
+      "prompt": {
+        "vi": "Thẻ thật bị mất vẫn tạo mã đúng. Cần xét thêm gì?",
+        "en": "A lost card produces a valid code. What else matters?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Màu thẻ",
+            "en": "Card color"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Giấy in biên lai",
+            "en": "Receipt paper"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Xác minh chủ thẻ",
+            "en": "Cardholder verification"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Chip thật chưa xác nhận danh tính người cầm.",
+        "en": "A genuine chip alone cannot identify its holder."
+      }
+    }
+  ]
+}

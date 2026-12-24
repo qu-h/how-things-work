@@ -1,0 +1,107 @@
+{
+  "lessonId": "practice-check-foundations",
+  "courseId": "system-design",
+  "moduleId": "practice-checks",
+  "order": 2,
+  "kind": "practice",
+  "practiceType": "quiz",
+  "action": "new",
+  "family": "practice-quiz",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "designed-to-scale.vercel.app",
+      "sourceId": "check-foundations",
+      "url": "https://designed-to-scale.vercel.app/#/practice/check-foundations"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "check-foundations",
+        "kind": "quiz",
+        "title": "Quick check: Foundations",
+        "blurb": "Six questions on where the time goes, latency under load, and estimating.",
+        "module": "foundations",
+        "level": "beginner",
+        "minutes": 3,
+        "questions": [
+          {
+            "q": "A page loads in 155 ms. The server and database were busy for only about 25 ms of it. Where did the rest go?",
+            "options": [
+              "Rendering in the browser",
+              "Messages crossing the network",
+              "Waiting for a free thread",
+              "The DNS lookup alone"
+            ],
+            "answer": 1,
+            "why": "DNS, two handshakes, the request and the download are all time spent on the wire. Server code is often the smallest slice, until a slow query sneaks in.",
+            "see": "request-lifecycle/10"
+          },
+          {
+            "q": "A browser opens a new HTTPS connection. How many round trips does it pay before it can ask for the page?",
+            "options": [
+              "None",
+              "One",
+              "Two: one for TCP, one for TLS",
+              "One per file on the page"
+            ],
+            "answer": 2,
+            "why": "The TCP handshake agrees to talk and the TLS handshake sets up encryption. That is why reusing a connection, and being close to the user, matter so much.",
+            "see": "request-lifecycle/3"
+          },
+          {
+            "q": "A server is 96% busy. Throughput has hardly changed since last week, but latency is seven times higher. Why?",
+            "options": [
+              "The network got slower",
+              "It has too many threads",
+              "Bursts now pile up: there is no headroom to absorb them",
+              "Its disk is full"
+            ],
+            "answer": 2,
+            "why": "Requests don’t arrive evenly. With 30% spare a burst clears quickly; with 4% spare each one queues behind the last. Plan for 60–70% busy at peak.",
+            "see": "latency-throughput/3"
+          },
+          {
+            "q": "The average response time is a healthy 180 ms, yet users complain that the app is slow. Which number do you look at next?",
+            "options": [
+              "The p50",
+              "The p99",
+              "The throughput",
+              "The CPU temperature"
+            ],
+            "answer": 1,
+            "why": "An average blends the slow few away. The p99 is the time only 1 request in 100 exceeds, and a page that makes 30 requests meets it on about one load in four.",
+            "see": "latency-throughput/4"
+          },
+          {
+            "q": "A search page asks 100 servers at once and waits for all of them. Each is slow 1% of the time. How often does a search wait on at least one slow server?",
+            "options": [
+              "About 1% of the time",
+              "About 10%",
+              "About 63%",
+              "Every time"
+            ],
+            "answer": 2,
+            "why": "1 − 0.99¹⁰⁰ ≈ 63%. Fan-out turns a rare tail on one server into the common case for the whole page. Hedged requests are the usual fix.",
+            "see": "latency-throughput/8"
+          },
+          {
+            "q": "10 million people use your app every day and make about 20 requests each. Roughly how many requests per second is that, on average?",
+            "options": [
+              "About 230",
+              "About 2,300",
+              "About 23,000",
+              "About 230,000"
+            ],
+            "answer": 1,
+            "why": "200 million requests a day, divided by 86,400 seconds (call it 100,000). Then size for the peak, usually two to three times that.",
+            "see": "napkin-math/2"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,319 @@
+{
+  "lessonId": "shor",
+  "courseId": "security",
+  "moduleId": "quantum",
+  "order": 3,
+  "kind": "lesson",
+  "action": "new",
+  "family": "scene",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "well-kept-secrets.vercel.app",
+      "sourceId": "shor",
+      "url": "https://well-kept-secrets.vercel.app/#/shor/1"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "shor",
+        "title": "Shor’s Algorithm",
+        "summary": "Factor 15 the way a quantum computer would, and see why RSA and elliptic curves fall together.",
+        "minutes": 14,
+        "level": "intermediate",
+        "metrics": [
+          "factorN",
+          "period",
+          "factors"
+        ],
+        "legend": [
+          "req",
+          "qubit",
+          "bit",
+          "key"
+        ],
+        "goals": [
+          {
+            "text": "How a repeating cycle gives away the factors",
+            "step": 2
+          },
+          {
+            "text": "What the quantum part actually does",
+            "step": 4
+          },
+          {
+            "text": "Why the work grows so slowly with key size",
+            "step": 7
+          },
+          {
+            "text": "Why curves fall too, and AES doesn’t",
+            "step": 8
+          }
+        ],
+        "steps": [
+          {
+            "short": "The goal",
+            "chapter": "setup",
+            "title": "Factor N, own the key",
+            "body": [
+              "An RSA public key contains a number N made by multiplying two secret primes. Anyone who splits N back into those primes can rebuild the private key (module 03).",
+              "Take a toy key, N = 15. You can see at once that it is 3 × 5. A real key is 2048 bits, a number 617 digits long, and no ordinary computer can split it in any useful time."
+            ],
+            "metrics": {
+              "factorN": 15,
+              "period": "—",
+              "factors": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "A cycle",
+            "chapter": "technique",
+            "title": "Powers of 7, remainders mod 15",
+            "body": [
+              "Pick a number that shares no factor with 15, say 7. Work out 7, 7², 7³ and so on, keeping only the remainder after dividing by 15: 7, then 49 → 4, then 343 → 13, then 2,401 → 1.",
+              "After 1 the pattern starts again: 7, 4, 13, 1, 7, 4, 13, 1 … It repeats every 4 steps. That length, r = 4, is called the period."
+            ],
+            "metrics": {
+              "factorN": 15,
+              "period": 4,
+              "factors": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": []
+            }
+          },
+          {
+            "short": "Period to factors",
+            "chapter": "insight",
+            "title": "The period gives away the factors",
+            "body": [
+              "Because 7⁴ leaves remainder 1, the number 7⁴ − 1 is a multiple of 15. It splits as (7² − 1) × (7² + 1) = 48 × 50, so the factors of 15 must be shared out between 48 and 50.",
+              "The greatest common divisor, the biggest number dividing both, pulls them out: gcd(48, 15) = 3 and gcd(50, 15) = 5. So 15 = 3 × 5. Know the period and the key falls."
+            ],
+            "changes": [
+              "~ the padlock opens"
+            ],
+            "metrics": {
+              "factorN": 15,
+              "period": 4,
+              "factors": "3 × 5"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "The hard part",
+            "chapter": "problem",
+            "title": "For a real key, the cycle is enormous",
+            "body": [
+              "For N = 15 the cycle is 4 long. For a 2048-bit key it can be nearly as long as N itself, a number with hundreds of digits, so listing powers one by one would outlast the universe many times over.",
+              "No ordinary method finds the period quickly; doing so is as hard as factoring. This is the one step that needs a quantum computer. Everything else is easy arithmetic."
+            ],
+            "metrics": {
+              "factorN": "617 digits",
+              "period": "?",
+              "factors": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Superposition",
+            "chapter": "technique",
+            "title": "Every x at once, then one reading",
+            "body": [
+              "The Machine sets a register of qubits to an even mix of every x, then computes 7ˣ mod 15 into a second register for all of them together. Reading the second register gives one remainder, say 1.",
+              "That leaves the first register holding only the x values that give remainder 1: 0, 4, 8 and 12, spaced exactly one period apart. The period is now built into the amplitudes, but reading x directly would give just one of them at random."
+            ],
+            "changes": [
+              "~ the Machine switched on"
+            ],
+            "metrics": {
+              "factorN": 15,
+              "period": "hidden in the spacing",
+              "factors": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Fourier",
+            "chapter": "technique",
+            "title": "Interference finds the rhythm",
+            "body": [
+              "Next comes the quantum Fourier transform, the same mathematics that finds the notes in a chord. It makes the amplitudes interfere: anything out of rhythm with the spacing cancels, and amplitude piles onto a few values that reveal it.",
+              "Here the Machine reads one of 0, 4, 8 or 12 out of 16. Say it reads 12: 12/16 = 3/4, and the bottom of that fraction, 4, is the period. A reading of 0 says nothing, so you run it again."
+            ],
+            "metrics": {
+              "factorN": 15,
+              "period": 4,
+              "factors": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Back home",
+            "chapter": "technique",
+            "title": "An ordinary computer finishes the job",
+            "body": [
+              "With the period in hand, the rest runs on an ordinary computer in a blink: one power, two subtractions and two gcds. The gcd uses Euclid’s method, more than 2,000 years old, and is fast even for 600-digit numbers.",
+              "So Shor’s algorithm is a team. The quantum computer does one hard job, finding a period, and the ordinary computer does everything else."
+            ],
+            "changes": [
+              "~ the padlock breaks"
+            ],
+            "metrics": {
+              "factorN": 15,
+              "period": 4,
+              "factors": "3 × 5"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Growth",
+            "chapter": "insight",
+            "title": "Bigger keys barely slow it down",
+            "body": [
+              "Against the best ordinary method, doubling RSA from 1024 to 2048 bits makes the work about 4 billion times harder (2³²). That gap is why longer keys have kept RSA safe.",
+              "Shor’s work grows roughly with the cube of the key length, so doubling the key makes it only about 2 × 2 × 2 = 8 times slower. Longer RSA keys are no escape from a big enough quantum computer."
+            ],
+            "metrics": {
+              "factorN": "617 digits",
+              "period": "—",
+              "factors": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Curves too",
+            "chapter": "problem",
+            "title": "Diffie–Hellman and curves fall too",
+            "body": [
+              "The same period-finding trick solves the discrete logarithm problem, the hard problem behind Diffie–Hellman and elliptic curves (module 03). Those protect almost every HTTPS connection, most messaging apps and every Bitcoin signature.",
+              "Curves are actually the easier target: their keys are much shorter, so breaking a 256-bit curve needs fewer qubits and far fewer steps than breaking RSA-2048 (lesson 6)."
+            ],
+            "metrics": {
+              "factorN": "—",
+              "period": "—",
+              "factors": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Not AES",
+            "chapter": "insight",
+            "title": "What Shor doesn’t touch",
+            "body": [
+              "AES and hash functions like SHA-256 are built to look random. There is no repeating cycle hidden inside them, so Shor’s algorithm has nothing to find.",
+              "The only quantum attack on them is Grover’s search (next lesson), a much smaller speed-up that a longer key absorbs. So the quantum threat is aimed squarely at public-key cryptography."
+            ],
+            "metrics": {
+              "factorN": "—",
+              "period": "none to find",
+              "factors": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": []
+            }
+          },
+          {
+            "short": "1994",
+            "chapter": "insight",
+            "title": "The theory came first",
+            "body": [
+              "Peter Shor presented the algorithm in 1994, while working at Bell Labs, long before anyone could build the machine. In 2001 a team from IBM and Stanford factored 15 with it, using 7 atomic nuclei in a specially made molecule as qubits.",
+              "That run, and later ones for 21, took shortcuts that relied on already knowing the answer. No quantum computer has yet run a full, general version. The algorithm is ready; the machine is not."
+            ],
+            "metrics": {
+              "factorN": 15,
+              "period": 4,
+              "factors": "3 × 5"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": []
+            }
+          },
+          {
+            "short": "Recap",
+            "chapter": "recap",
+            "title": "Recap: Shor’s algorithm",
+            "body": [
+              "Factoring reduces to finding a period: powers of 7 mod 15 repeat every 4, and that gives 3 × 5. The Machine finds the period with superposition and a Fourier step; an ordinary computer does the rest.",
+              "The work grows slowly with key size, and the same trick breaks Diffie–Hellman and elliptic curves. AES and hashes are untouched."
+            ],
+            "metrics": {
+              "factorN": "—",
+              "period": "—",
+              "factors": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": []
+            }
+          }
+        ]
+      },
+      "omittedExpressions": 59
+    }
+  ]
+}

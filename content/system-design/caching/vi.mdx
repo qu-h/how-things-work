@@ -1,0 +1,43 @@
+## Mục tiêu học tập
+
+Giải thích khi nào cache giúp giảm số lượt đọc CSDL. Đánh giá độ mới và tải khi một mục hết hạn.
+
+## Kiến thức cần có
+
+Biết máy chủ nhận yêu cầu và đọc thông tin từ cơ sở dữ liệu (CSDL).
+
+## Lý thuyết
+
+Cache là bộ nhớ đệm giữ bản sao theo khóa, chẳng hạn mã sản phẩm. Với cache-aside, ứng dụng tự tra và nạp bản sao. Tỷ lệ trúng bằng số lần tìm thấy chia cho tổng số lượt tra. Mẫu số này không phải số người dùng.
+
+## Từng bước thực hành
+
+1. **Mỗi lượt xem đều đọc kho dữ liệu** — Đọc tải ban đầu.
+2. **Một giá được hỏi nhiều lần** — Tìm truy vấn trùng.
+3. **Thêm bộ nhớ đệm** — Theo dõi lần nạp sau khi trượt.
+4. **Đếm lượt trúng** — Tính số lượt trượt trên 100 lượt tra.
+5. **Giá cũ vẫn hiện** — Kiểm tra độ mới sau đổi giá.
+6. **Xóa khi ghi và đặt hạn** — Tìm đường xóa bản sao.
+7. **Bộ nhớ có hạn** — Phân biệt hết chỗ và hết hạn.
+8. **Nhiều lượt trượt cùng lúc** — Ghi lại p95 khi nhiều yêu cầu cùng trượt.
+9. **Gộp yêu cầu** — So sánh tải sau khi gộp.
+10. **Không có sản phẩm** — Theo dấu mã không tồn tại.
+11. **Lưu cả kết quả trống** — Dự đoán điều gì xảy ra khi thêm sản phẩm.
+12. **Nhiều tầng bản sao** — Kể tên một tầng ngoài sơ đồ.
+13. **Chọn dữ liệu để lưu** — Chọn thời hạn cho giá khuyến mãi và giải thích.
+
+## Thí nghiệm
+
+So sánh bước 4 và 5. Che chỉ số độ mới và thử đoán lúc đổi giá từ p95. Cả hai đều là 25 ms. Sau đó so sánh bước 8 và 9 khi các yêu cầu cùng khóa được gộp lại. Tải CSDL giảm từ 100% xuống 9% trong ví dụ.
+
+## Ngộ nhận thường gặp
+
+Tỷ lệ trúng 95% không có nghĩa tải CSDL là 5%. Chi phí truy vấn, lượt ghi và mức đồng thời cũng ảnh hưởng đến tải.
+
+## Thuật ngữ
+
+Hit là tìm thấy mục dùng được. Miss là phải tìm nơi khác. TTL là thời hạn sống của mục. p95 là phân vị thứ 95 của độ trễ.
+
+## Giới hạn mô hình
+
+Các chỉ số là tình huống minh họa từ bài gốc, không phải phép đo hay công thức dự báo. Sơ đồ chỉ vẽ đường đi tiêu biểu, không đếm từng yêu cầu.

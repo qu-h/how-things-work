@@ -1,0 +1,46 @@
+## Learning objectives
+
+- Predict forwarding and distinguish hijacks, leaks and withdrawals.
+- Distinguish the protections offered by RPKI and TLS.
+
+## Prerequisites
+
+Know that IPv4 addresses have 32 bits and DNS resolves names to addresses.
+
+## Theory
+
+BGP exchanges routing information between networks. Each network applies policy to select routes for individual prefixes. During forwarding, the longest matching installed prefix wins. A /22 contains four /24 blocks, so two visitors to the same service may experience different outcomes.
+
+## Step by step
+
+1. Trace the packet and identify who selects the next hop.
+2. Compare arrow directions. Who sent the announcement?
+3. Predict the route for an address inside the /22 but outside the /24.
+4. Locate where packets stop despite the ISP having a route.
+5. Identify the query diverted before the browser loads a page.
+6. Follow the announcement and identify the overloaded intermediary.
+7. Compare this stopping point with the discard point in step 4.
+8. Find the two constraints to check against a disputed announcement.
+9. Predict which route remains after the invalid /24 is rejected.
+10. Identify the part of the path the ROA leaves unchecked.
+11. Explain why a certificate warning should stop the visit.
+12. Name the party responsible for each check.
+
+## Experiment
+
+Pick an address in the /24. Compare steps 3 and 9, then revisit step 8. Publication alone does not change the ISP decision. Once the invalid /24 is filtered, the remaining /22 carries the packet.
+
+## Common misconceptions
+
+A valid origin can still be exported too widely. TLS can stop a connection to an impostor but cannot restore a missing route.
+
+## Glossary
+
+- A prefix is the common leading part of addresses.
+- A ROA authorizes a route origin.
+- RPKI is the certification infrastructure for Internet resources.
+- TLS protects the connection and authenticates the server here.
+
+## Model limitations
+
+Each scene traces one branch. The other AS plays different roles across incidents. Convergence delays and detailed selection policies are omitted.

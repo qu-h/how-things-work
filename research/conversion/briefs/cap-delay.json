@@ -1,0 +1,96 @@
+{
+  "lessonId": "cap-delay",
+  "courseId": "electronics",
+  "moduleId": "capacitors",
+  "order": 6,
+  "kind": "lesson",
+  "action": "new",
+  "family": "circuit",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "electronics-101-six.vercel.app",
+      "sourceId": "cap-delay",
+      "url": "https://electronics-101-six.vercel.app/cap-delay"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://electronics-101-six.vercel.app/cap-delay",
+      "sourceUrl": "https://electronics-101-six.vercel.app/",
+      "routeRevalidated": true,
+      "sourceFile": "original/assets/index-D5regKeS.js",
+      "data": {
+        "id": "cap-delay",
+        "title": "Timed delay",
+        "cardTitle": "7. Timed<br />delay",
+        "thumb": "delay",
+        "heading": "A light that switches itself off",
+        "lede": "Like a stair light on a timer: press the button and the capacitor fills in an instant. Let go and the capacitor keeps a transistor switched on as it slowly empties through a 10 kΩ resistor — so the LED stays lit for a while, then fades out. A bigger capacitor lasts longer.",
+        "features": [
+          [
+            "button",
+            "Press the button, then let go"
+          ],
+          [
+            "cap",
+            "The capacitor empties into the base"
+          ],
+          [
+            "wave",
+            "The chart shows it running down"
+          ]
+        ],
+        "params": [
+          null
+        ],
+        "live": true,
+        "chart": true,
+        "callouts": [
+          {
+            "anchor": "part:battery",
+            "icon": "battery",
+            "title": "Power Supply",
+            "body": "A steady 3 V.<br />Click it to switch on.",
+            "x": -505,
+            "y": -372,
+            "w": 250,
+            "side": "bottom",
+            "at": 90,
+            "leg": 40,
+            "ring": true
+          },
+          {
+            "anchor": "part:button",
+            "icon": "button",
+            "title": "Push Button",
+            "body": "Press it, then let go:<br />the LED stays on.",
+            "x": -160,
+            "y": -372,
+            "w": 250,
+            "side": "bottom",
+            "at": 150,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:c1",
+            "icon": "cap",
+            "title": "Capacitor",
+            "body": "Empties into the base,<br />keeping it switched on.",
+            "x": 210,
+            "y": -372,
+            "w": 260,
+            "side": "bottom",
+            "at": 50,
+            "leg": 30,
+            "ring": true
+          }
+        ]
+      },
+      "omittedExpressions": 7
+    }
+  ]
+}

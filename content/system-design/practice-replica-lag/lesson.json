@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "practice-replica-lag",
+  "slug": "practice-replica-lag",
+  "courseId": "system-design",
+  "moduleId": "practice-incidents",
+  "order": 3,
+  "kind": "practice",
+  "practiceType": "incident",
+  "title": {
+    "vi": "Vừa lưu xong, tên mới đã biến mất",
+    "en": "“I saved it, and it’s gone”"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 3,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "practice-replica-lag",
+  "parameters": [],
+  "steps": [
+    "choose"
+  ],
+  "learningObjectives": [
+    {
+      "id": "diagnose",
+      "text": {
+        "vi": "Phân biệt đọc dữ liệu cũ với mất bản ghi.",
+        "en": "Distinguish stale reads from lost writes."
+      }
+    },
+    {
+      "id": "mitigate",
+      "text": {
+        "vi": "Chọn tuyến đọc sau khi ghi và đánh giá chi phí.",
+        "en": "Choose a post-write read route and evaluate its cost."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — “I saved it, and it’s gone”",
+      "url": "https://designed-to-scale.vercel.app/#/practice/replica-lag",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "PostgreSQL — Log-Shipping Standby Servers",
+      "url": "https://www.postgresql.org/docs/current/warm-standby.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

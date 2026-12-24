@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "blueprint-saas",
+  "questions": [
+    {
+      "id": "route",
+      "type": "single-choice",
+      "objectiveIds": [
+        "paths"
+      ],
+      "prompt": {
+        "vi": "Máy ứng dụng hỏng ở bước 2. Tệp còn ở đâu?",
+        "en": "Where are uploads after an app crash at step 2?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Kho đối tượng",
+            "en": "Object storage"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "RAM của máy hỏng",
+            "en": "Failed host RAM"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Hàng đợi",
+            "en": "Job queue"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Tệp đã được tách khỏi vòng đời máy ứng dụng.",
+        "en": "Files now outlive the app host."
+      }
+    },
+    {
+      "id": "load",
+      "type": "single-choice",
+      "objectiveIds": [
+        "tradeoffs"
+      ],
+      "prompt": {
+        "vi": "Vừa thu hồi quyền. Nên kiểm tra ở đâu?",
+        "en": "Where should a fresh revocation be checked?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Kho phân tích",
+            "en": "Warehouse"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Nguồn quyền đã cập nhật",
+            "en": "Current authorization store"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Bản sao đang trễ",
+            "en": "Lagging replica"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Bản sao trễ có thể còn cấp quyền cũ.",
+        "en": "A lagging copy can retain the old grant."
+      }
+    },
+    {
+      "id": "decision",
+      "type": "single-choice",
+      "objectiveIds": [
+        "tradeoffs"
+      ],
+      "prompt": {
+        "vi": "Khóa nào giữ các dự án cùng tổ chức trên một mảnh?",
+        "en": "Which key co-locates an organization’s projects?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Giây tạo bản ghi",
+            "en": "Creation second"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Mã dự án ngẫu nhiên",
+            "en": "Random project ID"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Mã tổ chức",
+            "en": "Organization ID"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Mọi dự án của tổ chức có cùng giá trị khóa này.",
+        "en": "All projects in that organization share this key."
+      }
+    }
+  ]
+}

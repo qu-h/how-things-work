@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "hld-lld",
+  "questions": [
+    {
+      "id": "scope",
+      "type": "single-choice",
+      "objectiveIds": [
+        "design"
+      ],
+      "prompt": {
+        "vi": "Quy tắc hủy khi bếp đã nấu thuộc đâu?",
+        "en": "Where does the cooking cancellation rule belong?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "LLD của Đơn hàng",
+            "en": "Orders LLD"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Sơ đồ mạng",
+            "en": "Network map"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Cấu hình cổng",
+            "en": "Gateway settings"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Quy tắc xác định chuyển trạng thái hợp lệ bên trong đơn.",
+        "en": "The rule defines a valid internal order transition."
+      }
+    },
+    {
+      "id": "slow",
+      "type": "single-choice",
+      "objectiveIds": [
+        "tradeoffs"
+      ],
+      "prompt": {
+        "vi": "Giao hàng tạm dừng, hàng đợi vẫn nhận tin. Điều gì xảy ra?",
+        "en": "Couriers pauses while the queue accepts messages. What happens?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Mất mọi đơn",
+            "en": "All orders vanish"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Tin chờ xử lý",
+            "en": "Messages accumulate"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Tự hoàn tiền",
+            "en": "Automatic refunds"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Bên phát có thể tiếp tục dù bên nhận chưa đọc tin.",
+        "en": "The publisher can continue while the consumer is paused."
+      }
+    },
+    {
+      "id": "change",
+      "type": "single-choice",
+      "objectiveIds": [
+        "tradeoffs"
+      ],
+      "prompt": {
+        "vi": "Thay đổi nào cần phối hợp với Giao hàng?",
+        "en": "Which change needs coordination with Couriers?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Đổi tên lớp nội bộ",
+            "en": "Rename a private class"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Thêm chỉ mục",
+            "en": "Add an index"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Đổi nghĩa OrderPlaced",
+            "en": "Change OrderPlaced semantics"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Giao hàng dựa vào ý nghĩa của sự kiện để điều phối.",
+        "en": "Dispatch depends on what the event means."
+      }
+    }
+  ]
+}

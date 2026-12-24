@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "transistor-gain",
+  "slug": "transistor-gain",
+  "courseId": "electronics",
+  "moduleId": "transistors",
+  "order": 3,
+  "title": {
+    "vi": "Hệ số khuếch đại dòng điện",
+    "en": "Current gain"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 7,
+  "prerequisites": [
+    "transistor-control"
+  ],
+  "renderer": "2d",
+  "simulationId": "transistor-gain",
+  "parameters": [
+    {
+      "id": "power",
+      "type": "toggle",
+      "default": true,
+      "label": {
+        "vi": "Nguồn 3 V",
+        "en": "3 V supply"
+      }
+    },
+    {
+      "id": "rb",
+      "type": "select",
+      "default": "220",
+      "label": {
+        "vi": "Điện trở cực gốc",
+        "en": "Base resistor"
+      },
+      "options": [
+        {
+          "value": "1000",
+          "label": {
+            "vi": "1000 kΩ",
+            "en": "1000 kΩ"
+          }
+        },
+        {
+          "value": "470",
+          "label": {
+            "vi": "470 kΩ",
+            "en": "470 kΩ"
+          }
+        },
+        {
+          "value": "220",
+          "label": {
+            "vi": "220 kΩ",
+            "en": "220 kΩ"
+          }
+        },
+        {
+          "value": "47",
+          "label": {
+            "vi": "47 kΩ",
+            "en": "47 kΩ"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    "measure",
+    "scale",
+    "saturate"
+  ],
+  "learningObjectives": [
+    {
+      "id": "predict",
+      "text": {
+        "vi": "Tính hệ số khuếch đại từ hai số đo dòng.",
+        "en": "Calculate gain from two current readings."
+      }
+    },
+    {
+      "id": "explain",
+      "text": {
+        "vi": "Phân biệt vùng khuếch đại với vùng bão hòa khi đổi điện trở.",
+        "en": "Distinguish active operation from saturation as resistance changes."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Electronics 101 — Current gain",
+      "url": "https://electronics-101-six.vercel.app/transistor-gain",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "onsemi — 2N3903, 2N3904 General Purpose Transistors",
+      "url": "https://www.onsemi.com/pdf/datasheet/2n3903-d.pdf",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

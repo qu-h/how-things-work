@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "cap-smooth",
+  "slug": "cap-smooth",
+  "courseId": "electronics",
+  "moduleId": "capacitors",
+  "order": 5,
+  "title": {
+    "vi": "Làm phẳng điện áp sau chỉnh lưu",
+    "en": "Smoothing a rectified voltage"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 7,
+  "prerequisites": [],
+  "renderer": "2d",
+  "simulationId": "cap-smooth",
+  "parameters": [
+    {
+      "id": "capacitance",
+      "type": "select",
+      "default": "470",
+      "label": {
+        "vi": "Điện dung",
+        "en": "Capacitance"
+      },
+      "options": [
+        {
+          "value": "0",
+          "label": {
+            "vi": "Không mắc tụ",
+            "en": "No capacitor"
+          }
+        },
+        {
+          "value": "100",
+          "label": {
+            "vi": "100 µF",
+            "en": "100 µF"
+          }
+        },
+        {
+          "value": "470",
+          "label": {
+            "vi": "470 µF",
+            "en": "470 µF"
+          }
+        },
+        {
+          "value": "2200",
+          "label": {
+            "vi": "2200 µF",
+            "en": "2200 µF"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    "pulses",
+    "storage",
+    "ripple"
+  ],
+  "learningObjectives": [
+    {
+      "id": "rectify",
+      "text": {
+        "vi": "Giải thích vì sao một điốt tạo ra các xung cách nhau 20 ms.",
+        "en": "Explain why one diode produces pulses 20 ms apart."
+      }
+    },
+    {
+      "id": "filter",
+      "text": {
+        "vi": "Dự đoán ảnh hưởng của điện dung đến độ gợn điện áp.",
+        "en": "Predict how capacitance affects voltage ripple."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Electronics 101 — Smoothing",
+      "url": "https://electronics-101-six.vercel.app/cap-smooth",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "OpenStax College Physics 21.6 — DC Circuits Containing Resistors and Capacitors",
+      "url": "https://pressbooks.bccampus.ca/collegephysics/chapter/dc-circuits-containing-resistors-and-capacitors/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

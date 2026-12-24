@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "oauth",
+  "slug": "oauth",
+  "courseId": "security",
+  "moduleId": "identity",
+  "order": 5,
+  "title": {
+    "vi": "Đăng nhập bằng Google",
+    "en": "Log in with Google"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 13,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "oauth",
+  "parameters": [],
+  "steps": [
+    "password",
+    "consent",
+    "code",
+    "scope",
+    "redirect",
+    "pkce",
+    "exact",
+    "identity",
+    "deception",
+    "bearer",
+    "review",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "mechanism",
+      "text": {
+        "vi": "Phân biệt mã cấp quyền, thẻ truy cập và thẻ định danh.",
+        "en": "Distinguish authorization codes, access tokens and ID tokens."
+      }
+    },
+    {
+      "id": "defense",
+      "text": {
+        "vi": "Giải thích cách bảo vệ mã và nhận ra yêu cầu vượt phạm vi.",
+        "en": "Explain code protection and spot excessive permissions."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — Log in with Google",
+      "url": "https://well-kept-secrets.vercel.app/#/oauth/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "RFC 9700",
+      "url": "https://www.rfc-editor.org/rfc/rfc9700.html",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "OpenID Connect Core 1.0",
+      "url": "https://openid.net/specs/openid-connect-core-1_0.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

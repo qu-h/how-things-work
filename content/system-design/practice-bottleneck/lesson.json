@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "practice-bottleneck",
+  "slug": "practice-bottleneck",
+  "courseId": "system-design",
+  "moduleId": "practice-weak-points",
+  "order": 2,
+  "kind": "practice",
+  "practiceType": "spot",
+  "title": {
+    "vi": "Chỉ được nâng cấp một nơi",
+    "en": "One upgrade to spend"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 2,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "practice-bottleneck",
+  "parameters": [],
+  "steps": [
+    "choose"
+  ],
+  "learningObjectives": [
+    {
+      "id": "load",
+      "text": {
+        "vi": "Dùng mức sử dụng để tìm nơi gây ùn tắc.",
+        "en": "Use utilization to locate a queue."
+      }
+    },
+    {
+      "id": "delay",
+      "text": {
+        "vi": "Phân biệt độ trễ p99 và thông lượng khi nhu cầu cố định.",
+        "en": "Distinguish p99 latency from throughput under fixed demand."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — One upgrade to spend",
+      "url": "https://designed-to-scale.vercel.app/#/practice/bottleneck",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Google SRE — Monitoring Distributed Systems",
+      "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

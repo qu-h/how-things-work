@@ -1,0 +1,43 @@
+## Learning objectives
+
+Explain when a cache reduces database reads. Evaluate freshness and load when an entry expires.
+
+## Prerequisites
+
+Know that a server receives requests and reads a database.
+
+## Theory
+
+A cache holds copies by key, such as a product code. With cache-aside the application manages lookups and fills. The hit rate divides hits by total lookups, so its denominator counts lookups, not people.
+
+## Step by step
+
+1. **Every view reads the database** — Read the initial load.
+2. **One popular price** — Identify redundant queries.
+3. **Add a cache** — Trace a fill after a miss.
+4. **Count hits** — Calculate misses per 100 lookups.
+5. **The old price survives** — Check freshness after repricing.
+6. **Invalidate and expire** — Locate invalidation.
+7. **Memory is finite** — Distinguish capacity from expiry.
+8. **A burst of misses** — Record p95 during a burst of misses.
+9. **Coalesce requests** — Compare load after coalescing.
+10. **Missing product** — Trace an absent key.
+11. **Cache absence too** — Predict what happens on product creation.
+12. **Layers of copies** — Name a layer outside the diagram.
+13. **Choose what to cache** — Choose an expiry for a sale price and justify it.
+
+## Experiment
+
+Compare steps 4 and 5. Cover freshness and try to spot a price change from p95. Both show 25 ms. Then compare steps 8 and 9 as same-key requests are coalesced. Database load drops from 100% to 9% in this example.
+
+## Common misconceptions
+
+A 95% hit rate does not imply 5% database load. Query cost, writes and concurrency also affect load.
+
+## Glossary
+
+A hit finds a usable entry. A miss requires another source. TTL is time to live. p95 is the 95th percentile of latency.
+
+## Model limitations
+
+The figures are illustrative scenarios from the original lesson, not measurements or predictions. Routes show representative traffic without counting individual requests.

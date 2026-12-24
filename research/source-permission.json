@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "recordedOn": "2026-12-24",
+  "basis": "User-provided permission; no public license identified",
+  "independentlyVerified": false,
+  "evidence": [
+    "User answered: Có quyền; tôi sẽ cung cấp phạm vi cho phép hoặc giấy phép",
+    "When asked which sites and whether code, lesson text, images/models, adaptation/translation and redistribution in How Things Work are covered, user answered: toàn bộ"
+  ],
+  "sites": [
+    "https://well-kept-secrets.vercel.app/",
+    "https://electronics-101-six.vercel.app/",
+    "https://designed-to-scale.vercel.app/",
+    "https://learn-arduino-red.vercel.app/"
+  ],
+  "scope": ["code", "lesson-content", "images-and-models", "modification", "translation", "redistribution-in-how-things-work"],
+  "additionalAttributionTerms": "Not specified by user; retain any existing notices and source attribution",
+  "publicLicenseStatus": "unknown"
+}

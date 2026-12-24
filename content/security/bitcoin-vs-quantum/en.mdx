@@ -1,0 +1,43 @@
+## Learning objectives
+
+- Identify when a public key appears on chain.
+- Assess costs and limits of replacing signatures.
+
+## Prerequisites
+
+Review signatures and qubits.
+
+## Theory
+
+An unspent transaction output (UTXO) records spending conditions. If sufficiently powerful quantum computers eventually undermine elliptic-curve signatures, nodes can still only check signatures under agreed rules. Changing those rules takes coordination.
+
+## Step by step
+
+1. **Spending conditions** — The wallet chooses an output type. On a key path a signature demonstrates spending authority without sending the private key.
+2. **Fresh P2PKH key** — The output records a hash. Assume the public key has never appeared elsewhere.
+3. **Inventory by output** — If a published key is reused, counting output types alone understates exposure.
+4. **Early outputs** — P2PK records the public key directly. Age proves neither ownership nor continued possession of the private key.
+5. **Taproot output key** — The 32-byte output key appears at creation. Unused script branches can remain private.
+6. **At broadcast** — A P2PKH spend carries the public key and signature. Peers may see both before confirmation.
+7. **Signature budget** — Two default Schnorr signatures total 128 bytes. Larger post-quantum signatures would increase transmission costs for the same count.
+8. **Delay publication** — A hash commitment can delay disclosure of a fresh key. It cannot retract a published key.
+9. **Owner rights** — Freezing old outputs could also block legitimate owners. Separate policy proposals from the rules in this example.
+10. **Compare Ethereum** — Ordinary Ethereum accounts also use elliptic-curve signatures. Account state calls for a different inventory from Bitcoin’s outputs.
+11. **Plan migration** — Developers need wallet and node compatibility trials before selecting a transition date.
+12. **Review** — Trace the wallet key to the output and check the verification rule. Account separately for key and signature sizes.
+
+## Experiment
+
+Compare steps 2 and 5 before spending. Jump to step 6. Which key just appeared? Budget for two 64-byte signatures, excluding all other fields.
+
+## Common misconceptions
+
+Ten minutes is the target mean block interval. A transaction can wait several blocks.
+
+## Glossary
+
+P2PKH commits to a public key hash. Taproot uses a directly verifiable output key.
+
+## Model limitations
+
+The diagram tracks public information. It predicts neither a hardware deadline, a share of funds at risk, nor a consensus change.

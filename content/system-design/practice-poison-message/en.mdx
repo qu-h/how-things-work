@@ -1,0 +1,15 @@
+## Scenario
+
+There are 4,200 videos waiting for transcoding. The oldest has waited 40 minutes. Every worker crash points to job 7731, a corrupt upload. After 60 seconds without an acknowledgement the queue delivers it to another worker.
+
+## Your task
+
+Try adding a worker, then purging the queue. Compare live workers with videos lost. Retry with a three-failure limit and locate job 7731.
+
+## Takeaway
+
+After three failures in this scenario, move the job to a dead-letter queue (DLQ). Monitor its depth, investigate the cause and replay only after fixing the problem.
+
+## Review
+
+[Message Queues · step 7](/en/lessons/queues/?step=dlq)

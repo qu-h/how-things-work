@@ -1,0 +1,373 @@
+{
+  "lessonId": "how-wifi-works",
+  "courseId": "security",
+  "moduleId": "wifi",
+  "order": 1,
+  "kind": "lesson",
+  "action": "new",
+  "family": "scene",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "well-kept-secrets.vercel.app",
+      "sourceId": "how-wifi-works",
+      "url": "https://well-kept-secrets.vercel.app/#/how-wifi-works/1"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "how-wifi-works",
+        "title": "Radio Anyone Can Hear",
+        "summary": "Range, beacons, joining a network, and what your phone shouts about you.",
+        "minutes": 11,
+        "level": "beginner",
+        "metrics": [
+          "airLock",
+          "phoneLeaks",
+          "deviceId"
+        ],
+        "legend": [
+          [
+            "ping",
+            "radio frame"
+          ],
+          "letter",
+          "sealed"
+        ],
+        "goals": [
+          {
+            "text": "Why Wi-Fi reaches people outside the room",
+            "step": 0
+          },
+          {
+            "text": "Beacons, and how a phone joins",
+            "step": 1
+          },
+          {
+            "text": "What an open network gives away",
+            "step": 3
+          },
+          {
+            "text": "How phones were tracked by their Wi-Fi",
+            "step": 5
+          },
+          {
+            "text": "Random addresses and encrypted open networks",
+            "step": 8
+          }
+        ],
+        "steps": [
+          {
+            "short": "Radio",
+            "chapter": "setup",
+            "title": "Wi-Fi is radio",
+            "body": [
+              "Alice’s phone and the café’s router talk by radio. The signal spreads in every direction, through the window and out into the street, and it doesn’t stop at the café door.",
+              "Anyone inside that circle can pick up every frame. Listening sends nothing back, so nobody can tell they are there."
+            ],
+            "metrics": {
+              "airLock": "—",
+              "phoneLeaks": "—",
+              "deviceId": "—"
+            },
+            "scene": {
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Beacons",
+            "chapter": "technique",
+            "title": "The router announces itself",
+            "body": [
+              "About ten times a second, by default, the router broadcasts a <b>beacon</b>: a short frame with the network’s name, what it supports, and whether it needs a password.",
+              "Alice’s phone builds its list of nearby networks from these beacons. Every other phone in range hears them too."
+            ],
+            "changes": [
+              "+ beacons from the router"
+            ],
+            "metrics": {
+              "airLock": "open"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "ra"
+                  ],
+                  "kind": "ping",
+                  "caption": "Café Wi-Fi",
+                  "rate": 1
+                }
+              ]
+            }
+          },
+          {
+            "short": "Joining",
+            "chapter": "technique",
+            "title": "Joining",
+            "body": [
+              "Alice taps “Café Wi-Fi”. Her phone and the router swap a few short frames: the phone asks, the router answers, the phone asks to join and the router says yes.",
+              "On an open network that’s all. There is no password and no key, so every frame after that crosses the air exactly as it was sent."
+            ],
+            "changes": [
+              "+ Alice joins"
+            ],
+            "metrics": {
+              "airLock": "open"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "ar"
+                  ],
+                  "kind": "ping",
+                  "caption": "may I join?",
+                  "rate": 0.8,
+                  "bounce": true
+                }
+              ]
+            }
+          },
+          {
+            "short": "Open air",
+            "chapter": "problem",
+            "title": "Eve doesn’t need to join",
+            "body": [
+              "Eve sits on a bench outside with a laptop. She never joins the network; her Wi-Fi card just listens to the channel and keeps a copy of every frame.",
+              "From an open network she gets which sites Alice’s phone talks to, and the full content of anything that isn’t HTTPS: the problem from the last module, now in the air."
+            ],
+            "changes": [
+              "+ Eve outside, in range"
+            ],
+            "metrics": {
+              "airLock": "open"
+            },
+            "scene": {
+              "links": {},
+              "flows": [
+                null,
+                {
+                  "route": [
+                    "tap"
+                  ],
+                  "kind": "letter",
+                  "rate": 0.6
+                }
+              ]
+            }
+          },
+          {
+            "short": "Street View",
+            "chapter": "problem",
+            "title": "The cars that listened",
+            "body": [
+              "From 2007 to 2010 Google’s Street View cars, driving every street to photograph it, also recorded data from the open Wi-Fi networks they passed, including pieces of emails and passwords.",
+              "Google disclosed it in May 2010 and in 2013 settled with 38 US states for $7 million. The cars broke into nothing. Open networks broadcast to anyone driving by."
+            ],
+            "changes": [
+              "+ a car with an antenna"
+            ],
+            "metrics": {
+              "airLock": "open"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                {
+                  "route": [
+                    "heard"
+                  ],
+                  "kind": "letter",
+                  "rate": 0.7
+                }
+              ]
+            }
+          },
+          {
+            "short": "Probes",
+            "chapter": "problem",
+            "title": "Your phone shouts first",
+            "body": [
+              "Phones don’t just wait for beacons. To find known networks quickly they send <b>probe requests</b>, and for years many named every network they had saved: “Home-Smith?”, “Hotel Lisboa?”, “Office-5G?”.",
+              "Anyone listening could read a person’s list of places, and match it against public maps of network names."
+            ],
+            "changes": [
+              "+ Alice’s phone calls out saved names"
+            ],
+            "metrics": {
+              "phoneLeaks": "saved network names"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "shout"
+                  ],
+                  "kind": "ping",
+                  "caption": "Home-Smith?",
+                  "rate": 0.8
+                }
+              ]
+            }
+          },
+          {
+            "short": "Device ID",
+            "chapter": "problem",
+            "title": "A number that follows you",
+            "body": [
+              "Every Wi-Fi chip also has a hardware address, a <b>MAC address</b>: a 48-bit number sent in the clear on every frame, whether or not the phone joins anything.",
+              "It was fixed for the life of the phone, like a number plate. Any receiver that saw the same number twice knew the same phone had passed."
+            ],
+            "changes": [
+              "~ the phone’s ID never changes"
+            ],
+            "metrics": {
+              "deviceId": "fixed for life"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "shout"
+                  ],
+                  "kind": "ping",
+                  "caption": "3c:22:fb…",
+                  "rate": 0.8
+                }
+              ]
+            }
+          },
+          {
+            "short": "Ad bins",
+            "chapter": "problem",
+            "title": "The bins that counted phones",
+            "body": [
+              "In 2013 a company called Renew put advertising screens on recycling bins in the City of London. Some were fitted with sensors that logged the Wi-Fi addresses of passing phones, so the company could recognise the same people coming back.",
+              "When the press reported it in August 2013, the City of London told the company to stop. Nobody had joined anything: their phones were simply announcing themselves."
+            ],
+            "changes": [
+              "+ a sensor in a bin"
+            ],
+            "metrics": {
+              "deviceId": "fixed for life",
+              "phoneLeaks": "its ID, everywhere"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "logged"
+                  ],
+                  "kind": "ping",
+                  "caption": "3c:22:fb…",
+                  "rate": 0.8
+                }
+              ]
+            }
+          },
+          {
+            "short": "Random IDs",
+            "chapter": "solution",
+            "title": "Phones that change their number",
+            "body": [
+              "Phones now make up their addresses. They scan with short-lived random ones, and Android 10 (2019) and iOS 14 (2020) use a different random address for each network they join, so the café and the bin see different numbers.",
+              "They also stopped calling out saved names and ask “who’s there?” instead. Researchers have shown that other details in the frames can still single out some phones, but tracking got much harder."
+            ],
+            "changes": [
+              "~ a random address per network",
+              "~ no saved names in probes"
+            ],
+            "metrics": {
+              "deviceId": "random per network",
+              "phoneLeaks": "very little"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "logged"
+                  ],
+                  "kind": "ping",
+                  "caption": "random",
+                  "rate": 0.8
+                }
+              ]
+            }
+          },
+          {
+            "short": "Enhanced Open",
+            "chapter": "solution",
+            "title": "Sealing an open network",
+            "body": [
+              "Open networks can now encrypt too. <b>Wi-Fi Enhanced Open</b> (2018) runs a key exchange as each phone joins, so every person gets their own key with no password. Eve on the bench hears only sealed frames.",
+              "It can’t prove the router is really the café’s, because there is no secret to check. That gap is where the café attacker lesson starts. HTTPS still seals the content either way."
+            ],
+            "changes": [
+              "~ each phone gets its own key"
+            ],
+            "metrics": {
+              "airLock": "sealed, no password"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                {
+                  "route": [
+                    "tap"
+                  ],
+                  "kind": "sealed",
+                  "rate": 0.6
+                }
+              ]
+            }
+          },
+          {
+            "short": "Recap",
+            "chapter": "recap",
+            "title": "Recap",
+            "body": [
+              "Wi-Fi is radio, so everyone in range hears every frame without joining. Open networks gave their traffic away, and phones gave away their saved names and a lifelong ID. Random addresses, quieter probes, Enhanced Open and HTTPS close most of that.",
+              "The scorecard: there is little here for brute force or a quantum computer to attack. What bends is people joining any network with a familiar name, and details in the radio frames that can still identify a phone."
+            ],
+            "metrics": {
+              "airLock": "sealed, no password",
+              "deviceId": "random per network",
+              "phoneLeaks": "very little"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          }
+        ]
+      },
+      "omittedExpressions": 46
+    }
+  ]
+}

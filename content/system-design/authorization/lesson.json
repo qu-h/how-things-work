@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "authorization",
+  "slug": "authorization",
+  "courseId": "system-design",
+  "moduleId": "security",
+  "order": 2,
+  "title": {
+    "vi": "Phân quyền truy cập",
+    "en": "Authorization"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 13,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "authorization",
+  "parameters": [],
+  "steps": [
+    "login",
+    "owner",
+    "fields",
+    "rows",
+    "roles",
+    "teams",
+    "policy",
+    "admin",
+    "least",
+    "deputy",
+    "delegate",
+    "audit",
+    "review"
+  ],
+  "learningObjectives": [
+    {
+      "id": "mechanism",
+      "text": {
+        "vi": "Xác định người gọi, thao tác và tài nguyên trong một quyết định phân quyền.",
+        "en": "Identify caller, action and resource in an access decision."
+      }
+    },
+    {
+      "id": "risk",
+      "text": {
+        "vi": "Dự đoán khi nào dịch vụ chỉ đọc vẫn làm lộ dữ liệu.",
+        "en": "Predict when a read-only service can still leak data."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — Authorization",
+      "url": "https://designed-to-scale.vercel.app/#/authorization/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "OWASP — Authorization Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

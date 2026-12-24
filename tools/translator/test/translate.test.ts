@@ -8,6 +8,19 @@ import { translate } from '../src/translate'
 import { fileURLToPath } from 'node:url'
 
 const glossary = fileURLToPath(new URL('../example.json', import.meta.url))
+test('conversion glossary covers all domains and identifies retained English terms', () => {
+  const terms: { vi: string, en: string }[] = JSON.parse(readFileSync(glossary, 'utf8'))
+  expect(terms.length).toBeGreaterThanOrEqual(150)
+  expect(new Set(terms.map(term => term.en.toLowerCase())).size).toBe(terms.length)
+  const dictionary = new Map(terms.map(term => [term.en, term.vi]))
+  expect(dictionary.get('capacitor')).toBe('tụ điện')
+  expect(dictionary.get('latency')).toBe('độ trễ')
+  expect(dictionary.get('authentication')).toBe('xác thực')
+  for (const term of ['pull-up', 'load balancer', 'cache', 'TLS']) {
+    expect(dictionary.get(term)).toBe(term)
+  }
+})
+
 test.each([['vi','điện áp','voltage'],['en','voltage','điện áp']] as const)(
   'review %s without changing protected text', (from, term, expected) => {
   const root = mkdtempSync(join(tmpdir(), 'htw-'))

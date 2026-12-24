@@ -1,0 +1,38 @@
+## Mục tiêu học tập
+
+Dựa vào dấu trên vôn kế để chỉnh cầu về 0. Đọc giá trị điện trở chưa biết và kiểm tra xem điện áp nguồn có làm đổi kết quả không.
+
+## Kiến thức cần có
+
+Hai điện trở nối tiếp có cùng dòng điện. Điện áp trên mỗi điện trở tỉ lệ với giá trị của nó.
+
+## Lý thuyết
+
+Hãy coi cầu là hai bộ chia áp cùng nối vào nguồn U. Bên trái, R1 và R2 đều bằng 1 kΩ nên điểm A luôn ở U/2 so với cực âm. Bên phải, biến trở R3 ở trên, điện trở cần đo Rx ở dưới. Điện áp tại B bằng U × Rx/(R3 + Rx).
+
+Vôn kế đo A trừ B. Nếu số đo dương thì B thấp hơn A. Giảm R3 sẽ nâng B lên. Khi hai điện áp bằng nhau, hai nhánh có cùng tỉ số điện trở trên và dưới. Vì R1 bằng R2 nên lúc đó R3 bằng Rx.
+
+## Từng bước thực hành
+
+1. **Tìm mốc.** Chọn mẫu A, nguồn 3 V và núm 50%. Điểm A ở 1,5 V. R3 bằng 5 kΩ và B chỉ khoảng 1,193 V. Kim lệch về phía dương.
+2. **Cân cầu.** Giảm R3 tới 33%. Mỗi nấc ứng với 100 Ω. Khi kim về giữa, hai điểm cùng ở 1,5 V và bạn đọc được Rx bằng 3 300 Ω.
+3. **Đổi nguồn.** Giữ núm ở 33%, tăng nguồn lên 4,5 V. Cả hai điểm lên 2,25 V. Hiệu điện áp vẫn bằng 0.
+
+## Thí nghiệm
+
+Chọn mẫu B. Tìm hai vị trí cách nhau hai nấc mà số đo trái dấu, rồi thử nấc giữa. Ghi giá trị R3 trước khi đổi sang mẫu C. Mẫu nào cần xoay núm xa hơn tính từ 0%?
+
+## Ngộ nhận thường gặp
+
+- **Vôn kế chỉ 0 nghĩa là mạch không có dòng?** Ở 3 V, nhánh trái vẫn có dòng 1,5 mA. Chỉ hiệu điện áp giữa A và B bằng 0.
+- **Mọi cầu cân bằng đều có R3 bằng Rx?** Điều này chỉ đúng khi hai điện trở chuẩn bằng nhau.
+
+## Thuật ngữ
+
+- **Điểm giữa** là nút nối hai điện trở trong một nhánh.
+- **Biến trở** cho phép điều chỉnh điện trở bằng núm xoay.
+- **Cân bằng** là trạng thái hai điểm giữa có cùng điện thế.
+
+## Giới hạn mô hình
+
+Vôn kế lý tưởng không hút dòng. Nguồn và điện trở không có sai số. Thang kim trải từ âm đến dương một nửa điện áp nguồn. Các mẫu đều khớp một nấc của biến trở 10 kΩ. Với điện trở khác, nấc 100 Ω có thể chỉ cho phép khoanh khoảng giá trị.

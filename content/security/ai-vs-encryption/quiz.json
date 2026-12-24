@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "ai-vs-encryption",
+  "questions": [
+    {
+      "id": "guess",
+      "type": "single-choice",
+      "objectiveIds": [
+        "guess"
+      ],
+      "prompt": {
+        "vi": "Lời chào đúng xác nhận điều gì?",
+        "en": "What does the correct greeting establish?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Một dự đoán khớp",
+            "en": "One prediction matched"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "AI có khóa",
+            "en": "The AI has the key"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Toàn bộ thư đã lộ",
+            "en": "The whole letter leaked"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Thể loại thư đã gợi ý lời chào.",
+        "en": "The genre already suggested the greeting."
+      }
+    },
+    {
+      "id": "leak",
+      "type": "single-choice",
+      "objectiveIds": [
+        "leak"
+      ],
+      "prompt": {
+        "vi": "Nếu nhật ký chứa thư rõ, nên xem xét gì trước?",
+        "en": "If logs contain readable mail, what deserves review first?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Màu biểu tượng khóa",
+            "en": "Lock icon colour"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Nội dung ứng dụng ghi lại",
+            "en": "What the app records"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Độ dài tiêu đề",
+            "en": "Subject length"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Ứng dụng ghi thư trước khi mã hóa.",
+        "en": "The app recorded the letter before encryption."
+      }
+    },
+    {
+      "id": "verify",
+      "type": "single-choice",
+      "objectiveIds": [
+        "verify"
+      ],
+      "prompt": {
+        "vi": "Khi nghe giọng quen yêu cầu tài liệu, nên làm gì?",
+        "en": "A familiar voice requests files. What should you do?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Tin vì giọng giống",
+            "en": "Trust the resemblance"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Gửi ngay bản sao",
+            "en": "Send a copy immediately"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Gọi lại số đã lưu",
+            "en": "Call a saved number"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Kênh liên lạc đã biết giúp xác nhận yêu cầu.",
+        "en": "An established channel helps verify the request."
+      }
+    }
+  ]
+}

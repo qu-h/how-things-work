@@ -1,0 +1,42 @@
+## Learning objectives
+
+Compare merging on read with distributing on write. Choose how to paginate and recover lists as data changes.
+
+## Prerequisites
+
+One author can have many followers. A cache keeps data for fast reuse.
+
+## Theory
+
+Pull merges sources on every open. Push creates work per follower on every post. Frequent reads favor preparation, but audience size determines the cost of each post.
+
+## Step by step
+
+1. Trace the read path and identify which deadline allows background work.
+2. Divide the daily totals to check the factor of 40.
+3. Compare 600 ms with the load target.
+4. Multiply 23,000 by 200 and check why sources per open stay constant.
+5. Follow writes into the lists and compare the two delays.
+6. Predict what happens if Mai deletes a post after its ID spreads.
+7. Convert 500 seconds to minutes and check whether feed load time changes.
+8. Find the extra work behind the illustrative 20 ms increase.
+9. Predict how to serve An after 45 days away.
+10. Compare position 20 before and after three insertions.
+11. Identify the two kinds of data required for recovery.
+12. Explain why Mai and the singer take different paths.
+
+## Experiment
+
+Pause at step 7. Divide 50 million by 100,000 to get 500 seconds. At step 8 check that the singer generates zero list writes while reads rise from 40 to 60 ms. Step back and identify who pays each cost.
+
+## Common misconceptions
+
+A fast open can show old posts. Losing lists still leaves posts recoverable if source data survives.
+
+## Glossary
+
+Fan-out distributes one post to many lists. A cursor marks a position in sort order. A batch fetch loads several IDs in one request.
+
+## Model limitations
+
+Delays and thresholds are illustrative. One node represents follows and posts. Access control and ranking are outside the model.

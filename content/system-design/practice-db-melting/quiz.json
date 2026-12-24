@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "practice-db-melting",
+  "questions": [
+    {
+      "id": "apps",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Sau khi thêm hai máy ứng dụng, chỉ số nào cho thấy nút thắt vẫn còn?",
+        "en": "After adding two app servers, which reading shows the bottleneck remains?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "CPU mỗi máy ứng dụng còn 10%",
+            "en": "Each app CPU falls to 10%"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "CPU cơ sở dữ liệu lên 95%",
+            "en": "Database CPU reaches 95%"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Chi phí tăng 300 USD/tháng",
+            "en": "Cost rises by $300/month"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Ba máy chia nhau việc xử lý ứng dụng nhưng vẫn truy vấn cùng một cơ sở dữ liệu. p95 tăng lên 470 ms.",
+        "en": "Three servers share application work but query the same database. The p95 rises to 470 ms."
+      },
+      "objectiveIds": [
+        "locate"
+      ]
+    },
+    {
+      "id": "miss",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Trong 1.000 lượt đọc với tỷ lệ trúng cache 80%, bao nhiêu lượt cần cơ sở dữ liệu?",
+        "en": "With an 80% cache hit rate, how many of 1,000 reads need the database?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "800",
+            "en": "800"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "100",
+            "en": "100"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "200",
+            "en": "200"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Còn 20% lượt đọc trượt cache. Lấy 1.000 nhân 0,2 được 200.",
+        "en": "The miss rate is 20%. Multiplying 1,000 by 0.2 gives 200."
+      },
+      "objectiveIds": [
+        "cache"
+      ]
+    },
+    {
+      "id": "price",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Sau khi cập nhật giá trong cơ sở dữ liệu, làm gì để giảm nguy cơ hiện giá cũ?",
+        "en": "After updating a price in the database, how can you reduce stale prices?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Xóa bản đệm của sản phẩm và đặt TTL cho bản mới",
+            "en": "Invalidate the product entry and set a TTL on the next one"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Giữ bản đệm vô thời hạn",
+            "en": "Keep entries indefinitely"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Chuyển ảnh sang CDN",
+            "en": "Move photos to a CDN"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Lượt đọc tiếp theo sẽ lấy giá mới khi trượt cache. TTL giới hạn thời gian giữ bản cũ nếu bỏ sót thao tác xóa.",
+        "en": "The next miss fetches the updated price. A TTL limits staleness if invalidation is missed."
+      },
+      "objectiveIds": [
+        "cache"
+      ]
+    }
+  ]
+}

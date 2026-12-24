@@ -1,0 +1,15 @@
+## Scenario
+
+A singer with 50 million followers announces a tour. Shard C holds the profile and likes. Routing by hash(user_id) % 4 balances user counts, yet C runs at 98% while A, B and D run at 20%.
+
+## Your task
+
+Add a fifth shard and note how much data moves. Compare upgrading C with splitting the counter. Watch both failures and peak load.
+
+## Takeaway
+
+Equal key counts can hide traffic skew. Cache the profile, distribute likes across eight counters on multiple shards and sum them on read. Peak load falls to 27% in this scenario.
+
+## Review
+
+[Sharding · step 6](/en/lessons/sharding/?step=split)

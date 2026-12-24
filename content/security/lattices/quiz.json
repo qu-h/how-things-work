@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "lattices",
+  "questions": [
+    {
+      "id": "intro",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Độ dài khác không nhỏ nhất trong mạng vuông đơn vị?",
+        "en": "Shortest nonzero length in the unit square lattice?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "1",
+            "en": "1"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "0",
+            "en": "0"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "2",
+            "en": "2"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Một bước ngang đạt cận dưới 1.",
+        "en": "One horizontal step attains the lower bound of one."
+      }
+    },
+    {
+      "id": "basis",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Cặp hệ số nào tạo (0,1) trong cơ sở xiên?",
+        "en": "Which skew coefficients give (0,1)?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "(3,1)",
+            "en": "(3,1)"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "(−3,1)",
+            "en": "(−3,1)"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "(0,1)",
+            "en": "(0,1)"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Ba bước lùi triệt tiêu phần ngang của (3,1).",
+        "en": "Three steps back cancel the horizontal part of (3,1)."
+      }
+    },
+    {
+      "id": "short",
+      "type": "single-choice",
+      "objectiveIds": [
+        "tradeoffs"
+      ],
+      "prompt": {
+        "vi": "Làm tròn ở bước 6 cho điểm nào?",
+        "en": "Which point does rounding give at step 6?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "(0,1)",
+            "en": "(0,1)"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "(−2,1)",
+            "en": "(−2,1)"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "(1,1)",
+            "en": "(1,1)"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "(−2,1) là cặp hệ số. Hoành độ là −2 + 3 = 1.",
+        "en": "The coefficients are (−2,1). The horizontal coordinate is −2 + 3 = 1."
+      }
+    }
+  ]
+}

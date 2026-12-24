@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "timeouts-retries",
+  "slug": "timeouts-retries",
+  "courseId": "system-design",
+  "moduleId": "reliability",
+  "order": 3,
+  "title": {
+    "vi": "Giới hạn chờ và thử lại",
+    "en": "Timeouts & Retries"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 11,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "timeouts-retries",
+  "parameters": [],
+  "steps": [
+    "slow",
+    "timeout",
+    "retry",
+    "storm",
+    "backoff",
+    "open",
+    "closed",
+    "key",
+    "deadline",
+    "pools",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "limits",
+      "text": {
+        "vi": "Dự đoán số luồng bị giữ khi thanh toán chậm và tính thời gian còn lại.",
+        "en": "Predict thread occupancy during slow payments and calculate the remaining time."
+      }
+    },
+    {
+      "id": "retry",
+      "text": {
+        "vi": "So sánh tải khi thử lại tức thì và khi giãn cách có giới hạn.",
+        "en": "Compare immediate retries with bounded, spaced retries."
+      }
+    },
+    {
+      "id": "safe",
+      "text": {
+        "vi": "Giải thích cách ngắt cuộc gọi và tránh thu tiền hai lần.",
+        "en": "Explain how to suspend calls and prevent duplicate charges."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — Timeouts & Retries",
+      "url": "https://designed-to-scale.vercel.app/#/timeouts-retries/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "AWS — Timeouts, retries, and backoff with jitter",
+      "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

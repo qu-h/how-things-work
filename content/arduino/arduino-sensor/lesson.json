@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "arduino-sensor",
+  "slug": "arduino-sensor",
+  "courseId": "arduino",
+  "moduleId": "inputs",
+  "order": 2,
+  "title": {
+    "vi": "Đo khoảng cách bằng siêu âm",
+    "en": "Measure distance with ultrasound"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 12,
+  "prerequisites": [
+    "arduino-blink"
+  ],
+  "renderer": "2d",
+  "simulationId": "arduino-sensor",
+  "parameters": [
+    {
+      "id": "obstacle",
+      "label": {
+        "vi": "Vật cản",
+        "en": "Obstacle"
+      },
+      "default": "car",
+      "type": "select",
+      "options": [
+        {
+          "value": "car",
+          "label": {
+            "vi": "Ô tô",
+            "en": "Car"
+          }
+        },
+        {
+          "value": "box",
+          "label": {
+            "vi": "Hộp",
+            "en": "Box"
+          }
+        },
+        {
+          "value": "ball",
+          "label": {
+            "vi": "Bóng",
+            "en": "Ball"
+          }
+        },
+        {
+          "value": "wall",
+          "label": {
+            "vi": "Tường",
+            "en": "Wall"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gap",
+      "label": {
+        "vi": "Khoảng cách ban đầu",
+        "en": "Starting distance"
+      },
+      "default": 30,
+      "type": "slider",
+      "min": 5,
+      "max": 50,
+      "step": 1,
+      "unit": "cm"
+    },
+    {
+      "id": "sweep",
+      "label": {
+        "vi": "Di chuyển qua lại",
+        "en": "Move back and forth"
+      },
+      "default": true,
+      "type": "toggle"
+    },
+    {
+      "id": "interval",
+      "label": {
+        "vi": "Khoảng lấy mẫu",
+        "en": "Sampling interval"
+      },
+      "default": 100,
+      "type": "slider",
+      "min": 50,
+      "max": 1000,
+      "step": 50,
+      "unit": "ms"
+    }
+  ],
+  "steps": [
+    "wire",
+    "sample",
+    "compare"
+  ],
+  "learningObjectives": [
+    {
+      "id": "sample",
+      "text": {
+        "vi": "Tính khoảng cách từ độ rộng xung phản hồi.",
+        "en": "Calculate distance from echo pulse width."
+      }
+    },
+    {
+      "id": "compare",
+      "text": {
+        "vi": "Phân biệt khoảng cách hiện tại, mẫu gần nhất và trường hợp mất tín hiệu.",
+        "en": "Distinguish current distance, the last sample and a missing echo."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Learn Arduino — Read a sensor",
+      "url": "https://learn-arduino-red.vercel.app/#lesson-7",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "ElecFreaks — Ultrasonic Ranging Module HC-SR04",
+      "url": "https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

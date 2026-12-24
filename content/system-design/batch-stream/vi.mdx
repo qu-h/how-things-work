@@ -1,0 +1,50 @@
+## Mục tiêu học tập
+
+Chọn cách đếm lượt xem theo thời hạn báo cáo. Nhận biết khóa gây lệch tải, sự kiện đến muộn và hàng đợi đang dài ra.
+
+## Kiến thức cần có
+
+Mỗi lượt xem tạo một sự kiện có mã riêng, mã video, mã người xem và thời điểm xem. Một người có thể tạo nhiều lượt hợp lệ.
+
+## Lý thuyết
+
+**Xử lý theo lô** đọc một tập dữ liệu có điểm kết thúc, chẳng hạn tệp của ngày hôm qua. Khi cộng lượt xem, ta có thể chia tệp, đếm từng phần rồi cộng các tổng con. Gửi một tổng con cho mỗi video giúp giảm dữ liệu truyền giữa các máy.
+
+**Xử lý theo luồng** cập nhật trạng thái khi dữ liệu đến. Để so sánh hai phút liên tiếp, dùng cửa sổ theo thời điểm xảy ra sự kiện. Một lượt đúng 12:05 thuộc phút mới nếu khoảng trước bắt đầu lúc 12:04 và loại trừ mốc cuối.
+
+Tổng lượt xem có thể cộng thẳng giữa hai phút. Số người khác nhau thì khó hơn vì cùng một người có thể xem ở cả hai phút. Cần hợp các tập mã hoặc gộp các bản tóm tắt tương thích trước khi ước lượng.
+
+## Từng bước thực hành
+
+1. Tìm nơi cả ứng dụng lẫn bảng tin cùng truy cập. Ghi lại tải 95%.
+2. Lần theo tệp tới kho phân tích. So sánh tải và tuổi kết quả với bước đầu.
+3. Xác định chặng gom các lượt cùng mã video về một máy.
+4. Tính 40% của 2 tỷ. Vì sao 99 máy xong sớm vẫn chưa có báo cáo?
+5. Theo dõi khóa 4f2. Nếu bỏ qua bước cộng mười phần, ta chỉ có các tổng con.
+6. Dự đoán lúc một video vừa nổi xuất hiện nếu chỉ chạy lô ban đêm.
+7. Tìm kho số đếm mà bảng tin đọc sau khi chuyển sang luồng.
+8. Đặt một lượt vào phút 12:04. Xét xem nó còn nằm trong mười phút vừa qua lúc 12:06 không.
+9. Nhận hai bản cùng mã lúc 14:04. Nếu còn cho sửa phút cũ, chỉ cộng một lượt vào phút 12:04.
+10. Đọc số sự kiện tồn khi lưu lượng tăng gấp ba. So sánh tuổi kết quả với bước 7.
+11. Theo hai nhánh xử lý. Mỗi máy nhận hai trong bốn phân vùng.
+12. Đổi câu hỏi từ số lượt sang số người. So sánh dung lượng và sai số.
+13. Lần theo hai đường từ ứng dụng. Tìm đường dùng để đối soát cuối ngày.
+14. Chọn nguồn cho bảng xu hướng và nguồn cho báo cáo đã chốt.
+
+## Thí nghiệm
+
+So sánh bước 1, 2 và 7. Tách truy vấn khỏi cơ sở dữ liệu chính giảm tải 65 điểm phần trăm. Nếu bảng tin chỉ chấp nhận dữ liệu cũ tối đa một phút, lô đêm không đáp ứng. Chuyển tới bước 10 để xem ngay cả luồng cũng có thể vi phạm hạn này.
+
+## Ngộ nhận thường gặp
+
+Thêm máy chưa chắc xử lý được một video quá phổ biến. Nếu mọi lượt của video đó vẫn tới cùng một máy, cần giảm dữ liệu trước khi gửi hoặc chia khóa rồi gộp lại.
+
+## Thuật ngữ
+
+- **Khóa nóng** nhận lượng dữ liệu lớn bất thường. Thêm hậu tố để chia tải gọi là salting.
+- **Watermark** là mốc ước lượng tiến độ theo thời gian sự kiện. Vẫn có thể có lượt đến muộn.
+- **Độ trễ đọc** đo phần dữ liệu bên đọc chưa theo kịp, theo thời gian hoặc số sự kiện.
+
+## Giới hạn mô hình
+
+Các số liệu là tình huống minh họa. Sơ đồ gộp nhiều máy thành một cụm. Tỷ lệ sai số của HyperLogLog phụ thuộc cấu hình và không phải giới hạn tuyệt đối. Ở hai bước cuối, tuổi kết quả thuộc đường nhanh còn độ chính xác thuộc báo cáo đã đối soát trên dữ liệu đầy đủ và đã loại bản trùng.

@@ -1,0 +1,324 @@
+{
+  "lessonId": "card-payment",
+  "courseId": "security",
+  "moduleId": "money",
+  "order": 1,
+  "kind": "lesson",
+  "action": "new",
+  "family": "scene",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "well-kept-secrets.vercel.app",
+      "sourceId": "card-payment",
+      "url": "https://well-kept-secrets.vercel.app/#/card-payment/1"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "card-payment",
+        "title": "Anatomy of a Card Payment",
+        "summary": "From terminal to bank and back in two seconds, then the money moves a day later.",
+        "minutes": 11,
+        "level": "beginner",
+        "metrics": [
+          "elapsed",
+          "moneyMoved"
+        ],
+        "legend": [
+          "card",
+          "letter",
+          "cash"
+        ],
+        "goals": [
+          {
+            "text": "Who the four parties in a card payment are",
+            "step": 2
+          },
+          {
+            "text": "What happens in the two seconds at the till",
+            "step": 4
+          },
+          {
+            "text": "Why the money moves later, and who takes a cut",
+            "step": 6
+          },
+          {
+            "text": "What happens when something goes wrong",
+            "step": 8
+          }
+        ],
+        "steps": [
+          {
+            "short": "Two seconds",
+            "chapter": "setup",
+            "title": "A coffee for £4.20",
+            "body": [
+              "Alice buys a coffee and pays by card. She puts the card in the café’s terminal, types her PIN, and about two seconds later the screen says Approved.",
+              "In those two seconds a question went round four organisations and came back with an answer. Yet no money has moved. This lesson follows both journeys: the quick question, and the slow money behind it."
+            ],
+            "metrics": {
+              "elapsed": "0 s",
+              "moneyMoved": "none yet"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Four parties",
+            "chapter": "technique",
+            "title": "Four parties",
+            "body": [
+              "Alice’s bank gave her the card, so it is called the <b>issuer</b>: it holds her account and decides yes or no. The café has a bank too, the <b>acquirer</b>, which signed the café up to take cards and supplied the terminal.",
+              "Between them sits a <b>card network</b> such as Visa or Mastercard. It connects every acquirer to every issuer, so a café in Leeds can take a card from a bank in Lisbon. Banks don’t need deals with each other; each needs one with the network."
+            ],
+            "metrics": {
+              "elapsed": "0 s",
+              "moneyMoved": "none yet"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "The number",
+            "chapter": "technique",
+            "title": "What the card number says",
+            "body": [
+              "The first digits of a card number identify the issuer, so the network knows where to send the question. The 4 at the start marks Alice’s card as Visa, and the first eight digits together name her bank.",
+              "The last digit is a <b>check digit</b>, worked out from all the others. Take the short number 1234: double every second digit from the right to get 1, 4, 3, 8, which add up to 16, so the check digit is 4 to reach 20. Mistype any one digit and the total no longer ends in 0.",
+              "It catches typing slips, not fraud. Anyone can work out a check digit, so a made-up number can pass it."
+            ],
+            "metrics": {
+              "elapsed": "0 s",
+              "moneyMoved": "none yet"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Authorisation",
+            "chapter": "technique",
+            "title": "The question goes round",
+            "body": [
+              "The terminal sends an <b>authorisation request</b>: the card number, the amount, and a one-time code the chip worked out for this payment. The café’s bank passes it to the network, which reads the first digits and forwards it to Alice’s bank.",
+              "Alice’s bank checks that the code came from her real card, that her account can cover £4.20, and that nothing about the payment looks odd. Then it answers yes with an approval code, which retraces the route to the terminal.",
+              "Alice’s bank now puts a <b>hold</b> on £4.20 of her balance. The money is set aside, but it is still in her bank."
+            ],
+            "changes": [
+              "+ the request and the answer"
+            ],
+            "metrics": {
+              "elapsed": "about 2 s",
+              "moneyMoved": "held at Alice’s bank"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Scale",
+            "chapter": "insight",
+            "title": "Thousands a second",
+            "body": [
+              "Every card payment in the world makes this loop. Visa says its network processes up to 83,000 transaction messages a second worldwide.",
+              "That is why the answer has to be fast and automatic. At a busy lunchtime, no person at Alice’s bank looks at her coffee. Software decides, in a fraction of the time the terminal takes to print the receipt."
+            ],
+            "metrics": {
+              "elapsed": "about 2 s",
+              "moneyMoved": "held at Alice’s bank"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Settlement",
+            "chapter": "technique",
+            "title": "The money moves later",
+            "body": [
+              "At the end of the day the café’s terminal sends its whole batch of approved payments. This is <b>clearing</b>: the network works out what every issuer owes every acquirer, adding thousands of payments into one figure per bank.",
+              "Then comes <b>settlement</b>. Alice’s bank pays, the network passes the money to the café’s bank, and the café’s bank pays the café, usually a day or two after the coffee was drunk."
+            ],
+            "changes": [
+              "~ the question is replaced by money, flowing the other way"
+            ],
+            "metrics": {
+              "elapsed": "next day",
+              "moneyMoved": "paid to the café"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Fees",
+            "chapter": "tradeoff",
+            "title": "Who takes a cut",
+            "body": [
+              "The café doesn’t receive the full £4.20. Alice’s bank keeps an <b>interchange fee</b>, which for payments within the UK, or within the EU, is capped at 0.2% of a debit payment and 0.3% of a credit payment: 0.84p on this coffee. The network and the café’s bank charge fees too.",
+              "Some of those fees pay for the checks in this module: the chips, the fraud systems and the people who chase stolen cards."
+            ],
+            "metrics": {
+              "elapsed": "next day",
+              "moneyMoved": "paid to the café"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Chargebacks",
+            "chapter": "problem",
+            "title": "Taking a payment back",
+            "body": [
+              "A week later Alice spots £86 at a shop she has never visited. Her card details were stolen. She tells her bank, which refunds her and sends a <b>chargeback</b> through the network: the money is pulled back from the shop’s bank, which can claim it from the shop.",
+              "The network’s rules decide who carries the loss, and they favour whoever used the stronger checks. A shop that skipped them usually pays. That is how the system pushes everyone towards chips, PINs and the online checks later in this module."
+            ],
+            "changes": [
+              "~ money flowing back, the other way"
+            ],
+            "metrics": {
+              "elapsed": "a week later",
+              "moneyMoved": "pulled back from the shop"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "ta",
+                    "an",
+                    "ni"
+                  ],
+                  "kind": "cash",
+                  "caption": "£86 back",
+                  "rate": 0.3
+                }
+              ]
+            }
+          },
+          {
+            "short": "June 2018",
+            "chapter": "insight",
+            "title": "When the network stumbled",
+            "body": [
+              "From 2:35 p.m. on 1 June 2018, Visa card payments across Europe failed for just over ten hours. A rare, partial failure of a switch in Visa Europe’s main data centre stopped the backup switch from taking over. Of 51.2 million payments attempted, 5.2 million failed; in the UK, 2.4 million of 27.6 million.",
+              "Nobody attacked anything. One faulty piece of hardware stopped millions of people paying for shopping and petrol, because the whole loop runs through a few networks."
+            ],
+            "metrics": {
+              "elapsed": "1 June 2018",
+              "moneyMoved": "none: payments refused"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "ta",
+                    "an"
+                  ],
+                  "kind": "card",
+                  "caption": "£4.20?",
+                  "rate": 0.4
+                },
+                {
+                  "route": [
+                    "na",
+                    "at"
+                  ],
+                  "kind": "letter",
+                  "caption": "no answer",
+                  "rate": 0.4
+                }
+              ]
+            }
+          },
+          {
+            "short": "Fraud scores",
+            "chapter": "insight",
+            "title": "A score in milliseconds",
+            "body": [
+              "The “nothing looks odd” check is a <b>fraud score</b>. Software compares each payment with Alice’s habits and with patterns seen across millions of cards: a coffee in her town scores low; ten gift cards bought abroad at 3 a.m. score high and get declined or questioned.",
+              "Machine learning has done this for years. Visa says its technology, AI included, helped block $40 billion of fraud in its 2023 financial year alone. Criminals adapt in turn, which is why the scores are retrained constantly."
+            ],
+            "metrics": {
+              "elapsed": "about 2 s",
+              "moneyMoved": "held at Alice’s bank"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Recap",
+            "chapter": "recap",
+            "title": "Recap",
+            "body": [
+              "A card payment is two journeys. In about two seconds an authorisation request goes from the terminal to the café’s bank, the card network and Alice’s bank, which checks the chip’s code, her balance and a fraud score before saying yes. A day or two later, clearing and settlement move the money, less fees. Chargebacks pull it back when a payment wasn’t hers.",
+              "The scorecard: the chip’s secret key is far too long to guess. Chips also carry RSA certificates, which a large quantum computer could forge, so that part would need replacing. One hardware fault stopped millions of payments in 2018. Scammers can still talk people into paying, and AI now scores fraud on the banks’ side while helping criminals on the other."
+            ],
+            "metrics": {
+              "elapsed": "next day",
+              "moneyMoved": "paid to the café"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          }
+        ]
+      },
+      "omittedExpressions": 60
+    }
+  ]
+}

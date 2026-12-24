@@ -1,0 +1,42 @@
+## Mục tiêu học tập
+
+Phân biệt xác thực chữ ký với kiểm tra đồng tiền đã được chi hay chưa. Giải thích vì sao Bitcoin so sánh công tích lũy giữa các lịch sử hợp lệ.
+
+## Kiến thức cần có
+
+Biết đọc số dư tài khoản. Chữ ký số giúp kiểm tra dữ liệu có được ký bằng khóa tương ứng hay không.
+
+## Lý thuyết
+
+Sau lần chuyển đầu, Alice còn 30 bảng. Ngân hàng kiểm soát thứ tự ghi sổ. Nếu bỏ sổ và chỉ giữ tệp có chữ ký, hai người nhận đều có thể trình cùng một bằng chứng.
+
+Bitcoin theo dõi các đầu ra giao dịch chưa chi. Hai giao dịch cùng tiêu một đầu ra không thể cùng hợp lệ trong một lịch sử. Độ trễ khiến các nút cần quy tắc chọn nhánh chung.
+
+## Từng bước thực hành
+
+1. Theo đường qua ngân hàng và tính số dư còn lại của Alice.
+2. Tạm dừng ở ngân hàng. Tìm đoạn đường còn thiếu để Bob nhận tiền.
+3. Chọn bước này và tìm nơi lưu danh sách đồng đã chi.
+4. Đối chiếu số hiệu trên hai đường truyền.
+5. Theo khoản trả Bob từ nút Tây sang nút Đông.
+6. Dự đoán mỗi nút thấy tên ai trước khi trao đổi.
+7. Đếm số người đứng sau nhóm bí danh trong ví dụ.
+8. Tìm lý do hai nút cùng chọn Bob dù nhận tin khác thứ tự.
+9. Lùi một bước rồi so sánh vai trò của khối mới với khối đầu tiên.
+10. So sánh thông tin Bob có ở bước tệp và bước cuối.
+
+## Thí nghiệm
+
+Dừng ở bước 6 và ghi tên người nhận mà từng nút thấy trước. Chuyển sang bước 8. Cả hai chọn Bob vì nhánh đó có nhiều công hơn. Nếu đổi thứ tự nhận tin mà giữ nguyên tổng công, kết quả cuối có đổi không?
+
+## Ngộ nhận thường gặp
+
+Có hai chữ ký hợp lệ không có nghĩa là có hai đồng. Sao chép tệp giữ nguyên cả dữ liệu lẫn chữ ký. Tạo thêm danh tính cũng không làm tăng công đã chứng minh.
+
+## Thuật ngữ
+
+**Sổ cái** ghi lịch sử giao dịch. **Chi tiêu hai lần** là dùng cùng một giá trị cho hai khoản xung đột. **Đồng thuận** giúp các nút đi đến cùng một lịch sử.
+
+## Giới hạn mô hình
+
+Tệp số 1 là ví dụ giả định. Hai nút đại diện cho mạng lớn hơn. Cảnh cố định nhánh thắng và bỏ qua chính sách thay thế giao dịch đang chờ.

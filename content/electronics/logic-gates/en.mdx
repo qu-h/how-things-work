@@ -8,6 +8,8 @@ You only need to recognize two switch positions. Here, off means 0 and on means 
 
 ## Theory
 
+For this example let 0 V stand for 0 and +3 V for 1. The LED at Y lights for 1. The highlighted row identifies the combination currently driving the gate.
+
 Imagine an indicator lamp connected to two sensors, A and B. When should lamp Y light up?
 
 - AND requires both sensors to be on. OR requires at least one to be on.
@@ -24,9 +26,13 @@ Imagine an indicator lamp connected to two sensors, A and B. When should lamp Y 
 
 ## Experiment
 
+Select XOR and hold A high. Turn B on and off. The LED is dark at 11 and lit at 10. Repeat with A low. Now Y follows B. One input can control whether the other is inverted.
+
 The lamp should warn you when the sensors disagree. Predict which gate will work, then record Y for OR and XOR in the order 00, 01, 10, 11. The first three rows match. In the last row OR still gives 1 while XOR gives 0. XOR therefore detects exactly the two cases of disagreement.
 
 ## Common misconceptions
+
+A high bit need not be 3 V. Each device family specifies voltage ranges for high and low inputs.
 
 OR remains true when both inputs are true. NAND does not require both inputs to be off. For instance, in row 10 NAND gives 1 while NOR gives 0.
 

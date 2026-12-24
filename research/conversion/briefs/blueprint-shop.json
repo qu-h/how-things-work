@@ -1,0 +1,710 @@
+{
+  "lessonId": "blueprint-shop",
+  "courseId": "system-design",
+  "moduleId": "blueprints",
+  "order": 2,
+  "kind": "lesson",
+  "action": "new",
+  "family": "scene",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "designed-to-scale.vercel.app",
+      "sourceId": "shop",
+      "url": "https://designed-to-scale.vercel.app/#/blueprints/shop"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "shop",
+        "title": "An online shop",
+        "blurb": "A catalog, a cart and a checkout that must never sell the last item twice, through its first sale day and beyond.",
+        "example": "Think of a brand’s own store, selling a few thousand products.",
+        "icon": "cart",
+        "tone": "orange",
+        "traits": [
+          "Browsing dwarfs buying",
+          "Money and stock must be right",
+          "Sale days"
+        ],
+        "scale": {
+          "label": "Orders a day",
+          "unit": "orders a day",
+          "icon": "cart"
+        },
+        "assumes": "About 2 visits in 100 end in an order, and a visit is about ten page views; an ordinary evening peaks at five times the average, and a sale day at ten times that. Bills are rough guesses for one cloud at list prices: read them as “tens” or “thousands”, not as quotes.",
+        "legend": [
+          "req",
+          "res",
+          [
+            "slow",
+            "waiting in line"
+          ],
+          [
+            "write",
+            "write · copy"
+          ],
+          [
+            "msg",
+            "order · event"
+          ]
+        ],
+        "gauges": [
+          {
+            "key": "orders",
+            "label": "Orders a day",
+            "icon": "cart"
+          },
+          {
+            "key": "peak",
+            "label": "Page views, peak",
+            "icon": "activity"
+          },
+          {
+            "key": "sale",
+            "label": "On a sale day",
+            "icon": "flame"
+          },
+          {
+            "key": "servers",
+            "label": "App servers",
+            "icon": "server"
+          },
+          {
+            "key": "bill",
+            "label": "Cloud bill, roughly",
+            "icon": "dollar"
+          }
+        ],
+        "parts": {
+          "a1": {
+            "name": "Shop server",
+            "icon": "server",
+            "what": "Runs the shop: product pages, the cart and the checkout. From a hundred thousand orders a day it becomes the catalog service, which only ever reads and can be cached and copied freely.",
+            "see": "stateless/6"
+          },
+          "a2": {
+            "name": "Shop server",
+            "icon": "cart",
+            "what": "A second copy of the shop at first. Later the checkout service: the cart, the order and the payment, where every step has to be right.",
+            "see": "transactions/12"
+          },
+          "db": {
+            "name": "Orders database",
+            "icon": "database",
+            "what": "Orders, stock and customers. Relational, because buying something has to take stock, record a payment and create an order together, or not at all.",
+            "see": "sql-nosql/2"
+          },
+          "rep": {
+            "name": "Database followers",
+            "icon": "database",
+            "what": "Copies of the database: first a standby, then where product pages are read. Later the catalog gets a store of its own, shaped for reading.",
+            "see": "replication/3"
+          },
+          "pay": {
+            "name": "Payment provider",
+            "icon": "creditCard",
+            "what": "Card details go from the browser straight to the provider, and you keep only a token. It is someone else’s system, so every call to it gets a timeout and an idempotency key.",
+            "see": "encryption/10"
+          },
+          "files": {
+            "name": "Object storage",
+            "icon": "package",
+            "what": "Product photos, each in the few sizes the pages use. Practically unlimited, and reachable from every server.",
+            "see": "files/3"
+          },
+          "cdn": {
+            "name": "CDN",
+            "icon": "globe",
+            "what": "Photos, scripts and, later, whole product pages served from near each shopper. On a sale day it answers most of the traffic.",
+            "see": "cdn/7"
+          },
+          "lb": {
+            "name": "Load balancer",
+            "icon": "split",
+            "what": "One address for the fleet. It spreads shoppers over healthy servers, and later becomes the gateway that sends browsing and buying to different services.",
+            "see": "load-balancing/2"
+          },
+          "bus": {
+            "name": "Order queue",
+            "icon": "inbox",
+            "what": "Everything that follows a purchase waits here: the confirmation, the invoice, the note to the warehouse. Later it is a stream of order events that other services subscribe to.",
+            "see": "queues/2"
+          },
+          "w": {
+            "name": "Workers",
+            "icon": "workflow",
+            "what": "They work through the orders at their own pace: send the email, print the label, tell the warehouse. A spike becomes a backlog, not an outage.",
+            "see": "queues/3"
+          },
+          "cache": {
+            "name": "Cache",
+            "icon": "zap",
+            "what": "Products, prices and carts in memory, refreshed when they change.",
+            "see": "caching/3"
+          },
+          "search": {
+            "name": "Search index",
+            "icon": "search",
+            "what": "Search that forgives typos, ranks results and filters by size, colour and price. A copy of the catalog that can be rebuilt at any time.",
+            "see": "sql-nosql/8"
+          },
+          "wh": {
+            "name": "Analytics store",
+            "icon": "chart",
+            "what": "Sales reports, stock forecasts and recommendations, computed away from the databases that serve shoppers.",
+            "see": "batch-stream/2"
+          },
+          "stock": {
+            "name": "Stock counters",
+            "icon": "zap",
+            "what": "How many of each item are left, kept in memory and changed in one atomic step, so the last item is sold exactly once even with thousands of clicks a second.",
+            "see": "sharding/6"
+          },
+          "wait": {
+            "name": "Waiting room",
+            "icon": "hourglass",
+            "what": "When a sale brings more shoppers than checkout can take, the rest wait here with a place in line, instead of timing out and pressing retry.",
+            "see": "rate-limiting/8"
+          }
+        },
+        "stages": [
+          {
+            "users": "10",
+            "size": "10 orders a day",
+            "title": "One server, and someone else takes the cards",
+            "scene": {
+              "entities": {},
+              "flows": [
+                null,
+                null
+              ]
+            },
+            "values": {
+              "orders": "10",
+              "peak": "under 1 / s",
+              "sale": "≈ 3 / s",
+              "servers": "1",
+              "bill": "≈ $20 / mo"
+            },
+            "story": [
+              "Ten orders a day. If a hosted shop platform fits what you sell, use it and stop reading: at this size the shop is not the hard part.",
+              "If you build it yourself, it is one server with its database, and a payment provider so that card numbers never touch your system."
+            ],
+            "adds": [
+              {
+                "part": "a1",
+                "why": "One process for the product pages, the cart and the admin.",
+                "see": "microservices/1"
+              },
+              {
+                "part": "db",
+                "name": "Database",
+                "why": "Products, stock and orders in one relational database, on the same machine.",
+                "see": "sql-nosql/2"
+              },
+              {
+                "part": "pay",
+                "why": "The card form belongs to the provider. You store a token, never a card number.",
+                "see": "encryption/10"
+              }
+            ],
+            "also": [
+              {
+                "text": "Check stock and take it in one statement, so the last item can’t be sold twice.",
+                "see": "transactions/5"
+              },
+              {
+                "text": "Send an idempotency key with every payment call. A retry must never charge twice.",
+                "see": "timeouts-retries/8"
+              },
+              {
+                "text": "A backup every night, kept somewhere else.",
+                "see": "replication/9"
+              }
+            ],
+            "skip": [
+              {
+                "name": "Handling cards yourself",
+                "why": "It brings audits and rules that a ten-order shop can’t carry."
+              },
+              {
+                "name": "A search engine",
+                "why": "A plain query over fifty products is instant."
+              },
+              {
+                "name": "A second server",
+                "why": "A minute of downtime at this size costs less than the server would."
+              }
+            ],
+            "next": [
+              "Pages are slow, and most of what they download is product photos.",
+              "A mention on social media brings a hundred visitors at once, and the server stalls.",
+              "Until tonight’s backup, one disk holds the only copy of every order."
+            ]
+          },
+          {
+            "users": "100",
+            "size": "100 orders a day",
+            "title": "Get the photos off the server",
+            "scene": {
+              "entities": {},
+              "flows": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            "values": {
+              "orders": "100",
+              "peak": "≈ 3 / s",
+              "sale": "≈ 30 / s",
+              "servers": "1",
+              "bill": "≈ $60 / mo"
+            },
+            "story": [
+              "A hundred orders a day is about fifty thousand page views, and nearly everything a shopper downloads is a photo. Photos are the same bytes for everyone, so they don’t need your server at all.",
+              "The database moves to a managed service at the same time. An order is money: it should survive a dead machine."
+            ],
+            "adds": [
+              {
+                "part": "files",
+                "why": "Each photo is uploaded once and resized into the few sizes the pages use.",
+                "see": "files/7"
+              },
+              {
+                "part": "cdn",
+                "why": "Photos, scripts and styles come from near each shopper. Your server only builds the page.",
+                "see": "cdn/3"
+              },
+              {
+                "part": "db",
+                "name": "A managed database",
+                "why": "On its own machine, with backups and restores to any moment.",
+                "see": "replication/9"
+              }
+            ],
+            "also": [
+              {
+                "text": "Give each photo a file name that changes with its content, and cache it for a year.",
+                "see": "cdn/6"
+              },
+              {
+                "text": "A timeout on every call to the payment provider, and a plan for when it is down.",
+                "see": "timeouts-retries/2"
+              },
+              {
+                "text": "Index the columns your product lists filter and sort by.",
+                "see": "indexes/3"
+              }
+            ],
+            "skip": [
+              {
+                "name": "A cache",
+                "why": "The database is barely working. The slow part was the photos."
+              },
+              {
+                "name": "Recommendations",
+                "why": "A hundred orders a day isn’t enough data to recommend from."
+              },
+              {
+                "name": "Microservices",
+                "why": "One small codebase is the biggest advantage you have."
+              }
+            ],
+            "next": [
+              "A newsletter goes out, and the one server is down for ten minutes.",
+              "The confirmation email fails, and the customer thinks the order did too.",
+              "An evening deploy interrupts people who are in the middle of paying."
+            ]
+          },
+          {
+            "users": "1K",
+            "size": "1,000 orders a day",
+            "title": "Stay open on a busy day",
+            "scene": {
+              "entities": {},
+              "flows": [
+                null,
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            "values": {
+              "orders": "1,000",
+              "peak": "≈ 30 / s",
+              "sale": "≈ 300 / s",
+              "servers": "2",
+              "bill": "≈ $500 / mo"
+            },
+            "story": [
+              "A thousand orders a day, and a campaign can bring ten times the usual traffic within minutes. The shop has to stay open when a server dies, and an order must never depend on an email going out.",
+              "So there are two servers behind a load balancer, and everything that follows a purchase happens afterwards, from a queue."
+            ],
+            "adds": [
+              {
+                "part": "lb",
+                "why": "One address for both servers, with health checks, and deploys that roll through them one at a time.",
+                "see": "load-balancing/11"
+              },
+              {
+                "part": "a2",
+                "name": "A second shop server",
+                "why": "Carts live in a shared store or a signed cookie, so either server can take the next click.",
+                "see": "stateless/5"
+              },
+              {
+                "part": "bus",
+                "name": "An order queue",
+                "why": "Checkout saves the order and answers. The email, the invoice and the warehouse note wait here.",
+                "see": "queues/2"
+              },
+              {
+                "part": "w",
+                "why": "They work through the queue. On a sale day a spike becomes a backlog, not an outage.",
+                "see": "queues/3"
+              },
+              {
+                "part": "rep",
+                "name": "A standby database",
+                "why": "A follower in another zone, promoted if the leader dies.",
+                "see": "redundancy/6"
+              }
+            ],
+            "also": [
+              {
+                "text": "Make every job safe to run twice. Nobody wants two invoices.",
+                "see": "queues/6"
+              },
+              {
+                "text": "Save the order and its to-do list in one transaction, so a crash can’t lose the email.",
+                "see": "pubsub/8"
+              },
+              {
+                "text": "Add servers before a campaign starts. Autoscaling reacts minutes too late.",
+                "see": "vertical-horizontal/9"
+              }
+            ],
+            "skip": [
+              {
+                "name": "A search engine",
+                "why": "A few thousand products still fit a database query with the right indexes."
+              },
+              {
+                "name": "A cache",
+                "why": "The database is mostly idle. Find the slow query first."
+              },
+              {
+                "name": "Splitting the shop into services",
+                "why": "Six engineers don’t need six deploy pipelines."
+              }
+            ],
+            "next": [
+              "Shoppers type “red runing shoes” and find nothing.",
+              "Every product page asks the database the same questions.",
+              "On a sale day browsing slows the checkout, because both share the same servers and database."
+            ]
+          },
+          {
+            "users": "10K",
+            "size": "10,000 orders a day",
+            "title": "Browsing never reaches the database",
+            "scene": {
+              "entities": {},
+              "flows": [
+                null,
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            "values": {
+              "orders": "10,000",
+              "peak": "≈ 300 / s",
+              "sale": "≈ 3,000 / s",
+              "servers": "4 to 20",
+              "bill": "≈ $4,000 / mo"
+            },
+            "story": [
+              "Ten thousand orders a day is five million page views, and a sale multiplies that by ten. Nearly all of it is browsing, and browsing is the same for everyone: it should be answered from memory or from the edge.",
+              "That leaves the database for what only it can do: taking stock and recording orders."
+            ],
+            "adds": [
+              {
+                "part": "cache",
+                "why": "Products, prices and stock labels in memory, refreshed when they change. Carts live here too.",
+                "see": "caching/6"
+              },
+              {
+                "part": "search",
+                "why": "Typos, ranking, and filters by size, colour and price. Fed from the catalog, and rebuildable.",
+                "see": "sql-nosql/8"
+              },
+              {
+                "part": "cdn",
+                "name": "Whole pages at the edge",
+                "why": "A product page is the same for everyone for a minute. The cart and the account never are: those stay private.",
+                "see": "cdn/8"
+              },
+              {
+                "part": "rep",
+                "name": "Reads from followers",
+                "why": "Product lists and order history read from followers. The checkout always reads the leader.",
+                "see": "replication/5"
+              }
+            ],
+            "also": [
+              {
+                "text": "When a popular product’s cache entry expires, let one request rebuild it.",
+                "see": "caching/9"
+              },
+              {
+                "text": "Shed load on purpose in a spike: recommendations go first, checkout last.",
+                "see": "rate-limiting/8"
+              },
+              {
+                "text": "A circuit breaker on the payment provider, and an order state for “payment pending”.",
+                "see": "timeouts-retries/6"
+              }
+            ],
+            "skip": [
+              {
+                "name": "Sharding",
+                "why": "Even on a sale day this is a few orders a second. One leader has room to spare."
+              },
+              {
+                "name": "Exact stock on every page",
+                "why": "A label a minute old is fine on a product page. Only the checkout needs the truth."
+              },
+              {
+                "name": "A recommendation engine",
+                "why": "Bestsellers per category, computed overnight, get most of the way."
+              }
+            ],
+            "next": [
+              "A flash sale: ten thousand people want the same hundred items in the same minute.",
+              "The teams working on browsing and on checkout keep breaking each other’s releases.",
+              "Marketing wants to know what sold, to whom and why, and asks the production database."
+            ]
+          },
+          {
+            "users": "100K",
+            "size": "100,000 orders a day",
+            "title": "Browse and buy, apart",
+            "scene": {
+              "entities": {},
+              "flows": [
+                null,
+                null,
+                null,
+                null,
+                {
+                  "fanout": true,
+                  "routes": [
+                    {
+                      "path": [
+                        "work"
+                      ]
+                    },
+                    {
+                      "path": [
+                        "report"
+                      ]
+                    }
+                  ],
+                  "kind": "msg",
+                  "rate": 0.8
+                },
+                null
+              ]
+            },
+            "values": {
+              "orders": "100,000",
+              "peak": "≈ 3,000 / s",
+              "sale": "≈ 30,000 / s",
+              "servers": "≈ 40",
+              "bill": "≈ $40,000 / mo"
+            },
+            "story": [
+              "At a hundred thousand orders a day the shop is two systems with opposite needs. Browsing is enormous, read-only and happy to be a minute stale. Buying is small, and every step of it has to be right.",
+              "So they separate: a catalog service with a store shaped for reading, and a checkout service that owns orders, stock and payments. They talk through events."
+            ],
+            "adds": [
+              {
+                "part": "a1",
+                "name": "A catalog service",
+                "why": "Product pages, lists and search. It only reads, so it can be cached and copied freely.",
+                "see": "microservices/3"
+              },
+              {
+                "part": "a2",
+                "name": "A checkout service",
+                "why": "The cart, the order and the payment, with its own database. If browsing is on fire, buying still works.",
+                "see": "microservices/4"
+              },
+              {
+                "part": "rep",
+                "name": "A catalog store",
+                "why": "Each product as one document, ready to serve. No longer a copy of the orders database.",
+                "see": "sql-nosql/4"
+              },
+              {
+                "part": "bus",
+                "name": "Order events",
+                "why": "The queue becomes a stream: email, the warehouse, analytics and search each subscribe.",
+                "see": "pubsub/3"
+              },
+              {
+                "part": "wh",
+                "why": "Sales reports, forecasts and recommendations, computed away from production.",
+                "see": "batch-stream/2"
+              },
+              {
+                "part": "lb",
+                "name": "An API gateway",
+                "why": "One front door that sends browsing and buying to different services.",
+                "see": "service-discovery/12"
+              }
+            ],
+            "also": [
+              {
+                "text": "Checkout is a saga: reserve the stock, take the payment, confirm. If the payment fails, release the stock.",
+                "see": "sagas/4"
+              },
+              {
+                "text": "Hold stock for ten minutes with an expiry, never with a lock.",
+                "see": "transactions/12"
+              },
+              {
+                "text": "Contract tests between the two services.",
+                "see": "testing/6"
+              }
+            ],
+            "skip": [
+              {
+                "name": "Sharding the orders",
+                "why": "A few dozen orders a second at the busiest still fit one leader."
+              },
+              {
+                "name": "A service for every noun",
+                "why": "Two services with a clean seam beat ten with tangled ones."
+              },
+              {
+                "name": "Checkout in two regions",
+                "why": "Stock is one number. Two regions writing it means two answers."
+              }
+            ],
+            "next": [
+              "One launch product gets more clicks than the whole shop used to.",
+              "Orders outgrow one database, and a restore would take a day.",
+              "On sale day, shoppers who can’t get through press reload, and make it worse."
+            ]
+          },
+          {
+            "users": "1M",
+            "size": "1 million orders a day",
+            "title": "Sale day, every day",
+            "scene": {
+              "entities": {},
+              "flows": [
+                null,
+                null,
+                {
+                  "route": [
+                    "line"
+                  ],
+                  "rate": 1.2,
+                  "bounce": true,
+                  "kind": "slow"
+                },
+                null,
+                null,
+                {
+                  "fanout": true,
+                  "routes": [
+                    {
+                      "path": [
+                        "work"
+                      ]
+                    },
+                    {
+                      "path": [
+                        "report"
+                      ]
+                    }
+                  ],
+                  "kind": "msg",
+                  "rate": 0.9
+                },
+                null
+              ]
+            },
+            "values": {
+              "orders": "1 million",
+              "peak": "≈ 30,000 / s",
+              "sale": "≈ 300,000 / s",
+              "servers": "hundreds",
+              "bill": "≈ $400,000 / mo"
+            },
+            "story": [
+              "A million orders a day, and a launch can put a hundred thousand people on one product at once. An ordinary day now looks like last year’s sale, and the hard problems are all about one hot item.",
+              "The fixes are the ones for any hot key: take the decision out of the database, split what can be split, and make people wait in line rather than fail."
+            ],
+            "adds": [
+              {
+                "part": "stock",
+                "why": "What is left of each item, in memory, changed in one atomic step. The database records the order afterwards.",
+                "see": "sharding/6"
+              },
+              {
+                "part": "wait",
+                "why": "When demand passes what checkout can take, shoppers queue at the edge with a place in line.",
+                "see": "rate-limiting/8"
+              },
+              {
+                "part": "db",
+                "name": "Orders, in shards",
+                "why": "Split by customer, so “my orders” stays on one shard. Stock isn’t sharded this way: it lives in the counters.",
+                "see": "sharding/2"
+              }
+            ],
+            "also": [
+              {
+                "text": "Order numbers that are unique across shards, and don’t tell competitors how much you sell.",
+                "see": "unique-ids/10"
+              },
+              {
+                "text": "Rehearse the sale: a load test at ten times last year’s peak.",
+                "see": "testing/10"
+              },
+              {
+                "text": "A second region that serves browsing, and can take over buying.",
+                "see": "redundancy/11"
+              }
+            ],
+            "skip": [
+              {
+                "name": "Exactly-once anything",
+                "why": "Deliver at least once and make every step safe to repeat. The result is the same."
+              },
+              {
+                "name": "Strong consistency on the product page",
+                "why": "A page that says “only a few left” is honest enough. The counter decides."
+              }
+            ],
+            "next": [
+              "From here the work is one loop: find the hottest item, give it a path of its own, and test the sale before your customers do."
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

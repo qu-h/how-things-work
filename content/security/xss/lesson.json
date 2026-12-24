@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "xss",
+  "slug": "xss",
+  "courseId": "security",
+  "moduleId": "breaking-software",
+  "order": 2,
+  "title": {
+    "vi": "Chèn mã vào trang web (XSS)",
+    "en": "Cross-Site Scripting"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 12,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "xss",
+  "parameters": [],
+  "steps": [
+    "authors",
+    "execution",
+    "session",
+    "paths",
+    "samy",
+    "tweetdeck",
+    "text",
+    "airline",
+    "policy",
+    "types",
+    "layers",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "mechanism",
+      "text": {
+        "vi": "Giải thích khi nào bình luận có thể trở thành mã chạy trong trình duyệt.",
+        "en": "Explain when a comment can become code in a browser."
+      }
+    },
+    {
+      "id": "defence",
+      "text": {
+        "vi": "Chọn cách hiển thị văn bản và các lớp bảo vệ bổ sung.",
+        "en": "Choose safe text rendering and additional safeguards."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — Cross-Site Scripting",
+      "url": "https://well-kept-secrets.vercel.app/#/xss/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "OWASP — Cross Site Scripting Prevention Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

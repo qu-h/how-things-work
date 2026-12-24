@@ -1,0 +1,39 @@
+## Learning objectives
+
+Turn an echo pulse into a distance and predict which lamp lights. Explain why the three comparisons select just one output even when a reading lands exactly on a threshold.
+
+## Prerequisites
+
+Review ultrasonic ranging and digital outputs at HIGH and LOW. Use only 5 V USB power. Disconnect USB before changing wires. Give each separate LED its own series resistor.
+
+## Theory
+
+Imagine backing toward a wall. You want a warning before you reach the point where you need to stop. The Uno sends a 10 µs trigger pulse on D9 to start a measurement on the HC-SR04. The width of the Echo pulse on D10 represents the time sound takes to reach the wall and return. Divide the microseconds by 58 and discard the fractional part to estimate centimetres.
+
+With thresholds of 15 and 30 cm, D4 signals red up to and including 15 cm. D3 signals yellow above 15 cm through 30 cm. D2 signals green beyond 30 cm. Each comparison produces true or false, which `digitalWrite` can use directly as HIGH or LOW. The `&&` operator requires both tests for yellow to pass.
+
+## Step by step
+
+1. **Trace the wiring.** Locate D9 and D10 on the Uno. The sensor takes 5 V and shares GND with the light module. Match D4, D3 and D2 to the colours on the buttons.
+2. **Measure the gap.** Turn off motion and set the obstacle to 30 cm. Echo lasts 1740 µs. Divide by 58 and compare your result with the reading below the slider.
+3. **Check the decision.** Keep the default thresholds. Select red, yellow and green to try 15, 30 and 31 cm respectively. Find the HIGH pin and the highlighted instruction. Enable motion again, run and pause to inspect a sample.
+
+## Experiment
+
+Hold the obstacle at 16 cm. Predict what D3 will do when you raise the red threshold from 15 to 16 cm. D3 goes LOW and D4 goes HIGH while Echo stays at 928 µs. Keep raising the red threshold to 32 cm. The green threshold moves to 33 cm automatically. Try 32, 33 and 34 cm to find the only reading that turns on yellow.
+
+## Common misconceptions
+
+- Reaching the green threshold does not turn on D2. The comparison requires a strictly greater reading.
+- Dividing by 58 already accounts for the round trip. Halving the result again would underestimate the distance.
+- The three writes happen in sequence. The one-lamp rule describes the result after all three writes.
+
+## Glossary
+
+- **Threshold** means a value separating two signal ranges.
+- **Echo** is the return pulse whose width the Uno measures with `pulseIn`.
+- **GND** is the common voltage reference for the board and modules.
+
+## Model limitations
+
+Each step spans 50 ms. The model groups trigger and echo into a single measurement and includes the 60 ms wait when scheduling the next one. The highlight identifies the instruction that lit the current lamp. In motion mode the obstacle travels between 5 and 50 cm at 10 cm/s. All shapes reflect perfectly. Real sensors can miss an echo, so a zero result from `pulseIn` needs separate handling. This tabletop exercise is unsuitable for guiding a real vehicle.

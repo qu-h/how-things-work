@@ -1,0 +1,19 @@
+## Tình huống
+
+Nhóm thanh toán muốn biết một lần gián đoạn kéo dài 15 phút nghiêm trọng đến đâu. Câu trả lời phụ thuộc vào mục tiêu mức dịch vụ (SLO) và cách đo thành công theo thời gian hoặc theo yêu cầu.
+
+## Nhiệm vụ
+
+Dùng 43200 phút cho 30 ngày và 8760 giờ cho 365 ngày. Nhập số theo đơn vị từng câu rồi chọn **Kiểm tra**. Bài nhận từ 80% đến 125% đáp án. Chọn **Tạo lượt mới** để đổi dữ kiện.
+
+- Lấy 100% trừ mục tiêu để tìm tỷ lệ lỗi cho phép. Nhân với tổng số phút hoặc tổng số yêu cầu tương ứng.
+- Nếu tất cả thành phần độc lập đều cần thiết, nhân các xác suất hoạt động rồi lấy phần bù. Nếu một trong hai bản sao độc lập là đủ, nhân hai xác suất ngừng.
+- Chia thời gian sự cố cho ngân sách thời gian rồi nhân 100 để tìm phần trăm đã dùng.
+
+## Bài học rút ra
+
+Mục tiêu 99,9% cho phép ngừng 43,2 phút trong 30 ngày, tương đương 8,76 giờ nếu xét cả năm 365 ngày. Với ngân sách tính theo yêu cầu, sự cố giờ cao điểm có thể tốn nhiều hơn sự cố cùng độ dài lúc ít khách. Hai bản sao dùng chung nguồn điện có thể cùng hỏng, khiến phép nhân xác suất độc lập quá lạc quan.
+
+## Xem lại
+
+[Dự phòng và chuyển đổi khi có lỗi · bước 1](/vi/lessons/redundancy/?step=chain)

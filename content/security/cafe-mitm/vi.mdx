@@ -1,0 +1,42 @@
+## Mục tiêu học tập
+
+Phân biệt bên chuyển tiếp với đầu cuối nhận dữ liệu. Xác định khi nào cần dừng trước khi gửi biểu mẫu.
+
+## Kiến thức cần có
+
+Ôn [bắt tay TLS](/vi/lessons/tls-handshake) để hiểu vai trò của chứng chỉ.
+
+## Lý thuyết
+
+Kẻ trung gian có thể chuyển tiếp dữ liệu nên kết nối vẫn hoạt động. Với HTTPS được xác thực đúng, việc chuyển tiếp không cấp quyền đọc nội dung. Nhưng người kiểm soát trang nhận biểu mẫu đọc được thông tin gửi tới chính trang đó.
+
+## Từng bước thực hành
+
+1. **Chọn chỗ ngồi** — An mở trang đặt vé qua mạng của quán. Hãy tìm hai đầu của kết nối và thiết bị chuyển tiếp ở giữa.
+2. **Mật khẩu trên bảng** — Mọi khách đều biết mật khẩu vào mạng. Việc đăng nhập thành công chưa chứng minh ai vận hành điểm phát.
+3. **Địa chỉ cổng mạng** — Trên mạng IPv4 cục bộ, ARP giúp tìm địa chỉ phần cứng ứng với địa chỉ IP của cổng mạng. Câu trả lời thông thường thiếu xác thực.
+4. **Đường vòng** — Khi máy tin nhầm ánh xạ, dữ liệu có thể đi qua bên thứ ba trước khi đến cổng mạng. Trang vẫn tải nên An khó nhận ra sự thay đổi.
+5. **Tên mạng trùng nhau** — Một điểm phát khác dùng cùng tên quán. Hãy hỏi nhân viên về mạng chính thức và tránh tự động kết nối theo tên.
+6. **Trang chào bất thường** — Trang chào đòi mật khẩu email để mở mạng. An đóng trang vì thông tin này sẽ đến chính nơi nhận biểu mẫu.
+7. **Ở sân bay** — Biểu tượng sân bay trên trang chào không chứng minh nguồn gốc. An kiểm tra địa chỉ qua thông báo chính thức trước khi tiếp tục.
+8. **Bên ngoài tòa nhà** — Một thiết bị bên ngoài vẫn có thể ở trong vùng phủ sóng. Quản trị viên tách mạng khách khỏi hệ thống nội bộ để giới hạn phạm vi ảnh hưởng.
+9. **Qua mạng không tin cậy** — Với đúng tên miền và chứng chỉ hợp lệ, HTTPS bảo vệ nội dung giữa máy An và trang thật. Bên trung gian vẫn có thể thấy thời điểm truyền hoặc ngắt kết nối.
+10. **Đúng chứng chỉ, sai trang** — Trang nhái có thể có chứng chỉ hợp lệ cho tên miền riêng. Nếu An gửi biểu mẫu ở đó, trang nhái là đầu cuối có thể đọc dữ liệu.
+11. **Chuyển mạng** — An chuyển sang dữ liệu di động và mở dấu trang đã lưu. Cổng mạng giờ thuộc nhà mạng. An vẫn dừng nếu trình duyệt cảnh báo chứng chỉ.
+12. **Trước khi đặt vé** — An đối chiếu tên miền, kiểm tra kết nối HTTPS và chỉ gửi thông tin cần thiết cho trang đặt vé. Quán không cần mật khẩu email của An.
+
+## Thí nghiệm
+
+Đổi qua lại giữa bước 9 và 10. Lần theo mũi tên đến tận cùng. Ở bước nào bên giả mạo đọc được biểu mẫu? Ở bước 10, đường truyền kết thúc tại trang của họ.
+
+## Ngộ nhận thường gặp
+
+Có HTTPS không chứng minh người bán đáng tin. Hãy đối chiếu tên miền với địa chỉ đã biết.
+
+## Thuật ngữ
+
+Cổng mạng chuyển gói tin ra ngoài mạng cục bộ. Trang chào là trang xuất hiện trước khi được cấp quyền truy cập mạng.
+
+## Giới hạn mô hình
+
+Các cảnh là tình huống độc lập. Sơ đồ bỏ qua các bộ định tuyến trên Internet và giả định trình duyệt cùng máy chủ thật an toàn.

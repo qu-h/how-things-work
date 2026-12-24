@@ -16,7 +16,7 @@ const prompts: Record<string, [string, string]> = {
     'Enable R3. Does the current through R1 change? Try both connections.'],
 };
 
-export default function CircuitView({ parameters, locale, stepId }: LessonViewProps) {
+export default function CircuitView({ parameters, locale, stepId, onParametersChange }: LessonViewProps) {
   const session = useSimulation(createCircuitModel);
   const update = session?.setParameters;
   const { voltage, parallel, third, r1, r2, r3 } = parameters;
@@ -42,6 +42,20 @@ export default function CircuitView({ parameters, locale, stepId }: LessonViewPr
   return (
     <figure style={{ margin: 0, color: 'var(--ink)' }}>
       <p>{prompts[stepId]?.[vi ? 0 : 1]}</p>
+      <details>
+        <summary>{vi ? 'Bảng cắm thử · các hàng nối chung' : 'Breadboard · connected rows'}</summary>
+        <p>{vi ? 'Mỗi hàng ngang là một nút. Mỗi điện trở nối hai lỗ cùng tên.'
+          : 'Each strip is one node. Each resistor joins two holes with matching labels.'}</p>
+        {Array.from({ length: p.parallel ? 2 : resistors.length + 1 }, (_, row) => (
+          <div key={row} style={{ display: 'flex', justifyContent: 'space-around', padding: 8,
+            background: 'var(--tint)', marginBlock: 6 }}>
+            <strong>{row === 0 ? '+' : row === (p.parallel ? 1 : resistors.length) ? '−' : row}</strong>
+            {resistors.map((_, i) => <span key={i}>
+              {p.parallel || row === i || row === i + 1 ? '● R' + (i + 1) : '○'}
+            </span>)}
+          </div>
+        ))}
+      </details>
       <Stage title={title} description={title + ', ' + p.voltage + ' V, ' + summary}
         viewBox={[0, 0, 340, bottom + 32]}
         style={{ display: 'block', width: '100%', maxWidth: 540, margin: 'auto' }}>
@@ -70,6 +84,11 @@ export default function CircuitView({ parameters, locale, stepId }: LessonViewPr
       <div aria-live="polite" style={{ background: 'var(--tint)', padding: '1rem', borderRadius: 12 }}>
         <strong>{title}</strong>
         <p>{summary}</p>
+        <p><span aria-hidden style={{ fontSize: 24, color: 'var(--accent)', opacity: total / (total + 0.04) }}>●</span>
+          {vi ? ' Đèn báo dòng tổng (minh họa)' : ' Total current indicator (illustrative)'}</p>
+        <p>{p.parallel ? (vi ? 'Cùng điện áp, dòng tổng bằng tổng dòng các nhánh.'
+          : 'Same voltage. Branch currents add up to the total.')
+          : (vi ? 'Một đường đi, cùng dòng qua mọi điện trở.' : 'One path, the same current through every resistor.')}</p>
         <table style={{ width: '100%', textAlign: 'start', fontVariantNumeric: 'tabular-nums' }}>
           <thead><tr>
             <th>{vi ? 'Điện trở' : 'Resistor'}</th>
@@ -78,7 +97,13 @@ export default function CircuitView({ parameters, locale, stepId }: LessonViewPr
           </tr></thead>
           <tbody>{resistors.map((r, i) => (
             <tr key={i} style={{ textAlign: 'center' }}>
-              <th scope="row">R{i+1} · {r.resistance} Ω</th>
+              <th scope="row">
+                <label>R{i+1} · {r.resistance} Ω
+                  <input type="range" style={{ display: 'block', width: '100%', maxWidth: 120 }}
+                    min={10} max={1000} step={10} value={r.resistance}
+                    onChange={e => onParametersChange({ ['r' + (i + 1)]: e.currentTarget.valueAsNumber })} />
+                </label>
+              </th>
               <td>{amps(r.current)}</td>
               <td>{format.format(r.drop)} V</td>
             </tr>

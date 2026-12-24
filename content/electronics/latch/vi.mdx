@@ -1,0 +1,36 @@
+## Mục tiêu học tập
+
+- Dùng hai nút Đặt và Xóa để ghi một bit.
+- Giải thích vì sao hồi tiếp giữ được Q sau khi thả nút.
+
+## Kiến thức cần có
+
+Bạn biết cổng NAND cho 0 chỉ khi cả hai chân vào đều ở mức 1.
+
+## Lý thuyết
+
+Thử nhìn hai đầu vào sau khi thả tay. Cả hai đều ở mức 1, nhưng đèn có thể sáng hoặc tắt tùy nút vừa nhấn. Muốn dự đoán Q, bạn cần biết thêm trạng thái trước đó.
+
+Đầu ra Q của cổng trên quay về một chân vào của cổng dưới. Đầu ra đảo Q̅ của cổng dưới quay lại cổng trên. Dấu gạch trên S̅ và R̅ cho biết lệnh có hiệu lực ở mức 0. Khi nhấn Đặt, S̅ xuống 0 nên Q lên 1. Cổng dưới nhận hai mức 1 nên Q̅ xuống 0. Chính số 0 này giữ Q ở 1 khi S̅ trở lại 1.
+
+## Từng bước thực hành
+
+1. Nhấn giữ Đặt. Tìm S̅ = 0 và quan sát đèn ở Q sáng lên.
+2. Thả nút. Lần theo dây từ Q̅ = 0 về cổng trên. Hai chân điều khiển đã về 1 nhưng Q vẫn bằng 1.
+3. Nhấn Xóa rồi thả. R̅ xuống 0 làm Q̅ lên 1. Lúc này cổng trên nhận hai mức 1 nên Q về 0 và đèn vẫn tắt sau khi thả.
+
+## Thí nghiệm
+
+Nhấn Đặt hai lần, thả sau mỗi lần. Ghi Q sau mỗi lần thả. Sau đó nhấn Xóa rồi Đặt và so sánh. Lệnh Đặt luôn ghi 1 dù giá trị cũ là gì.
+
+## Ngộ nhận thường gặp
+
+Thả nút không xóa dữ liệu. Hai dây hồi tiếp vẫn nối hai cổng với nhau. Chúng cắt nhau ở giữa hình nhưng không tiếp xúc tại đó.
+
+## Thuật ngữ
+
+Chốt là mạch giữ một bit khi còn nguồn. Hồi tiếp đưa tín hiệu đầu ra trở lại đầu vào. Hai trạng thái ổn định tương ứng với Q bằng 0 hoặc 1.
+
+## Giới hạn mô hình
+
+Mô hình bắt đầu với Q = 0 và chỉ nhận một lệnh tại một thời điểm. Mạch thật không có trạng thái khởi động bảo đảm nếu thiếu mạch khởi tạo. Không mô phỏng trễ truyền, mất nguồn hoặc thả đồng thời hai đầu vào đang ở mức 0.

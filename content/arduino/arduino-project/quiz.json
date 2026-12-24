@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "arduino-project",
+  "questions": [
+    {
+      "id": "echo",
+      "type": "single-choice",
+      "objectiveIds": [
+        "measure"
+      ],
+      "prompt": {
+        "vi": "Echo kéo dài 1160 µs. Khoảng cách hiển thị là bao nhiêu?",
+        "en": "Echo lasts 1160 µs. What distance appears?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "10 cm",
+            "en": "10 cm"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "20 cm",
+            "en": "20 cm"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "40 cm",
+            "en": "40 cm"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "1160 chia 58 bằng 20. Hệ số 58 đã tính cả lượt đi và về.",
+        "en": "1160 divided by 58 is 20. The factor 58 already accounts for the round trip."
+      }
+    },
+    {
+      "id": "stop",
+      "type": "single-choice",
+      "objectiveIds": [
+        "decide"
+      ],
+      "prompt": {
+        "vi": "Với hai ngưỡng 15 và 30 cm, đèn nào sáng ở 15 cm?",
+        "en": "With thresholds of 15 and 30 cm, which lamp lights at 15 cm?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Đỏ D4",
+            "en": "Red D4"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Vàng D3",
+            "en": "Yellow D3"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Xanh D2",
+            "en": "Green D2"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Điều kiện đỏ bao gồm 15 cm. Đèn vàng chỉ sáng từ 16 cm.",
+        "en": "Red includes 15 cm. Yellow starts at 16 cm."
+      }
+    },
+    {
+      "id": "edge",
+      "type": "single-choice",
+      "objectiveIds": [
+        "decide"
+      ],
+      "prompt": {
+        "vi": "Vật cản cách 30 cm. Tăng ngưỡng xanh từ 29 lên 30 cm, giữ ngưỡng đỏ ở 15 cm. Đèn nào sáng sau khi đổi?",
+        "en": "The obstacle is 30 cm away. Raise the green threshold from 29 to 30 cm with red fixed at 15 cm. Which lamp lights now?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Đỏ D4",
+            "en": "Red D4"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Vàng D3",
+            "en": "Yellow D3"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Xanh D2",
+            "en": "Green D2"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "30 lớn hơn 15 và bằng ngưỡng trên nên D3 ở mức HIGH. D2 cần ít nhất 31 cm.",
+        "en": "30 exceeds 15 and equals the upper limit, so D3 is HIGH. D2 needs at least 31 cm."
+      }
+    },
+    {
+      "id": "adjust",
+      "type": "single-choice",
+      "objectiveIds": [
+        "decide"
+      ],
+      "prompt": {
+        "vi": "Từ cặp 15 và 30 cm, kéo ngưỡng đỏ lên 32 cm. Ngưỡng xanh mới là bao nhiêu?",
+        "en": "Starting at 15 and 30 cm, raise the red threshold to 32 cm. What is the new green threshold?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "30 cm",
+            "en": "30 cm"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "32 cm",
+            "en": "32 cm"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "33 cm",
+            "en": "33 cm"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Mô phỏng đẩy ngưỡng trên lên 33 cm để giữ một giá trị cho vùng vàng.",
+        "en": "The simulation moves the upper limit to 33 cm to leave one reading for yellow."
+      }
+    }
+  ]
+}

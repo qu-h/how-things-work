@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "comparator",
+  "slug": "comparator",
+  "courseId": "electronics",
+  "moduleId": "op-amps",
+  "order": 4,
+  "title": {
+    "vi": "Đèn ngủ dùng bộ so sánh",
+    "en": "A comparator night light"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 8,
+  "prerequisites": [],
+  "renderer": "2d",
+  "simulationId": "comparator",
+  "parameters": [
+    {
+      "id": "light",
+      "type": "slider",
+      "unit": "%",
+      "label": {
+        "vi": "Độ sáng đèn bàn",
+        "en": "Desk lamp brightness"
+      },
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 60
+    }
+  ],
+  "steps": [
+    "reference",
+    "dim",
+    "threshold"
+  ],
+  "learningObjectives": [
+    {
+      "id": "explain",
+      "text": {
+        "vi": "Tính điện áp chuẩn và giải thích chiều biến thiên của điện áp cảm biến.",
+        "en": "Calculate the reference and explain the direction of sensor voltage changes."
+      }
+    },
+    {
+      "id": "predict",
+      "text": {
+        "vi": "Dự đoán lúc đèn ngủ bật hoặc tắt.",
+        "en": "Predict when the night light switches on or off."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Electronics 101 — Comparator night light",
+      "url": "https://electronics-101-six.vercel.app/comparator",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Analog Devices — Curing Comparator Instability with Hysteresis",
+      "url": "https://www.analog.com/en/resources/analog-dialogue/articles/curing-comparator-instability-with-hysteresis.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

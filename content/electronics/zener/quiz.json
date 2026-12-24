@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "zener",
+  "questions": [
+    {
+      "id": "below",
+      "type": "single-choice",
+      "objectiveIds": [
+        "below"
+      ],
+      "prompt": {
+        "vi": "Nguồn 3 V, vạch về cực dương. Đồng hồ chỉ gần bao nhiêu?",
+        "en": "At 3 V with the band toward positive, what does the meter read?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "3 V",
+            "en": "3 V"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "4,7 V",
+            "en": "4.7 V"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "0,7 V",
+            "en": "0.7 V"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Dòng ngược quá nhỏ để gây sụt áp đáng kể trên điện trở.",
+        "en": "Reverse current is too small for a significant resistor drop."
+      }
+    },
+    {
+      "id": "clamp",
+      "type": "single-choice",
+      "objectiveIds": [
+        "clamp"
+      ],
+      "prompt": {
+        "vi": "Khi ổn áp, tăng nguồn từ 6 lên 9 V thì phần lớn 3 V tăng thêm nằm ở đâu?",
+        "en": "During regulation, where does most of the increase from 6 to 9 V appear?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Trên dây dẫn",
+            "en": "Across the wire"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Trên điện trở",
+            "en": "Across the resistor"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Trên Zener",
+            "en": "Across the Zener"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Dòng tăng làm điện áp trên điện trở 220 Ω tăng theo.",
+        "en": "Rising current increases the drop across 220 Ω."
+      }
+    },
+    {
+      "id": "flip",
+      "type": "single-choice",
+      "objectiveIds": [
+        "flip"
+      ],
+      "prompt": {
+        "vi": "Ở 6 V, quay vạch về cực âm. Điện áp Zener gần mức nào?",
+        "en": "At 6 V with the band toward negative, what is the approximate Zener drop?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "4,7 V",
+            "en": "4.7 V"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "6 V",
+            "en": "6 V"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "0,7 V",
+            "en": "0.7 V"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Điốt dẫn thuận như điốt silic thông thường.",
+        "en": "The device conducts forward like an ordinary silicon diode."
+      }
+    }
+  ]
+}

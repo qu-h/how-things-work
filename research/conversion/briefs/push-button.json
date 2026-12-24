@@ -1,0 +1,107 @@
+{
+  "lessonId": "push-button",
+  "courseId": "electronics",
+  "moduleId": "switches",
+  "order": 1,
+  "kind": "lesson",
+  "action": "new",
+  "family": "circuit",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "electronics-101-six.vercel.app",
+      "sourceId": "push-button",
+      "url": "https://electronics-101-six.vercel.app/push-button"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://electronics-101-six.vercel.app/push-button",
+      "sourceUrl": "https://electronics-101-six.vercel.app/",
+      "routeRevalidated": true,
+      "sourceFile": "original/assets/index-D5regKeS.js",
+      "data": {
+        "id": "push-button",
+        "title": "Push to light",
+        "cardTitle": "1. Push to<br />light",
+        "thumb": "button",
+        "heading": "A push button",
+        "lede": "A push button joins two wires only while you hold it down. Let go and a spring pops it back up, opening a gap in the circuit. That makes it momentary: it is on for exactly as long as you press.",
+        "features": [
+          [
+            "button",
+            "Hold the button down in the scene"
+          ],
+          [
+            "flow",
+            "Pressed, the loop is complete"
+          ],
+          [
+            "led",
+            "Let go, and the gap stops everything"
+          ]
+        ],
+        "params": [],
+        "live": true,
+        "callouts": [
+          {
+            "anchor": "part:battery",
+            "icon": "battery",
+            "title": "Power Supply",
+            "body": "A steady 3 V.<br />Click it to switch on.",
+            "x": -505,
+            "y": -372,
+            "w": 250,
+            "side": "bottom",
+            "at": 90,
+            "leg": 40,
+            "ring": true
+          },
+          {
+            "anchor": "part:button",
+            "icon": "button",
+            "title": "Push Button",
+            "body": "Hold it down<br />to light the LED.",
+            "x": -160,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 150,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:led-red",
+            "icon": "led",
+            "title": "LED",
+            "body": "Lit only while<br />the button is down.",
+            "x": 210,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 50,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:r1",
+            "icon": "resistor",
+            "wide": true,
+            "title": "220 Ω",
+            "body": "Keeps the current<br />in check.",
+            "x": -505,
+            "y": 0,
+            "w": 238,
+            "side": "right",
+            "at": 50,
+            "leg": 36,
+            "ring": true
+          }
+        ]
+      },
+      "omittedExpressions": 6
+    }
+  ]
+}

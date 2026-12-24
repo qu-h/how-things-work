@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "breaking-rsa-2048",
+  "questions": [
+    {
+      "id": "logical",
+      "type": "single-choice",
+      "objectiveIds": [
+        "counts"
+      ],
+      "prompt": {
+        "vi": "Qubit logic khác qubit vật lý thế nào?",
+        "en": "How does a logical qubit differ from a physical qubit?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Qubit vật lý được tạo từ nhiều qubit logic",
+            "en": "A physical qubit is built from many logical qubits"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Qubit logic là qubit đã sửa lỗi, tạo từ nhiều qubit vật lý",
+            "en": "A logical qubit is error-corrected and built from many physical qubits"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Hai khái niệm là một",
+            "en": "They are the same thing"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Mỗi qubit logic cần hàng trăm qubit vật lý cùng phần sửa lỗi.",
+        "en": "Each logical qubit needs hundreds of physical qubits plus error correction."
+      }
+    },
+    {
+      "id": "trend",
+      "type": "single-choice",
+      "objectiveIds": [
+        "trend"
+      ],
+      "prompt": {
+        "vi": "Ước tính công bố năm 2025 cho RSA-2048 là khoảng bao nhiêu qubit vật lý?",
+        "en": "About how many physical qubits does the 2025 published estimate for RSA-2048 give?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Khoảng một tỷ",
+            "en": "About a billion"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Khoảng 100",
+            "en": "About 100"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Dưới một triệu",
+            "en": "Under a million"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Gidney (2025): dưới một triệu qubit có nhiễu, chạy dưới một tuần; một tỷ là ước tính năm 2012.",
+        "en": "Gidney (2025): under a million noisy qubits for under a week; a billion was the 2012 estimate."
+      }
+    },
+    {
+      "id": "gap",
+      "type": "single-choice",
+      "objectiveIds": [
+        "trend"
+      ],
+      "prompt": {
+        "vi": "Khoảng cách chính giữa máy hiện nay và các ước tính là gì?",
+        "en": "What is the main gap between today’s machines and the estimates?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Kích thước (nhỏ hơn hàng nghìn lần) và khả năng chạy sửa lỗi liên tục nhiều ngày",
+            "en": "Size (thousands of times smaller) and running error correction for days"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Tỷ lệ lỗi tệ hơn hàng triệu lần",
+            "en": "Error rates a million times worse"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Không có khoảng cách nào",
+            "en": "There is no gap"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Tỷ lệ lỗi đã gần mức giả định; thiếu là quy mô và độ bền.",
+        "en": "Error rates are already close to the assumption; what is missing is scale and stamina."
+      }
+    },
+    {
+      "id": "respond",
+      "type": "single-choice",
+      "objectiveIds": [
+        "respond"
+      ],
+      "prompt": {
+        "vi": "Vì sao nên bắt đầu chuyển sang ML-KEM ngay dù máy như vậy chưa tồn tại?",
+        "en": "Why start moving to ML-KEM now even though no such machine exists?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Vì ML-KEM nhanh hơn trong mọi trường hợp",
+            "en": "Because ML-KEM is faster in every case"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Chuyển đổi mất nhiều năm và dữ liệu ghi hôm nay có thể bị giải mã về sau",
+            "en": "Migration takes years and data recorded today could be decrypted later"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Vì RSA đã bị phá năm 2025",
+            "en": "Because RSA was broken in 2025"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Đó là rủi ro “thu thập hôm nay, giải mã về sau” cộng với thời gian chuyển đổi dài.",
+        "en": "That is the harvest-now-decrypt-later risk combined with long migration times."
+      }
+    }
+  ]
+}

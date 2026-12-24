@@ -1,0 +1,53 @@
+## Mục tiêu học tập
+
+Giải thích vai trò của chu kỳ. Phân biệt phạm vi ảnh hưởng của Shor. Ghép cơ chế mới với chức năng.
+
+## Kiến thức cần có
+
+Ôn [RSA](/vi/lessons/rsa) và [qubit](/vi/lessons/qubits).
+
+## Lý thuyết
+
+Hãy hình dung một tấm thảm có hoa văn lặp lại. Khi cuộn thảm rất dài, mắt ta khó nhận ra khoảng cách giữa hai lần lặp. Shor cho thấy một máy lượng tử đủ khả năng có thể khai thác tính tuần hoàn trong một số bài toán số học. Điều này thay đổi giả định an toàn của cả một họ hệ thống.
+
+## Từng bước thực hành
+
+1. **Kiểm tra tích** — Có sẵn hai thừa số, ta dễ kiểm tra 3 × 5 = 15. Đây là ví dụ đồ chơi, hoàn toàn không an toàn.
+
+2. **Hoa văn lặp** — Chuyển mắt từ số 15 sang hoa văn tưởng tượng. Hai bông hoa giống nhau có thể nằm trong những dải lặp khác nhau.
+
+3. **Khoảng cách** — Biết chiều dài dải lặp cho ta thông tin về cấu trúc của cả tấm thảm. Trong ý tưởng của Shor, tìm chu kỳ giúp giải bài toán phân tích thành thừa số.
+
+4. **Đổi quy mô** — Khi chỉ biết tích rất lớn của hai số nguyên tố lớn được chọn phù hợp, chưa có cách cổ điển hiệu quả nào được biết để tìm lại chúng nói chung.
+
+5. **Một lần đọc** — Đo một hệ lượng tử chỉ cho một kết quả. Người quan sát không nhận được danh sách mọi khả năng.
+
+6. **Sóng gặp nhau** — Như sóng nước có thể cộng hưởng hoặc triệt tiêu, giao thoa lượng tử có thể làm dấu hiệu của nhịp lặp nổi bật hơn.
+
+7. **Hai vai trò** — Máy lượng tử cung cấp manh mối về cấu trúc. Máy cổ điển vẫn có vai trò xử lý và kiểm tra kết quả.
+
+8. **Đổi giả định** — Với máy lượng tử đủ khả năng, Shor giải hiệu quả bài toán phân tích thành thừa số. Chỉ tăng độ dài khóa RSA không giải quyết thay đổi này về lâu dài.
+
+9. **Cũng có rủi ro** — Shor cũng giải hiệu quả bài toán logarit rời rạc trên máy phù hợp. Điều này ảnh hưởng đến Diffie–Hellman và các hệ đường cong elliptic thông dụng.
+
+10. **Ngoài phạm vi** — AES dùng khóa đối xứng. Căn cứ để thay RSA ở đây không áp dụng trực tiếp cho AES.
+
+11. **Thư lưu trữ** — Một thư cần giữ kín lâu có thể bị lưu lại hôm nay. Xem xét vòng đời bí mật trước khi chờ phần cứng mới.
+
+12. **Chọn theo vai trò** — Kiểm kê dịch vụ. Đánh giá [ML-KEM](/vi/lessons/ml-kem) để thiết lập bí mật chung và [ML-DSA](/vi/lessons/pq-signatures) để ký. Thử khả năng tương thích trước khi chuyển đổi.
+
+## Thí nghiệm
+
+So sánh “Cũng có rủi ro” với “Ngoài phạm vi”. Nếu dịch vụ dùng cả trao đổi khóa và AES, hãy khoanh phần cần xem xét trước vì Shor. Sau đó tìm cơ chế thay thế ở bước cuối.
+
+## Ngộ nhận thường gặp
+
+Một ví dụ nhỏ thành công không chứng minh máy hiện có xử lý được khóa thực. Việc chuyển đổi vẫn cần thời gian.
+
+## Thuật ngữ
+
+Chu kỳ là khoảng lặp của một mẫu. Khả năng thay đổi thuật toán mật mã là khả năng thay một cơ chế mà vẫn duy trì dịch vụ.
+
+## Giới hạn mô hình
+
+Các mũi tên nối ý tưởng. Sơ đồ không chạy thuật toán, đo phần cứng hay dự báo ngày có máy phù hợp.

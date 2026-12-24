@@ -1,0 +1,120 @@
+{
+  "lessonId": "amplifier",
+  "courseId": "electronics",
+  "moduleId": "op-amps",
+  "order": 3,
+  "kind": "lesson",
+  "action": "new",
+  "family": "circuit",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "electronics-101-six.vercel.app",
+      "sourceId": "amplifier",
+      "url": "https://electronics-101-six.vercel.app/amplifier"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://electronics-101-six.vercel.app/amplifier",
+      "sourceUrl": "https://electronics-101-six.vercel.app/",
+      "routeRevalidated": true,
+      "sourceFile": "original/assets/index-D5regKeS.js",
+      "data": {
+        "id": "amplifier",
+        "title": "Amplifier with gain",
+        "cardTitle": "3. Amplifier<br />with gain",
+        "thumb": "amplifier",
+        "heading": "An amplifier",
+        "lede": "Feed back only part of the output, through two resistors, and the op-amp has to push its output higher to make its inputs match: it amplifies. The output is the input times 1 + Rf ÷ Rg — here from 2 to 11 times. Turn the input knob and watch the output climb, until it reaches the top of the supply, 3 V, and can go no higher.",
+        "features": [
+          [
+            "knob",
+            "The knob sets the input: 0 to 0.94 V"
+          ],
+          [
+            "resistor",
+            "Rf and Rg set the gain"
+          ],
+          [
+            "opamp",
+            "Watch the output climb, then stop at 3 V"
+          ]
+        ],
+        "params": [
+          {
+            "key": "vin",
+            "part": "pot",
+            "label": "Input knob",
+            "type": "range",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "value": 30,
+            "unit": "%"
+          },
+          null
+        ],
+        "chart": true,
+        "callouts": [
+          {
+            "anchor": "part:pot",
+            "icon": "knob",
+            "title": "Input Knob",
+            "body": "Drag round it to set<br />the input voltage.",
+            "x": 210,
+            "y": -372,
+            "w": 250,
+            "side": "bottom",
+            "at": 60,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:rf",
+            "icon": "resistor",
+            "wide": true,
+            "title": "Rf",
+            "body": "Click it for more or<br />less gain.",
+            "x": -160,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 150,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:u1",
+            "icon": "opamp",
+            "title": "Op-amp",
+            "body": "Balances its inputs<br />with its output.",
+            "x": -505,
+            "y": -372,
+            "w": 250,
+            "side": "bottom",
+            "at": 90,
+            "leg": 40,
+            "ring": true
+          },
+          {
+            "anchor": "part:meter",
+            "icon": "meter",
+            "title": "Multimeter",
+            "body": "Reads the output.",
+            "x": -505,
+            "y": 0,
+            "w": 238,
+            "side": "right",
+            "at": 50,
+            "leg": 36,
+            "ring": true
+          }
+        ]
+      },
+      "omittedExpressions": 5
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+## Mục tiêu học tập
+
+Dùng mức bận và các phân vị để giải thích thời gian chờ, rồi ước lượng số lượt trong hệ thống và tác động của gom lô.
+
+## Kiến thức cần có
+
+Đổi mili giây sang giây bằng cách chia cho 1.000.
+
+## Lý thuyết
+
+Độ trễ gồm cả thời gian xếp hàng. Theo định luật Little, trong hệ ổn định, số lượt trung bình trong hệ bằng thông lượng nhân thời gian trung bình mỗi lượt. Khi phải đợi mọi nhánh độc lập, xác suất có nhánh chậm bằng một trừ xác suất mọi nhánh đều nhanh.
+
+## Từng bước thực hành
+
+1. Đọc riêng đơn vị của hai chỉ số.
+2. Chia 350 cho 500 để kiểm tra mức bận.
+3. So sánh mức tăng p99 với mức tăng thông lượng.
+4. Đọc mốc 50% và 99% trên cùng một cảnh.
+5. Kiểm tra chỉ số nào đứng yên khi tăng công suất.
+6. Trừ p50 của bước trước khỏi 195 ms.
+7. Dự đoán khi nào giới hạn 50 lượt bị vượt.
+8. Chỉ ra nhánh quyết định thời gian trả kết quả.
+9. Tính hệ số tăng so với ghi từng dòng.
+10. Tìm lại cảnh có cùng thông lượng nhưng p99 cao hơn.
+
+## Thí nghiệm
+
+So sánh hai cảnh có 350 lượt mỗi giây trước và sau khi tăng công suất. Ghi mức bận và p99. Sau đó chuyển qua đại dương để tách tác động của đường truyền.
+
+## Ngộ nhận thường gặp
+
+Không thể thay trung bình bằng p50 trong định luật Little. Hai giá trị cùng bằng 120 ms chỉ là giả định ở bước tính số lượt.
+
+## Thuật ngữ
+
+p50 là trung vị. p99 là mốc mà khoảng 99% lượt hoàn tất trong thời gian đó hoặc nhanh hơn. Mức bận đo tỷ lệ thời gian máy làm việc.
+
+## Giới hạn mô hình
+
+Các phân vị là ví dụ, không suy ra từ riêng mức bận. Các nhánh thực có thể cùng chậm do chung tài nguyên. Bước gom lô dùng tải ghi riêng.

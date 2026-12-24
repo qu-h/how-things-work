@@ -1,0 +1,42 @@
+## Mục tiêu học tập
+
+- Theo đường ghi và đọc qua máy chính và bản sao.
+- Dự đoán dữ liệu đọc được khi bản sao chậm hoặc máy chính hỏng.
+
+## Kiến thức cần có
+
+Phân biệt thao tác xem hồ sơ với thao tác lưu tên mới.
+
+## Lý thuyết
+
+Máy chính ghi từng thay đổi vào nhật ký. Máy theo sau đọc nhật ký và áp dụng lại. Với sao chép bất đồng bộ, phản hồi thành công có thể đến trước khi tên mới xuất hiện ở máy khác.
+
+## Từng bước thực hành
+
+1. Tìm điểm chung của hai đường đọc và ghi.
+2. Đếm bản sao rồi so tải A với bước trước.
+3. Theo mũi tên đổi tên để xác định máy ghi.
+4. Dự đoán tên hiển thị khi tải lại ngay.
+5. So sánh tải và độ trễ với bước 4.
+6. Kiểm tra trạng thái ghi trước khi kết luận hệ thống khỏe.
+7. Tìm hai đích nhận nhật ký từ B.
+8. Chỉ ra máy cần theo dõi độ trễ khi chạy báo cáo.
+9. Theo nhật ký để tìm máy còn giữ địa chỉ cũ sau khi đồng bộ.
+10. Đếm máy nhận ghi trực tiếp từ ứng dụng trong sơ đồ.
+11. Quay về bước 6 và nêu điều kiện để ghi trở lại.
+
+## Thí nghiệm
+
+Dừng ở bước 4. Giả sử bạn vừa lưu tên và đọc sau một giây. Sang bước 5, giữ nguyên thời điểm đọc. Tải máy chính tăng từ 30% lên 32% vì người sửa đọc tại nguồn, dù bản sao vẫn chậm hai giây.
+
+## Ngộ nhận thường gặp
+
+Thêm bản sao chưa tự giảm tải. So bước 2 với bước 3 để thấy tác dụng của định tuyến.
+
+## Thuật ngữ
+
+Độ trễ sao chép là khoảng thời gian bản sao đi sau nguồn. Chuyển đổi dự phòng là chuyển nhiệm vụ sang máy thay thế.
+
+## Giới hạn mô hình
+
+Chỉ số minh họa từng trạng thái ổn định. Bước báo cáo không tính đỉnh tải hay thời gian bắt kịp nhật ký. Mô hình bỏ qua bầu chọn và thời gian kết nối lại.

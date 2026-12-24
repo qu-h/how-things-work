@@ -1,0 +1,106 @@
+{
+  "lessonId": "transistor-not",
+  "courseId": "electronics",
+  "moduleId": "transistors",
+  "order": 6,
+  "kind": "lesson",
+  "action": "new",
+  "family": "circuit",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "electronics-101-six.vercel.app",
+      "sourceId": "transistor-not",
+      "url": "https://electronics-101-six.vercel.app/transistor-not"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://electronics-101-six.vercel.app/transistor-not",
+      "sourceUrl": "https://electronics-101-six.vercel.app/",
+      "routeRevalidated": true,
+      "sourceFile": "original/assets/index-D5regKeS.js",
+      "data": {
+        "id": "transistor-not",
+        "title": "Turn it round: NOT",
+        "cardTitle": "6. Turn it<br />round: NOT",
+        "thumb": "not",
+        "heading": "NOT: press to switch off",
+        "lede": "Put the transistor beside the LED instead of in line with it, and it works the other way round. When the base gets current, the transistor opens an easy path past the LED and takes the current for itself: press the button and the LED goes out.",
+        "features": [
+          [
+            "npn",
+            "The transistor takes the LED’s current"
+          ],
+          [
+            "button",
+            "Hold the button down in the scene"
+          ],
+          [
+            "logic",
+            "Button on, LED off: NOT"
+          ]
+        ],
+        "params": [],
+        "live": true,
+        "callouts": [
+          {
+            "anchor": "part:battery",
+            "icon": "battery",
+            "title": "Power Supply",
+            "body": "A steady 3 V.<br />Click it to switch on.",
+            "x": -505,
+            "y": -372,
+            "w": 250,
+            "side": "bottom",
+            "at": 90,
+            "leg": 40,
+            "ring": true
+          },
+          {
+            "anchor": "part:t1",
+            "icon": "npn",
+            "title": "Transistor",
+            "body": "Beside the LED, not<br />in line with it.",
+            "x": -160,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 150,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:button",
+            "icon": "button",
+            "title": "Push Button",
+            "body": "Hold it down: the<br />LED goes out.",
+            "x": 210,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 50,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:led-red",
+            "icon": "led",
+            "title": "LED",
+            "body": "Lit until the transistor<br />takes its current.",
+            "x": -505,
+            "y": 0,
+            "w": 260,
+            "side": "right",
+            "at": 50,
+            "leg": 36,
+            "ring": true
+          }
+        ]
+      },
+      "omittedExpressions": 6
+    }
+  ]
+}

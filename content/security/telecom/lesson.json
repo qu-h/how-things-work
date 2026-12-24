@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "telecom",
+  "slug": "telecom",
+  "courseId": "security",
+  "moduleId": "infrastructure",
+  "order": 3,
+  "title": {
+    "vi": "Mạng điện thoại và SS7",
+    "en": "Phone Networks & SS7"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 13,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "telecom",
+  "parameters": [],
+  "steps": [
+    "delivery",
+    "trust",
+    "location",
+    "redirect",
+    "banking",
+    "swap",
+    "inside",
+    "filter",
+    "passkey",
+    "recovery",
+    "privacy",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "mechanism",
+      "text": {
+        "vi": "Phân biệt lộ vị trí, chuyển nhầm SMS và đổi SIM trái phép.",
+        "en": "Distinguish location exposure, SMS diversion and unauthorized SIM replacement."
+      }
+    },
+    {
+      "id": "defense",
+      "text": {
+        "vi": "Đánh giá cả đăng nhập lẫn khôi phục khi dùng khóa truy cập.",
+        "en": "Evaluate both sign-in and recovery when using passkeys."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — Phone Networks & SS7",
+      "url": "https://well-kept-secrets.vercel.app/#/telecom/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "ENISA — Signalling Security in Telecom SS7/Diameter/5G",
+      "url": "https://www.enisa.europa.eu/publications/signalling-security-in-telecom-ss7-diameter-5g",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "NIST SP 800-63B — Authenticator and Verifier Requirements",
+      "url": "https://pages.nist.gov/800-63-4/sp800-63b/authenticators/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

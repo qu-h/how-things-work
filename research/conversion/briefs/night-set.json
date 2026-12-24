@@ -1,0 +1,129 @@
+{
+  "lessonId": "night-set",
+  "courseId": "electronics",
+  "moduleId": "sensors",
+  "order": 6,
+  "kind": "lesson",
+  "action": "new",
+  "family": "circuit",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "electronics-101-six.vercel.app",
+      "sourceId": "night-set",
+      "url": "https://electronics-101-six.vercel.app/night-set"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://electronics-101-six.vercel.app/night-set",
+      "sourceUrl": "https://electronics-101-six.vercel.app/",
+      "routeRevalidated": true,
+      "sourceFile": "original/assets/index-D5regKeS.js",
+      "data": {
+        "id": "night-set",
+        "title": "Adjustable night light",
+        "cardTitle": "6. Adjustable<br />night light",
+        "thumb": "trim",
+        "heading": "Choosing when it switches",
+        "lede": "Real sensor circuits have a small adjustable resistor, a trimmer, to set exactly when they switch. Here a 100 kΩ trimmer and a 10 kΩ resistor make the top of the night light’s divider. Turn the trimmer up and the LDR has to get darker — its resistance higher — before the middle reaches 0.7 V and the LED comes on.",
+        "features": [
+          [
+            "knob",
+            "Drag the trimmer’s screw to turn it"
+          ],
+          [
+            "lamp",
+            "Click the lamp to dim it"
+          ],
+          [
+            "led",
+            "More resistance on top: it waits for darker"
+          ]
+        ],
+        "params": [
+          {
+            "key": "trim",
+            "part": "trim",
+            "label": "Trimmer",
+            "type": "range",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "value": 50,
+            "unit": "%"
+          },
+          {
+            "key": "light",
+            "part": "lamp",
+            "label": "Lamp brightness",
+            "type": "range",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "value": 52,
+            "unit": "%"
+          }
+        ],
+        "chart": true,
+        "callouts": [
+          {
+            "anchor": "part:lamp",
+            "icon": "lamp",
+            "title": "Desk Lamp",
+            "body": "The daylight. Click<br />it to dim it.",
+            "x": -160,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 150,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:trim",
+            "icon": "knob",
+            "title": "Trimmer",
+            "body": "Turn it to choose<br />how dark it waits for.",
+            "x": 210,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 50,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:battery",
+            "icon": "battery",
+            "title": "Power Supply",
+            "body": "A steady 3 V.<br />Click it to switch on.",
+            "x": -505,
+            "y": -372,
+            "w": 250,
+            "side": "bottom",
+            "at": 90,
+            "leg": 40,
+            "ring": true
+          },
+          {
+            "anchor": "part:led-red",
+            "icon": "led",
+            "title": "Night Light",
+            "body": "Comes on when<br />it gets dark.",
+            "x": -505,
+            "y": 0,
+            "w": 238,
+            "side": "right",
+            "at": 50,
+            "leg": 36,
+            "ring": true
+          }
+        ]
+      },
+      "omittedExpressions": 4
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+## Learning objectives
+
+- Choose boundaries that let teams release independently.
+- Compare call count and freshness with a read copy.
+
+## Prerequisites
+
+You should know how an application sends requests and reads tables.
+
+## Theory
+
+In a monolith, modules call functions in one process. A microservice is independently deployable around a business capability. An application programming interface (API) defines the exchange. Across a network, a caller may miss a reply even after work completes. Decide who owns each record and what a late reply means before moving a boundary.
+
+## Step by step
+
+1. Count the packages shipped for a reporting fix.
+2. Trace the memory leak to the order page.
+3. Locate the four capabilities behind the gateway.
+4. Match each store to its schema owner.
+5. Predict what the caller knows after a timeout.
+6. Explain the return to weekly releases.
+7. Calculate calls for 20 orders before checking the gauge.
+8. Separate background updates from synchronous reads.
+9. Compare the field names expected by both sides.
+10. Choose an architecture for one small team and describe its operating cost.
+11. Follow both gateway routes and identify the migrated one.
+12. Suggest a compatibility check before release.
+
+## Experiment
+
+Pause at step 7. Twenty orders cost 21 calls. Step 8 has two synchronous calls. Rename a product and imagine opening history before the event arrives. The old name still appears. Would you accept the same delay for the amount due?
+
+## Common misconceptions
+
+Multiple replicas can still be one deployment unit. Separate services tied to a table may still have to ship together.
+
+## Glossary
+
+- An API contract defines fields, types and meanings.
+- Eventual consistency means the copy catches up once pending updates are processed.
+
+## Model limitations
+
+These are illustrative scenarios. The first deployment gauge counts units, later ones show frequency. Routes are representative. The model excludes background work from synchronous counts, measures no timing and cannot guarantee isolation.

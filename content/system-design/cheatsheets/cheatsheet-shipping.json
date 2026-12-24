@@ -1,0 +1,841 @@
+{
+  "schemaVersion": 1,
+  "id": "cheatsheet-shipping",
+  "courseId": "system-design",
+  "title": {
+    "vi": "Đưa phần mềm vào vận hành",
+    "en": "Shipping"
+  },
+  "summary": {
+    "vi": "Theo dõi một thay đổi từ lúc kiểm thử đến khi mở tính năng cho người dùng. Chọn cách phát hiện lỗi và quay về phiên bản cũ.",
+    "en": "Follow a change from tests to release and choose how to detect failures and roll back."
+  },
+  "relatedModule": "shipping",
+  "sections": [
+    {
+      "kind": "path",
+      "title": {
+        "vi": "Từ commit đến môi trường thật",
+        "en": "From commit to production"
+      },
+      "note": {
+        "vi": "Mỗi lần đẩy mã đều qua cùng quy trình. Dừng ngay ở bước báo lỗi.",
+        "en": "Every push takes the same road. A red step stops the line."
+      },
+      "steps": [
+        {
+          "title": {
+            "vi": "Đẩy mã",
+            "en": "Push"
+          },
+          "text": {
+            "vi": "Gộp một thay đổi nhỏ vào nhánh chính.",
+            "en": "A small change, merged into main."
+          },
+          "see": {
+            "lessonId": "cicd",
+            "step": "integrate"
+          }
+        },
+        {
+          "title": {
+            "vi": "Kiểm thử",
+            "en": "Test"
+          },
+          "text": {
+            "vi": "Chạy kiểm thử đơn vị, tích hợp và hợp đồng trên máy sạch.",
+            "en": "Unit, integration and contract tests, on a clean machine."
+          },
+          "see": {
+            "lessonId": "testing",
+            "step": "pyramid"
+          }
+        },
+        {
+          "title": {
+            "vi": "Đóng gói",
+            "en": "Package"
+          },
+          "text": {
+            "vi": "Tạo một ảnh bất biến cho mỗi commit.",
+            "en": "One immutable image per commit."
+          },
+          "see": {
+            "lessonId": "cicd",
+            "step": "artifact"
+          }
+        },
+        {
+          "title": {
+            "vi": "Chạy thử",
+            "en": "Stage"
+          },
+          "text": {
+            "vi": "Tự động triển khai lên staging rồi kiểm tra các chức năng chính.",
+            "en": "Deployed automatically, then smoke tests."
+          },
+          "see": {
+            "lessonId": "cicd",
+            "step": "delivery"
+          }
+        },
+        {
+          "title": {
+            "vi": "Thử trên nhóm nhỏ",
+            "en": "Canary"
+          },
+          "text": {
+            "vi": "Chuyển một phần lưu lượng thật sang bản mới.",
+            "en": "A slice of real traffic meets it first."
+          },
+          "see": {
+            "lessonId": "cicd",
+            "step": "canary"
+          }
+        },
+        {
+          "title": {
+            "vi": "Mở tính năng",
+            "en": "Release"
+          },
+          "text": {
+            "vi": "Dùng cờ để chọn nhóm người dùng được thấy tính năng.",
+            "en": "A flag decides who sees the feature."
+          },
+          "see": {
+            "lessonId": "cicd",
+            "step": "flag"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Kiểm thử · Kim tự tháp kiểm thử",
+        "en": "Testing · The test pyramid"
+      },
+      "note": {
+        "vi": "Kim tự tháp mẫu có 2.000 ca đơn vị trong 30 giây, 200 ca tích hợp và hợp đồng trong 4 phút, 20 ca toàn trình trong 15 phút. Đẩy phần kiểm tra xuống tầng thấp nhất đủ phát hiện lỗi.",
+        "en": "Example pyramid by suite duration — 2,000 unit tests in 30 s, 200 integration and contract tests in 4 min, 20 end-to-end tests in 15 min. Check each behavior at the lowest effective layer."
+      },
+      "kind": "numbers",
+      "rows": [
+        {
+          "label": {
+            "vi": "Đơn vị",
+            "en": "Unit"
+          },
+          "value": {
+            "vi": "2.000 · 30 giây",
+            "en": "2,000 · 30 s"
+          },
+          "see": {
+            "lessonId": "testing",
+            "step": "pyramid"
+          }
+        },
+        {
+          "label": {
+            "vi": "Tích hợp và hợp đồng",
+            "en": "Integration and contract"
+          },
+          "value": {
+            "vi": "200 · 4 phút",
+            "en": "200 · 4 min"
+          }
+        },
+        {
+          "label": {
+            "vi": "Toàn trình",
+            "en": "End to end"
+          },
+          "value": {
+            "vi": "20 · 15 phút",
+            "en": "20 · 15 min"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Kiểm thử · Kiểm thử đơn vị và thành phần giả",
+        "en": "Testing · Unit tests and doubles"
+      },
+      "kind": "list",
+      "items": [
+        {
+          "text": {
+            "vi": "Tái hiện lỗi bằng một ca thất bại trước khi sửa. Một hàm chạy riêng mất khoảng 1 ms.",
+            "en": "Reproduce a bug with a failing test first. An isolated function test takes about 1 ms here."
+          },
+          "see": {
+            "lessonId": "testing",
+            "step": "unit"
+          }
+        },
+        {
+          "text": {
+            "vi": "Dùng cơ sở dữ liệu giả trong bộ nhớ, stub trả kết quả định sẵn hoặc mock ghi lại lời gọi. Chúng có thể lệch khỏi API thật.",
+            "en": "An in-memory fake stores data, a stub returns a preset answer and a mock records calls. All can drift from the real API."
+          },
+          "see": {
+            "lessonId": "testing",
+            "step": "doubles"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Kiểm thử · Kiểm thử tích hợp",
+        "en": "Testing · Integration tests"
+      },
+      "kind": "list",
+      "items": [
+        {
+          "text": {
+            "vi": "Dựng cơ sở dữ liệu thật trong container mới để bắt lỗi SQL, kiểu dữ liệu và di trú. Kiểm tra môi trường thử của bên thứ ba bằng bộ riêng.",
+            "en": "Use a fresh database container to catch SQL, type and migration errors. Exercise third-party sandboxes separately."
+          },
+          "see": {
+            "lessonId": "testing",
+            "step": "integration"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Kiểm thử · Kiểm thử hợp đồng",
+        "en": "Testing · Contract tests"
+      },
+      "kind": "list",
+      "items": [
+        {
+          "text": {
+            "vi": "Bên gọi mô tả yêu cầu và các trường cần nhận. Bên cung cấp chạy hợp đồng trong mỗi lần dựng để phát hiện trường bị đổi tên.",
+            "en": "Consumers specify requests and required response fields. Providers check these contracts on every build to catch renames."
+          },
+          "see": {
+            "lessonId": "testing",
+            "step": "contract"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Kiểm thử · Toàn trình, tải và sự cố",
+        "en": "Testing · The top, and beyond"
+      },
+      "kind": "list",
+      "items": [
+        {
+          "text": {
+            "vi": "Chọn khoảng một tá hành trình quan trọng để kiểm tra toàn trình. Khi lỗi, dùng ca nhỏ hơn để khoanh vùng.",
+            "en": "Exercise a dozen critical journeys end to end. Use smaller tests to isolate a failure."
+          },
+          "see": {
+            "lessonId": "testing",
+            "step": "journey"
+          }
+        },
+        {
+          "text": {
+            "vi": "Với ca lúc đạt lúc trượt, hãy chờ điều kiện, kiểm soát đồng hồ và tách dữ liệu từng ca.",
+            "en": "For intermittent failures, wait for conditions, control time and isolate each test’s data."
+          },
+          "see": {
+            "lessonId": "testing",
+            "step": "flaky"
+          }
+        },
+        {
+          "text": {
+            "vi": "Tăng tải để tìm điểm độ trễ tăng vọt. Mô phỏng sự cố để kiểm tra thời hạn chờ, thử lại và chuyển dự phòng.",
+            "en": "Raise load to find the latency knee. Simulate outages to verify timeouts, retries and failover."
+          },
+          "see": {
+            "lessonId": "testing",
+            "step": "load"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Tích hợp và triển khai liên tục · CI và hai cách hiểu CD",
+        "en": "CI/CD & deployments · CI, and the two CDs"
+      },
+      "kind": "lookup",
+      "rows": [
+        {
+          "when": {
+            "vi": "Gộp mã",
+            "en": "Merging changes"
+          },
+          "use": {
+            "vi": "Tích hợp liên tục",
+            "en": "Continuous integration"
+          },
+          "why": {
+            "vi": "CI gộp thay đổi nhỏ nhiều lần mỗi ngày, dựng và kiểm thử trên máy sạch. Sửa lỗi ngay để giữ quy trình quanh 10 phút.",
+            "en": "CI merges small changes several times a day and tests clean builds. Fix failures immediately and aim for a 10-minute pipeline."
+          },
+          "see": {
+            "lessonId": "cicd",
+            "step": "integrate"
+          }
+        },
+        {
+          "when": {
+            "vi": "Đưa vào vận hành",
+            "en": "Production rollout"
+          },
+          "use": {
+            "vi": "Phân phối hoặc triển khai liên tục",
+            "en": "Continuous delivery or deployment"
+          },
+          "why": {
+            "vi": "Continuous delivery tự đưa bản đạt lên staging và chờ duyệt. Continuous deployment tự đưa tiếp lên môi trường thật.",
+            "en": "Continuous delivery stages passing builds for approval. Continuous deployment also promotes them to production automatically."
+          },
+          "see": {
+            "lessonId": "cicd",
+            "step": "delivery"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Tích hợp và triển khai liên tục · Dựng một lần",
+        "en": "CI/CD & deployments · Build once"
+      },
+      "kind": "list",
+      "items": [
+        {
+          "text": {
+            "vi": "Giữ nguyên ảnh checkout:3f9c2a1 qua mọi môi trường, chỉ đổi cấu hình. Dựng lại có thể kéo về phụ thuộc khác.",
+            "en": "Promote the same immutable checkout:3f9c2a1 image with environment-specific settings. Rebuilding can change dependencies."
+          },
+          "see": {
+            "lessonId": "cicd",
+            "step": "artifact"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Tích hợp và triển khai liên tục · Ba chiến lược triển khai",
+        "en": "CI/CD & deployments · Three ways to roll out"
+      },
+      "kind": "lookup",
+      "rows": [
+        {
+          "when": {
+            "vi": "Thay phiên bản",
+            "en": "Replace a version"
+          },
+          "use": {
+            "vi": "Rolling hoặc blue-green",
+            "en": "Rolling or blue-green"
+          },
+          "why": {
+            "vi": "Rolling thay dần từng nhóm máy nên hoàn tác chậm. Blue-green chạy hai bản song song, tốn gấp đôi công suất nhưng chuyển lại trong vài giây.",
+            "en": "Rolling replacement is gradual in both directions. Blue-green doubles capacity temporarily but switches back in seconds."
+          },
+          "see": {
+            "lessonId": "cicd",
+            "step": "switch"
+          }
+        },
+        {
+          "when": {
+            "vi": "Giới hạn ảnh hưởng",
+            "en": "Limit exposure"
+          },
+          "use": {
+            "vi": "Canary",
+            "en": "Canary"
+          },
+          "why": {
+            "vi": "Canary nhận 5%, rồi 25%, 50% và toàn bộ lưu lượng. So lỗi và độ trễ với bản cũ để tự động quay lui khi xấu đi.",
+            "en": "Ramp a canary through 5%, 25%, 50% and all traffic. Compare errors and latency with the baseline to trigger automatic rollback."
+          },
+          "see": {
+            "lessonId": "cicd",
+            "step": "canary"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Tích hợp và triển khai liên tục · Mở rộng rồi thu gọn",
+        "en": "CI/CD & deployments · Expand, then contract"
+      },
+      "kind": "path",
+      "steps": [
+        {
+          "title": {
+            "vi": "Chuyển dần sang cột mới",
+            "en": "Migrate to the new column"
+          },
+          "text": {
+            "vi": "Đổi cột qua 4 bước để hai bản cùng chạy được. Thêm full_name và ghi cả hai cột, điền dữ liệu cũ, chuyển đọc, cuối cùng mới bỏ name.",
+            "en": "Keep both versions working in four steps. Add full_name and dual-write, backfill rows, switch reads, then drop name after its last reader retires."
+          },
+          "see": {
+            "lessonId": "cicd",
+            "step": "schema"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Tích hợp và triển khai liên tục · Cờ tính năng",
+        "en": "CI/CD & deployments · Feature flags"
+      },
+      "kind": "list",
+      "items": [
+        {
+          "text": {
+            "vi": "Triển khai mã trước, bật cờ cho đội phát triển, rồi 1% người dùng và cuối cùng là tất cả. Tắt trong vài giây nếu có lỗi. Dọn cờ sau khi mở xong.",
+            "en": "Deploy code first. Enable the flag for the team, then 1%, then everyone. Disable it in seconds if needed and remove it after rollout."
+          },
+          "see": {
+            "lessonId": "cicd",
+            "step": "flag"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Tích hợp và triển khai liên tục · Đo hiệu quả phát hành",
+        "en": "CI/CD & deployments · Measure the delivery"
+      },
+      "note": {
+        "vi": "Ví dụ DORA trước và sau cải tiến — từ 1 lần triển khai mỗi tuần lên 20 lần mỗi ngày, từ commit đến vận hành giảm từ 2 tuần còn 2 giờ, tỷ lệ lỗi từ 30% còn 3%, thời gian khôi phục từ 4 giờ còn 1 phút.",
+        "en": "Example DORA changes — 1 deployment per week to 20 per day, lead time from 2 weeks to 2 hours, failures from 30% to 3%, recovery from 4 hours to 1 minute."
+      },
+      "kind": "numbers",
+      "rows": [
+        {
+          "label": {
+            "vi": "Tần suất",
+            "en": "Deployment frequency"
+          },
+          "value": {
+            "vi": "1 lần mỗi tuần → 20 lần mỗi ngày",
+            "en": "1 weekly → 20 daily"
+          },
+          "see": {
+            "lessonId": "cicd",
+            "step": "metrics"
+          }
+        },
+        {
+          "label": {
+            "vi": "Thời gian đưa mã vào vận hành",
+            "en": "Lead time"
+          },
+          "value": {
+            "vi": "2 tuần → 2 giờ",
+            "en": "2 weeks → 2 hours"
+          }
+        },
+        {
+          "label": {
+            "vi": "Tỷ lệ lỗi",
+            "en": "Change failure rate"
+          },
+          "value": {
+            "vi": "30% → 3%",
+            "en": "30% → 3%"
+          }
+        },
+        {
+          "label": {
+            "vi": "Khôi phục",
+            "en": "Recovery"
+          },
+          "value": {
+            "vi": "4 giờ → 1 phút",
+            "en": "4 hours → 1 minute"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Tích hợp và triển khai liên tục · Rủi ro của đợt phát hành lớn",
+        "en": "CI/CD & deployments · Why big releases hurt"
+      },
+      "kind": "list",
+      "items": [
+        {
+          "text": {
+            "vi": "Gộp thay đổi cả tuần khiến việc tìm commit gây lỗi khó hơn.",
+            "en": "A week of bundled changes obscures the faulty commit."
+          },
+          "see": {
+            "lessonId": "cicd",
+            "step": "manual"
+          }
+        },
+        {
+          "text": {
+            "vi": "Dựng trên máy cá nhân khiến kết quả khó tái lập. Lưu mã phiên bản đang chạy để có thể quay lui.",
+            "en": "Laptop builds are hard to reproduce. Record the deployed version so rollback has a known target."
+          },
+          "see": {
+            "lessonId": "cicd",
+            "step": "drift"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Các bước liên quan",
+        "en": "Related steps"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Nếu chỉ một tính năng gây lỗi, tắt cờ để khôi phục hành vi cũ ngay.",
+            "en": "If one feature fails, switch its flag off to restore the previous behavior immediately."
+          },
+          "see": {
+            "lessonId": "cicd",
+            "step": "flag"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "numbers",
+      "title": {
+        "vi": "Các con số cần nhớ",
+        "en": "Numbers to remember"
+      },
+      "note": {
+        "vi": "Các giá trị minh họa cho tình huống trong bài.",
+        "en": "These figures illustrate the lesson scenarios."
+      },
+      "rows": [
+        {
+          "label": {
+            "vi": "Ca đơn vị · tích hợp và hợp đồng · toàn trình",
+            "en": "unit · integration · end-to-end tests"
+          },
+          "value": {
+            "vi": "2.000 · 200 · 20",
+            "en": "2,000 · 200 · 20"
+          }
+        },
+        {
+          "label": {
+            "vi": "Một ca đơn vị",
+            "en": "one unit test"
+          },
+          "value": {
+            "vi": "≈ 1 ms",
+            "en": "≈ 1 ms"
+          }
+        },
+        {
+          "label": {
+            "vi": "Mục tiêu cho quy trình chính thay vì một giờ",
+            "en": "for the whole pipeline, not an hour"
+          },
+          "value": {
+            "vi": "≈ 10 phút",
+            "en": "≈ 10 min"
+          }
+        },
+        {
+          "label": {
+            "vi": "Mỗi commit dùng cùng một ảnh qua mọi môi trường",
+            "en": "per commit, promoted unchanged"
+          },
+          "value": {
+            "vi": "1 ảnh",
+            "en": "1 image"
+          }
+        },
+        {
+          "label": {
+            "vi": "Tỷ lệ ban đầu của canary, sau đó 25% và 50%",
+            "en": "of traffic for a canary, then 25%, 50%"
+          },
+          "value": {
+            "vi": "5%",
+            "en": "5%"
+          }
+        },
+        {
+          "label": {
+            "vi": "Công suất khi triển khai blue-green",
+            "en": "capacity during a blue-green release"
+          },
+          "value": {
+            "vi": "2×",
+            "en": "2×"
+          }
+        },
+        {
+          "label": {
+            "vi": "Đổi tên cột an toàn",
+            "en": "to rename a column safely"
+          },
+          "value": {
+            "vi": "4 bước",
+            "en": "4 steps"
+          }
+        },
+        {
+          "label": {
+            "vi": "Tần suất, thời gian đưa mã vào vận hành, tỷ lệ lỗi và thời gian khôi phục",
+            "en": "frequency, lead time, failures, restore"
+          },
+          "value": {
+            "vi": "4 chỉ số",
+            "en": "4 metrics"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "lookup",
+      "title": {
+        "vi": "Tra nhanh theo dấu hiệu",
+        "en": "If you see this"
+      },
+      "rows": [
+        {
+          "when": {
+            "vi": "Người dùng phát hiện lỗi trước nhóm",
+            "en": "Users find the bug before you do"
+          },
+          "why": {
+            "vi": "Chỉ thỉnh thoảng kiểm tra thủ công",
+            "en": "Checks done by hand, now and then"
+          },
+          "use": {
+            "vi": "Tự động kiểm tra mỗi thay đổi",
+            "en": "Automated tests on every change"
+          },
+          "see": {
+            "lessonId": "testing",
+            "step": "cent"
+          }
+        },
+        {
+          "when": {
+            "vi": "Kiểm thử đạt nhưng đổi tên trường gây lỗi thật",
+            "en": "Every test passes, and production breaks on a renamed field"
+          },
+          "why": {
+            "vi": "Bản giả đã lệch API",
+            "en": "Doubles that drifted from the real thing"
+          },
+          "use": {
+            "vi": "Kiểm thử tích hợp và hợp đồng",
+            "en": "Integration and contract tests"
+          },
+          "see": {
+            "lessonId": "testing",
+            "step": "doubles"
+          }
+        },
+        {
+          "when": {
+            "vi": "Đội khác triển khai khiến dịch vụ ngừng chạy",
+            "en": "Another team’s deploy breaks your service"
+          },
+          "why": {
+            "vi": "Chưa ghi rõ phần phụ thuộc",
+            "en": "Nothing records what you rely on"
+          },
+          "use": {
+            "vi": "Chạy hợp đồng khi bên cung cấp dựng bản mới",
+            "en": "Contract tests in the provider’s build"
+          },
+          "see": {
+            "lessonId": "testing",
+            "step": "contract"
+          }
+        },
+        {
+          "when": {
+            "vi": "Mỗi lượt chạy mất một giờ",
+            "en": "The suite takes an hour"
+          },
+          "why": {
+            "vi": "Quá nhiều ca toàn trình",
+            "en": "An upside-down pyramid"
+          },
+          "use": {
+            "vi": "Chuyển kiểm tra xuống tầng đơn vị",
+            "en": "Push checks down into unit tests"
+          },
+          "see": {
+            "lessonId": "testing",
+            "step": "pyramid"
+          }
+        },
+        {
+          "when": {
+            "vi": "Phải chạy lại đến khi đạt",
+            "en": "People press “re-run” until the build is green"
+          },
+          "why": {
+            "vi": "Ca kiểm thử thiếu ổn định",
+            "en": "Flaky tests"
+          },
+          "use": {
+            "vi": "Sửa nguyên nhân hoặc loại ca vô ích",
+            "en": "Fix the cause, or delete the test"
+          },
+          "see": {
+            "lessonId": "testing",
+            "step": "flaky"
+          }
+        },
+        {
+          "when": {
+            "vi": "Bản mới lỗi nhưng khó tìm thay đổi gây ra",
+            "en": "A release breaks, and nobody knows which change did it"
+          },
+          "why": {
+            "vi": "Mỗi đợt chứa quá nhiều thay đổi",
+            "en": "Big, rare releases"
+          },
+          "use": {
+            "vi": "Phát hành thay đổi nhỏ hằng ngày",
+            "en": "Small changes, shipped daily"
+          },
+          "see": {
+            "lessonId": "cicd",
+            "step": "manual"
+          }
+        },
+        {
+          "when": {
+            "vi": "Chỉ chạy được trên máy người viết",
+            "en": "“It works on my machine”"
+          },
+          "why": {
+            "vi": "Dựng trên máy cá nhân",
+            "en": "Builds made on laptops"
+          },
+          "use": {
+            "vi": "Dùng máy sạch trong CI",
+            "en": "A pipeline on a clean machine"
+          },
+          "see": {
+            "lessonId": "cicd",
+            "step": "drift"
+          }
+        },
+        {
+          "when": {
+            "vi": "Bản chạy thử và bản thật khác nhau",
+            "en": "Staging passed, production behaves differently"
+          },
+          "why": {
+            "vi": "Dựng lại khi triển khai",
+            "en": "A separate build for production"
+          },
+          "use": {
+            "vi": "Dùng cùng một gói qua mọi môi trường",
+            "en": "Build once, promote the same artifact"
+          },
+          "see": {
+            "lessonId": "cicd",
+            "step": "artifact"
+          }
+        },
+        {
+          "when": {
+            "vi": "Mọi người đều gặp lỗi trước khi nhóm nhận ra",
+            "en": "A bad release reaches every user before anyone notices"
+          },
+          "why": {
+            "vi": "Chuyển toàn bộ lưu lượng cùng lúc",
+            "en": "Everything switched at once, with nothing to compare"
+          },
+          "use": {
+            "vi": "Thử canary có tự động quay lui",
+            "en": "A canary with automatic rollback"
+          },
+          "see": {
+            "lessonId": "cicd",
+            "step": "canary"
+          }
+        },
+        {
+          "when": {
+            "vi": "Quay lui mất một giờ",
+            "en": "Going back takes an hour"
+          },
+          "why": {
+            "vi": "Bản cũ đã ngừng chạy",
+            "en": "The old version is no longer running"
+          },
+          "use": {
+            "vi": "Dùng blue-green và cờ tính năng",
+            "en": "Blue-green; feature flags"
+          },
+          "see": {
+            "lessonId": "cicd",
+            "step": "switch"
+          }
+        },
+        {
+          "when": {
+            "vi": "Lỗi mỗi lần đổi lược đồ",
+            "en": "Errors during every rollout that touches the schema"
+          },
+          "why": {
+            "vi": "Bản cũ vẫn đọc cột đã đổi tên",
+            "en": "Old code meets a renamed column"
+          },
+          "use": {
+            "vi": "Thêm cột mới rồi mới bỏ cột cũ",
+            "en": "Expand, then contract"
+          },
+          "see": {
+            "lessonId": "cicd",
+            "step": "schema"
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — Shipping",
+      "url": "https://designed-to-scale.vercel.app/",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Google SRE — Testing for Reliability",
+      "url": "https://sre.google/sre-book/testing-reliability/",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Google SRE Workbook — Canarying Releases",
+      "url": "https://sre.google/workbook/canarying-releases/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

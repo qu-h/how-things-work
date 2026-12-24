@@ -1,0 +1,814 @@
+{
+  "referenceId": "cheatsheet-reliability",
+  "courseId": "system-design",
+  "kind": "cheatsheet",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. \"see\" values are \"<source lesson id>/<step number>\".",
+  "sources": [
+    {
+      "site": "designed-to-scale.vercel.app",
+      "sourceId": "reliability",
+      "url": "https://designed-to-scale.vercel.app/"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "reliability",
+        "module": "reliability",
+        "title": "Reliability",
+        "summary": "Everything fails eventually. How to survive one failure, stop one bad client or one slow dependency from taking the rest down, and find out what broke.",
+        "sections": [
+          {
+            "kind": "path",
+            "title": "Lines of defence",
+            "note": "Each one catches what the one before lets through.",
+            "steps": [
+              {
+                "title": "Duplicate",
+                "text": "Two of everything, in different zones.",
+                "see": "redundancy/5"
+              },
+              {
+                "title": "Limit",
+                "text": "A budget per client. Reject the excess early.",
+                "see": "rate-limiting/2"
+              },
+              {
+                "title": "Time out",
+                "text": "Give up in time, and have a fallback.",
+                "see": "timeouts-retries/2"
+              },
+              {
+                "title": "Retry with care",
+                "text": "Back off, add jitter, cap the attempts.",
+                "see": "timeouts-retries/5"
+              },
+              {
+                "title": "Break the circuit",
+                "text": "Stop calling what is down.",
+                "see": "timeouts-retries/6"
+              },
+              {
+                "title": "Observe",
+                "text": "Metrics, logs, traces. Alert on what users feel.",
+                "see": "observability/2"
+              }
+            ]
+          },
+          {
+            "title": "Redundancy & failover",
+            "lesson": "redundancy",
+            "icon": "heartPulse",
+            "tone": "green",
+            "cards": [
+              {
+                "title": "The nines",
+                "blocks": [
+                  {
+                    "kv": [
+                      [
+                        "99%",
+                        "3.7 days down a year"
+                      ],
+                      [
+                        "99.9%",
+                        "8.8 hours"
+                      ],
+                      [
+                        "99.99%",
+                        "53 minutes"
+                      ],
+                      [
+                        "99.999%",
+                        "5 minutes"
+                      ]
+                    ]
+                  },
+                  {
+                    "p": "<b>In a chain, availabilities multiply:</b> 0.999 × 0.999 × 0.999 ≈ 99.7%, about 26 hours a year."
+                  },
+                  {
+                    "p": "<b>In parallel, failure chances multiply:</b> two 99.9% copies give 99.9999% on paper. Real pairs do worse: failover takes time, and they share a building, a network and your code."
+                  }
+                ],
+                "see": [
+                  "redundancy/1",
+                  "redundancy/3"
+                ]
+              },
+              {
+                "title": "Copies must fail independently",
+                "blocks": [
+                  {
+                    "list": [
+                      "A <b>single point of failure</b> is anything whose failure alone takes the system down.",
+                      "<b>Correlated failures</b> hit many copies at once: shared power, network, racks, software version, or the same bad config push.",
+                      "Spread copies across <b>availability zones</b>: separate data centers with their own power and network.",
+                      "The surviving zone must be able to carry all the traffic alone.",
+                      "Regions fail too, but two regions are expensive: across an ocean, data replicates about 100 ms behind."
+                    ]
+                  }
+                ],
+                "see": [
+                  "redundancy/2",
+                  "redundancy/4",
+                  "redundancy/5",
+                  "redundancy/6",
+                  "redundancy/11"
+                ]
+              },
+              {
+                "title": "A failover in numbers",
+                "blocks": [
+                  {
+                    "kv": [
+                      [
+                        "Detect: 3 missed health checks",
+                        "10 s"
+                      ],
+                      [
+                        "Promote the follower",
+                        "20 s"
+                      ],
+                      [
+                        "Reconnect the apps",
+                        "30 s"
+                      ]
+                    ]
+                  },
+                  {
+                    "p": "<b>RTO</b>, recovery time objective: how long until service is back. Here, about a minute."
+                  },
+                  {
+                    "p": "<b>RPO</b>, recovery point objective: how much recent data you can afford to lose. Here, about 2 s of asynchronous writes. Synchronous replication takes it to zero, and slows every write."
+                  }
+                ],
+                "see": [
+                  "redundancy/7"
+                ]
+              },
+              {
+                "title": "Most outages are changes",
+                "span": 2,
+                "blocks": [
+                  {
+                    "list": [
+                      "A release with a bug goes to every server in both zones at once, and every copy crashes on the same request. Identical copies fail identically.",
+                      "<b>Canary:</b> one server, or 1% of traffic, gets the new version first. Compare its error rate and latency with the rest.",
+                      "Looks worse? Roll back: 1% of users were affected, briefly. Looks good? Continue to 10%, 50%, 100%, one zone at a time.",
+                      "<b>Feature flags:</b> ship the code turned off, turn it on gradually, and off instantly if needed."
+                    ]
+                  }
+                ],
+                "see": [
+                  "redundancy/9",
+                  "redundancy/10"
+                ]
+              },
+              {
+                "title": "Untested failover doesn’t work",
+                "blocks": [
+                  {
+                    "list": [
+                      "A path that never runs quietly rots: a config drifts, the spare is too small, a script has a typo.",
+                      "<b>Chaos engineering:</b> break things on purpose, in working hours, and watch the system cope.",
+                      "Start small: a planned game day, one failure at a time."
+                    ]
+                  }
+                ],
+                "see": [
+                  "redundancy/8"
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Rate limiting",
+            "lesson": "rate-limiting",
+            "icon": "gauge",
+            "tone": "orange",
+            "cards": [
+              {
+                "title": "A limiter at the front door",
+                "blocks": [
+                  {
+                    "list": [
+                      "One buggy script at 5,000 requests a second starves everyone else. Shared capacity needs a fairness rule.",
+                      "Put the limiter in the gateway. Each client (API key, user id or IP address) gets a budget.",
+                      "Over budget: an immediate <code>429 Too Many Requests</code>, before it costs the API anything.",
+                      "Say when to come back: <code>Retry-After: 30</code>, plus headers with the limit and what is left."
+                    ]
+                  }
+                ],
+                "see": [
+                  "rate-limiting/1",
+                  "rate-limiting/2",
+                  "rate-limiting/6"
+                ]
+              },
+              {
+                "title": "How it counts",
+                "span": 2,
+                "blocks": [
+                  {
+                    "table": {
+                      "head": [
+                        "Algorithm",
+                        "How",
+                        "What to know"
+                      ],
+                      "rows": [
+                        [
+                          "<b>Fixed window</b>",
+                          "Count per calendar minute, reset at :00",
+                          "Leaks at the edge: 100 at 0:59 and 100 at 1:00 is 200 in two seconds"
+                        ],
+                        [
+                          "<b>Sliding window</b>",
+                          "Count the rolling last 60 seconds",
+                          "Smooths that edge"
+                        ],
+                        [
+                          "<b>Token bucket</b>",
+                          "A bucket refilled at a steady rate; each request takes a token",
+                          "The bucket size allows short bursts, the refill rate caps the average"
+                        ],
+                        [
+                          "<b>Leaky bucket</b>",
+                          "Queue requests and release them at a fixed pace",
+                          "A steady outflow, for a fragile partner API"
+                        ]
+                      ]
+                    }
+                  }
+                ],
+                "see": [
+                  "rate-limiting/3",
+                  "rate-limiting/4"
+                ]
+              },
+              {
+                "title": "Many gateways, one budget",
+                "blocks": [
+                  {
+                    "list": [
+                      "Ten gateways that each count alone give a client ten times its limit.",
+                      "Keep the counters in a shared, fast store, often Redis: one atomic increment per request, about 1 ms.",
+                      "Or trade a little accuracy for speed: count locally and sync every second."
+                    ]
+                  }
+                ],
+                "see": [
+                  "rate-limiting/5"
+                ]
+              },
+              {
+                "title": "Layer the limits",
+                "blocks": [
+                  {
+                    "kv": [
+                      [
+                        "Per user",
+                        "stops one runaway script"
+                      ],
+                      [
+                        "Per tenant",
+                        "sized by the customer’s plan"
+                      ],
+                      [
+                        "Per endpoint",
+                        "lower for expensive ones"
+                      ],
+                      [
+                        "Global",
+                        "a ceiling for everything"
+                      ]
+                    ]
+                  },
+                  {
+                    "p": "Per-user limits can’t see 10,000 well-behaved users of one customer who together take 70% of your capacity."
+                  }
+                ],
+                "see": [
+                  "rate-limiting/7"
+                ]
+              },
+              {
+                "title": "Shedding load",
+                "blocks": [
+                  {
+                    "p": "Limits stop one client hogging capacity. On launch day everyone arrives at once, and the total is still too much."
+                  },
+                  {
+                    "list": [
+                      "Drop background work first: prefetching, recommendations, analytics.",
+                      "Keep logins and checkouts working."
+                    ]
+                  },
+                  {
+                    "tip": "Failing some requests on purpose beats failing all of them by accident."
+                  }
+                ],
+                "see": [
+                  "rate-limiting/8"
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Timeouts & retries",
+            "lesson": "timeouts-retries",
+            "icon": "timer",
+            "tone": "violet",
+            "cards": [
+              {
+                "title": "Timeouts",
+                "blocks": [
+                  {
+                    "list": [
+                      "A call with no limit holds a thread while it waits. A dependency that answers in 30 s instead of 50 ms ties up all 200 threads within a minute: a <b>cascading failure</b>.",
+                      "Give every outgoing call a timeout: a bit above the dependency’s p99, and shorter than your own caller’s.",
+                      "<b>Degrade gracefully:</b> take the order as “payment pending” and charge it shortly after.",
+                      "<b>Deadlines:</b> pass the time that is left along with the request. With none left, stop at once."
+                    ]
+                  }
+                ],
+                "see": [
+                  "timeouts-retries/1",
+                  "timeouts-retries/2",
+                  "timeouts-retries/9"
+                ]
+              },
+              {
+                "title": "Retries",
+                "blocks": [
+                  {
+                    "list": [
+                      "Retry what might work next time: timeouts and 503s. A 400 just fails again.",
+                      "<b>Exponential backoff:</b> wait 100 ms, then 200, then 400.",
+                      "<b>Jitter:</b> add randomness, so thousands of clients don’t retry in the same instant.",
+                      "Cap the attempts, and cap retries at about 10% of traffic: a <b>retry budget</b>."
+                    ]
+                  },
+                  {
+                    "warn": "Three immediate retries turn every failure into four requests. Stacked across three layers, that is up to 64 calls for one click."
+                  }
+                ],
+                "see": [
+                  "timeouts-retries/3",
+                  "timeouts-retries/4",
+                  "timeouts-retries/5"
+                ]
+              },
+              {
+                "title": "Circuit breaker",
+                "blocks": [
+                  {
+                    "table": {
+                      "head": [
+                        "State",
+                        "What it does"
+                      ],
+                      "rows": [
+                        [
+                          "<b>Closed</b>",
+                          "Calls pass through, and failures are counted"
+                        ],
+                        [
+                          "<b>Open</b>",
+                          "Past a threshold: fail instantly, without trying"
+                        ],
+                        [
+                          "<b>Half-open</b>",
+                          "Every 30 s, one trial call. A success closes it again"
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "p": "Even with timeouts, every call to a dead service wastes 800 ms finding out. The breaker stops asking, and lets traffic back gradually."
+                  }
+                ],
+                "see": [
+                  "timeouts-retries/6",
+                  "timeouts-retries/7"
+                ]
+              },
+              {
+                "title": "Idempotency keys",
+                "blocks": [
+                  {
+                    "p": "The card is charged, the response is lost on the way back, the caller retries: charged twice."
+                  },
+                  {
+                    "steps": [
+                      "Send a unique key per order with every attempt.",
+                      "The service stores the result under that key.",
+                      "A duplicate gets the stored result back, not a second charge."
+                    ]
+                  },
+                  {
+                    "p": "Anything that may be retried must be <b>idempotent</b>: twice has the same effect as once."
+                  }
+                ],
+                "see": [
+                  "timeouts-retries/8"
+                ]
+              },
+              {
+                "title": "Bulkheads",
+                "blocks": [
+                  {
+                    "list": [
+                      "Give each dependency its own pool: 40 threads for payments, 40 for inventory, the rest for everything else.",
+                      "When payments is slow, only its 40 fill up. Browsing, search and the cart keep working."
+                    ]
+                  },
+                  {
+                    "tip": "Timeouts limit how long one call can hurt you. Bulkheads limit how many calls can."
+                  }
+                ],
+                "see": [
+                  "timeouts-retries/10"
+                ]
+              },
+              {
+                "title": "Which tool for which trouble",
+                "blocks": [
+                  {
+                    "table": {
+                      "head": [
+                        "The dependency is",
+                        "Reach for"
+                      ],
+                      "rows": [
+                        [
+                          "Slow",
+                          "A timeout and a fallback"
+                        ],
+                        [
+                          "Flaky for a moment",
+                          "A retry with backoff and jitter"
+                        ],
+                        [
+                          "Overloaded",
+                          "Backing off; a retry budget"
+                        ],
+                        [
+                          "Down",
+                          "A circuit breaker"
+                        ],
+                        [
+                          "Taking money",
+                          "An idempotency key"
+                        ],
+                        [
+                          "One of many",
+                          "A bulkhead each"
+                        ]
+                      ]
+                    }
+                  }
+                ],
+                "see": [
+                  "timeouts-retries/2",
+                  "timeouts-retries/5",
+                  "timeouts-retries/6"
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Observability",
+            "lesson": "observability",
+            "icon": "chartLine",
+            "tone": "blue",
+            "cards": [
+              {
+                "title": "Three signals",
+                "span": 2,
+                "blocks": [
+                  {
+                    "table": {
+                      "head": [
+                        "Signal",
+                        "It answers",
+                        "What it is"
+                      ],
+                      "rows": [
+                        [
+                          "<b>Metrics</b>",
+                          "Is something wrong, and where?",
+                          "Numbers over time, in a time-series store with dashboards"
+                        ],
+                        [
+                          "<b>Traces</b>",
+                          "Where does the time go?",
+                          "Every hop of one request as a span, all joined by one trace id"
+                        ],
+                        [
+                          "<b>Logs</b>",
+                          "What happened, and why?",
+                          "Timestamped events, written as structured JSON"
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "tip": "Give every request an id at the gateway, pass it along, and put it in every log line. Filter by one id and you get one request’s story."
+                  }
+                ],
+                "see": [
+                  "observability/2",
+                  "observability/4",
+                  "observability/5"
+                ]
+              },
+              {
+                "title": "What to measure",
+                "blocks": [
+                  {
+                    "p": "<b>RED</b>, for requests:"
+                  },
+                  {
+                    "kv": [
+                      [
+                        "Rate",
+                        "requests per second"
+                      ],
+                      [
+                        "Errors",
+                        "the share that fail"
+                      ],
+                      [
+                        "Duration",
+                        "p99, not the average"
+                      ]
+                    ]
+                  },
+                  {
+                    "p": "<b>USE</b>, for machines: utilization, saturation, errors."
+                  }
+                ],
+                "see": [
+                  "observability/2"
+                ]
+              },
+              {
+                "title": "Alert on what users feel",
+                "blocks": [
+                  {
+                    "kv": [
+                      [
+                        "SLI",
+                        "checkouts faster than 1 s"
+                      ],
+                      [
+                        "SLO",
+                        "99.9% over 30 days"
+                      ],
+                      [
+                        "Error budget",
+                        "0.1% may be slow"
+                      ],
+                      [
+                        "Last hour",
+                        "1.4% slow = 14× → page"
+                      ]
+                    ]
+                  },
+                  {
+                    "p": "Don’t page for “CPU above 80%”: it fires constantly and often means nothing. While the budget lasts, ship features. When it is gone, fix reliability first."
+                  }
+                ],
+                "see": [
+                  "observability/3"
+                ]
+              },
+              {
+                "title": "In an incident",
+                "blocks": [
+                  {
+                    "steps": [
+                      "<b>Mitigate first:</b> roll back and restore service.",
+                      "Ask “what changed?” Keep deploys and config changes on the dashboards as markers.",
+                      "Find the root cause afterwards.",
+                      "Write a <b>blameless post-mortem</b>: timeline, impact, root cause, and the actions that stop it happening again."
+                    ]
+                  }
+                ],
+                "see": [
+                  "observability/7",
+                  "observability/8"
+                ]
+              },
+              {
+                "title": "From page to cause",
+                "blocks": [
+                  {
+                    "list": [
+                      "Metrics: inventory and the database are fast; the slowness is on the payments path.",
+                      "A trace: 2.1 of 2.4 seconds are spent waiting for a third-party fraud API.",
+                      "The fix: a 300 ms timeout and cached scores. p99 drops from 2.4 s to 310 ms, and the same dashboard proves it."
+                    ]
+                  },
+                  {
+                    "tip": "Instrument before you need it. The outage is the wrong time to add logging."
+                  }
+                ],
+                "see": [
+                  "observability/1",
+                  "observability/5",
+                  "observability/6"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "numbers",
+            "title": "Numbers to remember",
+            "items": [
+              {
+                "n": "99.9%",
+                "text": "8.8 hours down a year, 43 minutes a month"
+              },
+              {
+                "n": "99.99%",
+                "text": "53 minutes down a year"
+              },
+              {
+                "n": "≈ 99.7%",
+                "text": "three 99.9% parts in a chain"
+              },
+              {
+                "n": "1 min · 2 s",
+                "text": "RTO and RPO of a typical failover"
+              },
+              {
+                "n": "1%",
+                "text": "of traffic for a canary"
+              },
+              {
+                "n": "429",
+                "text": "Too Many Requests, with Retry-After"
+              },
+              {
+                "n": "4× · 64×",
+                "text": "load from 3 retries · across 3 layers"
+              },
+              {
+                "n": "≈ 10%",
+                "text": "of traffic may be retries"
+              }
+            ]
+          },
+          {
+            "kind": "lookup",
+            "title": "If you see this",
+            "table": {
+              "head": [
+                "You see",
+                "Likely cause",
+                "Reach for"
+              ],
+              "rows": [
+                [
+                  "Every “redundant” copy went down together",
+                  "All of them in one data center",
+                  "Copies spread across zones",
+                  {
+                    "see": [
+                      "redundancy/4"
+                    ]
+                  }
+                ],
+                [
+                  "The failover didn’t work when it mattered",
+                  "It had never been run",
+                  "Game days and chaos tests",
+                  {
+                    "see": [
+                      "redundancy/8"
+                    ]
+                  }
+                ],
+                [
+                  "Every copy crashes minutes after a release",
+                  "A bad change, everywhere at once",
+                  "Canary releases; feature flags",
+                  {
+                    "see": [
+                      "redundancy/9"
+                    ]
+                  }
+                ],
+                [
+                  "One customer’s loop slows the API for everyone",
+                  "No fairness rule",
+                  "A rate limiter at the gateway",
+                  {
+                    "see": [
+                      "rate-limiting/1"
+                    ]
+                  }
+                ],
+                [
+                  "A client gets several times its limit",
+                  "Each gateway counts alone, or a fixed window leaks at its edge",
+                  "Shared counters; a sliding window or token bucket",
+                  {
+                    "see": [
+                      "rate-limiting/4",
+                      "rate-limiting/5"
+                    ]
+                  }
+                ],
+                [
+                  "Slow every night, though every user is within limits",
+                  "One tenant’s users add up",
+                  "Limits per tenant",
+                  {
+                    "see": [
+                      "rate-limiting/7"
+                    ]
+                  }
+                ],
+                [
+                  "Launch day: everything fails together",
+                  "Total demand above capacity",
+                  "Shed low-priority work first",
+                  {
+                    "see": [
+                      "rate-limiting/8"
+                    ]
+                  }
+                ],
+                [
+                  "One slow dependency takes down pages that don’t use it",
+                  "Calls without timeouts fill the thread pool",
+                  "Timeouts, fallbacks and bulkheads",
+                  {
+                    "see": [
+                      "timeouts-retries/1",
+                      "timeouts-retries/10"
+                    ]
+                  }
+                ],
+                [
+                  "A struggling service never recovers",
+                  "Immediate retries multiply its load",
+                  "Backoff with jitter, a retry budget, a circuit breaker",
+                  {
+                    "see": [
+                      "timeouts-retries/4"
+                    ]
+                  }
+                ],
+                [
+                  "Customers charged twice",
+                  "A retry after a lost response",
+                  "Idempotency keys",
+                  {
+                    "see": [
+                      "timeouts-retries/8"
+                    ]
+                  }
+                ],
+                [
+                  "“It’s slow”, and every CPU looks fine",
+                  "No view of where a request waits",
+                  "RED metrics, then a trace",
+                  {
+                    "see": [
+                      "observability/1"
+                    ]
+                  }
+                ],
+                [
+                  "The pager fires all night for nothing",
+                  "Alerts on causes, such as CPU",
+                  "SLO alerts on error-budget burn",
+                  {
+                    "see": [
+                      "observability/3"
+                    ]
+                  }
+                ],
+                [
+                  "Errors spiked two minutes after a config change",
+                  "The change",
+                  "Roll back first, investigate after",
+                  {
+                    "see": [
+                      "observability/7"
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

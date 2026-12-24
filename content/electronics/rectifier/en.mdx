@@ -1,0 +1,41 @@
+## Learning objectives
+
+Predict which half-cycle a single diode blocks.
+
+Trace both bridge paths and show why LED current keeps its direction.
+
+Calculate pulse frequency from peaks per cycle.
+
+## Prerequisites
+
+Review forward conduction and how a resistor limits current through a light-emitting diode (LED).
+
+## Theory
+
+The sinusoidal source between A and B peaks at 6 V and runs at 50 Hz. Each cycle lasts 20 ms. A is higher than B for the first 10 ms, then their roles swap. The dashed trace shows A minus B. The solid trace shows LED current on a separate scale.
+
+A single diode passes appreciable current only when A is sufficiently positive relative to B. The bridge routes the higher terminal toward the 220 Ω resistor. Current passes through two bridge diodes and the LED, so it becomes appreciable only at sufficient input magnitude.
+
+## Step by step
+
+1. Select one diode. Press +6 V and then −6 V. D1 conducts at the positive peak and the LED goes dark at the negative peak.
+2. Select the bridge. At +6 V trace A through D1, the resistor, LED and D2 to B. At −6 V trace B through D3, the same load and D4 to A.
+3. Play at the slow setting with multiplier 1×. Count two pulses in 20 ms, or 100 per real second. Switch to one diode to see 50 per second.
+
+## Experiment
+
+Compare both readings at +6 V. An extra series diode lowers peak current in the bridge. Play at real time to compare mean current. Which circuit uses both half-cycles?
+
+## Common misconceptions
+
+- Unidirectional current can still fall close to zero between pulses. A bridge alone does not smooth the output.
+- The four bridge diodes conduct in alternating pairs.
+
+## Glossary
+
+- A half-cycle is half a period of the alternating waveform.
+- Full-wave rectification directs both half-cycles through the load in the same direction.
+
+## Model limitations
+
+Each cycle has 40 samples spaced 0.5 ms apart. A 10 MΩ meter spans the LED. Filtering and switching delays are omitted. During real-time playback, reduced motion or playback above 1×, brightness represents mean current. Use only the simulation. Never connect this circuit to mains power.

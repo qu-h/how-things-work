@@ -1,0 +1,177 @@
+{
+  "lessonId": "arduino-servo",
+  "courseId": "arduino",
+  "moduleId": "sound-motion",
+  "order": 4,
+  "kind": "lesson",
+  "action": "new",
+  "family": "arduino",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "learn-arduino-red.vercel.app",
+      "sourceId": "servo",
+      "url": "https://learn-arduino-red.vercel.app/#lesson-12"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://learn-arduino-red.vercel.app/#lesson-12",
+      "sourceUrl": "https://learn-arduino-red.vercel.app/",
+      "routeRevalidated": false,
+      "sourceFile": "original/assets/main-3CRPKzgL.js",
+      "data": {
+        "id": "servo",
+        "title": "Sweep a servo",
+        "cardTitle": "12. Sweep a servo",
+        "thumb": "servo",
+        "heading": "Sweep a servo",
+        "lede": "A servo is a motor that knows where it is. Tell it an angle from 0° to 180° and it turns there and holds — perfect for arms, flaps and pointers.",
+        "features": [
+          [
+            "servo",
+            "Position with <code>arm.write(angle)</code>"
+          ],
+          [
+            "console",
+            "The Servo library makes the pulses for you"
+          ],
+          [
+            "clock",
+            "Click the servo to change the sweep"
+          ]
+        ],
+        "pinout": [
+          [
+            "GND",
+            "Brown wire",
+            "Ground.",
+            "#7a5034"
+          ],
+          [
+            "5V",
+            "Red wire",
+            "Power for the motor.",
+            "#d64a3a"
+          ],
+          [
+            "D9",
+            "Orange wire",
+            "Signal: a 0.5–2.4 ms pulse every 20 ms.",
+            "#f0a53a"
+          ]
+        ],
+        "example": [
+          "<code>#include &lt;Servo.h&gt;</code> brings in the library; <code>Servo arm;</code> makes one servo.",
+          "<code>arm.attach(9)</code> starts sending position pulses on pin 9.",
+          "The first <code>for</code> loop steps the angle up one degree at a time, the second steps it back.",
+          "The <code>delay</code> sets how fast it sweeps: smaller is faster."
+        ],
+        "specs": [
+          [
+            "Servo",
+            "SG90 micro, 9 g"
+          ],
+          [
+            "Travel",
+            "0–180°"
+          ],
+          [
+            "Speed",
+            "≈ 0.1 s per 60°"
+          ],
+          [
+            "Torque",
+            "1.8 kg·cm at 4.8 V"
+          ],
+          [
+            "Signal",
+            "50 Hz, 0.5–2.4 ms pulses"
+          ]
+        ],
+        "params": [
+          {
+            "key": "from",
+            "part": "servo",
+            "label": "From",
+            "type": "range",
+            "min": 0,
+            "max": 175,
+            "step": 5,
+            "value": 0,
+            "unit": "°"
+          },
+          {
+            "key": "to",
+            "part": "servo",
+            "label": "To",
+            "type": "range",
+            "min": 5,
+            "max": 180,
+            "step": 5,
+            "value": 180,
+            "unit": "°"
+          },
+          {
+            "key": "wait",
+            "part": "servo",
+            "label": "Step delay",
+            "type": "range",
+            "min": 2,
+            "max": 40,
+            "step": 1,
+            "value": 12,
+            "unit": "ms"
+          }
+        ],
+        "code": "#include <Servo.h>\nServo arm;\n\nvoid setup() {\n  arm.attach(9);\n}\n\nvoid loop() {\n  for (int a = {{from}}; a <= {{to}}; a++) {\n    arm.write(a);\n    delay({{wait}});\n  }\n  for (int a = {{to}}; a >= {{from}}; a--) {\n    arm.write(a);\n    delay({{wait}});\n  }\n}",
+        "callouts": [
+          {
+            "anchor": "part:servo",
+            "icon": "servo",
+            "title": "SG90 Servo",
+            "body": "Click it to change how far it sweeps.",
+            "x": 290,
+            "y": -350,
+            "w": 238,
+            "side": "bottom",
+            "at": 40,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "pin:D9",
+            "icon": "pwm",
+            "wide": true,
+            "title": "Pin 9 (signal)",
+            "body": "Pulse width sets the angle.",
+            "x": -162,
+            "y": -350,
+            "w": 250,
+            "side": "bottom",
+            "at": 40,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "pin:5V",
+            "icon": "plug",
+            "title": "5V · GND",
+            "body": "The servo’s red and brown wires.",
+            "x": -498,
+            "y": 130,
+            "w": 250,
+            "side": "top",
+            "at": 150,
+            "leg": 40,
+            "ring": true
+          }
+        ],
+        "sim": "servo"
+      },
+      "omittedExpressions": 1
+    }
+  ]
+}

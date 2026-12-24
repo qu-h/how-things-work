@@ -1,0 +1,15 @@
+## Tình huống
+
+Eve đăng nhập bằng tài khoản Globex. Hóa đơn 1042 thuộc Globex, còn 1043 thuộc Acme. Khi Eve đổi số trên địa chỉ, API trả cả hóa đơn của Acme vì chỉ kiểm tra đăng nhập.
+
+## Nhiệm vụ
+
+Giả sử Eve đã biết mã hóa đơn từ một liên kết được chia sẻ. Chọn biện pháp rồi kiểm tra API có trả dữ liệu của Acme không. Thử lại và so sánh với trường hợp Alice của Acme đọc đúng hóa đơn của mình.
+
+## Bài học rút ra
+
+Xác thực cho biết ai đang gửi yêu cầu. Phân quyền quyết định người đó được đọc hóa đơn nào. Tại đây API lấy tổ chức từ phiên đã xác minh và trả cùng mã 404 cho hóa đơn ngoài phạm vi và hóa đơn không tồn tại. Mô hình giả định mỗi người chỉ thuộc một công ty.
+
+## Xem lại
+
+[Phân quyền truy cập · bước 2](/vi/lessons/authorization/?step=owner)

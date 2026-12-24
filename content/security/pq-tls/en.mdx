@@ -1,0 +1,43 @@
+## Learning objectives
+
+- Calculate the hybrid share size.
+- Distinguish support from successful negotiation.
+
+## Prerequisites
+
+Know the roles of clients, servers and certificates in HTTPS.
+
+## Theory
+
+TLS 1.3 establishes shared key material before protecting application data. A hybrid group carries contributions to two mechanisms in the same exchange. Server signature selection is a separate decision.
+
+## Step by step
+
+1. **The first hello.** Record the initial share size.
+2. **Long-lived data.** Follow the archive branch and consider record lifetime.
+3. **Encapsulation key.** Distinguish outbound and return sizes.
+4. **Retaining X25519.** Predict the size after restoring X25519.
+5. **Two components.** Check the sum of 1,184 and 32.
+6. **Read the group name.** Find the actual byte count in the metrics.
+7. **A larger hello.** Compare the 1,120-byte reply with the outbound share.
+8. **Stopped at the firewall.** Locate the end of the route.
+9. **Staged rollout.** Trace the path through the updated device.
+10. **Scope of protection.** Locate the certificate on the authentication path.
+11. **Inspect one session.** Compare the group name with step six.
+12. **Review the full path.** Name two deployment checks.
+
+## Experiment
+
+Compare steps 7 and 8 at a fixed 1,216 bytes. Predict the effect of a single read, then check the updated path in step 9.
+
+## Common misconceptions
+
+The 1,216 bytes cover only the share. The hello also carries version information and other extensions.
+
+## Glossary
+
+ClientHello is the opening message. A KEM is a key encapsulation mechanism for establishing a shared secret.
+
+## Model limitations
+
+The sample proportion comes from the source scenario. It is not live telemetry. The model performs neither packet segmentation nor cryptography.

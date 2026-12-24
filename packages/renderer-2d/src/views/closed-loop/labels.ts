@@ -1,0 +1,36 @@
+export const labels = {
+  vi: {
+    closedLoop: 'Mạch kín — đèn sáng', openLoop: 'Mạch hở — đèn tắt',
+    switch: 'Công tắc', supply: 'Dây đi', return: 'Dây về', lamp: 'Đèn', battery: 'Pin',
+    closeSwitch: 'Đóng công tắc', openSwitch: 'Mở công tắc',
+    cutSupply: 'Ngắt dây đi', joinSupply: 'Nối dây đi',
+    cutReturn: 'Ngắt dây về', joinReturn: 'Nối dây về',
+    current: 'Dòng điện khắp vòng', gap: 'Điện áp hai đầu khe hở', gaps: 'Chỗ hở',
+    none: 'Không có',
+    shared: (v: string) => `Hai khe chia nhau ${v}. Mô hình không xác định tỉ lệ chia.`,
+    note: 'Bấm vào công tắc hoặc đoạn dây trên hình để thử. Các vạch minh họa dòng điện quy ước, không phải tốc độ electron.',
+    steps: {
+      close: 'Đóng công tắc rồi quan sát toàn bộ vòng dây. Dòng điện chạy ở những đoạn nào?',
+      break: 'Giữ công tắc đóng. Đoán xem ngắt dây về, nằm sau bóng đèn, thì đèn có còn sáng không.',
+      gap: 'Để đúng một chỗ hở. So sánh điện áp hai đầu khe với điện áp pin.',
+      experiment: 'Tạo hai chỗ hở rồi chỉ nối lại một. Đèn cần điều gì để sáng?',
+    },
+  },
+  en: {
+    closedLoop: 'Closed loop — lamp on', openLoop: 'Open loop — lamp off',
+    switch: 'Switch', supply: 'Supply wire', return: 'Return wire', lamp: 'Lamp', battery: 'Battery',
+    closeSwitch: 'Close the switch', openSwitch: 'Open the switch',
+    cutSupply: 'Cut supply wire', joinSupply: 'Join supply wire',
+    cutReturn: 'Cut return wire', joinReturn: 'Join return wire',
+    current: 'Current around the loop', gap: 'Voltage across the gap', gaps: 'Breaks',
+    none: 'None',
+    shared: (v: string) => `The two gaps share ${v}. This model cannot determine the split.`,
+    note: 'Click the switch or a wire in the diagram to try it. Dashes illustrate conventional current, not electron speed.',
+    steps: {
+      close: 'Close the switch and watch the whole loop. Which parts carry current?',
+      break: 'Keep the switch closed. Predict whether the lamp stays on if you cut the return wire, after the lamp.',
+      gap: 'Leave exactly one break. Compare the voltage across it with the battery voltage.',
+      experiment: 'Make two breaks, then repair only one. What does the lamp need to light?',
+    },
+  },
+};

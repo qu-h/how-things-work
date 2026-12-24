@@ -1,0 +1,48 @@
+## Learning objectives
+
+Distinguish amount privacy from detection of changes. Predict when the bank rejects a correctly tagged order and explain what a tag establishes about its sender.
+
+## Prerequisites
+
+Plaintext is the readable content before encryption. Alice and the bank can share a secret key.
+
+## Theory
+
+Alice intends to pay Bob 10 dollars. The bank needs to check both the recipient and the amount. A digest helps when the bank has a trusted reference. Agreement between two values received together over an unauthenticated channel gives no such assurance.
+
+A message authentication code (MAC) is a tag created with a secret key. HMAC constructs a MAC using a hash function. To keep the amount private too, the parties can use authenticated encryption with associated data (AEAD). The bank still needs a record of orders it has processed.
+
+## Step by step
+
+1. **Encryption alone** — Compare the intended 10 dollars with the 90 dollars the bank reads.
+2. **Public digest** — Identify who supplies the reference value.
+3. **A keyed seal** — Observe the response to a mismatched tag.
+4. **Choose a reviewed design** — Read the status for an unreviewed construction.
+5. **Use HMAC** — Name two fields protected together.
+6. **Verify tags safely** — Find the precaution against timing leakage.
+7. **Order 41 returns** — Follow the ledger link to explain rejection.
+8. **When is plaintext safe to use?** — Locate the plaintext while verification is pending.
+9. **Authenticated encryption** — Check whether the amount remains visible.
+10. **Who holds the key?** — Count the parties who can produce a tag.
+11. **The bank’s decision** — Predict the outcome when 42 arrives again.
+
+## Experiment — receiving the same order twice
+
+Pause at step 9 and record the outcome for order 42. Jump to step 11. Compare all three indicators and find the new link. Both tags verify, yet the ledger now records 42 and the bank withholds a second payment.
+
+Return to step 5 and compare it with step 9. Both detect changes. Of these two scenarios only step 9 keeps the amount private.
+
+## Common misconceptions
+
+- **A valid tag means a fresh order.** An intact copy carries the original valid tag.
+- **The tag is Alice’s personal signature.** The bank also holds the key that creates tags.
+
+## Glossary
+
+- **Integrity** means the protected data remains intact.
+- **Replay** means sending a previous message again.
+- **Associated data** is authenticated by AEAD while remaining unencrypted.
+
+## Model limitations
+
+The diagram illustrates scenarios without computing tags or measuring time. The ledger assumes one ordered stream with an atomic payment and record update. Concurrent systems need a policy for out-of-order delivery.

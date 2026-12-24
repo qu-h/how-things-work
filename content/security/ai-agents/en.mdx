@@ -1,0 +1,42 @@
+## Learning objectives
+
+Explain how an agent can misuse delegated authority. Choose permissions, isolation and approval for a task.
+
+## Prerequisites
+
+Distinguish reading a file from changing or publishing it.
+
+## Theory
+
+An AI agent repeatedly selects tools, acts and reads results. A credential conveys authority to a service. A line in a bug report can influence a decision without expressing the owner’s consent. The service must check each request.
+
+## Step by step
+
+1. **From replies to actions** — Count the permissions granted for one bug fix.
+2. **Confused deputy** — Compare the author of the text with the person granting access.
+3. **Tool descriptions** — Trace the direction of information before a tool call.
+4. **Instructions in metadata** — Identify who should review description changes.
+5. **Public issue** — Trace the path from the repository to the public destination.
+6. **Accidental damage** — Check whether deletion needs confirmation.
+7. **Risk across tools** — Identify a service that can reject an out-of-scope request.
+8. **Blast radius** — Record the key count and lifetime.
+9. **One read-only key** — Predict a write at minute five.
+10. **Work on a copy** — Locate the new destination for trial actions.
+11. **Pause for review** — List actions requiring review while the read key is valid.
+12. **Contain consequences** — Choose two safeguards that still work when the agent misunderstands.
+
+## Experiment
+
+Compare steps 8 and 9. Predict a read at minute 16 and a write at minute 5. The narrow key has expired for the read and never allowed writes. At step 10 locate the trial changes.
+
+## Common misconceptions
+
+Confirming every read can turn approval into a reflex. Focus attention on recipients, amounts and hard-to-reverse changes.
+
+## Glossary
+
+Delegation grants bounded authority. MCP is the Model Context Protocol for connecting tools. A sandbox isolates trials from live systems.
+
+## Model limitations
+
+Each scene follows one representative flow. The 15-minute lifetime is illustrative. Playback only controls the diagram. No real keys are used.

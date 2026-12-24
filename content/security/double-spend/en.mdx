@@ -1,0 +1,42 @@
+## Learning objectives
+
+Distinguish signature verification from checking whether a coin has been spent. Explain why Bitcoin compares cumulative work across valid histories.
+
+## Prerequisites
+
+You should be able to read a balance. A digital signature lets you check whether the corresponding key signed some data.
+
+## Theory
+
+Alice has £30 left after the transfer. The bank orders the entries. With only a signed file and no ledger, two recipients can present identical evidence.
+
+Bitcoin tracks unspent transaction outputs. Two transactions spending one output cannot both be valid in one history. Network delay makes a shared branch selection rule necessary.
+
+## Step by step
+
+1. Follow the bank route and calculate Alice’s remaining balance.
+2. Pause at the bank. Identify the missing leg to Bob.
+3. Look for a list of spent coins in this scene.
+4. Compare the coin IDs on both routes.
+5. Trace Bob’s payment from West to East.
+6. Predict which name each node sees before they exchange data.
+7. Count the operators behind the aliases in this example.
+8. Explain why both nodes now choose Bob despite different arrival orders.
+9. Step back and compare the new block’s role with the first block’s.
+10. Compare Bob’s evidence here with the signed file.
+
+## Experiment
+
+Pause at step 6 and record each node’s first recipient. Jump to step 8. Both select Bob because his branch has more work. Would reversing arrival order change that result if the work totals stayed fixed?
+
+## Common misconceptions
+
+Two successful checks do not imply two coins. Copying preserves both data and signature. Extra identities also contribute no proven work by themselves.
+
+## Glossary
+
+A **ledger** records transactions. A **double spend** uses the same value for conflicting payments. **Consensus** helps nodes converge on a shared history.
+
+## Model limitations
+
+File 1 is hypothetical. Two nodes stand in for a larger network. The scene fixes the winning branch and omits pending transaction replacement policies.

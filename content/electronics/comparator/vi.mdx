@@ -1,0 +1,38 @@
+## Mục tiêu học tập
+
+Tính điện áp chuẩn, giải thích vì sao điện áp cảm biến giảm khi trời tối và dự đoán lúc đèn ngủ bật.
+
+## Kiến thức cần có
+
+Trong mạch chia áp gồm hai điện trở nối tiếp, điện áp điểm giữa so với đất bằng điện áp nguồn nhân với tỉ số giữa điện trở dưới và tổng điện trở.
+
+## Lý thuyết
+
+Đèn bàn đóng vai ánh sáng ban ngày. Đèn điốt phát quang (LED) màu đỏ là đèn ngủ. Hai điện trở 10 kΩ chia đôi nguồn 3 V, đặt đầu vào không đảo V+ ở 1,5 V.
+
+Ở nhánh kia, quang trở (LDR) nằm phía trên điện trở 10 kΩ. Khi ánh sáng yếu đi, điện trở của LDR tăng. Phần điện áp trên điện trở dưới giảm, nên điện áp ở đầu vào đảo V− cũng giảm.
+
+Bộ so sánh đưa đầu ra lên 3 V khi V+ lớn hơn V−. Dòng điện khi đó đi qua điện trở hạn dòng 330 Ω và LED. Ở các trường hợp còn lại, mô hình đặt đầu ra ở 0 V.
+
+## Từng bước thực hành
+
+1. **Tìm mốc chuẩn.** Giữ đèn bàn ở 60%. Đọc V+ và V−. Điện áp cảm biến cao hơn 1,5 V nên đèn ngủ tắt.
+2. **Tạo bóng tối.** Chạm vào đèn bàn hoặc dùng nút bên dưới để chuyển xuống 10%. Quan sát điện trở tăng và LED sáng.
+3. **Tìm ngưỡng.** Đặt thanh trượt ở 33%, rồi tăng một nấc. Điểm trên đồ thị chuyển từ mức 3 V xuống 0 V.
+
+## Thí nghiệm
+
+So sánh 10% với 20%. Ghi lại V− và dòng qua LED ở mỗi lần đo. V− thay đổi nhưng dòng qua LED giữ nguyên vì đầu ra vẫn ở 3 V. Thử tiếp ở 40% và giải thích vì sao dòng biến mất.
+
+## Ngộ nhận thường gặp
+
+Quang trở không cấp dòng trực tiếp cho LED. Nó cùng điện trở dưới tạo ra tín hiệu để bộ so sánh quyết định khi nào cấp dòng.
+
+## Thuật ngữ
+
+- **Điện áp chuẩn** là mốc dùng để so sánh với tín hiệu cảm biến.
+- **Ngưỡng chuyển mạch** là giá trị đầu vào tại đó đầu ra đổi mức.
+
+## Giới hạn mô hình
+
+Mô hình quy đổi độ sáng p theo phần trăm thành độ rọi 0,1 + 0,297 × p lux. Quang trở đạt 10 kΩ ở 10 lux. Đây là quy ước minh họa. Bộ so sánh lý tưởng chuyển mức tức thời, bỏ qua nhiễu và giới hạn dòng đầu ra.

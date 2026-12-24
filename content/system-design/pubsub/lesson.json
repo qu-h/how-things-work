@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "pubsub",
+  "slug": "pubsub",
+  "courseId": "system-design",
+  "moduleId": "communication",
+  "order": 3,
+  "title": {
+    "vi": "Phát và đăng ký sự kiện",
+    "en": "Pub/Sub & Events"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 10,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "pubsub",
+  "parameters": [],
+  "steps": [
+    "direct",
+    "failure",
+    "publish",
+    "queue",
+    "risk",
+    "backlog",
+    "duplicates",
+    "outbox",
+    "replay",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "mechanism",
+      "text": {
+        "vi": "Phân biệt chủ đề với hàng đợi.",
+        "en": "Distinguish a topic from a work queue."
+      }
+    },
+    {
+      "id": "tradeoffs",
+      "text": {
+        "vi": "Dự đoán ảnh hưởng của lỗi gửi thư đến việc đặt hàng.",
+        "en": "Predict how an email outage affects checkout."
+      }
+    },
+    {
+      "id": "recovery",
+      "text": {
+        "vi": "Giải thích cách khôi phục sau lỗi phát tin và tránh cộng điểm hai lần.",
+        "en": "Explain how to recover publication and prevent duplicate credits."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — Pub/Sub & Events",
+      "url": "https://designed-to-scale.vercel.app/#/pubsub/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Microsoft Azure Architecture Center — Publisher-Subscriber Pattern",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/publisher-subscriber",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

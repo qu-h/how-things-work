@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "cdn",
+  "slug": "cdn",
+  "courseId": "system-design",
+  "moduleId": "scaling",
+  "order": 5,
+  "title": {
+    "vi": "Phân phối nội dung",
+    "en": "Content Delivery"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 10,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "cdn",
+  "parameters": [],
+  "steps": [
+    "distance",
+    "assets",
+    "edges",
+    "cold",
+    "stale",
+    "version",
+    "spike",
+    "private",
+    "shield",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "mechanism",
+      "text": {
+        "vi": "Dự đoán đường đi của yêu cầu khi máy biên có hoặc thiếu tệp.",
+        "en": "Predict the request path when an edge has or lacks a file."
+      }
+    },
+    {
+      "id": "tradeoffs",
+      "text": {
+        "vi": "Chọn cách cập nhật ảnh và bảo vệ nội dung riêng tư.",
+        "en": "Choose how to update images and protect private content."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — Content Delivery",
+      "url": "https://designed-to-scale.vercel.app/#/cdn/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Amazon CloudFront — How CloudFront delivers content",
+      "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "RFC 9111 — HTTP Caching",
+      "url": "https://www.rfc-editor.org/rfc/rfc9111.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

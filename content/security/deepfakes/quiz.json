@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "deepfakes",
+  "questions": [
+    {
+      "id": "meeting",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Vì sao nhiều gương mặt ở bước 4 vẫn chưa đủ?",
+        "en": "Why are several faces insufficient at step 4?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Cùng một kênh có thể bị giả",
+            "en": "One channel can be faked"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Video luôn bị trễ",
+            "en": "Video always lags"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Cần màn hình lớn hơn",
+            "en": "A larger display is needed"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Mọi hình ảnh có thể đến từ cùng nguồn.",
+        "en": "All images may share a source."
+      }
+    },
+    {
+      "id": "call",
+      "type": "single-choice",
+      "objectiveIds": [
+        "defense"
+      ],
+      "prompt": {
+        "vi": "Alice nên gọi số nào?",
+        "en": "Which number should Alice call?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Số trong thư mới",
+            "en": "Number in the new email"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Số trong danh bạ đã xác thực",
+            "en": "Verified directory number"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Số người gọi vừa đọc",
+            "en": "Number dictated by the caller"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Danh bạ có từ trước giúp tách kênh kiểm tra khỏi yêu cầu.",
+        "en": "A pre-existing directory separates verification from the request."
+      }
+    },
+    {
+      "id": "hold",
+      "type": "single-choice",
+      "objectiveIds": [
+        "defense"
+      ],
+      "prompt": {
+        "vi": "Bước 10 cho kết quả nào khi người nhận không khớp?",
+        "en": "What happens at step 10 when the payee differs?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Chuyển một nửa",
+            "en": "Half is sent"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Tự đổi người nhận",
+            "en": "Payee changes automatically"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Giữ lệnh chi",
+            "en": "Payment is held"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Người thứ hai phát hiện sai lệch trước khi chuyển.",
+        "en": "The second reviewer spots the mismatch before payment."
+      }
+    }
+  ]
+}

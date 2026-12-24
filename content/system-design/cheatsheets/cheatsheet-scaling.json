@@ -1,0 +1,1690 @@
+{
+  "schemaVersion": 1,
+  "id": "cheatsheet-scaling",
+  "courseId": "system-design",
+  "title": {
+    "vi": "Mở rộng hệ thống",
+    "en": "Scaling"
+  },
+  "summary": {
+    "vi": "Từ một máy chủ đến cả cụm, hãy phân phối tải, giảm số lần đọc cơ sở dữ liệu và đưa nội dung đến gần người dùng.",
+    "en": "From one server to a fleet: how to add capacity, spread the traffic, and keep the database and the distance out of the way."
+  },
+  "relatedModule": "scaling",
+  "sections": [
+    {
+      "kind": "path",
+      "title": {
+        "vi": "Thứ tự thường dùng",
+        "en": "The usual order"
+      },
+      "note": {
+        "vi": "Ưu tiên thay đổi nhỏ mang lại nhiều công suất nhất.",
+        "en": "What to reach for, roughly in this order. Each step buys the most for the least change."
+      },
+      "steps": [
+        {
+          "title": {
+            "vi": "Nâng cấp máy",
+            "en": "Scale up"
+          },
+          "text": {
+            "vi": "Dùng máy mạnh hơn mà vẫn giữ nguyên mã.",
+            "en": "A bigger machine. No code changes."
+          },
+          "see": {
+            "lessonId": "vertical-horizontal",
+            "step": "pool"
+          }
+        },
+        {
+          "title": {
+            "vi": "Thêm máy",
+            "en": "Scale out"
+          },
+          "text": {
+            "vi": "Đặt nhiều máy sau bộ cân bằng tải.",
+            "en": "Several servers behind a load balancer."
+          },
+          "see": {
+            "lessonId": "load-balancing",
+            "step": "front"
+          }
+        },
+        {
+          "title": {
+            "vi": "Tách trạng thái",
+            "en": "Go stateless"
+          },
+          "text": {
+            "vi": "Đưa phiên và tệp ra khỏi máy ứng dụng.",
+            "en": "Sessions and files move out of the servers."
+          },
+          "see": {
+            "lessonId": "stateless",
+            "step": "shared"
+          }
+        },
+        {
+          "title": {
+            "vi": "Tự động co giãn",
+            "en": "Autoscale"
+          },
+          "text": {
+            "vi": "Thêm hoặc bớt máy theo nhu cầu.",
+            "en": "Servers come and go with demand."
+          },
+          "see": {
+            "lessonId": "vertical-horizontal",
+            "step": "autoscale"
+          }
+        },
+        {
+          "title": {
+            "vi": "Dùng bộ nhớ đệm",
+            "en": "Cache"
+          },
+          "text": {
+            "vi": "Giữ kết quả hay dùng trong RAM để giảm tải đọc.",
+            "en": "Hot answers in memory, off the database."
+          },
+          "see": {
+            "lessonId": "caching",
+            "step": "aside"
+          }
+        },
+        {
+          "title": {
+            "vi": "Thêm CDN",
+            "en": "Add a CDN"
+          },
+          "text": {
+            "vi": "Phục vụ tệp từ điểm phân phối gần người dùng.",
+            "en": "Files served from near each user."
+          },
+          "see": {
+            "lessonId": "cdn",
+            "step": "edges"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "lookup",
+      "title": {
+        "vi": "Mở rộng dọc và ngang — So sánh chiều dọc với chiều ngang",
+        "en": "Scale up or out — Up vs out"
+      },
+      "rows": [
+        {
+          "when": {
+            "vi": "Cách làm",
+            "en": "How"
+          },
+          "use": {
+            "vi": "máy mạnh hơn / nhiều máy hơn",
+            "en": "Scale up — A bigger machine. Scale out — More machines"
+          },
+          "see": {
+            "lessonId": "vertical-horizontal",
+            "step": "upgrade"
+          }
+        },
+        {
+          "when": {
+            "vi": "Mã ứng dụng",
+            "en": "Code changes"
+          },
+          "use": {
+            "vi": "giữ nguyên / các máy phải thay thế được nhau",
+            "en": "Scale up — None. Scale out — Servers must be interchangeable"
+          },
+          "see": {
+            "lessonId": "vertical-horizontal",
+            "step": "upgrade"
+          }
+        },
+        {
+          "when": {
+            "vi": "Giới hạn",
+            "en": "Ceiling"
+          },
+          "use": {
+            "vi": "máy lớn nhất / còn tùy tài nguyên dùng chung",
+            "en": "Scale up — The largest available machine. Scale out — Shared resources can still limit growth."
+          },
+          "see": {
+            "lessonId": "vertical-horizontal",
+            "step": "upgrade"
+          }
+        },
+        {
+          "when": {
+            "vi": "Hỏng một máy",
+            "en": "One failure"
+          },
+          "use": {
+            "vi": "ngừng toàn bộ / gián đoạn một phần hoặc không gián đoạn nếu đủ dự phòng",
+            "en": "Scale up — Total outage. Scale out — Partial, or none behind a load balancer"
+          },
+          "see": {
+            "lessonId": "vertical-horizontal",
+            "step": "pool"
+          }
+        },
+        {
+          "when": {
+            "vi": "Tăng công suất",
+            "en": "To grow"
+          },
+          "use": {
+            "vi": "chuyển máy và khởi động lại / thêm máy",
+            "en": "Scale up — Migrate and restart. Scale out — Add a server"
+          },
+          "see": {
+            "lessonId": "vertical-horizontal",
+            "step": "pool"
+          }
+        },
+        {
+          "when": {
+            "vi": "Chi phí",
+            "en": "Cost"
+          },
+          "use": {
+            "vi": "máy cao cấp đắt hơn nhiều / gần tuyến tính theo số máy",
+            "en": "Scale up — A premium at the top. Scale out — Linear"
+          },
+          "see": {
+            "lessonId": "vertical-horizontal",
+            "step": "pool"
+          }
+        }
+      ],
+      "note": {
+        "vi": "Nâng cấp dọc khi còn rẻ và đơn giản, sau đó mở rộng ngang.",
+        "en": "Scale up while it’s cheap and simple, then scale out."
+      }
+    },
+    {
+      "kind": "path",
+      "title": {
+        "vi": "Mở rộng dọc và ngang — Dấu hiệu quá tải",
+        "en": "Scale up or out — What overload looks like"
+      },
+      "steps": [
+        {
+          "title": {
+            "vi": "Bão hòa",
+            "en": "Saturation"
+          },
+          "text": {
+            "vi": "CPU gần 100%.",
+            "en": "CPU near 100%"
+          },
+          "see": {
+            "lessonId": "vertical-horizontal",
+            "step": "surge"
+          }
+        },
+        {
+          "title": {
+            "vi": "Xếp hàng",
+            "en": "Queueing"
+          },
+          "text": {
+            "vi": "Yêu cầu xếp hàng.",
+            "en": "Requests queue up, waiting their turn"
+          },
+          "see": {
+            "lessonId": "vertical-horizontal",
+            "step": "surge"
+          }
+        },
+        {
+          "title": {
+            "vi": "Chờ lâu",
+            "en": "Delay"
+          },
+          "text": {
+            "vi": "Độ trễ tăng.",
+            "en": "Latency climbs"
+          },
+          "see": {
+            "lessonId": "vertical-horizontal",
+            "step": "surge"
+          }
+        },
+        {
+          "title": {
+            "vi": "Hết hạn",
+            "en": "Timeouts"
+          },
+          "text": {
+            "vi": "Xuất hiện lỗi và yêu cầu hết thời gian chờ.",
+            "en": "Timeouts and errors"
+          },
+          "see": {
+            "lessonId": "vertical-horizontal",
+            "step": "surge"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Mở rộng dọc và ngang — Dấu hiệu quá tải · Lưu ý",
+        "en": "Scale up or out — What overload looks like · Notes"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Công suất tính bằng số yêu cầu mỗi giây trước khi CPU, RAM, đĩa hoặc mạng bão hòa.",
+            "en": "A server has a fixed budget of CPU, memory, disk and network. Its capacity is the requests per second it can serve before one of them runs out."
+          },
+          "see": {
+            "lessonId": "vertical-horizontal",
+            "step": "surge"
+          }
+        },
+        {
+          "text": {
+            "vi": "Một máy dù mạnh đến đâu vẫn là điểm lỗi duy nhất nếu nó hỏng là cả dịch vụ dừng.",
+            "en": "Single point of failure: a part whose failure takes everything down. However big it is, one server is always one."
+          },
+          "see": {
+            "lessonId": "vertical-horizontal",
+            "step": "outage"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Mở rộng dọc và ngang — Tự động co giãn",
+        "en": "Scale up or out — Autoscaling"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Đặt các máy không giữ trạng thái sau bộ cân bằng tải.",
+            "en": "Needs interchangeable (stateless) servers behind a load balancer."
+          },
+          "see": {
+            "lessonId": "vertical-horizontal",
+            "step": "autoscale"
+          }
+        },
+        {
+          "text": {
+            "vi": "Ví dụ, đặt mục tiêu CPU trung bình gần 50%.",
+            "en": "Give it a target, such as average CPU near 50%."
+          },
+          "see": {
+            "lessonId": "vertical-horizontal",
+            "step": "autoscale"
+          }
+        },
+        {
+          "text": {
+            "vi": "Giữ ít nhất hai máy để dự phòng.",
+            "en": "Never fewer than two servers, so one can fail."
+          },
+          "see": {
+            "lessonId": "vertical-horizontal",
+            "step": "autoscale"
+          }
+        },
+        {
+          "text": {
+            "vi": "Máy mới mất vài phút để khởi động và làm nóng nên hệ thống phản ứng chậm hơn tải.",
+            "en": "It reacts, it can’t predict: a new server needs minutes to boot and warm up."
+          },
+          "see": {
+            "lessonId": "vertical-horizontal",
+            "step": "autoscale"
+          }
+        },
+        {
+          "text": {
+            "vi": "Tăng máy trước giờ mở bán hoặc phát sóng. Giữ công suất dư cho đợt tăng bất ngờ.",
+            "en": "Known spike (launch, sale, broadcast): scale ahead on a schedule. Unknown: keep headroom."
+          },
+          "see": {
+            "lessonId": "vertical-horizontal",
+            "step": "sale"
+          }
+        },
+        {
+          "text": {
+            "vi": "Nếu tải đỉnh gấp 3–10 lần giờ thấp điểm, giữ nguyên số máy ban ngày sẽ tốn tiền suốt đêm.",
+            "en": "Daily traffic commonly swings 3–10× between peak and trough: without autoscaling you pay for the peak all night."
+          },
+          "see": {
+            "lessonId": "vertical-horizontal",
+            "step": "autoscale"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "lookup",
+      "title": {
+        "vi": "Cân bằng tải — Chọn máy nhận yêu cầu",
+        "en": "Load balancing — How it picks a server"
+      },
+      "rows": [
+        {
+          "when": {
+            "vi": "Luân phiên",
+            "en": "Round robin"
+          },
+          "use": {
+            "vi": "Luân phiên khi máy và yêu cầu tương đương.",
+            "en": "Each server in turn · Equal servers, similar requests"
+          },
+          "see": {
+            "lessonId": "load-balancing",
+            "step": "rotate"
+          }
+        },
+        {
+          "when": {
+            "vi": "Luân phiên có trọng số",
+            "en": "Weighted round robin"
+          },
+          "use": {
+            "vi": "Luân phiên có trọng số để máy mạnh nhận nhiều lượt hơn.",
+            "en": "Bigger servers more often · Mixed server sizes"
+          },
+          "see": {
+            "lessonId": "load-balancing",
+            "step": "rotate"
+          }
+        },
+        {
+          "when": {
+            "vi": "Ít kết nối nhất",
+            "en": "Least connections"
+          },
+          "use": {
+            "vi": "Chọn máy ít kết nối nhất khi thời gian xử lý chênh lệch lớn.",
+            "en": "The server with the fewest requests in flight · Some requests cost far more than others"
+          },
+          "see": {
+            "lessonId": "load-balancing",
+            "step": "least"
+          }
+        },
+        {
+          "when": {
+            "vi": "Phản hồi nhanh nhất",
+            "en": "Least response time"
+          },
+          "use": {
+            "vi": "Chọn máy phản hồi nhanh nhất khi tốc độ máy khác nhau.",
+            "en": "The server answering fastest · Servers differ in speed"
+          },
+          "see": {
+            "lessonId": "load-balancing",
+            "step": "least"
+          }
+        },
+        {
+          "when": {
+            "vi": "Băm IP",
+            "en": "IP hash"
+          },
+          "use": {
+            "vi": "Băm IP để cùng địa chỉ thường về cùng máy.",
+            "en": "The same server for the same IP in a stable pool · A client must keep its server"
+          },
+          "see": {
+            "lessonId": "load-balancing",
+            "step": "rotate"
+          }
+        },
+        {
+          "when": {
+            "vi": "Chọn giữa hai máy",
+            "en": "Power of two choices"
+          },
+          "use": {
+            "vi": "Với cụm lớn, chọn ngẫu nhiên hai máy rồi lấy máy ít bận hơn.",
+            "en": "The less busy of two picked at random · Very large pools"
+          },
+          "see": {
+            "lessonId": "load-balancing",
+            "step": "least"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Cân bằng tải — Duy trì dịch vụ",
+        "en": "Load balancing — Keeping it up"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Cứ vài giây gọi GET /health. Tạm loại máy lỗi liên tiếp và đưa lại vào cụm khi hồi phục.",
+            "en": "Health checks. Probe every server every few seconds (GET /health). Several misses in a row: out of the pool. Recovered: back in."
+          },
+          "see": {
+            "lessonId": "load-balancing",
+            "step": "checks"
+          }
+        },
+        {
+          "text": {
+            "vi": "Hai bộ cân bằng tải dùng chung IP ảo và trao đổi tín hiệu sống.",
+            "en": "Run an active balancer and a standby sharing a virtual IP and exchanging heartbeats."
+          },
+          "see": {
+            "lessonId": "load-balancing",
+            "step": "standby"
+          }
+        },
+        {
+          "text": {
+            "vi": "Bộ dự phòng tiếp quản IP sau vài giây. Dịch vụ đám mây có thể bố trí dự phòng trên nhiều máy và vùng.",
+            "en": "The standby takes over the IP in seconds. Managed cloud balancers can span machines and zones."
+          },
+          "see": {
+            "lessonId": "load-balancing",
+            "step": "takeover"
+          }
+        },
+        {
+          "text": {
+            "vi": "Mọi thành phần mà tất cả yêu cầu đều đi qua cần có dự phòng.",
+            "en": "Anything every request depends on must itself be redundant."
+          },
+          "see": {
+            "lessonId": "load-balancing",
+            "step": "checks"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "lookup",
+      "title": {
+        "vi": "Cân bằng tải — Tầng 4, tầng 7 và triển khai",
+        "en": "Load balancing — Layer 4, layer 7 and deploys"
+      },
+      "rows": [
+        {
+          "when": {
+            "vi": "Thông tin đọc được",
+            "en": "Sees"
+          },
+          "use": {
+            "vi": "Tầng 4 đọc IP và cổng, tầng 7 đọc yêu cầu HTTP.",
+            "en": "Layer 4 — IP addresses and ports. Layer 7 — The HTTP request"
+          },
+          "see": {
+            "lessonId": "load-balancing",
+            "step": "path"
+          }
+        },
+        {
+          "when": {
+            "vi": "Định tuyến",
+            "en": "Routes by"
+          },
+          "use": {
+            "vi": "Tầng 4 định tuyến theo kết nối, tầng 7 theo đường dẫn, tên máy, tiêu đề hoặc cookie.",
+            "en": "Layer 4 — Connection. Layer 7 — Path, host, header, cookie"
+          },
+          "see": {
+            "lessonId": "load-balancing",
+            "step": "path"
+          }
+        },
+        {
+          "when": {
+            "vi": "Khả năng bổ sung",
+            "en": "Also"
+          },
+          "use": {
+            "vi": "Tầng 4 chuyển cả kết nối, tầng 7 có thể kết thúc TLS, lưu đệm và nén.",
+            "en": "Layer 4 — Forwards whole connections. Layer 7 — Ends TLS, caches, compresses"
+          },
+          "see": {
+            "lessonId": "load-balancing",
+            "step": "path"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Cân bằng tải — Tầng 4, tầng 7 và triển khai · Lưu ý",
+        "en": "Load balancing — Layer 4, layer 7 and deploys · Notes"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Triển khai cuốn chiếu bằng cách ngừng nhận việc mới, chờ xong việc cũ, cập nhật rồi kiểm tra trước khi đưa từng máy trở lại.",
+            "en": "Rolling deploy: drain one server (in-flight requests finish), update it, pass the health check, rejoin. Repeat."
+          },
+          "see": {
+            "lessonId": "load-balancing",
+            "step": "drain"
+          }
+        },
+        {
+          "text": {
+            "vi": "Triển khai xanh lam–xanh lục dùng hai cụm hoàn chỉnh để chuyển toàn bộ tải và chuyển lại khi cần.",
+            "en": "Blue-green: bring up a full second pool, switch over at once, and back if anything looks wrong."
+          },
+          "see": {
+            "lessonId": "load-balancing",
+            "step": "path"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "lookup",
+      "title": {
+        "vi": "Dịch vụ không lưu trạng thái — Nơi lưu trạng thái",
+        "en": "Stateless services — Where the state goes"
+      },
+      "rows": [
+        {
+          "when": {
+            "vi": "Danh tính",
+            "en": "Who is signed in"
+          },
+          "use": {
+            "vi": "Danh tính đăng nhập nằm trong JWT có chữ ký hoặc kho phiên chung.",
+            "en": "A signed token (JWT), or a shared session store"
+          },
+          "see": {
+            "lessonId": "stateless",
+            "step": "shared"
+          }
+        },
+        {
+          "when": {
+            "vi": "Giỏ hàng",
+            "en": "Carts, anything that must change at once"
+          },
+          "use": {
+            "vi": "Giỏ hàng và dữ liệu cần đổi ngay nằm trong kho phiên chung như Redis.",
+            "en": "A shared session store (often Redis)"
+          },
+          "see": {
+            "lessonId": "stateless",
+            "step": "shared"
+          }
+        },
+        {
+          "when": {
+            "vi": "Tệp",
+            "en": "Uploads and generated files"
+          },
+          "use": {
+            "vi": "Tệp tải lên hoặc tạo mới nằm trong kho đối tượng như S3, Cloud Storage hay Azure Blob.",
+            "en": "Object storage (S3, Cloud Storage, Azure Blob)"
+          },
+          "see": {
+            "lessonId": "stateless",
+            "step": "objects"
+          }
+        },
+        {
+          "when": {
+            "vi": "Dữ liệu nghiệp vụ",
+            "en": "Business data"
+          },
+          "use": {
+            "vi": "Dữ liệu nghiệp vụ nằm trong cơ sở dữ liệu.",
+            "en": "The database"
+          },
+          "see": {
+            "lessonId": "stateless",
+            "step": "shared"
+          }
+        },
+        {
+          "when": {
+            "vi": "Dữ liệu cục bộ",
+            "en": "A server’s memory and disk"
+          },
+          "use": {
+            "vi": "RAM và đĩa cục bộ chỉ giữ dữ liệu có thể bỏ sau yêu cầu.",
+            "en": "Nothing that must outlive the request"
+          },
+          "see": {
+            "lessonId": "stateless",
+            "step": "disk"
+          }
+        }
+      ],
+      "note": {
+        "vi": "Nếu bỏ một máy ngay bây giờ, người dùng có nhận ra không?",
+        "en": "The test: could you delete any server right now without a user noticing?"
+      }
+    },
+    {
+      "kind": "lookup",
+      "title": {
+        "vi": "Dịch vụ không lưu trạng thái — Kho phiên chung và token có chữ ký",
+        "en": "Stateless services — Session store or token"
+      },
+      "rows": [
+        {
+          "when": {
+            "vi": "Mỗi yêu cầu",
+            "en": "Per request"
+          },
+          "use": {
+            "vi": "Kho phiên cần thêm một lượt truy cập khoảng 1 ms. Token chỉ cần kiểm tra chữ ký tại chỗ.",
+            "en": "Shared store — One extra hop, about 1 ms. Signed token — Check the signature"
+          },
+          "see": {
+            "lessonId": "stateless",
+            "step": "shared"
+          }
+        },
+        {
+          "when": {
+            "vi": "Thu hồi phiên",
+            "en": "Cancel a login"
+          },
+          "use": {
+            "vi": "Kho phiên cho phép thu hồi ngay. Token tự chứa thường còn hiệu lực đến khi hết hạn.",
+            "en": "Shared store — At once. Signed token — Usually valid until expiry without a revocation check"
+          },
+          "see": {
+            "lessonId": "stateless",
+            "step": "token"
+          }
+        },
+        {
+          "when": {
+            "vi": "Kích thước",
+            "en": "Size"
+          },
+          "use": {
+            "vi": "Kho chung chứa được nhiều dữ liệu hơn. Token phải nhỏ vì đi theo mỗi yêu cầu.",
+            "en": "Shared store — Anything. Signed token — Small: it travels with every request"
+          },
+          "see": {
+            "lessonId": "stateless",
+            "step": "token"
+          }
+        },
+        {
+          "when": {
+            "vi": "Ứng dụng",
+            "en": "Good for"
+          },
+          "use": {
+            "vi": "Dùng kho chung cho giỏ hàng và phiên cần thu hồi, token cho danh tính.",
+            "en": "Shared store — Carts, logins you must revoke. Signed token — Identity"
+          },
+          "see": {
+            "lessonId": "stateless",
+            "step": "token"
+          }
+        }
+      ],
+      "note": {
+        "vi": "Có thể kết hợp cả hai, đưa dữ liệu lớn hoặc cần đổi ngay vào kho chung.",
+        "en": "A common split: tokens for who you are, a store for anything big or that must change instantly."
+      }
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Dịch vụ không lưu trạng thái — Gắn phiên vào máy",
+        "en": "Stateless services — Sticky sessions"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Bộ cân bằng tải luôn đưa người dùng về máy ban đầu. Cách này dễ bật mà không sửa mã.",
+            "en": "The load balancer pins each user to the server they started on. Quick to switch on, no code changes, and it hides the problem instead of fixing it:"
+          },
+          "see": {
+            "lessonId": "stateless",
+            "step": "sticky"
+          }
+        },
+        {
+          "text": {
+            "vi": "Máy quá tải khó chia việc cho máy rảnh.",
+            "en": "Pinned users can’t be moved: a crowded server stays crowded while others idle."
+          },
+          "see": {
+            "lessonId": "stateless",
+            "step": "sticky"
+          }
+        },
+        {
+          "text": {
+            "vi": "Máy hỏng làm mất phiên cục bộ.",
+            "en": "When a server dies, its users lose their sessions."
+          },
+          "see": {
+            "lessonId": "stateless",
+            "step": "crash"
+          }
+        },
+        {
+          "text": {
+            "vi": "Việc rút máy để tự động thu nhỏ cụm trở nên khó khăn.",
+            "en": "Servers can’t be removed freely, so autoscaling is off the table."
+          },
+          "see": {
+            "lessonId": "stateless",
+            "step": "sticky"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "path",
+      "title": {
+        "vi": "Bộ nhớ đệm — Đọc qua bộ nhớ đệm",
+        "en": "Caching — Cache-aside"
+      },
+      "steps": [
+        {
+          "title": {
+            "vi": "Tra cứu",
+            "en": "Lookup"
+          },
+          "text": {
+            "vi": "Tra bộ nhớ đệm trước.",
+            "en": "Look in the cache."
+          },
+          "see": {
+            "lessonId": "caching",
+            "step": "aside"
+          }
+        },
+        {
+          "title": {
+            "vi": "Trúng",
+            "en": "Hit"
+          },
+          "text": {
+            "vi": "Nếu có, trả ngay trong khoảng 1 ms.",
+            "en": "Hit: return it. About 1 ms."
+          },
+          "see": {
+            "lessonId": "caching",
+            "step": "aside"
+          }
+        },
+        {
+          "title": {
+            "vi": "Trượt",
+            "en": "Miss"
+          },
+          "text": {
+            "vi": "Nếu thiếu, đọc cơ sở dữ liệu trong khoảng 20 ms.",
+            "en": "Miss: read the database. About 20 ms."
+          },
+          "see": {
+            "lessonId": "caching",
+            "step": "aside"
+          }
+        },
+        {
+          "title": {
+            "vi": "Lưu bản sao",
+            "en": "Fill"
+          },
+          "text": {
+            "vi": "Lưu bản sao kèm thời hạn TTL.",
+            "en": "Save a copy in the cache, with a TTL."
+          },
+          "see": {
+            "lessonId": "caching",
+            "step": "expire"
+          }
+        }
+      ],
+      "note": {
+        "vi": "Khi ghi, cập nhật cơ sở dữ liệu rồi xóa khóa đệm. Hai lần ghi đè đua nhau có thể để lại giá trị cũ.",
+        "en": "On a write: update the database, then delete the cached copy. Don’t overwrite it: two writes racing each other can leave the older value behind."
+      }
+    },
+    {
+      "kind": "numbers",
+      "title": {
+        "vi": "Bộ nhớ đệm — Tỷ lệ trúng",
+        "en": "Caching — Hit rate"
+      },
+      "rows": [
+        {
+          "label": {
+            "vi": "Trúng 80%",
+            "en": "80% hits"
+          },
+          "value": {
+            "vi": "4,8 ms",
+            "en": "4.8 ms"
+          },
+          "see": {
+            "lessonId": "caching",
+            "step": "hits"
+          }
+        },
+        {
+          "label": {
+            "vi": "Trúng 95%",
+            "en": "95% hits"
+          },
+          "value": {
+            "vi": "khoảng 2 ms",
+            "en": "≈ 2 ms"
+          },
+          "see": {
+            "lessonId": "caching",
+            "step": "hits"
+          }
+        },
+        {
+          "label": {
+            "vi": "Trúng 99%",
+            "en": "99% hits"
+          },
+          "value": {
+            "vi": "khoảng 1,2 ms",
+            "en": "≈ 1.2 ms"
+          },
+          "see": {
+            "lessonId": "caching",
+            "step": "hits"
+          }
+        }
+      ],
+      "note": {
+        "vi": "Thời gian đọc trung bình bằng tỷ lệ trúng × 1 ms + tỷ lệ trượt × 20 ms. Từ 80% lên 95%, tỷ lệ trượt giảm từ 20% xuống 5%, số lần đọc cơ sở dữ liệu còn một phần tư. Chọn đúng dữ liệu, đủ RAM và TTL đủ dài để tái sử dụng. Có thể chỉ 10% dữ liệu phục vụ 90% lượt đọc.",
+        "en": "Mean read time = hit rate × 1 ms + miss rate × 20 ms. Raising the hit rate from 80% to 95% cuts misses from 20% to 5%, leaving a quarter of the database reads. Size the cache for frequently used keys and keep entries long enough for reuse. A hot 10% of data may serve 90% of reads."
+      }
+    },
+    {
+      "kind": "lookup",
+      "title": {
+        "vi": "Bộ nhớ đệm — Giữ dữ liệu mới và gọn",
+        "en": "Caching — Fresh and small"
+      },
+      "rows": [
+        {
+          "when": {
+            "vi": "Xóa khi ghi",
+            "en": "Invalidate on write"
+          },
+          "use": {
+            "vi": "Xóa khóa đệm khi ghi dữ liệu mới.",
+            "en": "Deletes the key when its data changes"
+          },
+          "see": {
+            "lessonId": "caching",
+            "step": "expire"
+          }
+        },
+        {
+          "when": {
+            "vi": "TTL",
+            "en": "TTL"
+          },
+          "use": {
+            "vi": "TTL giúp dữ liệu cũ tự hết hạn sau vài giây với giá và tồn kho hoặc vài giờ với mô tả.",
+            "en": "The safety net: stale entries expire by themselves. Seconds for prices and stock, hours for descriptions"
+          },
+          "see": {
+            "lessonId": "caching",
+            "step": "expire"
+          }
+        },
+        {
+          "when": {
+            "vi": "LRU",
+            "en": "LRU eviction"
+          },
+          "use": {
+            "vi": "Khi đầy, LRU loại mục lâu nhất chưa dùng.",
+            "en": "Memory is full: drop the entry used least recently. The usual choice"
+          },
+          "see": {
+            "lessonId": "caching",
+            "step": "evict"
+          }
+        },
+        {
+          "when": {
+            "vi": "LFU",
+            "en": "LFU eviction"
+          },
+          "use": {
+            "vi": "LFU loại mục ít dùng nhất, giúp giữ mục phổ biến khi có nhiều lượt đọc một lần.",
+            "en": "Drop the entry used least often. Better when a burst of one-off reads would push out the favourites"
+          },
+          "see": {
+            "lessonId": "caching",
+            "step": "evict"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "lookup",
+      "title": {
+        "vi": "Bộ nhớ đệm — Sự cố bộ nhớ đệm",
+        "en": "Caching — When a cache goes wrong"
+      },
+      "rows": [
+        {
+          "when": {
+            "vi": "Dồn truy vấn",
+            "en": "A hot key expires and the database gets a wall of identical queries"
+          },
+          "use": {
+            "vi": "Khóa nóng hết hạn gây dồn truy vấn. Cho một yêu cầu nạp lại, làm mới sớm và thêm độ lệch ngẫu nhiên vào TTL.",
+            "en": "Stampede · Let one request refill it while the rest wait. Refresh hot keys before they expire. Add jitter to TTLs"
+          },
+          "see": {
+            "lessonId": "caching",
+            "step": "rush"
+          }
+        },
+        {
+          "when": {
+            "vi": "Nhiều yêu cầu cùng nạp một khóa",
+            "en": "Concurrent fills for one key"
+          },
+          "why": {
+            "vi": "Khóa nóng vừa hết hạn",
+            "en": "A hot key just expired"
+          },
+          "use": {
+            "vi": "Gom các lượt nạp thành một",
+            "en": "Coalesce fills into one request"
+          },
+          "see": {
+            "lessonId": "caching",
+            "step": "merge"
+          }
+        },
+        {
+          "when": {
+            "vi": "Truy vấn xuyên bộ đệm",
+            "en": "Requests for things that don’t exist always reach the database"
+          },
+          "use": {
+            "vi": "Khóa không tồn tại luôn chạm cơ sở dữ liệu. Lưu ngắn hạn kết quả không tìm thấy và lọc bằng Bloom.",
+            "en": "Penetration · Cache “not found” too, briefly. Screen impossible keys with a Bloom filter"
+          },
+          "see": {
+            "lessonId": "caching",
+            "step": "absent"
+          }
+        },
+        {
+          "when": {
+            "vi": "Tra nhiều lần cùng khóa thiếu",
+            "en": "Repeated reads of one missing key"
+          },
+          "why": {
+            "vi": "Chỉ lưu kết quả tìm thấy",
+            "en": "Only successful results are cached"
+          },
+          "use": {
+            "vi": "Lưu ngắn hạn kết quả không tìm thấy",
+            "en": "Cache negative results briefly"
+          },
+          "see": {
+            "lessonId": "caching",
+            "step": "negative"
+          }
+        },
+        {
+          "when": {
+            "vi": "Dữ liệu cũ",
+            "en": "Users see the old value after an update"
+          },
+          "use": {
+            "vi": "Đọc thấy giá trị cũ sau khi sửa. Xóa khi ghi và đặt TTL dự phòng.",
+            "en": "Stale data · Invalidate on write, with a TTL as backup"
+          },
+          "see": {
+            "lessonId": "caching",
+            "step": "stale"
+          }
+        },
+        {
+          "when": {
+            "vi": "Bản cũ tồn tại quá lâu",
+            "en": "Stale copies linger"
+          },
+          "why": {
+            "vi": "Thiếu hạn dùng dự phòng",
+            "en": "No expiry fallback"
+          },
+          "use": {
+            "vi": "Đặt TTL phù hợp với độ mới cần thiết",
+            "en": "Set a TTL that reflects freshness needs"
+          },
+          "see": {
+            "lessonId": "caching",
+            "step": "expire"
+          }
+        },
+        {
+          "when": {
+            "vi": "Lộ dữ liệu cá nhân",
+            "en": "Someone is shown another user’s page"
+          },
+          "use": {
+            "vi": "Lộ trang cá nhân do dùng chung bộ đệm. Đặt Cache-Control: private hoặc no-store.",
+            "en": "A shared cache holding personal data · Cache-Control: private or no-store on anything personal"
+          },
+          "see": {
+            "lessonId": "cdn",
+            "step": "private"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "numbers",
+      "title": {
+        "vi": "Bộ nhớ đệm — Các tầng có thể trả lời",
+        "en": "Caching — Where a read can stop"
+      },
+      "rows": [
+        {
+          "label": {
+            "vi": "Trình duyệt từng người dùng",
+            "en": "Browser cache"
+          },
+          "value": {
+            "vi": "0 ms",
+            "en": "0 ms · per user"
+          },
+          "see": {
+            "lessonId": "caching",
+            "step": "layers"
+          }
+        },
+        {
+          "label": {
+            "vi": "Điểm CDN trong thành phố",
+            "en": "CDN edge"
+          },
+          "value": {
+            "vi": "khoảng 10 ms",
+            "en": "~10 ms · per city"
+          },
+          "see": {
+            "lessonId": "caching",
+            "step": "layers"
+          }
+        },
+        {
+          "label": {
+            "vi": "RAM của tiến trình trên từng máy",
+            "en": "In-process memory"
+          },
+          "value": {
+            "vi": "gần 0 ms",
+            "en": "~0 ms · per server"
+          },
+          "see": {
+            "lessonId": "caching",
+            "step": "layers"
+          }
+        },
+        {
+          "label": {
+            "vi": "Bộ đệm chung",
+            "en": "Shared cache"
+          },
+          "value": {
+            "vi": "khoảng 1 ms",
+            "en": "~1 ms"
+          },
+          "see": {
+            "lessonId": "caching",
+            "step": "layers"
+          }
+        },
+        {
+          "label": {
+            "vi": "Cơ sở dữ liệu",
+            "en": "Database"
+          },
+          "value": {
+            "vi": "khoảng 20 ms",
+            "en": "~20 ms"
+          },
+          "see": {
+            "lessonId": "caching",
+            "step": "layers"
+          }
+        }
+      ],
+      "note": {
+        "vi": "Càng gần người dùng, đọc trúng càng nhanh và rẻ nhưng việc xóa bản cũ càng khó.",
+        "en": "The closer to the user, the faster and cheaper the hit, and the harder it is to invalidate."
+      }
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Phân phối nội dung — Tệp phù hợp với CDN",
+        "en": "Content delivery — What goes on a CDN"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Ảnh, mã JavaScript, CSS và video dùng chung có thể chiếm từ 90% dung lượng trang.",
+            "en": "Yes: images, scripts, stylesheets, video. The same bytes for everyone, and often 90% or more of a page."
+          },
+          "see": {
+            "lessonId": "cdn",
+            "step": "assets"
+          }
+        },
+        {
+          "text": {
+            "vi": "Nội dung cá nhân cần Cache-Control: private hoặc no-store.",
+            "en": "No: anything that depends on who is asking. Mark it Cache-Control: private or no-store."
+          },
+          "see": {
+            "lessonId": "cdn",
+            "step": "private"
+          }
+        },
+        {
+          "text": {
+            "vi": "Điểm biên ban đầu trống. Lần đầu nó lấy tệp từ máy gốc và lưu lại cho các lượt sau.",
+            "en": "Edges start empty. The first request for a file misses: the edge fetches it from your origin, keeps a copy, and serves everyone after that."
+          },
+          "see": {
+            "lessonId": "cdn",
+            "step": "cold"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "lookup",
+      "title": {
+        "vi": "Phân phối nội dung — Xóa bản đệm hay đổi tên theo phiên bản",
+        "en": "Content delivery — Updating a cached file"
+      },
+      "rows": [
+        {
+          "when": {
+            "vi": "Cách làm",
+            "en": "How"
+          },
+          "use": {
+            "vi": "Yêu cầu CDN xóa tệp hoặc đưa mã băm vào tên như logo.3f9a.png.",
+            "en": "Purge — Tell the CDN to drop the file. New name per version — A hash of the contents in the name: logo.3f9a.png"
+          },
+          "see": {
+            "lessonId": "cdn",
+            "step": "stale"
+          }
+        },
+        {
+          "when": {
+            "vi": "Bản trong trình duyệt",
+            "en": "Browsers’ own copies"
+          },
+          "use": {
+            "vi": "CDN không xóa được bản trong trình duyệt. Tên mới khiến trình duyệt tải tệp mới.",
+            "en": "Purge — Out of reach. New name per version — A new name is a new file"
+          },
+          "see": {
+            "lessonId": "cdn",
+            "step": "version"
+          }
+        },
+        {
+          "when": {
+            "vi": "Tự động hóa",
+            "en": "Someone must remember"
+          },
+          "use": {
+            "vi": "Phải nhớ xóa mỗi lần, còn công cụ xây dựng có thể tự đổi tên.",
+            "en": "Purge — Every time. New name per version — Never: the build tool does it"
+          },
+          "see": {
+            "lessonId": "cdn",
+            "step": "version"
+          }
+        },
+        {
+          "when": {
+            "vi": "Thời hạn",
+            "en": "Cache for"
+          },
+          "use": {
+            "vi": "Nếu giữ tên, đặt hạn ngắn. Tên theo phiên bản có thể lưu một năm.",
+            "en": "Purge — Not long, to be safe. New name per version — A year"
+          },
+          "see": {
+            "lessonId": "cdn",
+            "step": "version"
+          }
+        }
+      ],
+      "note": {
+        "vi": "HTML cần hạn ngắn hoặc không lưu đệm để luôn trỏ đến tên mới.",
+        "en": "The HTML stays short-lived, or uncached, and points at the latest names."
+      }
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Phân phối nội dung — CDN khi tải lớn",
+        "en": "Content delivery — At scale"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Khứ hồi từ Virginia đến London khoảng 75 ms, đến Sydney khoảng 200 ms, còn đến điểm biên gần chỉ khoảng 10 ms.",
+            "en": "Distance is latency. Virginia to London is about 75 ms a round trip, to Sydney about 200 ms. From a nearby edge: about 10 ms."
+          },
+          "see": {
+            "lessonId": "cdn",
+            "step": "distance"
+          }
+        },
+        {
+          "text": {
+            "vi": "Điểm biên có thể hấp thụ phần lớn đợt tăng tải 20 lần và giúp giảm tải khi có lưu lượng độc hại.",
+            "en": "Spikes land on the edge. A 20× surge is mostly answered by edges around the world. So are floods of malicious traffic."
+          },
+          "see": {
+            "lessonId": "cdn",
+            "step": "spike"
+          }
+        },
+        {
+          "text": {
+            "vi": "Hàng trăm điểm biên có thể cùng thiếu tệp mới. Một tầng đệm trước máy gốc có thể gom thành một lượt lấy.",
+            "en": "Origin shield. With hundreds of edges, a new file misses once per edge. A mid-tier cache in front of the origin turns that into one fetch."
+          },
+          "see": {
+            "lessonId": "cdn",
+            "step": "shield"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "numbers",
+      "title": {
+        "vi": "Các con số cần nhớ",
+        "en": "Numbers to remember"
+      },
+      "note": {
+        "vi": "Các mốc minh họa của bảng tra có thể khác tình huống trong mô phỏng.",
+        "en": "These reference examples may use different assumptions from the simulations."
+      },
+      "rows": [
+        {
+          "label": {
+            "vi": "Đọc trúng bộ đệm",
+            "en": "a cache hit"
+          },
+          "value": {
+            "vi": "≈ 1 ms",
+            "en": "≈ 1 ms"
+          },
+          "see": {
+            "lessonId": "caching",
+            "step": "aside"
+          }
+        },
+        {
+          "label": {
+            "vi": "Đọc cơ sở dữ liệu",
+            "en": "a database read"
+          },
+          "value": {
+            "vi": "≈ 20 ms",
+            "en": "≈ 20 ms"
+          },
+          "see": {
+            "lessonId": "caching",
+            "step": "aside"
+          }
+        },
+        {
+          "label": {
+            "vi": "Lấy tệp ở điểm CDN gần",
+            "en": "a file from a nearby CDN edge"
+          },
+          "value": {
+            "vi": "≈ 10 ms",
+            "en": "≈ 10 ms"
+          },
+          "see": {
+            "lessonId": "cdn",
+            "step": "edges"
+          },
+          "note": {
+            "vi": "Ví dụ trong bài dùng 12 ms ở Luân Đôn và 15 ms ở Sydney.",
+            "en": "The lesson uses 12 ms in London and 15 ms in Sydney."
+          }
+        },
+        {
+          "label": {
+            "vi": "Khứ hồi từ Virginia tới London và Sydney",
+            "en": "a round trip from Virginia to London · Sydney"
+          },
+          "value": {
+            "vi": "75 · 200 ms",
+            "en": "75 · 200 ms"
+          },
+          "see": {
+            "lessonId": "cdn",
+            "step": "distance"
+          },
+          "note": {
+            "vi": "Đây là thời gian khứ hồi trên mạng. Trong bài CDN, toàn bộ yêu cầu ảnh mất 80 ms ở Luân Đôn và 210 ms ở Sydney.",
+            "en": "These are network round trips. The CDN lesson models full image requests of 80 ms in London and 210 ms in Sydney."
+          }
+        },
+        {
+          "label": {
+            "vi": "Khởi động và làm nóng máy mới",
+            "en": "for a new server to boot and warm up"
+          },
+          "value": {
+            "vi": "≈ 3 phút",
+            "en": "≈ 3 min"
+          },
+          "see": {
+            "lessonId": "vertical-horizontal",
+            "step": "sale"
+          }
+        },
+        {
+          "label": {
+            "vi": "Tải đỉnh so với giờ vắng nhất",
+            "en": "daily peak against the quietest hour"
+          },
+          "value": {
+            "vi": "3–10×",
+            "en": "3–10×"
+          },
+          "see": {
+            "lessonId": "vertical-horizontal",
+            "step": "night"
+          }
+        },
+        {
+          "label": {
+            "vi": "Tỷ lệ byte dùng chung của trang",
+            "en": "of a page’s bytes are the same for everyone"
+          },
+          "value": {
+            "vi": "90%+",
+            "en": "90%+"
+          },
+          "see": {
+            "lessonId": "cdn",
+            "step": "assets"
+          }
+        },
+        {
+          "label": {
+            "vi": "Mỗi khóa trong bộ lọc Bloom với tỷ lệ dương tính giả 1%",
+            "en": "per key for a Bloom filter with 1% false positives"
+          },
+          "value": {
+            "vi": "10 bit",
+            "en": "10 bits"
+          },
+          "see": {
+            "lessonId": "caching",
+            "step": "negative"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "lookup",
+      "title": {
+        "vi": "Tra cứu theo dấu hiệu",
+        "en": "If you see this"
+      },
+      "rows": [
+        {
+          "when": {
+            "vi": "CPU 100%, hàng đợi dài và độ trễ tăng",
+            "en": "CPU at 100%, queues and latency growing"
+          },
+          "why": {
+            "vi": "Hết công suất",
+            "en": "Out of capacity"
+          },
+          "use": {
+            "vi": "Nâng cấp máy rồi thêm máy",
+            "en": "Scale up, then out"
+          },
+          "see": {
+            "lessonId": "vertical-horizontal",
+            "step": "surge"
+          }
+        },
+        {
+          "when": {
+            "vi": "Một máy quá tải, các máy khác rảnh",
+            "en": "One server swamped while the others idle"
+          },
+          "why": {
+            "vi": "Chia tải không đều hoặc yêu cầu nặng nhẹ khác nhau",
+            "en": "Traffic isn’t spread, or round robin is meeting uneven requests"
+          },
+          "use": {
+            "vi": "Cân bằng theo số kết nối ít nhất",
+            "en": "A load balancer. Least connections"
+          },
+          "see": {
+            "lessonId": "load-balancing",
+            "step": "hotspot"
+          }
+        },
+        {
+          "when": {
+            "vi": "Yêu cầu nặng dồn vào một máy",
+            "en": "Heavy requests pile up on one server"
+          },
+          "why": {
+            "vi": "Luân phiên chỉ chia đều số lượt",
+            "en": "Round robin balances counts alone"
+          },
+          "use": {
+            "vi": "Chọn máy ít kết nối nhất",
+            "en": "Prefer least connections"
+          },
+          "see": {
+            "lessonId": "load-balancing",
+            "step": "heavy"
+          }
+        },
+        {
+          "when": {
+            "vi": "Trang ngừng dù máy chủ khỏe",
+            "en": "The site is down but every server is healthy"
+          },
+          "why": {
+            "vi": "Bộ cân bằng tải là điểm lỗi duy nhất",
+            "en": "The load balancer is a single point of failure"
+          },
+          "use": {
+            "vi": "Dùng máy dự phòng chung IP ảo",
+            "en": "A standby sharing a virtual IP"
+          },
+          "see": {
+            "lessonId": "load-balancing",
+            "step": "lost"
+          }
+        },
+        {
+          "when": {
+            "vi": "Người dùng bất chợt bị đăng xuất",
+            "en": "Users are signed out at random"
+          },
+          "why": {
+            "vi": "Phiên chỉ nằm trên một máy",
+            "en": "Sessions kept in one server’s memory"
+          },
+          "use": {
+            "vi": "Dùng kho phiên chung hoặc token có chữ ký",
+            "en": "A shared session store, or signed tokens"
+          },
+          "see": {
+            "lessonId": "stateless",
+            "step": "rotate"
+          }
+        },
+        {
+          "when": {
+            "vi": "Ảnh lúc hiện lúc mất",
+            "en": "Broken images on some page loads"
+          },
+          "why": {
+            "vi": "Tệp nằm trên đĩa của một máy",
+            "en": "Files saved to one server’s disk"
+          },
+          "use": {
+            "vi": "Dùng kho đối tượng",
+            "en": "Object storage"
+          },
+          "see": {
+            "lessonId": "stateless",
+            "step": "disk"
+          }
+        },
+        {
+          "when": {
+            "vi": "Lỗi trong vài phút đầu mở bán",
+            "en": "Errors for the first minutes of a sale"
+          },
+          "why": {
+            "vi": "Hệ thống tăng máy sau khi tải đã tăng",
+            "en": "Autoscaling reacts after the spike"
+          },
+          "use": {
+            "vi": "Lên lịch tăng trước và giữ dự phòng",
+            "en": "Scale ahead on a schedule. Keep headroom"
+          },
+          "see": {
+            "lessonId": "vertical-horizontal",
+            "step": "sale"
+          }
+        },
+        {
+          "when": {
+            "vi": "Cơ sở dữ liệu gần 100% vì đọc lặp",
+            "en": "The database near 100%, on the same reads"
+          },
+          "why": {
+            "vi": "Mọi lần đọc đều chạm cơ sở dữ liệu",
+            "en": "Every read reaches the database"
+          },
+          "use": {
+            "vi": "Đặt bộ đệm phía trước",
+            "en": "A cache in front"
+          },
+          "see": {
+            "lessonId": "caching",
+            "step": "direct"
+          }
+        },
+        {
+          "when": {
+            "vi": "Gần thì nhanh, xa thì chậm",
+            "en": "Fast nearby, slow far away"
+          },
+          "why": {
+            "vi": "Mọi tệp đều đến từ một máy gốc ở xa",
+            "en": "Every byte comes from one distant origin"
+          },
+          "use": {
+            "vi": "Dùng CDN",
+            "en": "A CDN"
+          },
+          "see": {
+            "lessonId": "cdn",
+            "step": "distance"
+          }
+        },
+        {
+          "when": {
+            "vi": "Đã cập nhật nhưng vẫn thấy tệp cũ",
+            "en": "A new file is live but people still get the old one"
+          },
+          "why": {
+            "vi": "Điểm biên và trình duyệt giữ bản cũ quá lâu",
+            "en": "Long-lived copies on edges and in browsers"
+          },
+          "use": {
+            "vi": "Đổi tên theo phiên bản",
+            "en": "A new file name for every version"
+          },
+          "see": {
+            "lessonId": "cdn",
+            "step": "stale"
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — Scaling",
+      "url": "https://designed-to-scale.vercel.app/",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Microsoft Azure Architecture Center — Autoscaling guidance",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/best-practices/auto-scaling",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Using nginx as HTTP load balancer",
+      "url": "https://nginx.org/en/docs/http/load_balancing.html",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "The Twelve-Factor App — VI. Processes",
+      "url": "https://12factor.net/processes",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Microsoft Azure Architecture Center — Cache-Aside Pattern",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Amazon CloudFront — How CloudFront delivers content",
+      "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

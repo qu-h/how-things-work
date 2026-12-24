@@ -1,0 +1,46 @@
+## Learning objectives
+
+- Predict availability under a signing threshold.
+- Recognize a shared source of error.
+- Compare instruction effects with intent.
+
+## Prerequisites
+
+Review Signatures and Keys, Wallets & Seed Phrases. Imagine an exchange processing withdrawals for many customers.
+
+## Theory
+
+A withdrawal passes through three interpretations. The customer expresses intent, software constructs an instruction and a device presents it for approval. A valid signature binds the signed data. Checking intent requires an independent comparison with the original request.
+
+A signing threshold defines the minimum approval count. Independence depends on both key administration and the evidence each signer uses.
+
+## Step by step
+
+1. **Who can move funds?** — Find where a customer request becomes a signing instruction.
+2. **The Mt. Gox shortfall** — Identify the two totals to reconcile beyond one wallet balance.
+3. **Separate reserves** — Identify the funds that require separate release approval.
+4. **The Bitfinex trail** — Distinguish tracing funds from reversing a transfer.
+5. **Two out of three** — Count the remaining signers after one becomes unavailable.
+6. **Ronin and concentrated control** — Compare key count with the number of independent operators.
+7. **Separate administration** — Identify a shared permission that could undermine independence.
+8. **Bybit and a misleading request** — Distinguish transferring funds from changing wallet control.
+9. **Three people, one source** — Count evidence sources instead of approvers.
+10. **Read before signing** — Decide whether to approve a correct amount with unexpected permission changes.
+11. **One file on a workstation** — Choose where to handle email separately from signing.
+12. **Before and after approval** — Match each control to when it can detect a discrepancy.
+
+## Experiment
+
+At step 5 let one signer be absent. Two remain, enough for approval. At step 9 bring all three back but give them the same faulty display. Record possible signature count and independent evidence sources separately. At step 10 add a separate decoding channel and identify which discrepancy it might reveal.
+
+## Common misconceptions
+
+Cold storage reduces online key exposure. When custodians actively approve an instruction, its meaning still needs review. A public ledger provides no automatic refund.
+
+## Glossary
+
+Custody means holding assets for others. A hot wallet can sign online. A cold wallet keeps keys offline. Reconciliation compares independent records for discrepancies.
+
+## Model limitations
+
+The reserve symbol stands for several approval mechanisms. Ronin bridge validation differs from Bitcoin wallet signatures. The three-signer example illustrates shared dependence and omits details of Bybit’s architecture.

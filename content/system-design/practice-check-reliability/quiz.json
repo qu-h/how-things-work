@@ -1,0 +1,486 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "practice-check-reliability",
+  "questions": [
+    {
+      "id": "chain",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Một yêu cầu cần bộ cân bằng tải, máy ứng dụng và cơ sở dữ liệu. Mỗi thành phần sẵn sàng 99,9% và hỏng độc lập. Độ sẵn sàng của cả chuỗi xấp xỉ bao nhiêu?",
+        "en": "A load balancer, app server and database are all required. Each is independently available 99.9% of the time. What is the approximate availability of the chain?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "99,999%",
+            "en": "99.999%"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "99,9%",
+            "en": "99.9%"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "99,7%",
+            "en": "99.7%"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "97%",
+            "en": "97%"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Cần cả ba cùng hoạt động nên nhân 0,999 × 0,999 × 0,999 ≈ 0,997. Trong một năm 365 ngày, thời gian gián đoạn kỳ vọng khoảng 26 giờ. Xem bài Dự phòng và chuyển đổi khi gặp sự cố, bước 1.",
+        "en": "The request needs all three, so their availabilities multiply: 0.999 × 0.999 × 0.999 ≈ 0.997. That is about 26 hours of downtime a year, three times what any one part has. See Redundancy & Failover, step 1."
+      },
+      "objectiveIds": [
+        "recovery"
+      ]
+    },
+    {
+      "id": "power",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Hai máy ứng dụng và cặp cơ sở dữ liệu chính, phụ cùng đặt trong một trung tâm dữ liệu. Sự cố nào có thể làm tất cả dừng cùng lúc?",
+        "en": "You run two app servers and a database with a follower, all in one data center. What can still take everything down at once?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Một ổ đĩa hỏng",
+            "en": "A disk failing"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Một máy ứng dụng dừng",
+            "en": "One app server crashing"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Máy phụ bị trễ",
+            "en": "The follower falling behind"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Cả tòa nhà mất nguồn điện",
+            "en": "A power cut in the building"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": {
+        "vi": "Các bản sao cùng phụ thuộc nguồn điện của tòa nhà. Phân bố sang các vùng khả dụng độc lập giúp giảm nguy cơ mất đồng thời. Xem bài Dự phòng và chuyển đổi khi gặp sự cố, bước 4.",
+        "en": "Redundancy only helps when the copies fail independently. Shared power, network or racks make failures correlated, which is why copies are spread across availability zones. See Redundancy & Failover, step 4."
+      },
+      "objectiveIds": [
+        "recovery"
+      ]
+    },
+    {
+      "id": "targets",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Yêu cầu khôi phục dịch vụ trong một phút và cho phép mất tối đa hai giây dữ liệu vừa ghi. Hai mục tiêu tương ứng là gì?",
+        "en": "Service must return within one minute of failure, with at most two seconds of recent writes lost. Which recovery targets express this?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "RTO 2 giây, RPO 1 phút",
+            "en": "RTO 2 seconds, RPO 1 minute"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "RTO 1 phút, RPO 2 giây",
+            "en": "RTO 1 minute, RPO 2 seconds"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Cả hai là RTO",
+            "en": "Both describe the RTO"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Cả hai là RPO",
+            "en": "Both describe the RPO"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "RTO giới hạn thời gian gián đoạn. RPO giới hạn khoảng dữ liệu có thể mất tính ngược từ lúc xảy ra sự cố. Xem bài Dự phòng và chuyển đổi khi gặp sự cố, bước 7.",
+        "en": "RTO sets the maximum acceptable interruption. RPO sets how far back in time the recovered data may fall behind the failure. See Redundancy & Failover, step 7."
+      },
+      "objectiveIds": [
+        "recovery"
+      ]
+    },
+    {
+      "id": "windows",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Bộ đếm cho phép 100 yêu cầu mỗi phút và đặt lại ở giây 00. Nếu không có giới hạn khác, khách có thể gửi thế nào?",
+        "en": "A limit of 100 requests a minute is counted in calendar minutes that reset at :00. What can a client get away with?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "200 yêu cầu trong hai giây quanh ranh giới phút",
+            "en": "200 requests in two seconds, around the turn of the minute"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Không thể vượt 100 yêu cầu trong bất kỳ 60 giây nào",
+            "en": "Nothing: the limit holds"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "100 yêu cầu mỗi giây liên tục",
+            "en": "100 requests every second"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Không giới hạn sau phút đầu",
+            "en": "Unlimited requests after the first minute"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "100 yêu cầu lúc 12:00:59 và 100 lúc 12:01:00 thuộc hai cửa sổ khác nhau. Cửa sổ trượt kiểm tra cả hai nhóm cùng lúc. Xem bài Giới hạn tốc độ yêu cầu, bước 4.",
+        "en": "A full budget at 12:00:59 and another at 12:01:00. A sliding window smooths that edge, and a token bucket allows a controlled burst while capping the average. See Rate Limiting, step 4."
+      },
+      "objectiveIds": [
+        "load"
+      ]
+    },
+    {
+      "id": "counters",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Mười cổng API có bộ đếm giới hạn riêng với cùng hạn mức cho mỗi khách. Điều gì xảy ra?",
+        "en": "You run ten gateways, and each keeps its own rate-limit counters. What happens?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Hạn mức chặt hơn mười lần",
+            "en": "Clients are limited ten times too strictly"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Khách đi qua đủ mười cổng có thể dùng gấp mười lần hạn mức",
+            "en": "A client spread across them gets up to ten times its limit"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Không có gì thay đổi",
+            "en": "Nothing changes"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Mọi yêu cầu bị đếm hai lần",
+            "en": "Every request is counted twice"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Mỗi cổng cấp một hạn mức riêng. Để áp dụng hạn mức chung, các cổng có thể cùng tăng một bộ đếm dùng chung bằng thao tác nguyên tử. Xem bài Giới hạn tốc độ yêu cầu, bước 5.",
+        "en": "Each gateway sees only a tenth of the client’s traffic. The counters belong in a shared, fast store, with one atomic increment per request. See Rate Limiting, step 5."
+      },
+      "objectiveIds": [
+        "load"
+      ]
+    },
+    {
+      "id": "retries",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Dịch vụ thanh toán quá tải, mọi lần gọi đều lỗi. Mỗi bên gọi thử lại ngay ba lần. Tổng số lượt gọi thay đổi thế nào?",
+        "en": "Payments is overloaded. Every attempt fails and every caller retries three times immediately. What happens to offered load?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Tăng gấp bốn và kéo dài quá tải",
+            "en": "It quadruples the load and keeps payments down"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Giúp dịch vụ phục hồi nhanh hơn",
+            "en": "It helps payments recover sooner"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Không đổi vì yêu cầu bị từ chối",
+            "en": "Nothing: the retries are rejected"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Giảm một nửa",
+            "en": "It halves the load"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Một lần đầu cộng ba lần thử lại thành bốn. Nên giới hạn lượt thử, tăng dần thời gian chờ và thêm độ lệch ngẫu nhiên để tránh dồn tải. Xem bài Giới hạn chờ và thử lại, bước 4.",
+        "en": "Each failed request becomes four, so the struggling service gets four times its normal load exactly when it can least take it. Back off exponentially, add jitter, and cap the share of traffic that may be retries. See Timeouts & Retries, step 4."
+      },
+      "objectiveIds": [
+        "load"
+      ]
+    },
+    {
+      "id": "payment",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Thanh toán thành công nhưng phản hồi bị mất. Khi thử lại, cách nào giúp tránh thu tiền hai lần?",
+        "en": "A payment succeeds, but the response is lost on the way back and the caller retries. What stops the customer being charged twice?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Chờ lâu hơn",
+            "en": "A longer timeout"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Dùng bộ ngắt mạch",
+            "en": "A circuit breaker"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Tăng thời gian chờ theo cấp số nhân",
+            "en": "Exponential backoff"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Gửi cùng một khóa chống xử lý trùng trong mọi lần thử",
+            "en": "An idempotency key sent with every attempt"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": {
+        "vi": "Dịch vụ lưu kết quả theo khóa của giao dịch. Khi nhận lại cùng khóa và nội dung, dịch vụ trả kết quả đã lưu thay vì thu thêm tiền. Xem bài Giới hạn chờ và thử lại, bước 8.",
+        "en": "The payment service stores the result under the key. When the same key arrives again it returns that result instead of charging again: one charge, however many retries. See Timeouts & Retries, step 8."
+      },
+      "objectiveIds": [
+        "load"
+      ]
+    },
+    {
+      "id": "breaker",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Một dịch vụ phụ thuộc đã ngừng hẳn. Mỗi lượt gọi vẫn mất 800 ms mới hết thời gian chờ. Cách nào giúp các lượt sau thất bại nhanh?",
+        "en": "A dependency is completely down. Timeouts are in place, but every call still wastes 800 ms finding that out. What helps?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Thử lại nhiều hơn",
+            "en": "More retries"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Dùng bộ ngắt mạch",
+            "en": "A circuit breaker"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Tăng thời gian chờ",
+            "en": "A longer timeout"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Tăng số luồng xử lý",
+            "en": "A bigger thread pool"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Khi lỗi vượt ngưỡng, bộ ngắt mạch mở và từ chối ngay. Sau một khoảng nghỉ, nó cho phép một số yêu cầu thăm dò để kiểm tra phục hồi. Xem bài Giới hạn chờ và thử lại, bước 6.",
+        "en": "Past a failure threshold the breaker opens and fails calls instantly, without trying. Every so often it lets one trial call through, and closes again when that succeeds. See Timeouts & Retries, step 6."
+      },
+      "objectiveIds": [
+        "load"
+      ]
+    },
+    {
+      "id": "alert",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Cảnh báo nào đáng đánh thức người trực nhất?",
+        "en": "Which of these is worth waking someone up for?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "CPU một máy vượt 80%",
+            "en": "CPU above 80% on one server"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Thanh toán chậm làm tiêu hao ngân sách lỗi nhanh gấp 14 lần mức cho phép",
+            "en": "Slow checkouts are using up the error budget 14 times too fast"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Một máy vừa khởi động lại",
+            "en": "A server restarted"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Một ổ đĩa đã đầy hơn 50%",
+            "en": "A disk passed 50% full"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Ngân sách lỗi là phần sai lệch cho phép theo mục tiêu dịch vụ. Tiêu hao nhanh do thanh toán chậm phản ánh tác động trực tiếp lên khách hàng. Xem bài Khả năng quan sát hệ thống, bước 3.",
+        "en": "Alert on symptoms users feel, measured against an SLO. Causes such as CPU fire constantly and often mean nothing, and people learn to ignore the pager. See Observability, step 3."
+      },
+      "objectiveIds": [
+        "response"
+      ]
+    },
+    {
+      "id": "rollback",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Lúc 3 giờ sáng, lỗi thanh toán tăng lên 6% sau khi đổi cấu hình hai phút trước. Nếu có thể hoàn tác an toàn, nên làm gì trước?",
+        "en": "At 3 a.m. checkout errors jump to 6% two minutes after a configuration change. Rollback is safe. What should you do first?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Tìm nguyên nhân gốc",
+            "en": "Find the root cause"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Viết báo cáo sau sự cố",
+            "en": "Write the post-mortem"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Khôi phục cấu hình trước đó",
+            "en": "Roll the change back"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "vi": "Thêm máy chủ",
+            "en": "Add more servers"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Hoàn tác thay đổi đáng nghi rồi theo dõi tỷ lệ lỗi để kiểm tra hiệu quả. Sau khi dịch vụ ổn định, dùng nhật ký và mốc triển khai để điều tra nguyên nhân. Xem bài Khả năng quan sát hệ thống, bước 7.",
+        "en": "Mitigate first, investigate afterwards. “What changed?” is the first question in almost every incident, which is why deploys and config changes belong on the dashboards. See Observability, step 7."
+      },
+      "objectiveIds": [
+        "response"
+      ]
+    }
+  ]
+}

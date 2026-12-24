@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "blueprint-shop",
+  "slug": "blueprint-shop",
+  "courseId": "system-design",
+  "moduleId": "blueprints",
+  "order": 2,
+  "title": {
+    "vi": "Cửa hàng trực tuyến",
+    "en": "An online shop"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 12,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "blueprint-shop",
+  "parameters": [],
+  "steps": [
+    "checkout",
+    "photos",
+    "queue",
+    "browse",
+    "split",
+    "rush"
+  ],
+  "learningObjectives": [
+    {
+      "id": "paths",
+      "text": {
+        "vi": "Tách tải xem hàng khỏi đường ghi đơn.",
+        "en": "Separate browsing load from order writes."
+      }
+    },
+    {
+      "id": "tradeoffs",
+      "text": {
+        "vi": "Giải thích cách tránh bán vượt tồn khi mở bán.",
+        "en": "Explain how to prevent overselling during a launch."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — An online shop",
+      "url": "https://designed-to-scale.vercel.app/#/blueprints/shop",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "PostgreSQL — Transaction Isolation",
+      "url": "https://www.postgresql.org/docs/current/transaction-iso.html",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Microsoft Azure Architecture Center — Cache-Aside Pattern",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

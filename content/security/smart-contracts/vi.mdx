@@ -1,0 +1,50 @@
+## Mục tiêu học tập
+
+- Tính khoản chi vượt quyền khi sổ cập nhật muộn.
+- So sánh hai thứ tự ghi sổ và chuyển tiền.
+- Chọn cách kiểm tra giá, bảo chứng và giới hạn rút.
+
+## Kiến thức cần có
+
+Hiểu giao dịch trên chuỗi và cách ghi nợ, ghi có. ETH là đơn vị tài sản gốc của Ethereum.
+
+## Lý thuyết
+
+Hãy tách hai câu hỏi. Quỹ đang giữ bao nhiêu và người yêu cầu được rút bao nhiêu? Trong quỹ 100 ETH, một thành viên chỉ được rút 1 ETH. Nếu quỹ đã trả mà sổ vẫn ghi còn quyền rút, hai câu trả lời không còn nhất quán.
+
+Trong tài chính phi tập trung (DeFi), hợp đồng còn dựa vào giá và thông tin từ chuỗi khác. Mỗi quyết định cần nêu rõ dữ liệu nào đáng tin và điều kiện nào phải luôn đúng. Mã đã triển khai thường khó sửa nếu chưa có cơ chế nâng cấp.
+
+## Từng bước thực hành
+
+1. **Quỹ do mã quản lý.** Một người gửi ETH vào quỹ. Hợp đồng thông minh là chương trình lưu trên chuỗi. Các nút thực thi cùng quy tắc để xác định trạng thái mới.
+2. **Quỹ The DAO.** Năm 2016, nhà đầu tư góp khoảng 12 triệu ETH và biểu quyết cách sử dụng quỹ. Hãy phân biệt tài sản chung với quyền rút của từng thành viên.
+3. **Sổ cập nhật muộn.** Trở lại quỹ mẫu 100 ETH. Nếu chuyển quyền điều khiển ra ngoài trước khi ghi sổ, một lần gọi lồng có thể đọc quyền rút cũ. Quỹ trả tổng cộng 10 ETH cho quyền rút 1 ETH.
+4. **Sự cố ngày 17 tháng 6.** Năm 2016, lỗi gọi lại trong cơ chế tách quỹ của The DAO khiến khoảng 3,6 triệu ETH chuyển sang quỹ con. Con số còn lại là ước tính từ tổng ban đầu.
+5. **Ghi sổ trước khi trả.** Đặt lại quỹ mẫu. Kiểm tra quyền rút, ghi số dư mới bằng 0 rồi mới chuyển 1 ETH. Lần gọi lồng thấy quyền rút đã hết. Nếu chuyển thất bại, cần hoàn tác thay đổi.
+6. **Thay đổi quy tắc mạng.** Tháng 7 năm 2016, một nhánh Ethereum áp dụng quy tắc chuyển tài sản The DAO sang hợp đồng hoàn trả. Nhánh tiếp tục quy tắc cũ trở thành Ethereum Classic.
+7. **Khoản vay trong một giao dịch.** Bên cho vay yêu cầu nhận lại 10 triệu USD cùng phí trước khi giao dịch kết thúc. Nếu điều kiện cuối không đạt, giao dịch bị hoàn tác. Phí thực thi vẫn có thể phát sinh.
+8. **Một đường cập nhật bị bỏ sót.** Trong sự cố Euler năm 2023, một thay đổi trạng thái thiếu kiểm tra khả năng bảo đảm khoản vay. Khoảng 197 triệu USD bị chuyển đi rồi được hoàn lại. Cần kiểm tra sau mọi thay đổi liên quan.
+9. **Giá đến từ đâu?.** Một thị trường ít giao dịch có thể báo giá tăng gấp đôi dù khó bán hết ở giá đó. Sự cố Mango cho thấy rủi ro định giá. So sánh nhiều nguồn và kiểm tra độ mới của giá.
+10. **Tài sản bảo chứng ở đâu?.** Cầu nối cần xác minh bằng chứng khóa tài sản trước khi phát hành bản đại diện trên chuỗi đích. Trong sự cố Wormhole, 120.000 đơn vị ETH đại diện được tạo mà thiếu bảo chứng tương ứng.
+11. **Giới hạn dòng tiền ra.** Quỹ mẫu giữ 320 triệu USD. Nếu mọi đường rút cùng chịu hạn mức 10 triệu USD mỗi ngày, số tiền có thể rời quỹ trong kỳ đó bị giới hạn. Trì hoãn thay đổi 48 giờ cho phép rà soát.
+12. **Kiểm tra trước khi tin.** Quay về quỹ 100 ETH trước khi rút. Đối chiếu quyền rút với sổ, xác minh dữ liệu bên ngoài và giới hạn dòng tiền. Kiểm toán giúp phát hiện sai sót nhưng vẫn cần theo dõi sau triển khai.
+
+## Thí nghiệm
+
+So sánh bước 3 và 5 từ cùng số dư ban đầu. Tính phần trả vượt bằng tổng chi trừ 1 ETH. Sau đó đến bước 11. Nếu hôm nay quỹ đã chi 7 triệu USD thì hạn mức còn 3 triệu USD.
+
+## Ngộ nhận thường gặp
+
+Hoàn trả khoản vay nhanh chỉ chứng minh điều kiện của bên cho vay đã đạt. Hợp đồng khác vẫn có thể định giá sai. Hạn mức mỗi ngày cũng không giới hạn tổng thiệt hại qua nhiều ngày.
+
+## Thuật ngữ
+
+- Gọi lại (reentrancy) xảy ra khi quyền điều khiển quay vào hợp đồng trước khi lần gọi trước kết thúc.
+
+- Oracle là nguồn chuyển dữ liệu như giá vào hợp đồng.
+
+- Cầu nối chuyển thông tin giữa các chuỗi. wETH là tài sản đại diện cho ETH.
+
+## Giới hạn mô hình
+
+Mỗi sự cố là một tình huống riêng. Số tiền lịch sử được làm tròn theo bài nguồn. Quỹ 100 ETH và hạn mức ngày là giả định độc lập. Sơ đồ không chạy mã hợp đồng hay tái hiện cách khai thác.

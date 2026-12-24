@@ -1,0 +1,36 @@
+## Learning objectives
+
+- Calculate wiper voltage from its percentage position.
+- Identify low, high and indeterminate input ranges.
+
+## Prerequisites
+
+You know that voltage needs a reference and that AND requires two high inputs for a high output.
+
+## Theory
+
+A 10 kΩ potentiometer spans 0 to 3 V. Its moving contact picks off a fraction of the supply. At 40%, both AND inputs receive 3 × 0.40 = 1.20 V.
+
+In this 74HC08 example, 0 through 0.9 V reads low and 2.1 through 3 V reads high. Between those limits neither reading is guaranteed. With the pins tied together, AND reproduces any valid input bit.
+
+## Step by step
+
+1. Select 30%. Read 0.90 V at the upper edge of the low band. The LED is off.
+2. Select 50%. At 1.50 V a question mark replaces the output prediction.
+3. Select 70%. At 2.10 V both pins read high and the LED lights.
+
+## Experiment
+
+Move from 70% to 69%. Each tick drops the voltage by 0.03 V. At 2.07 V a high is no longer guaranteed. Now move from 30% to 31% and explain the corresponding change at the low end.
+
+## Common misconceptions
+
+The question mark is not a third logic value. A particular device may read either bit at 1.50 V. The limits do not specify its exact switching point.
+
+## Glossary
+
+The wiper is the moving contact on a potentiometer. The maximum low input and minimum high input bound the two guaranteed ranges.
+
+## Model limitations
+
+The example assumes 30% and 70% limits at a 3 V supply and ignores loading and noise. The LED indicates logic only. Check the actual device data sheet at its operating supply.

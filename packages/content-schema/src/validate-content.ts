@@ -1,3 +1,4 @@
+import { cheatsheetSchema } from "./cheatsheet";
 import { z } from "zod";
 import { idSchema, locales, type Locale } from "./common";
 import { courseManifestSchema, lessonManifestSchema, type CourseManifest, type LessonManifest } from "./manifests";
@@ -11,6 +12,7 @@ export interface LessonContent {
 }
 
 export interface ContentValidationInput {
+  cheatsheets?: readonly ContentDocument[];
   courses: readonly ContentDocument[];
   lessons: readonly LessonContent[];
   simulationIds: Iterable<string>;
@@ -25,7 +27,7 @@ const identitySchema = z.object({ id: z.unknown(), slug: z.unknown() }).partial(
 
 function indexIdentities(
   documents: readonly ContentDocument[],
-  kind: "course" | "lesson",
+  kind: "course" | "lesson" | "cheatsheet",
   issues: ContentIssue[],
 ): ReadonlyMap<string, string> {
   const indexes = { id: new Map<string, string>(), slug: new Map<string, string>() };
@@ -150,7 +152,7 @@ function checkLesson(
         `Prerequisite "${id}" is missing from the catalog.`, "Use an existing lesson ID in prerequisites.");
     }
   });
-  if (!simulationIds.has(lesson.simulationId)) {
+  if (lesson.simulationId && !simulationIds.has(lesson.simulationId)) {
     addIssue(issues, "unknown-simulation", filePath, ["simulationId"],
       `Simulation "${lesson.simulationId}" is missing from the allowlist.`,
       "Use a registered simulation ID or add a trusted registry entry.");
@@ -204,5 +206,26 @@ export function validateContent(input: ContentValidationInput): ContentIssue[] {
   for (const course of courses) checkCourse(course, lessonFiles, lessonsById, issues);
   const coursesById = byId(courses);
   for (const lesson of lessons) checkLesson(lesson, lessonFiles, courseFiles, coursesById, simulationIds, issues);
+  indexIdentities(input.cheatsheets ?? [], "cheatsheet", issues);
+  for (const document of input.cheatsheets ?? []) {
+    const sheet = readDocument(document, cheatsheetSchema, issues);
+    if (!sheet) continue;
+    if (!coursesById.has(sheet.courseId)) {
+      addIssue(issues, "missing-reference", document.filePath, ["courseId"],
+        "Unknown cheatsheet course.", "Use an existing course ID.");
+    }
+    sheet.sections.forEach((section, i) => {
+      const key = section.kind === "path" ? "steps" : section.kind === "list" ? "items" : "rows";
+      const entries = section.kind === "path" ? section.steps : section.kind === "list" ? section.items : section.rows;
+      entries.forEach(({ see }, j) => {
+        if (!see) return;
+        const target = lessonsById.get(see.lessonId);
+        if (target?.steps.includes(see.step)) return;
+        addIssue(issues, "missing-reference", document.filePath,
+          ["sections", i, key, j, "see", target ? "step" : "lessonId"],
+          "Unknown destination " + see.lessonId + "/" + see.step, "Use an existing lesson and step ID.");
+      });
+    });
+  }
   return issues;
 }

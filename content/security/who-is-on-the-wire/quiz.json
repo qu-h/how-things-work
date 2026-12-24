@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "who-is-on-the-wire",
+  "questions": [
+    {
+      "id": "branch",
+      "type": "single-choice",
+      "objectiveIds": [
+        "trace"
+      ],
+      "prompt": {
+        "vi": "Eve nhận bản sao ở bước 4. Tuyến đến ngân hàng dài bao nhiêu?",
+        "en": "Eve gets a copy in step 4. How long is the bank route?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Bốn chặng",
+            "en": "Four hops"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Năm chặng",
+            "en": "Five hops"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Một chặng",
+            "en": "One hop"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Bản sao đi theo nhánh phụ ngoài tuyến chính.",
+        "en": "The copy travels along a side branch outside the main path."
+      }
+    },
+    {
+      "id": "alter",
+      "type": "single-choice",
+      "objectiveIds": [
+        "protect"
+      ],
+      "prompt": {
+        "vi": "Khi HTTPS hoạt động đúng, điều gì xảy ra với dữ liệu bị sửa?",
+        "en": "With functioning HTTPS, what happens to altered records?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Tự khôi phục",
+            "en": "Automatically restored"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Bị từ chối",
+            "en": "Rejected"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Luôn được chấp nhận",
+            "en": "Always accepted"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Kiểm tra toàn vẹn thất bại nên bên nhận loại dữ liệu.",
+        "en": "The integrity check fails and the receiver discards the data."
+      }
+    },
+    {
+      "id": "block",
+      "type": "single-choice",
+      "objectiveIds": [
+        "protect"
+      ],
+      "prompt": {
+        "vi": "Rủi ro nào còn ở bước 9?",
+        "en": "Which risk remains in step 9?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Đọc trực tiếp số dư",
+            "en": "Reading the balance directly"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Âm thầm đổi số tiền",
+            "en": "Silently changing the amount"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Gián đoạn chuyển tiếp",
+            "en": "Interrupted forwarding"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Mã hóa không buộc được bên trung gian chuyển gói tin.",
+        "en": "Encryption cannot compel an intermediary to forward packets."
+      }
+    }
+  ]
+}

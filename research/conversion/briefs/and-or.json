@@ -1,0 +1,121 @@
+{
+  "lessonId": "and-or",
+  "courseId": "electronics",
+  "moduleId": "switches",
+  "order": 3,
+  "kind": "lesson",
+  "action": "new",
+  "family": "circuit",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "electronics-101-six.vercel.app",
+      "sourceId": "and-or",
+      "url": "https://electronics-101-six.vercel.app/and-or"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://electronics-101-six.vercel.app/and-or",
+      "sourceUrl": "https://electronics-101-six.vercel.app/",
+      "routeRevalidated": true,
+      "sourceFile": "original/assets/index-D5regKeS.js",
+      "data": {
+        "id": "and-or",
+        "title": "AND & OR",
+        "cardTitle": "3. AND<br />& OR",
+        "thumb": "slides",
+        "heading": "AND and OR",
+        "lede": "Two switches in series must both be on for current to get through: that is AND. Side by side, in parallel, either one is enough: that is OR. The same two decisions sit inside every computer.",
+        "features": [
+          [
+            "series",
+            "In series: S1 AND S2"
+          ],
+          [
+            "parallel",
+            "In parallel: S1 OR S2"
+          ],
+          [
+            "switch",
+            "Click the switches to flip them"
+          ]
+        ],
+        "params": [
+          {
+            "key": "s1",
+            "part": "s1",
+            "label": "S1 on",
+            "type": "toggle",
+            "value": false
+          },
+          {
+            "key": "s2",
+            "part": "s2",
+            "label": "S2 on",
+            "type": "toggle",
+            "value": false
+          },
+          null
+        ],
+        "callouts": [
+          {
+            "anchor": "part:battery",
+            "icon": "battery",
+            "title": "Power Supply",
+            "body": "A steady 3 V.<br />Click it to switch on.",
+            "x": -505,
+            "y": -372,
+            "w": 250,
+            "side": "bottom",
+            "at": 90,
+            "leg": 40,
+            "ring": true
+          },
+          {
+            "anchor": "part:s2",
+            "icon": "switch",
+            "title": "S2",
+            "body": "Click it to flip it.<br />Right is on.",
+            "x": -160,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 150,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:led-red",
+            "icon": "led",
+            "title": "LED",
+            "body": "Lights when the<br />current gets through.",
+            "x": 210,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 50,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:s1",
+            "icon": "switch",
+            "title": "S1",
+            "body": "Click it to flip it.<br />Right is on.",
+            "x": -505,
+            "y": 0,
+            "w": 238,
+            "side": "right",
+            "at": 50,
+            "leg": 36,
+            "ring": true
+          }
+        ]
+      },
+      "omittedExpressions": 5
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "schmitt",
+  "slug": "schmitt",
+  "courseId": "electronics",
+  "moduleId": "op-amps",
+  "order": 5,
+  "title": {
+    "vi": "Mạch Schmitt và hiện tượng trễ",
+    "en": "Hysteresis in a Schmitt trigger"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 10,
+  "prerequisites": [
+    "comparator"
+  ],
+  "renderer": "2d",
+  "simulationId": "schmitt",
+  "parameters": [
+    {
+      "id": "light",
+      "type": "slider",
+      "unit": "%",
+      "label": {
+        "vi": "Độ sáng trung bình của đèn bàn",
+        "en": "Mean desk lamp brightness"
+      },
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 33
+    },
+    {
+      "id": "rf",
+      "type": "toggle",
+      "default": false,
+      "label": {
+        "vi": "Nối điện trở hồi tiếp 20 kΩ",
+        "en": "Connect 20 kΩ feedback resistor"
+      }
+    }
+  ],
+  "steps": [
+    "flicker",
+    "feedback",
+    "memory"
+  ],
+  "learningObjectives": [
+    {
+      "id": "explain",
+      "text": {
+        "vi": "Giải thích vì sao hồi tiếp dương tạo hai ngưỡng.",
+        "en": "Explain how positive feedback creates two thresholds."
+      }
+    },
+    {
+      "id": "predict",
+      "text": {
+        "vi": "Dự đoán trạng thái đèn từ lịch sử ánh sáng.",
+        "en": "Predict the lamp state from its light history."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Electronics 101 — Hysteresis (Schmitt trigger)",
+      "url": "https://electronics-101-six.vercel.app/schmitt",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Analog Devices — Curing Comparator Instability with Hysteresis",
+      "url": "https://www.analog.com/en/resources/analog-dialogue/articles/curing-comparator-instability-with-hysteresis.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

@@ -1,0 +1,121 @@
+{
+  "lessonId": "led-colours",
+  "courseId": "electronics",
+  "moduleId": "leds-diodes",
+  "order": 2,
+  "kind": "lesson",
+  "action": "new",
+  "family": "circuit",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "electronics-101-six.vercel.app",
+      "sourceId": "led-colours",
+      "url": "https://electronics-101-six.vercel.app/led-colours"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://electronics-101-six.vercel.app/led-colours",
+      "sourceUrl": "https://electronics-101-six.vercel.app/",
+      "routeRevalidated": true,
+      "sourceFile": "original/assets/index-D5regKeS.js",
+      "data": {
+        "id": "led-colours",
+        "title": "Colours and volts",
+        "cardTitle": "2. Colours<br />& volts",
+        "thumb": "leds",
+        "heading": "Every colour needs its own voltage",
+        "lede": "Each colour of LED needs a different voltage before it lights: red about 2 V, green a little more, blue and white about 3 V. 3 V only just reaches a blue LED; 4.5 V is plenty.",
+        "features": [
+          [
+            "led",
+            "Click the LED to change its colour"
+          ],
+          [
+            "battery",
+            "Click the supply for 3 V or 4.5 V"
+          ],
+          [
+            "bolt",
+            "Blue and white need about 3 V"
+          ]
+        ],
+        "params": [
+          {
+            "key": "color",
+            "part": "led-red",
+            "label": "Colour",
+            "type": "swatch",
+            "value": "red"
+          },
+          {
+            "key": "cells",
+            "part": "battery",
+            "label": "Voltage",
+            "type": "choice",
+            "value": 2,
+            "options": [
+              {
+                "value": 2,
+                "label": "3 V",
+                "note": "Plenty for red, yellow and green."
+              },
+              {
+                "value": 3,
+                "label": "4.5 V",
+                "note": "Enough for any colour."
+              }
+            ]
+          }
+        ],
+        "chart": true,
+        "callouts": [
+          {
+            "anchor": "part:battery",
+            "icon": "battery",
+            "title": "Power Supply",
+            "body": "Pick 3 V or 4.5 V<br />in its settings.",
+            "x": -505,
+            "y": -372,
+            "w": 270,
+            "side": "bottom",
+            "at": 90,
+            "leg": 40,
+            "ring": true
+          },
+          {
+            "anchor": "part:led-red",
+            "icon": "led",
+            "title": "LED",
+            "body": "Click it to try<br />another colour.",
+            "x": -160,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 150,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:r1",
+            "icon": "resistor",
+            "wide": true,
+            "title": "100 Ω",
+            "body": "Takes the voltage<br />the LED leaves.",
+            "x": 210,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 50,
+            "leg": 30,
+            "ring": true
+          }
+        ]
+      },
+      "omittedExpressions": 5
+    }
+  ]
+}

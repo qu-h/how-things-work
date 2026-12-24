@@ -1,0 +1,33 @@
+## Learning objectives
+
+Identify the signal pin. Predict the angle at reversal. Calculate the sweep period.
+
+## Prerequisites
+
+Review delay in the Blink lesson.
+
+## Theory
+
+Imagine a water gauge. A positional servo uses internal feedback to hold its needle at the requested angle. Orange carries the D9 signal, brown is ground and red represents 5 V power in the diagram. The Servo library refreshes pulses about every 20 ms. The model maps 0–180° to widths of 544–2400 µs.
+
+## Step by step
+
+1. Match arm.attach(9) to the D9 signal wire.
+2. Select 0° and 5° with a 10 ms delay. Reset and advance twice by 50 ms to see 5° then 1°.
+3. Raise the delay to 20 ms and read the new period.
+
+## Experiment
+
+Sweep from 30° to 90°. Including both ends gives 61 angles per pass. Change the delay from 10 to 20 ms and check whether the period doubles from 1220 to 2440 ms.
+
+## Common misconceptions
+
+A smaller delay updates the command faster. The library keeps its pulse refresh rate. Both loops write the turning angle.
+
+## Glossary
+
+Pulse width is the time spent high. A sweep period covers one outward and one return pass.
+
+## Model limitations
+
+Each 50 ms frame shows the latest command. The needle represents the setpoint and ignores load and mechanical lag. Endpoints are sorted into ascending order. Use the simulation only. Never power a motor from D9.

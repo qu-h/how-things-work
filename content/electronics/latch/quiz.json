@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "latch",
+  "questions": [
+    {
+      "id": "question-1",
+      "type": "single-choice",
+      "objectiveIds": [
+        "write"
+      ],
+      "prompt": {
+        "vi": "Nhấn Đặt hai lần rồi thả. Q bằng bao nhiêu?",
+        "en": "Press and release Set twice. What is Q?"
+      },
+      "options": [
+        {
+          "id": "choice-0",
+          "label": {
+            "vi": "0",
+            "en": "0"
+          }
+        },
+        {
+          "id": "choice-1",
+          "label": {
+            "vi": "1",
+            "en": "1"
+          }
+        },
+        {
+          "id": "choice-2",
+          "label": {
+            "vi": "Đảo liên tục",
+            "en": "Keeps toggling"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "choice-1"
+      ],
+      "explanation": {
+        "vi": "Mỗi lần nhấn đều ghi 1.",
+        "en": "Each press writes 1."
+      }
+    },
+    {
+      "id": "question-2",
+      "type": "single-choice",
+      "objectiveIds": [
+        "feedback"
+      ],
+      "prompt": {
+        "vi": "Sau khi thả Đặt, mức nào giữ Q ở 1?",
+        "en": "After releasing Set, what keeps Q high?"
+      },
+      "options": [
+        {
+          "id": "choice-0",
+          "label": {
+            "vi": "Q̅ = 0",
+            "en": "Q̅ = 0"
+          }
+        },
+        {
+          "id": "choice-1",
+          "label": {
+            "vi": "S̅ = 0",
+            "en": "S̅ = 0"
+          }
+        },
+        {
+          "id": "choice-2",
+          "label": {
+            "vi": "R̅ = 0",
+            "en": "R̅ = 0"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "choice-0"
+      ],
+      "explanation": {
+        "vi": "Q̅ hồi tiếp mức 0 nên NAND trên tiếp tục cho 1.",
+        "en": "Q̅ feeds a zero back, keeping the upper NAND high."
+      }
+    },
+    {
+      "id": "question-3",
+      "type": "single-choice",
+      "objectiveIds": [
+        "write"
+      ],
+      "prompt": {
+        "vi": "Nhấn Đặt, thả, nhấn Xóa rồi thả. Đèn thế nào?",
+        "en": "Set, release, reset and release. What does the LED do now?"
+      },
+      "options": [
+        {
+          "id": "choice-0",
+          "label": {
+            "vi": "Sáng",
+            "en": "Stays on"
+          }
+        },
+        {
+          "id": "choice-1",
+          "label": {
+            "vi": "Nhấp nháy",
+            "en": "Flashes"
+          }
+        },
+        {
+          "id": "choice-2",
+          "label": {
+            "vi": "Tắt",
+            "en": "Stays off"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "choice-2"
+      ],
+      "explanation": {
+        "vi": "Xóa ghi 0 vào Q và hồi tiếp giữ giá trị này.",
+        "en": "Reset writes 0 to Q and feedback preserves it."
+      }
+    }
+  ]
+}

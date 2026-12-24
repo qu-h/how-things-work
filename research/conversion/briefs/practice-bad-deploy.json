@@ -1,0 +1,172 @@
+{
+  "lessonId": "practice-bad-deploy",
+  "courseId": "system-design",
+  "moduleId": "practice-incidents",
+  "order": 7,
+  "kind": "practice",
+  "practiceType": "incident",
+  "action": "new",
+  "family": "practice",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "designed-to-scale.vercel.app",
+      "sourceId": "bad-deploy",
+      "url": "https://designed-to-scale.vercel.app/#/practice/bad-deploy"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "bad-deploy",
+        "kind": "incident",
+        "title": "A release with a hidden bug",
+        "blurb": "v42 passed every test, and it will crash on real traffic. You choose how it goes out.",
+        "lesson": "cicd",
+        "level": "intermediate",
+        "minutes": 3,
+        "legend": [
+          "req",
+          "res",
+          "fail"
+        ],
+        "gauges": [
+          {
+            "key": "hit",
+            "label": "Users who meet the bug",
+            "icon": "users"
+          },
+          {
+            "key": "undo",
+            "label": "Time to undo",
+            "icon": "undo"
+          },
+          {
+            "key": "cost",
+            "label": "The price",
+            "icon": "dollar"
+          }
+        ],
+        "brief": [
+          "Last month a release took checkout down for 40 minutes. It went to every server at once, and getting the old version back meant deploying it all over again.",
+          "Today <b>v42</b> is ready. It passed every test. It also has a bug that only real traffic will find, and nobody knows that yet."
+        ],
+        "ask": "How do you roll it out?",
+        "start": {
+          "values": {
+            "hit": [
+              "—",
+              "none"
+            ],
+            "undo": [
+              "—",
+              "none"
+            ],
+            "cost": [
+              "—",
+              "none"
+            ]
+          }
+        },
+        "options": [
+          {
+            "text": "Replace v41 with v42 on every server at once",
+            "verdict": "bad",
+            "title": "Last month, again",
+            "why": [
+              "Every server now runs the same broken code, so every copy crashes on the same request. Redundancy doesn’t help when the copies are identical.",
+              "And v41 is gone: getting it back means another full deploy while the site is down."
+            ],
+            "values": {
+              "hit": [
+                "everyone",
+                "bad"
+              ],
+              "undo": [
+                "≈ 40 min",
+                "bad"
+              ],
+              "cost": [
+                "an outage",
+                "bad"
+              ]
+            }
+          },
+          {
+            "text": "Blue-green: start v42 beside v41, switch all traffic over, keep v41 running",
+            "verdict": "ok",
+            "title": "Everyone meets the bug, for a minute",
+            "why": [
+              "The switch sends all traffic to v42 at once, so every user hits the bug. But v41 is still running untouched, and switching back takes seconds.",
+              "A fast undo, paid for with double the servers during each release. It limits how long a bad release hurts, not how many people it reaches."
+            ],
+            "values": {
+              "hit": [
+                "everyone, briefly",
+                "warn"
+              ],
+              "undo": [
+                "seconds",
+                "good"
+              ],
+              "cost": [
+                "2× servers",
+                "warn"
+              ]
+            }
+          },
+          {
+            "text": "Canary: send 5% of traffic to v42, compare its errors with v41, roll back automatically if worse",
+            "verdict": "best",
+            "title": "That’s the fix",
+            "why": [
+              "One server takes a small slice of real traffic. Its error rate climbs to 6% while the others stay at 0.1%, and the pipeline rolls it back without waking anyone.",
+              "Only a few users ever saw v42. Had it held up, the slice would have grown: 25%, 50%, everyone."
+            ],
+            "values": {
+              "hit": [
+                "5%, for a minute",
+                "good"
+              ],
+              "undo": [
+                "automatic",
+                "good"
+              ],
+              "cost": [
+                "none",
+                "good"
+              ]
+            }
+          },
+          {
+            "text": "Hold it back for another week of testing in staging",
+            "verdict": "bad",
+            "title": "Staging isn’t production",
+            "why": [
+              "The bug needs real traffic, real data and real users, and staging has none of them. A week of clicking around finds nothing.",
+              "Meanwhile the release grows. Next Friday it goes out with a week of other changes on top, all at once, and when it breaks nobody knows which change did it."
+            ],
+            "values": {
+              "hit": [
+                "everyone, next week",
+                "bad"
+              ],
+              "undo": [
+                "≈ 40 min",
+                "bad"
+              ],
+              "cost": [
+                "a week’s delay",
+                "warn"
+              ]
+            }
+          }
+        ],
+        "takeaway": "Tests can’t prove a change is safe; production does. Let a few users meet it first, compare the numbers, and make going back automatic.",
+        "see": "cicd/7"
+      }
+    }
+  ]
+}

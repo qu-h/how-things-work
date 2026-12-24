@@ -1,0 +1,35 @@
+## Mục tiêu học tập
+
+Xác định vị trí của NPN trong mạch đèn. Dự đoán chiều dòng cực gốc khi đổi loại transistor. Giải thích vì sao thả nút làm đèn tắt.
+
+## Kiến thức cần có
+
+Bạn đã biết dòng điện quy ước đi từ cực dương qua tải về cực âm và LED là điốt phát sáng.
+
+## Lý thuyết
+
+Hãy tìm cực phát E trước. Với NPN, E nối về 0 V. Nhấn nút đưa đầu trái điện trở 10 kΩ lên 3 V, dòng đi vào cực gốc B. Dòng tải đi từ nguồn qua điện trở 220 Ω, LED rồi qua transistor về 0 V.
+
+Với PNP, E nối lên 3 V. Nút nhấn kéo đầu trái điện trở xuống 0 V để dòng đi ra khỏi B. Lúc này transistor cấp dòng cho LED từ phía nguồn. Đồng hồ lấy chiều đi vào B làm chiều dương.
+
+## Từng bước thực hành
+
+1. Chọn NPN, bật nguồn và nhấn giữ. Đọc dấu của số đo µA.
+2. Bật chế độ giữ nút rồi đổi sang PNP. Tìm E trên sơ đồ và nhìn mũi tên cạnh B.
+3. Tắt chế độ giữ và thả nút. So sánh điện áp điều khiển với điện áp tại E.
+
+## Thí nghiệm
+
+Giữ nút khi đổi qua lại giữa BC547 và BC557. Ghi hai số đo dòng LED và dòng cực gốc. Dòng LED gần như giữ nguyên vì điện áp nguồn và điện trở hạn dòng không đổi.
+
+## Ngộ nhận thường gặp
+
+Dấu âm ở B của PNP không có nghĩa là LED bị mắc ngược. Nó chỉ cho biết dòng đi ra khỏi cực gốc.
+
+## Thuật ngữ
+
+**Cực góp C** dẫn dòng tải. **Cực phát E** là điểm tham chiếu khi xét điện áp điều khiển. Một µA bằng một phần triệu ampe.
+
+## Giới hạn mô hình
+
+Hai mã linh kiện đại diện cho hai cách mắc. Mô hình dùng cùng hệ số khuếch đại và bỏ qua khác biệt do nhiệt độ, dung sai và bố trí chân thực tế.

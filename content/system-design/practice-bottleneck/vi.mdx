@@ -1,0 +1,17 @@
+## Tình huống
+
+Lưu lượng tăng một phần ba trong tháng qua nhưng độ trễ tăng gấp bảy. Hiện 99% yêu cầu hoàn tất trong 1,4 giây hoặc ít hơn (p99). Hệ thống xử lý 480 yêu cầu mỗi giây.
+
+## Nhiệm vụ
+
+Ngân sách chỉ đủ tăng gấp đôi công suất một nút. Đọc phần trăm công suất đang dùng trên từng nút. Dự đoán p99, chọn nút rồi dùng **Thử lại** để so sánh với một cách nâng cấp khác ở cùng mức nhu cầu.
+
+## Bài học rút ra
+
+Khi một nút bận tới 96%, chỉ một đợt yêu cầu dồn đến cũng có thể tạo hàng đợi dài. Giảm tải tương đối xuống 48% giúp hàng đợi tiêu tan. Trong tình huống minh họa này, p99 giảm còn 190 ms. Khách vẫn gửi cùng số yêu cầu nên thông lượng giữ nguyên.
+
+## Xem lại
+
+- [Lưu lượng tăng đột ngột](/vi/lessons/latency-throughput/?step=burst)
+- [Khi máy bận](/vi/lessons/latency-throughput/?step=busy)
+- [Tăng năng lực xử lý](/vi/lessons/latency-throughput/?step=cores)

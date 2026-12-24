@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "sql-injection",
+  "questions": [
+    {
+      "id": "cause",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Vì sao tên hợp lệ có thể làm hỏng truy vấn ghép chuỗi?",
+        "en": "Why can a valid name break a concatenated query?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Dấu nháy có nghĩa cú pháp",
+            "en": "A quote has syntactic meaning"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Tên luôn quá dài",
+            "en": "Names are always too long"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Bảng chỉ cho đọc",
+            "en": "The table is read-only"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Bộ phân tích có thể coi dấu nháy là ranh giới của giá trị.",
+        "en": "The parser may treat the quote as a value boundary."
+      }
+    },
+    {
+      "id": "control",
+      "type": "single-choice",
+      "objectiveIds": [
+        "defence"
+      ],
+      "prompt": {
+        "vi": "Bước 7 giữ cố định điều gì?",
+        "en": "What stays fixed in step 7?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Tên người dùng",
+            "en": "The username"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Cấu trúc truy vấn",
+            "en": "The query structure"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Số dòng trả về",
+            "en": "The result count"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Giá trị thay đổi độc lập với cấu trúc đã định.",
+        "en": "Values vary independently of the predefined structure."
+      }
+    },
+    {
+      "id": "scope",
+      "type": "single-choice",
+      "objectiveIds": [
+        "defence"
+      ],
+      "prompt": {
+        "vi": "Tài khoản ở bước 8 còn đọc được gì?",
+        "en": "What can the account in step 8 still read?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Mọi bảng",
+            "en": "Every table"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Mọi hồ sơ",
+            "en": "Every profile"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Danh mục sản phẩm",
+            "en": "Product catalog"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Quyền đọc chỉ áp dụng cho danh mục.",
+        "en": "Read permission covers only the catalog."
+      }
+    }
+  ]
+}

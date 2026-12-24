@@ -1,0 +1,39 @@
+## Mục tiêu học tập
+
+Dự đoán chiều thay đổi của điện trở và điện áp khi chạm vào cảm biến. Giải thích vì sao vị trí đặt hai que đo quyết định chiều thay đổi của số chỉ.
+
+## Kiến thức cần có
+
+Biết hai điện trở nối tiếp có cùng dòng điện và tổng điện áp trên chúng bằng điện áp nguồn.
+
+## Lý thuyết
+
+Nhiệt điện trở loại NTC có hệ số nhiệt điện trở âm. Khi nhiệt độ tăng, điện trở giảm. Ở 25 °C, cảm biến trong bài có điện trở 10 kΩ, bằng điện trở cố định bên dưới.
+
+Vôn kế nối song song với điện trở cố định. Với nguồn 3 V, số chỉ bằng 3 V × 10 kΩ / (R của NTC + 10 kΩ). Khi NTC ấm lên, tổng điện trở giảm. Dòng qua cả hai linh kiện tăng nên điện áp trên điện trở cố định tăng theo.
+
+## Từng bước thực hành
+
+1. **Đo lúc nguội.** Bật nguồn 3 V và để cảm biến ở 25 °C. Hai điện trở bằng nhau nên mỗi linh kiện nhận 1,5 V.
+2. **Làm ấm.** Nhấn giữ cảm biến hoặc nút làm ấm cho tới 35 °C. Điện trở giảm còn khoảng 6,51 kΩ. Vôn kế chỉ khoảng 1,82 V.
+3. **Để nguội.** Thả tay. Theo dõi các lần đo trên đồ thị cho tới khi điện áp trở về 1,5 V.
+
+## Thí nghiệm
+
+Giữ cảm biến ở 35 °C. Nếu chuyển vôn kế sang hai đầu NTC thì số chỉ sẽ là bao nhiêu? Lấy 3 V trừ số đo hiện tại, bạn được khoảng 1,18 V. Khi thả tay, điện áp trên NTC tăng trong khi số chỉ trên màn hình giảm.
+
+## Ngộ nhận thường gặp
+
+**Điện trở giảm thì điện áp đo cũng giảm?** Điện trở thay đổi ở nhánh trên, còn vôn kế đo trên điện trở cố định phía dưới.
+
+**Mọi nhiệt điện trở đều giống nhau?** Loại PTC tăng điện trở khi nóng lên trong vùng làm việc của nó.
+
+## Thuật ngữ
+
+- **NTC** chỉ linh kiện có hệ số nhiệt điện trở âm.
+- **Điểm giữa** là nút nối hai điện trở.
+- **Vôn kế** đo hiệu điện thế giữa hai điểm.
+
+## Giới hạn mô hình
+
+Mô hình dùng công thức beta với B = 3 950 K. Nhiệt độ tăng đều từ 25 đến 35 °C khi giữ và giảm đều khi thả. Đồ thị xếp theo lần đo. Tốc độ này chỉ để minh họa, bỏ qua quá trình tự nóng do dòng điện và sai số linh kiện.

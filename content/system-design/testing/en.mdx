@@ -1,0 +1,46 @@
+## Learning objectives
+
+- Choose a test layer for arithmetic, query and service interface failures.
+- Distinguish intermittent failures from load limits and design a check for each.
+
+## Prerequisites
+
+Know how a function maps inputs to outputs and how a purchase creates a stored order.
+
+## Theory
+
+A check needs input, an observable outcome and an independent expectation. Work in cents using store policy. Using the same pricing function to derive the expectation can reproduce its mistake.
+
+The layer determines what is observable. A pricing function knows nothing about column names. A browser sees the journey but may offer few clues about the faulty line.
+
+## Step by step
+
+1. Trace checkout’s branches and name its three dependencies.
+2. Compute 3 × 8.99 and compare it with the card charge.
+3. Identify the missing branches and predict which faults can escape.
+4. Choose a double that can detect two charges for one order.
+5. Compare feedback times and locate where a SQL error could surface.
+6. Predict the result if Inventory returns only available.
+7. Find the new entry point and explain why a browser matters.
+8. Place rounding and a broken buy button at suitable layers.
+9. Predict what happens when mail takes three seconds despite a saved order.
+10. Hold one variable fixed to separate load from payment delays.
+11. Compare the feedback endpoints and choose the first check for a pricing edit.
+
+## Experiment
+
+Compare steps 3 and 5. Assume the function returns 2,697 cents but a column name is misspelled. Predict the outcome before inspecting the storage branch. The 30-second suite never queries the table. The four-minute suite can catch the write failure.
+
+## Common misconceptions
+
+A passing rerun cannot establish that the previous failure was false. Compare mail arrival with the deadline and inspect order state.
+
+## Glossary
+
+- A regression is a defect reintroduced by a change.
+- A flaky test changes outcome with unchanged code.
+- An API contract defines the data two services agree to exchange.
+
+## Model limitations
+
+Times and failure frequencies illustrate a scenario. One node groups the doubles. The diagram executes no queries or payments.

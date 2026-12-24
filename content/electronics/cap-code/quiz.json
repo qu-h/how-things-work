@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "cap-code",
+  "questions": [
+    {
+      "id": "zeros",
+      "type": "single-choice",
+      "objectiveIds": [
+        "decode"
+      ],
+      "prompt": {
+        "vi": "Mã 220 biểu thị giá trị nào?",
+        "en": "What does 220 represent?"
+      },
+      "options": [
+        {
+          "id": "one",
+          "label": {
+            "vi": "22 pF",
+            "en": "22 pF"
+          }
+        },
+        {
+          "id": "two",
+          "label": {
+            "vi": "220 pF",
+            "en": "220 pF"
+          }
+        },
+        {
+          "id": "three",
+          "label": {
+            "vi": "22 µF",
+            "en": "22 µF"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "one"
+      ],
+      "explanation": {
+        "vi": "Chữ số cuối là 0 nên giữ nguyên 22 và dùng đơn vị pF.",
+        "en": "The final zero appends no zeros, leaving 22 pF."
+      }
+    },
+    {
+      "id": "micro",
+      "type": "single-choice",
+      "objectiveIds": [
+        "decode"
+      ],
+      "prompt": {
+        "vi": "Đổi mã 104 thành 105 thì điện dung mới bằng bao nhiêu?",
+        "en": "Changing 104 to 105 gives what capacitance?"
+      },
+      "options": [
+        {
+          "id": "one",
+          "label": {
+            "vi": "105 pF",
+            "en": "105 pF"
+          }
+        },
+        {
+          "id": "two",
+          "label": {
+            "vi": "1 µF",
+            "en": "1 µF"
+          }
+        },
+        {
+          "id": "three",
+          "label": {
+            "vi": "0,1 µF",
+            "en": "0.1 µF"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "two"
+      ],
+      "explanation": {
+        "vi": "Thêm năm chữ số 0 sau 10 được một triệu pF, tức 1 µF.",
+        "en": "Appending five zeros to 10 gives one million pF, or 1 µF."
+      }
+    },
+    {
+      "id": "minus",
+      "type": "single-choice",
+      "objectiveIds": [
+        "polarity"
+      ],
+      "prompt": {
+        "vi": "Vạch dấu trừ trên tụ hóa trong hình chỉ điều gì?",
+        "en": "What does the minus stripe on the illustrated electrolytic indicate?"
+      },
+      "options": [
+        {
+          "id": "one",
+          "label": {
+            "vi": "Số chữ số 0",
+            "en": "The number of appended zeros"
+          }
+        },
+        {
+          "id": "two",
+          "label": {
+            "vi": "Dung sai",
+            "en": "Tolerance"
+          }
+        },
+        {
+          "id": "three",
+          "label": {
+            "vi": "Chân âm",
+            "en": "The negative lead"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "three"
+      ],
+      "explanation": {
+        "vi": "Vạch đánh dấu cực âm. Giá trị 47 µF được in riêng.",
+        "en": "The stripe marks negative polarity. The value 47 µF is printed separately."
+      }
+    }
+  ]
+}

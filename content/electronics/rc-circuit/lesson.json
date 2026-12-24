@@ -4,8 +4,8 @@
   "id": "rc-circuit",
   "slug": "rc-circuit",
   "courseId": "electronics",
-  "moduleId": "fundamentals",
-  "order": 3,
+  "moduleId": "capacitors",
+  "order": 2,
   "title": {
     "vi": "Nạp và xả tụ điện trong mạch RC",
     "en": "Charging and discharging an RC circuit"
@@ -80,6 +80,18 @@
       "title": "OpenStax College Physics 21.6 — DC Circuits Containing Resistors and Capacitors",
       "url": "https://pressbooks.bccampus.ca/collegephysics/chapter/dc-circuits-containing-resistors-and-capacitors/",
       "accessed": "2026-12-24"
+    },
+    {
+      "title": "Electronics 101 — Charge it up",
+      "url": "https://electronics-101-six.vercel.app/cap-charge",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Electronics 101 — Fading light",
+      "url": "https://electronics-101-six.vercel.app/cap-fade",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
     }
   ],
   "reviewStatus": "draft"

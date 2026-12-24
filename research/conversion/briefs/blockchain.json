@@ -1,0 +1,344 @@
+{
+  "lessonId": "blockchain",
+  "courseId": "security",
+  "moduleId": "cryptocurrency",
+  "order": 2,
+  "kind": "lesson",
+  "action": "new",
+  "family": "scene",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "well-kept-secrets.vercel.app",
+      "sourceId": "blockchain",
+      "url": "https://well-kept-secrets.vercel.app/#/blockchain/1"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "blockchain",
+        "title": "Blocks & Proof of Work",
+        "summary": "A chain of fingerprints that’s expensive to write and cheap to check.",
+        "minutes": 13,
+        "level": "beginner",
+        "metrics": [
+          "blocks",
+          "target",
+          "rewrite"
+        ],
+        "legend": [
+          "letter",
+          "coin"
+        ],
+        "goals": [
+          {
+            "text": "Why editing an old block breaks the chain",
+            "step": 3
+          },
+          {
+            "text": "What miners are actually doing",
+            "step": 5
+          },
+          {
+            "text": "Why rewriting history needs half the world’s mining",
+            "step": 9
+          },
+          {
+            "text": "Why people wait for six confirmations",
+            "step": 10
+          }
+        ],
+        "steps": [
+          {
+            "short": "A page",
+            "chapter": "setup",
+            "title": "A page of the ledger",
+            "body": [
+              "Bitcoin’s ledger is written in pages called <b>blocks</b>, about one every 10 minutes. Each block holds a batch of payments and a small header.",
+              "The header is just 80 bytes: the fingerprint (hash) of the previous block, one fingerprint covering all of this block’s payments, the time, a difficulty target, and a counter called the <b>nonce</b>. The block’s own fingerprint is the SHA-256 hash of that header, taken twice (module 02)."
+            ],
+            "metrics": {
+              "blocks": "4",
+              "target": "—",
+              "rewrite": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": []
+            }
+          },
+          {
+            "short": "A chain",
+            "chapter": "technique",
+            "title": "A chain of fingerprints",
+            "body": [
+              "Because every header contains the hash of the block before it, the blocks form a chain, each one pointing back to its parent, all the way to the genesis block of January 2009.",
+              "A hash changes completely if one bit of its input changes. So each block’s hash depends on its own payments and, through its parent’s hash, on every block before it."
+            ],
+            "metrics": {
+              "blocks": "4",
+              "target": "—",
+              "rewrite": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": []
+            }
+          },
+          {
+            "short": "Edit",
+            "chapter": "problem",
+            "title": "Edit an old payment",
+            "body": [
+              "Mallory changes one payment in block 2 so a coin goes to her. Block 2’s hash changes completely.",
+              "Now block 3 holds a hash that no longer matches its parent, and every link after it is broken too. Every node can see it in an instant by recomputing a few hashes."
+            ],
+            "changes": [
+              "+ Mallory"
+            ],
+            "metrics": {
+              "blocks": "4",
+              "target": "—",
+              "rewrite": "redo blocks 2, 3 and 4"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "edit"
+                  ],
+                  "kind": "tampered",
+                  "caption": "coin → Mallory",
+                  "rate": 0.5
+                }
+              ]
+            }
+          },
+          {
+            "short": "Merkle tree",
+            "chapter": "technique",
+            "title": "Thousands of payments, one hash",
+            "body": [
+              "A block holds thousands of payments but its header has room for one 32-byte hash. So the payments are hashed in pairs, the pairs hashed again, and so on until one hash is left: the <b>Merkle root</b>.",
+              "With four payments A, B, C, D: hash A with B, hash C with D, then hash those two. Change any payment and the root changes. And proving one payment is in a block of 4,096 takes just 12 hashes, because 2¹² = 4,096."
+            ],
+            "changes": [
+              "~ the blocks mended"
+            ],
+            "metrics": {
+              "blocks": "4",
+              "target": "—",
+              "rewrite": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": []
+            }
+          },
+          {
+            "short": "Mining",
+            "chapter": "technique",
+            "title": "Mining: guess the nonce",
+            "body": [
+              "To add block 5, its header’s hash must be below a target number, which in effect means it must start with enough zeros. Nobody can work out which nonce gives such a hash. The only way is to try: set the nonce, hash, check, add one, repeat.",
+              "Say the hash must start with 4 hexadecimal zeros. Each hex digit has 16 values, so each try has a 1 in 16⁴ = 65,536 chance. A <b>miner</b> is a machine that does nothing but these tries, very fast."
+            ],
+            "changes": [
+              "+ a miner",
+              "+ block 5, not yet found"
+            ],
+            "metrics": {
+              "blocks": "4 + 1 being mined",
+              "target": "0000",
+              "rewrite": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Easy to check",
+            "chapter": "insight",
+            "title": "Hard to find, easy to check",
+            "body": [
+              "Finding the nonce took tens of thousands of tries; checking it takes one hash. Any node can confirm in a microsecond that the block cost a lot of work to make, without trusting the miner.",
+              "That is what makes work countable, and so usable as a vote. The miner who finds the block is paid in new bitcoin: 3.125 per block since April 2024, plus the payments’ fees. The reward halves every 210,000 blocks, so the total stops just short of 21 million."
+            ],
+            "metrics": {
+              "blocks": "5",
+              "target": "0000",
+              "rewrite": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "mine"
+                  ],
+                  "kind": "coin",
+                  "caption": "3.125 BTC",
+                  "rate": 0.5
+                }
+              ]
+            }
+          },
+          {
+            "short": "Difficulty",
+            "chapter": "technique",
+            "title": "Ten minutes, whatever happens",
+            "body": [
+              "More miners would mean faster blocks, so every 2,016 blocks, about two weeks, every node recalculates the target from how long those blocks actually took. Too fast, and the target gets harder; too slow, easier.",
+              "In late 2026 the whole network makes about 10²¹ hashes a second, a zettahash. Times 600 seconds, one block takes about 6 × 10²³ tries, so the hash must start with about 19 hexadecimal zeros, not 4."
+            ],
+            "metrics": {
+              "blocks": "5",
+              "target": "about 19 zeros",
+              "rewrite": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Heaviest chain",
+            "chapter": "technique",
+            "title": "The heaviest chain wins",
+            "body": [
+              "Sometimes two miners find a block within seconds of each other, and for a moment there are two versions of the latest page. Nodes keep both and build on the one they heard first.",
+              "As soon as one side gets the next block, every node switches to it: the rule is to follow the chain with the most total work behind it. The losing block is dropped and its payments go back in the queue to be included again."
+            ],
+            "metrics": {
+              "blocks": "5",
+              "target": "about 19 zeros",
+              "rewrite": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "51%",
+            "chapter": "problem",
+            "title": "Rewriting history",
+            "body": [
+              "To make her edit to block 2 stick, Mallory must redo the work for blocks 2, 3, 4 and 5, then overtake the honest miners, who keep adding a block every 10 minutes.",
+              "With less than half of all mining power she falls further behind every hour. With more than half, a <b>51% attack</b>, she would eventually overtake them and could rewrite recent payments. On Bitcoin that means buying and running more mining machines than the rest of the world combined."
+            ],
+            "changes": [
+              "+ Mallory’s miner"
+            ],
+            "metrics": {
+              "blocks": "5",
+              "target": "about 19 zeros",
+              "rewrite": "outwork the whole world"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                {
+                  "route": [
+                    "edit"
+                  ],
+                  "kind": "tampered",
+                  "caption": "redo block 2",
+                  "rate": 0.5
+                }
+              ]
+            }
+          },
+          {
+            "short": "Confirmations",
+            "chapter": "technique",
+            "title": "Wait for six blocks",
+            "body": [
+              "So people receiving bitcoin wait. Each block added on top of a payment is a <b>confirmation</b>, and each one makes rewriting it harder.",
+              "Satoshi’s paper worked out the odds. An attacker with 10% of the mining power who is 5 blocks behind catches up with a chance of about 0.09%; at 6 blocks, about 0.02%. Six confirmations, about an hour, became the usual rule for large payments."
+            ],
+            "changes": [
+              "− Mallory"
+            ],
+            "metrics": {
+              "blocks": "5",
+              "target": "about 19 zeros",
+              "rewrite": "redo 4 blocks, then overtake"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "The cost",
+            "chapter": "tradeoff",
+            "title": "The electricity bill",
+            "body": [
+              "The security is the cost. Because every vote is paid for in electricity, Bitcoin mining uses a lot of it. The University of Cambridge estimated about 138 terawatt-hours a year in mid-2024, roughly half a percent of all the electricity used on Earth.",
+              "That’s the trade-off. Proof of work makes rewriting history expensive by making writing it expensive too. Other systems, such as Ethereum since 2022, vote with money locked up as a deposit instead, which uses far less energy but brings its own risks."
+            ],
+            "metrics": {
+              "blocks": "5",
+              "target": "about 19 zeros",
+              "rewrite": "outwork the whole world"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Recap",
+            "chapter": "recap",
+            "title": "Recap",
+            "body": [
+              "Each block holds the previous block’s hash, so editing an old payment breaks every link after it. A Merkle tree folds thousands of payments into one hash. Mining is guessing a nonce until the block’s hash is small enough: hard to find, one hash to check. Difficulty keeps blocks about 10 minutes apart, nodes follow the chain with the most work, and rewriting history means outworking everyone, which is why people wait for six confirmations.",
+              "The scorecard: mining is brute force by design, and a quantum computer barely helps, since Grover’s search only square-roots the work and the target simply adjusts. One bug in the rules could split the chain, and a handful of mining pools controls most of the power. SHA-256 has no pattern for an AI to learn."
+            ],
+            "metrics": {
+              "blocks": "5",
+              "target": "about 19 zeros",
+              "rewrite": "outwork the whole world"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          }
+        ]
+      },
+      "omittedExpressions": 65
+    }
+  ]
+}

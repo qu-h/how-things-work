@@ -1,0 +1,353 @@
+{
+  "lessonId": "guarding-models",
+  "courseId": "security",
+  "moduleId": "ai-age",
+  "order": 7,
+  "kind": "lesson",
+  "action": "new",
+  "family": "scene",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "well-kept-secrets.vercel.app",
+      "sourceId": "guarding-models",
+      "url": "https://well-kept-secrets.vercel.app/#/guarding-models/1"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "guarding-models",
+        "title": "Guarding the Models",
+        "summary": "Model weights as crown jewels: how they leak, how answers get harvested, and how labs, chips and power are defended.",
+        "minutes": 13,
+        "level": "intermediate",
+        "metrics": [
+          "weightsHeldBy",
+          "securityLevel"
+        ],
+        "legend": [
+          "power",
+          "weights",
+          "doc",
+          "req",
+          "malware"
+        ],
+        "goals": [
+          {
+            "text": "Why a model’s weights are worth stealing",
+            "step": 0
+          },
+          {
+            "text": "How weights have leaked, from researchers to insiders",
+            "step": 1
+          },
+          {
+            "text": "How harvesting answers can copy a model",
+            "step": 5
+          },
+          {
+            "text": "How labs lock weights down, from SL1 to SL5",
+            "step": 6
+          }
+        ],
+        "steps": [
+          {
+            "short": "Crown jewels",
+            "chapter": "setup",
+            "title": "A model is a file",
+            "body": [
+              "A trained model is its weights: billions of numbers tuned over months on thousands of GPUs, using huge amounts of electricity. Everything the model knows lives in those numbers.",
+              "Yet the result is just a file. A model with 70 billion weights, at 2 bytes each, is 70 × 2 = 140 GB: it fits on one portable drive. Whoever copies it gets the model without paying for any of the training."
+            ],
+            "metrics": {
+              "weightsHeldBy": "the lab",
+              "securityLevel": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                {
+                  "route": [
+                    "work"
+                  ],
+                  "kind": "req",
+                  "rate": 0.4,
+                  "bounce": true
+                }
+              ]
+            }
+          },
+          {
+            "short": "LLaMA",
+            "chapter": "problem",
+            "title": "Offered to researchers, posted to everyone",
+            "body": [
+              "On 24 February 2023 Meta offered its LLaMA model to approved researchers, who had to apply. About a week later the full weights were posted as a torrent on 4chan, free for anyone to download.",
+              "Meta said it would keep sharing with approved researchers, but the copies were out. Unlike a password, leaked weights can’t be changed: the model is the secret, and once it’s public it stays public."
+            ],
+            "changes": [
+              "~ the weights leak"
+            ],
+            "metrics": {
+              "weightsHeldBy": "anyone",
+              "securityLevel": "approved researchers"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Customers",
+            "chapter": "problem",
+            "title": "A customer’s employee",
+            "body": [
+              "In January 2024 a model called “miqu” appeared online. Mistral’s chief executive confirmed that “an over-enthusiastic employee of one of our early access customers” had leaked a compressed copy of an older Mistral model.",
+              "Every copy handed to a partner is another place it can leak from. The copy carried a watermark, a hidden mark that can show whose copy it is, but a watermark only helps after the leak has happened."
+            ],
+            "metrics": {
+              "weightsHeldBy": "leaked online",
+              "securityLevel": "early access"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Insiders",
+            "chapter": "problem",
+            "title": "Taken from the inside",
+            "body": [
+              "People who build models can carry them out. A former Google engineer, Linwei Ding, was charged in 2024 with taking more than 500 confidential files about Google’s AI supercomputers while secretly working with China-based companies.",
+              "A jury convicted him in January 2026. The judge later threw out the economic espionage counts but upheld trade secret theft, and in September 2026 sentenced him to just under a year. In 2025 xAI sued a former engineer over files about its Grok models; he denies wrongdoing."
+            ],
+            "metrics": {
+              "weightsHeldBy": "the lab, and an insider",
+              "securityLevel": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "work"
+                  ],
+                  "kind": "req",
+                  "rate": 0.4,
+                  "bounce": true
+                },
+                null
+              ]
+            }
+          },
+          {
+            "short": "Break-in",
+            "chapter": "problem",
+            "title": "A hacker in the staff forum",
+            "body": [
+              "In 2023 a hacker got into an internal forum where OpenAI staff discussed the company’s technology and took details from those conversations. They did not reach the systems where its models are built and stored.",
+              "OpenAI told staff in April 2023 but didn’t announce it; the public learned in July 2024. The outer layers, where people chat and share documents, are where attackers usually land first."
+            ],
+            "changes": [
+              "+ Mallory"
+            ],
+            "metrics": {
+              "weightsHeldBy": "the lab",
+              "securityLevel": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Distillation",
+            "chapter": "problem",
+            "title": "Copying the answers instead",
+            "body": [
+              "You don’t need the file to copy a model. Distillation trains a weaker model on a stronger one’s answers. In February 2026 Anthropic said three AI labs based in China had used about 24,000 fake accounts to hold over 16 million conversations with Claude for exactly that.",
+              "That’s 16,000,000 ÷ 24,000 ≈ 670 conversations per account. Spreading the work over thousands of accounts makes each one look less unusual. By September 2026 Anthropic was naming seven such labs."
+            ],
+            "metrics": {
+              "weightsHeldBy": "the lab, answers harvested",
+              "securityLevel": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "query",
+                    "api"
+                  ],
+                  "kind": "req",
+                  "caption": "ask",
+                  "rate": 0.6,
+                  "bounce": true
+                }
+              ]
+            }
+          },
+          {
+            "short": "Levels",
+            "chapter": "insight",
+            "title": "Five levels of security",
+            "body": [
+              "In May 2024 RAND published a study of how model weights could be stolen. It found 38 distinct routes in, from stolen passwords and insiders to the hardware supply chain.",
+              "It set out five security levels. SL1 stops amateurs. SL5 is meant to resist the top-priority operations of the most capable nation-states. Each level up means stopping a better-funded, more patient attacker."
+            ],
+            "metrics": {
+              "weightsHeldBy": "the lab",
+              "securityLevel": "SL1 to SL5"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                {
+                  "route": [
+                    "work"
+                  ],
+                  "kind": "req",
+                  "rate": 0.4,
+                  "bounce": true
+                }
+              ]
+            }
+          },
+          {
+            "short": "Lock down",
+            "chapter": "solution",
+            "title": "Locking the weights away",
+            "body": [
+              "In May 2025, when it released Claude Opus 4, Anthropic switched on its ASL-3 protections. They include two-person approval to touch the weights and limits on how much data can leave its systems.",
+              "The limit is simple maths. If at most 1 GB an hour may leave, a 140 GB model takes 140 hours, almost six days, to smuggle out. That is plenty of time to notice."
+            ],
+            "changes": [
+              "+ two-person approval",
+              "+ a cap on data leaving"
+            ],
+            "metrics": {
+              "weightsHeldBy": "the lab",
+              "securityLevel": "ASL-3"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Encrypted GPUs",
+            "chapter": "solution",
+            "title": "Encrypted while in use",
+            "body": [
+              "Encryption usually protects data stored on disk or sent over the network. A model being used sits in a GPU’s memory, in the clear. NVIDIA’s H100, launched in 2022, was the first GPU to support confidential computing.",
+              "Data travelling between the main processor and the GPU is encrypted, and before it is trusted the GPU signs a report proving what it is running. Someone who controls the server sees only scrambled traffic between them."
+            ],
+            "metrics": {
+              "weightsHeldBy": "the lab",
+              "securityLevel": "encrypted in use"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Power",
+            "chapter": "tradeoff",
+            "title": "Power-hungry and physical",
+            "body": [
+              "Data centres used about 415 TWh of electricity in 2024, around 1.5% of the world’s total, and about 485 TWh in 2025. The International Energy Agency expects close to 950 TWh by 2030, about 3%: roughly double in five years.",
+              "Models need power stations, grids and cooling, so guarding AI also means guarding the infrastructure from module 10. A data centre without power is a very expensive, very quiet building."
+            ],
+            "metrics": {
+              "weightsHeldBy": "the lab",
+              "securityLevel": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Chips",
+            "chapter": "tradeoff",
+            "title": "Guarding the chips",
+            "body": [
+              "Security also works at the scale of countries. On 7 October 2022 the US restricted exports to China of the most advanced AI chips and of the equipment needed to make them, and it has tightened the rules several times since.",
+              "The aim is to control who can train the most powerful models in the first place. It is a blunt tool: chips are small, valuable and made in huge numbers, so rules on paper only matter as far as they are enforced."
+            ],
+            "metrics": {
+              "weightsHeldBy": "the lab",
+              "securityLevel": "national"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Recap",
+            "chapter": "recap",
+            "title": "Recap: guarding the models",
+            "body": [
+              "A model is a file of weights worth months of chips and power. Weights have leaked through researchers, a customer’s employee and insiders, and answers can be harvested to copy a model without the file.",
+              "Defences come in levels, from SL1 to SL5: two-person access, caps on data leaving, GPUs that encrypt and prove what they run, and, at national scale, power and chips."
+            ],
+            "metrics": {
+              "weightsHeldBy": "—",
+              "securityLevel": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": []
+            }
+          }
+        ]
+      },
+      "omittedExpressions": 68
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "practice-napkin",
+  "questions": [
+    {
+      "id": "seconds",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "8,64 triệu yêu cầu mỗi ngày tương ứng trung bình bao nhiêu yêu cầu mỗi giây?",
+        "en": "What average rate corresponds to 8.64 million requests a day?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "10",
+            "en": "10"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "100",
+            "en": "100"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "1000",
+            "en": "1000"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Chia 8.640.000 cho 86.400 giây được 100 yêu cầu/s. Tải đỉnh có thể cao hơn.",
+        "en": "Divide 8,640,000 by 86,400 seconds for 100 requests/s. Peak traffic may be higher."
+      },
+      "objectiveIds": [
+        "rate"
+      ]
+    },
+    {
+      "id": "headroom",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Trung bình 800 yêu cầu/s, đỉnh gấp ba, mỗi máy chịu 1.000 yêu cầu/s. Cộng 30% vào tải đỉnh rồi làm tròn lên cần bao nhiêu máy?",
+        "en": "Traffic averages 800 requests/s and peaks at triple that. Each server handles 1,000 requests/s. How many whole servers cover peak plus 30%?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "2",
+            "en": "2"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "3",
+            "en": "3"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "4",
+            "en": "4"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "800 × 3 × 1,3 = 3.120 yêu cầu/s. Ba máy chỉ chịu được 3.000 nên cần bốn máy.",
+        "en": "800 × 3 × 1.3 = 3,120 requests/s. Three servers provide only 3,000, so provision four."
+      },
+      "objectiveIds": [
+        "capacity"
+      ]
+    },
+    {
+      "id": "ram",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "10 triệu hồ sơ, mỗi hồ sơ 2 KB. Cần bao nhiêu RAM nếu bỏ qua chi phí quản lý?",
+        "en": "How much RAM holds 10 million profiles of 2 KB each, ignoring overhead?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "20 GB",
+            "en": "20 GB"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "20 TB",
+            "en": "20 TB"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "200 MB",
+            "en": "200 MB"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Một triệu KB bằng 1 GB. Nhân 10 với 2 được 20 GB trước khi tính chi phí quản lý.",
+        "en": "One million KB is 1 GB. Multiply 10 by 2 for 20 GB before overhead."
+      },
+      "objectiveIds": [
+        "capacity"
+      ]
+    }
+  ]
+}

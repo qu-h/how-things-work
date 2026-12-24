@@ -1,0 +1,36 @@
+## Learning objectives
+
+Check the sum of the voltage drops. Predict output voltage from the resistance ratio. Explain how current can change while the output stays fixed.
+
+## Prerequisites
+
+Know Ohm’s law and that 1 kΩ equals 1,000 Ω.
+
+## Theory
+
+A 3 V source drives R1 and then R2 in series. Neither ideal meter draws current, so both resistors carry I = 3 / (R1 + R2). The larger resistance takes the larger voltage drop.
+
+The upper meter reads V1 = I × R1 and the lower meter reads V2 = I × R2. With the negative terminal at 0 V, the tap voltage is V2 = 3 × R2 / (R1 + R2). The readings add to 3 V before rounding.
+
+## Step by step
+
+1. Set both resistances to 1 kΩ. Each meter reads 1.5 V and the current is 1.5 mA.
+2. Raise R2 to 2 kΩ. V1 falls to 1 V and V2 rises to 2 V. Swap the resistors and watch the readings trade places.
+3. Restore the 1 kΩ and 2 kΩ pair, then change it to 2 kΩ and 4 kΩ. V2 stays at 2 V while current falls from 1 to 0.5 mA.
+
+## Experiment
+
+To get 0.75 V from 3 V, R2 must account for a quarter of the total resistance. Hold R2 at 1 kΩ, predict R1 and try 3 kΩ. Which segment of the bar is three times as long as the other?
+
+## Common misconceptions
+
+The midpoint on the drawing sits at half the supply only when R1 equals R2. R2 carries the same current as R1 even when V2 is smaller than V1.
+
+## Glossary
+
+- **Tap** means the junction between R1 and R2.
+- **Voltage drop** is the potential difference across a component in the direction of current.
+
+## Model limitations
+
+The source and wires are ideal and resistances stay fixed during each reading. A load from the tap to ground would sit in parallel with R2 and lower the output. The formula assumes negligible load current.

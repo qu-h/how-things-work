@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "follower",
+  "questions": [
+    {
+      "id": "feedback",
+      "type": "single-choice",
+      "objectiveIds": [
+        "feedback"
+      ],
+      "prompt": {
+        "vi": "Chân nào nối với đầu ra để tạo mạch theo?",
+        "en": "Which pin connects to the output in a follower?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Chân −",
+            "en": "The − pin"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Chân +",
+            "en": "The + pin"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Cả hai chân",
+            "en": "Both pins"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Đưa đầu ra về chân − giúp giảm sai lệch điện áp.",
+        "en": "Returning the output to − reduces the voltage error."
+      }
+    },
+    {
+      "id": "sag",
+      "type": "single-choice",
+      "objectiveIds": [
+        "sag"
+      ],
+      "prompt": {
+        "vi": "Nối trực tiếp 1 kΩ cho điện áp nào?",
+        "en": "What voltage does a direct 1 kΩ load receive?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "1,5 V",
+            "en": "1.5 V"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "1 V",
+            "en": "1 V"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "0,25 V",
+            "en": "0.25 V"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Tải nhận 1,5 V × 1/6 vì bộ chia có điện trở tương đương 5 kΩ.",
+        "en": "The divider has 5 kΩ equivalent resistance, so the load receives 1.5 V × 1/6."
+      }
+    },
+    {
+      "id": "current",
+      "type": "single-choice",
+      "objectiveIds": [
+        "current"
+      ],
+      "prompt": {
+        "vi": "Qua bộ đệm, tải 10 kΩ lấy dòng xấp xỉ bao nhiêu?",
+        "en": "How much current does a buffered 10 kΩ load draw?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "1,5 mA",
+            "en": "1.5 mA"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "0,15 mA",
+            "en": "0.15 mA"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "15 mA",
+            "en": "15 mA"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Tầng ra cấp dòng bằng 1,5 V chia cho 10 kΩ.",
+        "en": "The output stage supplies 1.5 V divided by 10 kΩ."
+      }
+    }
+  ]
+}

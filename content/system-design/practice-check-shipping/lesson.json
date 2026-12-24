@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "practice-check-shipping",
+  "slug": "practice-check-shipping",
+  "courseId": "system-design",
+  "moduleId": "practice-checks",
+  "order": 8,
+  "kind": "practice",
+  "practiceType": "quiz",
+  "title": {
+    "vi": "Kiểm tra nhanh: Phát hành phần mềm",
+    "en": "Quick check: Shipping"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 4,
+  "prerequisites": [],
+  "steps": [
+    "pyramid",
+    "stub",
+    "contract",
+    "flaky",
+    "artifact",
+    "schema",
+    "canary",
+    "flag",
+    "frequency"
+  ],
+  "learningObjectives": [
+    {
+      "id": "tests",
+      "text": {
+        "vi": "Chọn lớp kiểm thử phù hợp với từng lỗi.",
+        "en": "Match each failure to a test level."
+      }
+    },
+    {
+      "id": "release",
+      "text": {
+        "vi": "Triển khai thay đổi tương thích và giới hạn ảnh hưởng khi có lỗi.",
+        "en": "Ship compatible changes and limit the impact of failures."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — Quick check: Shipping",
+      "url": "https://designed-to-scale.vercel.app/#/practice/check-shipping",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Google SRE — Testing for Reliability",
+      "url": "https://sre.google/sre-book/testing-reliability/",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Google SRE Workbook — Canarying Releases",
+      "url": "https://sre.google/workbook/canarying-releases/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

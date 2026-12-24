@@ -1,0 +1,3665 @@
+{
+  "schemaVersion": 1,
+  "id": "cheatsheet-data",
+  "courseId": "system-design",
+  "title": {
+    "vi": "Dữ liệu và lưu trữ",
+    "en": "Data & Storage"
+  },
+  "summary": {
+    "vi": "Chọn kho dữ liệu, tra cứu nhanh, nhân bản, chia tải và giữ dữ liệu chính xác khi nhiều người cùng thao tác hoặc mạng gặp sự cố.",
+    "en": "Choosing a store, finding rows fast, copying and splitting the data, and keeping it correct when machines, networks and people all act at once."
+  },
+  "relatedModule": "data-storage",
+  "sections": [
+    {
+      "kind": "path",
+      "title": {
+        "vi": "Khi một cơ sở dữ liệu không còn đủ",
+        "en": "When one database is no longer enough"
+      },
+      "note": {
+        "vi": "Khi dữ liệu tăng, hãy cân nhắc các cách ít tốn kém và dễ vận hành trước.",
+        "en": "The usual order of fixes as the data grows. Each one is cheaper than the next."
+      },
+      "steps": [
+        {
+          "title": {
+            "vi": "Tạo chỉ mục",
+            "en": "Index"
+          },
+          "text": {
+            "vi": "Tìm dòng mà không quét cả bảng.",
+            "en": "Find rows without reading the whole table."
+          },
+          "see": {
+            "lessonId": "indexes",
+            "step": "tree"
+          }
+        },
+        {
+          "title": {
+            "vi": "Nhân bản",
+            "en": "Replicate"
+          },
+          "text": {
+            "vi": "Bản phụ nhận tải đọc và hỗ trợ phục hồi khi máy chính hỏng.",
+            "en": "Followers take the reads and survive a crash."
+          },
+          "see": {
+            "lessonId": "replication",
+            "step": "route"
+          }
+        },
+        {
+          "title": {
+            "vi": "Tách tệp",
+            "en": "Move files out"
+          },
+          "text": {
+            "vi": "Đưa nội dung tệp vào kho đối tượng, giữ siêu dữ liệu trong bảng.",
+            "en": "Bytes to object storage, facts stay behind."
+          },
+          "see": {
+            "lessonId": "files",
+            "step": "objects"
+          }
+        },
+        {
+          "title": {
+            "vi": "Dùng kho chuyên dụng",
+            "en": "Add a specialist"
+          },
+          "text": {
+            "vi": "Tạo bản sao phục vụ tìm kiếm hoặc phân tích.",
+            "en": "Search or analytics, as a copy for one job."
+          },
+          "see": {
+            "lessonId": "sql-nosql",
+            "step": "special"
+          }
+        },
+        {
+          "title": {
+            "vi": "Chia mảnh",
+            "en": "Shard"
+          },
+          "text": {
+            "vi": "Phân bố dữ liệu và thao tác ghi trên nhiều máy.",
+            "en": "Split the data and the writes across machines."
+          },
+          "see": {
+            "lessonId": "sharding",
+            "step": "ranges"
+          }
+        },
+        {
+          "title": {
+            "vi": "Dùng vòng băm",
+            "en": "Use a ring"
+          },
+          "text": {
+            "vi": "Khi thêm máy, chỉ khoảng 1/N số khóa cần chuyển.",
+            "en": "Grow the fleet and move only 1/N of the keys."
+          },
+          "see": {
+            "lessonId": "consistent-hashing",
+            "step": "join"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "lookup",
+      "title": {
+        "vi": "SQL và NoSQL — Đánh đổi giữa SQL và NoSQL",
+        "en": "SQL vs NoSQL — What NoSQL gives up"
+      },
+      "rows": [
+        {
+          "when": {
+            "vi": "Cấu trúc",
+            "en": "Data shape"
+          },
+          "use": {
+            "vi": "bảng định sẵn / linh hoạt",
+            "en": "SQL — Fixed tables. NoSQL — Flexible"
+          },
+          "see": {
+            "lessonId": "sql-nosql",
+            "step": "cost"
+          }
+        },
+        {
+          "when": {
+            "vi": "Phép nối",
+            "en": "Joins"
+          },
+          "use": {
+            "vi": "có sẵn / thường làm trong ứng dụng",
+            "en": "SQL — Yes. NoSQL — In your code"
+          },
+          "see": {
+            "lessonId": "sql-nosql",
+            "step": "cost"
+          }
+        },
+        {
+          "when": {
+            "vi": "Giao dịch",
+            "en": "Transactions"
+          },
+          "use": {
+            "vi": "nhiều dòng / thường trong một bản ghi",
+            "en": "SQL — Across rows. NoSQL — Usually one record"
+          },
+          "see": {
+            "lessonId": "sql-nosql",
+            "step": "cost"
+          }
+        },
+        {
+          "when": {
+            "vi": "Mở rộng ghi",
+            "en": "Scaling writes"
+          },
+          "use": {
+            "vi": "thường khó / nhiều hệ hỗ trợ sẵn",
+            "en": "SQL — Hard. NoSQL — Built in"
+          },
+          "see": {
+            "lessonId": "sql-nosql",
+            "step": "cost"
+          }
+        }
+      ],
+      "note": {
+        "vi": "Có ngoại lệ. PostgreSQL lưu JSON, MongoDB và DynamoDB hỗ trợ giao dịch nhiều bản ghi, Spanner và CockroachDB mở rộng ngang SQL. Chọn NoSQL quá sớm vì dự đoán tải lớn có thể khiến đội phát triển phải tự xây lại phép nối và giao dịch.",
+        "en": "Defaults, not laws: PostgreSQL stores JSON, MongoDB and DynamoDB offer multi-record transactions, Spanner and CockroachDB scale SQL out. Picking NoSQL “for scale” you don’t have yet often means rebuilding joins and transactions by hand."
+      }
+    },
+    {
+      "kind": "lookup",
+      "title": {
+        "vi": "SQL và NoSQL — Ba kiểu dữ liệu",
+        "en": "SQL vs NoSQL — Three shapes of data"
+      },
+      "rows": [
+        {
+          "when": {
+            "vi": "Quan hệ",
+            "en": "Relational — PostgreSQL, MySQL"
+          },
+          "use": {
+            "vi": "Cơ sở dữ liệu quan hệ như PostgreSQL, MySQL hỗ trợ nối bảng và giao dịch, phù hợp với tiền, đơn hàng và tồn kho.",
+            "en": "Joins and transactions. The safe default. · Money, orders, inventory"
+          },
+          "see": {
+            "lessonId": "sql-nosql",
+            "step": "tables"
+          }
+        },
+        {
+          "when": {
+            "vi": "Tài liệu",
+            "en": "Document — MongoDB"
+          },
+          "use": {
+            "vi": "Kho tài liệu như MongoDB cho phép mỗi bản ghi có cấu trúc riêng, thường đọc cả bản. Hợp với danh mục, hồ sơ và nội dung.",
+            "en": "Each record its own shape, read whole. · Catalogs, profiles, content"
+          },
+          "see": {
+            "lessonId": "sql-nosql",
+            "step": "documents"
+          }
+        },
+        {
+          "when": {
+            "vi": "Khóa–giá trị",
+            "en": "Key–value — Redis, DynamoDB"
+          },
+          "use": {
+            "vi": "Kho khóa–giá trị như Redis, DynamoDB tra và ghi theo khóa trong khoảng 1 ms ở ví dụ này. Hợp với phiên, giỏ hàng, cờ và bộ đếm.",
+            "en": "Get and set by key in about 1 ms. · Sessions, carts, flags, counters"
+          },
+          "see": {
+            "lessonId": "sql-nosql",
+            "step": "session"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "SQL và NoSQL — Ba kiểu dữ liệu · Lưu ý",
+        "en": "SQL vs NoSQL — Three shapes of data · Notes"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Xác định nhu cầu về quan hệ, độ linh hoạt và tốc độ tra cứu. Có thể kết hợp nhiều kho.",
+            "en": "Ask what the data needs: relations, flexibility, or raw lookup speed. Many systems use several."
+          },
+          "see": {
+            "lessonId": "sql-nosql",
+            "step": "mix"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "numbers",
+      "title": {
+        "vi": "SQL và NoSQL — Kho chuyên dụng",
+        "en": "SQL vs NoSQL — Specialists"
+      },
+      "rows": [
+        {
+          "label": {
+            "vi": "Tìm kiếm",
+            "en": "Search"
+          },
+          "value": {
+            "vi": "văn bản tự do, xếp hạng và lỗi chính tả",
+            "en": "free text, ranking, typos"
+          },
+          "see": {
+            "lessonId": "sql-nosql",
+            "step": "search"
+          }
+        },
+        {
+          "label": {
+            "vi": "Chuỗi thời gian",
+            "en": "Time-series"
+          },
+          "value": {
+            "vi": "chỉ số và dữ liệu cảm biến",
+            "en": "metrics, sensor data"
+          },
+          "see": {
+            "lessonId": "sql-nosql",
+            "step": "special"
+          }
+        },
+        {
+          "label": {
+            "vi": "Đồ thị",
+            "en": "Graph"
+          },
+          "value": {
+            "vi": "bạn của bạn",
+            "en": "friends of friends"
+          },
+          "see": {
+            "lessonId": "sql-nosql",
+            "step": "special"
+          }
+        },
+        {
+          "label": {
+            "vi": "Kho cột rộng",
+            "en": "Wide-column"
+          },
+          "value": {
+            "vi": "khối lượng ghi lớn",
+            "en": "huge write volumes"
+          },
+          "see": {
+            "lessonId": "sql-nosql",
+            "step": "special"
+          }
+        },
+        {
+          "label": {
+            "vi": "Kho đối tượng",
+            "en": "Object store"
+          },
+          "value": {
+            "vi": "tệp, ảnh và bản sao lưu",
+            "en": "files, images, backups"
+          },
+          "see": {
+            "lessonId": "sql-nosql",
+            "step": "special"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "SQL và NoSQL — Kho chuyên dụng · Lưu ý",
+        "en": "SQL vs NoSQL — Specialists · Notes"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Chỉ mục tìm kiếm nhận luồng thay đổi từ cơ sở dữ liệu chính và có thể dựng lại.",
+            "en": "A search index is a copy, fed from the main database by a stream of changes. It can always be rebuilt."
+          },
+          "see": {
+            "lessonId": "sql-nosql",
+            "step": "search"
+          }
+        },
+        {
+          "text": {
+            "vi": "ACID gồm tính nguyên tử, nhất quán với ràng buộc, cách ly giao dịch và độ bền sau khi xác nhận.",
+            "en": "ACID: atomic (all or nothing), consistent (rules hold), isolated (no half-done views), durable (committed means saved)."
+          },
+          "see": {
+            "lessonId": "sql-nosql",
+            "step": "transfer"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Chỉ mục — Lợi ích và chi phí",
+        "en": "Indexes — What an index buys, and costs"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Không có chỉ mục phải quét toàn bảng. Ví dụ mất hai giây cho 50 triệu dòng và càng lúc càng chậm.",
+            "en": "No index: a full table scan. Two seconds at 50 million rows, and slower every day."
+          },
+          "see": {
+            "lessonId": "indexes",
+            "step": "scan"
+          }
+        },
+        {
+          "text": {
+            "vi": "Chỉ mục B-tree giữ khóa đã sắp xếp cùng vị trí dòng.",
+            "en": "An index is a sorted copy of one column with a pointer to each row, kept as a B-tree."
+          },
+          "see": {
+            "lessonId": "indexes",
+            "step": "tree"
+          }
+        },
+        {
+          "text": {
+            "vi": "Mỗi nút có khoảng 500 khóa. Đọc 3 hoặc 4 trang mất khoảng 2 ms trong ví dụ dù có một triệu hay một tỷ dòng.",
+            "en": "A node holds about 500 keys, so 3 or 4 page reads find any row: about 2 ms at a million rows or a billion."
+          },
+          "see": {
+            "lessonId": "indexes",
+            "step": "depth"
+          }
+        },
+        {
+          "text": {
+            "vi": "Khóa chính thường tự có chỉ mục. Cân nhắc thêm cho cột dùng để tìm, nối hoặc sắp xếp.",
+            "en": "Primary keys get one automatically. Columns you search, join or sort on usually need one."
+          },
+          "see": {
+            "lessonId": "indexes",
+            "step": "scan"
+          }
+        },
+        {
+          "text": {
+            "vi": "Mỗi lần chèn phải cập nhật các chỉ mục. Với 6 chỉ mục có 7 lần ghi logic. Chỉ mục không dùng vẫn tốn chi phí.",
+            "en": "Each ordinary full index is updated on insert: 6 indexes, 7 writes. An unused index is pure cost."
+          },
+          "see": {
+            "lessonId": "indexes",
+            "step": "write"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "lookup",
+      "title": {
+        "vi": "Chỉ mục — Khi nào dùng được chỉ mục?",
+        "en": "Indexes — Can it use the index?"
+      },
+      "rows": [
+        {
+          "when": {
+            "vi": "email = 'a@…'",
+            "en": "email = 'a@…'"
+          },
+          "use": {
+            "vi": "chỉ mục email · tra trực tiếp",
+            "en": "Index: email · ✓ seek"
+          },
+          "see": {
+            "lessonId": "indexes",
+            "step": "prefix"
+          }
+        },
+        {
+          "when": {
+            "vi": "email LIKE 'alice%'",
+            "en": "email LIKE 'alice%'"
+          },
+          "use": {
+            "vi": "chỉ mục email · tra theo khoảng",
+            "en": "Index: email · ✓ range"
+          },
+          "see": {
+            "lessonId": "indexes",
+            "step": "prefix"
+          }
+        },
+        {
+          "when": {
+            "vi": "email LIKE '%@gmail.com'",
+            "en": "email LIKE '%@gmail.com'"
+          },
+          "use": {
+            "vi": "chỉ mục email · thường phải quét",
+            "en": "Index: email · ✗ scan"
+          },
+          "see": {
+            "lessonId": "indexes",
+            "step": "suffix"
+          }
+        },
+        {
+          "when": {
+            "vi": "LOWER(email) = '…'",
+            "en": "LOWER(email) = '…'"
+          },
+          "use": {
+            "vi": "chỉ mục email thường · phải quét",
+            "en": "Index: email · ✗ scan"
+          },
+          "see": {
+            "lessonId": "indexes",
+            "step": "suffix"
+          }
+        },
+        {
+          "when": {
+            "vi": "country = 'NL'",
+            "en": "country = 'NL'"
+          },
+          "use": {
+            "vi": "(country, city) · dùng được cột đầu",
+            "en": "Index: (country, city) · ✓"
+          },
+          "see": {
+            "lessonId": "indexes",
+            "step": "prefix"
+          }
+        },
+        {
+          "when": {
+            "vi": "city = 'Delft'",
+            "en": "city = 'Delft'"
+          },
+          "use": {
+            "vi": "(country, city) · thường phải quét",
+            "en": "Index: (country, city) · ✗ scan"
+          },
+          "see": {
+            "lessonId": "indexes",
+            "step": "prefix"
+          }
+        },
+        {
+          "when": {
+            "vi": "country = 'US'",
+            "en": "country = 'US', 40% of rows"
+          },
+          "use": {
+            "vi": "country = 'US' khớp 40% số dòng · quét có thể rẻ hơn",
+            "en": "Index: country · ✗ scan is cheaper"
+          },
+          "see": {
+            "lessonId": "indexes",
+            "step": "selectivity"
+          }
+        }
+      ],
+      "note": {
+        "vi": "Các kết quả là ví dụ với B-tree thông thường. Kiểm tra kế hoạch thực thi vì thứ tự cột, độ chọn lọc và hệ cơ sở dữ liệu đều ảnh hưởng đến lựa chọn.",
+        "en": "These are illustrative plans for ordinary B-trees. Check the actual plan, especially the leading columns and how many rows match."
+      }
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Chỉ mục — Tinh chỉnh chỉ mục",
+        "en": "Indexes — Sharper tools"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Với (country, city), đặt cột thường xuyên lọc lên đầu.",
+            "en": "Composite (country, city): put the column you always filter on first."
+          },
+          "see": {
+            "lessonId": "indexes",
+            "step": "prefix"
+          }
+        },
+        {
+          "text": {
+            "vi": "Tạo chỉ mục biểu thức LOWER(email) nếu truy vấn dùng hàm này.",
+            "en": "Expression index on LOWER(email), for queries that wrap the column in a function."
+          },
+          "see": {
+            "lessonId": "indexes",
+            "step": "prefix"
+          }
+        },
+        {
+          "text": {
+            "vi": "Chỉ mục một phần WHERE status = 'pending' chỉ giữ nhóm cần tra nên nhỏ và rẻ.",
+            "en": "Partial index WHERE status = 'pending': only the slice you query. Tiny and cheap."
+          },
+          "see": {
+            "lessonId": "indexes",
+            "step": "selectivity"
+          }
+        },
+        {
+          "text": {
+            "vi": "Chỉ mục bao phủ INCLUDE (id, name) có thể trả lời mà không đọc bảng.",
+            "en": "Covering index INCLUDE (id, name): answered from the index alone, without visiting the table."
+          },
+          "see": {
+            "lessonId": "indexes",
+            "step": "cover"
+          }
+        },
+        {
+          "text": {
+            "vi": "Từ nhật ký truy vấn chậm, dùng EXPLAIN để phân biệt Index Scan trên ít dòng với Seq Scan trên bảng lớn và xem chi phí.",
+            "en": "EXPLAIN shows the plan. “Index Scan” on a few rows is good news. “Seq Scan” on a big table is the red flag. Start from the slow-query log."
+          },
+          "see": {
+            "lessonId": "indexes",
+            "step": "plan"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "path",
+      "title": {
+        "vi": "Bộ máy lưu trữ — Nhật ký ghi trước",
+        "en": "Storage engines — The write-ahead log"
+      },
+      "steps": [
+        {
+          "title": {
+            "vi": "Ghi nhật ký",
+            "en": "Append"
+          },
+          "text": {
+            "vi": "Ghi nối tiếp vài byte mô tả thay đổi vào nhật ký.",
+            "en": "Describe the change in a few bytes and append it to the log."
+          },
+          "see": {
+            "lessonId": "storage-engines",
+            "step": "wal"
+          }
+        },
+        {
+          "title": {
+            "vi": "Đồng bộ",
+            "en": "Sync"
+          },
+          "text": {
+            "vi": "Dùng fsync để nhật ký bền vững sau sự cố.",
+            "en": "fsync the log: now it survives a crash."
+          },
+          "see": {
+            "lessonId": "storage-engines",
+            "step": "wal"
+          }
+        },
+        {
+          "title": {
+            "vi": "Xác nhận",
+            "en": "Acknowledge"
+          },
+          "text": {
+            "vi": "Báo đã lưu.",
+            "en": "Reply “saved”."
+          },
+          "see": {
+            "lessonId": "storage-engines",
+            "step": "wal"
+          }
+        },
+        {
+          "title": {
+            "vi": "Trang trong RAM",
+            "en": "Buffered page"
+          },
+          "text": {
+            "vi": "Trang đã thay đổi có thể nằm trong RAM và được ghi xuống đĩa sau.",
+            "en": "The changed page can stay in memory and reach disk later."
+          },
+          "see": {
+            "lessonId": "storage-engines",
+            "step": "wal"
+          }
+        },
+        {
+          "title": {
+            "vi": "Điểm kiểm tra",
+            "en": "Checkpoint"
+          },
+          "text": {
+            "vi": "Cứ vài phút, điểm kiểm tra giúp ghi các trang đã đổi và thu gọn phần nhật ký không còn cần.",
+            "en": "A checkpoint every few minutes writes out the changed pages and trims the log."
+          },
+          "see": {
+            "lessonId": "storage-engines",
+            "step": "checkpoint"
+          }
+        }
+      ],
+      "note": {
+        "vi": "Sau sự cố, phát lại nhật ký từ điểm kiểm tra để dựng lại các trang.",
+        "en": "After a crash the engine replays the log since the last checkpoint. The log is the truth. The pages are a summary of it."
+      }
+    },
+    {
+      "kind": "numbers",
+      "title": {
+        "vi": "Bộ máy lưu trữ — Độ bền sau khi báo đã lưu",
+        "en": "Storage engines — How sure is “saved”?"
+      },
+      "rows": [
+        {
+          "label": {
+            "vi": "fsync mỗi giao dịch",
+            "en": "fsync every commit"
+          },
+          "value": {
+            "vi": "an toàn nhưng chậm",
+            "en": "safest · slowest"
+          },
+          "see": {
+            "lessonId": "storage-engines",
+            "step": "crash"
+          }
+        },
+        {
+          "label": {
+            "vi": "Xác nhận theo nhóm",
+            "en": "Group commit"
+          },
+          "value": {
+            "vi": "dùng chung fsync mà vẫn giữ độ bền",
+            "en": "same safety, shared fsync"
+          },
+          "see": {
+            "lessonId": "storage-engines",
+            "step": "batch"
+          }
+        },
+        {
+          "label": {
+            "vi": "fsync mỗi 100 ms",
+            "en": "fsync every 100 ms"
+          },
+          "value": {
+            "vi": "nhanh nhưng có thể mất khoảng 100 ms dữ liệu",
+            "en": "fast · may lose 100 ms"
+          },
+          "see": {
+            "lessonId": "storage-engines",
+            "step": "crash"
+          }
+        },
+        {
+          "label": {
+            "vi": "Không gọi fsync",
+            "en": "fsync never"
+          },
+          "value": {
+            "vi": "nhanh nhất nhưng có thể mất nhiều phút dữ liệu",
+            "en": "fastest · may lose minutes"
+          },
+          "see": {
+            "lessonId": "storage-engines",
+            "step": "crash"
+          }
+        }
+      ],
+      "note": {
+        "vi": "Kiểm tra cấu hình thực tế. Redis ở chế độ nhật ký ghi nối tiếp thường đồng bộ mỗi giây.",
+        "en": "Know where your dial is set. Redis in append-only mode syncs once a second by default."
+      }
+    },
+    {
+      "kind": "lookup",
+      "title": {
+        "vi": "Bộ máy lưu trữ — B-tree và LSM-tree",
+        "en": "Storage engines — B-tree or LSM-tree"
+      },
+      "rows": [
+        {
+          "when": {
+            "vi": "Ghi",
+            "en": "Writes"
+          },
+          "use": {
+            "vi": "sửa nhiều trang rải rác / ghi nối tiếp",
+            "en": "B-tree — Scattered page updates. LSM-tree — Sequential appends"
+          },
+          "see": {
+            "lessonId": "storage-engines",
+            "step": "tree"
+          }
+        },
+        {
+          "when": {
+            "vi": "Đọc",
+            "en": "Reads"
+          },
+          "use": {
+            "vi": "vài trang dễ dự đoán / nhiều tệp có bộ lọc hỗ trợ",
+            "en": "B-tree — A few pages, predictable. LSM-tree — Several files. Filters help"
+          },
+          "see": {
+            "lessonId": "storage-engines",
+            "step": "burst"
+          }
+        },
+        {
+          "when": {
+            "vi": "Dung lượng",
+            "en": "Space"
+          },
+          "use": {
+            "vi": "trang có phần trống / dữ liệu gọn, dễ nén",
+            "en": "B-tree — Pages left part-empty. LSM-tree — Compact, compresses well"
+          },
+          "see": {
+            "lessonId": "storage-engines",
+            "step": "tree"
+          }
+        },
+        {
+          "when": {
+            "vi": "Việc nền",
+            "en": "Background"
+          },
+          "use": {
+            "vi": "tạo điểm kiểm tra / hợp nhất tệp",
+            "en": "B-tree — Checkpoints. LSM-tree — Compaction"
+          },
+          "see": {
+            "lessonId": "storage-engines",
+            "step": "tree"
+          }
+        },
+        {
+          "when": {
+            "vi": "Ví dụ",
+            "en": "Found in"
+          },
+          "use": {
+            "vi": "PostgreSQL, MySQL / Cassandra, RocksDB",
+            "en": "B-tree — PostgreSQL, MySQL. LSM-tree — Cassandra, RocksDB"
+          },
+          "see": {
+            "lessonId": "storage-engines",
+            "step": "tree"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Bộ máy lưu trữ — B-tree và LSM-tree · Lưu ý",
+        "en": "Storage engines — B-tree or LSM-tree · Notes"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "B-tree hợp với đọc theo khoảng và giao dịch. LSM-tree hợp với dữ liệu rất lớn, chủ yếu ghi nối tiếp.",
+            "en": "Read-heavy with range queries and transactions: a B-tree. Write-heavy, huge and mostly appended: an LSM-tree."
+          },
+          "see": {
+            "lessonId": "storage-engines",
+            "step": "choose"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "path",
+      "title": {
+        "vi": "Bộ máy lưu trữ — Bên trong LSM-tree",
+        "en": "Storage engines — Inside an LSM-tree"
+      },
+      "steps": [
+        {
+          "title": {
+            "vi": "Ghi",
+            "en": "Write"
+          },
+          "text": {
+            "vi": "Ghi vào nhật ký và bảng có thứ tự trong RAM gọi là memtable, không phải tìm trang đích.",
+            "en": "A write goes to the log and into a sorted memtable in memory. There is no page to find."
+          },
+          "see": {
+            "lessonId": "storage-engines",
+            "step": "lsm"
+          }
+        },
+        {
+          "title": {
+            "vi": "Ghi ra đĩa",
+            "en": "Flush"
+          },
+          "text": {
+            "vi": "Khi đầy, ghi cả bảng thành tệp có thứ tự bất biến SSTable.",
+            "en": "A full memtable is written out in one go as an immutable sorted file, an SSTable."
+          },
+          "see": {
+            "lessonId": "storage-engines",
+            "step": "lsm"
+          }
+        },
+        {
+          "title": {
+            "vi": "Cập nhật và xóa",
+            "en": "Update and delete"
+          },
+          "text": {
+            "vi": "Cập nhật tạo bản mới cùng khóa, xóa để lại dấu gọi là tombstone.",
+            "en": "An update is a newer entry with the same key. A delete is a marker, a tombstone."
+          },
+          "see": {
+            "lessonId": "storage-engines",
+            "step": "lsm"
+          }
+        },
+        {
+          "title": {
+            "vi": "Tra cứu",
+            "en": "Read"
+          },
+          "text": {
+            "vi": "Đọc từ mới đến cũ. Bộ lọc Bloom giúp bỏ qua tệp chắc chắn không có khóa mà không đọc đĩa.",
+            "en": "A read checks newest to oldest. Each file’s Bloom filter says “definitely not here” without touching the disk."
+          },
+          "see": {
+            "lessonId": "storage-engines",
+            "step": "lookup"
+          }
+        },
+        {
+          "title": {
+            "vi": "Hợp nhất",
+            "en": "Compact"
+          },
+          "text": {
+            "vi": "Tiến trình nền hợp nhất tệp và loại các phiên bản cũ khi an toàn.",
+            "en": "Background compaction merges files and discards older versions once they are safe to remove."
+          },
+          "see": {
+            "lessonId": "storage-engines",
+            "step": "compact"
+          }
+        }
+      ],
+      "note": {
+        "vi": "Nếu ghi nhanh hơn hợp nhất, tệp tích tụ, đọc chậm và đĩa đầy. Theo dõi lượng việc hợp nhất còn tồn.",
+        "en": "If writes outrun compaction, files pile up, reads slow down and the disk fills. Watch the compaction backlog."
+      }
+    },
+    {
+      "kind": "lookup",
+      "title": {
+        "vi": "Bộ máy lưu trữ — Lưu theo dòng và theo cột",
+        "en": "Storage engines — Rows or columns"
+      },
+      "rows": [
+        {
+          "when": {
+            "vi": "Đặt cạnh nhau",
+            "en": "Keeps together"
+          },
+          "use": {
+            "vi": "các trường của một dòng / các giá trị của một cột",
+            "en": "Row store — Each row. Column store — Each column"
+          },
+          "see": {
+            "lessonId": "storage-engines",
+            "step": "columns"
+          }
+        },
+        {
+          "when": {
+            "vi": "Thế mạnh",
+            "en": "Good at"
+          },
+          "use": {
+            "vi": "nhiều lượt đọc ghi nhỏ / vài lần quét rất lớn",
+            "en": "Row store — Many small reads and writes. Column store — A few enormous scans"
+          },
+          "see": {
+            "lessonId": "storage-engines",
+            "step": "columns"
+          }
+        },
+        {
+          "when": {
+            "vi": "Phục vụ",
+            "en": "Serves"
+          },
+          "use": {
+            "vi": "ứng dụng / phân tích",
+            "en": "Row store — The app. Column store — Analytics"
+          },
+          "see": {
+            "lessonId": "storage-engines",
+            "step": "columns"
+          }
+        },
+        {
+          "when": {
+            "vi": "Ví dụ",
+            "en": "Found in"
+          },
+          "use": {
+            "vi": "PostgreSQL, MySQL / BigQuery, Snowflake, ClickHouse",
+            "en": "Row store — PostgreSQL, MySQL. Column store — BigQuery, Snowflake, ClickHouse"
+          },
+          "see": {
+            "lessonId": "storage-engines",
+            "step": "columns"
+          }
+        }
+      ],
+      "note": {
+        "vi": "Nếu 40 cột có kích thước bằng nhau, tính tổng một cột chỉ đọc 1/40 dữ liệu. Các giá trị giống nhau còn dễ nén.",
+        "en": "For 40 equal-sized columns, summing one column reads about 1/40 of the data. Similar values often compress well."
+      }
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Nhân bản — Máy chính và bản phụ",
+        "en": "Replication — Leader and followers"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Máy chính nhận mọi lần ghi và chuyển nhật ký thay đổi sang các bản phụ.",
+            "en": "The leader takes every write and streams it to its followers through a replication log."
+          },
+          "see": {
+            "lessonId": "replication",
+            "step": "copies"
+          }
+        },
+        {
+          "text": {
+            "vi": "Đưa lượt đọc sang bản phụ và thêm bản phụ khi tải đọc tăng.",
+            "en": "Reads can go to the followers. More reads? Add a follower."
+          },
+          "see": {
+            "lessonId": "replication",
+            "step": "route"
+          }
+        },
+        {
+          "text": {
+            "vi": "Tải ghi vẫn đi qua máy chính.",
+            "en": "It doesn’t help writes: every one still goes through the one leader."
+          },
+          "see": {
+            "lessonId": "replication",
+            "step": "copies"
+          }
+        },
+        {
+          "text": {
+            "vi": "Dành bản riêng cho báo cáo nặng, tách khỏi đường đọc của ứng dụng.",
+            "en": "Heavy reports get an analytics replica of their own, which the app never reads from."
+          },
+          "see": {
+            "lessonId": "replication",
+            "step": "report"
+          }
+        },
+        {
+          "text": {
+            "vi": "Trong ví dụ, mỗi lần ghi đi kèm 10 hoặc 100 lần đọc.",
+            "en": "Most apps read 10 or 100 times for every write."
+          },
+          "see": {
+            "lessonId": "replication",
+            "step": "copies"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "lookup",
+      "title": {
+        "vi": "Nhân bản — Sao chép bất đồng bộ và đồng bộ",
+        "en": "Replication — Copies lag behind"
+      },
+      "rows": [
+        {
+          "when": {
+            "vi": "Đã lưu",
+            "en": "“Saved” means"
+          },
+          "use": {
+            "vi": "máy chính đã ghi / một bản phụ cũng đã ghi",
+            "en": "Asynchronous — The leader has it. Synchronous — A follower has it too"
+          },
+          "see": {
+            "lessonId": "replication",
+            "step": "lag"
+          }
+        },
+        {
+          "when": {
+            "vi": "Ghi",
+            "en": "Writes"
+          },
+          "use": {
+            "vi": "nhanh / chậm hơn và có thể dừng khi bản phụ bắt buộc gặp lỗi",
+            "en": "Asynchronous — Fast. Synchronous — Slower. Stall if that follower is down"
+          },
+          "see": {
+            "lessonId": "replication",
+            "step": "lag"
+          }
+        },
+        {
+          "when": {
+            "vi": "Khi hỏng",
+            "en": "A crash can lose"
+          },
+          "use": {
+            "vi": "có thể mất phần mới nhất / giữ dữ liệu đã xác nhận nếu bản đồng bộ còn hoạt động",
+            "en": "Asynchronous — The last moments. Synchronous — Nothing confirmed"
+          },
+          "see": {
+            "lessonId": "replication",
+            "step": "lag"
+          }
+        },
+        {
+          "when": {
+            "vi": "Bản phụ",
+            "en": "Followers"
+          },
+          "use": {
+            "vi": "có thể cũ / ít nhất một bản theo kịp tại thời điểm xác nhận",
+            "en": "Asynchronous — May be stale. Synchronous — One is always current"
+          },
+          "see": {
+            "lessonId": "replication",
+            "step": "lag"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Nhân bản — Sao chép bất đồng bộ và đồng bộ · Lưu ý",
+        "en": "Replication — Copies lag behind · Notes"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Trong vài giây sau khi ghi, cho người vừa sửa đọc từ máy chính để thấy thay đổi của mình.",
+            "en": "Read your own writes: for a few seconds after someone writes, send their reads to the leader."
+          },
+          "see": {
+            "lessonId": "replication",
+            "step": "own"
+          }
+        },
+        {
+          "text": {
+            "vi": "Có thể dùng một bản đồng bộ để bảo vệ dữ liệu, các bản còn lại bất đồng bộ để giảm chi phí.",
+            "en": "Common setup: one synchronous follower for safety, the rest asynchronous for speed."
+          },
+          "see": {
+            "lessonId": "replication",
+            "step": "lag"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "path",
+      "title": {
+        "vi": "Nhân bản — Khi máy chính hỏng",
+        "en": "Replication — When the leader dies"
+      },
+      "steps": [
+        {
+          "title": {
+            "vi": "Phát hiện",
+            "en": "Detect"
+          },
+          "text": {
+            "vi": "Bản phụ vẫn phục vụ đọc nhưng ghi thất bại.",
+            "en": "Reads carry on from the followers. Every write fails."
+          },
+          "see": {
+            "lessonId": "replication",
+            "step": "outage"
+          }
+        },
+        {
+          "title": {
+            "vi": "Đề bạt",
+            "en": "Promote"
+          },
+          "text": {
+            "vi": "Chọn bản phụ cập nhật nhất làm máy chính.",
+            "en": "Promote the most up-to-date follower."
+          },
+          "see": {
+            "lessonId": "replication",
+            "step": "promote"
+          }
+        },
+        {
+          "title": {
+            "vi": "Chuyển hướng",
+            "en": "Redirect"
+          },
+          "text": {
+            "vi": "Chuyển ghi sang máy mới và để các bản khác sao chép từ đó.",
+            "en": "Point writes at it. The other followers replicate from it."
+          },
+          "see": {
+            "lessonId": "replication",
+            "step": "promote"
+          }
+        },
+        {
+          "title": {
+            "vi": "Bổ sung bản phụ",
+            "en": "Replenish"
+          },
+          "text": {
+            "vi": "Thêm bản phụ mới để khôi phục mức dự phòng.",
+            "en": "Add a fresh follower to restore the spare."
+          },
+          "see": {
+            "lessonId": "replication",
+            "step": "promote"
+          }
+        }
+      ],
+      "note": {
+        "vi": "Cô lập máy chính cũ để tránh hai máy cùng nhận ghi. Dùng biểu quyết đa số khi chuyển vai trò.",
+        "en": "Use a majority vote and fence off the previous leader to prevent split brain, where two leaders accept writes."
+      }
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Nhân bản — Bản sao và bản sao lưu",
+        "en": "Replication — Replicas are not backups"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Một lệnh sai như UPDATE users SET email = NULL có thể lan đến mọi bản phụ trong một giây.",
+            "en": "A bad write, such as UPDATE users SET email = NULL, reaches every follower within a second."
+          },
+          "see": {
+            "lessonId": "replication",
+            "step": "mistake"
+          }
+        },
+        {
+          "text": {
+            "vi": "Kết hợp ảnh chụp mỗi đêm với nhật ký ghi đã lưu để phục hồi về thời điểm trước lỗi.",
+            "en": "Keep a nightly snapshot plus the archived write log: together they rebuild the database as it was at any moment (point-in-time recovery)."
+          },
+          "see": {
+            "lessonId": "replication",
+            "step": "mistake"
+          }
+        },
+        {
+          "text": {
+            "vi": "Diễn tập khôi phục và đo thời gian cần thiết.",
+            "en": "A backup you have never restored is a hope. Rehearse it, and know how long it takes."
+          },
+          "see": {
+            "lessonId": "replication",
+            "step": "mistake"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "lookup",
+      "title": {
+        "vi": "Nhân bản — Ba cách nhân bản",
+        "en": "Replication — Three ways to replicate"
+      },
+      "rows": [
+        {
+          "when": {
+            "vi": "Một máy chính",
+            "en": "Single-leader"
+          },
+          "use": {
+            "vi": "Một máy chính nhận ghi, bản phụ có độ trễ và cần chuyển vai trò khi máy chính hỏng. Phổ biến ở hệ SQL.",
+            "en": "One node · Followers lag. Failover when it dies · Most SQL databases"
+          },
+          "see": {
+            "lessonId": "replication",
+            "step": "modes"
+          }
+        },
+        {
+          "when": {
+            "vi": "Nhiều máy chính",
+            "en": "Multi-leader"
+          },
+          "use": {
+            "vi": "Nhiều máy chính, mỗi khu vực một máy. Cần xử lý xung đột khi hai nơi sửa cùng dòng.",
+            "en": "One per region · Conflicts when two regions edit the same row · Multi-region setups"
+          },
+          "see": {
+            "lessonId": "replication",
+            "step": "modes"
+          }
+        },
+        {
+          "when": {
+            "vi": "Không có máy chính",
+            "en": "Leaderless"
+          },
+          "use": {
+            "vi": "Không có máy chính, ghi nhiều bản và đọc ghi theo số bản tối thiểu như Cassandra, Riak và ScyllaDB.",
+            "en": "Several copies at once · Quorum reads and writes · Cassandra, Riak, ScyllaDB"
+          },
+          "see": {
+            "lessonId": "replication",
+            "step": "modes"
+          }
+        }
+      ],
+      "note": {
+        "vi": "Ưu tiên một máy chính cho đến khi nhu cầu ghi toàn cầu hoặc độ sẵn sàng rất cao đáng để xử lý xung đột.",
+        "en": "Prefer single-leader until you have a concrete reason (global writes, extreme availability) to take on conflicts."
+      }
+    },
+    {
+      "kind": "lookup",
+      "title": {
+        "vi": "Chia mảnh — Chia theo khoảng và theo hàm băm",
+        "en": "Sharding — Picking a shard key"
+      },
+      "rows": [
+        {
+          "when": {
+            "vi": "Quy tắc",
+            "en": "Rule"
+          },
+          "use": {
+            "vi": "Theo khoảng, A nhận mã từ 1 đến 1 triệu. Theo băm, dùng hash(id) % N.",
+            "en": "By range — ids 1–1M on A, …. By hash — hash(id) % N"
+          },
+          "see": {
+            "lessonId": "sharding",
+            "step": "ranges"
+          }
+        },
+        {
+          "when": {
+            "vi": "Dữ liệu mới",
+            "en": "New data"
+          },
+          "use": {
+            "vi": "dồn vào mảnh cuối nếu mã tăng dần / trải đều nếu băm tốt",
+            "en": "By range — Piles onto the last shard. By hash — Spreads evenly"
+          },
+          "see": {
+            "lessonId": "sharding",
+            "step": "skew"
+          }
+        },
+        {
+          "when": {
+            "vi": "Truy vấn khoảng",
+            "en": "Range queries"
+          },
+          "use": {
+            "vi": "có thể chỉ đọc một mảnh / thường hỏi mọi mảnh",
+            "en": "By range — One shard. By hash — Every shard"
+          },
+          "see": {
+            "lessonId": "sharding",
+            "step": "hash"
+          }
+        },
+        {
+          "when": {
+            "vi": "Thêm mảnh",
+            "en": "Adding a shard"
+          },
+          "use": {
+            "vi": "tách khoảng bận / đổi % 4 sang % 5 làm khoảng 80% khóa di chuyển",
+            "en": "By range — Split a busy range. By hash — % 4 → % 5 moves ≈ 80% of keys"
+          },
+          "see": {
+            "lessonId": "sharding",
+            "step": "grow"
+          }
+        }
+      ],
+      "note": {
+        "vi": "Khóa chia mảnh cần phân bố cả dữ liệu lẫn lưu lượng và phù hợp với truy vấn quan trọng nhất.",
+        "en": "A shard key must spread both the data and the traffic, and match your most important queries."
+      }
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Chia mảnh — Khóa nóng",
+        "en": "Sharding — Hot keys"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Băm chia đều khóa nhưng một người nổi tiếng vẫn có thể dồn tải vào một mảnh.",
+            "en": "Hashing spreads keys, not traffic: a celebrity’s row lives on one shard like anyone else’s."
+          },
+          "see": {
+            "lessonId": "sharding",
+            "step": "celebrity"
+          }
+        },
+        {
+          "text": {
+            "vi": "Đọc nhiều thì đặt bộ đệm trước mảnh.",
+            "en": "Read hot: a cache in front of the shard, so most views never reach it."
+          },
+          "see": {
+            "lessonId": "sharding",
+            "step": "celebrity"
+          }
+        },
+        {
+          "text": {
+            "vi": "Ghi nhiều thì chia bộ đếm, chọn ngẫu nhiên từ likes:42#0 đến #7 khi ghi và cộng lại khi đọc.",
+            "en": "Write hot: split the key. Write to likes:42#0 … #7 at random and add them up when reading."
+          },
+          "see": {
+            "lessonId": "sharding",
+            "step": "split"
+          }
+        },
+        {
+          "text": {
+            "vi": "Đổi cách chia mảnh không tự giải quyết một khóa có tải vượt sức một máy.",
+            "en": "No shard key fixes a single key that is more popular than one machine can handle."
+          },
+          "see": {
+            "lessonId": "sharding",
+            "step": "celebrity"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Chia mảnh — Chi phí chia mảnh",
+        "en": "Sharding — What sharding costs"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Truy vấn thiếu khóa chia mảnh phải hỏi mọi mảnh và gộp kết quả, chậm theo mảnh chậm nhất.",
+            "en": "Scatter–gather: a query off the shard key asks every shard and merges the answers. As slow as the slowest shard."
+          },
+          "see": {
+            "lessonId": "sharding",
+            "step": "gather"
+          }
+        },
+        {
+          "text": {
+            "vi": "Nối dữ liệu giữa các mảnh phức tạp.",
+            "en": "Joins across shards are hard."
+          },
+          "see": {
+            "lessonId": "sharding",
+            "step": "gather"
+          }
+        },
+        {
+          "text": {
+            "vi": "Bộ đếm riêng trên từng mảnh có thể cấp trùng mã.",
+            "en": "A counter per shard hands out the same id twice."
+          },
+          "see": {
+            "lessonId": "unique-ids",
+            "step": "collision"
+          }
+        },
+        {
+          "text": {
+            "vi": "Mỗi mảnh vẫn cần bản phụ. Chia mảnh tăng khả năng ghi, bản phụ tăng khả năng đọc.",
+            "en": "Each shard still needs followers of its own: shards scale writes, followers scale reads."
+          },
+          "see": {
+            "lessonId": "sharding",
+            "step": "single"
+          }
+        },
+        {
+          "text": {
+            "vi": "Nhân bản giữ nhiều bản của cùng dữ liệu. Chia nhỏ mới giúp phân bố ghi và dung lượng trong mô hình này.",
+            "en": "Replication copies all the data everywhere. Only splitting it scales writes and storage."
+          },
+          "see": {
+            "lessonId": "sharding",
+            "step": "single"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "path",
+      "title": {
+        "vi": "Băm nhất quán — Vòng băm",
+        "en": "Consistent hashing — The ring"
+      },
+      "steps": [
+        {
+          "title": {
+            "vi": "Không gian băm",
+            "en": "Hash space"
+          },
+          "text": {
+            "vi": "Xếp các giá trị băm 32 bit từ 0 đến dưới 2³² thành vòng.",
+            "en": "Arrange the 32-bit hash space from 0 up to but excluding 2³² on a ring."
+          },
+          "see": {
+            "lessonId": "consistent-hashing",
+            "step": "ring"
+          }
+        },
+        {
+          "title": {
+            "vi": "Đặt máy",
+            "en": "Place servers"
+          },
+          "text": {
+            "vi": "Băm tên từng máy lên vòng.",
+            "en": "Hash each server’s name onto it."
+          },
+          "see": {
+            "lessonId": "consistent-hashing",
+            "step": "ring"
+          }
+        },
+        {
+          "title": {
+            "vi": "Đặt khóa",
+            "en": "Place keys"
+          },
+          "text": {
+            "vi": "Băm từng khóa lên cùng vòng.",
+            "en": "Hash each key onto it."
+          },
+          "see": {
+            "lessonId": "consistent-hashing",
+            "step": "ring"
+          }
+        },
+        {
+          "title": {
+            "vi": "Tìm máy",
+            "en": "Find the owner"
+          },
+          "text": {
+            "vi": "Máy đầu tiên theo chiều kim đồng hồ sở hữu khóa.",
+            "en": "A key belongs to the first server clockwise."
+          },
+          "see": {
+            "lessonId": "consistent-hashing",
+            "step": "owner"
+          }
+        }
+      ],
+      "note": {
+        "vi": "Cách tính vị trí không phụ thuộc số máy. Máy khách tìm chủ sở hữu bằng tìm kiếm nhị phân trên danh sách đã sắp xếp.",
+        "en": "Nothing here depends on how many servers there are. Clients find the owner with a sorted list and a binary search."
+      }
+    },
+    {
+      "kind": "lookup",
+      "title": {
+        "vi": "Băm nhất quán — So sánh hash % N và vòng băm",
+        "en": "Consistent hashing — Add or remove a server"
+      },
+      "rows": [
+        {
+          "when": {
+            "vi": "Thêm máy thứ 5",
+            "en": "Add a 5th server"
+          },
+          "use": {
+            "vi": "khoảng 80% khóa đổi chỗ / khoảng 20% trên một cung nếu chia đều",
+            "en": "hash % N — ≈ 80% of keys move. A ring — ≈ 20% move: one arc"
+          },
+          "see": {
+            "lessonId": "consistent-hashing",
+            "step": "join"
+          }
+        },
+        {
+          "when": {
+            "vi": "Mất máy",
+            "en": "Lose a server"
+          },
+          "use": {
+            "vi": "xáo trộn phần lớn khóa / khóa chuyển tới máy kế tiếp",
+            "en": "hash % N — Almost everything reshuffles. A ring — Its keys go to the next server"
+          },
+          "see": {
+            "lessonId": "consistent-hashing",
+            "step": "leave"
+          }
+        },
+        {
+          "when": {
+            "vi": "Cụm đệm",
+            "en": "A cache fleet"
+          },
+          "use": {
+            "vi": "nhiều lượt trượt cùng lúc / phần lớn bộ đệm còn hữu ích",
+            "en": "hash % N — Misses all at once: a stampede. A ring — Stays mostly warm"
+          },
+          "see": {
+            "lessonId": "consistent-hashing",
+            "step": "cache"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Băm nhất quán — So sánh hash % N và vòng băm · Lưu ý",
+        "en": "Consistent hashing — Add or remove a server · Notes"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Dynamo, Cassandra cùng nhiều bộ đệm và CDN dùng cách phân bố này.",
+            "en": "Dynamo, Cassandra and many caches and CDNs place data this way."
+          },
+          "see": {
+            "lessonId": "consistent-hashing",
+            "step": "modulo"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Băm nhất quán — Nút ảo và bản sao",
+        "en": "Consistent hashing — Virtual nodes and copies"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Vị trí ngẫu nhiên có thể tạo các cung chênh lệch khiến một máy gánh gấp đôi máy khác.",
+            "en": "Random positions make uneven arcs: with few servers, one can do twice the work of another."
+          },
+          "see": {
+            "lessonId": "consistent-hashing",
+            "step": "imbalance"
+          }
+        },
+        {
+          "text": {
+            "vi": "Băm A#1, A#2… để mỗi máy giữ từ 16 đến vài trăm cung nhỏ. Máy mạnh nhận nhiều hơn.",
+            "en": "Virtual nodes: hash A#1, A#2… so each server owns many small arcs. 16 to a few hundred each. Stronger servers get more."
+          },
+          "see": {
+            "lessonId": "consistent-hashing",
+            "step": "virtual"
+          }
+        },
+        {
+          "text": {
+            "vi": "Khi một máy rời cụm, khóa của nó được chia cho nhiều máy còn lại.",
+            "en": "When a server leaves, its keys spread over all the others, not onto one neighbour."
+          },
+          "see": {
+            "lessonId": "consistent-hashing",
+            "step": "imbalance"
+          }
+        },
+        {
+          "text": {
+            "vi": "Lưu mỗi khóa trên ba máy vật lý khác nhau đầu tiên theo chiều kim đồng hồ.",
+            "en": "Copies: store each key on the first three distinct servers clockwise."
+          },
+          "see": {
+            "lessonId": "consistent-hashing",
+            "step": "copies"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "lookup",
+      "title": {
+        "vi": "Mã định danh ở quy mô lớn — Chọn cách tạo mã",
+        "en": "Unique IDs at scale — Which id for which job"
+      },
+      "rows": [
+        {
+          "when": {
+            "vi": "Bộ đếm cơ sở dữ liệu",
+            "en": "Database counter"
+          },
+          "use": {
+            "vi": "64 bit, tăng theo lần cấp, có thể trùng khi từng mảnh tự cấp.",
+            "en": "64 bits · Time order: Yes · Requires: One database · Stops being unique once you shard"
+          },
+          "see": {
+            "lessonId": "unique-ids",
+            "step": "collision"
+          }
+        },
+        {
+          "when": {
+            "vi": "Cấp theo khối",
+            "en": "Ticket blocks"
+          },
+          "use": {
+            "vi": "64 bit, thứ tự gần đúng, có khoảng trống và phụ thuộc dịch vụ cấp mã.",
+            "en": "64 bits · Time order: Roughly · Requires: A ticket service · Gaps. One more thing that can be down"
+          },
+          "see": {
+            "lessonId": "unique-ids",
+            "step": "blocks"
+          }
+        },
+        {
+          "when": {
+            "vi": "UUID v4",
+            "en": "UUID v4"
+          },
+          "use": {
+            "vi": "128 bit, ngẫu nhiên, không cần điều phối nhưng ghi rải khắp chỉ mục.",
+            "en": "128 bits · Time order: No · Requires: Nothing · Random inserts scatter across the index"
+          },
+          "see": {
+            "lessonId": "unique-ids",
+            "step": "random"
+          }
+        },
+        {
+          "when": {
+            "vi": "UUID v7",
+            "en": "UUID v7"
+          },
+          "use": {
+            "vi": "128 bit, sắp gần theo thời gian, cần đồng hồ và lộ thời điểm tạo.",
+            "en": "128 bits · Time order: Yes · Requires: A clock · Reveals creation time"
+          },
+          "see": {
+            "lessonId": "unique-ids",
+            "step": "v-seven"
+          }
+        },
+        {
+          "when": {
+            "vi": "Snowflake",
+            "en": "Snowflake"
+          },
+          "use": {
+            "vi": "64 bit, sắp gần theo thời gian, cần mã máy riêng và xử lý đồng hồ lùi.",
+            "en": "64 bits · Time order: Yes · Requires: Machine ids + a clock · Clocks stepping back"
+          },
+          "see": {
+            "lessonId": "unique-ids",
+            "step": "snowflake"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Mã định danh ở quy mô lớn — Chọn cách tạo mã · Lưu ý",
+        "en": "Unique IDs at scale — Which id for which job · Notes"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Một cơ sở dữ liệu có thể dùng bộ đếm. Nhiều bên cấp độc lập có thể dùng UUID v7. Cần mã số gọn với lưu lượng lớn thì cân nhắc Snowflake.",
+            "en": "One database? Use its counter. Many writers and nothing shared? UUID v7. Compact numeric ids at very high volume? Snowflake."
+          },
+          "see": {
+            "lessonId": "unique-ids",
+            "step": "choice"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "numbers",
+      "title": {
+        "vi": "Mã định danh ở quy mô lớn — Một mã Snowflake 64 bit",
+        "en": "Unique IDs at scale — Snowflake: one 64-bit id"
+      },
+      "rows": [
+        {
+          "label": {
+            "vi": "41 bit cho mili giây",
+            "en": "41 bits · milliseconds"
+          },
+          "value": {
+            "vi": "khoảng 69 năm",
+            "en": "≈ 69 years"
+          },
+          "see": {
+            "lessonId": "unique-ids",
+            "step": "snowflake"
+          }
+        },
+        {
+          "label": {
+            "vi": "10 bit cho mã máy",
+            "en": "10 bits · machine id"
+          },
+          "value": {
+            "vi": "1.024 máy",
+            "en": "1,024 machines"
+          },
+          "see": {
+            "lessonId": "unique-ids",
+            "step": "snowflake"
+          }
+        },
+        {
+          "label": {
+            "vi": "12 bit cho số thứ tự",
+            "en": "12 bits · sequence"
+          },
+          "value": {
+            "vi": "4.096 mã mỗi ms trên mỗi máy",
+            "en": "4,096 per ms"
+          },
+          "see": {
+            "lessonId": "unique-ids",
+            "step": "snowflake"
+          }
+        }
+      ],
+      "note": {
+        "vi": "Ba trường dùng 63 bit. Bit dấu còn lại đặt bằng 0 trong ví dụ này.",
+        "en": "The three fields use 63 bits. The remaining sign bit is zero in this example."
+      }
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Mã định danh ở quy mô lớn — Một mã Snowflake 64 bit · Lưu ý",
+        "en": "Unique IDs at scale — Snowflake: one 64-bit id · Notes"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Nếu đồng hồ lùi, chờ bắt kịp để không dùng lại mốc cũ. Cấp mã máy tập trung.",
+            "en": "If the clock steps back, wait until it has caught up: never reuse a timestamp. Assign machine ids from one place, never by hand."
+          },
+          "see": {
+            "lessonId": "unique-ids",
+            "step": "rollback"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Mã định danh ở quy mô lớn — Máy cấp số",
+        "en": "Unique IDs at scale — Ticket servers"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Một dịch vụ cấp số tăng dần, đổi lại mỗi lần chèn tốn một lượt khứ hồi và phụ thuộc một đầu mối.",
+            "en": "One small service hands out the next number. Unique and time-sorted, at the cost of a round trip per insert and a single point of failure."
+          },
+          "see": {
+            "lessonId": "unique-ids",
+            "step": "tickets"
+          }
+        },
+        {
+          "text": {
+            "vi": "Cấp từng khối 1.000 số giúp chỉ cần một lượt cho mỗi nghìn lần chèn và chịu được gián đoạn ngắn.",
+            "en": "Hand out blocks of 1,000: one round trip per thousand inserts, and the app survives a short outage."
+          },
+          "see": {
+            "lessonId": "unique-ids",
+            "step": "blocks"
+          }
+        },
+        {
+          "text": {
+            "vi": "Các khối có thể tạo khoảng trống và lệch thứ tự. Đừng cam kết mã liên tiếp.",
+            "en": "Blocks leave gaps and loosen the order. Never promise gap-free ids."
+          },
+          "see": {
+            "lessonId": "unique-ids",
+            "step": "tickets"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Mã định danh ở quy mô lớn — Mã ngẫu nhiên và chỉ mục",
+        "en": "Unique IDs at scale — Random ids and the index"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Mã tăng dần thường ghi vào trang cuối đã có trong RAM.",
+            "en": "Counter ids always land on the last index page, which stays in memory."
+          },
+          "see": {
+            "lessonId": "unique-ids",
+            "step": "index"
+          }
+        },
+        {
+          "text": {
+            "vi": "UUID v4 ghi vào trang ngẫu nhiên, dễ phải đọc trang lạnh, tách trang và tăng dung lượng.",
+            "en": "UUID v4 lands on a random page every time: cold pages, page splits, bloat."
+          },
+          "see": {
+            "lessonId": "unique-ids",
+            "step": "random"
+          }
+        },
+        {
+          "text": {
+            "vi": "UUID v7 bắt đầu bằng 48 bit thời gian mili giây nên phần lớn lượt chèn nằm gần cuối.",
+            "en": "UUID v7 leads with 48 bits of milliseconds, so inserts return to the right-hand edge."
+          },
+          "see": {
+            "lessonId": "unique-ids",
+            "step": "v-seven"
+          }
+        },
+        {
+          "text": {
+            "vi": "Khi cần mã khó đoán, dùng bộ sinh ngẫu nhiên an toàn cho UUID v4.",
+            "en": "Keep v4 for tokens that must be hard to guess when generated securely."
+          },
+          "see": {
+            "lessonId": "unique-ids",
+            "step": "random"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Mã định danh ở quy mô lớn — Thông tin lộ qua mã",
+        "en": "Unique IDs at scale — What an id gives away"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Mã #1004 thứ Hai và #1250 thứ Ba gợi ý khoảng 246 đơn mỗi ngày.",
+            "en": "Sequential ids leak volume: #1004 on Monday and #1250 on Tuesday is about 246 orders a day."
+          },
+          "see": {
+            "lessonId": "unique-ids",
+            "step": "privacy"
+          }
+        },
+        {
+          "text": {
+            "vi": "Đường dẫn /invoices/1004 và 1005 cho thấy mã liền kề dễ đoán.",
+            "en": "They are easy to walk: change /invoices/1004 to 1005."
+          },
+          "see": {
+            "lessonId": "unique-ids",
+            "step": "privacy"
+          }
+        },
+        {
+          "text": {
+            "vi": "Mã theo thời gian tiết lộ lúc tạo.",
+            "en": "Time-based ids reveal when each thing was made."
+          },
+          "see": {
+            "lessonId": "unique-ids",
+            "step": "privacy"
+          }
+        },
+        {
+          "text": {
+            "vi": "Dùng mã công khai ngẫu nhiên riêng và luôn kiểm tra quyền trên từng yêu cầu.",
+            "en": "Show a separate random public id and check authorization on every request. An unguessable id is not access control."
+          },
+          "see": {
+            "lessonId": "unique-ids",
+            "step": "privacy"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "lookup",
+      "title": {
+        "vi": "CAP và tính nhất quán — Ưu tiên nhất quán hay sẵn sàng khi mạng bị chia cắt",
+        "en": "CAP & consistency — When the network splits"
+      },
+      "rows": [
+        {
+          "when": {
+            "vi": "Bên bị cô lập",
+            "en": "The cut-off side"
+          },
+          "use": {
+            "vi": "từ chối thao tác không thể xác nhận / trả dữ liệu đang có",
+            "en": "Stay consistent — Refuses what it can’t confirm. Stay available — Answers with what it has"
+          },
+          "see": {
+            "lessonId": "cap",
+            "step": "partition"
+          }
+        },
+        {
+          "when": {
+            "vi": "Người dùng",
+            "en": "Users get"
+          },
+          "use": {
+            "vi": "gặp lỗi đến khi nối lại / nhận phản hồi có thể cũ",
+            "en": "Stay consistent — Errors until the link is back. Stay available — An answer, possibly stale"
+          },
+          "see": {
+            "lessonId": "cap",
+            "step": "consistent"
+          }
+        },
+        {
+          "when": {
+            "vi": "Sau khi nối lại",
+            "en": "Afterwards"
+          },
+          "use": {
+            "vi": "tránh xung đột ghi / phải giải quyết xung đột",
+            "en": "Stay consistent — Avoid conflicting writes. Stay available — Reconcile conflicts."
+          },
+          "see": {
+            "lessonId": "cap",
+            "step": "heal"
+          }
+        },
+        {
+          "when": {
+            "vi": "Ứng dụng",
+            "en": "Choose it for"
+          },
+          "use": {
+            "vi": "thanh toán, số dư, tồn kho, đặt chỗ / lượt thích, lượt xem, giỏ hàng, bảng tin",
+            "en": "Stay consistent — Payments, balances, inventory, bookings. Stay available — Likes, view counts, carts, feeds"
+          },
+          "see": {
+            "lessonId": "cap",
+            "step": "available"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "CAP và tính nhất quán — Khi mạng bị chia cắt · Lưu ý",
+        "en": "CAP & consistency — When the network splits · Notes"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Khi mạng bị chia cắt phải chọn cách phản hồi. Ngay cả lúc bình thường, đồng bộ bản sao cũng làm tăng độ trễ theo PACELC.",
+            "en": "You don’t “pick two of three”: partitions will happen, so the choice is what to do when they do. Even without one, keeping copies in sync costs latency (PACELC)."
+          },
+          "see": {
+            "lessonId": "cap",
+            "step": "theorem"
+          }
+        },
+        {
+          "text": {
+            "vi": "Nhất quán trong CAP là tính tuyến tính hóa, đọc thấy lần ghi hoàn tất gần nhất như chỉ có một bản. Chữ C trong ACID nói về ràng buộc dữ liệu.",
+            "en": "CAP’s consistency is linearizability: every read sees the latest write, as if there were one copy. It is not the C in ACID."
+          },
+          "see": {
+            "lessonId": "cap",
+            "step": "partition"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "numbers",
+      "title": {
+        "vi": "CAP và tính nhất quán — Ngưỡng đọc ghi với N = 3",
+        "en": "CAP & consistency — Quorums with N = 3"
+      },
+      "rows": [
+        {
+          "label": {
+            "vi": "N",
+            "en": "N"
+          },
+          "value": {
+            "vi": "tổng số bản.",
+            "en": "copies of the data"
+          },
+          "see": {
+            "lessonId": "cap",
+            "step": "quorum"
+          }
+        },
+        {
+          "label": {
+            "vi": "W",
+            "en": "W"
+          },
+          "value": {
+            "vi": "số bản phải xác nhận ghi.",
+            "en": "copies that confirm a write"
+          },
+          "see": {
+            "lessonId": "cap",
+            "step": "quorum"
+          }
+        },
+        {
+          "label": {
+            "vi": "R",
+            "en": "R"
+          },
+          "value": {
+            "vi": "số bản cần hỏi khi đọc.",
+            "en": "copies a read asks"
+          },
+          "see": {
+            "lessonId": "cap",
+            "step": "quorum"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "CAP và tính nhất quán — Ngưỡng đọc ghi với N = 3 · Lưu ý",
+        "en": "CAP & consistency — Quorums with N = 3 · Notes"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "W + R > N bảo đảm nhóm đọc và nhóm ghi giao nhau khi tập bản sao cố định. Vẫn cần chọn đúng phiên bản.",
+            "en": "W + R > N guarantees overlap between read and write sets for a fixed replica group. Correct version selection still matters."
+          },
+          "see": {
+            "lessonId": "cap",
+            "step": "quorum"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "lookup",
+      "title": {
+        "vi": "CAP và tính nhất quán — Ngưỡng đọc ghi với N = 3 · Tra cứu",
+        "en": "CAP & consistency — Quorums with N = 3 · Lookup"
+      },
+      "rows": [
+        {
+          "when": {
+            "vi": "W 1 · R 1",
+            "en": "W 1 · R 1"
+          },
+          "use": {
+            "vi": "nhanh, dễ đáp ứng nhưng có thể cũ",
+            "en": "Fast and available, possibly stale"
+          },
+          "see": {
+            "lessonId": "cap",
+            "step": "quorum"
+          }
+        },
+        {
+          "when": {
+            "vi": "W 2 · R 2",
+            "en": "W 2 · R 2"
+          },
+          "use": {
+            "vi": "luôn giao nhau",
+            "en": "Read and write sets always overlap."
+          },
+          "see": {
+            "lessonId": "cap",
+            "step": "quorum"
+          }
+        },
+        {
+          "when": {
+            "vi": "W 3",
+            "en": "W 3"
+          },
+          "use": {
+            "vi": "mọi bản phải nhận ghi nên thiếu một bản cũng có thể chặn ghi",
+            "en": "All replicas must acknowledge, so writes are fragile"
+          },
+          "see": {
+            "lessonId": "cap",
+            "step": "quorum"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "CAP và tính nhất quán — Nối lại mạng và đồng hồ",
+        "en": "CAP & consistency — Healing and clocks"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Khi mạng hồi phục, các bản trao đổi phần còn thiếu và dần hội tụ.",
+            "en": "When the link returns, the copies swap what they missed and converge: eventual consistency."
+          },
+          "see": {
+            "lessonId": "cap",
+            "step": "heal"
+          }
+        },
+        {
+          "text": {
+            "vi": "Ưu tiên lần ghi cuối đơn giản nhưng có thể âm thầm bỏ một thay đổi.",
+            "en": "Last write wins is simple, and silently drops one side."
+          },
+          "see": {
+            "lessonId": "cap",
+            "step": "heal"
+          }
+        },
+        {
+          "text": {
+            "vi": "Ứng dụng có thể giữ cả hai đơn trùng chỗ, hoàn tiền một đơn và xin lỗi khách.",
+            "en": "Or let the app merge: keep both sales, refund one, apologise."
+          },
+          "see": {
+            "lessonId": "cap",
+            "step": "heal"
+          }
+        },
+        {
+          "text": {
+            "vi": "Đồng hồ máy có thể lệch. Dùng số phiên bản hoặc đồng hồ logic để theo dõi thứ tự sự kiện.",
+            "en": "“Last” by whose clock? Clocks drift. Order events with version numbers or logical clocks, never wall-clock time."
+          },
+          "see": {
+            "lessonId": "cap",
+            "step": "skew"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "lookup",
+      "title": {
+        "vi": "CAP và tính nhất quán — Các mức nhất quán",
+        "en": "CAP & consistency — Consistency is a spectrum"
+      },
+      "rows": [
+        {
+          "when": {
+            "vi": "Tuyến tính hóa",
+            "en": "Linearizable"
+          },
+          "use": {
+            "vi": "mọi người thấy lần ghi hoàn tất gần nhất.",
+            "en": "Everyone sees the latest write"
+          },
+          "see": {
+            "lessonId": "cap",
+            "step": "operations"
+          }
+        },
+        {
+          "when": {
+            "vi": "Nhân quả",
+            "en": "Causal"
+          },
+          "use": {
+            "vi": "phản hồi không xuất hiện trước tin gốc.",
+            "en": "A reply never appears before the message it answers"
+          },
+          "see": {
+            "lessonId": "cap",
+            "step": "operations"
+          }
+        },
+        {
+          "when": {
+            "vi": "Đọc thấy dữ liệu mình vừa ghi",
+            "en": "Read-your-writes"
+          },
+          "use": {
+            "vi": "luôn thấy thay đổi của mình.",
+            "en": "You always see your own changes"
+          },
+          "see": {
+            "lessonId": "cap",
+            "step": "session"
+          }
+        },
+        {
+          "when": {
+            "vi": "Đọc đơn điệu",
+            "en": "Monotonic reads"
+          },
+          "use": {
+            "vi": "không quay về phiên bản cũ hơn bản đã thấy.",
+            "en": "Time never goes backwards for you"
+          },
+          "see": {
+            "lessonId": "cap",
+            "step": "operations"
+          }
+        },
+        {
+          "when": {
+            "vi": "Nhất quán cuối cùng",
+            "en": "Eventual"
+          },
+          "use": {
+            "vi": "khi ngừng ghi, các bản dần hội tụ.",
+            "en": "The copies converge… later"
+          },
+          "see": {
+            "lessonId": "cap",
+            "step": "operations"
+          }
+        }
+      ],
+      "note": {
+        "vi": "Chọn theo hậu quả của câu trả lời sai. Ví dụ lượt thích dùng W 1, thanh toán cần đa số cùng giao thức phù hợp.",
+        "en": "Pick it per operation, by what a wrong answer would cost: a like at W 1, a payment at a majority. Choose the weakest promise your users won’t notice."
+      }
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Đồng thuận và máy lãnh đạo — Quy tắc đa số",
+        "en": "Consensus & leaders — Majority rule"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Hết thời gian chờ chỉ cho biết chưa liên lạc được, máy kia vẫn có thể đang chạy.",
+            "en": "A timeout says a server is unreachable. It can never say the server is dead."
+          },
+          "see": {
+            "lessonId": "consensus",
+            "step": "split"
+          }
+        },
+        {
+          "text": {
+            "vi": "Cần đa số để bầu lãnh đạo và xác nhận ghi.",
+            "en": "So nothing counts without a majority: not electing a leader, not confirming a write."
+          },
+          "see": {
+            "lessonId": "consensus",
+            "step": "majority"
+          }
+        },
+        {
+          "text": {
+            "vi": "Hai nhóm đa số luôn có nút chung nên chỉ một phía có thể quyết định khi mạng tách đôi.",
+            "en": "Any two majorities share a node, so only one side can ever decide."
+          },
+          "see": {
+            "lessonId": "consensus",
+            "step": "split"
+          }
+        },
+        {
+          "text": {
+            "vi": "Phía thiểu số chủ động dừng nhận ghi.",
+            "en": "The cut-off minority stops accepting writes, on purpose."
+          },
+          "see": {
+            "lessonId": "consensus",
+            "step": "split"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "path",
+      "title": {
+        "vi": "Đồng thuận và máy lãnh đạo — Raft trong năm bước",
+        "en": "Consensus & leaders — Raft in five lines"
+      },
+      "steps": [
+        {
+          "title": {
+            "vi": "Tín hiệu sống",
+            "en": "Heartbeats"
+          },
+          "text": {
+            "vi": "Máy lãnh đạo gửi tín hiệu sống, mỗi máy theo sau đặt bộ đếm thời gian ngẫu nhiên.",
+            "en": "The leader sends heartbeats. Every follower runs a timer of random length."
+          },
+          "see": {
+            "lessonId": "consensus",
+            "step": "vote"
+          }
+        },
+        {
+          "title": {
+            "vi": "Bầu cử",
+            "en": "Election"
+          },
+          "text": {
+            "vi": "Hết hạn, máy theo sau bắt đầu nhiệm kỳ mới và xin phiếu.",
+            "en": "A timer runs out: that follower starts a new term and asks for votes."
+          },
+          "see": {
+            "lessonId": "consensus",
+            "step": "vote"
+          }
+        },
+        {
+          "title": {
+            "vi": "Bỏ phiếu",
+            "en": "Voting"
+          },
+          "text": {
+            "vi": "Mỗi nút bỏ tối đa một phiếu mỗi nhiệm kỳ, chỉ cho ứng viên có nhật ký ít nhất cũng cập nhật bằng mình.",
+            "en": "At most one vote per node per term, and only for a log at least as complete as your own."
+          },
+          "see": {
+            "lessonId": "consensus",
+            "step": "vote"
+          }
+        },
+        {
+          "title": {
+            "vi": "Xác nhận",
+            "en": "Commit"
+          },
+          "text": {
+            "vi": "Mục mới của nhiệm kỳ hiện tại được xác nhận sau khi đa số đã lưu.",
+            "en": "A new entry from the current term commits once a majority stores it. Only then “saved”."
+          },
+          "see": {
+            "lessonId": "consensus",
+            "step": "commit"
+          }
+        },
+        {
+          "title": {
+            "vi": "Nhường vai trò",
+            "en": "Step down"
+          },
+          "text": {
+            "vi": "Khi thấy nhiệm kỳ cao hơn, lãnh đạo cũ nhường vai trò và đồng bộ nhật ký.",
+            "en": "A higher term always wins: a stale leader steps down and copies the new log."
+          },
+          "see": {
+            "lessonId": "consensus",
+            "step": "return"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "lookup",
+      "title": {
+        "vi": "Đồng thuận và máy lãnh đạo — Quy mô cụm",
+        "en": "Consensus & leaders — How many nodes?"
+      },
+      "rows": [
+        {
+          "when": {
+            "vi": "3 nút",
+            "en": "3"
+          },
+          "use": {
+            "vi": "cần 2, chịu mất 1",
+            "en": "Majority of 2, can lose 1"
+          },
+          "see": {
+            "lessonId": "consensus",
+            "step": "size"
+          }
+        },
+        {
+          "when": {
+            "vi": "4 nút",
+            "en": "4"
+          },
+          "use": {
+            "vi": "cần 3, vẫn chỉ chịu mất 1",
+            "en": "Majority of 3, can lose 1 · no gain"
+          },
+          "see": {
+            "lessonId": "consensus",
+            "step": "size"
+          }
+        },
+        {
+          "when": {
+            "vi": "5 nút",
+            "en": "5"
+          },
+          "use": {
+            "vi": "cần 3, chịu mất 2",
+            "en": "Majority of 3, can lose 2"
+          },
+          "see": {
+            "lessonId": "consensus",
+            "step": "size"
+          }
+        },
+        {
+          "when": {
+            "vi": "7 nút",
+            "en": "7"
+          },
+          "use": {
+            "vi": "cần 4, chịu mất 3",
+            "en": "Majority of 4, can lose 3"
+          },
+          "see": {
+            "lessonId": "consensus",
+            "step": "size"
+          }
+        }
+      ],
+      "note": {
+        "vi": "Thường dùng 3 hoặc 5 nút ở các vùng riêng biệt. Thêm nút có thể khiến việc đạt đa số chậm hơn.",
+        "en": "Three or five nodes in separate zones are common. Larger majorities can increase latency."
+      }
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Đồng thuận và máy lãnh đạo — Chặn lãnh đạo cũ ghi dữ liệu",
+        "en": "Consensus & leaders — Fencing tokens"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Sau khi bị tạm dừng lâu, lãnh đạo cũ có thể tiếp tục ghi mà chưa biết đã mất vai trò.",
+            "en": "A leader frozen by a long pause can’t know it was paused. It wakes up and carries on writing."
+          },
+          "see": {
+            "lessonId": "consensus",
+            "step": "pause"
+          }
+        },
+        {
+          "text": {
+            "vi": "Mỗi yêu cầu mang số nhiệm kỳ làm mã kiểm soát.",
+            "en": "So every request carries the leader’s term as a fencing token."
+          },
+          "see": {
+            "lessonId": "consensus",
+            "step": "fencing"
+          }
+        },
+        {
+          "text": {
+            "vi": "Kho lưu số lớn nhất đã thấy và từ chối mã cũ hơn.",
+            "en": "The storage remembers the highest token it has seen and refuses anything older."
+          },
+          "see": {
+            "lessonId": "consensus",
+            "step": "fencing"
+          }
+        },
+        {
+          "text": {
+            "vi": "Tương tự, cấp số tăng dần cho mỗi lần lấy khóa và để tài nguyên kiểm tra số đó.",
+            "en": "The same goes for locks: an increasing number with each lock, checked by the resource."
+          },
+          "see": {
+            "lessonId": "consensus",
+            "step": "fencing"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Đồng thuận và máy lãnh đạo — Chi phí và phạm vi dùng",
+        "en": "Consensus & leaders — What it costs, and where it lives"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Mỗi lần ghi chờ đa số phản hồi, khoảng 1–2 ms trong một trung tâm dữ liệu hoặc 50–150 ms giữa các khu vực.",
+            "en": "Every write waits for a round trip to a majority: a millisecond or two in one data center, 50–150 ms across regions."
+          },
+          "see": {
+            "lessonId": "consensus",
+            "step": "cost"
+          }
+        },
+        {
+          "text": {
+            "vi": "Mọi lần ghi qua một lãnh đạo nên máy đó có thể giới hạn thông lượng.",
+            "en": "All writes pass through one leader, which can limit throughput."
+          },
+          "see": {
+            "lessonId": "consensus",
+            "step": "cost"
+          }
+        },
+        {
+          "text": {
+            "vi": "Mất đa số thì dừng ghi. Một lần bầu có thể làm gián đoạn khoảng một giây.",
+            "en": "No majority, no writes. An election pauses them for about a second."
+          },
+          "see": {
+            "lessonId": "consensus",
+            "step": "cost"
+          }
+        },
+        {
+          "text": {
+            "vi": "Dùng etcd, ZooKeeper hoặc Consul để giữ thông tin thiết yếu như lãnh đạo, cấu hình và chủ khóa.",
+            "en": "You use it far more than you write it. Keep only the critical facts (who leads, the configuration, who holds which lock) in etcd, ZooKeeper or Consul, and let everything else lean on it."
+          },
+          "see": {
+            "lessonId": "consensus",
+            "step": "uses"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Giao dịch và mức cách ly — Tranh chấp khi cập nhật",
+        "en": "Transactions & isolation — The race"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Hai yêu cầu cùng đọc còn 1 ghế và cùng bán ghế đó. Một cập nhật bị ghi đè.",
+            "en": "Read “1 seat left”, decide, write. Two requests do it in the same instant and both get the seat: a lost update."
+          },
+          "see": {
+            "lessonId": "transactions",
+            "step": "race"
+          }
+        },
+        {
+          "text": {
+            "vi": "Với read committed, hai giao dịch vẫn có thể cùng đọc thấy 1. Tính nguyên tử không bảo đảm chạy tuần tự.",
+            "en": "A transaction alone doesn’t stop it. Under the usual default, read committed, both reads see 1. All-or-nothing is not one-at-a-time."
+          },
+          "see": {
+            "lessonId": "transactions",
+            "step": "commit"
+          }
+        },
+        {
+          "text": {
+            "vi": "Lỗi ít gặp trong thử nghiệm dễ xuất hiện khi tải thực tế cao nhất.",
+            "en": "Races are rare in testing and common in production, exactly when it is busiest."
+          },
+          "see": {
+            "lessonId": "transactions",
+            "step": "race"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "lookup",
+      "title": {
+        "vi": "Giao dịch và mức cách ly — Ba cách tránh bán trùng",
+        "en": "Transactions & isolation — Three ways to stop it"
+      },
+      "rows": [
+        {
+          "when": {
+            "vi": "Khóa dòng",
+            "en": "Lock the row"
+          },
+          "use": {
+            "vi": "Khóa dòng bằng SELECT … FOR UPDATE để bên thứ hai chờ giao dịch đầu hoàn tất. Hợp với thao tác ngắn.",
+            "en": "SELECT … FOR UPDATE: the second reader waits for the commit · A short read, decide, write"
+          },
+          "see": {
+            "lessonId": "transactions",
+            "step": "lock"
+          }
+        },
+        {
+          "when": {
+            "vi": "Cập nhật nguyên tử",
+            "en": "One atomic statement"
+          },
+          "use": {
+            "vi": "Dùng UPDATE … SET left = left − 1 WHERE left > 0 rồi kiểm tra số dòng đổi. Hợp với bộ đếm, tồn kho và số dư.",
+            "en": "UPDATE … SET left = left − 1 WHERE left > 0, then count the rows changed · Counters, stock, balances"
+          },
+          "see": {
+            "lessonId": "transactions",
+            "step": "atomic"
+          }
+        },
+        {
+          "when": {
+            "vi": "Kiểm tra phiên bản",
+            "en": "Version check"
+          },
+          "use": {
+            "vi": "Dùng WHERE version = 8 khi sửa lâu như tài liệu, hồ sơ hay giỏ hàng. Nếu không đổi dòng nào, tải lại rồi thử lại.",
+            "en": "… WHERE version = 8. No rows changed? Reload and retry · Long edits: a document, a profile, a cart"
+          },
+          "see": {
+            "lessonId": "transactions",
+            "step": "version"
+          }
+        }
+      ],
+      "note": {
+        "vi": "Khóa bi quan bắt bên khác chờ. Kiểm tra phiên bản lạc quan cho phép cùng làm rồi thử lại khi xung đột.",
+        "en": "Locks are pessimistic: they assume a conflict and make others wait. Version checks are optimistic: nobody waits, and the loser retries."
+      }
+    },
+    {
+      "kind": "lookup",
+      "title": {
+        "vi": "Giao dịch và mức cách ly — Mức cách ly",
+        "en": "Transactions & isolation — Isolation levels"
+      },
+      "rows": [
+        {
+          "when": {
+            "vi": "Read committed",
+            "en": "Read committed"
+          },
+          "use": {
+            "vi": "Read committed ngăn đọc dữ liệu chưa xác nhận, chi phí thấp.",
+            "en": "Prevents: Dirty reads. Cost: Lowest"
+          },
+          "see": {
+            "lessonId": "transactions",
+            "step": "levels"
+          }
+        },
+        {
+          "when": {
+            "vi": "Snapshot hoặc repeatable read",
+            "en": "Snapshot / repeatable read"
+          },
+          "use": {
+            "vi": "Snapshot hoặc repeatable read còn ngăn đọc cùng dòng ra giá trị khác và có thể ngăn mất cập nhật tùy hệ. Một số giao dịch bị hủy.",
+            "en": "Prevents: Also changing reads. Lost updates in some databases. Cost: Some aborts"
+          },
+          "see": {
+            "lessonId": "transactions",
+            "step": "levels"
+          }
+        },
+        {
+          "when": {
+            "vi": "Serializable",
+            "en": "Serializable"
+          },
+          "use": {
+            "vi": "Serializable cho kết quả như chạy lần lượt, cần sẵn sàng thử lại khi giao dịch bị hủy.",
+            "en": "Prevents: Everything: as if one at a time. Cost: Most aborts. Retry."
+          },
+          "see": {
+            "lessonId": "transactions",
+            "step": "levels"
+          }
+        }
+      ],
+      "note": {
+        "vi": "Mặc định thường là read committed trên PostgreSQL và SQL Server, repeatable read trên MySQL. Cùng tên có thể khác bảo đảm.",
+        "en": "Defaults: read committed in PostgreSQL and SQL Server, repeatable read in MySQL. Same names, different guarantees."
+      }
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Giao dịch và mức cách ly — Các bẫy thường gặp",
+        "en": "Transactions & isolation — Traps"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Hai bên cùng thấy chưa có đặt chỗ rồi cùng chèn. Khóa dòng cha hoặc dùng serializable để chặn dòng phát sinh ngoài dự kiến.",
+            "en": "Phantom: you can’t lock a row that doesn’t exist yet. Both check “no booking”, both insert. Lock the parent row, or go serializable."
+          },
+          "see": {
+            "lessonId": "transactions",
+            "step": "phantom"
+          }
+        },
+        {
+          "text": {
+            "vi": "Hai bên giữ khóa mà bên kia cần gây bế tắc và một giao dịch bị hủy. Lấy khóa theo cùng thứ tự từ mã nhỏ nhất.",
+            "en": "Deadlock: each holds the lock the other wants, and the database aborts one. Always take locks in the same order, lowest id first."
+          },
+          "see": {
+            "lessonId": "transactions",
+            "step": "deadlock"
+          }
+        },
+        {
+          "text": {
+            "vi": "Ràng buộc duy nhất trên cặp buổi diễn và ghế bảo vệ dữ liệu ngay cả khi mã ứng dụng sai.",
+            "en": "Constraints are the last line of defence: a unique key on (concert, seat) holds whatever the code does."
+          },
+          "see": {
+            "lessonId": "transactions",
+            "step": "unique"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "path",
+      "title": {
+        "vi": "Giao dịch và mức cách ly — Giữ chỗ, thanh toán rồi xác nhận",
+        "en": "Transactions & isolation — Reserve, pay, then confirm"
+      },
+      "steps": [
+        {
+          "title": {
+            "vi": "Giữ chỗ",
+            "en": "Hold"
+          },
+          "text": {
+            "vi": "Giao dịch 1 giữ ghế đến 12:10 rồi xác nhận ngay.",
+            "en": "Transaction 1: mark the seat held until 12:10, and commit at once."
+          },
+          "see": {
+            "lessonId": "transactions",
+            "step": "hold"
+          }
+        },
+        {
+          "title": {
+            "vi": "Thu tiền",
+            "en": "Charge"
+          },
+          "text": {
+            "vi": "Thu tiền khi không mở giao dịch cơ sở dữ liệu.",
+            "en": "Charge the card, with no transaction open."
+          },
+          "see": {
+            "lessonId": "transactions",
+            "step": "slow"
+          }
+        },
+        {
+          "title": {
+            "vi": "Xác nhận",
+            "en": "Confirm"
+          },
+          "text": {
+            "vi": "Giao dịch 2 đánh dấu đã bán.",
+            "en": "Transaction 2: mark the seat sold."
+          },
+          "see": {
+            "lessonId": "transactions",
+            "step": "hold"
+          }
+        },
+        {
+          "title": {
+            "vi": "Dọn dẹp",
+            "en": "Clean up"
+          },
+          "text": {
+            "vi": "Tác vụ dọn dẹp giải phóng chỗ giữ quá hạn.",
+            "en": "A cleanup job releases holds that have expired."
+          },
+          "see": {
+            "lessonId": "transactions",
+            "step": "hold"
+          }
+        }
+      ],
+      "note": {
+        "vi": "Không giữ khóa khi chờ người dùng, API thanh toán hoặc email vì có thể làm cạn nhóm kết nối.",
+        "en": "Never wait on anything slow (a user, a payment API, an email) while holding a lock. The connection pool runs dry and the site stalls."
+      }
+    },
+    {
+      "kind": "lookup",
+      "title": {
+        "vi": "Tệp và nội dung đa phương tiện — Nơi lưu từng loại dữ liệu",
+        "en": "Files & media — What lives where"
+      },
+      "rows": [
+        {
+          "when": {
+            "vi": "Nội dung tệp",
+            "en": "Bytes: photos, videos"
+          },
+          "use": {
+            "vi": "Ảnh và video nằm trong kho đối tượng có sức chứa lớn, có thể nhân bản qua nhiều trung tâm với chi phí thấp trên mỗi TB.",
+            "en": "Object storage · Large capacity, copied across data centres, cheap per terabyte"
+          },
+          "see": {
+            "lessonId": "files",
+            "step": "growth"
+          }
+        },
+        {
+          "when": {
+            "vi": "Siêu dữ liệu",
+            "en": "Facts: key, owner, size, status"
+          },
+          "use": {
+            "vi": "Khóa, chủ sở hữu, kích thước và trạng thái nằm trong dòng nhỏ để dễ tra cứu và sửa.",
+            "en": "The database · Small rows it can search and update"
+          },
+          "see": {
+            "lessonId": "files",
+            "step": "objects"
+          }
+        },
+        {
+          "when": {
+            "vi": "Tải xuống",
+            "en": "Downloads"
+          },
+          "use": {
+            "vi": "Đặt CDN trước kho vì số lượt tải xuống thường vượt xa tải lên.",
+            "en": "A CDN in front of storage · They far outnumber uploads"
+          },
+          "see": {
+            "lessonId": "files",
+            "step": "edge"
+          }
+        }
+      ],
+      "note": {
+        "vi": "Một triệu ảnh mỗi ngày × 2 MB = 2 TB/ngày, tức 730 TB/năm cho cơ sở dữ liệu và từng bản sao đầy đủ nếu lưu trực tiếp.",
+        "en": "A million photos a day at 2 MB is 2 TB a day: 730 TB a year in the database, every replica and every backup."
+      }
+    },
+    {
+      "kind": "path",
+      "title": {
+        "vi": "Tệp và nội dung đa phương tiện — Các bước tải lên",
+        "en": "Files & media — An upload, step by step"
+      },
+      "steps": [
+        {
+          "title": {
+            "vi": "Xin phép",
+            "en": "Request access"
+          },
+          "text": {
+            "vi": "Điện thoại xin phép ứng dụng tải tệp.",
+            "en": "The phone asks the app: may I upload this?"
+          },
+          "see": {
+            "lessonId": "files",
+            "step": "signed"
+          }
+        },
+        {
+          "title": {
+            "vi": "Cấp quyền",
+            "en": "Authorize"
+          },
+          "text": {
+            "vi": "Ứng dụng kiểm tra người dùng, tạo dòng chờ và cấp URL ký sẵn cho một khóa và thao tác tải lên trong 15 phút.",
+            "en": "The app checks the user, writes a pending row and returns a presigned URL: one key, an upload operation, 15 minutes."
+          },
+          "see": {
+            "lessonId": "files",
+            "step": "signed"
+          }
+        },
+        {
+          "title": {
+            "vi": "Gửi tệp",
+            "en": "Transfer"
+          },
+          "text": {
+            "vi": "Gửi thẳng tới kho. Tệp lớn chia phần 10 MB, gửi song song và thử lại từng phần.",
+            "en": "The bytes go straight to storage. Big files go multipart: 10 MB parts in parallel, each one retried on its own."
+          },
+          "see": {
+            "lessonId": "files",
+            "step": "parts"
+          }
+        },
+        {
+          "title": {
+            "vi": "Xác nhận",
+            "en": "Confirm"
+          },
+          "text": {
+            "vi": "Kho phát sự kiện để ứng dụng đánh dấu đã tải lên.",
+            "en": "Storage sends an event and the app marks the row uploaded."
+          },
+          "see": {
+            "lessonId": "files",
+            "step": "signed"
+          }
+        },
+        {
+          "title": {
+            "vi": "Xử lý",
+            "en": "Process"
+          },
+          "text": {
+            "vi": "Tiến trình nền tạo ảnh thu nhỏ, quét mã độc, bỏ tọa độ GPS và chuyển mã video.",
+            "en": "Workers make thumbnails and sizes, scan for malware, strip the GPS location and transcode video."
+          },
+          "see": {
+            "lessonId": "files",
+            "step": "process"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Tệp và nội dung đa phương tiện — Phục vụ tệp",
+        "en": "Files & media — Serving"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Đặt phiên bản trong khóa như photos/9f2c_w640.webp và lưu đệm một năm.",
+            "en": "Put the version in the key (photos/9f2c_w640.webp) and cache it for a year."
+          },
+          "see": {
+            "lessonId": "files",
+            "step": "edge"
+          }
+        },
+        {
+          "text": {
+            "vi": "Tệp riêng dùng URL có chữ ký ngắn hạn do ứng dụng cấp.",
+            "en": "Private files: short-lived signed URLs from the app."
+          },
+          "see": {
+            "lessonId": "files",
+            "step": "private"
+          }
+        },
+        {
+          "text": {
+            "vi": "HLS và DASH chia video thành đoạn vài giây với nhiều mức chất lượng và danh sách phát. Trình phát chọn mức tiếp theo dựa vào tốc độ tải đoạn trước.",
+            "en": "Video: segments of a few seconds at several qualities, plus a playlist. The player picks the quality of the next segment from how fast the last one arrived (HLS, DASH)."
+          },
+          "see": {
+            "lessonId": "files",
+            "step": "video"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Tệp và nội dung đa phương tiện — Đồng bộ dòng và tệp",
+        "en": "Files & media — Keeping rows and files in step"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Có thể có dòng chờ mãi hoặc tệp mồ côi. Ghi trạng thái từng dòng, cập nhật theo sự kiện và dọn dẹp mỗi đêm.",
+            "en": "Two stores can disagree: a row pending for ever, or files that no row points to. Give every row a status, let storage events move it forward, and run a nightly cleanup."
+          },
+          "see": {
+            "lessonId": "files",
+            "step": "cleanup"
+          }
+        },
+        {
+          "text": {
+            "vi": "Khi xóa, bỏ dòng rồi xếp việc xóa tệp. Theo dõi mọi kích thước, bản chuyển mã, bản sao lưu và CDN theo chính sách lưu giữ.",
+            "en": "A delete removes the row first and queues the file deletions. It must reach every copy: sizes, transcodes, backups and the CDN."
+          },
+          "see": {
+            "lessonId": "files",
+            "step": "cleanup"
+          }
+        },
+        {
+          "text": {
+            "vi": "Ví dụ chi phí mỗi TB mỗi tháng là 23 USD ở tầng chuẩn, 12,50 USD ở tầng ít truy cập và 1–4 USD ở tầng lưu trữ lâu dài. Quy tắc vòng đời có thể chuyển bản gốc cũ sang tầng rẻ hơn.",
+            "en": "Illustrative storage costs per TB-month are about $23 for standard, $12.50 for infrequent access and $1–4 for archive. Lifecycle rules can move older originals to a cheaper tier."
+          },
+          "see": {
+            "lessonId": "files",
+            "step": "archive"
+          }
+        },
+        {
+          "text": {
+            "vi": "Kiểm tra tần suất đọc trước khi chuyển tầng vì phí truy xuất có thể cao hơn khoản tiết kiệm.",
+            "en": "Cheap storage with expensive reads is a trap for files you still read often. Check how they are really accessed before archiving."
+          },
+          "see": {
+            "lessonId": "files",
+            "step": "cleanup"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Tệp và nội dung đa phương tiện — Giữ kho ở chế độ riêng tư",
+        "en": "Files & media — Buckets stay private"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Chặn truy cập công khai ở cấp tài khoản.",
+            "en": "Block public access at the account level."
+          },
+          "see": {
+            "lessonId": "files",
+            "step": "private"
+          }
+        },
+        {
+          "text": {
+            "vi": "Phục vụ qua CDN bằng URL có chữ ký.",
+            "en": "Serve through the CDN with signed URLs."
+          },
+          "see": {
+            "lessonId": "files",
+            "step": "private"
+          }
+        },
+        {
+          "text": {
+            "vi": "Mỗi dịch vụ chỉ có quyền trên đường dẫn của mình.",
+            "en": "Give each service a key that can touch only its own paths."
+          },
+          "see": {
+            "lessonId": "files",
+            "step": "private"
+          }
+        },
+        {
+          "text": {
+            "vi": "Tiến trình nền kiểm tra loại tệp thực, kích thước và nội dung tải lên.",
+            "en": "Never trust an upload: check the real type, size and content in the workers."
+          },
+          "see": {
+            "lessonId": "files",
+            "step": "process"
+          }
+        },
+        {
+          "text": {
+            "vi": "Tên ngẫu nhiên không thay thế kiểm soát quyền. URL tự cấp quyền đọc tệp riêng phải có hạn.",
+            "en": "A random key is not access control. If a URL is all it takes to read a private file, that URL must expire."
+          },
+          "see": {
+            "lessonId": "files",
+            "step": "private"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "numbers",
+      "title": {
+        "vi": "Các con số cần nhớ",
+        "en": "Numbers to remember"
+      },
+      "note": {
+        "vi": "Các mốc minh họa của bảng tra có thể khác tình huống trong mô phỏng.",
+        "en": "These reference examples may use different assumptions from the simulations."
+      },
+      "rows": [
+        {
+          "label": {
+            "vi": "Tìm kiếm nhị phân trên 50 triệu dòng đã sắp xếp",
+            "en": "to binary-search 50 million sorted rows"
+          },
+          "value": {
+            "vi": "≈ 26 bước",
+            "en": "≈ 26 steps"
+          },
+          "see": {
+            "lessonId": "indexes",
+            "step": "order"
+          }
+        },
+        {
+          "label": {
+            "vi": "Số lượt đọc trang để tìm dòng qua B-tree",
+            "en": "of a page find any row through a B-tree"
+          },
+          "value": {
+            "vi": "3–4 lượt đọc",
+            "en": "3–4 reads"
+          },
+          "see": {
+            "lessonId": "indexes",
+            "step": "depth"
+          }
+        },
+        {
+          "label": {
+            "vi": "Tỷ lệ đọc so với ghi trong ví dụ",
+            "en": "more reads than writes in most apps"
+          },
+          "value": {
+            "vi": "10–100×",
+            "en": "10–100×"
+          },
+          "see": {
+            "lessonId": "replication",
+            "step": "route"
+          }
+        },
+        {
+          "label": {
+            "vi": "Khóa đổi chỗ khi hash % 4 đổi thành % 5",
+            "en": "of keys move when hash % 4 becomes % 5"
+          },
+          "value": {
+            "vi": "≈ 80%",
+            "en": "≈ 80%"
+          },
+          "see": {
+            "lessonId": "sharding",
+            "step": "grow"
+          }
+        },
+        {
+          "label": {
+            "vi": "Khóa đổi chỗ khi thêm máy vào vòng cân bằng",
+            "en": "of keys move when a ring gains a server"
+          },
+          "value": {
+            "vi": "≈ 1/N",
+            "en": "≈ 1/N"
+          },
+          "see": {
+            "lessonId": "consistent-hashing",
+            "step": "join"
+          }
+        },
+        {
+          "label": {
+            "vi": "Đa số chịu được lần lượt 1 và 2 nút hỏng",
+            "en": "a majority: survives 1 · 2 nodes down"
+          },
+          "value": {
+            "vi": "2 trên 3 · 3 trên 5",
+            "en": "2 of 3 · 3 of 5"
+          },
+          "see": {
+            "lessonId": "consensus",
+            "step": "size"
+          }
+        },
+        {
+          "label": {
+            "vi": "Nhóm đọc giao nhóm ghi với tập bản sao cố định",
+            "en": "ensures overlapping read and write sets for fixed replicas"
+          },
+          "value": {
+            "vi": "W + R > N",
+            "en": "W + R > N"
+          },
+          "see": {
+            "lessonId": "cap",
+            "step": "quorum"
+          }
+        },
+        {
+          "label": {
+            "vi": "Số mã từ một máy Snowflake",
+            "en": "ids from one Snowflake machine"
+          },
+          "value": {
+            "vi": "4.096 / ms",
+            "en": "4,096 / ms"
+          },
+          "see": {
+            "lessonId": "unique-ids",
+            "step": "snowflake"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "lookup",
+      "title": {
+        "vi": "Tra cứu theo dấu hiệu",
+        "en": "If you see this"
+      },
+      "rows": [
+        {
+          "when": {
+            "vi": "Tra cứu mất vài giây và ngày càng chậm",
+            "en": "A lookup takes seconds, and gets slower as the table grows"
+          },
+          "why": {
+            "vi": "Quét toàn bảng",
+            "en": "A full table scan"
+          },
+          "use": {
+            "vi": "Tạo chỉ mục trên cột lọc",
+            "en": "An index on the column you filter by"
+          },
+          "see": {
+            "lessonId": "indexes",
+            "step": "scan"
+          }
+        },
+        {
+          "when": {
+            "vi": "Có chỉ mục nhưng vẫn quét",
+            "en": "The index exists, but the query still scans"
+          },
+          "why": {
+            "vi": "Ký tự đại diện ở đầu, hàm trên cột, sai thứ tự cột hoặc khớp quá nhiều dòng",
+            "en": "A leading wildcard, a function on the column, the wrong column order, or too many matching rows"
+          },
+          "use": {
+            "vi": "Xem EXPLAIN và cân nhắc chỉ mục biểu thức, ghép hoặc một phần",
+            "en": "EXPLAIN. An expression, composite or partial index"
+          },
+          "see": {
+            "lessonId": "indexes",
+            "step": "suffix"
+          }
+        },
+        {
+          "when": {
+            "vi": "Điều kiện khớp 40% số dòng",
+            "en": "A filter matches 40% of rows"
+          },
+          "why": {
+            "vi": "Chỉ mục loại được ít dòng",
+            "en": "Low selectivity"
+          },
+          "use": {
+            "vi": "So chi phí quét và dùng chỉ mục bằng EXPLAIN",
+            "en": "Compare scan and index costs with EXPLAIN"
+          },
+          "see": {
+            "lessonId": "indexes",
+            "step": "selectivity"
+          }
+        },
+        {
+          "when": {
+            "vi": "Đã lưu nhưng vẫn thấy dữ liệu cũ",
+            "en": "“I saved it, but it still shows the old value”"
+          },
+          "why": {
+            "vi": "Bản phụ chưa theo kịp",
+            "en": "The read went to a follower that hasn’t caught up"
+          },
+          "use": {
+            "vi": "Đọc từ máy chính sau khi ghi",
+            "en": "Read your own writes from the leader"
+          },
+          "see": {
+            "lessonId": "replication",
+            "step": "lag"
+          }
+        },
+        {
+          "when": {
+            "vi": "Đọc được nhưng mọi lần ghi đều lỗi",
+            "en": "Reads work, every write fails"
+          },
+          "why": {
+            "vi": "Máy chính ngừng",
+            "en": "The leader is down"
+          },
+          "use": {
+            "vi": "Chuyển sang bản phụ cập nhật nhất",
+            "en": "Fail over to the most up-to-date follower"
+          },
+          "see": {
+            "lessonId": "replication",
+            "step": "outage"
+          }
+        },
+        {
+          "when": {
+            "vi": "Chuyển đổi dữ liệu làm trống một cột trên mọi bản",
+            "en": "A bad migration emptied a column on every replica"
+          },
+          "why": {
+            "vi": "Sao chép lan truyền cả lỗi",
+            "en": "Replication copies mistakes too"
+          },
+          "use": {
+            "vi": "Phục hồi từ bản sao lưu về thời điểm trước lỗi",
+            "en": "Point-in-time recovery from backups"
+          },
+          "see": {
+            "lessonId": "replication",
+            "step": "mistake"
+          }
+        },
+        {
+          "when": {
+            "vi": "Thông lượng ghi chạm trần và điểm kiểm tra bị trễ",
+            "en": "Write throughput is capped and checkpoints fall behind"
+          },
+          "why": {
+            "vi": "Ghi nhiều trang rải rác",
+            "en": "Scattered page writes under a write-heavy load"
+          },
+          "use": {
+            "vi": "Cân nhắc bộ máy LSM-tree",
+            "en": "An engine built on an LSM-tree"
+          },
+          "see": {
+            "lessonId": "storage-engines",
+            "step": "burst"
+          }
+        },
+        {
+          "when": {
+            "vi": "Một mảnh quá tải, các mảnh khác rảnh",
+            "en": "One shard is melting while the others idle"
+          },
+          "why": {
+            "vi": "Dữ liệu mới dồn cuối khoảng hoặc có khóa nóng",
+            "en": "A range key piling new data onto the last shard, or one hot key"
+          },
+          "use": {
+            "vi": "Băm khóa, lưu đệm hoặc tách khóa nóng",
+            "en": "Hash the key. Cache or split the hot key"
+          },
+          "see": {
+            "lessonId": "sharding",
+            "step": "skew"
+          }
+        },
+        {
+          "when": {
+            "vi": "Một khóa chiếm phần lớn lưu lượng",
+            "en": "One key dominates traffic"
+          },
+          "why": {
+            "vi": "Hàm băm chỉ phân bố khóa",
+            "en": "Hashing spreads keys alone"
+          },
+          "use": {
+            "vi": "Lưu đệm lượt đọc hoặc chia bộ đếm ghi",
+            "en": "Cache reads or split the write counter"
+          },
+          "see": {
+            "lessonId": "sharding",
+            "step": "celebrity"
+          }
+        },
+        {
+          "when": {
+            "vi": "Thêm máy đệm làm quá tải cơ sở dữ liệu",
+            "en": "Adding a cache server flattens the database"
+          },
+          "why": {
+            "vi": "hash % N phân lại hầu hết khóa",
+            "en": "hash % N remapped most keys at once"
+          },
+          "use": {
+            "vi": "Dùng băm nhất quán",
+            "en": "Consistent hashing"
+          },
+          "see": {
+            "lessonId": "consistent-hashing",
+            "step": "cache"
+          }
+        },
+        {
+          "when": {
+            "vi": "Hai đơn trùng mã",
+            "en": "Two orders share one id"
+          },
+          "why": {
+            "vi": "Mỗi mảnh tự đếm",
+            "en": "A counter per shard"
+          },
+          "use": {
+            "vi": "Dùng UUID v7, Snowflake hoặc dịch vụ cấp số",
+            "en": "UUID v7, Snowflake ids or a ticket server"
+          },
+          "see": {
+            "lessonId": "unique-ids",
+            "step": "collision"
+          }
+        },
+        {
+          "when": {
+            "vi": "Hai lãnh đạo cùng chấp nhận ghi",
+            "en": "Two leaders accept writes"
+          },
+          "why": {
+            "vi": "Chuyển vai trò chỉ dựa vào thời gian chờ",
+            "en": "Failover decided by a timeout alone"
+          },
+          "use": {
+            "vi": "Biểu quyết đa số và kiểm tra số nhiệm kỳ",
+            "en": "Majority votes and fencing tokens"
+          },
+          "see": {
+            "lessonId": "consensus",
+            "step": "split"
+          }
+        },
+        {
+          "when": {
+            "vi": "Lãnh đạo cũ tiếp tục ghi",
+            "en": "A former leader resumes writes"
+          },
+          "why": {
+            "vi": "Kho chưa kiểm tra nhiệm kỳ",
+            "en": "Storage accepts stale terms"
+          },
+          "use": {
+            "vi": "Từ chối mã thấp hơn mã đã thấy",
+            "en": "Reject tokens below the highest seen"
+          },
+          "see": {
+            "lessonId": "consensus",
+            "step": "fencing"
+          }
+        },
+        {
+          "when": {
+            "vi": "Một ghế bán hai vé",
+            "en": "One seat, two tickets"
+          },
+          "why": {
+            "vi": "Hai bên cùng đọc, quyết định rồi ghi",
+            "en": "Read, decide, write under concurrency"
+          },
+          "use": {
+            "vi": "Khóa dòng, UPDATE nguyên tử hoặc kiểm tra phiên bản kèm ràng buộc duy nhất",
+            "en": "A row lock, one atomic UPDATE or a version check, backed by a unique constraint"
+          },
+          "see": {
+            "lessonId": "transactions",
+            "step": "race"
+          }
+        },
+        {
+          "when": {
+            "vi": "Cùng ghế xuất hiện trên hai vé",
+            "en": "Two tickets reference the same seat"
+          },
+          "why": {
+            "vi": "Thiếu ràng buộc ở cơ sở dữ liệu",
+            "en": "Missing database constraint"
+          },
+          "use": {
+            "vi": "Đặt khóa duy nhất trên cặp buổi diễn và ghế",
+            "en": "Make the concert and seat pair unique"
+          },
+          "see": {
+            "lessonId": "transactions",
+            "step": "unique"
+          }
+        },
+        {
+          "when": {
+            "vi": "Cạn kết nối ngày mở bán",
+            "en": "On sale day the connection pool runs dry"
+          },
+          "why": {
+            "vi": "Giữ khóa khi chờ thanh toán",
+            "en": "A lock held across a slow payment call"
+          },
+          "use": {
+            "vi": "Giữ chỗ, thanh toán rồi xác nhận",
+            "en": "Reserve, pay, then confirm"
+          },
+          "see": {
+            "lessonId": "transactions",
+            "step": "slow"
+          }
+        },
+        {
+          "when": {
+            "vi": "Cơ sở dữ liệu phình to, phục hồi mất nhiều ngày",
+            "en": "The database balloons and a restore takes days"
+          },
+          "why": {
+            "vi": "Đưa tệp BLOB vào dòng",
+            "en": "Files stored in rows as BLOBs"
+          },
+          "use": {
+            "vi": "Đưa tệp ra kho đối tượng, giữ một dòng nhỏ cho mỗi tệp",
+            "en": "Object storage, with one small row per file"
+          },
+          "see": {
+            "lessonId": "files",
+            "step": "growth"
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — Data & Storage",
+      "url": "https://designed-to-scale.vercel.app/",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "PostgreSQL — Transactions",
+      "url": "https://www.postgresql.org/docs/current/tutorial-transactions.html",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "PostgreSQL — Introduction to Indexes",
+      "url": "https://www.postgresql.org/docs/current/indexes-intro.html",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "PostgreSQL — Write-Ahead Logging",
+      "url": "https://www.postgresql.org/docs/current/wal-intro.html",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "PostgreSQL — Log-Shipping Standby Servers",
+      "url": "https://www.postgresql.org/docs/current/warm-standby.html",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Microsoft Azure Architecture Center — Sharding Pattern",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/sharding",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Apache Cassandra — Dynamo",
+      "url": "https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "RFC 9562 — Universally Unique IDentifiers (UUIDs)",
+      "url": "https://www.rfc-editor.org/rfc/rfc9562.html",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Dynamo — Amazon’s Highly Available Key-value Store",
+      "url": "https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "In Search of an Understandable Consensus Algorithm",
+      "url": "https://raft.github.io/raft.pdf",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "PostgreSQL — Transaction Isolation",
+      "url": "https://www.postgresql.org/docs/current/transaction-iso.html",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Amazon S3 — Presigned URLs",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

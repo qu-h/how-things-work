@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "encryption",
+  "questions": [
+    {
+      "id": "backup",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Ở bước 5, ai đọc được bản sao?",
+        "en": "At step 5 who can read the backup?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Người có tệp",
+            "en": "Anyone with the file"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Chỉ người giữ khóa",
+            "en": "Only a key holder"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Chỉ Alice",
+            "en": "Only Alice"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Tệp vẫn ở dạng rõ dù đường truyền dùng TLS.",
+        "en": "The file is still plaintext despite TLS in transit."
+      }
+    },
+    {
+      "id": "rotate",
+      "type": "single-choice",
+      "objectiveIds": [
+        "risk"
+      ],
+      "prompt": {
+        "vi": "Ở bước 7, phần nào được bọc lại?",
+        "en": "What gets rewrapped at step 7?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Toàn bộ tệp",
+            "en": "Entire file"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Khóa dữ liệu",
+            "en": "Data key"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Chứng thư",
+            "en": "Certificate"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Khóa bao bọc mới bảo vệ cùng khóa dữ liệu.",
+        "en": "The new wrapping key protects the same data key."
+      }
+    },
+    {
+      "id": "leak",
+      "type": "single-choice",
+      "objectiveIds": [
+        "risk"
+      ],
+      "prompt": {
+        "vi": "Khi khóa thanh toán đã công khai, cần làm gì?",
+        "en": "What should happen after a payment credential becomes public?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Chỉ xóa dòng mã",
+            "en": "Only delete the line"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Đổi tên tệp",
+            "en": "Rename the file"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Thu hồi và thay khóa",
+            "en": "Revoke and replace it"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Bản sao cũ vẫn có thể chứa khóa đã lộ.",
+        "en": "Old copies may still contain the exposed credential."
+      }
+    }
+  ]
+}

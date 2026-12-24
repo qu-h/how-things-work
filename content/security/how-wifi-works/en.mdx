@@ -1,0 +1,52 @@
+## Learning objectives
+
+Explain how a device outside a café can receive frames before joining. Predict when a listener can read an order and when repeated visits by a device might be linked.
+
+## Prerequisites
+
+No prior lesson is required. An access point provides Wi-Fi and is often built into the café router. A frame is a unit of data carried over the radio link.
+
+## Theory
+
+Alice orders coffee on her phone by the window. A destination address tells the intended receiver to process the frame. The signal spreads in many directions. If it reaches the bench outside clearly enough, another receiver can pick it up there.
+
+Discovery works in both directions. The access point periodically advertises the network in a beacon. A phone can also send a probe request to ask what is nearby. A saved name in that request and a recurring source MAC address give observers two clues for connecting separate sightings.
+
+Consider the order itself. Plain HTTP on a traditional open network can expose it over the air. Enhanced Open uses OWE to encrypt the link between phone and access point without a password. HTTPS protects the content between the app and the web server, including the trip beyond the café.
+
+## Step by step
+
+1. Follow the arrow from the phone. Predict whether the signal stops at the access point.
+2. Advance and find the source of the network name. Has Alice selected a network yet?
+3. Watch the association request and reply. Check the encryption indicator after acceptance.
+4. Count the receivers of one order. Look for any request from Eve back to the café.
+5. Replace the listener on the bench with a moving Street View car. Explain why it might receive only a fragment.
+6. Return to discovery. Read the name in the phone’s question and suggest what it could reveal.
+7. Note the MAC prefix. Which clue would remain if the phone asked for a different network?
+8. Find that prefix again at the bin sensor. Distinguish recognizing a device from knowing a person’s name.
+9. Compare the general question with step 6. Contrast the temporary scan address with the private address used when connected.
+10. Locate Eve on the same bench. Check the legend to see what form the order takes there.
+11. Pause at the highlighted access point. Identify which protection continues on the way to the server.
+
+## Experiment
+
+Pause playback and move the step slider between steps 4 and 10. Make two predictions before each move. Can Eve still receive the signal? Can she read what Alice ordered?
+
+Both scenes show a path to Eve. Only step 4 delivers plaintext. Step 10 keeps the HTTP order unchanged to isolate the effect of OWE. Advance to step 11 and explain why adding HTTPS also keeps the access point from reading the order.
+
+## Common misconceptions
+
+- **Passwordless networks always expose plaintext.** Enhanced Open establishes a link key without a shared password.
+- **The right café name proves ownership.** Names can be reused. OWE does not establish who runs the access point.
+- **Changing addresses guarantees anonymity.** A private address can persist on the same network. Other frame characteristics may recur too.
+
+## Glossary
+
+- **SSID** is the Wi-Fi network name, such as the café name in the list.
+- **MAC address** is a link-layer address. A probe can use a temporary source address.
+- **OWE** stands for Opportunistic Wireless Encryption. It encrypts the radio link without authenticating the access point.
+- **HTTPS** carries HTTP over TLS, which encrypts content and authenticates the server when its certificate is properly checked.
+
+## Model limitations
+
+The two arrows in step 4 represent two receivers of one transmission. The model omits wall attenuation, interference and frame loss. Animation speed is illustrative. Indicators retain network context and previously introduced scan clues across scenes. Address behavior varies with device, software and settings. The car and sensor examples summarize historical events without reproducing personal data.

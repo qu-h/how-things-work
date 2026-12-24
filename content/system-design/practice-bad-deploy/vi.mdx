@@ -1,0 +1,15 @@
+## Tình huống
+
+Tháng trước, thay phiên bản trên mọi máy cùng lúc khiến thanh toán ngừng 40 phút. Hôm nay v42 đã qua mọi kiểm thử, nhưng còn một lỗi chỉ xuất hiện với lưu lượng thực.
+
+## Nhiệm vụ
+
+Chọn một cách phát hành rồi xem ai gặp lỗi và mất bao lâu để quay lại v41. Thử lại với hai môi trường song song (blue-green) và phát hành thăm dò (canary).
+
+## Bài học rút ra
+
+Trong lượt thăm dò, v42 nhận 5% lưu lượng và có 6% yêu cầu lỗi, so với 0,1% trên v41. Hệ thống tự chuyển về v41. Nếu chỉ số ổn định, có thể tăng lên 25%, 50% rồi 100%. Chi phí chỉ tính tài nguyên tăng thêm trong ví dụ, không tính công xây dựng hệ thống giám sát.
+
+## Xem lại
+
+[CI/CD và triển khai phần mềm · bước 7](/vi/lessons/cicd/?step=canary)

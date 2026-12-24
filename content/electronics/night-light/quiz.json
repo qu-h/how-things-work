@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "night-light",
+  "questions": [
+    {
+      "id": "daylight",
+      "type": "single-choice",
+      "objectiveIds": [
+        "divider"
+      ],
+      "prompt": {
+        "vi": "Ở 80% và nguồn 3 V, vì sao LED tắt?",
+        "en": "At 80% with 3 V supplied, why is the LED off?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "Điện áp cực gốc thấp",
+            "en": "Low base voltage"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "Quang trở bị hở",
+            "en": "The LDR is open"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "Pin hết điện",
+            "en": "The battery is flat"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "first"
+      ],
+      "explanation": {
+        "vi": "Quang trở gần 4 kΩ kéo điện áp cực gốc xuống khoảng 0,115 V.",
+        "en": "The roughly 4 kΩ LDR pulls the base down to about 0.115 V."
+      }
+    },
+    {
+      "id": "crossing",
+      "type": "single-choice",
+      "objectiveIds": [
+        "drive"
+      ],
+      "prompt": {
+        "vi": "Giảm từ 52% xuống 51% khi có nguồn thì dòng LED thế nào?",
+        "en": "With power on, what happens to LED current from 52% to 51%?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "Giảm",
+            "en": "It falls"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "Giữ ở 0",
+            "en": "It stays at zero"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "Tăng",
+            "en": "It rises"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "third"
+      ],
+      "explanation": {
+        "vi": "Điện áp cực gốc vượt ngưỡng dẫn nên dòng LED tăng.",
+        "en": "Base voltage crosses the conduction threshold and LED current rises."
+      }
+    },
+    {
+      "id": "supply",
+      "type": "single-choice",
+      "objectiveIds": [
+        "drive"
+      ],
+      "prompt": {
+        "vi": "Ở 20%, tắt nguồn thì LED thế nào?",
+        "en": "At 20%, what happens when you disconnect power?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "Sáng hơn",
+            "en": "Brighter"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "Tắt",
+            "en": "Off"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "Sáng như cũ",
+            "en": "Unchanged brightness"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "second"
+      ],
+      "explanation": {
+        "vi": "Quang trở điều khiển dòng nhưng năng lượng đến từ pin.",
+        "en": "The LDR controls current while the battery supplies energy."
+      }
+    }
+  ]
+}

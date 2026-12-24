@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "blueprint-saas",
+  "slug": "blueprint-saas",
+  "courseId": "system-design",
+  "moduleId": "blueprints",
+  "order": 1,
+  "title": {
+    "vi": "Ứng dụng SaaS đa tổ chức",
+    "en": "A multi-tenant SaaS web app"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 12,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "blueprint-saas",
+  "parameters": [],
+  "steps": [
+    "start",
+    "state",
+    "standby",
+    "reads",
+    "events",
+    "tenant"
+  ],
+  "learningObjectives": [
+    {
+      "id": "paths",
+      "text": {
+        "vi": "Giải thích cách thay máy ứng dụng mà vẫn giữ dữ liệu.",
+        "en": "Explain how to replace an app server without losing durable state."
+      }
+    },
+    {
+      "id": "tradeoffs",
+      "text": {
+        "vi": "Chọn nơi đọc và khóa phân mảnh theo yêu cầu nhất quán.",
+        "en": "Choose a read path and shard key for a consistency requirement."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — A SaaS web app",
+      "url": "https://designed-to-scale.vercel.app/#/blueprints/saas",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Microsoft Azure Architecture Center — Sharding Pattern",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/sharding",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "PostgreSQL — Log-Shipping Standby Servers",
+      "url": "https://www.postgresql.org/docs/current/warm-standby.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

@@ -1,0 +1,218 @@
+{
+  "lessonId": "series-parallel",
+  "courseId": "electronics",
+  "moduleId": "resistors",
+  "order": 3,
+  "kind": "lesson",
+  "action": "enrich",
+  "family": "circuit",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "electronics-101-six.vercel.app",
+      "sourceId": "series",
+      "url": "https://electronics-101-six.vercel.app/series"
+    },
+    {
+      "site": "electronics-101-six.vercel.app",
+      "sourceId": "parallel",
+      "url": "https://electronics-101-six.vercel.app/parallel"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://electronics-101-six.vercel.app/series",
+      "sourceUrl": "https://electronics-101-six.vercel.app/",
+      "routeRevalidated": true,
+      "sourceFile": "original/assets/index-D5regKeS.js",
+      "data": {
+        "id": "series",
+        "title": "Resistors in series",
+        "cardTitle": "3. Series<br />circuit",
+        "thumb": "series",
+        "heading": "Resistors in series",
+        "lede": "One after another, resistors make the current push through each of them in turn. Their resistances simply add up — so the LED gets less current.",
+        "features": [
+          [
+            "series",
+            "Total resistance = R1 + R2"
+          ],
+          [
+            "flow",
+            "The same current flows through both"
+          ],
+          [
+            "resistor",
+            "Click either resistor to change it"
+          ]
+        ],
+        "params": [
+          {
+            "key": "view",
+            "part": "circuit",
+            "label": "Build it",
+            "type": "choice",
+            "value": "picture",
+            "options": [
+              {
+                "value": "picture",
+                "label": "Without a breadboard",
+                "note": "Big parts and thick wires, laid out like the circuit diagram."
+              },
+              {
+                "value": "board",
+                "label": "On a breadboard",
+                "note": "The same circuit as you would really build it: a power supply, a breadboard and jumper wires."
+              }
+            ]
+          },
+          null,
+          null
+        ],
+        "chart": true,
+        "callouts": [
+          {
+            "anchor": "part:r1",
+            "icon": "resistor",
+            "wide": true,
+            "title": "R1",
+            "body": "First in line.<br />Click to change it.",
+            "x": -170,
+            "y": -372,
+            "w": 230,
+            "side": "bottom",
+            "at": 140,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:r2",
+            "icon": "resistor",
+            "wide": true,
+            "title": "R2",
+            "body": "The same current<br />flows through it.",
+            "x": 160,
+            "y": -372,
+            "w": 230,
+            "side": "bottom",
+            "at": 60,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:led-red",
+            "icon": "led",
+            "title": "LED",
+            "body": "Dimmer: the total<br />resistance went up.",
+            "x": -505,
+            "y": 0,
+            "w": 238,
+            "side": "right",
+            "at": 50,
+            "leg": 36,
+            "ring": true
+          }
+        ]
+      },
+      "omittedExpressions": 6
+    },
+    {
+      "catalogSourceUrl": "https://electronics-101-six.vercel.app/parallel",
+      "sourceUrl": "https://electronics-101-six.vercel.app/",
+      "routeRevalidated": true,
+      "sourceFile": "original/assets/index-D5regKeS.js",
+      "data": {
+        "id": "parallel",
+        "title": "Resistors in parallel",
+        "cardTitle": "4. Parallel<br />circuit",
+        "thumb": "parallel",
+        "heading": "Resistors in parallel",
+        "lede": "Side by side, resistors give the current more than one path. The current splits between them, and the total resistance drops below even the smallest one.",
+        "features": [
+          [
+            "parallel",
+            "Two paths: the current splits"
+          ],
+          [
+            "flow",
+            "Most of it takes the easier path"
+          ],
+          [
+            "resistor",
+            "Click either resistor to change it"
+          ]
+        ],
+        "params": [
+          {
+            "key": "view",
+            "part": "circuit",
+            "label": "Build it",
+            "type": "choice",
+            "value": "picture",
+            "options": [
+              {
+                "value": "picture",
+                "label": "Without a breadboard",
+                "note": "Big parts and thick wires, laid out like the circuit diagram."
+              },
+              {
+                "value": "board",
+                "label": "On a breadboard",
+                "note": "The same circuit as you would really build it: a power supply, a breadboard and jumper wires."
+              }
+            ]
+          },
+          null,
+          null
+        ],
+        "chart": true,
+        "callouts": [
+          {
+            "anchor": "part:r1",
+            "icon": "resistor",
+            "wide": true,
+            "title": "R1",
+            "body": "One path for<br />the current.",
+            "x": -170,
+            "y": -372,
+            "w": 220,
+            "side": "bottom",
+            "at": 140,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:r2",
+            "icon": "resistor",
+            "wide": true,
+            "title": "R2",
+            "body": "A second path,<br />side by side.",
+            "x": -505,
+            "y": 0,
+            "w": 230,
+            "side": "right",
+            "at": 50,
+            "leg": 36,
+            "ring": true
+          },
+          {
+            "anchor": "part:led-red",
+            "icon": "led",
+            "title": "LED",
+            "body": "Brighter: two paths<br />let more through.",
+            "x": 240,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 50,
+            "leg": 30,
+            "ring": true
+          }
+        ]
+      },
+      "omittedExpressions": 6
+    }
+  ]
+}

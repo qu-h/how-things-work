@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "power",
+  "slug": "power",
+  "courseId": "electronics",
+  "moduleId": "resistors",
+  "order": 8,
+  "title": {
+    "vi": "Công suất và nhiệt",
+    "en": "Power and heat"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 9,
+  "prerequisites": [
+    "ohms-law"
+  ],
+  "renderer": "2d",
+  "simulationId": "power",
+  "parameters": [
+    {
+      "id": "board",
+      "type": "toggle",
+      "default": false,
+      "label": {
+        "vi": "Xem cách nối trên bảng cắm",
+        "en": "Show breadboard connections"
+      }
+    },
+    {
+      "id": "enabled",
+      "label": {
+        "vi": "Bật nguồn",
+        "en": "Supply on"
+      },
+      "default": false,
+      "type": "toggle"
+    },
+    {
+      "id": "voltage",
+      "label": {
+        "vi": "Điện áp nguồn",
+        "en": "Supply voltage"
+      },
+      "default": 3,
+      "type": "slider",
+      "min": 1.5,
+      "max": 4.5,
+      "step": 1.5,
+      "unit": "V"
+    },
+    {
+      "id": "resistance",
+      "label": {
+        "vi": "Điện trở",
+        "en": "Resistance"
+      },
+      "default": 100,
+      "type": "slider",
+      "min": 10,
+      "max": 200,
+      "step": 1,
+      "unit": "Ω"
+    },
+    {
+      "id": "rating",
+      "label": {
+        "vi": "Công suất định mức",
+        "en": "Power rating"
+      },
+      "default": "small",
+      "type": "select",
+      "options": [
+        {
+          "value": "small",
+          "label": {
+            "vi": "0,25 W",
+            "en": "0.25 W"
+          }
+        },
+        {
+          "value": "large",
+          "label": {
+            "vi": "1 W",
+            "en": "1 W"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    "supply",
+    "rating",
+    "cool"
+  ],
+  "learningObjectives": [
+    {
+      "id": "dissipation",
+      "text": {
+        "vi": "Tính công suất tỏa nhiệt từ điện áp và điện trở.",
+        "en": "Calculate dissipated power from voltage and resistance."
+      }
+    },
+    {
+      "id": "limit",
+      "text": {
+        "vi": "Phân biệt công suất thực, định mức và mức nhiệt.",
+        "en": "Distinguish actual power, power rating and heat level."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Electronics 101 — Power and heat",
+      "url": "https://electronics-101-six.vercel.app/power",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Electric Power and Energy",
+      "url": "https://pressbooks.online.ucf.edu/phy2053bc/chapter/electric-power-and-energy/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

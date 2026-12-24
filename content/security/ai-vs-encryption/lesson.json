@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "ai-vs-encryption",
+  "slug": "ai-vs-encryption",
+  "courseId": "security",
+  "moduleId": "ai-age",
+  "order": 1,
+  "title": {
+    "vi": "AI có thể phá mã không?",
+    "en": "Can AI break encryption?"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 10,
+  "prerequisites": [
+    "public-key"
+  ],
+  "renderer": "graph",
+  "simulationId": "ai-vs-encryption",
+  "parameters": [],
+  "steps": [
+    "claim",
+    "language",
+    "sealed",
+    "guess",
+    "math",
+    "habits",
+    "software",
+    "urgent",
+    "device",
+    "boundary",
+    "editor",
+    "response"
+  ],
+  "learningObjectives": [
+    {
+      "id": "guess",
+      "text": {
+        "vi": "Phân biệt dự đoán với giải mã.",
+        "en": "Distinguish prediction from decryption."
+      }
+    },
+    {
+      "id": "leak",
+      "text": {
+        "vi": "Xác định nơi dữ liệu bị lộ.",
+        "en": "Locate the exposure."
+      }
+    },
+    {
+      "id": "verify",
+      "text": {
+        "vi": "Chọn cách xác minh độc lập.",
+        "en": "Choose an independent verification channel."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — Can AI Break Encryption?",
+      "url": "https://well-kept-secrets.vercel.app/#/ai-vs-encryption/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "W3C Web Authentication Level 2",
+      "url": "https://www.w3.org/TR/webauthn-2/",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "NIST FIPS 197 — Advanced Encryption Standard",
+      "url": "https://csrc.nist.gov/pubs/fips/197/final",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

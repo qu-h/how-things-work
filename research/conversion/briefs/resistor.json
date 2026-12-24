@@ -1,0 +1,128 @@
+{
+  "lessonId": "resistor",
+  "courseId": "electronics",
+  "moduleId": "resistors",
+  "order": 1,
+  "kind": "lesson",
+  "action": "new",
+  "family": "circuit",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "electronics-101-six.vercel.app",
+      "sourceId": "resistor",
+      "url": "https://electronics-101-six.vercel.app/resistor"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://electronics-101-six.vercel.app/resistor",
+      "sourceUrl": "https://electronics-101-six.vercel.app/",
+      "routeRevalidated": true,
+      "sourceFile": "original/assets/index-D5regKeS.js",
+      "data": {
+        "id": "resistor",
+        "title": "How a resistor works",
+        "cardTitle": "1. How it<br />works",
+        "thumb": "resistor",
+        "heading": "What a resistor does",
+        "lede": "A resistor makes it harder for current to flow. Put one in line with a motor and it decides how much current the motor gets — and so how fast its fan spins. Too much resistance and the motor can’t even start.",
+        "features": [
+          [
+            "battery",
+            "A steady 3 volts to work with"
+          ],
+          [
+            "resistor",
+            "Click the resistor to swap its value"
+          ],
+          [
+            "motor",
+            "Less resistance, more current, a faster fan"
+          ]
+        ],
+        "params": [
+          {
+            "key": "view",
+            "part": "circuit",
+            "label": "Build it",
+            "type": "choice",
+            "value": "picture",
+            "options": [
+              {
+                "value": "picture",
+                "label": "Without a breadboard",
+                "note": "Big parts and thick wires, laid out like the circuit diagram."
+              },
+              {
+                "value": "board",
+                "label": "On a breadboard",
+                "note": "The same circuit as you would really build it: a power supply, a breadboard and jumper wires."
+              }
+            ]
+          },
+          null
+        ],
+        "chart": true,
+        "callouts": [
+          {
+            "anchor": "part:battery",
+            "icon": "battery",
+            "title": "3 V Supply",
+            "body": "A steady 3 V.<br />Click it to switch on.",
+            "x": -505,
+            "y": -372,
+            "w": 250,
+            "side": "bottom",
+            "at": 90,
+            "leg": 40,
+            "ring": true
+          },
+          {
+            "anchor": "part:r1",
+            "icon": "resistor",
+            "wide": true,
+            "title": "Resistor",
+            "body": "Click it to try<br />another value.",
+            "x": -160,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 150,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:motor",
+            "icon": "motor",
+            "title": "Motor & Fan",
+            "body": "Spins faster with<br />more current.",
+            "x": 210,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 50,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "hole:5:+F",
+            "icon": "rail",
+            "title": "Power Rails",
+            "body": "Each long rail is one<br />connection: + and −.",
+            "x": -505,
+            "y": 0,
+            "w": 250,
+            "side": "right",
+            "at": 50,
+            "leg": 36,
+            "ring": true
+          }
+        ]
+      },
+      "omittedExpressions": 5
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "password-storage",
+  "slug": "password-storage",
+  "courseId": "security",
+  "moduleId": "identity",
+  "order": 1,
+  "title": {
+    "vi": "Dịch vụ lưu mật khẩu như thế nào?",
+    "en": "How services store passwords"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 12,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "password-storage",
+  "parameters": [],
+  "steps": [
+    "login",
+    "plain",
+    "digest",
+    "equal",
+    "salt",
+    "fast",
+    "reversible",
+    "cost",
+    "memory",
+    "weak",
+    "screen",
+    "verify"
+  ],
+  "learningObjectives": [
+    {
+      "id": "mechanism",
+      "text": {
+        "vi": "Giải thích vì sao hai tài khoản cần salt riêng.",
+        "en": "Explain why accounts need distinct salts."
+      }
+    },
+    {
+      "id": "defense",
+      "text": {
+        "vi": "Phân biệt vai trò của hàm băm mật khẩu và kiểm tra khi đăng ký.",
+        "en": "Distinguish password hashing from enrollment screening."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — Storing & Cracking Passwords",
+      "url": "https://well-kept-secrets.vercel.app/#/password-storage/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "NIST SP 800-63B — Authenticator and Verifier Requirements",
+      "url": "https://pages.nist.gov/800-63-4/sp800-63b/authenticators/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

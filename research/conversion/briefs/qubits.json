@@ -1,0 +1,298 @@
+{
+  "lessonId": "qubits",
+  "courseId": "security",
+  "moduleId": "quantum",
+  "order": 1,
+  "kind": "lesson",
+  "action": "new",
+  "family": "scene",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "well-kept-secrets.vercel.app",
+      "sourceId": "qubits",
+      "url": "https://well-kept-secrets.vercel.app/#/qubits/1"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "qubits",
+        "title": "Bits & Qubits",
+        "summary": "What a qubit is, why reading it gives one plain bit, and why “it tries every answer at once” is wrong.",
+        "minutes": 11,
+        "level": "beginner",
+        "metrics": [
+          "qubits",
+          "amplitudes",
+          "readout"
+        ],
+        "legend": [
+          "qubit",
+          "bit"
+        ],
+        "goals": [
+          {
+            "text": "What a qubit and its amplitudes are",
+            "step": 1
+          },
+          {
+            "text": "Why reading a qubit gives one plain bit",
+            "step": 3
+          },
+          {
+            "text": "Why “it tries every answer at once” is wrong",
+            "step": 5
+          },
+          {
+            "text": "What a real quantum computer looks like",
+            "step": 8
+          }
+        ],
+        "steps": [
+          {
+            "short": "A bit",
+            "chapter": "setup",
+            "title": "A bit is a switch",
+            "body": [
+              "Every computer you have used works with bits. A bit is a switch: 0 or 1, off or on. Eight make a byte, and a photo on your phone is a few million bytes.",
+              "A bit always has one value, and you can read it as often as you like without changing it. Keep that in mind: a qubit breaks both rules."
+            ],
+            "metrics": {
+              "qubits": 0,
+              "amplitudes": "—",
+              "readout": "0 or 1, every time"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "A qubit",
+            "chapter": "technique",
+            "title": "A qubit is an arrow",
+            "body": [
+              "Picture a qubit as an arrow inside a ball. Pointing straight up means 0, straight down means 1, and it can point in any direction in between.",
+              "An in-between direction is called a superposition. It isn’t “0 and 1 at the same time” in any everyday sense: it is one definite direction that a bit has no way to describe."
+            ],
+            "changes": [
+              "+ a qubit"
+            ],
+            "metrics": {
+              "qubits": 1,
+              "amplitudes": "—",
+              "readout": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": []
+            }
+          },
+          {
+            "short": "Amplitudes",
+            "chapter": "technique",
+            "title": "Two numbers called amplitudes",
+            "body": [
+              "The direction of the arrow sets two numbers called amplitudes: one for 0 and one for 1. Square each one and you get the chance of reading that answer.",
+              "Point the arrow sideways, halfway between, and both amplitudes are about 0.71. Since 0.71 × 0.71 ≈ 0.5, you have a 50% chance of reading 0 and 50% of reading 1. The two chances always add up to 100%."
+            ],
+            "metrics": {
+              "qubits": 1,
+              "amplitudes": "2: 0.71 and 0.71",
+              "readout": "50% 0, 50% 1"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": []
+            }
+          },
+          {
+            "short": "Looking",
+            "chapter": "problem",
+            "title": "Looking gives one plain bit",
+            "body": [
+              "To get an answer out you measure the qubit, and measuring gives one plain bit: 0 or 1, at random, with those chances. Measure the sideways arrow and you might get 1.",
+              "Then the arrow snaps to the answer it gave. Measure again and you get 1 again. The amplitudes that described the in-between direction are gone, and no measurement can recover them."
+            ],
+            "changes": [
+              "~ measured: the arrow snaps"
+            ],
+            "metrics": {
+              "qubits": 1,
+              "amplitudes": "2: 0 and 1",
+              "readout": "1, and it stays 1"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Many qubits",
+            "chapter": "technique",
+            "title": "Amplitudes double with every qubit",
+            "body": [
+              "Two qubits have four possible readings, 00, 01, 10 and 11, and an amplitude for each. Three qubits have 8, ten have 1,024. Every extra qubit doubles the count: n qubits carry 2ⁿ amplitudes.",
+              "With 300 qubits that is 2³⁰⁰, about 2 followed by 90 zeros, more than the roughly 10⁸⁰ atoms in the observable universe. No ordinary computer could even write those numbers down."
+            ],
+            "changes": [
+              "+ a chip of qubits"
+            ],
+            "metrics": {
+              "qubits": 300,
+              "amplitudes": "2³⁰⁰ ≈ 2 × 10⁹⁰",
+              "readout": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": []
+            }
+          },
+          {
+            "short": "The myth",
+            "chapter": "problem",
+            "title": "“It tries every answer at once”",
+            "body": [
+              "Here is the myth: a quantum computer holds all 2ⁿ possibilities, so it must try every answer at once and pick the right one. Magazines love it.",
+              "But you can’t read the amplitudes. Measure 300 qubits and you get 300 plain bits, one possible answer, chosen at random. As the computer scientist Scott Aaronson puts it, “It’s not just a matter of trying all possible answers at once.”"
+            ],
+            "metrics": {
+              "qubits": 300,
+              "amplitudes": "2³⁰⁰ ≈ 2 × 10⁹⁰",
+              "readout": "one random answer"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Entanglement",
+            "chapter": "technique",
+            "title": "Linked qubits: entanglement",
+            "body": [
+              "Two qubits can be entangled: linked so that their readings match. Here the amplitudes for 00 and 11 are 0.71 each and the others are 0, so you always read 00 or 11, never 01 or 10.",
+              "Experiments with entangled particles won the 2022 Nobel Prize in Physics. The link can’t send a message: each qubit on its own still gives a random 0 or 1. Algorithms use it to tie qubits’ amplitudes together."
+            ],
+            "metrics": {
+              "qubits": 2,
+              "amplitudes": "4: two of them 0",
+              "readout": "00 or 11, never mixed"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "The power",
+            "chapter": "insight",
+            "title": "So where is the power?",
+            "body": [
+              "The real trick is to steer the amplitudes before you look. A quantum algorithm is a sequence of steps arranged so that the amplitudes of wrong answers cancel out and the amplitude of the right answer grows.",
+              "Then one reading gives the right answer most of the time. That only works for problems with a special hidden structure, and the cancelling is called interference: the next lesson."
+            ],
+            "metrics": {
+              "qubits": 300,
+              "amplitudes": "2³⁰⁰, steered",
+              "readout": "the right answer, usually"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "The Machine",
+            "chapter": "technique",
+            "title": "What a quantum computer looks like",
+            "body": [
+              "The best-known kind uses qubits that are tiny superconducting circuits on a chip. The chip hangs at the bottom of a dilution refrigerator, the golden “chandelier”, cooled to about a hundredth of a degree above absolute zero.",
+              "Deep space sits at about 2.7 degrees; IBM says its newest fridges, below 15 thousandths of a degree, are more than 180 times colder. The 2025 Nobel Prize in Physics went to John Clarke, Michel Devoret and John Martinis, who showed in the 1980s that a whole electric circuit can behave like a single quantum object, the idea these qubits rest on."
+            ],
+            "changes": [
+              "~ the Machine switched on"
+            ],
+            "metrics": {
+              "qubits": "about 100 on a chip",
+              "amplitudes": "—",
+              "readout": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Fragile",
+            "chapter": "problem",
+            "title": "Qubits are fragile",
+            "body": [
+              "Heat, vibration and stray signals all nudge the arrows. Even the best qubits today get something wrong roughly once in every 1,000 operations, and many are worse.",
+              "Breaking encryption needs billions of operations in a row, so raw qubits are nowhere near good enough. The fix, spending many qubits to make one reliable one, is called error correction (lesson 5)."
+            ],
+            "changes": [
+              "~ errors creep in"
+            ],
+            "metrics": {
+              "qubits": "about 100 on a chip",
+              "amplitudes": "—",
+              "readout": "sometimes wrong"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Recap",
+            "chapter": "recap",
+            "title": "Recap: bits and qubits",
+            "body": [
+              "A qubit is an arrow whose direction sets two amplitudes; reading it gives one plain bit. n qubits hold 2ⁿ amplitudes, but you still read out one answer, so a quantum computer does not simply try everything.",
+              "Its power comes from steering amplitudes so wrong answers cancel, which works only for some problems. The machines are real, extremely cold and still very error-prone."
+            ],
+            "metrics": {
+              "qubits": "—",
+              "amplitudes": "—",
+              "readout": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": []
+            }
+          }
+        ]
+      },
+      "omittedExpressions": 42
+    }
+  ]
+}

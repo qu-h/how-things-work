@@ -1,0 +1,1605 @@
+{
+  "schemaVersion": 1,
+  "id": "cheatsheet-numbers",
+  "courseId": "system-design",
+  "title": {
+    "vi": "Những con số cần nhớ",
+    "en": "Numbers to know"
+  },
+  "summary": {
+    "vi": "Tra nhanh độ trễ, kích thước, quy đổi và hệ số trong các ví dụ của khóa học. Dùng để ước tính bậc độ lớn, rồi đo lại trên hệ thống thực tế.",
+    "en": "Use these example latencies, sizes, conversions and multipliers to estimate orders of magnitude. Measure your own workload before sizing a real system."
+  },
+  "sections": [
+    {
+      "kind": "numbers",
+      "title": {
+        "vi": "Tám con số nên nhớ",
+        "en": "Eight to carry in your head"
+      },
+      "rows": [
+        {
+          "label": {
+            "vi": "Số giây mỗi ngày (chính xác là 86.400)",
+            "en": "Seconds in a day (86,400 exactly)"
+          },
+          "value": {
+            "vi": "≈ 100.000 giây",
+            "en": "≈ 100,000 s"
+          }
+        },
+        {
+          "label": {
+            "vi": "Một triệu yêu cầu mỗi ngày",
+            "en": "One million requests per day"
+          },
+          "value": {
+            "vi": "≈ 12 lượt/giây",
+            "en": "≈ 12 / s"
+          }
+        },
+        {
+          "label": {
+            "vi": "Tỷ lệ tải đỉnh so với trung bình ngày",
+            "en": "Peak relative to the daily average"
+          },
+          "value": {
+            "vi": "2–3×",
+            "en": "2–3×"
+          }
+        },
+        {
+          "label": {
+            "vi": "Mức sử dụng lúc cao điểm, phần còn lại để dự phòng",
+            "en": "Peak utilization, leaving spare capacity"
+          },
+          "value": {
+            "vi": "60–70%",
+            "en": "60–70%"
+          }
+        },
+        {
+          "label": {
+            "vi": "Đọc trúng cache và đọc cơ sở dữ liệu",
+            "en": "A cache hit and a database read"
+          },
+          "value": {
+            "vi": "1 ms và 20 ms",
+            "en": "1 ms and 20 ms"
+          }
+        },
+        {
+          "label": {
+            "vi": "Một vòng khứ hồi qua mạng di động hoặc đại dương",
+            "en": "A mobile or transoceanic round trip"
+          },
+          "value": {
+            "vi": "≈ 100 ms",
+            "en": "≈ 100 ms"
+          }
+        },
+        {
+          "label": {
+            "vi": "Thời gian ngừng mỗi năm nếu sẵn sàng 99,9%",
+            "en": "Annual downtime at 99.9% availability"
+          },
+          "value": {
+            "vi": "8,8 giờ",
+            "en": "8.8 hours"
+          }
+        },
+        {
+          "label": {
+            "vi": "Hệ số tải khi thử lại ngay ba lần",
+            "en": "Load after three immediate retries"
+          },
+          "value": {
+            "vi": "4×",
+            "en": "4×"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "numbers",
+      "title": {
+        "vi": "Thời gian · Thời gian từng thao tác",
+        "en": "Time · How long things take"
+      },
+      "note": {
+        "vi": "Đây là các thao tác riêng lẻ. Bài Chỉ mục mô phỏng quét toàn bảng ở p95 là 2,3 giây. Độ trễ cả yêu cầu còn gồm các chặng khác.",
+        "en": "These are individual operations. The indexes lesson models a 2.3 s p95 scan. End-to-end requests include other work."
+      },
+      "rows": [
+        {
+          "label": {
+            "vi": "Đọc bộ nhớ",
+            "en": "Read from memory"
+          },
+          "value": {
+            "vi": "100 ns",
+            "en": "100 ns"
+          },
+          "see": {
+            "lessonId": "napkin-math",
+            "step": "units"
+          }
+        },
+        {
+          "label": {
+            "vi": "Đọc ổ SSD",
+            "en": "Read from an SSD"
+          },
+          "value": {
+            "vi": "100 µs",
+            "en": "100 µs"
+          }
+        },
+        {
+          "label": {
+            "vi": "Một vòng khứ hồi trong cùng trung tâm dữ liệu",
+            "en": "Round trip, same data center"
+          },
+          "value": {
+            "vi": "0,5 ms",
+            "en": "0.5 ms"
+          }
+        },
+        {
+          "label": {
+            "vi": "Đọc trúng cache",
+            "en": "A cache hit"
+          },
+          "value": {
+            "vi": "≈ 1 ms",
+            "en": "≈ 1 ms"
+          },
+          "see": {
+            "lessonId": "caching",
+            "step": "aside"
+          }
+        },
+        {
+          "label": {
+            "vi": "Tra cứu có chỉ mục",
+            "en": "An indexed lookup"
+          },
+          "value": {
+            "vi": "≈ 2 ms",
+            "en": "≈ 2 ms"
+          },
+          "see": {
+            "lessonId": "indexes",
+            "step": "tree"
+          }
+        },
+        {
+          "label": {
+            "vi": "Tải tệp từ nút CDN gần người dùng",
+            "en": "A file from a nearby CDN edge"
+          },
+          "value": {
+            "vi": "≈ 10 ms",
+            "en": "≈ 10 ms"
+          }
+        },
+        {
+          "label": {
+            "vi": "Đọc cơ sở dữ liệu",
+            "en": "A database read"
+          },
+          "value": {
+            "vi": "≈ 20 ms",
+            "en": "≈ 20 ms"
+          }
+        },
+        {
+          "label": {
+            "vi": "Một vòng khứ hồi trên mạng di động",
+            "en": "Round trip on a mobile network"
+          },
+          "value": {
+            "vi": "≈ 100 ms",
+            "en": "≈ 100 ms"
+          },
+          "see": {
+            "lessonId": "apis",
+            "step": "mobile"
+          },
+          "note": {
+            "vi": "Mốc tính nhẩm cho một lượt khứ hồi. Trong bài API, màn hình cần 420 ms với ba lượt và 140 ms với một lượt.",
+            "en": "A rough estimate for one round trip. In the API lesson, the screen takes 420 ms with three trips and 140 ms with one."
+          }
+        },
+        {
+          "label": {
+            "vi": "Quét toàn bộ 50 triệu hàng",
+            "en": "A full scan of 50 million rows"
+          },
+          "value": {
+            "vi": "≈ 2 giây",
+            "en": "≈ 2 s"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "numbers",
+      "title": {
+        "vi": "Thời gian · Khoảng cách",
+        "en": "Time · Distance"
+      },
+      "note": {
+        "vi": "Khoảng cách đặt giới hạn dưới cho thời gian khứ hồi. Tăng tốc máy chủ không rút ngắn đường truyền. Một trang thường cần nhiều lượt khứ hồi.",
+        "en": "Distance sets a lower bound on round trips, even with a fast server. A page typically needs several trips."
+      },
+      "rows": [
+        {
+          "label": {
+            "vi": "Ánh sáng truyền trong sợi quang",
+            "en": "Light in fibre"
+          },
+          "value": {
+            "vi": "≈ 200 km mỗi ms",
+            "en": "≈ 200 km per ms"
+          }
+        },
+        {
+          "label": {
+            "vi": "New York ↔ London",
+            "en": "New York ↔ London"
+          },
+          "value": {
+            "vi": "≈ 75 ms",
+            "en": "≈ 75 ms"
+          },
+          "see": {
+            "lessonId": "latency-throughput",
+            "step": "ocean"
+          }
+        },
+        {
+          "label": {
+            "vi": "Virginia ↔ Sydney",
+            "en": "Virginia ↔ Sydney"
+          },
+          "value": {
+            "vi": "≈ 200 ms",
+            "en": "≈ 200 ms"
+          },
+          "see": {
+            "lessonId": "cdn",
+            "step": "distance"
+          },
+          "note": {
+            "vi": "Mốc làm tròn từ ví dụ 210 ms trong bài CDN.",
+            "en": "Rounded from the 210 ms example in the CDN lesson."
+          }
+        },
+        {
+          "label": {
+            "vi": "Khứ hồi qua đại dương",
+            "en": "Across an ocean, in general"
+          },
+          "value": {
+            "vi": "75–150 ms",
+            "en": "75–150 ms"
+          }
+        },
+        {
+          "label": {
+            "vi": "Sao chép giữa các khu vực",
+            "en": "Replication between regions"
+          },
+          "value": {
+            "vi": "Trễ ≈ 100 ms",
+            "en": "≈ 100 ms behind"
+          },
+          "see": {
+            "lessonId": "redundancy",
+            "step": "regions"
+          }
+        },
+        {
+          "label": {
+            "vi": "Lấy đa số phiếu giữa các khu vực",
+            "en": "A majority vote across regions"
+          },
+          "value": {
+            "vi": "50–150 ms mỗi lần ghi",
+            "en": "50–150 ms a write"
+          },
+          "see": {
+            "lessonId": "consensus",
+            "step": "cost"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "numbers",
+      "title": {
+        "vi": "Thời gian · Một lượt tải trang",
+        "en": "Time · One page load"
+      },
+      "note": {
+        "vi": "Máy chủ và cơ sở dữ liệu chỉ làm việc khoảng 25 ms. Sau đó trình duyệt còn yêu cầu khoảng 40 tệp nữa.",
+        "en": "Only about 25 ms went to server and database work. The browser then requests around 40 more files."
+      },
+      "rows": [
+        {
+          "label": {
+            "vi": "Tra cứu DNS",
+            "en": "DNS lookup"
+          },
+          "value": {
+            "vi": "20 ms",
+            "en": "20 ms"
+          }
+        },
+        {
+          "label": {
+            "vi": "Bắt tay TCP và TLS",
+            "en": "TCP + TLS handshakes"
+          },
+          "value": {
+            "vi": "60 ms",
+            "en": "60 ms"
+          }
+        },
+        {
+          "label": {
+            "vi": "Gửi yêu cầu và xử lý tại máy chủ",
+            "en": "Request + server work"
+          },
+          "value": {
+            "vi": "55 ms",
+            "en": "55 ms"
+          }
+        },
+        {
+          "label": {
+            "vi": "Tải về",
+            "en": "Download"
+          },
+          "value": {
+            "vi": "20 ms",
+            "en": "20 ms"
+          },
+          "see": {
+            "lessonId": "request-lifecycle",
+            "step": "assets"
+          }
+        },
+        {
+          "label": {
+            "vi": "Tổng cộng",
+            "en": "Total"
+          },
+          "value": {
+            "vi": "155 ms",
+            "en": "155 ms"
+          },
+          "see": {
+            "lessonId": "request-lifecycle",
+            "step": "recap"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "numbers",
+      "title": {
+        "vi": "Thời gian · Thời gian chờ do người thiết kế chọn",
+        "en": "Time · Waits you choose"
+      },
+      "note": {
+        "vi": "Các mốc này là ví dụ cấu hình. Chọn hạn chờ theo phân vị độ trễ và thời gian còn lại của toàn yêu cầu.",
+        "en": "These are example settings. Fit timeouts to latency percentiles and the remaining request budget."
+      },
+      "rows": [
+        {
+          "label": {
+            "vi": "Băm mật khẩu",
+            "en": "A password hash"
+          },
+          "value": {
+            "vi": "≈ 100 ms",
+            "en": "≈ 100 ms"
+          },
+          "note": {
+            "vi": "Cố ý làm chậm để tăng chi phí đoán mật khẩu.",
+            "en": "Slow on purpose, so guessing is expensive"
+          },
+          "see": {
+            "lessonId": "authentication",
+            "step": "hash"
+          }
+        },
+        {
+          "label": {
+            "vi": "Hạn chờ một lời gọi",
+            "en": "A call timeout"
+          },
+          "value": {
+            "vi": "Cao hơn p99 của dịch vụ đích một chút",
+            "en": "A bit above the dependency’s p99"
+          },
+          "note": {
+            "vi": "Dừng trước khi bên gọi mình hết thời gian chờ.",
+            "en": "Give up before your own caller does"
+          },
+          "see": {
+            "lessonId": "timeouts-retries",
+            "step": "timeout"
+          }
+        },
+        {
+          "label": {
+            "vi": "Khoảng nghỉ trước khi thử lại",
+            "en": "Retry backoff"
+          },
+          "value": {
+            "vi": "100, 200, 400 ms, thêm độ lệch ngẫu nhiên",
+            "en": "100, 200, 400 ms, with jitter"
+          },
+          "note": {
+            "vi": "Cho dịch vụ thời gian hồi phục.",
+            "en": "Room for the service to recover"
+          },
+          "see": {
+            "lessonId": "timeouts-retries",
+            "step": "backoff"
+          }
+        },
+        {
+          "label": {
+            "vi": "Gọi thăm dò khi ngắt mạch",
+            "en": "A circuit breaker’s trial call"
+          },
+          "value": {
+            "vi": "Mỗi 30 giây",
+            "en": "Every 30 s"
+          },
+          "note": {
+            "vi": "Kiểm tra khả năng phục hồi mà không gây quá tải.",
+            "en": "Check without hammering"
+          },
+          "see": {
+            "lessonId": "timeouts-retries",
+            "step": "open"
+          }
+        },
+        {
+          "label": {
+            "vi": "Hỏi chờ dài và tín hiệu hiện diện",
+            "en": "A long poll · a presence heartbeat"
+          },
+          "value": {
+            "vi": "≈ 30 giây",
+            "en": "≈ 30 s"
+          },
+          "note": {
+            "vi": "Giữ yêu cầu mở hoặc báo thiết bị còn hoạt động.",
+            "en": "Hold the line open · prove you are alive"
+          },
+          "see": {
+            "lessonId": "realtime",
+            "step": "long"
+          }
+        },
+        {
+          "label": {
+            "vi": "Hạn chờ xác nhận từ tiến trình xử lý",
+            "en": "A queue’s ack timeout"
+          },
+          "value": {
+            "vi": "60 giây",
+            "en": "60 s"
+          },
+          "note": {
+            "vi": "Quá hạn, hàng đợi giao lại việc.",
+            "en": "Then the job is handed out again"
+          },
+          "see": {
+            "lessonId": "queues",
+            "step": "ack"
+          }
+        },
+        {
+          "label": {
+            "vi": "Chuyển sang hệ thống dự phòng",
+            "en": "A failover"
+          },
+          "value": {
+            "vi": "≈ 1 phút",
+            "en": "≈ 1 minute"
+          },
+          "note": {
+            "vi": "Phát hiện 10 giây, nâng vai trò 20 giây và kết nối lại 30 giây. Bài Dự phòng minh họa một lần phục hồi khác mất 45 giây.",
+            "en": "Allow 10 s to detect, 20 s to promote and 30 s to reconnect. The redundancy lesson shows a separate 45 s recovery."
+          },
+          "see": {
+            "lessonId": "redundancy",
+            "step": "targets"
+          }
+        },
+        {
+          "label": {
+            "vi": "Thêm máy chủ",
+            "en": "A new server"
+          },
+          "value": {
+            "vi": "≈ 3 phút",
+            "en": "≈ 3 minutes"
+          },
+          "note": {
+            "vi": "Máy cần khởi động và làm nóng nên tự mở rộng luôn có độ trễ.",
+            "en": "To boot and warm up, which is why autoscaling lags"
+          },
+          "see": {
+            "lessonId": "vertical-horizontal",
+            "step": "sale"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "numbers",
+      "title": {
+        "vi": "Thời gian · Khi tải tăng",
+        "en": "Time · Under load"
+      },
+      "note": {
+        "vi": "p99 tăng từ 600 lên 4.200 ms. Với n lời gọi độc lập, xác suất ít nhất một lời gọi vượt p99 là 1 − 0,99ⁿ.",
+        "en": "p99 rises from 600 to 4,200 ms. For n independent calls the chance of at least one exceeding p99 is 1 − 0.99ⁿ."
+      },
+      "rows": [
+        {
+          "label": {
+            "vi": "Mức sử dụng mục tiêu lúc cao điểm",
+            "en": "Aim for, at peak"
+          },
+          "value": {
+            "vi": "60–70%",
+            "en": "60–70% busy"
+          }
+        },
+        {
+          "label": {
+            "vi": "Khi máy bận 96%",
+            "en": "At 96% busy"
+          },
+          "value": {
+            "vi": "Độ trễ p99 gấp 7 lần",
+            "en": "p99 latency × 7"
+          },
+          "see": {
+            "lessonId": "latency-throughput",
+            "step": "burst"
+          }
+        },
+        {
+          "label": {
+            "vi": "Trung bình và p99",
+            "en": "Average · p99"
+          },
+          "value": {
+            "vi": "180 ms và 600 ms",
+            "en": "180 ms · 600 ms"
+          },
+          "see": {
+            "lessonId": "latency-throughput",
+            "step": "tail"
+          }
+        },
+        {
+          "label": {
+            "vi": "30 yêu cầu mỗi trang",
+            "en": "30 requests a page"
+          },
+          "value": {
+            "vi": "Khoảng 1 trong 4 lượt tải có yêu cầu vượt p99",
+            "en": "About 1 load in 4 exceeds p99 on at least one request"
+          }
+        },
+        {
+          "label": {
+            "vi": "100 lời gọi song song",
+            "en": "100 parallel calls"
+          },
+          "value": {
+            "vi": "63% khả năng phải chờ ít nhất một lời gọi vượt p99",
+            "en": "63% encounter at least one call above p99"
+          },
+          "see": {
+            "lessonId": "latency-throughput",
+            "step": "fan"
+          }
+        },
+        {
+          "label": {
+            "vi": "Số yêu cầu trung bình đang xử lý hoặc chờ",
+            "en": "In flight"
+          },
+          "value": {
+            "vi": "Thông lượng × độ trễ trung bình",
+            "en": "Throughput × mean latency"
+          },
+          "see": {
+            "lessonId": "latency-throughput",
+            "step": "flight"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "numbers",
+      "title": {
+        "vi": "Khối lượng dữ liệu · Quy đổi nhanh",
+        "en": "Volume · Quick conversions"
+      },
+      "note": {
+        "vi": "Dùng đơn vị thập phân và năm 365 ngày. Mốc 100.000 giây chỉ để tính nhẩm.",
+        "en": "Use decimal units and a 365-day year. The 100,000-second shortcut is for mental estimates."
+      },
+      "rows": [
+        {
+          "label": {
+            "vi": "1 ngày",
+            "en": "1 day"
+          },
+          "value": {
+            "vi": "86.400 giây ≈ 100.000 giây",
+            "en": "86,400 s ≈ 100,000 s"
+          },
+          "see": {
+            "lessonId": "napkin-math",
+            "step": "units"
+          }
+        },
+        {
+          "label": {
+            "vi": "1 triệu yêu cầu mỗi ngày",
+            "en": "1 million requests a day"
+          },
+          "value": {
+            "vi": "≈ 12 yêu cầu/giây",
+            "en": "≈ 12 / s"
+          }
+        },
+        {
+          "label": {
+            "vi": "1 KB × 1 triệu",
+            "en": "1 KB × 1 million"
+          },
+          "value": {
+            "vi": "1 GB",
+            "en": "1 GB"
+          }
+        },
+        {
+          "label": {
+            "vi": "1 MB × 1 triệu",
+            "en": "1 MB × 1 million"
+          },
+          "value": {
+            "vi": "1 TB",
+            "en": "1 TB"
+          }
+        },
+        {
+          "label": {
+            "vi": "30 ngày",
+            "en": "30 days"
+          },
+          "value": {
+            "vi": "43.200 phút",
+            "en": "43,200 minutes"
+          }
+        },
+        {
+          "label": {
+            "vi": "1 năm",
+            "en": "1 year"
+          },
+          "value": {
+            "vi": "8.760 giờ",
+            "en": "8,760 hours"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Khối lượng dữ liệu · Quy tắc ước tính công suất",
+        "en": "Volume · Sizing rules"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Số yêu cầu mỗi giây ≈ số người dùng × số thao tác mỗi người mỗi ngày ÷ 100.000.",
+            "en": "Approximate requests per second ≈ daily users × actions per user per day ÷ 100,000."
+          },
+          "see": {
+            "lessonId": "napkin-math",
+            "step": "average"
+          }
+        },
+        {
+          "text": {
+            "vi": "Đỉnh bằng 2–3 lần trung bình. Trong ngày, mức đỉnh có thể gấp 3–10 lần mức thấp nhất.",
+            "en": "Peak = 2–3× the average. Over a day, traffic swings 3–10× between peak and trough."
+          },
+          "see": {
+            "lessonId": "napkin-math",
+            "step": "peak"
+          }
+        },
+        {
+          "text": {
+            "vi": "Lấy tải đỉnh chia cho công suất đo được của một máy, rồi tính thêm khoảng 30% công suất dự phòng.",
+            "en": "Divide peak traffic by measured capacity per server. Reserve about 30% of total capacity as headroom."
+          },
+          "see": {
+            "lessonId": "napkin-math",
+            "step": "fleet"
+          }
+        },
+        {
+          "text": {
+            "vi": "Dung lượng một năm = số mục mỗi ngày × kích thước mỗi mục × 365 × 3 bản lưu.",
+            "en": "Storage = items a day × size × 365 × 3 copies."
+          },
+          "see": {
+            "lessonId": "napkin-math",
+            "step": "storage"
+          }
+        },
+        {
+          "text": {
+            "vi": "Lượng byte gửi đi = số lượt xem × kích thước mỗi mục. Băng thông thường là giới hạn thực sự.",
+            "en": "Bytes out = views × size. Often the real limit."
+          },
+          "see": {
+            "lessonId": "napkin-math",
+            "step": "traffic"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "numbers",
+      "title": {
+        "vi": "Khối lượng dữ liệu · Kích thước dữ liệu",
+        "en": "Volume · How big things are"
+      },
+      "rows": [
+        {
+          "label": {
+            "vi": "Ảnh gốc và ảnh thu nhỏ",
+            "en": "A photo · its thumbnail"
+          },
+          "value": {
+            "vi": "2 MB và 200 KB",
+            "en": "2 MB · 200 KB"
+          },
+          "see": {
+            "lessonId": "napkin-math",
+            "step": "storage"
+          }
+        },
+        {
+          "label": {
+            "vi": "Một hàng hồ sơ người dùng",
+            "en": "A profile row"
+          },
+          "value": {
+            "vi": "2 KB",
+            "en": "2 KB"
+          },
+          "see": {
+            "lessonId": "napkin-math",
+            "step": "memory"
+          }
+        },
+        {
+          "label": {
+            "vi": "Một hàng liên kết rút gọn",
+            "en": "A short-link row"
+          },
+          "value": {
+            "vi": "≈ 500 byte",
+            "en": "≈ 500 bytes"
+          },
+          "see": {
+            "lessonId": "design-url-shortener",
+            "step": "volume"
+          }
+        },
+        {
+          "label": {
+            "vi": "Một tin nhắn",
+            "en": "A chat message"
+          },
+          "value": {
+            "vi": "≈ 200 byte",
+            "en": "≈ 200 bytes"
+          },
+          "see": {
+            "lessonId": "design-chat",
+            "step": "load"
+          }
+        },
+        {
+          "label": {
+            "vi": "Một UUID",
+            "en": "A UUID"
+          },
+          "value": {
+            "vi": "16 byte",
+            "en": "16 bytes"
+          },
+          "see": {
+            "lessonId": "unique-ids",
+            "step": "random"
+          }
+        },
+        {
+          "label": {
+            "vi": "Mã bài viết trong danh sách bảng tin",
+            "en": "A post id in a feed list"
+          },
+          "value": {
+            "vi": "8 byte",
+            "en": "8 bytes"
+          },
+          "see": {
+            "lessonId": "design-news-feed",
+            "step": "ids"
+          }
+        },
+        {
+          "label": {
+            "vi": "Một trang dữ liệu trong cơ sở dữ liệu",
+            "en": "A database page"
+          },
+          "value": {
+            "vi": "8 hoặc 16 KB",
+            "en": "8 or 16 KB"
+          },
+          "see": {
+            "lessonId": "storage-engines",
+            "step": "memory"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "numbers",
+      "title": {
+        "vi": "Khối lượng dữ liệu · Ước tính cho PhotoShare",
+        "en": "Volume · The PhotoShare estimate"
+      },
+      "note": {
+        "vi": "Chừa 30% công suất nghĩa là chỉ dùng 70%. Cần làm tròn lên sau khi lấy 7 máy chia cho 0,7.",
+        "en": "Reserving 30% means using 70% of total capacity. Divide seven servers by 0.7 and round up."
+      },
+      "rows": [
+        {
+          "label": {
+            "vi": "Yêu cầu",
+            "en": "Requests"
+          },
+          "value": {
+            "vi": "≈ 2.300 lượt/giây",
+            "en": "≈ 2,300 / s"
+          },
+          "note": {
+            "vi": "10 triệu người dùng × 20 lượt mỗi ngày ÷ 86.400.",
+            "en": "10M users × 20 a day ÷ 86,400"
+          },
+          "see": {
+            "lessonId": "napkin-math",
+            "step": "average"
+          }
+        },
+        {
+          "label": {
+            "vi": "Cao điểm",
+            "en": "Peak"
+          },
+          "value": {
+            "vi": "≈ 7.000 lượt/giây",
+            "en": "≈ 7,000 / s"
+          },
+          "note": {
+            "vi": "Gấp 3 lần trung bình.",
+            "en": "× 3"
+          },
+          "see": {
+            "lessonId": "napkin-math",
+            "step": "peak"
+          }
+        },
+        {
+          "label": {
+            "vi": "Máy chủ",
+            "en": "Servers"
+          },
+          "value": {
+            "vi": "10 máy",
+            "en": "10"
+          },
+          "note": {
+            "vi": "7.000 ÷ 1.000 mỗi máy, chừa 30% tổng công suất.",
+            "en": "7,000 ÷ 1,000 per server, reserving 30% of total capacity."
+          },
+          "see": {
+            "lessonId": "napkin-math",
+            "step": "fleet"
+          }
+        },
+        {
+          "label": {
+            "vi": "Lưu trữ",
+            "en": "Storage"
+          },
+          "value": {
+            "vi": "≈ 2 PB trong năm đầu",
+            "en": "≈ 2 PB in year one"
+          },
+          "note": {
+            "vi": "1 triệu ảnh mỗi ngày × 2 MB × 365 × 3 bản = 2,19 PB.",
+            "en": "1M photos × 2 MB × 365 × 3 copies = 2.19 PB"
+          },
+          "see": {
+            "lessonId": "napkin-math",
+            "step": "storage"
+          }
+        },
+        {
+          "label": {
+            "vi": "Dữ liệu gửi đi",
+            "en": "Bytes out"
+          },
+          "value": {
+            "vi": "≈ 2 GB/giây, nên dùng CDN",
+            "en": "≈ 2 GB / s: a job for a CDN"
+          },
+          "note": {
+            "vi": "10 triệu người × 100 lượt xem × 200 KB mỗi ngày, chia gần đúng cho 100.000 giây.",
+            "en": "10M × 100 views × 200 KB per day ÷ roughly 100,000 seconds."
+          },
+          "see": {
+            "lessonId": "napkin-math",
+            "step": "traffic"
+          }
+        },
+        {
+          "label": {
+            "vi": "Dữ liệu truy cập thường xuyên",
+            "en": "Hot data"
+          },
+          "value": {
+            "vi": "≈ 21 GB, vừa một máy cache đủ lớn",
+            "en": "≈ 21 GB: one cache server"
+          },
+          "note": {
+            "vi": "10 triệu × 2 KB + 1 triệu × 1 KB.",
+            "en": "10M × 2 KB + 1M × 1 KB"
+          },
+          "see": {
+            "lessonId": "napkin-math",
+            "step": "memory"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "numbers",
+      "title": {
+        "vi": "Khối lượng dữ liệu · Bit, khóa và cấu trúc ước lượng",
+        "en": "Volume · Bits, keys and sketches"
+      },
+      "rows": [
+        {
+          "label": {
+            "vi": "Mã Snowflake",
+            "en": "Snowflake id"
+          },
+          "value": {
+            "vi": "41 + 10 + 12 bit",
+            "en": "41 + 10 + 12 bits"
+          },
+          "see": {
+            "lessonId": "unique-ids",
+            "step": "snowflake"
+          }
+        },
+        {
+          "label": {
+            "vi": "Mỗi máy tạo được",
+            "en": "Per Snowflake machine"
+          },
+          "value": {
+            "vi": "4.096 mã mỗi ms",
+            "en": "4,096 ids per ms"
+          }
+        },
+        {
+          "label": {
+            "vi": "UUID v4",
+            "en": "UUID v4"
+          },
+          "value": {
+            "vi": "122 bit ngẫu nhiên",
+            "en": "122 random bits"
+          },
+          "see": {
+            "lessonId": "unique-ids",
+            "step": "random"
+          }
+        },
+        {
+          "label": {
+            "vi": "7 ký tự cơ số 62",
+            "en": "7 base-62 characters"
+          },
+          "value": {
+            "vi": "3,5 nghìn tỷ mã",
+            "en": "3.5 trillion codes"
+          },
+          "see": {
+            "lessonId": "design-url-shortener",
+            "step": "counter"
+          }
+        },
+        {
+          "label": {
+            "vi": "Một nút cây B",
+            "en": "B-tree node"
+          },
+          "value": {
+            "vi": "≈ 500 khóa",
+            "en": "≈ 500 keys"
+          },
+          "see": {
+            "lessonId": "indexes",
+            "step": "depth"
+          }
+        },
+        {
+          "label": {
+            "vi": "Bộ lọc Bloom với 1% dương tính giả",
+            "en": "Bloom filter, 1% false positives"
+          },
+          "value": {
+            "vi": "10 bit mỗi khóa",
+            "en": "10 bits per key"
+          },
+          "see": {
+            "lessonId": "caching",
+            "step": "negative"
+          }
+        },
+        {
+          "label": {
+            "vi": "HyperLogLog với sai số ≈ 1%",
+            "en": "HyperLogLog, ≈ 1% error"
+          },
+          "value": {
+            "vi": "12 KB",
+            "en": "12 KB"
+          },
+          "see": {
+            "lessonId": "batch-stream",
+            "step": "unique"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "numbers",
+      "title": {
+        "vi": "Độ sẵn sàng và hệ số · Các mức sẵn sàng",
+        "en": "Availability and multipliers · The nines"
+      },
+      "note": {
+        "vi": "Mỗi chữ số 9 thêm vào làm thời gian ngừng cho phép giảm mười lần. Các giá trị đã làm tròn.",
+        "en": "Each extra nine divides the downtime budget by ten. Values are rounded."
+      },
+      "rows": [
+        {
+          "label": {
+            "vi": "99%",
+            "en": "99%"
+          },
+          "value": {
+            "vi": "3,7 ngày mỗi năm",
+            "en": "3.7 days per year"
+          },
+          "note": {
+            "vi": "7,2 giờ trong 30 ngày",
+            "en": "7.2 hours in 30 days"
+          },
+          "see": {
+            "lessonId": "redundancy",
+            "step": "chain"
+          }
+        },
+        {
+          "label": {
+            "vi": "99,9%",
+            "en": "99.9%"
+          },
+          "value": {
+            "vi": "8,8 giờ mỗi năm",
+            "en": "8.8 hours per year"
+          },
+          "note": {
+            "vi": "43 phút trong 30 ngày",
+            "en": "43 minutes in 30 days"
+          }
+        },
+        {
+          "label": {
+            "vi": "99,99%",
+            "en": "99.99%"
+          },
+          "value": {
+            "vi": "53 phút mỗi năm",
+            "en": "53 minutes per year"
+          },
+          "note": {
+            "vi": "4,3 phút trong 30 ngày",
+            "en": "4.3 minutes in 30 days"
+          }
+        },
+        {
+          "label": {
+            "vi": "99,999%",
+            "en": "99.999%"
+          },
+          "value": {
+            "vi": "5 phút mỗi năm",
+            "en": "5 minutes per year"
+          },
+          "note": {
+            "vi": "26 giây trong 30 ngày",
+            "en": "26 seconds in 30 days"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Độ sẵn sàng và hệ số · Kết hợp nhiều thành phần",
+        "en": "Availability and multipliers · Combining parts"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Với chuỗi thành phần độc lập đều phải hoạt động, nhân các độ sẵn sàng. Ba dịch vụ cho 0,999³ ≈ 99,7%.",
+            "en": "For independent components in series, multiply availabilities. Three required services give 0.999³ ≈ 99.7%."
+          },
+          "see": {
+            "lessonId": "redundancy",
+            "step": "chain"
+          }
+        },
+        {
+          "text": {
+            "vi": "Nếu chỉ cần một bản hoạt động, nhân xác suất ngừng của các bản độc lập. Hai bản đạt 99,9% mỗi bản cho mức lý thuyết 99,9999% khi chuyển đổi hoàn hảo.",
+            "en": "In parallel, multiply independent outage probabilities. Two 99.9% copies with perfect failover give 99.9999% on paper."
+          },
+          "see": {
+            "lessonId": "redundancy",
+            "step": "spares"
+          }
+        },
+        {
+          "text": {
+            "vi": "Bốn dịch vụ độc lập cùng đạt 99,9% và đều bắt buộc sẽ cho khoảng 99,6%.",
+            "en": "Four independent, required services at 99.9% give about 99.6%."
+          },
+          "see": {
+            "lessonId": "pubsub",
+            "step": "failure"
+          }
+        },
+        {
+          "text": {
+            "vi": "Đa số cần ⌊N/2⌋ + 1 phiếu. Nhóm 2 trên 3 chịu được một lỗi, 3 trên 5 chịu được hai lỗi. Tăng từ ba lên bốn nút vẫn chỉ chịu được một lỗi.",
+            "en": "A majority is ⌊N/2⌋ + 1. Two of 3 tolerate one failure, 3 of 5 tolerate two. A fourth node still tolerates only one failure."
+          },
+          "see": {
+            "lessonId": "consensus",
+            "step": "size"
+          }
+        },
+        {
+          "text": {
+            "vi": "Với cùng N bản sao, nếu số bản xác nhận ghi W và số bản đọc R thỏa W + R > N thì nhóm đọc giao với nhóm ghi đã hoàn tất. Vẫn cần chọn đúng phiên bản.",
+            "en": "With a fixed set of N replicas, W write acknowledgments and R read responses overlap when W + R > N. Readers must still select the right version."
+          },
+          "see": {
+            "lessonId": "cap",
+            "step": "quorum"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "numbers",
+      "title": {
+        "vi": "Độ sẵn sàng và hệ số · Hệ số dễ bị bỏ sót",
+        "en": "Availability and multipliers · Multipliers that bite"
+      },
+      "note": {
+        "vi": "Mức tăng thông lượng khi ghi theo lô phụ thuộc tải và cách đo. N là số máy sau khi thêm một máy.",
+        "en": "Batch speedups depend on the workload and measurement. N counts machines after the addition."
+      },
+      "rows": [
+        {
+          "label": {
+            "vi": "Thử lại ngay 3 lần",
+            "en": "3 immediate retries"
+          },
+          "value": {
+            "vi": "Tải gấp 4 lần",
+            "en": "4× the load"
+          },
+          "see": {
+            "lessonId": "timeouts-retries",
+            "step": "storm"
+          }
+        },
+        {
+          "label": {
+            "vi": "Cả 3 tầng đều thử lại như vậy",
+            "en": "Three retries at each of 3 layers"
+          },
+          "value": {
+            "vi": "Tối đa 64 lần",
+            "en": "up to 64×"
+          }
+        },
+        {
+          "label": {
+            "vi": "10 cổng tự đếm riêng",
+            "en": "10 gateways counting alone"
+          },
+          "value": {
+            "vi": "Có thể vượt tới 10 lần hạn mức chung",
+            "en": "10× the limit"
+          },
+          "see": {
+            "lessonId": "rate-limiting",
+            "step": "shared"
+          }
+        },
+        {
+          "label": {
+            "vi": "Đổi hash % 4 thành hash % 5",
+            "en": "hash % 4 → % 5"
+          },
+          "value": {
+            "vi": "≈ 80% số khóa chuyển chỗ",
+            "en": "≈ 80% of keys move"
+          },
+          "see": {
+            "lessonId": "sharding",
+            "step": "grow"
+          }
+        },
+        {
+          "label": {
+            "vi": "Thêm máy trên vòng băm cân bằng",
+            "en": "The same, on a ring"
+          },
+          "value": {
+            "vi": "Trung bình ≈ 1/N số khóa chuyển chỗ",
+            "en": "≈ 1/N of keys move"
+          },
+          "see": {
+            "lessonId": "consistent-hashing",
+            "step": "join"
+          }
+        },
+        {
+          "label": {
+            "vi": "Bảng có 6 chỉ mục",
+            "en": "6 indexes on a table"
+          },
+          "value": {
+            "vi": "7 thao tác ghi logic mỗi lần chèn",
+            "en": "7 logical writes per insert"
+          },
+          "see": {
+            "lessonId": "indexes",
+            "step": "write"
+          }
+        },
+        {
+          "label": {
+            "vi": "100 hàng mỗi lệnh INSERT",
+            "en": "100 rows per INSERT"
+          },
+          "value": {
+            "vi": "Thông lượng gấp 25 lần trong ví dụ",
+            "en": "25× the throughput"
+          },
+          "see": {
+            "lessonId": "latency-throughput",
+            "step": "batch"
+          },
+          "note": {
+            "vi": "Từ 2.000 lên 50.000 hàng mỗi giây, đổi lại có thể chờ thêm 50 ms.",
+            "en": "From 2,000 to 50,000 rows per second, with up to 50 ms of extra waiting."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "lookup",
+      "title": {
+        "vi": "Đặt ba hệ thống cạnh nhau",
+        "en": "Three systems, side by side"
+      },
+      "rows": [
+        {
+          "when": {
+            "vi": "Mỗi ngày · Rút gọn liên kết",
+            "en": "Per day · Link shortener"
+          },
+          "use": {
+            "vi": "≈ 3,3 triệu liên kết mới",
+            "en": "≈ 3.3 million new links"
+          },
+          "see": {
+            "lessonId": "design-url-shortener",
+            "step": "volume"
+          }
+        },
+        {
+          "when": {
+            "vi": "Mỗi ngày · Bảng tin",
+            "en": "Per day · News feed"
+          },
+          "use": {
+            "vi": "50 triệu bài viết, 2 tỷ lượt tải bảng tin",
+            "en": "50 million posts, 2 billion feed loads"
+          },
+          "see": {
+            "lessonId": "design-news-feed",
+            "step": "traffic"
+          }
+        },
+        {
+          "when": {
+            "vi": "Mỗi ngày · Trò chuyện",
+            "en": "Per day · Chat"
+          },
+          "use": {
+            "vi": "2 tỷ tin nhắn",
+            "en": "2 billion messages"
+          },
+          "see": {
+            "lessonId": "design-chat",
+            "step": "load"
+          }
+        },
+        {
+          "when": {
+            "vi": "Mỗi giây · Rút gọn liên kết",
+            "en": "Per second · Link shortener"
+          },
+          "use": {
+            "vi": "40 lượt ghi, 4.000 lượt đọc",
+            "en": "40 writes, 4,000 reads"
+          }
+        },
+        {
+          "when": {
+            "vi": "Mỗi giây · Bảng tin",
+            "en": "Per second · News feed"
+          },
+          "use": {
+            "vi": "600 bài viết, 23.000 lượt tải bảng tin",
+            "en": "600 posts, 23,000 feeds"
+          }
+        },
+        {
+          "when": {
+            "vi": "Mỗi giây · Trò chuyện",
+            "en": "Per second · Chat"
+          },
+          "use": {
+            "vi": "23.000 tin nhắn",
+            "en": "23,000 messages"
+          }
+        },
+        {
+          "when": {
+            "vi": "Số lượt đọc trên mỗi lượt ghi · Rút gọn liên kết",
+            "en": "Reads per write · Link shortener"
+          },
+          "use": {
+            "vi": "100",
+            "en": "100"
+          }
+        },
+        {
+          "when": {
+            "vi": "Số lượt đọc trên mỗi lượt ghi · Bảng tin",
+            "en": "Reads per write · News feed"
+          },
+          "use": {
+            "vi": "40",
+            "en": "40"
+          }
+        },
+        {
+          "when": {
+            "vi": "Số lượt đọc trên mỗi lượt ghi · Trò chuyện",
+            "en": "Reads per write · Chat"
+          },
+          "use": {
+            "vi": "Mỗi tin đều được ghi và đọc",
+            "en": "Every message is both"
+          }
+        },
+        {
+          "when": {
+            "vi": "Dung lượng lưu trữ · Rút gọn liên kết",
+            "en": "Stored · Link shortener"
+          },
+          "use": {
+            "vi": "3 TB trong 5 năm",
+            "en": "3 TB over five years"
+          },
+          "why": {
+            "vi": "3 TB dữ liệu gốc cần 9 TB khi lưu ba bản.",
+            "en": "3 TB of original data requires 9 TB with three copies."
+          }
+        },
+        {
+          "when": {
+            "vi": "Dung lượng lưu trữ · Bảng tin",
+            "en": "Stored · News feed"
+          },
+          "use": {
+            "vi": "1,3 TB danh sách bảng tin trong bộ nhớ",
+            "en": "1.3 TB of feed lists in memory"
+          },
+          "see": {
+            "lessonId": "design-news-feed",
+            "step": "ids"
+          }
+        },
+        {
+          "when": {
+            "vi": "Dung lượng lưu trữ · Trò chuyện",
+            "en": "Stored · Chat"
+          },
+          "use": {
+            "vi": "400 GB mỗi ngày, 150 TB mỗi năm",
+            "en": "400 GB a day, 150 TB a year"
+          }
+        },
+        {
+          "when": {
+            "vi": "Con số chi phối thiết kế · Rút gọn liên kết",
+            "en": "The awkward number · Link shortener"
+          },
+          "use": {
+            "vi": "12.000 lượt đọc mỗi giây lúc cao điểm",
+            "en": "12,000 reads a second at peak"
+          }
+        },
+        {
+          "when": {
+            "vi": "Con số chi phối thiết kế · Bảng tin",
+            "en": "The awkward number · News feed"
+          },
+          "use": {
+            "vi": "50 triệu người theo dõi một tài khoản",
+            "en": "50 million followers of one account"
+          },
+          "see": {
+            "lessonId": "design-news-feed",
+            "step": "star"
+          }
+        },
+        {
+          "when": {
+            "vi": "Con số chi phối thiết kế · Trò chuyện",
+            "en": "The awkward number · Chat"
+          },
+          "use": {
+            "vi": "20 triệu kết nối mở",
+            "en": "20 million open connections"
+          },
+          "see": {
+            "lessonId": "design-chat",
+            "step": "split"
+          }
+        },
+        {
+          "when": {
+            "vi": "Trọng tâm thiết kế · Rút gọn liên kết",
+            "en": "So the design is built around · Link shortener"
+          },
+          "use": {
+            "vi": "Cache trên đường đọc",
+            "en": "A cache on the read path"
+          },
+          "see": {
+            "lessonId": "design-url-shortener",
+            "step": "review"
+          }
+        },
+        {
+          "when": {
+            "vi": "Trọng tâm thiết kế · Bảng tin",
+            "en": "So the design is built around · News feed"
+          },
+          "use": {
+            "vi": "Phân phối khi ghi, lấy khi đọc với tài khoản nổi tiếng",
+            "en": "Fan-out on write, with pull for the famous"
+          },
+          "see": {
+            "lessonId": "design-news-feed",
+            "step": "recap"
+          }
+        },
+        {
+          "when": {
+            "vi": "Trọng tâm thiết kế · Trò chuyện",
+            "en": "So the design is built around · Chat"
+          },
+          "use": {
+            "vi": "Cổng kết nối, danh bạ và lưu trước khi chuyển tin",
+            "en": "Gateways, a registry, and store-then-deliver"
+          },
+          "see": {
+            "lessonId": "design-chat",
+            "step": "recap"
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — Numbers to know",
+      "url": "https://designed-to-scale.vercel.app/",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Google SRE — Software Engineering in SRE",
+      "url": "https://sre.google/sre-book/software-engineering-in-sre/",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Google SRE — Monitoring Distributed Systems",
+      "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "RFC 9562 — Universally Unique IDentifiers (UUIDs)",
+      "url": "https://www.rfc-editor.org/rfc/rfc9562.html",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "AWS Well-Architected — REL10-BP01 Deploy the workload to multiple locations",
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_fault_isolation_multiaz_region_system.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

@@ -1,0 +1,43 @@
+## Mục tiêu học tập
+
+- Phân biệt điểm cơ sở, số riêng và điểm công khai.
+- Giải thích vì sao cần xác thực trong ECDH.
+
+## Kiến thức cần có
+
+Ôn bài Mật mã khóa công khai và phép chia lấy dư.
+
+## Lý thuyết
+
+Phép cộng điểm tạo thành một nhóm với phần tử trung hòa O. Vì kG là tổng của k bản sao G, nhân tiếp với m cho (mk)G. Tính chất này giải thích vì sao hai bên có thể đồng ý về một điểm mà không gửi số riêng.
+
+## Từng bước thực hành
+
+1. **Chi phí gửi khóa** — Tìm nút chứa dữ liệu được phép gửi.
+2. **Một điểm hợp lệ** — Thử thay 2 bằng −2 ở tung độ.
+3. **Cộng hai điểm** — Dự đoán tổng của (1, 2) và (1, −2).
+4. **Nhân vô hướng** — Phân biệt số lần cộng với tọa độ của điểm.
+5. **Phần nào được công bố?** — Chỉ ra đầu nào của mũi tên cần giữ kín.
+6. **Tọa độ theo môđun** — Kiểm tra 16² và 1² có cùng số dư.
+7. **Hai đường đến cùng điểm** — Tìm hai giá trị được trao đổi thay cho a và b.
+8. **Đọc đúng độ dài** — Phân biệt 256 với số byte của chứng thư.
+9. **Hai nhiệm vụ** — Chọn cơ chế cho việc kiểm tra chữ ký bản cập nhật.
+10. **Nguồn gốc tham số** — Tìm điểm cơ sở trong bộ tham số.
+11. **Lập kế hoạch chuyển đổi** — Phân loại một chứng thư và một phiên ECDH.
+12. **Ranh giới bí mật** — Kể tên hai giá trị phải ở lại thiết bị.
+
+## Thí nghiệm
+
+So sánh bước 3 và 6. Trên số thực, đổi dấu tung độ. Theo môđun 17, chọn số dư sao cho tổng hai tung độ chia hết cho 17. Cả hai cặp điểm đối đều cộng thành O.
+
+## Ngộ nhận thường gặp
+
+Cùng tính được một điểm chưa chứng minh danh tính. Mỗi bên cần kiểm tra khóa công khai thuộc đúng đối tác.
+
+## Thuật ngữ
+
+G là điểm cơ sở. Vô hướng là số nguyên nhân với điểm. ECDH là trao đổi Diffie–Hellman trên đường cong elliptic.
+
+## Giới hạn mô hình
+
+Hai phương trình thuộc hai ví dụ khác nhau, đều không an toàn. Sơ đồ không tạo khóa thật hay đo tốc độ.

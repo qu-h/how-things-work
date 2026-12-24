@@ -1,0 +1,307 @@
+{
+  "lessonId": "ml-kem",
+  "courseId": "security",
+  "moduleId": "post-quantum",
+  "order": 2,
+  "kind": "lesson",
+  "action": "new",
+  "family": "scene",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "well-kept-secrets.vercel.app",
+      "sourceId": "ml-kem",
+      "url": "https://well-kept-secrets.vercel.app/#/ml-kem/1"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "ml-kem",
+        "title": "ML-KEM Step by Step",
+        "summary": "The post-quantum key exchange, born as Kyber, worked through with numbers small enough to check by hand.",
+        "minutes": 13,
+        "level": "intermediate",
+        "metrics": [
+          "sharedKey",
+          "eveReads",
+          "wireBytes"
+        ],
+        "legend": [
+          "key",
+          "pq"
+        ],
+        "goals": [
+          {
+            "text": "What a key encapsulation mechanism is",
+            "step": 0
+          },
+          {
+            "text": "Lock and unlock one bit, mod 17",
+            "step": 3
+          },
+          {
+            "text": "Why the noise rounds away",
+            "step": 4
+          },
+          {
+            "text": "What real ML-KEM adds",
+            "step": 7
+          }
+        ],
+        "steps": [
+          {
+            "short": "Lock box",
+            "chapter": "setup",
+            "title": "Key exchange as a lock box",
+            "body": [
+              "In module 03, Diffie–Hellman had both sides mix in a secret half and arrive at the same result. ML-KEM, NIST’s post-quantum key exchange, works like a lock box instead: it is a key encapsulation mechanism, or KEM.",
+              "Alice publishes an open padlock, her public key. Bob puts a random secret in a box, snaps her padlock shut on it and sends it back. Only Alice holds the key that opens it, and now both share the secret."
+            ],
+            "metrics": {
+              "sharedKey": "agreed",
+              "eveReads": "no",
+              "wireBytes": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {}
+            }
+          },
+          {
+            "short": "Public key",
+            "chapter": "technique",
+            "title": "Alice’s public key, mod 17",
+            "body": [
+              "Shrink everything to single numbers mod 17. Alice picks a small secret s = 2 and a small error e = 1. Everyone uses the same public random number, a = 6.",
+              "She publishes t = a·s + e = 6·2 + 1 = 13. Her public key is the pair (6, 13). Getting s back from it is exactly the noisy-equation problem from the last lesson."
+            ],
+            "changes": [
+              "+ public key (6, 13)"
+            ],
+            "metrics": {
+              "sharedKey": "not yet",
+              "eveReads": "no",
+              "wireBytes": "2 numbers"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Lock a bit",
+            "chapter": "technique",
+            "title": "Bob locks one bit",
+            "body": [
+              "Bob wants to send the bit 1. He picks his own small numbers r = 1, e1 = 1 and e2 = −1, and computes u = a·r + e1 = 6 + 1 = 7.",
+              "Then v = t·r + e2 + 9 = 13 − 1 + 9 = 21, which is 4 mod 17. The 9, about half of 17, carries the bit: a 1 is sent as “half way round the clock”. Bob sends (u, v) = (7, 4)."
+            ],
+            "changes": [
+              "+ ciphertext (7, 4)"
+            ],
+            "metrics": {
+              "sharedKey": "not yet",
+              "eveReads": "no",
+              "wireBytes": "4 numbers"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Unlock",
+            "chapter": "technique",
+            "title": "Alice opens it by rounding",
+            "body": [
+              "Alice uses her secret: v − s·u = 4 − 2·7 = −10, which is 7 mod 17.",
+              "On the clock, 7 sits nearer to 9 (half way) than to 0, so she reads a 1. Bob’s bit has arrived, and she never needed to know his r."
+            ],
+            "changes": [
+              "~ 7 is near half way: bit 1"
+            ],
+            "metrics": {
+              "sharedKey": "bit 1 received",
+              "eveReads": "no",
+              "wireBytes": "4 numbers"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Noise",
+            "chapter": "insight",
+            "title": "Why the noise doesn’t matter",
+            "body": [
+              "Write it out and most terms cancel. What Alice computes is the bit’s 9 plus a leftover of small errors, e·r + e2 − s·e1 = 1 − 1 − 2 = −2. That is why she got 7 rather than 9.",
+              "A small leftover only nudges the value, and rounding to the nearer of 0 or 9 throws it away. Had Bob sent a 0, Alice would get 15, which is −2: near 0, so she reads 0."
+            ],
+            "metrics": {
+              "sharedKey": "bit 1 received",
+              "eveReads": "no",
+              "wireBytes": "4 numbers"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Eve",
+            "chapter": "problem",
+            "title": "What Eve would need",
+            "body": [
+              "Eve sees a = 6, t = 13, u = 7 and v = 4. To strip off the mask she needs s, and t = 6s + e is a noisy equation: learning with errors.",
+              "In this toy she could try all 17 values of s in a moment. Real ML-KEM-768 hides a secret of 768 numbers, and the lattice lesson showed why no known method, ordinary or quantum, can dig it out."
+            ],
+            "metrics": {
+              "sharedKey": "bit 1 received",
+              "eveReads": "no",
+              "wireBytes": "4 numbers"
+            },
+            "scene": {
+              "entities": {},
+              "links": {}
+            }
+          },
+          {
+            "short": "Real sizes",
+            "chapter": "technique",
+            "title": "From one bit to 256",
+            "body": [
+              "Real ML-KEM counts mod q = 3,329 instead of 17, and each number becomes a polynomial with 256 coefficients. One ciphertext therefore carries 256 bits, a whole 32-byte secret, at once.",
+              "ML-KEM-768 arranges these in a 3 × 3 grid, the “module” in module learning with errors, which gives the secret its 768 numbers. Half way round its clock is 1,665."
+            ],
+            "changes": [
+              "~ mod 17 → mod 3,329"
+            ],
+            "metrics": {
+              "sharedKey": "256 bits",
+              "eveReads": "no",
+              "wireBytes": "2,272"
+            },
+            "scene": {
+              "entities": {},
+              "links": {}
+            }
+          },
+          {
+            "short": "KEM check",
+            "chapter": "technique",
+            "title": "Turning it into a KEM",
+            "body": [
+              "Bob doesn’t pick a message. He rolls 32 random bytes, encrypts them, and the shared key is a hash of those bytes and Alice’s public key, so both sides end up with the same 32-byte key.",
+              "Alice re-encrypts what she decrypted and checks it matches the ciphertext she received. If not, she quietly returns a random-looking key instead, so a tampered ciphertext teaches an attacker nothing. This is the Fujisaki–Okamoto transform."
+            ],
+            "changes": [
+              "+ re-encrypt and compare"
+            ],
+            "metrics": {
+              "sharedKey": "agreed: 32 bytes",
+              "eveReads": "no",
+              "wireBytes": "2,272"
+            },
+            "scene": {
+              "entities": {},
+              "links": {}
+            }
+          },
+          {
+            "short": "Size",
+            "chapter": "tradeoff",
+            "title": "The price is paid in bytes",
+            "body": [
+              "Alice’s ML-KEM-768 public key is 1,184 bytes and Bob’s ciphertext 1,088, against 32 bytes each for X25519. The shared secret is still 32 bytes.",
+              "The arithmetic itself is quick, so the cost shows up as bytes on the wire. The TLS lesson shows what those extra kilobytes did to some old network equipment."
+            ],
+            "metrics": {
+              "sharedKey": "agreed: 32 bytes",
+              "eveReads": "no",
+              "wireBytes": "2,272 (X25519: 64)"
+            },
+            "scene": {
+              "entities": {},
+              "links": {}
+            }
+          },
+          {
+            "short": "Standard",
+            "chapter": "insight",
+            "title": "Six years of public attack",
+            "body": [
+              "ML-KEM began as CRYSTALS-Kyber, one of 69 complete entries in the open competition NIST launched in 2016. Cryptographers spent years attacking them, and some fell: in 2022 Rainbow was broken in a weekend on a laptop, and SIKE on a single processor core in about an hour.",
+              "NIST picked Kyber in July 2022 and published it as FIPS 203, ML-KEM, on 13 August 2024. It comes in three sizes, 512, 768 and 1024; browsers and OpenSSH use ML-KEM-768."
+            ],
+            "metrics": {
+              "sharedKey": "agreed: 32 bytes",
+              "eveReads": "no",
+              "wireBytes": "2,272"
+            },
+            "scene": {
+              "entities": {},
+              "links": {}
+            }
+          },
+          {
+            "short": "Caveats",
+            "chapter": "problem",
+            "title": "Rare failures and leaky code",
+            "body": [
+              "Very rarely the leftover noise is big enough to round the wrong way, and the two sides end up with different keys. ML-KEM-768’s numbers make that about a 1 in 2¹⁶⁵ chance, far too rare ever to notice.",
+              "Code is the bigger risk. In late 2023 researchers found KyberSlash: several libraries, the reference code included, divided secret numbers in a way whose timing varied, so timing many decryptions recovered the key. In June 2026 another library was found checking only part of each ciphertext in the re-encryption step, which let crafted ciphertexts rebuild the key."
+            ],
+            "metrics": {
+              "sharedKey": "agreed: 32 bytes",
+              "eveReads": "only via buggy code",
+              "wireBytes": "2,272"
+            },
+            "scene": {
+              "entities": {},
+              "links": {}
+            }
+          },
+          {
+            "short": "Recap",
+            "chapter": "recap",
+            "title": "Recap: ML-KEM",
+            "body": [
+              "ML-KEM is a lock box: Alice publishes a noisy lattice public key, Bob locks a random secret to it, and only Alice’s small secret strips the mask. Rounding throws the leftover noise away.",
+              "Real ML-KEM-768 does this with 768 numbers mod 3,329 and a re-encryption check, at the cost of about a kilobyte each way."
+            ],
+            "metrics": {
+              "sharedKey": "agreed: 32 bytes",
+              "eveReads": "no",
+              "wireBytes": "2,272"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": []
+            }
+          }
+        ]
+      },
+      "omittedExpressions": 68
+    }
+  ]
+}

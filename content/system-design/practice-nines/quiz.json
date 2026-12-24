@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "practice-nines",
+  "questions": [
+    {
+      "id": "extra-nine",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Trong 30 ngày, mục tiêu tăng từ 99,9% lên 99,99%. Còn được ngừng bao nhiêu phút?",
+        "en": "Over 30 days the target rises from 99.9% to 99.99%. How many minutes of downtime remain allowable?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "43,2",
+            "en": "43.2"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "4,32",
+            "en": "4.32"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "0,432",
+            "en": "0.432"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Thêm một chữ số 9 làm ngân sách giảm mười lần. 43200 × 0,0001 = 4,32 phút.",
+        "en": "One more nine cuts the budget tenfold. 43200 × 0.0001 = 4.32 minutes."
+      },
+      "objectiveIds": [
+        "budget"
+      ]
+    },
+    {
+      "id": "replicas",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Hai bản sao độc lập đều sẵn sàng 99%. Bao nhiêu phần trăm thời gian cả hai cùng ngừng?",
+        "en": "Two independent replicas are each 99% available. What percentage of time are both down?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "0,01%",
+            "en": "0.01%"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "1%",
+            "en": "1%"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "1,99%",
+            "en": "1.99%"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Mỗi bản ngừng với xác suất 0,01. Tích là 0,0001, tức 0,01%.",
+        "en": "Each is down with probability 0.01. Their product is 0.0001, or 0.01%."
+      },
+      "objectiveIds": [
+        "availability"
+      ]
+    },
+    {
+      "id": "spent",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Ngân sách là 43,2 phút. Hai lần ngừng riêng biệt kéo dài 10 và 11,6 phút dùng hết bao nhiêu phần trăm?",
+        "en": "The budget is 43.2 minutes. What share do two separate outages of 10 and 11.6 minutes consume?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "21,6%",
+            "en": "21.6%"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "0,05%",
+            "en": "0.05%"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "50%",
+            "en": "50%"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Tổng là 21,6 phút. Chia cho 43,2 phút được một nửa ngân sách.",
+        "en": "The outages total 21.6 minutes. Dividing by 43.2 minutes gives half the budget."
+      },
+      "objectiveIds": [
+        "budget"
+      ]
+    }
+  ]
+}

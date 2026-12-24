@@ -1,0 +1,36 @@
+## Learning objectives
+
+Trace photo processing and regional search. Distinguish payment failure from an unknown outcome.
+
+## Prerequisites
+
+Know how an application reads and writes a database. Follow the arrows for the selected workload.
+
+## Theory
+
+A listing might appear in hundreds of searches yet sell only once. An index finds nearby items. At purchase, the order service must recheck availability and record the payment outcome for that transaction.
+
+## Step by step
+
+1. **Two sides on one system** — Locate the ownership check and the seller payout. [Authorization](/en/lessons/authorization/?step=owner)
+2. **Upload straight to storage** — Follow the photo from the phone. Where is the original if resizing stalls? [Files & Media](/en/lessons/files/?step=signed)
+3. **Find relevant listings on page one** — Compare search and publishing paths. Why might a new listing be missing? [Replication](/en/lessons/replication/?step=route)
+4. **One item, two buyers** — Choose where to settle simultaneous purchase attempts. [Transactions & Isolation](/en/lessons/transactions/?step=atomic)
+5. **Isolate payments from search** — Distinguish a declined charge from a lost response after submission. [Sagas and distributed transactions](/en/lessons/sagas/?step=compensate)
+6. **Search locally, reconcile globally** — Trace a Lisbon search. Which results need merging if the search spans regions? [Sharding](/en/lessons/sharding/?step=gather)
+
+## Experiment
+
+At step 3 divide 10,000 listings by 50 and multiply by 150. Divide 30,000 daily searches by 86,400 seconds and multiply by five. Compare with the peak of roughly two per second. At step 6 predict which region bears the load if everyone searches Lisbon.
+
+## Common misconceptions
+
+A missing response does not establish failure. Check the transaction status before compensating or retrying with the same idempotency key.
+
+## Glossary
+
+A cache stores reusable results. A CDN is a content delivery network serving nearby copies. A shard owns a subset of records. Compensation reverses the business effect of a completed step.
+
+## Model limitations
+
+Each listing sells about once every 50 days. An order corresponds to about 50 visits and 150 searches. Evening peak reaches five times average. Monthly bills illustrate orders of magnitude at one cloud’s list prices. They are rough estimates. Each diagram isolates selected routes. Server icons represent roles and the gauge gives fleet size.

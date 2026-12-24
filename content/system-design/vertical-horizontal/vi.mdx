@@ -1,0 +1,41 @@
+## Mục tiêu học tập
+
+Phân biệt tăng tài nguyên một máy với thêm máy. Dự đoán tác động của sự cố và thời gian khởi động.
+
+## Kiến thức cần có
+
+Một yêu cầu đi từ máy khách đến máy chủ và có thể hết hạn khi chờ.
+
+## Lý thuyết
+
+Mở rộng dọc tăng tài nguyên trên một máy. Mở rộng ngang chia việc cho nhiều máy. Khi tốc độ đến vượt khả năng xử lý, hàng đợi tăng cho đến khi có việc bị từ chối hoặc hết hạn.
+
+## Từng bước thực hành
+
+1. Theo dõi một lượt đi và về giữa người dùng và A.
+2. Lấy 480 trừ 400 để ước lượng lượng việc dư mỗi giây trước khi có yêu cầu bị bỏ.
+3. Giữ nguyên 480 yêu cầu mỗi giây và so sánh p95 trước và sau nâng cấp.
+4. Tìm dấu hiệu quá tải dù chi phí đã lên 7.200 USD.
+5. Dự đoán tỷ lệ lỗi nếu A không còn trả lời.
+6. Đếm nhánh rồi chia 20.000 cho số nhánh đó.
+7. So sánh chi phí với bước trước khi lượng việc giảm 90%.
+8. Tính số tiền tiết kiệm từ 14.400 xuống 10.800 USD mỗi tháng.
+9. Chọn giờ khởi động để máy sẵn sàng lúc 12 giờ trưa.
+10. So sánh tỷ lệ lỗi với lúc chỉ có A và A mất điện.
+11. Chọn cách mở rộng cho một đợt bán hàng biết trước và giải thích thời điểm thực hiện.
+
+## Thí nghiệm
+
+Chuyển qua lại giữa bước 7 và 8. Cùng 2.000 yêu cầu mỗi giây, p95 vẫn là 90 ms. Lịch chạy ít máy hơn vào ban đêm giảm chi phí tháng 3.600 USD, tức 25%.
+
+## Ngộ nhận thường gặp
+
+Thêm máy không tự chuyển hướng yêu cầu. Ở bước 10, ba máy còn sống vẫn không nhận được phần việc của B.
+
+## Thuật ngữ
+
+CPU là bộ xử lý. p95 là mốc thời gian mà 95% phản hồi thành công hoàn tất trong khoảng đó hoặc nhanh hơn. Điểm lỗi duy nhất là thành phần mà khi hỏng sẽ làm toàn dịch vụ ngừng chạy.
+
+## Giới hạn mô hình
+
+Giá, độ trễ và lỗi là số liệu minh họa theo từng cảnh. Tốc độ mũi tên không đo thông lượng. Mô hình bỏ qua giới hạn của kho dữ liệu dùng chung.

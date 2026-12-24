@@ -1,0 +1,22 @@
+## Scenario
+
+A page takes 155 ms to load even though the server works for only 25 ms. As traffic grows, some users wait much longer. The operations team wants to know what to measure before buying servers.
+
+## Your task
+
+Answer six questions. Sketch the request path, identify waiting time and keep units in each calculation. For the question about many servers, start with the probability that all respond quickly.
+
+## Takeaway
+
+Separate network, queueing and processing time. Compare high percentiles with the mean to spot users who wait longer. Account for peak demand and spare capacity separately when sizing servers.
+
+## Review
+
+Follow these steps in question order:
+
+- [How a Request Travels · step 10](/en/lessons/request-lifecycle/?step=recap)
+- [How a Request Travels · step 3](/en/lessons/request-lifecycle/?step=connect)
+- [Latency & Throughput · step 3](/en/lessons/latency-throughput/?step=burst)
+- [Latency & Throughput · step 4](/en/lessons/latency-throughput/?step=tail)
+- [Latency & Throughput · step 8](/en/lessons/latency-throughput/?step=fan)
+- [Napkin Math · step 2](/en/lessons/napkin-math/?step=average)

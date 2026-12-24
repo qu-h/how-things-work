@@ -1,0 +1,120 @@
+{
+  "lessonId": "led-series",
+  "courseId": "electronics",
+  "moduleId": "leds-diodes",
+  "order": 7,
+  "kind": "lesson",
+  "action": "new",
+  "family": "circuit",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "electronics-101-six.vercel.app",
+      "sourceId": "led-series",
+      "url": "https://electronics-101-six.vercel.app/led-series"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://electronics-101-six.vercel.app/led-series",
+      "sourceUrl": "https://electronics-101-six.vercel.app/",
+      "routeRevalidated": true,
+      "sourceFile": "original/assets/index-D5regKeS.js",
+      "data": {
+        "id": "led-series",
+        "title": "LEDs in series",
+        "cardTitle": "7. LEDs in<br />series",
+        "thumb": "twoleds",
+        "heading": "LEDs in series",
+        "lede": "Two LEDs in a row share one current, but each needs its own voltage: about 2 V for a red one. Together that is 4 V, more than 3 V can give. Turn the supply up to 4.5 V and both light up.",
+        "features": [
+          [
+            "led",
+            "Each red LED needs about 2 V"
+          ],
+          [
+            "series",
+            "In series their voltages add up"
+          ],
+          [
+            "battery",
+            "Click the supply for 4.5 V"
+          ]
+        ],
+        "params": [
+          {
+            "key": "cells",
+            "part": "battery",
+            "label": "Voltage",
+            "type": "choice",
+            "value": 2,
+            "options": [
+              {
+                "value": 2,
+                "label": "3 V",
+                "note": "Not enough for two LEDs."
+              },
+              {
+                "value": 3,
+                "label": "4.5 V",
+                "note": "Enough for both, with a little to spare."
+              }
+            ]
+          },
+          {
+            "key": "color2",
+            "part": "led-red-2",
+            "label": "Colour",
+            "type": "swatch",
+            "value": "red"
+          }
+        ],
+        "chart": true,
+        "callouts": [
+          {
+            "anchor": "part:battery",
+            "icon": "battery",
+            "title": "Power Supply",
+            "body": "3 V for now.<br />Turn it up to 4.5 V.",
+            "x": -505,
+            "y": -372,
+            "w": 250,
+            "side": "bottom",
+            "at": 90,
+            "leg": 40,
+            "ring": true
+          },
+          {
+            "anchor": "part:led-red",
+            "icon": "led",
+            "title": "LED 1",
+            "body": "Needs about 2 V.",
+            "x": -160,
+            "y": -372,
+            "w": 220,
+            "side": "bottom",
+            "at": 150,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:led-red-2",
+            "icon": "led",
+            "title": "LED 2",
+            "body": "Needs another 2 V.<br />Click to change colour.",
+            "x": 210,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 50,
+            "leg": 30,
+            "ring": true
+          }
+        ]
+      },
+      "omittedExpressions": 5
+    }
+  ]
+}

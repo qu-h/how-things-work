@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "one-bad-update",
+  "slug": "one-bad-update",
+  "courseId": "security",
+  "moduleId": "infrastructure",
+  "order": 7,
+  "title": {
+    "vi": "Một bản cập nhật bị lỗi",
+    "en": "One Bad Update"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 12,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "one-bad-update",
+  "parameters": [],
+  "steps": [
+    "sensor",
+    "release",
+    "mismatch",
+    "scale",
+    "services",
+    "recovery",
+    "availability",
+    "fastly",
+    "canary",
+    "expand",
+    "customer",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "fault",
+      "text": {
+        "vi": "Giải thích vì sao lỗi đọc trong nhân có thể làm cả máy dừng.",
+        "en": "Explain how a kernel read fault can halt a device."
+      }
+    },
+    {
+      "id": "recovery",
+      "text": {
+        "vi": "Nhận biết khi nào máy cần khôi phục ngoại tuyến.",
+        "en": "Identify when offline recovery may be needed."
+      }
+    },
+    {
+      "id": "rings",
+      "text": {
+        "vi": "Ước lượng phạm vi ảnh hưởng khi triển khai theo đợt.",
+        "en": "Estimate exposure under a staged rollout."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — One Bad Update",
+      "url": "https://well-kept-secrets.vercel.app/#/one-bad-update/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Microsoft — Helping our customers through the CrowdStrike outage",
+      "url": "https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Fastly — Summary of June 8 outage",
+      "url": "https://www.fastly.com/blog/summary-of-june-8-outage",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

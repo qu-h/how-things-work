@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "breaking-rsa-2048",
+  "slug": "breaking-rsa-2048",
+  "courseId": "security",
+  "moduleId": "quantum",
+  "order": 6,
+  "title": {
+    "vi": "Cần máy lớn cỡ nào để phá RSA?",
+    "en": "How Big a Machine Breaks RSA?"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 13,
+  "prerequisites": [
+    "factoring",
+    "error-correction"
+  ],
+  "renderer": "graph",
+  "simulationId": "breaking-rsa-2048",
+  "parameters": [],
+  "steps": [
+    "question",
+    "two-counts",
+    "estimate-2012",
+    "estimate-2019",
+    "estimate-2025",
+    "claims-2026",
+    "size-vs-time",
+    "curves",
+    "today",
+    "roadmaps",
+    "defenders",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "counts",
+      "text": {
+        "vi": "Phân biệt qubit logic với qubit vật lý trong các ước tính tài nguyên.",
+        "en": "Distinguish logical from physical qubits in resource estimates."
+      }
+    },
+    {
+      "id": "trend",
+      "text": {
+        "vi": "Mô tả xu hướng các ước tính công bố từ 2012 đến 2025 và khoảng cách với máy hiện nay.",
+        "en": "Describe how published estimates changed from 2012 to 2025 and the gap to today’s machines."
+      }
+    },
+    {
+      "id": "respond",
+      "text": {
+        "vi": "Giải thích vì sao tổ chức nên bắt đầu chuyển sang mật mã hậu lượng tử ngay bây giờ.",
+        "en": "Explain why organizations should start moving to post-quantum cryptography now."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — How Big a Machine Breaks RSA?",
+      "url": "https://well-kept-secrets.vercel.app/#/breaking-rsa-2048/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Gidney & Ekerå — How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits (arXiv:1905.09749)",
+      "url": "https://arxiv.org/abs/1905.09749",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Gidney — How to factor 2048 bit RSA integers with less than a million noisy qubits (arXiv:2505.15917)",
+      "url": "https://arxiv.org/abs/2505.15917",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

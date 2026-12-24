@@ -1,0 +1,37 @@
+## Learning objectives
+
+Predict the switching times and calculate the current while the LED is on.
+
+## Prerequisites
+
+Recognize D13 as a digital output and GND as the return. Use only 5 V USB power. Disconnect USB before rewiring and always include a series resistor for the external LED.
+
+## Theory
+
+At HIGH, D13 supplies about 5 V. Current passes through the resistor, enters the long LED leg (+) and returns through the short leg (−) to GND. A red LED drops about 2 V, leaving 3 V across 220 Ω. That gives 3/220 A, or about 13.64 mA. At LOW the model gives zero current.
+
+Each loop has two writes and two waits. Add the on and off times to get the period. Divide on time by the period to find the fraction spent lit.
+
+## Step by step
+
+1. **Trace the wiring.** Find D13, the 220 Ω resistor, red LED and GND. The built-in L follows D13 through its own circuit.
+2. **Measure timing.** Keep both waits at 500 ms. Advance ten steps to line 10. The LED goes dark. At 1000 ms line 8 turns it on again.
+3. **Measure current.** Reset and increase resistance to 1000 Ω and then 10000 Ω. On current falls to 3 mA and then 0.3 mA. Compare the external light with L.
+
+## Experiment
+
+Set 200 ms on and 800 ms off. The period remains one second but the LED lights for only 20% of it. At 220 Ω, switch from red to blue. The assumed voltage drop rises to 3.2 V, leaving about 8.18 mA while lit.
+
+## Common misconceptions
+
+A larger resistor dims the external LED. Both delays stay the same, so the rhythm holds. The built-in L does not protect the external LED from excessive current.
+
+## Glossary
+
+- **LED** means light-emitting diode. Polarity matters.
+- **LOW** is the low logic level, near 0 V.
+- **ms** means milliseconds. One second is 1000 ms.
+
+## Model limitations
+
+The model uses 50 ms ticks, ignores write overhead and starts just after output configuration. Each colour has a fixed forward drop. Brightness is qualitative. When flashing is hidden, pause to inspect the lights.

@@ -1,0 +1,253 @@
+{
+  "lessonId": "interference",
+  "courseId": "security",
+  "moduleId": "quantum",
+  "order": 2,
+  "kind": "lesson",
+  "action": "new",
+  "family": "scene",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "well-kept-secrets.vercel.app",
+      "sourceId": "interference",
+      "url": "https://well-kept-secrets.vercel.app/#/interference/1"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "interference",
+        "title": "Interference",
+        "summary": "The one trick behind every quantum speed-up: amplitudes that add up or cancel out, like ripples on a pond.",
+        "minutes": 10,
+        "level": "intermediate",
+        "metrics": [
+          "amplitudes",
+          "readout",
+          "rightOdds"
+        ],
+        "legend": [
+          "qubit",
+          "bit"
+        ],
+        "goals": [
+          {
+            "text": "How waves add up and cancel out",
+            "step": 1
+          },
+          {
+            "text": "Why negative amplitudes matter",
+            "step": 2
+          },
+          {
+            "text": "Why a quantum coin flipped twice lands on 0",
+            "step": 4
+          },
+          {
+            "text": "Which problems interference can speed up",
+            "step": 6
+          }
+        ],
+        "steps": [
+          {
+            "short": "Ripples",
+            "chapter": "setup",
+            "title": "Two stones in a pond",
+            "body": [
+              "Drop two stones into a pond and two sets of ripples spread out and cross. Where a crest meets a crest the water rises twice as high. Where a crest meets a trough the two cancel and the water stays flat.",
+              "In 1803 Thomas Young showed London’s Royal Society that light does the same: split a beam in two and you see bright and dark bands where the waves add up and cancel out. This is called interference."
+            ],
+            "metrics": {
+              "amplitudes": "—",
+              "readout": "—",
+              "rightOdds": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": []
+            }
+          },
+          {
+            "short": "Add and cancel",
+            "chapter": "technique",
+            "title": "Adding up and cancelling out",
+            "body": [
+              "Give each point of a wave a number: +1 at a crest, −1 at a trough. Where two waves meet you add the numbers. A crest and a crest give +1 + +1 = +2; a crest and a trough give +1 + −1 = 0.",
+              "That second sum is the whole trick. Two things that each exist can add up to nothing, as long as they arrive out of step."
+            ],
+            "metrics": {
+              "amplitudes": "—",
+              "readout": "—",
+              "rightOdds": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": []
+            }
+          },
+          {
+            "short": "Negative",
+            "chapter": "insight",
+            "title": "Amplitudes can be negative",
+            "body": [
+              "Chances can never be negative, so they can only pile up: two 25% chances always make 50%. Amplitudes are different. They behave like the heights of waves, and they can be negative.",
+              "So two ways of reaching the same answer can cancel: an amplitude of +0.5 and one of −0.5 add up to 0, and that answer never comes out. Ordinary chance has no way to do this."
+            ],
+            "metrics": {
+              "amplitudes": "+0.5 and −0.5",
+              "readout": "—",
+              "rightOdds": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": []
+            }
+          },
+          {
+            "short": "Quantum coin",
+            "chapter": "technique",
+            "title": "A quantum coin flip",
+            "body": [
+              "Start a qubit at 0, then apply a standard quantum step called a Hadamard gate. It turns the arrow sideways, so both amplitudes become about 0.71: look now and you get 0 or 1, 50:50, like a fair coin.",
+              "An ordinary coin does the same. Flip it and you get heads or tails, 50:50. So far, nothing quantum seems to be going on."
+            ],
+            "changes": [
+              "+ an ordinary coin",
+              "~ one quantum flip"
+            ],
+            "metrics": {
+              "amplitudes": "0.71 and 0.71",
+              "readout": "50% 0, 50% 1",
+              "rightOdds": "50%"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Flip twice",
+            "chapter": "technique",
+            "title": "Flip twice, land on 0 every time",
+            "body": [
+              "Flip the ordinary coin twice and it is still 50:50. Now apply the Hadamard step twice without looking in between. The qubit comes back to 0, every single time.",
+              "There are two routes to each answer. Both routes to 0 have amplitude +0.5, which add to 1. The routes to 1 have +0.5 and −0.5, which cancel to 0. Reading gives 0 with certainty: interference, in one qubit."
+            ],
+            "changes": [
+              "~ a second quantum flip"
+            ],
+            "metrics": {
+              "amplitudes": "1 and 0",
+              "readout": "0, every time",
+              "rightOdds": "100%"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "The dance",
+            "chapter": "technique",
+            "title": "An algorithm is a choreographed dance",
+            "body": [
+              "A quantum algorithm does the same thing with many qubits. Its steps are arranged so that, for every wrong answer, routes with positive and negative amplitudes meet and cancel, while routes to the right answer line up and add.",
+              "By the time you measure, almost all the amplitude sits on the right answer. One reading, or a few repeats, gives it to you. Nothing was “tried”: the wrong answers were cancelled."
+            ],
+            "changes": [
+              "+ a chip of qubits"
+            ],
+            "metrics": {
+              "amplitudes": "8, steered",
+              "readout": "the right answer",
+              "rightOdds": "about 90%"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Structure",
+            "chapter": "insight",
+            "title": "Only some problems can dance",
+            "body": [
+              "You can only arrange the cancelling if the problem has a hidden pattern to exploit. Factoring has one: a repeating cycle that Shor’s algorithm finds (next lesson). Searching through possibilities has a weaker one, which gives Grover’s smaller speed-up.",
+              "The original idea, from physicist Richard Feynman in 1981, was simulating molecules and materials, which follow quantum rules themselves. Problems without such structure get no quantum speed-up at all."
+            ],
+            "metrics": {
+              "amplitudes": "—",
+              "readout": "—",
+              "rightOdds": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Not everything",
+            "chapter": "problem",
+            "title": "Not faster at everything",
+            "body": [
+              "A quantum computer will not open your email faster, run spreadsheets or play video. For everyday work it is far slower and costlier than a laptop, and each run gives a random reading that may need repeating.",
+              "Expect quantum computers to work alongside ordinary ones, on a few specific problems. Unfortunately for cryptography, factoring is one of them."
+            ],
+            "metrics": {
+              "amplitudes": "—",
+              "readout": "—",
+              "rightOdds": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Recap",
+            "chapter": "recap",
+            "title": "Recap: interference",
+            "body": [
+              "Waves add where they meet in step and cancel where they meet out of step. Amplitudes behave the same way and can be negative, so different routes to an answer can cancel it out, as when a quantum coin flipped twice always lands on 0.",
+              "Quantum algorithms arrange that cancelling so wrong answers vanish. It only works for problems with hidden structure, and factoring, the basis of RSA, is one."
+            ],
+            "metrics": {
+              "amplitudes": "—",
+              "readout": "—",
+              "rightOdds": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": []
+            }
+          }
+        ]
+      },
+      "omittedExpressions": 32
+    }
+  ]
+}

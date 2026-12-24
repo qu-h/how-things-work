@@ -1,0 +1,42 @@
+## Mục tiêu học tập
+
+Dự đoán khi nào đổi máy sẽ làm mất phiên. Chọn nơi lưu danh tính, giỏ hàng và tệp khi mở rộng hệ thống.
+
+## Kiến thức cần có
+
+Trình duyệt gửi yêu cầu đến một nhóm máy chủ. Bộ cân bằng tải chọn máy xử lý từng lượt.
+
+## Lý thuyết
+
+Hãy tưởng tượng Alice cầm phiếu gửi đồ. Mã trên phiếu giúp tìm đúng ngăn, nhưng nếu ngăn đó chỉ có ở quầy A thì quầy B không thể trả đồ. Tương tự, cookie là dữ liệu nhỏ trình duyệt gửi lại, ở đây chỉ chứa mã tra cứu phiên.
+
+Dịch vụ không lưu trạng thái cục bộ khi yêu cầu sau có thể đến bất kỳ máy nào mà không cần bộ nhớ của máy trước. Máy có thể dùng bộ nhớ tạm trong một lượt. Dữ liệu cần dùng lâu hơn phải có nguồn đáng tin cậy ở nơi khác.
+
+## Từng bước thực hành
+
+1. **Alice đăng nhập** — Tìm nơi giữ hai món hàng. Cookie có đủ để dựng lại giỏ không?
+2. **Đổi máy, mất dấu phiên** — Đếm số máy tìm được phiên khi cả ba nhận cùng một mã.
+3. **Ghim Alice vào A** — So sánh số lượt thành công với bước trước. B có thêm bản sao nào không?
+4. **A ngừng hoạt động** — Ghi kết quả khi chuyển sang B để đối chiếu với bước 6.
+5. **Tách phiên khỏi máy xử lý** — Lần theo ba đường đọc. Chúng gặp nhau ở đâu sau khi qua máy ứng dụng?
+6. **Mất A lần nữa** — Đối chiếu với bước 4 và chỉ ra dữ liệu còn tồn tại sau sự cố.
+7. **Mang theo bằng chứng danh tính** — Quan sát chi phí tra phiên. Phép kiểm tra nào vẫn phải thực hiện?
+8. **Ảnh chỉ có trên A** — Dự đoán kết quả khi B nhận yêu cầu xem ảnh dù token hợp lệ.
+9. **Ảnh trong kho đối tượng** — Phân biệt đường ghi của A với hai đường đọc của B và C.
+10. **Có thể thay từng máy** — Theo nhánh B minh họa và nêu hai nơi cần bảo vệ khi thay máy.
+
+## Thí nghiệm
+
+Dừng ở bước 3 và 5. Cả hai đều đạt 3/3. Trước khi tiến thêm một bước, dự đoán phương án còn giữ được giỏ. Khi mất A, kết quả lần lượt là 0/3 và 3/3. Kho chung tốn thêm 1 ms mỗi lượt trong ví dụ này.
+
+## Ngộ nhận thường gặp
+
+Ghim phiên chỉ thay đổi cách chọn máy, không sao chép dữ liệu. Chữ ký trên token giúp kiểm tra nguồn gốc và tính toàn vẹn, không tự cập nhật số món trong giỏ.
+
+## Thuật ngữ
+
+**Phiên** là ngữ cảnh được giữ giữa các lượt truy cập. **Token** là chuỗi mang thông tin xác nhận. **Kho đối tượng** lưu tệp theo khóa để nhiều máy cùng truy cập.
+
+## Giới hạn mô hình
+
+Mỗi bước là một kịch bản riêng. Từ bước 8 đến 9, thành công nghĩa là đọc được ảnh. Chỉ số thời gian chỉ tính lượt tra phiên, bỏ qua truyền tệp và kiểm tra chữ ký. Giả định các kho chung luôn sẵn sàng và đủ tải.

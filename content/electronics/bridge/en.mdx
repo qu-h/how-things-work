@@ -1,0 +1,38 @@
+## Learning objectives
+
+Use the meter sign to steer a bridge to zero. Read an unknown resistance and check whether the supply voltage affects the result.
+
+## Prerequisites
+
+Two resistors in series carry the same current. Each voltage drop is proportional to the corresponding resistance.
+
+## Theory
+
+Think of the bridge as two voltage dividers sharing a supply V. On the left, R1 and R2 are both 1 kΩ, so A sits at V/2 relative to the negative terminal. On the right, adjustable R3 sits above the unknown Rx. The voltage at B is V × Rx/(R3 + Rx).
+
+The meter reads A minus B. A positive reading means B is too low. Decreasing R3 raises B. When the voltages match, the upper-to-lower resistance ratios match too. Since R1 equals R2, this makes R3 equal to Rx.
+
+## Step by step
+
+1. **Find the reference.** Select sample A, a 3 V supply and 50% on the knob. A sits at 1.5 V. R3 is 5 kΩ and B is only about 1.193 V. The pointer is on the positive side.
+2. **Balance the bridge.** Reduce R3 to 33%. Each increment represents 100 Ω. When the pointer centres, both nodes sit at 1.5 V and you can read Rx as 3,300 Ω.
+3. **Change the supply.** Keep the knob at 33% and raise the supply to 4.5 V. Both nodes rise to 2.25 V. Their difference stays zero.
+
+## Experiment
+
+Select sample B. Find two positions two increments apart with opposite meter signs, then try the middle position. Record R3 before switching to sample C. Which sample needs a larger turn from 0%?
+
+## Common misconceptions
+
+- **Does a zero reading mean no current flows?** At 3 V the left branch still carries 1.5 mA. Only the difference between A and B vanishes.
+- **Does every balanced bridge give R3 equal to Rx?** That shortcut requires equal reference resistors.
+
+## Glossary
+
+- **Midpoint** means the junction between the resistors in one branch.
+- **Variable resistor** means a resistance you can adjust with a knob.
+- **Balance** occurs when the two midpoints have equal potential.
+
+## Model limitations
+
+The ideal voltmeter draws no current. The supply and resistances are exact. The pointer spans minus to plus half the supply voltage. Each sample matches a setting on the 10 kΩ control. For other resistors the 100 Ω increment might only let you bracket the answer.

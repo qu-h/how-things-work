@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "transactions",
+  "slug": "transactions",
+  "courseId": "system-design",
+  "moduleId": "data-storage",
+  "order": 10,
+  "title": {
+    "vi": "Giao dịch và mức cô lập",
+    "en": "Transactions & Isolation"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 14,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "transactions",
+  "parameters": [],
+  "steps": [
+    "seat",
+    "race",
+    "commit",
+    "lock",
+    "atomic",
+    "version",
+    "levels",
+    "phantom",
+    "deadlock",
+    "unique",
+    "slow",
+    "hold",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "race",
+      "text": {
+        "vi": "Giải thích vì sao hai vé có thể cùng mang số ghế 7.",
+        "en": "Explain how two tickets can both claim seat 7."
+      }
+    },
+    {
+      "id": "guard",
+      "text": {
+        "vi": "Chọn cách bảo vệ một lần ghi khi nhiều người cùng đặt.",
+        "en": "Choose a safeguard for concurrent booking writes."
+      }
+    },
+    {
+      "id": "hold",
+      "text": {
+        "vi": "Tách thời gian giữ chỗ khỏi thời gian giữ khóa.",
+        "en": "Separate reservation time from lock duration."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — Transactions & Isolation",
+      "url": "https://designed-to-scale.vercel.app/#/transactions/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "PostgreSQL — Transaction Isolation",
+      "url": "https://www.postgresql.org/docs/current/transaction-iso.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "transistor-control",
+  "slug": "transistor-control",
+  "courseId": "electronics",
+  "moduleId": "transistors",
+  "order": 1,
+  "title": {
+    "vi": "Điều khiển dòng điện bằng transistor",
+    "en": "Controlling current with a transistor"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 7,
+  "prerequisites": [],
+  "renderer": "2d",
+  "simulationId": "transistor-control",
+  "parameters": [
+    {
+      "id": "power",
+      "type": "toggle",
+      "default": true,
+      "label": {
+        "vi": "Nguồn 3 V",
+        "en": "3 V supply"
+      }
+    },
+    {
+      "id": "pot",
+      "type": "slider",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 50,
+      "unit": "%",
+      "label": {
+        "vi": "Vị trí núm xoay",
+        "en": "Knob position"
+      }
+    }
+  ],
+  "steps": [
+    "trace",
+    "adjust",
+    "limit"
+  ],
+  "learningObjectives": [
+    {
+      "id": "predict",
+      "text": {
+        "vi": "Dự đoán dòng qua đèn khi xoay biến trở.",
+        "en": "Predict LED current as you turn the knob."
+      }
+    },
+    {
+      "id": "explain",
+      "text": {
+        "vi": "Giải thích vai trò của ba cực và giới hạn của nhánh đèn.",
+        "en": "Explain the three terminals and the limit imposed by the LED branch."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Electronics 101 — Current control",
+      "url": "https://electronics-101-six.vercel.app/transistor-control",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "onsemi — 2N3903, 2N3904 General Purpose Transistors",
+      "url": "https://www.onsemi.com/pdf/datasheet/2n3903-d.pdf",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

@@ -7,16 +7,17 @@ Nguồn khảo sát trực tiếp trên trình duyệt ngày 2026-12-24:
 - **Learn Arduino** (`https://learn-arduino-red.vercel.app/`): **16 bài học cơ bản** — Bo mạch Arduino Uno R3, breadboard, mạch LED/nút nhấn/cảm biến/động cơ và mô phỏng code trực tiếp.
 
 > [!IMPORTANT]
-> Theo [SOURCE_LICENSES.md](SOURCE_LICENSES.md), cả hai site đều có `licenseStatus: unknown` (chỉ tham khảo UX và danh mục). Toàn bộ mô hình mô phỏng, sơ đồ SVG/Graph/3D, nội dung VI/EN và quiz trong hệ thống **How Things Work** được biên soạn và vẽ lại độc lập từ kiến thức khoa học chuẩn.
+> Giấy phép công khai của cả bốn site vẫn có trạng thái `unknown`. Ngày 2026-12-24, người dùng xác nhận có quyền đối với toàn bộ mã, nội dung, tài sản, sửa đổi/dịch và phân phối trong How Things Work; xem [bằng chứng xác nhận](../../research/source-permission.json) và [báo cáo lấy nguồn](SOURCE_RECOVERY_REPORT.md). Các bản tải về nằm riêng trong `research/source-snapshots/`. Nội dung và mô phỏng đang có trong ứng dụng vẫn là phần biên soạn độc lập; bản tải nguồn chưa được nhập vào bài học.
 
 ---
 
 ## 1. Hiện trạng ánh xạ vào hệ thống How Things Work
 
-Hiện hệ thống đã có **11 bài học** (trạng thái `draft`, đã qua `pnpm content:validate`):
+Hiện hệ thống đã có **12 bài học** (trạng thái `draft`, đã qua `pnpm content:validate`):
 
 | Khóa học trong hệ thống | Bài đã có | Liên kết với danh mục tham khảo | Renderer |
 |---|---|---|---|
+| `electronics` | `closed-loop` (Mạch kín và mạch hở) | Electronics 101 · `/closed-loop` | `2d` |
 | `electronics` | `ohms-law` (Định luật Ohm) | Electronics 101 · `/ohms-law` | `2d` |
 | `electronics` | `series-parallel` (Mạch nối tiếp & song song) | Electronics 101 · `/series`, `/parallel` | `2d` |
 | `electronics` | `rc-circuit` (Nạp/xả tụ điện RC) | Electronics 101 · `/cap-charge`, `/cap-fade` | `2d` |
@@ -40,7 +41,7 @@ Mô hình chuẩn khi vẽ lại vào hệ thống (`packages/simulation-engine`
 
 #### A1. Nền tảng mạch điện (Basics · 9 bài)
 *Mục đích: Hiểu dòng điện, điện áp, điện trở, mạch kín/hở, AC/DC và cách đo/lắp mạch thực tế.*
-1. **Open and closed circuits** (`/closed-loop`) — Dòng điện cần mạch kín. *(Chưa có)*
+1. **Open and closed circuits** (`/closed-loop`) — Dòng điện cần mạch kín. *(Đã có: `closed-loop`)*
 2. **Conductors & insulators** (`/conductors`) — Vật dẫn điện và cách điện. *(Chưa có)*
 3. **Volts, amps & ohms** (`/ohms-law`) — Quan hệ V, I, R. *(Đã có: `ohms-law`)*
 4. **Types of circuit** (`/circuit-types`) — 6 dạng mạch cơ bản. *(Chưa có)*

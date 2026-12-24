@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "consensus",
+  "slug": "consensus",
+  "courseId": "system-design",
+  "moduleId": "data-storage",
+  "order": 9,
+  "title": {
+    "vi": "Đồng thuận và bầu nút lãnh đạo",
+    "en": "Consensus & Leaders"
+  },
+  "difficulty": "advanced",
+  "estimatedMinutes": 14,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "consensus",
+  "parameters": [],
+  "steps": [
+    "leader",
+    "split",
+    "majority",
+    "vote",
+    "commit",
+    "return",
+    "size",
+    "pause",
+    "fencing",
+    "cost",
+    "uses",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "mechanism",
+      "text": {
+        "vi": "Giải thích vì sao tự đổi lãnh đạo có thể gây bán trùng.",
+        "en": "Explain how unilateral promotion can double-book a seat."
+      }
+    },
+    {
+      "id": "tradeoffs",
+      "text": {
+        "vi": "Tính số phiếu cần để tiếp tục ghi.",
+        "en": "Calculate the votes needed to keep writing."
+      }
+    },
+    {
+      "id": "application",
+      "text": {
+        "vi": "Dùng mã tăng dần để chặn lệnh cũ.",
+        "en": "Use increasing tokens to fence stale writes."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — Consensus & Leaders",
+      "url": "https://designed-to-scale.vercel.app/#/consensus/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "In Search of an Understandable Consensus Algorithm",
+      "url": "https://raft.github.io/raft.pdf",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

@@ -6,7 +6,7 @@ import { catalog } from "@/lib/catalog";
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const locale = requireLocale((await params).locale);
-  const { courses, lessons } = catalog();
+  const data = catalog();
   const vi = locale === "vi";
 
   return (
@@ -19,8 +19,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           {vi ? "Chọn một lĩnh vực và khám phá từng khái niệm qua bài học tương tác." : "Choose a subject and explore each concept through interactive lessons."}
         </p>
       </section>
-      <CourseCatalog locale={locale} courses={courses.map(c => ({ id: c.id, slug: c.slug, title: c.title[locale] }))}
-        index={buildSearchIndex(lessons.map(l => l.manifest), locale)} />
+      <CourseCatalog locale={locale} courses={data.courses.map(c => ({ id: c.id, slug: c.slug, title: c.title[locale] }))}
+        index={buildSearchIndex(data, locale)} />
     </PageFrame>
   );
 }

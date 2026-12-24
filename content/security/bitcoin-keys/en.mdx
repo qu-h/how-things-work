@@ -1,0 +1,45 @@
+## Learning objectives
+
+- Distinguish a receiving address from a signing key.
+- Predict the effect of losing a backup.
+- Choose how to verify a payment on a device.
+
+## Prerequisites
+
+Review Public Key and Signatures. Distinguish the signer from the verifier.
+
+## Theory
+
+An replaces a phone. The new app can read the same ledger, but spending an output requires satisfying its locking condition. In this single-key wallet that requires a valid signature.
+
+A hierarchical wallet produces many addresses from one root. A recovery phrase with the required settings can reconstruct that root. The app PIN protects local access. These credentials serve different purposes.
+
+## Step by step
+
+1. **Where are the funds?** — Locate the record that survives a broken phone.
+2. **The wallet secret** — Distinguish the root secret from one signing key.
+3. **The public part** — Follow the arrow and identify what a verifier may see.
+4. **Receiving address** — Compare the address with the previous public key.
+5. **Signing a payment** — Name what actually leaves the wallet on the last hop.
+6. **Twelve words** — Identify what else must be retained if a passphrase was set.
+7. **Losing the last copy** — Predict visibility and spendability separately.
+8. **Faulty secret generation** — Explain why a backup cannot fix a signing flaw.
+9. **A fake support request** — Choose what to share to receive payment instead of the phrase.
+10. **Check the device** — Decide whether to sign if the two screens disagree.
+11. **Restoring signing authority** — Summarize what stays private and what is broadcast.
+
+## Experiment
+
+Compare steps 7 and 11. Hold the ledger fixed and vary only backup availability. Record whether the output is visible and whether signing is possible. Both cases retain the record, only the latter restores signing. Never enter real wallet data.
+
+## Common misconceptions
+
+A receiving address grants no spending authority. A hardware wallet cannot infer your intended recipient if you skip the confirmation display.
+
+## Glossary
+
+An unspent transaction output (UTXO) can fund a later input. A seed supplies the root material for key derivation. A checksum catches some transcription errors.
+
+## Model limitations
+
+Arrows show dependencies. No real keys or signatures are generated. P2PKH is one address type. Multisignature recovery may require additional configuration and keys.

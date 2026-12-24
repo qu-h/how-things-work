@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "flasher",
+  "questions": [
+    {
+      "id": "threshold",
+      "type": "single-choice",
+      "objectiveIds": [
+        "feedback"
+      ],
+      "prompt": {
+        "vi": "Đèn đỏ đang sáng. Điều gì xảy ra khi cực gốc Q2 đạt 0,7 V?",
+        "en": "Red is lit. What happens when the base of Q2 reaches 0.7 V?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Cả hai đèn tắt hẳn",
+            "en": "Both lamps stay dark"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Q2 dẫn và đèn xanh sáng",
+            "en": "Q2 conducts and green lights"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Q1 tiếp tục dẫn mãi",
+            "en": "Q1 stays on indefinitely"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Điện áp cực góp Q2 giảm đột ngột. C2 truyền biến đổi này sang cực gốc Q1, làm Q1 ngắt.",
+        "en": "The Q2 collector voltage drops. C2 couples this change to the base of Q1, switching Q1 off."
+      }
+    },
+    {
+      "id": "longer",
+      "type": "single-choice",
+      "objectiveIds": [
+        "timing"
+      ],
+      "prompt": {
+        "vi": "Tăng C1 từ 47 lên 94 µF và giữ nguyên C2. Dự đoán nào đúng?",
+        "en": "Raise C1 from 47 to 94 µF with C2 unchanged. What do you expect?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Đèn đỏ sáng lâu gần gấp đôi",
+            "en": "Red lasts about twice as long"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Đèn xanh sáng lâu gấp đôi",
+            "en": "Green lasts twice as long"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Cả hai khoảng đều ngắn lại",
+            "en": "Both intervals shrink"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "C1 nạp qua điện trở 47 kΩ trong lúc Q1 dẫn. Tăng gấp đôi C1 làm cực gốc Q2 mất gần gấp đôi thời gian để đạt ngưỡng.",
+        "en": "C1 charges through 47 kΩ while Q1 conducts. Doubling C1 roughly doubles the time for the Q2 base to reach threshold."
+      }
+    },
+    {
+      "id": "period",
+      "type": "single-choice",
+      "objectiveIds": [
+        "timing"
+      ],
+      "prompt": {
+        "vi": "Nếu chỉ tăng C2, hai lần đèn đỏ bắt đầu sáng sẽ cách nhau thế nào?",
+        "en": "If only C2 increases, how does the interval between consecutive red starts change?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Ngắn hơn",
+            "en": "Shorter"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Không đổi",
+            "en": "Unchanged"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Dài hơn",
+            "en": "Longer"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Chu kỳ gồm cả hai khoảng sáng. C2 kéo dài khoảng xanh nên đèn đỏ phải chờ lâu hơn mới sáng lại.",
+        "en": "A period includes both intervals. C2 lengthens the green interval, delaying the next red start."
+      }
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "apis",
+  "questions": [
+    {
+      "id": "mobile",
+      "type": "single-choice",
+      "objectiveIds": [
+        "cost"
+      ],
+      "prompt": {
+        "vi": "Từ mạng di động sang truy vấn GraphQL gọn, thời gian giảm bao nhiêu?",
+        "en": "How much time does the compact GraphQL query save over mobile REST?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "140 ms",
+            "en": "140 ms"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "280 ms",
+            "en": "280 ms"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "420 ms",
+            "en": "420 ms"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Lấy 420 trừ 140 được 280 ms trong ví dụ này.",
+        "en": "The example saves 420 minus 140, or 280 ms."
+      }
+    },
+    {
+      "id": "boundary",
+      "type": "single-choice",
+      "objectiveIds": [
+        "contract"
+      ],
+      "prompt": {
+        "vi": "Cổng gọi hai dịch vụ bằng gRPC. Điện thoại gửi mấy truy vấn GraphQL ở bước RPC?",
+        "en": "The gateway calls two gRPC services. How many GraphQL queries does the phone send at the RPC step?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "1",
+            "en": "1"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "2",
+            "en": "2"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "3",
+            "en": "3"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Cổng ghép hai kết quả nội bộ cho một truy vấn bên ngoài.",
+        "en": "The gateway combines two internal results for one external query."
+      }
+    },
+    {
+      "id": "rename",
+      "type": "single-choice",
+      "objectiveIds": [
+        "evolution"
+      ],
+      "prompt": {
+        "vi": "Ứng dụng cũ cần name. Nên triển khai display_name thế nào?",
+        "en": "Older apps need name. How should display_name roll out?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Xóa name",
+            "en": "Delete name"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Đổi tên ngay",
+            "en": "Rename immediately"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Tạm giữ cả hai trường",
+            "en": "Keep both fields during migration"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Giữ name cho đến khi các máy khách phụ thuộc vào trường này đã chuyển đổi.",
+        "en": "Keep name until dependent clients have migrated."
+      }
+    }
+  ]
+}

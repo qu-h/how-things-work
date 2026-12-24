@@ -1,0 +1,33 @@
+## Learning objectives
+
+Explain what the ULN2003 does. Count steps to a target sector. Predict how acceleration affects a spin.
+
+## Prerequisites
+
+Recall digital inputs and the HIGH level on the Uno.
+
+## Theory
+
+A 10 kΩ pull-down holds D2 low until pressed. D8–D11 feed IN1–IN4 of the ULN2003, which switches coil current for the 28BYJ-48. AccelStepper takes pins in the order 8, 10, 9, 11. Each ideal revolution has 2048 full steps shared equally among eight sectors.
+
+## Step by step
+
+1. Press Spin, pause and inspect the four coils.
+2. Reset, select clockwise and one whole turn. Spin from sector 0 to 3 and check for 2816 steps.
+3. Watch speed rise and fall to zero. Read the prize on the serial monitor.
+
+## Experiment
+
+Reset before each trial. Choose zero full turns. Sector 3 takes 768 clockwise steps or 1280 anticlockwise steps. Try 200 and 1200 steps/s² on the same route and compare stopping times.
+
+## Common misconceptions
+
+Top speed is a ceiling. On a short route the motor may need to brake before reaching it.
+
+## Glossary
+
+RPM means revolutions per minute. Acceleration measures the change in steps per second each second.
+
+## Model limitations
+
+Each spin starts a fresh clock at the last winning sector. Targets follow a repeatable sequence. Sampling every 50 ms ignores gear error and missed steps. Use the simulation only. Never connect coils directly to Uno pins.

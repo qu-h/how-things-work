@@ -1,0 +1,41 @@
+## Learning objectives
+
+Predict when a B-tree can avoid a table scan. Balance write cost against rows examined.
+
+## Prerequisites
+
+Each row represents an account. One column stores an email address.
+
+## Theory
+
+An index is an auxiliary structure for locating data. In a directory sorted by surname, finding one surname is easier than finding every name ending in the same letter. The optimizer estimates the cost of alternative access paths before choosing a plan.
+
+## Step by step
+
+1. **Look up a login email** — Record rows examined and latency before making changes.
+2. **Think of a directory** — Check whether the index count has changed.
+3. **Index the email column** — Compare rows examined with step 1.
+4. **Why is the tree shallow?** — Distinguish one target row from the pages visited.
+5. **Register an account** — Count write destinations for one signup.
+6. **Order by country then city** — Imagine locating a city name shared by two countries.
+7. **Search by email suffix** — Check write cost while reads bypass the tree.
+8. **When 40% of rows match** — Compare the read path with country index maintenance.
+9. **Read the query plan** — Locate where the lookup reaches the table.
+10. **Answer at the leaf** — Identify the node missing since step 9.
+11. **Match the tree to the query** — Compare latency and write cost with step 1.
+
+## Experiment
+
+Compare steps 3 and 7. Both retain one index and a 2× write cost. Switching from an exact email to a suffix raises rows examined from 1 to 50 million. Return to step 3 and identify the known key prefix.
+
+## Common misconceptions
+
+An available index need not be used. One scan can cost less than many scattered reads.
+
+## Glossary
+
+A **leaf page** holds entries at the end of a search path. **Selectivity** describes how far a filter narrows results. **p95** is the 95th percentile of latency.
+
+## Model limitations
+
+Figures illustrate scenarios rather than measurements. Step 6 uses a separate composite key example while retaining baseline lookup metrics. The diagram omits intermediate levels. Write cost is relative and does not measure time.

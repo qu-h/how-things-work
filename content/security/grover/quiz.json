@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "grover",
+  "questions": [
+    {
+      "id": "growth",
+      "type": "single-choice",
+      "objectiveIds": [
+        "growth"
+      ],
+      "prompt": {
+        "vi": "Khi tủ lớn hơn, số truy vấn lý tưởng tăng theo gì?",
+        "en": "How do ideal queries grow with cabinet size?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Căn bậc hai của số ô",
+            "en": "Square root of drawer count"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Số ô bình phương",
+            "en": "Drawer count squared"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Một hằng số",
+            "en": "A constant"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Số lần hỏi vẫn tăng dù tăng chậm hơn tuyến tính.",
+        "en": "Queries still grow, though more slowly than linearly."
+      }
+    },
+    {
+      "id": "measure",
+      "type": "single-choice",
+      "objectiveIds": [
+        "measure"
+      ],
+      "prompt": {
+        "vi": "Sau điểm sáng, điều gì có thể xảy ra?",
+        "en": "What can happen after the bright spot?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Đọc được mọi ô",
+            "en": "All drawers become readable"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Cơ hội giảm",
+            "en": "The chance falls"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Chắc chắn thấy vé",
+            "en": "Success becomes certain"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Giao thoa có thể làm xác suất giảm trở lại.",
+        "en": "Interference can lower the probability again."
+      }
+    },
+    {
+      "id": "choice",
+      "type": "single-choice",
+      "objectiveIds": [
+        "choice"
+      ],
+      "prompt": {
+        "vi": "Khóa AES ngẫu nhiên dài hơn đem lại gì?",
+        "en": "What does a longer random AES key provide?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Chữ ký số",
+            "en": "Digital signatures"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Bảo vệ khóa đã lộ",
+            "en": "Protection for leaked keys"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Thêm dự phòng khi tìm kiếm",
+            "en": "More margin against search"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Độ dài tăng mở rộng tập khóa có thể có.",
+        "en": "Greater length expands the set of possible keys."
+      }
+    }
+  ]
+}

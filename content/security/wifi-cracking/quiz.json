@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "wifi-cracking",
+  "questions": [
+    {
+      "id": "observe",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Vì sao khóa tạm thời không đủ ở bước 3?",
+        "en": "Why is a lockout insufficient in step 3?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Điểm phát không nhận yêu cầu mới",
+            "en": "The access point receives no new requests"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Mật khẩu được gửi rõ",
+            "en": "The password travels in clear text"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Điện thoại luôn tắt",
+            "en": "The phone is always off"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Giới hạn yêu cầu chỉ áp dụng cho lưu lượng tới điểm phát.",
+        "en": "Request limits apply only to traffic reaching the access point."
+      }
+    },
+    {
+      "id": "compare",
+      "type": "single-choice",
+      "objectiveIds": [
+        "defense"
+      ],
+      "prompt": {
+        "vi": "Đã đổi mật khẩu mạnh. Cần xem lại gì ở bước 7?",
+        "en": "After strengthening the password, what still needs review in step 7?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Tên điện thoại",
+            "en": "Phone name"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Ghép nối bằng PIN WPS",
+            "en": "WPS PIN enrollment"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Màu vỏ máy",
+            "en": "Case color"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "WPS có thể cho phép ghép nối qua một đường riêng.",
+        "en": "WPS can provide an independent enrollment path."
+      }
+    },
+    {
+      "id": "protect",
+      "type": "single-choice",
+      "objectiveIds": [
+        "defense"
+      ],
+      "prompt": {
+        "vi": "Tất cả thiết bị hỗ trợ WPA3. Chế độ nào loại bỏ kết nối WPA2?",
+        "en": "All devices support WPA3. Which setting excludes WPA2 connections?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Chuyển tiếp",
+            "en": "Transition"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "WPA2 với AES",
+            "en": "WPA2 with AES"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Chỉ WPA3",
+            "en": "WPA3 only"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Chế độ chuyển tiếp vẫn chấp nhận thiết bị cũ.",
+        "en": "Transition mode still accepts legacy clients."
+      }
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "pq-messaging",
+  "questions": [
+    {
+      "id": "refresh",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "SPQR bổ sung gì sau khởi tạo?",
+        "en": "What does SPQR add after setup?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Bí mật hậu lượng tử mới",
+            "en": "Fresh post-quantum secrets"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Tên tài khoản mới",
+            "en": "New account names"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Một máy chủ SSH",
+            "en": "An SSH server"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "SPQR bổ sung định kỳ dữ liệu khóa cho cuộc trò chuyện.",
+        "en": "SPQR periodically supplies fresh key material to the conversation."
+      }
+    },
+    {
+      "id": "peer",
+      "type": "single-choice",
+      "objectiveIds": [
+        "deployment"
+      ],
+      "prompt": {
+        "vi": "Nếu thiết bị cũ chỉ có nhóm truyền thống và máy khách bắt buộc dùng nhóm lai thì sao?",
+        "en": "What if the old device offers only classical groups and the client requires hybrid?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Luôn chọn ML-KEM",
+            "en": "Always select ML-KEM"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Không có nhóm chung",
+            "en": "No common group"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Tự nâng cấp máy chủ",
+            "en": "Server updates automatically"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Hai danh sách không giao nhau nên không thể mở phiên.",
+        "en": "The lists do not overlap so setup cannot complete."
+      }
+    },
+    {
+      "id": "warning",
+      "type": "single-choice",
+      "objectiveIds": [
+        "deployment"
+      ],
+      "prompt": {
+        "vi": "Cảnh báo ở bước 10 cho biết gì?",
+        "en": "What does the step 10 warning indicate?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Phiên mất mọi mã hóa",
+            "en": "No encryption remains"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Mật khẩu đã hết hạn",
+            "en": "Password expired"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Thiếu thành phần hậu lượng tử",
+            "en": "No post-quantum component"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Cảnh báo mô tả trao đổi khóa được chọn.",
+        "en": "The warning concerns the selected key exchange."
+      }
+    }
+  ]
+}

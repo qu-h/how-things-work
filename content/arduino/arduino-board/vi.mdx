@@ -1,0 +1,37 @@
+## Mục tiêu học tập
+
+Tìm chân điều khiển đèn L và giải thích vì sao đèn vẫn sáng qua nhiều vòng lặp.
+
+## Kiến thức cần có
+
+Biết mạch kín cần đường về. Trong bài này chỉ dùng nguồn USB 5 V. Để trống jack nguồn và VIN.
+
+## Lý thuyết
+
+Arduino Uno R3 dùng vi điều khiển ATmega328P chạy ở 16 MHz. USB cấp nguồn và truyền chương trình (sketch). Chip có 32 KB flash lưu chương trình, 2 KB SRAM cho dữ liệu đang dùng và 1 KB EEPROM để giữ dữ liệu khi mất điện.
+
+D0–D13 là 14 chân số. Dấu ~ đánh dấu D3, D5, D6, D9, D10 và D11 hỗ trợ PWM (điều chế độ rộng xung). A0–A5 đo điện áp so với GND. Với mốc tham chiếu 5 V, bộ chuyển đổi 10 bit trả về số từ 0 đến 1023. Chân 5V và 3.3V cấp nguồn cho linh kiện phù hợp.
+
+## Từng bước thực hành
+
+1. **Khám phá.** Chọn USB, ATmega328P rồi A0–A5. Tìm D13 gần đèn L và kiểm tra xem chân này có dấu ~ không.
+2. **Chạy.** Ở dòng 2, `pinMode` đặt D13 làm đầu ra. Tiến 50 ms để thấy dòng 6 ghi HIGH. L sáng. Tiến thêm một bước để thấy dòng 7 chờ.
+3. **Đặt lại.** Chọn Đặt lại. Đồng hồ về 0, L tắt và `setup()` chạy lại. Khi chạy tiếp, chỉ `loop()` lặp lại.
+
+## Thí nghiệm
+
+Dự đoán trạng thái L sau lần chờ đầu tiên. Chạy qua 1050 ms rồi tạm dừng. Đèn vẫn sáng vì lần ghi thứ hai cũng là HIGH. Thử tìm lệnh ghi LOW trong chương trình.
+
+## Ngộ nhận thường gặp
+
+`delay(1000)` chỉ giữ chương trình chờ một giây. Chân vẫn giữ mức đã ghi. Chờ lâu hơn cũng không làm đèn tự tắt.
+
+## Thuật ngữ
+
+- **GND** là mốc 0 V và đường về của dòng điện.
+- **LED_BUILTIN** là tên đại diện cho chân đèn tích hợp, ở đây là D13.
+- **HIGH** là mức logic cao, lý tưởng là 5 V ở đầu ra Uno này.
+
+## Giới hạn mô hình
+
+Mỗi bước dài 50 ms để dễ quan sát. TX/RX chỉ minh họa lúc nạp. Mô hình bỏ qua thời gian khởi động thực, nhiễu và sụt áp. Sơ đồ chân đã giản lược.

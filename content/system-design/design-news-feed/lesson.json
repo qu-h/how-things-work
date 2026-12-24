@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "design-news-feed",
+  "slug": "design-news-feed",
+  "courseId": "system-design",
+  "moduleId": "whole-systems",
+  "order": 3,
+  "title": {
+    "vi": "Thiết kế bảng tin",
+    "en": "Design a News Feed"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 14,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "design-news-feed",
+  "parameters": [],
+  "steps": [
+    "goal",
+    "traffic",
+    "pull",
+    "tail",
+    "push",
+    "ids",
+    "star",
+    "hybrid",
+    "active",
+    "cursor",
+    "rebuild",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "cost",
+      "text": {
+        "vi": "So sánh chi phí ghép bài lúc đọc và phân phối lúc đăng.",
+        "en": "Compare merging on read with distributing on write."
+      }
+    },
+    {
+      "id": "recovery",
+      "text": {
+        "vi": "Chọn cách phân trang và phục hồi danh sách khi dữ liệu thay đổi.",
+        "en": "Choose how to paginate and recover lists as data changes."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — Design a News Feed",
+      "url": "https://designed-to-scale.vercel.app/#/design-news-feed/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Microsoft Azure Architecture Center — Publisher-Subscriber Pattern",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/publisher-subscriber",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Microsoft Azure Architecture Center — Cache-Aside Pattern",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

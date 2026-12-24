@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "practice-bad-deploy",
+  "questions": [
+    {
+      "id": "predict",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Khi thay toàn bộ máy, vì sao phải đợi khoảng 40 phút?",
+        "en": "Why does full replacement take about 40 minutes to undo?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Phải đợi hết tuần",
+            "en": "Wait for next week"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Phải triển khai lại v41",
+            "en": "Redeploy v41"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Cần tăng lưu lượng",
+            "en": "Traffic must rise"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Không còn máy nào chạy v41.",
+        "en": "No running server retains v41."
+      },
+      "objectiveIds": [
+        "diagnose"
+      ]
+    },
+    {
+      "id": "compare",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Blue-green trong ví dụ cải thiện điều gì?",
+        "en": "What does blue-green improve here?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Chi phí máy",
+            "en": "Server cost"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Tỷ lệ khách tiếp xúc",
+            "en": "Fraction exposed"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Thời gian quay lui",
+            "en": "Rollback time"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "v41 vẫn chạy và có thể nhận lại lưu lượng trong vài giây.",
+        "en": "v41 remains live and can resume traffic in seconds."
+      },
+      "objectiveIds": [
+        "resolve"
+      ]
+    },
+    {
+      "id": "apply",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "v42 lỗi 6%, v41 lỗi 0,1%. Hệ thống làm gì?",
+        "en": "v42 has 6% errors and v41 has 0.1%. What happens?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Quay về v41",
+            "en": "Revert to v41"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Tăng lên 25%",
+            "en": "Expand to 25%"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Tắt v41",
+            "en": "Stop v41"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Tỷ lệ lỗi tăng trong nhóm thăm dò kích hoạt quay lui.",
+        "en": "The higher canary error rate triggers rollback."
+      },
+      "objectiveIds": [
+        "resolve"
+      ]
+    }
+  ]
+}

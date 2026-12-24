@@ -1,0 +1,155 @@
+{
+  "lessonId": "practice-check-design",
+  "courseId": "system-design",
+  "moduleId": "practice-checks",
+  "order": 9,
+  "kind": "practice",
+  "practiceType": "quiz",
+  "action": "new",
+  "family": "practice-quiz",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "designed-to-scale.vercel.app",
+      "sourceId": "check-design",
+      "url": "https://designed-to-scale.vercel.app/#/practice/check-design"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "check-design",
+        "kind": "quiz",
+        "title": "Quick check: Whole Systems",
+        "blurb": "Ten questions on the method, and on the three designs it produced.",
+        "module": "design",
+        "level": "advanced",
+        "minutes": 5,
+        "questions": [
+          {
+            "q": "Which of these is a high-level design decision?",
+            "options": [
+              "Which index the orders table gets",
+              "Whether Orders tells Couriers with a call or with an event",
+              "Which states an order may move between",
+              "What the code does when a payment call times out"
+            ],
+            "answer": 1,
+            "why": "High-level design decides what the parts are and how they connect. The other three are about the inside of one box: its tables, its states and its edge cases.",
+            "see": "hld-lld/2"
+          },
+          {
+            "q": "You are asked to design a food-delivery app. What comes first?",
+            "options": [
+              "The class diagram of the order service",
+              "The database schema",
+              "Requirements and rough numbers",
+              "The choice of message broker"
+            ],
+            "answer": 2,
+            "why": "Work top-down: what must it do, how much of it, and what matters most. The numbers choose the design, and they tell you which one or two places deserve a deep dive.",
+            "see": "hld-lld/7"
+          },
+          {
+            "q": "A link shortener serves 100 redirects for every link created, and a link never changes once it exists. What does that suggest first?",
+            "options": [
+              "A cache in front of the lookups",
+              "Sharding the writes",
+              "Stronger consistency for reads",
+              "A queue in front of the redirects"
+            ],
+            "answer": 0,
+            "why": "Read-heavy and immutable is the ideal case for a cache: about 90% of redirects stop there, and there is almost nothing to invalidate.",
+            "see": "design-url-shortener/7"
+          },
+          {
+            "q": "Why not use the first seven characters of a hash of the URL as its short code?",
+            "options": [
+              "Hashing is too slow for 40 writes a second",
+              "A hash can’t be stored as a primary key",
+              "Seven characters is too long for a short link",
+              "Different URLs collide far sooner than intuition says"
+            ],
+            "answer": 3,
+            "why": "With 3.5 trillion possible codes, expect the first clash after only about two million links: the birthday problem. A unique number written in base 62 needs no check at all.",
+            "see": "design-url-shortener/4"
+          },
+          {
+            "q": "Most link shorteners answer with a 302 rather than a 301. Why?",
+            "options": [
+              "A 302 is faster for the browser",
+              "A 301 can’t be cached",
+              "With a 301 the browser remembers the answer, so clicks can’t be counted or links changed",
+              "A 302 is more secure"
+            ],
+            "answer": 2,
+            "why": "A permanent redirect is the cheapest request there is, because it never reaches you again. That is also the problem: no analytics, no edits, no expiry for that user.",
+            "see": "design-url-shortener/8"
+          },
+          {
+            "q": "Feeds are opened 40 times for every post written, and a typical user follows 200 accounts. Where should the work of building a feed happen?",
+            "options": [
+              "At read time, so nothing can go stale",
+              "At write time: add each new post to its followers’ lists",
+              "In the app, on the phone",
+              "In a nightly batch job"
+            ],
+            "answer": 1,
+            "why": "Pulling costs 23,000 × 200 = 4.6 million lookups a second. Pushing costs 600 × 200 = 120,000 small cache writes. When reads far outnumber writes, move the work to write time.",
+            "see": "design-news-feed/5"
+          },
+          {
+            "q": "A star with 50 million followers posts, and fan-out on write takes over eight minutes. What do large systems do?",
+            "options": [
+              "Add more fan-out workers",
+              "Cap the number of followers an account may have",
+              "Switch every account back to pull",
+              "Skip fan-out for such accounts, and merge their posts in when a feed is read"
+            ],
+            "answer": 3,
+            "why": "A hybrid, split along the dimension that is skewed: push for ordinary accounts, pull for the few with millions of followers. A handful of extra lookups per read replaces 50 million writes per post.",
+            "see": "design-news-feed/8"
+          },
+          {
+            "q": "In a chat system, when should the server tell the sender “sent ✓”?",
+            "options": [
+              "After it has stored the message durably",
+              "As soon as the message arrives",
+              "After the recipient has read it",
+              "After the push notification has gone out"
+            ],
+            "answer": 0,
+            "why": "Store first, then deliver. A message that exists only in memory is gone if a server crashes mid-delivery. Live delivery is an optimisation on top of “store, then sync”.",
+            "see": "design-chat/6"
+          },
+          {
+            "q": "What should decide the order of messages in a conversation?",
+            "options": [
+              "The timestamp from the sender’s phone",
+              "The order in which gateways forward them",
+              "A sequence number the server assigns when it stores each message",
+              "The recipient’s clock"
+            ],
+            "answer": 2,
+            "why": "Phones’ clocks disagree. Order is decided once, by the server, as it stores the message. The same number is the cursor a device uses to sync: “I have conversation 88 up to #41”.",
+            "see": "design-chat/6"
+          },
+          {
+            "q": "A gateway holding 200,000 connections crashes. Messages are stored before delivery. What do you still have to plan for?",
+            "options": [
+              "Lost messages",
+              "A reconnect storm on the surviving gateways",
+              "Messages delivered out of order",
+              "Duplicate accounts"
+            ],
+            "answer": 1,
+            "why": "Nothing was lost, but 200,000 apps reconnect in the same second. They back off exponentially with jitter, the load balancer spreads them out, and each syncs from its cursor.",
+            "see": "design-chat/11"
+          }
+        ]
+      }
+    }
+  ]
+}

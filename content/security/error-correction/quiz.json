@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "error-correction",
+  "questions": [
+    {
+      "id": "question-1",
+      "type": "single-choice",
+      "objectiveIds": [
+        "goal-1"
+      ],
+      "prompt": {
+        "vi": "Với 1.000 thao tác độc lập có p bằng 0,001, xác suất không lỗi gần bao nhiêu?",
+        "en": "For 1,000 independent operations with p equal to 0.001, roughly how likely is a clean run?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "37%",
+            "en": "37%"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "99.9%",
+            "en": "99.9%"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "0%",
+            "en": "0%"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Nhân 0,999 với chính nó qua 1.000 thừa số được khoảng 0,368.",
+        "en": "The product of 1,000 factors of 0.999 is about 0.368."
+      }
+    },
+    {
+      "id": "question-2",
+      "type": "single-choice",
+      "objectiveIds": [
+        "goal-2"
+      ],
+      "prompt": {
+        "vi": "Cả hai cặp đều lệch sau một lỗi từ 000. Vị trí nào bị lật?",
+        "en": "Both pairs disagree after one flip from 000. Which position flipped?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Phải",
+            "en": "Right"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Giữa",
+            "en": "Middle"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Trái",
+            "en": "Left"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Chỉ vị trí giữa thuộc cả hai cặp.",
+        "en": "Only the middle position belongs to both pairs."
+      }
+    },
+    {
+      "id": "question-3",
+      "type": "single-choice",
+      "objectiveIds": [
+        "goal-3"
+      ],
+      "prompt": {
+        "vi": "Khi nào tăng khoảng cách mã thường giúp giảm lỗi logic?",
+        "en": "When does increasing distance typically reduce logical errors?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Luôn luôn",
+            "en": "Always"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Chỉ trên ngưỡng",
+            "en": "Only above threshold"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Dưới ngưỡng",
+            "en": "Below threshold"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Dưới ngưỡng, khả năng sửa lỗi tăng đủ để bù nhiễu từ các thao tác thêm.",
+        "en": "Below threshold, improved protection can outweigh noise from additional operations."
+      }
+    }
+  ]
+}

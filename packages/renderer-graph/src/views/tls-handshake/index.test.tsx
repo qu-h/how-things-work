@@ -20,6 +20,11 @@ it('steps across encryption boundaries and preserves seek range on overlay edits
   expect(screen.getByText(/1 RTT .*2 RTT/)).toBeTruthy();
   expect(screen.getByRole('slider').getAttribute('min')).toBe('0');
   seek('7');
+  fireEvent.click(screen.getByText('After the connection'));
+  fireEvent.click(screen.getByText('Review signature verification'));
+  expect(status()).toContain('CertificateVerify');
+  screen.getByText(/If Mallory/);
+  seek('7');
   rerender(view(true, false, 'vi'));
   expect(status()).toContain('Mã hóa bằng khóa ứng dụng');
   expect(screen.queryByRole('complementary')).toBeNull();

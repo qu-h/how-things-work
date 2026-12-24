@@ -1,0 +1,45 @@
+## Mục tiêu học tập
+
+- Phân biệt lộ vị trí, chuyển nhầm SMS và đổi SIM trái phép.
+- Đánh giá cả đăng nhập lẫn khôi phục khi dùng khóa truy cập.
+
+## Kiến thức cần có
+
+Biết SIM gắn thiết bị với thuê bao và SMS là dịch vụ tin nhắn ngắn.
+
+## Lý thuyết
+
+Báo hiệu là trao đổi thông tin điều phối giữa các mạng. SS7 là một bộ giao thức báo hiệu. Khi thuê bao chuyển vùng, mạng gốc cần biết mạng nào đang phục vụ thuê bao. Dữ liệu điều phối sai có thể đổi nơi nhận tin. Ngược lại, lộ thông tin vị trí có thể xảy ra ngay cả khi tin nhắn tới đúng máy.
+
+## Từng bước thực hành
+
+1. Theo mã từ ngân hàng tới điện thoại và xác định ai chọn đích.
+2. Phân biệt bên được kết nối và bên có lý do xem dữ liệu.
+3. Kiểm tra xem người nhận SMS có đổi khi vị trí bị lộ không.
+4. So cả hai chỉ số với bước 3 và chỉ ra chỉ số vừa đổi.
+5. Xác định thông tin nào đã lộ trước khi mã bị chuyển nhầm.
+6. Tìm nơi cần siết xác minh khi cấp lại SIM.
+7. Giải thích vì sao Alice khó nhận thấy bản sao bị lộ.
+8. So yêu cầu ở bước 2 với quyết định lọc tại đây.
+9. Tìm khâu chuyển mã đã biến mất khỏi quá trình đăng nhập.
+10. Kiểm tra xem đường khôi phục có yêu cầu khóa truy cập không.
+11. Chỉ ra dữ liệu nhà mạng còn thấy khi nội dung đã mã hóa.
+12. Chia các biện pháp theo trách nhiệm của người dùng và nhà mạng.
+
+## Thí nghiệm
+
+Ghi người nhận ở bước 9 rồi chuyển tới bước 10. Cùng một tài khoản, đăng nhập thường không cần SMS nhưng khôi phục vẫn gửi mã. Sang bước 12 và giải thích vì sao khóa dự phòng phải dùng được khi mất điện thoại.
+
+## Ngộ nhận thường gặp
+
+Số điện thoại có thể chuyển sang SIM khác. Một mã gửi đúng số chưa chứng minh người đang cầm máy là chủ tài khoản. Mã hóa đầu cuối cũng không che toàn bộ thông tin kết nối.
+
+## Thuật ngữ
+
+- Chuyển vùng là dùng dịch vụ của mạng đối tác.
+- Khóa truy cập là thông tin xác thực gắn với dịch vụ.
+- Siêu dữ liệu mô tả liên lạc, chẳng hạn thời điểm và vùng phục vụ.
+
+## Giới hạn mô hình
+
+Mỗi cảnh theo một luồng chính. Mũi tên trực tiếp biểu thị quan hệ ứng dụng, không mô tả mọi chặng mạng. Các mạng hiện đại có thể dùng giao thức khác. Vị trí là vùng ước tính.

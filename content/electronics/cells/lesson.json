@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "cells",
+  "slug": "cells",
+  "courseId": "electronics",
+  "moduleId": "basics",
+  "order": 5,
+  "title": {
+    "vi": "Ghép pin nối tiếp và song song",
+    "en": "Cells in series and parallel"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 8,
+  "prerequisites": [],
+  "renderer": "2d",
+  "simulationId": "cells",
+  "parameters": [
+    {
+      "id": "cells",
+      "type": "select",
+      "label": {
+        "vi": "Cách mắc pin",
+        "en": "Cell arrangement"
+      },
+      "default": "series",
+      "options": [
+        {
+          "value": "series",
+          "label": {
+            "vi": "Hai pin nối tiếp",
+            "en": "Two in series"
+          }
+        },
+        {
+          "value": "one",
+          "label": {
+            "vi": "Một pin",
+            "en": "One cell"
+          }
+        },
+        {
+          "value": "parallel",
+          "label": {
+            "vi": "Hai pin song song",
+            "en": "Two in parallel"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    "single",
+    "series",
+    "parallel"
+  ],
+  "learningObjectives": [
+    {
+      "id": "identify",
+      "text": {
+        "vi": "Dự đoán điện áp của bộ pin.",
+        "en": "Predict pack voltage."
+      }
+    },
+    {
+      "id": "predict",
+      "text": {
+        "vi": "Tính thời gian dùng từ dòng qua mỗi pin.",
+        "en": "Calculate runtime from each cell’s current."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Electronics 101 — Batteries: series & parallel",
+      "url": "https://electronics-101-six.vercel.app/cells",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "College Physics — Electromotive Force: Terminal Voltage",
+      "url": "https://pressbooks.bccampus.ca/collegephysics/chapter/electromotive-force-terminal-voltage/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

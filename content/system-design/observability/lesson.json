@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "observability",
+  "slug": "observability",
+  "courseId": "system-design",
+  "moduleId": "reliability",
+  "order": 4,
+  "title": {
+    "vi": "Khả năng quan sát hệ thống",
+    "en": "Observability"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 11,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "observability",
+  "parameters": [],
+  "steps": [
+    "slow",
+    "metrics",
+    "alert",
+    "logs",
+    "trace",
+    "fix",
+    "incident",
+    "review",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "measure",
+      "text": {
+        "vi": "Chọn chỉ số và cảnh báo phản ánh trải nghiệm đặt hàng.",
+        "en": "Select measurements and alerts that reflect checkout experience."
+      }
+    },
+    {
+      "id": "trace",
+      "text": {
+        "vi": "Kết hợp nhật ký và dấu vết để xác định nơi mất thời gian.",
+        "en": "Combine logs and traces to locate time spent."
+      }
+    },
+    {
+      "id": "incident",
+      "text": {
+        "vi": "Sắp xếp các bước giảm tác động và ngăn sự cố tái diễn.",
+        "en": "Sequence mitigation and prevention after an incident."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — Observability",
+      "url": "https://designed-to-scale.vercel.app/#/observability/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "OpenTelemetry — Signals",
+      "url": "https://opentelemetry.io/docs/concepts/signals/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

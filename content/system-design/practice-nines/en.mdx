@@ -1,0 +1,19 @@
+## Scenario
+
+The checkout team wants to know how serious a 15-minute outage is. The answer depends on the service level objective (SLO) and whether success is measured by time or by request count.
+
+## Your task
+
+Use 43200 minutes for 30 days and 8760 hours for 365 days. Enter a number in the indicated unit and select **Check**. Answers from 80% to 125% of the reference count. Choose **New round** to change the inputs.
+
+- Subtract the target from 100% to get the allowed failure rate. Multiply by total minutes or total requests as appropriate.
+- If every independent component is required, multiply uptime probabilities and take the complement. If either of two independent replicas suffices, multiply their downtime probabilities.
+- Divide outage duration by allowed downtime and multiply by 100 to find the percentage spent.
+
+## Takeaway
+
+A 99.9% target allows 43.2 minutes down over 30 days or 8.76 hours over a 365-day year. With a request budget, a peak-hour outage may cost more than an equally long quiet-hour outage. Shared power can take both replicas down together, making the independent calculation optimistic.
+
+## Review
+
+[Redundancy and failover · step 1](/en/lessons/redundancy/?step=chain)

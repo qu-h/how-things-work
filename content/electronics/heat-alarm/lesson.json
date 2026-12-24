@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "heat-alarm",
+  "slug": "heat-alarm",
+  "courseId": "electronics",
+  "moduleId": "sensors",
+  "order": 5,
+  "title": {
+    "vi": "Đèn báo nóng",
+    "en": "Heat alarm"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 8,
+  "prerequisites": [],
+  "renderer": "2d",
+  "simulationId": "heat-alarm",
+  "parameters": [
+    {
+      "id": "power",
+      "label": {
+        "vi": "Bật nguồn",
+        "en": "Power on"
+      },
+      "default": true,
+      "type": "toggle"
+    },
+    {
+      "id": "temperature",
+      "label": {
+        "vi": "Nhiệt độ cảm biến",
+        "en": "Sensor temperature"
+      },
+      "default": 20,
+      "type": "slider",
+      "min": 20,
+      "max": 35,
+      "unit": "°C",
+      "step": 1
+    }
+  ],
+  "steps": [
+    "room",
+    "warm",
+    "cool"
+  ],
+  "learningObjectives": [
+    {
+      "id": "sensor",
+      "text": {
+        "vi": "Giải thích vì sao điện trở cảm biến giảm khi nóng lên.",
+        "en": "Explain why warming lowers the sensor resistance."
+      }
+    },
+    {
+      "id": "output",
+      "text": {
+        "vi": "Dự đoán khi nào đèn báo sáng từ điện áp chia áp.",
+        "en": "Use the divider voltage to predict when the indicator lights."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Electronics 101 — Heat alarm",
+      "url": "https://electronics-101-six.vercel.app/heat-alarm",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "TDK Electronics — SMD NTC thermistors",
+      "url": "https://www.tdk-electronics.tdk.com/en/530404/products/product-catalog/sensors-and-sensor-systems/smd-ntc-thermistors",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

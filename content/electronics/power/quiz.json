@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "power",
+  "questions": [
+    {
+      "id": "double",
+      "type": "single-choice",
+      "objectiveIds": [
+        "dissipation"
+      ],
+      "prompt": {
+        "vi": "Với 100 Ω, tăng từ 1,5 V lên 3 V thì công suất tăng mấy lần?",
+        "en": "At 100 Ω, how much does power increase from 1.5 V to 3 V?"
+      },
+      "options": [
+        {
+          "id": "option-0",
+          "label": {
+            "vi": "2×",
+            "en": "2×"
+          }
+        },
+        {
+          "id": "option-1",
+          "label": {
+            "vi": "4×",
+            "en": "4×"
+          }
+        },
+        {
+          "id": "option-2",
+          "label": {
+            "vi": "8×",
+            "en": "8×"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "option-1"
+      ],
+      "explanation": {
+        "vi": "Điện áp và dòng điện đều tăng gấp đôi nên tích của chúng tăng gấp bốn.",
+        "en": "Voltage and current both double, so their product quadruples."
+      }
+    },
+    {
+      "id": "replace",
+      "type": "single-choice",
+      "objectiveIds": [
+        "limit"
+      ],
+      "prompt": {
+        "vi": "Ở 3 V và 30 Ω, thay loại 0,25 W bằng loại 1 W. Công suất thực là bao nhiêu?",
+        "en": "At 3 V and 30 Ω, replace the 0.25 W part with a 1 W part. What power is dissipated?"
+      },
+      "options": [
+        {
+          "id": "option-0",
+          "label": {
+            "vi": "0,25 W",
+            "en": "0.25 W"
+          }
+        },
+        {
+          "id": "option-1",
+          "label": {
+            "vi": "1 W",
+            "en": "1 W"
+          }
+        },
+        {
+          "id": "option-2",
+          "label": {
+            "vi": "0,30 W",
+            "en": "0.30 W"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "option-2"
+      ],
+      "explanation": {
+        "vi": "Bình phương điện áp chia cho điện trở vẫn là 9/30 = 0,30 W. Chỉ định mức thay đổi.",
+        "en": "Voltage squared divided by resistance is still 9/30 = 0.30 W. Only the rating changes."
+      }
+    },
+    {
+      "id": "off",
+      "type": "single-choice",
+      "objectiveIds": [
+        "limit"
+      ],
+      "prompt": {
+        "vi": "Vừa ngắt nguồn khi điện trở còn nóng, đại lượng nào về 0 ngay?",
+        "en": "When you switch off a warm resistor, what drops to zero immediately?"
+      },
+      "options": [
+        {
+          "id": "option-0",
+          "label": {
+            "vi": "Công suất điện",
+            "en": "Electrical power"
+          }
+        },
+        {
+          "id": "option-1",
+          "label": {
+            "vi": "Mức nhiệt",
+            "en": "Heat level"
+          }
+        },
+        {
+          "id": "option-2",
+          "label": {
+            "vi": "Điện trở",
+            "en": "Resistance"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "option-0"
+      ],
+      "explanation": {
+        "vi": "Dòng điện ngừng ngay. Nhiệt tích trữ cần thời gian để thoát ra.",
+        "en": "Current stops immediately. Stored thermal energy takes time to dissipate."
+      }
+    }
+  ]
+}

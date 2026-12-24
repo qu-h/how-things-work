@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "replication",
+  "questions": [
+    {
+      "id": "writer",
+      "type": "single-choice",
+      "objectiveIds": [
+        "routing"
+      ],
+      "prompt": {
+        "vi": "Ở bước 3, máy nào nhận đổi tên?",
+        "en": "Which server accepts renames at step 3?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "A",
+            "en": "A"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "B",
+            "en": "B"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "C",
+            "en": "C"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "B và C chỉ nhận thay đổi qua nhật ký của A.",
+        "en": "B and C receive changes through A’s log."
+      }
+    },
+    {
+      "id": "reload",
+      "type": "single-choice",
+      "objectiveIds": [
+        "tradeoffs"
+      ],
+      "prompt": {
+        "vi": "B chậm hai giây. Đọc ở B sau một giây có thể thấy gì?",
+        "en": "B trails by two seconds. What might a read after one second show?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Luôn là tên mới",
+            "en": "Always the new name"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Tên cũ",
+            "en": "The old name"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Máy B tự trở thành máy chính",
+            "en": "Automatic promotion of B"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "B có thể chưa áp dụng bản ghi đổi tên.",
+        "en": "B may still be waiting to replay the rename."
+      }
+    },
+    {
+      "id": "restore",
+      "type": "single-choice",
+      "objectiveIds": [
+        "tradeoffs"
+      ],
+      "prompt": {
+        "vi": "Cả ba máy đã áp dụng lệnh xóa nhầm. Nên tìm gì?",
+        "en": "All three servers replayed an accidental deletion. What should you look for?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Thêm máy đọc",
+            "en": "Another reader"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Máy chính mới",
+            "en": "A new leader"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Bản sao lưu trước lỗi",
+            "en": "A pre-error backup"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Nhân bản cũng truyền lệnh xóa nên cần dữ liệu lịch sử.",
+        "en": "Replication propagates deletions, so recovery needs historical data."
+      }
+    }
+  ]
+}

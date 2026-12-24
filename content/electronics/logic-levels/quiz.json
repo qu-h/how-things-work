@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "logic-levels",
+  "questions": [
+    {
+      "id": "question-1",
+      "type": "single-choice",
+      "objectiveIds": [
+        "voltage"
+      ],
+      "prompt": {
+        "vi": "Ở 40%, điện áp là bao nhiêu?",
+        "en": "What voltage does 40% produce?"
+      },
+      "options": [
+        {
+          "id": "choice-0",
+          "label": {
+            "vi": "0.40 V",
+            "en": "0.40 V"
+          }
+        },
+        {
+          "id": "choice-1",
+          "label": {
+            "vi": "1.20 V",
+            "en": "1.20 V"
+          }
+        },
+        {
+          "id": "choice-2",
+          "label": {
+            "vi": "2.40 V",
+            "en": "2.40 V"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "choice-1"
+      ],
+      "explanation": {
+        "vi": "Lấy 40% của 3 V được 1,20 V.",
+        "en": "40% of 3 V is 1.20 V."
+      }
+    },
+    {
+      "id": "question-2",
+      "type": "single-choice",
+      "objectiveIds": [
+        "bands"
+      ],
+      "prompt": {
+        "vi": "Ở 50%, có thể khẳng định gì về Y?",
+        "en": "At 50%, what is guaranteed about Y?"
+      },
+      "options": [
+        {
+          "id": "choice-0",
+          "label": {
+            "vi": "0",
+            "en": "0"
+          }
+        },
+        {
+          "id": "choice-1",
+          "label": {
+            "vi": "1",
+            "en": "1"
+          }
+        },
+        {
+          "id": "choice-2",
+          "label": {
+            "vi": "Chưa xác định",
+            "en": "Neither bit is guaranteed"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "choice-2"
+      ],
+      "explanation": {
+        "vi": "Điện áp 1,50 V nằm giữa hai ngưỡng.",
+        "en": "1.50 V lies between the limits."
+      }
+    },
+    {
+      "id": "question-3",
+      "type": "single-choice",
+      "objectiveIds": [
+        "bands"
+      ],
+      "prompt": {
+        "vi": "Vị trí thấp nhất bảo đảm đèn sáng là bao nhiêu?",
+        "en": "What is the lowest setting that guarantees light?"
+      },
+      "options": [
+        {
+          "id": "choice-0",
+          "label": {
+            "vi": "70%",
+            "en": "70%"
+          }
+        },
+        {
+          "id": "choice-1",
+          "label": {
+            "vi": "69%",
+            "en": "69%"
+          }
+        },
+        {
+          "id": "choice-2",
+          "label": {
+            "vi": "50%",
+            "en": "50%"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "choice-0"
+      ],
+      "explanation": {
+        "vi": "Ở 70%, điện áp vừa đạt ngưỡng cao 2,10 V.",
+        "en": "70% just reaches the 2.10 V high limit."
+      }
+    }
+  ]
+}

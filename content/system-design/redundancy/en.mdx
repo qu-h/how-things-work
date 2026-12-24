@@ -1,0 +1,46 @@
+## Learning objectives
+
+Identify single points of failure and shared causes of outages. Evaluate failover against time and data loss targets.
+
+## Prerequisites
+
+Know percentages. A load balancer selects an application server to handle a request.
+
+## Theory
+
+Multiply availability probabilities when independent tiers must all work. For interchangeable machines, consider the chance that both fail. With independent failures and instant switching, two machines each down with probability 0.001 are both down with probability 0.000001. Shared power invalidates that assumption.
+
+Failover redirects work to a healthy branch. The recovery time objective (RTO) caps acceptable interruption. The recovery point objective (RPO) caps the age of the latest recoverable data at failure.
+
+## Step by step
+
+1. Trace the three tiers after the client and multiply 0.999 by itself twice.
+2. Count the places where one failure stops service.
+3. Find the replication arrow and identify the first writer.
+4. Compare machine counts with the previous step. Why did all flows stop?
+5. Pick the branch that can retain data if A loses power.
+6. Check the new route and state how much capacity B needs.
+7. With a 60-second RTO and 2-second RPO, which target is missed?
+8. Compare the write destination with the whole-zone failure.
+9. Identify a failure that separate power supplies cannot prevent.
+10. Calculate the trial count for exactly 1% of 10,000 requests.
+11. Predict the effect on writes if remote acknowledgement is required.
+12. Name one failure this layout tolerates and one needing a separate plan.
+
+## Experiment
+
+Compare steps 4 and 6. Cover row A and trace a request to data B. Shared power takes B down in step 4. In step 6 B remains available, but a queue still grows if B can handle only half the demand.
+
+## Common misconceptions
+
+Two copies can share a defect that crashes both. Fast recovery can still lose recent writes with asynchronous replication.
+
+## Glossary
+
+- A SPOF is a single point of failure whose loss stops service.
+- An availability zone has separate power and networking within a region.
+- A canary tests a release on a small share of traffic.
+
+## Model limitations
+
+Availability figures are scenario assumptions. Annual minutes use 525,600 times the unavailable fraction from displayed percentages, rounded to whole minutes. A plus sign marks a separate incident. Paths show representative writes without simulating elections or measuring load.

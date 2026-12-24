@@ -1,0 +1,312 @@
+{
+  "lessonId": "practice-db-melting",
+  "courseId": "system-design",
+  "moduleId": "practice-incidents",
+  "order": 1,
+  "kind": "practice",
+  "practiceType": "incident",
+  "action": "new",
+  "family": "practice",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "designed-to-scale.vercel.app",
+      "sourceId": "db-melting",
+      "url": "https://designed-to-scale.vercel.app/#/practice/db-melting"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "db-melting",
+        "kind": "incident",
+        "title": "The database is melting",
+        "blurb": "Product pages take half a second and the database is at 92%. What do you reach for?",
+        "lesson": "caching",
+        "level": "beginner",
+        "minutes": 3,
+        "legend": [
+          "req",
+          "res",
+          [
+            "slow",
+            "slow read"
+          ],
+          [
+            "write",
+            "cache fill"
+          ]
+        ],
+        "gauges": [
+          {
+            "key": "p95",
+            "label": "Page load (p95)",
+            "icon": "timer"
+          },
+          {
+            "key": "db",
+            "label": "Database CPU",
+            "icon": "database"
+          },
+          {
+            "key": "app",
+            "label": "App server CPU",
+            "icon": "cpu"
+          },
+          {
+            "key": "cost",
+            "label": "Added cost",
+            "icon": "dollar"
+          }
+        ],
+        "brief": [
+          "Your shop made the front page of a big news site. Product pages now take almost half a second, and the database is <b>92% busy</b>.",
+          "The app server is comfortable at 30% CPU. Looking at the queries, nine in ten are reads of the same few hundred products."
+        ],
+        "ask": "What do you do first?",
+        "start": {
+          "scene": {
+            "entities": {},
+            "links": {}
+          },
+          "values": {
+            "p95": [
+              "450 ms",
+              "bad"
+            ],
+            "db": [
+              "92%",
+              "bad"
+            ],
+            "app": [
+              "30%",
+              "good"
+            ],
+            "cost": [
+              "$0",
+              "none"
+            ]
+          }
+        },
+        "options": [
+          {
+            "text": "Add two more app servers",
+            "verdict": "bad",
+            "title": "Nothing changes for the database",
+            "why": [
+              "The app server was at 30% CPU: it was never the slow part. Now three servers send the same queries to the same database, and it is as busy as before.",
+              "Find the part that is out of capacity before adding more of anything."
+            ],
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "routes": [
+                    {
+                      "path": [
+                        "ul",
+                        "la",
+                        "ad"
+                      ]
+                    },
+                    {
+                      "path": [
+                        "ul",
+                        "la2",
+                        "a2d"
+                      ]
+                    },
+                    {
+                      "path": [
+                        "ul",
+                        "la3",
+                        "a3d"
+                      ]
+                    }
+                  ],
+                  "rate": 3.6,
+                  "bounce": true,
+                  "pattern": [
+                    "slow",
+                    "req",
+                    "slow"
+                  ]
+                }
+              ]
+            },
+            "values": {
+              "p95": [
+                "470 ms",
+                "bad"
+              ],
+              "db": [
+                "95%",
+                "bad"
+              ],
+              "app": [
+                "10%",
+                "good"
+              ],
+              "cost": [
+                "+$300 / mo",
+                "warn"
+              ]
+            }
+          },
+          {
+            "text": "Move the database to a machine twice the size",
+            "verdict": "ok",
+            "title": "It works, for now",
+            "why": [
+              "Twice the machine roughly halves the load, and pages are fast again. Nothing in the code had to change.",
+              "But the database still answers the same question thousands of times a minute, you pay double for it, and the next doubling of traffic brings you straight back, one step closer to the biggest machine you can buy."
+            ],
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "ul",
+                    "la",
+                    "ad"
+                  ],
+                  "rate": 3.4,
+                  "bounce": true
+                }
+              ]
+            },
+            "values": {
+              "p95": [
+                "60 ms",
+                "good"
+              ],
+              "db": [
+                "46%",
+                "good"
+              ],
+              "app": [
+                "30%",
+                "good"
+              ],
+              "cost": [
+                "+$800 / mo",
+                "bad"
+              ]
+            }
+          },
+          {
+            "text": "Put an in-memory cache in front of the database",
+            "verdict": "best",
+            "title": "That’s the fix",
+            "why": [
+              "Nine reads in ten ask for the same few hundred products, so most of them never need the database at all. With 80% of reads answered from memory, the database drops to 25% and pages come back in 40 ms.",
+              "Keep the cache honest: delete an entry when its product changes, and give every entry a TTL as a safety net."
+            ],
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "routes": [
+                    {
+                      "path": [
+                        "ul",
+                        "la",
+                        "ac"
+                      ],
+                      "weight": 0.8
+                    },
+                    {
+                      "path": [
+                        "ul",
+                        "la",
+                        "ad"
+                      ],
+                      "weight": 0.2,
+                      "kind": "slow"
+                    }
+                  ],
+                  "pick": "weights",
+                  "rate": 3.6,
+                  "bounce": true
+                },
+                {
+                  "route": [
+                    "ac"
+                  ],
+                  "kind": "write",
+                  "rate": 0.7
+                }
+              ]
+            },
+            "values": {
+              "p95": [
+                "40 ms",
+                "good"
+              ],
+              "db": [
+                "25%",
+                "good"
+              ],
+              "app": [
+                "32%",
+                "good"
+              ],
+              "cost": [
+                "+$120 / mo",
+                "good"
+              ]
+            }
+          },
+          {
+            "text": "Serve the product photos from a CDN",
+            "verdict": "bad",
+            "title": "Faster photos, same slow pages",
+            "why": [
+              "A CDN serves files that are the same for everyone, and photos now load from nearby. But the slow part is the query behind each page, and it still runs on every view.",
+              "Worth doing one day. It doesn’t touch this incident."
+            ],
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                {
+                  "route": [
+                    "uc"
+                  ],
+                  "rate": 2.4,
+                  "bounce": true
+                }
+              ]
+            },
+            "values": {
+              "p95": [
+                "440 ms",
+                "bad"
+              ],
+              "db": [
+                "92%",
+                "bad"
+              ],
+              "app": [
+                "28%",
+                "good"
+              ],
+              "cost": [
+                "+$40 / mo",
+                "good"
+              ]
+            }
+          }
+        ],
+        "takeaway": "Find the bottleneck first, then take work away from it. Reads that repeat are the cheapest work to remove.",
+        "see": "caching/3"
+      }
+    }
+  ]
+}

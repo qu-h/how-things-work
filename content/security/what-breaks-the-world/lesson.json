@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "what-breaks-the-world",
+  "slug": "what-breaks-the-world",
+  "courseId": "security",
+  "moduleId": "whole-systems",
+  "order": 4,
+  "title": {
+    "vi": "Điều gì có thể làm cả hệ thống tê liệt?",
+    "en": "What Would Break the World?"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 13,
+  "prerequisites": [
+    "pq-signatures",
+    "pq-tls"
+  ],
+  "renderer": "graph",
+  "simulationId": "what-breaks-the-world",
+  "parameters": [],
+  "steps": [
+    "city",
+    "keys",
+    "planning",
+    "rollout",
+    "bug",
+    "people",
+    "ai",
+    "shared",
+    "map",
+    "defence",
+    "personal",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "compare",
+      "text": {
+        "vi": "Phân biệt rủi ro mất bí mật với gián đoạn dịch vụ.",
+        "en": "Distinguish confidentiality risks from outages."
+      }
+    },
+    {
+      "id": "protect",
+      "text": {
+        "vi": "Chọn biện pháp giới hạn phạm vi sự cố.",
+        "en": "Choose controls that limit the impact of failure."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — What Would Break the World?",
+      "url": "https://well-kept-secrets.vercel.app/#/what-breaks-the-world/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "NIST Cybersecurity Framework",
+      "url": "https://www.nist.gov/cyberframework",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "NIST FIPS 204",
+      "url": "https://csrc.nist.gov/pubs/fips/204/final",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

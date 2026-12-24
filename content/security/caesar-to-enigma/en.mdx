@@ -1,0 +1,42 @@
+## Learning objectives
+
+Distinguish fixed substitution from state-dependent substitution. Explain why two machines need synchronization.
+
+## Prerequisites
+
+Know the difference between a message and a secret key.
+
+## Theory
+
+A telegraph operator sends two consecutive A’s. A fixed substitution gives the same output twice. On a machine with moving parts, the second lamp may differ. Follow the highlighted branch to identify the active rule.
+
+## Step by step
+
+1. **A letter in transit** — The courier sees the symbols on the page. The recipient needs the agreed rule to read the message.
+2. **Shift by three** — On A–Z with shift 3, A becomes D and Z wraps to C. Two A’s give DD.
+3. **Counting shifts** — A 26-letter alphabet has 26 distinct shifts including zero. Excluding the unchanged alphabet leaves 25.
+4. **Rearranging the alphabet** — An arbitrary permutation can rearrange the alphabet. Each input letter still has one fixed output.
+5. **Two identical presses** — Even with a more complicated table, identical letters still produce identical outputs. The table stores no message position.
+6. **A positional rule** — In the Vigenère cipher each keyword position selects a shift. The pointer advances after each letter.
+7. **Keyword cycle** — With a repeating three-letter keyword, position four uses the first rule again. Both operators need the same counting convention.
+8. **One-time pad** — The key must be uniform, independent, secret, as long as the message and used once. Distributing it is a major burden.
+9. **Enigma lamps** — A keypress steps the rotor mechanism before a lamp lights. Current travels through the rotors to a reflector and back.
+10. **Two distant machines** — Operators need matching initial settings and stepping. A missed keypress can leave the rest unreadable.
+11. **The human role** — Enigma’s history shows that operating procedures affect security. Configuration sheets also need protection.
+12. **Back to the table** — A Caesar table with shift 3 gives DD for AA anywhere. A rotor machine also needs its current state.
+
+## Experiment
+
+Pause at step 2 and predict the output for AA. At step 9, what changes before the second press? Compare the rotor state with the stationary alphabet.
+
+## Common misconceptions
+
+Rotor motion does not create fresh randomness. Identical settings and actions reproduce the same sequence.
+
+## Glossary
+
+Plaintext is the original message. Ciphertext is the encoded result. A rotor is a wheel with internal electrical wiring.
+
+## Model limitations
+
+The arrows highlight one aspect at a time. They do not implement encryption or measure security.

@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "led-colours",
+  "questions": [
+    {
+      "id": "red",
+      "type": "single-choice",
+      "objectiveIds": [
+        "red"
+      ],
+      "prompt": {
+        "vi": "Điện trở 100 Ω sụt 1,1 V. Dòng qua LED là bao nhiêu?",
+        "en": "A 100 Ω resistor drops 1.1 V. What is the LED current?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "1,1 mA",
+            "en": "1.1 mA"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "11 mA",
+            "en": "11 mA"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "110 mA",
+            "en": "110 mA"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "second"
+      ],
+      "explanation": {
+        "vi": "Hai linh kiện nối tiếp có cùng dòng. Lấy 1,1 chia 100 được 0,011 A.",
+        "en": "Series elements share current. Dividing 1.1 by 100 gives 0.011 A."
+      }
+    },
+    {
+      "id": "blue",
+      "type": "single-choice",
+      "objectiveIds": [
+        "blue"
+      ],
+      "prompt": {
+        "vi": "Ở 3 V, đổi đỏ sang lam thì dòng thay đổi thế nào?",
+        "en": "At 3 V, how does current change from red to blue?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "Tăng",
+            "en": "It rises"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "Không đổi",
+            "en": "It stays constant"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "Giảm",
+            "en": "It falls"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "third"
+      ],
+      "explanation": {
+        "vi": "Đèn lam cần điện áp thuận cao hơn để có cùng dòng nên điện trở còn ít điện áp hơn.",
+        "en": "Blue needs a higher forward voltage for the same current, leaving less voltage across the resistor."
+      }
+    },
+    {
+      "id": "raise",
+      "type": "single-choice",
+      "objectiveIds": [
+        "raise"
+      ],
+      "prompt": {
+        "vi": "Giữ LED lam, tăng nguồn lên 4,5 V. Đại lượng nào tăng?",
+        "en": "Keep blue and raise the supply to 4.5 V. What increases?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "Điện áp trên điện trở",
+            "en": "Resistor voltage"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "Điện trở ngoài",
+            "en": "External resistance"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "Số LED",
+            "en": "LED count"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "first"
+      ],
+      "explanation": {
+        "vi": "Dòng tăng qua cùng điện trở 100 Ω nên độ sụt áp tăng.",
+        "en": "More current through the same 100 Ω produces a larger drop."
+      }
+    }
+  ]
+}

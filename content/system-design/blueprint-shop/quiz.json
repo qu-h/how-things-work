@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "blueprint-shop",
+  "questions": [
+    {
+      "id": "route",
+      "type": "single-choice",
+      "objectiveIds": [
+        "paths"
+      ],
+      "prompt": {
+        "vi": "Ở bước 2, thành phần nào phục vụ ảnh đã lưu gần khách?",
+        "en": "At step 2 what serves a nearby cached photo?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "CDN",
+            "en": "CDN"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Kho đơn",
+            "en": "Order database"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Cổng thanh toán",
+            "en": "Payment provider"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "CDN lưu ảnh ở biên nên máy cửa hàng không phải gửi lại từng ảnh.",
+        "en": "Edge copies spare the shop server repeated photo transfers."
+      }
+    },
+    {
+      "id": "load",
+      "type": "single-choice",
+      "objectiveIds": [
+        "tradeoffs"
+      ],
+      "prompt": {
+        "vi": "Đỉnh thường là 300 lượt xem mỗi giây. Đỉnh khuyến mãi là bao nhiêu?",
+        "en": "Normal peak is 300 views per second. What is the sale peak?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "30 lượt mỗi giây",
+            "en": "30 per second"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "3.000 lượt mỗi giây",
+            "en": "3,000 per second"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "1.500 lượt mỗi giây",
+            "en": "1,500 per second"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Hệ số mười áp dụng trên đỉnh thường.",
+        "en": "The factor of ten applies to the normal peak."
+      }
+    },
+    {
+      "id": "decision",
+      "type": "single-choice",
+      "objectiveIds": [
+        "tradeoffs"
+      ],
+      "prompt": {
+        "vi": "Hai người tranh món cuối. Điều gì ngăn bán hai lần?",
+        "en": "What prevents two buyers getting the last unit?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Làm mới ảnh",
+            "en": "Refreshing photos"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Thêm máy xem hàng",
+            "en": "More browsing servers"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Kiểm tra và trừ tồn nguyên tử",
+            "en": "Atomic conditional decrement"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Chỉ một thao tác có thể thấy đủ tồn và trừ thành công.",
+        "en": "Only one operation can find sufficient stock and decrement it."
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+## Learning objectives
+
+Predict pitch from R2 and check your prediction by counting pulses.
+
+## Prerequisites
+
+You know how a capacitor repeatedly charges and discharges in a 555 astable circuit.
+
+## Theory
+
+A piezoelectric disc bends slightly as the voltage changes. Repeated bending pushes air back and forth, making sound. Faster repetition gives a higher pitch.
+
+On a 3 V supply the 100 nF capacitor charges from 1 V to 2 V through R1 and R2, then discharges to 1 V through R2 alone. That second trip explains the factor of two in the period T = ln(2) × (R1 + 2 × R2) × C. Frequency f = 1/T. R1 is 1 kΩ. R2 combines a fixed 1 kΩ with a variable resistance that falls from 10 kΩ to zero as you turn up the pitch.
+
+## Step by step
+
+1. Set the knob to 50%. Check that R2 reads 6 kΩ and find two rising edges about 0.90 ms apart.
+2. Turn your device volume down before playing the tone. Move to 0% and listen for the pitch to drop.
+3. Mute the tone and move to 100%. Count cycles in the same 4 ms window.
+
+## Experiment
+
+Starting at 50%, try 82% to climb nearly an octave. R2 falls to 2.8 kΩ. Frequency rises from about 1,110 Hz to 2,186 Hz, almost double.
+
+## Common misconceptions
+
+Pitch and amplitude are separate. The pulses crowd together while their peaks stay at 3 V.
+
+## Glossary
+
+**Pitch** is how high or low a sound seems. **Hertz (Hz)** counts cycles per second. An **octave** corresponds to a twofold frequency change.
+
+## Model limitations
+
+The trace shows steady operation. Browser audio uses a square wave at the fundamental frequency and omits disc resonance and actual pulse width. Note names approximate the nearest piano key up to C8.

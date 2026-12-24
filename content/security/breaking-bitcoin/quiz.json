@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "breaking-bitcoin",
+  "questions": [
+    {
+      "id": "validity",
+      "type": "single-choice",
+      "objectiveIds": [
+        "validity"
+      ],
+      "prompt": {
+        "vi": "Nhánh nhiều công hơn thiếu chữ ký bắt buộc. Nút xử lý thế nào?",
+        "en": "A higher-work branch lacks a required signature. What does a full node do?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Bác nhánh đó",
+            "en": "Reject it"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Chọn vì nhiều công hơn",
+            "en": "Select it by work"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Chờ thợ đào miễn kiểm tra",
+            "en": "Wait for a miner waiver"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Chỉ các nhánh hợp lệ mới được so công.",
+        "en": "Only valid branches compete on work."
+      }
+    },
+    {
+      "id": "history",
+      "type": "single-choice",
+      "objectiveIds": [
+        "history"
+      ],
+      "prompt": {
+        "vi": "Khoản trả chỉ có trên nhánh cũ ở bước 6. Khi đổi nhánh thì sao?",
+        "en": "A payment exists only on the old branch in step 6. What changes after the switch?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Mọi đầu ra đều biến mất",
+            "en": "All outputs disappear"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Khóa riêng đổi",
+            "en": "The private key changes"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Khoản trả mất xác nhận",
+            "en": "The payment loses confirmation"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Xác nhận phụ thuộc vào lịch sử đang được chọn.",
+        "en": "Confirmation depends on the selected history."
+      }
+    },
+    {
+      "id": "peers",
+      "type": "single-choice",
+      "objectiveIds": [
+        "peers"
+      ],
+      "prompt": {
+        "vi": "Nút vẫn kiểm tra đúng nhưng chậm liên tục. Nên đối chiếu với gì?",
+        "en": "A correctly validating node keeps lagging. What should operators compare against?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Số khóa trong ví",
+            "en": "Wallet key count"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Nguồn mạng độc lập",
+            "en": "An independent network source"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Cùng nguồn cũ",
+            "en": "The same stale source"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Nguồn độc lập giúp phát hiện góc nhìn cục bộ bị trễ.",
+        "en": "An independent source helps reveal a stale local view."
+      }
+    }
+  ]
+}

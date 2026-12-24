@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "divider",
+  "slug": "divider",
+  "courseId": "electronics",
+  "moduleId": "resistors",
+  "order": 5,
+  "title": {
+    "vi": "Mạch chia áp",
+    "en": "Voltage divider"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 7,
+  "prerequisites": [],
+  "renderer": "2d",
+  "simulationId": "divider",
+  "parameters": [
+    {
+      "id": "r1",
+      "label": {
+        "vi": "Điện trở trên R1",
+        "en": "Upper resistance R1"
+      },
+      "type": "slider",
+      "min": 100,
+      "max": 10000,
+      "step": 100,
+      "default": 1000,
+      "unit": "Ω"
+    },
+    {
+      "id": "r2",
+      "label": {
+        "vi": "Điện trở dưới R2",
+        "en": "Lower resistance R2"
+      },
+      "type": "slider",
+      "min": 100,
+      "max": 10000,
+      "step": 100,
+      "default": 1000,
+      "unit": "Ω"
+    }
+  ],
+  "steps": [
+    "equal",
+    "ratio",
+    "scale"
+  ],
+  "learningObjectives": [
+    {
+      "id": "sum",
+      "text": {
+        "vi": "Kiểm tra tổng hai độ sụt áp.",
+        "en": "Check the sum of the voltage drops."
+      }
+    },
+    {
+      "id": "ratio",
+      "text": {
+        "vi": "Tính điện áp ra từ tỉ số điện trở.",
+        "en": "Predict output voltage from the resistance ratio."
+      }
+    },
+    {
+      "id": "scale",
+      "text": {
+        "vi": "Giải thích khi nào dòng điện thay đổi mà điện áp ra vẫn giữ nguyên.",
+        "en": "Explain how current can change while the output stays fixed."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Electronics 101 — Voltage divider",
+      "url": "https://electronics-101-six.vercel.app/divider",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "College Physics 21.1 — Resistors in Series and Parallel",
+      "url": "https://pressbooks.bccampus.ca/collegephysics/chapter/resistors-in-series-and-parallel/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

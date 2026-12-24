@@ -1,0 +1,42 @@
+## Learning objectives
+
+- Explain the IV limit and the role of CRC.
+- Choose a safer replacement for WEP.
+
+## Prerequisites
+
+Know that a frame carries link data and a bit has two values.
+
+## Theory
+
+WEP shares a secret across frames. An IV distinguishes uses. With two choices per bit, 24 bits represent only 2²⁴ values. Secret key length does not change this count.
+
+## Step by step
+
+1. **The radio link** — Locate where Wi-Fi protection ends.
+2. **A byte stream** — Trace the path from key to frame.
+3. **Initialization vector** — Distinguish the transmitted field from the stored key.
+4. **A finite space** — Predict the effect of an early counter reset.
+5. **Noise and forgery** — Decide whether CRC alone identifies a trusted sender.
+6. **One key across frames** — Find the component shared across devices.
+7. **No fixed countdown** — Compare networks with different frame rates.
+8. **A retail scenario** — Choose a boundary between guests and checkout terminals.
+9. **Retiring WEP** — Decide what to do with a WEP-only device.
+10. **Two separate requirements** — Contrast the authentication tag with CRC.
+11. **After migration** — Name two checks beyond the password.
+
+## Experiment
+
+Replay steps 3 and 4. Suppose two devices share a key and both start their counters at zero. Their first frames already share an IV despite the unused values.
+
+## Common misconceptions
+
+16,777,216 counts distinct values. It guarantees no safe frame count. Segmentation only limits exposure.
+
+## Glossary
+
+IV means initialization vector. XOR is bitwise exclusive OR. CRC is an error check. CCMP is an AES-based frame protection scheme.
+
+## Model limitations
+
+The shop is hypothetical. Arrows show component relationships and represent neither captured traffic nor timing measurements.

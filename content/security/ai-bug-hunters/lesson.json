@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "ai-bug-hunters",
+  "slug": "ai-bug-hunters",
+  "courseId": "security",
+  "moduleId": "ai-age",
+  "order": 2,
+  "title": {
+    "vi": "AI hỗ trợ tìm và sửa lỗi",
+    "en": "AI Bug Hunters"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 13,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "ai-bug-hunters",
+  "parameters": [],
+  "steps": [
+    "race",
+    "crash",
+    "scale",
+    "review",
+    "sqlite",
+    "challenge",
+    "noise",
+    "exposure",
+    "window",
+    "patch",
+    "early",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "mechanism",
+      "text": {
+        "vi": "Phân biệt sự cố, báo cáo và lỗi bảo mật đã xác nhận.",
+        "en": "Distinguish crashes, reports and confirmed security flaws."
+      }
+    },
+    {
+      "id": "defense",
+      "text": {
+        "vi": "Chọn điểm kiểm tra trước khi phát hành bản vá.",
+        "en": "Choose review points before shipping a patch."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — AI Bug Hunters",
+      "url": "https://well-kept-secrets.vercel.app/#/ai-bug-hunters/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "NIST SP 800-218 — Secure Software Development Framework",
+      "url": "https://csrc.nist.gov/pubs/sp/800/218/final",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

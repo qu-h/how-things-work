@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "and-or",
+  "questions": [
+    {
+      "id": "one-switch",
+      "type": "single-choice",
+      "objectiveIds": [
+        "series"
+      ],
+      "prompt": {
+        "vi": "Chỉ S1 đóng, nguồn đang bật. Đèn nào sáng?",
+        "en": "Only S1 is closed with power on. Which LED lights?"
+      },
+      "options": [
+        {
+          "id": "choice-0",
+          "label": {
+            "vi": "Chỉ AND",
+            "en": "AND only"
+          }
+        },
+        {
+          "id": "choice-1",
+          "label": {
+            "vi": "Chỉ OR",
+            "en": "OR only"
+          }
+        },
+        {
+          "id": "choice-2",
+          "label": {
+            "vi": "Cả hai",
+            "en": "Both"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "choice-1"
+      ],
+      "explanation": {
+        "vi": "S2 chặn đường duy nhất của AND. Nhánh S1 của OR vẫn kín.",
+        "en": "S2 breaks the only AND path. The S1 branch still completes the OR loop."
+      }
+    },
+    {
+      "id": "both-switches",
+      "type": "single-choice",
+      "objectiveIds": [
+        "parallel"
+      ],
+      "prompt": {
+        "vi": "Cả hai công tắc đều đóng. Đèn OR thế nào khi có nguồn?",
+        "en": "With power on and both switches closed, what happens to the OR LED?"
+      },
+      "options": [
+        {
+          "id": "choice-0",
+          "label": {
+            "vi": "Vẫn sáng",
+            "en": "It stays on"
+          }
+        },
+        {
+          "id": "choice-1",
+          "label": {
+            "vi": "Tắt",
+            "en": "It goes out"
+          }
+        },
+        {
+          "id": "choice-2",
+          "label": {
+            "vi": "Nhấp nháy",
+            "en": "It flashes"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "choice-0"
+      ],
+      "explanation": {
+        "vi": "Hai nhánh cùng dẫn điện vẫn thỏa điều kiện có ít nhất một đường kín.",
+        "en": "Two conducting branches still satisfy the requirement of at least one complete path."
+      }
+    },
+    {
+      "id": "break",
+      "type": "single-choice",
+      "objectiveIds": [
+        "series"
+      ],
+      "prompt": {
+        "vi": "Hai đèn đang sáng. Mở riêng S1 thì đèn nào tắt?",
+        "en": "Both LEDs are on. Which goes out when you open only S1?"
+      },
+      "options": [
+        {
+          "id": "choice-0",
+          "label": {
+            "vi": "Cả hai",
+            "en": "Both"
+          }
+        },
+        {
+          "id": "choice-1",
+          "label": {
+            "vi": "Chỉ OR",
+            "en": "OR only"
+          }
+        },
+        {
+          "id": "choice-2",
+          "label": {
+            "vi": "Chỉ AND",
+            "en": "AND only"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "choice-2"
+      ],
+      "explanation": {
+        "vi": "Mạch nối tiếp bị ngắt tại S1, còn S2 vẫn nối kín mạch song song.",
+        "en": "S1 interrupts the series loop while S2 keeps the parallel loop complete."
+      }
+    }
+  ]
+}

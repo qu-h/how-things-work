@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "practice-spof",
+  "questions": [
+    {
+      "id": "entry",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Cả A và B đều khỏe nhưng không máy nào nhận yêu cầu. Nút nào hỏng?",
+        "en": "Both apps are healthy but neither receives traffic. What failed?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Bộ cân bằng tải",
+            "en": "Load balancer"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Máy A",
+            "en": "Server A"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Cơ sở dữ liệu",
+            "en": "Database"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Cổng vào duy nhất đã mất nên yêu cầu dừng trước tầng ứng dụng.",
+        "en": "The only entry point is down, so requests stop before reaching either app."
+      },
+      "objectiveIds": [
+        "path"
+      ]
+    },
+    {
+      "id": "data",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Hai máy vẫn nhận yêu cầu nhưng 0% thành công. Vì sao?",
+        "en": "Both apps receive requests yet 0% succeed. Why?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "A ngừng chạy",
+            "en": "A stopped"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "B ngừng chạy",
+            "en": "B stopped"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Kho dữ liệu chung bị lỗi",
+            "en": "Shared database failed"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Cả hai tuyến đều cần truy vấn thành công để trả lời.",
+        "en": "Both paths require a successful query to answer."
+      },
+      "objectiveIds": [
+        "path"
+      ]
+    },
+    {
+      "id": "capacity",
+      "type": "single-choice",
+      "prompt": {
+        "vi": "Sau khi loại A khỏi danh sách đích, điều gì giúp duy trì 100% thành công?",
+        "en": "Once A leaves the pool, what keeps success at 100%?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "A giữ bản ghi cũ",
+            "en": "A keeps old logs"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "B đủ sức xử lý toàn tải",
+            "en": "B can serve all traffic"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Giảm số lần kiểm tra",
+            "en": "Fewer health checks"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Chuyển hướng chỉ có ích khi B chịu được cả phần tải của A.",
+        "en": "Rerouting works here because B can absorb A’s share too."
+      },
+      "objectiveIds": [
+        "reserve"
+      ]
+    }
+  ]
+}

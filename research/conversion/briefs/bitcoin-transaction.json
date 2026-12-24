@@ -1,0 +1,308 @@
+{
+  "lessonId": "bitcoin-transaction",
+  "courseId": "security",
+  "moduleId": "cryptocurrency",
+  "order": 4,
+  "kind": "lesson",
+  "action": "new",
+  "family": "scene",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "well-kept-secrets.vercel.app",
+      "sourceId": "bitcoin-transaction",
+      "url": "https://well-kept-secrets.vercel.app/#/bitcoin-transaction/1"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "bitcoin-transaction",
+        "title": "Anatomy of a Bitcoin Transaction",
+        "summary": "Unspent outputs, change, fees, scripts and the mempool.",
+        "minutes": 12,
+        "level": "intermediate",
+        "metrics": [
+          "fee",
+          "confirms"
+        ],
+        "legend": [
+          "coin",
+          "letter",
+          "tampered"
+        ],
+        "goals": [
+          {
+            "text": "Why a wallet holds coins, not a balance",
+            "step": 2
+          },
+          {
+            "text": "Where the fee comes from",
+            "step": 5
+          },
+          {
+            "text": "What happens before a payment is in a block",
+            "step": 8
+          },
+          {
+            "text": "Why unconfirmed isn’t final",
+            "step": 10
+          }
+        ],
+        "steps": [
+          {
+            "short": "No balances",
+            "chapter": "setup",
+            "title": "Coins, not a balance",
+            "body": [
+              "Alice’s wallet says she has 0.8 BTC. The ledger has no such number. It holds two separate <b>unspent outputs</b> at her addresses, one of 0.3 BTC and one of 0.5, each left over from an earlier payment to her.",
+              "Think of them as two banknotes in a purse. The wallet adds them up for her, but each one is spent as a whole."
+            ],
+            "metrics": {
+              "fee": "—",
+              "confirms": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": []
+            }
+          },
+          {
+            "short": "Inputs",
+            "chapter": "technique",
+            "title": "Spend whole outputs",
+            "body": [
+              "Alice wants to pay Bob 0.6 BTC. Neither note covers it, so her transaction uses both as <b>inputs</b>: 0.3 + 0.5 = 0.8 BTC.",
+              "Each input points at an earlier output and carries a signature from the key that owns it (previous lesson). Once spent, an output is gone for good; nothing can spend it again."
+            ],
+            "changes": [
+              "+ Alice’s transaction"
+            ],
+            "metrics": {
+              "fee": "—",
+              "confirms": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {}
+            }
+          },
+          {
+            "short": "Change",
+            "chapter": "technique",
+            "title": "Outputs and change",
+            "body": [
+              "The transaction creates new outputs: 0.6 BTC to Bob’s address, and the rest back to a fresh address of Alice’s own, called <b>change</b>, just as a shop hands you coins back from a note.",
+              "Bob now has an unspent output of 0.6 that he can spend later, and Alice has a new one of 0.19998. Her two old ones are gone."
+            ],
+            "changes": [
+              "+ Bob’s output and Alice’s change"
+            ],
+            "metrics": {
+              "fee": "—",
+              "confirms": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Fee",
+            "chapter": "technique",
+            "title": "The fee is what’s left over",
+            "body": [
+              "There’s no fee box. The fee is simply the inputs minus the outputs: 0.8 − 0.6 − 0.19998 = 0.00002 BTC. Bitcoin counts in <b>satoshis</b>, 100 million to the bitcoin, so that’s 2,000 satoshis.",
+              "Whoever mines the block that includes the transaction collects it, on top of the new coins. Forget to add a change output and the whole difference becomes the fee."
+            ],
+            "metrics": {
+              "fee": "2,000 sats",
+              "confirms": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {}
+            }
+          },
+          {
+            "short": "Fee rate",
+            "chapter": "technique",
+            "title": "Paying for space",
+            "body": [
+              "Blocks have limited room, measured in <b>virtual bytes</b> (vB). Alice’s transaction, with two inputs and two outputs, takes about 200 vB, so it pays 2,000 ÷ 200 = 10 satoshis per vB.",
+              "Miners don’t care about the amount sent, only the fee per byte. A payment of 100 BTC and one of 0.001 BTC that take the same space compete on the same terms."
+            ],
+            "metrics": {
+              "fee": "2,000 sats: 10 sat/vB",
+              "confirms": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {}
+            }
+          },
+          {
+            "short": "Scripts",
+            "chapter": "technique",
+            "title": "Every output is a tiny program",
+            "body": [
+              "Each output carries a short <b>script</b> saying what it takes to spend it. Bob’s says, in effect: show a public key whose hash is this address, and a valid signature from that key.",
+              "When Bob spends it, every node runs the script with his key and signature. If it ends in “true”, the input is valid. Scripts can also demand two signatures out of three, or a time lock."
+            ],
+            "metrics": {
+              "fee": "2,000 sats: 10 sat/vB",
+              "confirms": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {}
+            }
+          },
+          {
+            "short": "Mempool",
+            "chapter": "technique",
+            "title": "The waiting room",
+            "body": [
+              "Alice’s wallet sends the signed transaction to a few nodes, and they pass it on until the whole network has it. Every node keeps unconfirmed transactions in a waiting room called the <b>mempool</b>.",
+              "A miner fills its next block from the mempool, highest fee rate first, until the block is full. Then a new block, about 10 minutes later, takes the next batch."
+            ],
+            "changes": [
+              "+ the mempool, a miner and the next block"
+            ],
+            "metrics": {
+              "fee": "2,000 sats: 10 sat/vB",
+              "confirms": "0"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                {
+                  "route": [
+                    "seal"
+                  ],
+                  "kind": "letter",
+                  "caption": "best fees first",
+                  "rate": 0.5
+                }
+              ]
+            }
+          },
+          {
+            "short": "Stuck",
+            "chapter": "problem",
+            "title": "Stuck in the queue",
+            "body": [
+              "When many people pay at once, the mempool fills, and fee rates climb. If others are paying 50 sat/vB, Alice’s 10 may wait hours or days.",
+              "Fees go wrong the other way too. On 10 September 2023 the payments firm Paxos sent a small payment with a fee of 19.82 BTC, about $520,000. The mining pool that took it, F2Pool, gave it back five days later."
+            ],
+            "metrics": {
+              "fee": "2,000 sats: 10 sat/vB",
+              "confirms": "0, waiting"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                {
+                  "route": [
+                    "pick"
+                  ],
+                  "kind": "coin",
+                  "caption": "50 sat/vB",
+                  "rate": 0.6
+                }
+              ]
+            }
+          },
+          {
+            "short": "Replace",
+            "chapter": "technique",
+            "title": "Replace it with a higher fee",
+            "body": [
+              "Alice can fix a stuck payment by sending a new version that spends the same inputs with a bigger fee, say 60 sat/vB. Nodes swap the old one out of their mempools for the new one. This is <b>replace-by-fee</b>.",
+              "It began as an opt-in rule (BIP 125, 2015). Bitcoin Core made it the default in October 2024, and since April 2025 it can’t be switched off. Only one version can ever be mined, because they spend the same coins."
+            ],
+            "metrics": {
+              "fee": "12,000 sats: 60 sat/vB",
+              "confirms": "1"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                {
+                  "route": [
+                    "seal"
+                  ],
+                  "kind": "letter",
+                  "caption": "in the block",
+                  "rate": 0.5
+                }
+              ]
+            }
+          },
+          {
+            "short": "Not final",
+            "chapter": "problem",
+            "title": "Zero confirmations isn’t final",
+            "body": [
+              "The same trick works against Bob. Until the payment is in a block, Alice could send a replacement that spends the same inputs back to herself, with a higher fee, and miners would rather take that one.",
+              "So a payment with zero confirmations is a promise, not money. For a coffee the risk may be worth it; for a car, Bob should wait for a few confirmations."
+            ],
+            "metrics": {
+              "fee": "2,000 sats: 10 sat/vB",
+              "confirms": "0: not safe yet"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "send",
+                    "pick"
+                  ],
+                  "kind": "tampered",
+                  "caption": "v2: pay myself",
+                  "rate": 0.35
+                }
+              ]
+            }
+          },
+          {
+            "short": "Recap",
+            "chapter": "recap",
+            "title": "Recap",
+            "body": [
+              "Bitcoin keeps no balances, only unspent outputs. A transaction spends whole outputs as inputs and creates new ones, usually one to the payee and one back as change; the fee is whatever is left over, priced per virtual byte. Each output carries a script saying how to spend it. Transactions wait in the mempool until a miner includes them, can be replaced with a higher fee until then, and so aren’t final at zero confirmations.",
+              "The scorecard: the signatures and hashes hold against guessing, but spending reveals the public key, which a future quantum computer could use. A bug in how scripts are checked could let someone spend coins that aren’t theirs. And people make final mistakes: a wrong address or a missing change output can’t be undone."
+            ],
+            "metrics": {
+              "fee": "2,000 sats: 10 sat/vB",
+              "confirms": "6"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          }
+        ]
+      },
+      "omittedExpressions": 66
+    }
+  ]
+}

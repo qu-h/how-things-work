@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "arduino-motor",
+  "slug": "arduino-motor",
+  "courseId": "arduino",
+  "moduleId": "sound-motion",
+  "order": 3,
+  "title": {
+    "vi": "Điều khiển động cơ",
+    "en": "Control a motor"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 10,
+  "prerequisites": [
+    "arduino-blink"
+  ],
+  "renderer": "2d",
+  "simulationId": "arduino-motor",
+  "parameters": [
+    {
+      "id": "top",
+      "label": {
+        "vi": "Giới hạn PWM",
+        "en": "PWM limit"
+      },
+      "default": 255,
+      "type": "slider",
+      "min": 50,
+      "max": 255,
+      "step": 5
+    },
+    {
+      "id": "step",
+      "label": {
+        "vi": "Bước tăng",
+        "en": "Ramp step"
+      },
+      "default": 5,
+      "type": "slider",
+      "min": 1,
+      "max": 25,
+      "step": 1
+    }
+  ],
+  "steps": [
+    "wire",
+    "observe",
+    "compare"
+  ],
+  "learningObjectives": [
+    {
+      "id": "predict",
+      "text": {
+        "vi": "Dự đoán mức PWM cuối và thời gian tăng từ giới hạn và bước tăng.",
+        "en": "Predict the last PWM value and ramp duration from the limit and increment."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Learn Arduino — Control a motor",
+      "url": "https://learn-arduino-red.vercel.app/#lesson-10",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Arduino — transistor-motor-control",
+      "url": "https://docs.arduino.cc/learn/electronics/transistor-motor-control/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

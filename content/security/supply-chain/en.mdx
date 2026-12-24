@@ -1,0 +1,43 @@
+## Learning objectives
+
+Explain why a signed package can contain a backdoor. Choose when to use an inventory or compare builds.
+
+## Prerequisites
+
+Know that apps can reuse code from other teams and receive updates online.
+
+## Theory
+
+The software supply chain includes the people and tools that produce, package and deliver applications. One shared library may appear in many products. An advisory becomes actionable when you can identify the exact version inside each one.
+
+## Step by step
+
+1. **From code to app** — Locate the packaging stage.
+2. **One shared source** — Find the common point for recipients.
+3. **SolarWinds in 2020** — Identify what the count measures.
+4. **A narrower group** — Separate delivery from intrusion.
+5. **A valid signature** — Place the unwanted change relative to signing.
+6. **Indirect dependencies** — Trace the product back to a library.
+7. **Log4Shell in 2021** — Compare the defect with Orion.
+8. **Component inventory** — Identify the version before choosing a fix.
+9. **The 2024 xz backdoor** — Find the branch carrying the suspect component.
+10. **A delay prompts review** — Explain why further investigation matters.
+11. **Cascading impact at 3CX** — Find where a customer becomes a supplier.
+12. **Independent rebuild** — Predict what a mismatch means.
+13. **Layered checks** — Choose evidence for each stage.
+
+## Experiment
+
+Compare steps 5 and 12. Suppose the builder changes the package before signing while reviewed source stays intact. The signature can pass. If an independent builder uses the reviewed inputs under identical conditions, where would you expect the packages to differ?
+
+## Common misconceptions
+
+Matching builds can share the same vulnerable library. An inventory helps locate that library but cannot patch it.
+
+## Glossary
+
+A **backdoor** is a hidden way around access controls. A **transitive dependency** is a component brought in through another library.
+
+## Model limitations
+
+Each node represents a group of systems. Incidents come from different years. Distribution scope cannot measure the number of compromised machines.

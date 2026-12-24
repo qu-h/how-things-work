@@ -1,0 +1,42 @@
+## Learning objectives
+
+- Trace the direction and purpose of all four messages.
+- Explain safe handling of a retransmission.
+
+## Prerequisites
+
+Review WEP and distinguish error detection from keyed authentication.
+
+## Theory
+
+The PMK is the root secret. Fresh nonces and peer addresses bind the PTK to this association. Separate PTK components authenticate messages, wrap keys and protect traffic.
+
+## Step by step
+
+1. **A home passphrase** — Identify who knows the passphrase before the first message.
+2. **Local master key** — Predict the effect of a mistyped passphrase.
+3. **AP sends a fresh value** — Follow the arrow and name the transmitted value.
+4. **Phone proves key possession** — Identify what the AP lacked before message 2.
+5. **AP confirms** — Stop here if message 2 fails verification. Explain why.
+6. **Final acknowledgement** — Count messages in each direction.
+7. **What stays local** — Compare the GTK in step 5 with the PTK in step 4.
+8. **Passphrase quality matters** — Explain why online login limits alone are insufficient.
+9. **Message 3 arrives again** — Distinguish repeating an acknowledgement from reinstalling keys.
+10. **Changing PMK establishment** — Locate the phase that SAE changes.
+11. **Protect both ends** — Choose separate remedies for key reinstallation and weak passwords.
+
+## Experiment
+
+Play steps 5 and 6, then select step 9. Suppose the final acknowledgement was lost. The AP needs another acknowledgement while the phone must preserve its counter. Contrast this with a fresh association using new nonces.
+
+## Common misconceptions
+
+Keeping a passphrase off the air cannot protect a predictable choice. Changing it also leaves retransmission bugs untouched.
+
+## Glossary
+
+A nonce is a fresh value for one exchange. A MIC is a keyed message integrity code. The PTK is a pairwise transient key bundle. The GTK protects group traffic.
+
+## Model limitations
+
+The model covers passphrase-based WPA2-Personal. Key nodes denote local storage. Only the device-to-device arrows in steps 3–6 represent the four main messages.

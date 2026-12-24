@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "oauth",
+  "questions": [
+    {
+      "id": "consent",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Ở bước 3, trình duyệt mang gì về ứng dụng?",
+        "en": "At step 3 what returns through the browser?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Mã cấp quyền",
+            "en": "Authorization code"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Mật khẩu Google",
+            "en": "Google password"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Giá trị kiểm chứng gốc",
+            "en": "Original verifier"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Máy chủ ứng dụng đổi mã lấy thẻ qua kênh trực tiếp.",
+        "en": "The app server exchanges the code directly for a token."
+      }
+    },
+    {
+      "id": "code",
+      "type": "single-choice",
+      "objectiveIds": [
+        "defense"
+      ],
+      "prompt": {
+        "vi": "Với PKCE, vì sao chỉ có mã vẫn chưa đủ?",
+        "en": "Why is a code alone insufficient with PKCE?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Cần quyền gửi thư",
+            "en": "Mail access is required"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Thiếu giá trị kiểm chứng",
+            "en": "The verifier is missing"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Cần ảnh mới",
+            "en": "A new photo is required"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Dịch vụ đối chiếu giá trị kiểm chứng với cam kết ban đầu.",
+        "en": "The service checks the verifier against the initial challenge."
+      }
+    },
+    {
+      "id": "scope",
+      "type": "single-choice",
+      "objectiveIds": [
+        "defense"
+      ],
+      "prompt": {
+        "vi": "Ứng dụng in lạ xin gửi thư. Nên làm gì?",
+        "en": "An unfamiliar printer requests mail sending. What should you do?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Đồng ý vì màn hình thật",
+            "en": "Approve because the screen is genuine"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Gửi mật khẩu",
+            "en": "Send the password"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Từ chối và kiểm tra ứng dụng",
+            "en": "Decline and verify the app"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Quyền gửi thư vượt quá nhu cầu in ảnh.",
+        "en": "Sending mail exceeds the printing task."
+      }
+    }
+  ]
+}

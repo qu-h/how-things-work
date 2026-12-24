@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "power-grid",
+  "questions": [
+    {
+      "id": "presence",
+      "type": "single-choice",
+      "objectiveIds": [
+        "impact"
+      ],
+      "prompt": {
+        "vi": "Điều gì mất ở bước 4?",
+        "en": "What disappears at step 4?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Luồng điện tới khu dân cư",
+            "en": "Power flow to the community"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Trạm điện trên sơ đồ",
+            "en": "The substation node"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Mọi đường truyền lệnh",
+            "en": "All command paths"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Máy cắt mở làm gián đoạn cấp điện dù trạm vẫn còn.",
+        "en": "Open breakers interrupt supply while the station remains."
+      }
+    },
+    {
+      "id": "kyiv",
+      "type": "single-choice",
+      "objectiveIds": [
+        "defense"
+      ],
+      "prompt": {
+        "vi": "Khi mất điều khiển từ xa, điều gì giúp phục hồi năm 2015?",
+        "en": "What enabled recovery without remote control in 2015?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Chờ báo cáo mới",
+            "en": "Waiting for reports"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Đội được đào tạo tại trạm",
+            "en": "Trained field crews"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Thêm máy văn phòng",
+            "en": "More office computers"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Đội tại chỗ có phương án độc lập với kênh bị hỏng.",
+        "en": "Crews had an alternative independent of the damaged channel."
+      }
+    },
+    {
+      "id": "lifetime",
+      "type": "single-choice",
+      "objectiveIds": [
+        "defense"
+      ],
+      "prompt": {
+        "vi": "Kênh một chiều ở bước 10 cho phép gì?",
+        "en": "What does the one-way link allow at step 10?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Lệnh từ văn phòng",
+            "en": "Commands from the office"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Trao đổi hai chiều",
+            "en": "Two-way exchange"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Báo cáo gửi ra văn phòng",
+            "en": "Reports sent to the office"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Chiều xuất báo cáo loại trừ lệnh đi ngược trên cùng kênh.",
+        "en": "Outbound reporting excludes reverse commands on that link."
+      }
+    }
+  ]
+}

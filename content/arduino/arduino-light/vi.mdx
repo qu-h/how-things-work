@@ -1,0 +1,33 @@
+## Mục tiêu học tập
+
+Giải thích vì sao A0 tăng khi đèn bàn đến gần. Dự đoán trạng thái LED từ mã đo và ngưỡng tối.
+
+## Kiến thức cần có
+
+Ôn lại cách chạy và tạm dừng bài LED nhấp nháy. Chỉ dùng nguồn USB 5 V và ngắt nguồn trước khi đổi dây.
+
+## Lý thuyết
+
+Quang trở (LDR) dẫn điện tốt hơn khi nhận nhiều ánh sáng. Trong bộ chia áp, LDR nằm phía 5 V và điện trở 10 kΩ nằm phía đất. Nếu R là trị số LDR tính bằng kΩ, điện áp tại điểm giữa là 5 × 10 / (R + 10) V. Bộ chuyển đổi tương tự sang số (ADC) của Uno chia dải 0–5 V thành 1024 khoảng.
+
+## Từng bước thực hành
+
+1. Lần theo đường từ 5 V qua LDR đến A0 rồi qua 10 kΩ về GND. D9 điều khiển LED qua 220 Ω.
+2. Bật đèn bàn ở 5 cm. Tiến hai bước 50 ms để thấy cổng nối tiếp ghi tiếp mã 930.
+3. Giữ ngưỡng 400 và kéo đèn ra 50 cm. Mã giảm còn 93 nên D9 lên mức cao.
+
+## Thí nghiệm
+
+Ở 5 cm, đặt ngưỡng 930 rồi tăng lên 940. Vì sao LED chỉ sáng ở lần thứ hai? Tắt đèn bàn và kiểm tra xem khoảng cách còn tác dụng không.
+
+## Ngộ nhận thường gặp
+
+Tắt đèn bàn không làm mất nguồn Uno. LDR vẫn có điện trở hữu hạn nên mã tối là 10, không bằng 0.
+
+## Thuật ngữ
+
+Ngưỡng tối là mã mà dưới đó LED sáng. GND là mốc 0 V của mạch.
+
+## Giới hạn mô hình
+
+Khi bật đèn, mô hình đặt R = (d / 5)² kΩ với d tính bằng cm. Khi tắt, R = 1000 kΩ. Đây là đường cong minh họa, bỏ qua ánh sáng nền và độ trễ của LDR.

@@ -1,0 +1,350 @@
+{
+  "lessonId": "lattices",
+  "courseId": "security",
+  "moduleId": "post-quantum",
+  "order": 1,
+  "kind": "lesson",
+  "action": "new",
+  "family": "scene",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "well-kept-secrets.vercel.app",
+      "sourceId": "lattices",
+      "url": "https://well-kept-secrets.vercel.app/#/lattices/1"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "lattices",
+        "title": "Lattices",
+        "summary": "Shortest vectors and noisy equations: the maths that replaces RSA and elliptic curves once quantum computers arrive.",
+        "minutes": 13,
+        "level": "intermediate",
+        "metrics": [
+          "dims",
+          "noise",
+          "bestAttack"
+        ],
+        "legend": [
+          "bit",
+          "qubit"
+        ],
+        "goals": [
+          {
+            "text": "What a lattice and its shortest vector are",
+            "step": 2
+          },
+          {
+            "text": "Why a bad map hides the closest point",
+            "step": 5
+          },
+          {
+            "text": "Learning with errors: equations with noise",
+            "step": 8
+          },
+          {
+            "text": "Why Shor’s algorithm finds nothing here",
+            "step": 10
+          }
+        ],
+        "steps": [
+          {
+            "short": "After Shor",
+            "chapter": "setup",
+            "title": "The maths that replaces RSA",
+            "body": [
+              "Shor’s algorithm breaks RSA and elliptic curves because both hide a repeating pattern that a quantum computer can find (module 12). Their replacements need maths with no such pattern.",
+              "NIST’s main post-quantum standards, ML-KEM for key exchange and ML-DSA for signatures, both published in August 2024, are built on lattices: regular grids of points. This lesson shows why they are hard."
+            ],
+            "metrics": {
+              "dims": 2,
+              "noise": "none",
+              "bestAttack": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": []
+            }
+          },
+          {
+            "short": "Two arrows",
+            "chapter": "setup",
+            "title": "Two arrows make a lattice",
+            "body": [
+              "Pick two arrows, b1 = (2, 1) and b2 = (−1, 2). Every point you can reach by whole steps along them, forwards or backwards, belongs to the lattice: b1 + b2 = (1, 3), 2·b1 − b2 = (5, 0), and so on.",
+              "The result is an endless, regular grid of points, like trees in an orchard. Real lattices work the same way, just with far more than two directions."
+            ],
+            "metrics": {
+              "dims": 2,
+              "noise": "none",
+              "bestAttack": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": []
+            }
+          },
+          {
+            "short": "Shortest",
+            "chapter": "problem",
+            "title": "Question one: the shortest arrow",
+            "body": [
+              "Which lattice point, other than the origin, is nearest to it? The arrow to that point is the shortest vector, and finding it is the shortest vector problem.",
+              "In two dimensions you can see it: b1 = (2, 1), with length √5 ≈ 2.24, and b2 is just as short. Lagrange and Gauss knew how to find it in two dimensions more than 200 years ago, long before anyone used lattices for codes."
+            ],
+            "metrics": {
+              "dims": 2,
+              "noise": "none",
+              "bestAttack": "look at it"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Good, bad map",
+            "chapter": "insight",
+            "title": "The same orchard, a bad map",
+            "body": [
+              "Different arrows can describe the same points. (3, 4) = 2·b1 + b2 and (5, 5) = 3·b1 + b2 reach exactly the same grid, because the old arrows can be rebuilt from the new ones: b1 = (5, 5) − (3, 4).",
+              "Short arrows at nearly right angles are a good map. Long arrows pointing almost the same way are a bad map: every point is still there, but the map hides where the short paths are."
+            ],
+            "metrics": {
+              "dims": 2,
+              "noise": "none",
+              "bestAttack": "look at it"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": []
+            }
+          },
+          {
+            "short": "Closest",
+            "chapter": "technique",
+            "title": "Question two: the closest point",
+            "body": [
+              "Now take a point that is not on the lattice, the target (1.4, 2.6). Which lattice point is nearest? That is the closest vector problem.",
+              "With the good map it is easy. Write the target as 1.08·b1 + 0.76·b2 and round both numbers to 1: the answer is b1 + b2 = (1, 3), just 0.57 away. That is the right answer."
+            ],
+            "changes": [
+              "+ target (1.4, 2.6)"
+            ],
+            "metrics": {
+              "dims": 2,
+              "noise": "none",
+              "bestAttack": "round it"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Bad rounding",
+            "chapter": "problem",
+            "title": "With the bad map, rounding fails",
+            "body": [
+              "Try the same trick with the bad map. The target is 1.2·(3, 4) − 0.44·(5, 5); round those to 1 and 0 and you land on (3, 4), 2.13 away. Nearly four times too far, and wrong.",
+              "Whoever holds a good map finds the nearest point at once. Anyone given only the bad map has to search. Easy with a secret, hard without one: that gap is the kind of trapdoor lattice cryptography is built on."
+            ],
+            "changes": [
+              "~ bad map: rounding lands on (3, 4)"
+            ],
+            "metrics": {
+              "dims": 2,
+              "noise": "none",
+              "bestAttack": "search"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Dimensions",
+            "chapter": "insight",
+            "title": "Easy in 2-D, hopeless in hundreds",
+            "body": [
+              "In two dimensions you can eyeball the answer. In 1982 Lenstra, Lenstra and Lovász published LLL, an algorithm that quickly turns a bad map into a better one in any number of dimensions. The catch: the arrows it finds get much worse as the dimensions grow.",
+              "A few dozen dimensions are easy; hundreds are not. ML-KEM-768 hides its secret in 768 numbers, and every known attack on lattices that size needs far more work than all the world’s computers could do."
+            ],
+            "changes": [
+              "~ 2 dimensions → 768"
+            ],
+            "metrics": {
+              "dims": 768,
+              "noise": "none",
+              "bestAttack": "far out of reach"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Equations",
+            "chapter": "technique",
+            "title": "The same idea as equations",
+            "body": [
+              "Lattice cryptography usually appears as algebra. Here are two equations in clock arithmetic mod 17, with a secret pair x and y: 4x + 7y = 13 and 2x + 9y = 0.",
+              "School elimination solves them in a few lines. Double the second, subtract the first, and 11y = 4, so y = 5; then x = 3. Clean equations give the secret away."
+            ],
+            "metrics": {
+              "dims": 2,
+              "noise": "none",
+              "bestAttack": "elimination"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Add noise",
+            "chapter": "problem",
+            "title": "Learning with errors: add a little noise",
+            "body": [
+              "Now nudge each answer by a small random error: 14 instead of 13, and 16 (which is −1 mod 17) instead of 0. Oded Regev introduced this problem, learning with errors (LWE), in 2005.",
+              "Run the same elimination and out comes x = 13, y = 14, nowhere near the secret. The algebra mixes the small errors until they swamp the answer. With two unknowns you could still try all 289 pairs; ML-KEM’s secret has 768 numbers."
+            ],
+            "changes": [
+              "+ noise ±1 on each answer"
+            ],
+            "metrics": {
+              "dims": 2,
+              "noise": "±1",
+              "bestAttack": "try every pair"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Hidden lattice",
+            "chapter": "insight",
+            "title": "Noisy equations are a lattice in disguise",
+            "body": [
+              "The clean answers to every possible secret form a lattice. The noisy answers are a point just off it, and the true secret leads to the lattice point closest to that target. Solving LWE means solving the closest vector problem.",
+              "With hundreds of secret numbers, that is the hopeless case from before. Regev also proved that breaking LWE is at least as hard as solving certain lattice problems in their worst case, a rare guarantee that won him the 2018 Gödel Prize."
+            ],
+            "metrics": {
+              "dims": 768,
+              "noise": "small",
+              "bestAttack": "far out of reach"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "No period",
+            "chapter": "insight",
+            "title": "Why Shor finds nothing here",
+            "body": [
+              "Shor’s algorithm wins by finding a hidden period, the repeating pattern behind RSA and elliptic curves (module 12). Lattice problems don’t seem to have that kind of pattern; the closest match is a harder version of the problem that nobody can solve quickly, even with a quantum computer.",
+              "For decades no quantum algorithm did much better than ordinary computers against lattices at real sizes. That is why NIST chose them for its first post-quantum standards."
+            ],
+            "changes": [
+              "~ quantum computer: no period to find"
+            ],
+            "metrics": {
+              "dims": 768,
+              "noise": "small",
+              "bestAttack": "far out of reach"
+            },
+            "scene": {
+              "entities": {},
+              "links": {
+                "quantum": {
+                  "style": "off",
+                  "fail": 1
+                }
+              },
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Not proven",
+            "chapter": "tradeoff",
+            "title": "Well tested, not proven",
+            "body": [
+              "Nobody has proved lattice problems are hard, just as nobody has proved factoring is. Confidence comes from decades of failed attacks, and bold claims need checking: in April 2024 a claimed quantum attack on LWE was withdrawn nine days later, after reviewers found a bug.",
+              "On 30 November 2026 the AI company Anthropic published theoretical papers describing a quantum algorithm that scales better against structured lattices like ML-KEM’s. Independent reviewers called its scale “galactic”, far beyond any possible machine, and advised carrying on with the switch, using the strongest settings and hybrids."
+            ],
+            "metrics": {
+              "dims": 768,
+              "noise": "small",
+              "bestAttack": "none practical"
+            },
+            "scene": {
+              "entities": {},
+              "links": {
+                "quantum": {
+                  "style": "off",
+                  "fail": 1
+                }
+              },
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Recap",
+            "chapter": "recap",
+            "title": "Recap: lattices",
+            "body": [
+              "A lattice is every whole-number mix of a few arrows. Finding its shortest arrow or the point closest to a target is easy with a good map in 2-D and hopeless with a bad map in hundreds of dimensions.",
+              "Learning with errors hides a secret in noisy equations, which is the same hard problem. Shor’s algorithm finds no period to exploit, so lattices carry the new standards: well tested, never proven."
+            ],
+            "metrics": {
+              "dims": 768,
+              "noise": "small",
+              "bestAttack": "none known"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": []
+            }
+          }
+        ]
+      },
+      "omittedExpressions": 46
+    }
+  ]
+}

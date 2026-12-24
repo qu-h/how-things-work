@@ -1,0 +1,35 @@
+## Learning objectives
+
+Use one capacitor as a charging time reference. Find capacitance and voltage in series. Predict charging time in parallel.
+
+## Prerequisites
+
+The charge magnitude on a plate is Q = CU. Through the same resistance R, a larger capacitance takes longer to reach the same fraction of the supply voltage.
+
+## Theory
+
+Each capacitor is 1 000 µF. In parallel both see the same voltage. The charge supplied to the two branches adds, so the equivalent capacitance is C₁ + C₂.
+
+In series the middle node is isolated. Starting with both capacitors empty gives equal charge magnitudes and their voltages add. Thus 1/Ceq = 1/C₁ + 1/C₂. Identical capacitors split the voltage evenly and give half the capacitance of one.
+
+## Step by step
+
+1. **Set a baseline.** Select one capacitor and jump to one second. Through 1 kΩ the voltage U reaches about 3.15 V out of 5 V.
+2. **Connect in series.** Change the connection and jump to the same time. The bank reaches about 4.31 V. Each capacitor carries about half that voltage.
+3. **Connect in parallel.** Select two parallel capacitors. At one second both read about 1.96 V. Read the equivalent capacitance in the middle of the diagram.
+
+## Experiment
+
+Predict which configuration reaches 3.15 V first. Replay each from empty. RC is 0.5 s in series, 1 s with one capacitor and 2 s in parallel. The graph tracks voltage across the entire bank.
+
+## Common misconceptions
+
+Adding a capacitor does not always increase the charge the supply delivers at a given voltage. A series connection reduces equivalent capacitance even as the part count rises.
+
+## Glossary
+
+**Equivalent capacitance** describes a single replacement capacitor with the same terminal charge and voltage relationship. A **branch** is a path between two nodes.
+
+## Model limitations
+
+Both capacitors are identical and ideal with no leakage. Changing connections empties them and resets the clock. The 0.01 s time step and rounding introduce small differences.

@@ -1,0 +1,15 @@
+## Tình huống
+
+An đổi tên, tải lại trang và thấy tên cũ. Hai giây sau tên mới xuất hiện. Máy chính nhận lệnh ghi, hai bản sao phục vụ đọc và đồng bộ bất đồng bộ, có lúc chậm tới hai giây.
+
+## Nhiệm vụ
+
+Theo dõi lượt đọc của An và người khác. Thử gửi mọi lượt đọc đến máy chính, sau đó chỉ chuyển lượt đọc của người vừa ghi. So sánh CPU, thời gian lưu và dữ liệu mất.
+
+## Bài học rút ra
+
+Để người dùng đọc được thay đổi vừa lưu, tạm đọc từ máy chính trong khoảng trễ dự kiến. Trong mô phỏng, CPU tăng từ 30% lên 32%. Nếu độ trễ biến động, hãy kiểm tra bản sao đã áp dụng phiên bản cần đọc trước khi chuyển về.
+
+## Xem lại
+
+[Nhân bản dữ liệu · bước 5](/vi/lessons/replication/?step=own)

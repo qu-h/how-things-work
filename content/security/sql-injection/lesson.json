@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "sql-injection",
+  "slug": "sql-injection",
+  "courseId": "security",
+  "moduleId": "breaking-software",
+  "order": 1,
+  "title": {
+    "vi": "Chèn lệnh SQL",
+    "en": "SQL Injection"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 11,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "sql-injection",
+  "parameters": [],
+  "steps": [
+    "lookup",
+    "quote",
+    "scope",
+    "heartland",
+    "talktalk",
+    "filter",
+    "bind",
+    "privilege",
+    "moveit",
+    "default",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "mechanism",
+      "text": {
+        "vi": "Giải thích vì sao nối chuỗi có thể đổi nghĩa câu SQL.",
+        "en": "Explain how concatenation can change the meaning of SQL."
+      }
+    },
+    {
+      "id": "defence",
+      "text": {
+        "vi": "Phân biệt vai trò của tham số và quyền truy cập tối thiểu.",
+        "en": "Distinguish parameter binding from least privilege."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — SQL Injection",
+      "url": "https://well-kept-secrets.vercel.app/#/sql-injection/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "OWASP — SQL Injection Prevention Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

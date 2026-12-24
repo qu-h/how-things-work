@@ -1,0 +1,185 @@
+{
+  "lessonId": "arduino-motor",
+  "courseId": "arduino",
+  "moduleId": "sound-motion",
+  "order": 3,
+  "kind": "lesson",
+  "action": "new",
+  "family": "arduino",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "learn-arduino-red.vercel.app",
+      "sourceId": "motor",
+      "url": "https://learn-arduino-red.vercel.app/#lesson-10"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://learn-arduino-red.vercel.app/#lesson-10",
+      "sourceUrl": "https://learn-arduino-red.vercel.app/",
+      "routeRevalidated": false,
+      "sourceFile": "original/assets/main-3CRPKzgL.js",
+      "data": {
+        "id": "motor",
+        "title": "Control a motor",
+        "cardTitle": "10. Control a motor",
+        "thumb": "motor",
+        "heading": "Control a motor",
+        "lede": "A pin can’t power a motor on its own, so a transistor does the heavy lifting. PWM switches it on and off very fast to set the speed.",
+        "features": [
+          [
+            "pwm",
+            "Speed from 0 to 255 with <code>analogWrite()</code>"
+          ],
+          [
+            "transistor",
+            "TIP120 switches the motor current"
+          ],
+          [
+            "motor",
+            "Click the motor to change the ramp"
+          ]
+        ],
+        "pinout": [
+          [
+            "~D6",
+            "1 kΩ → Base",
+            "PWM signal from the sketch.",
+            "#ef8a3a"
+          ],
+          [
+            "5V",
+            "Motor (+)",
+            "Motor supply.",
+            "#d64a3a"
+          ],
+          [
+            "—",
+            "Motor (−) → Collector",
+            "The transistor completes the motor circuit.",
+            "#2f3547"
+          ],
+          [
+            "GND",
+            "Emitter",
+            "Shared ground.",
+            "#2f3547"
+          ]
+        ],
+        "example": [
+          "<code>analogWrite(MOTOR, s)</code> sets the PWM duty cycle: 0 is off, 255 is fully on.",
+          "The <code>for</code> loop raises <code>s</code> step by step every 40 ms — a smooth ramp.",
+          "After holding top speed, writing 0 lets the motor coast to a stop.",
+          "Pins ~3, 5, 6, 9, 10 and 11 support PWM; the ~ on the board marks them."
+        ],
+        "specs": [
+          [
+            "Motor",
+            "3–6 V DC, ~200 mA"
+          ],
+          [
+            "Transistor",
+            "TIP120 Darlington, 5 A"
+          ],
+          [
+            "Base resistor",
+            "1 kΩ (brown-black-red)"
+          ],
+          [
+            "PWM on pin 6",
+            "≈ 980 Hz"
+          ],
+          [
+            "Tip",
+            "Add a flyback diode across the motor"
+          ]
+        ],
+        "params": [
+          {
+            "key": "top",
+            "part": "motor",
+            "label": "Top speed",
+            "type": "range",
+            "min": 50,
+            "max": 255,
+            "step": 5,
+            "value": 255
+          },
+          {
+            "key": "step",
+            "part": "motor",
+            "label": "Ramp step",
+            "type": "range",
+            "min": 1,
+            "max": 25,
+            "step": 1,
+            "value": 5
+          }
+        ],
+        "code": "const int MOTOR = 6;  // PWM pin\n\nvoid setup() {\n  pinMode(MOTOR, OUTPUT);\n}\n\nvoid loop() {\n  for (int s = 0; s <= {{top}}; s += {{step}}) {\n    analogWrite(MOTOR, s);\n    delay(40);\n  }\n  delay(1500);\n  analogWrite(MOTOR, 0);\n  delay(1500);\n}",
+        "callouts": [
+          {
+            "anchor": "part:transistor",
+            "icon": "transistor",
+            "title": "Transistor",
+            "body": "A small base current switches the motor.",
+            "x": 290,
+            "y": -350,
+            "w": 238,
+            "side": "bottom",
+            "at": 40,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:r1k",
+            "icon": "resistor",
+            "wide": true,
+            "title": "1 kΩ Resistor",
+            "body": "Keeps the base current safe for the pin.",
+            "x": 26,
+            "y": -350,
+            "w": 248,
+            "side": "bottom",
+            "at": 190,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "pin:D6",
+            "icon": "pwm",
+            "wide": true,
+            "title": "Pin ~6 (PWM)",
+            "body": "<code>analogWrite()</code> sets the speed, 0–255.",
+            "x": -300,
+            "y": -350,
+            "w": 260,
+            "side": "bottom",
+            "at": 230,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:motor",
+            "icon": "motor",
+            "wide": true,
+            "title": "DC Motor",
+            "body": "Click it to change the ramp.",
+            "x": 270,
+            "y": 160,
+            "w": 238,
+            "side": "left",
+            "at": 46,
+            "leg": 40,
+            "ring": true
+          }
+        ],
+        "sim": "motor"
+      },
+      "omittedExpressions": 0
+    }
+  ]
+}

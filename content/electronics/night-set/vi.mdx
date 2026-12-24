@@ -1,0 +1,37 @@
+## Mục tiêu học tập
+
+Dự đoán điện trở của quang trở khi giảm ánh sáng. Chỉnh ngưỡng bật đèn bằng biến trở ở nhánh trên.
+
+## Kiến thức cần có
+
+Biết cách chia điện áp giữa hai điện trở nối tiếp.
+
+## Lý thuyết
+
+Đèn bàn chiếu vào quang trở (LDR) ở nhánh dưới. Khi trời tối, điện trở của nó tăng nên nó nhận phần lớn hơn của điện áp nguồn. Nhánh trên gồm điện trở 10 kΩ nối tiếp với biến trở tinh chỉnh từ 0 đến 100 kΩ. Tăng biến trở làm giảm điện áp điểm giữa nếu ánh sáng giữ nguyên.
+
+Đồ thị cho điện áp khi chưa nối tải, bằng 3 V nhân với điện trở nhánh dưới chia cho tổng hai nhánh. Khi điện áp cực gốc vượt khoảng 0,65 V, transistor NPN bắt đầu dẫn và cấp đường về cho dòng qua điốt phát quang (LED). Dòng vào cực gốc làm điện áp đo được thấp hơn dự đoán không tải.
+
+## Từng bước thực hành
+
+1. Bật nguồn. Đặt ánh sáng ở 50% và biến trở ở 0%. Hai nhánh đều là 10 kΩ nên điện áp không tải bằng 1,5 V.
+2. Giữ ánh sáng ở 50% và tăng biến trở lên 100%. Nhánh trên đạt 110 kΩ. Điện áp không tải giảm còn 0,25 V và đèn tắt.
+3. Giảm ánh sáng từng nấc. Khi đèn ngủ bật, ghi lại độ sáng đèn bàn và điện trở nhánh dưới.
+
+## Thí nghiệm
+
+Bắt đầu ở độ sáng 100%. Giảm mỗi lần 1 điểm phần trăm và ghi mức đầu tiên làm đèn ngủ sáng. Lặp lại với biến trở ở 20% và 80%. Lần nào cần phòng tối hơn? Giải thích bằng tỉ số hai điện trở.
+
+## Ngộ nhận thường gặp
+
+- Đèn bàn là nguồn sáng chiếu vào cảm biến. Đèn ngủ là đầu ra, nên hai đèn có thể thay đổi theo hai chiều ngược nhau.
+- Biến trở ở 0% vẫn để lại điện trở cố định 10 kΩ.
+
+## Thuật ngữ
+
+- **Quang trở** — linh kiện có điện trở giảm khi nhận nhiều ánh sáng hơn.
+- **Ngưỡng bật** — mức ánh sáng tại đó đèn bắt đầu được tính là sáng.
+
+## Giới hạn mô hình
+
+Thang ánh sáng giả định tăng gấp mười về độ rọi sau mỗi 25 điểm phần trăm, từ 0,1 đến 1000 lux. Quang trở bằng 10 kΩ ở 10 lux với số mũ 0,7. Đèn được tính là sáng từ 0,1 mA. Mô hình bỏ qua ánh sáng phản hồi từ đèn ngủ.

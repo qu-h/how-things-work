@@ -1,0 +1,43 @@
+## Learning objectives
+
+Recognize repeated patterns in ECB. Explain CTR counter requirements. Handle authentication failure.
+
+## Prerequisites
+
+Picture a black and white grid. Each tile represents an entire data block.
+
+## Theory
+
+Many snowy patches contain identical bytes. If each identical patch receives the same symbol, the bird’s outline survives. A mode specifies how to apply a block cipher across the image. An AES block holds 128 bits, or 16 bytes.
+
+In the [TLS handshake](/en/lessons/tls-handshake), locate when the peers can start protecting records. AEAD keeps payloads confidential and can authenticate selected header fields while leaving them readable.
+
+## Step by step
+
+1. **Snowfield** — Circle two matching tiles on paper.
+2. **Split into blocks** — Count full blocks in 48 bytes.
+3. **ECB outline** — Predict which tiles get matching symbols.
+4. **Records** — Distinguish recognizing equality from reading a tile.
+5. **Ordering** — Look for evidence of a tag.
+6. **CBC chaining** — Identify what stands in for the previous block at the start.
+7. **CTR counters** — Number four tiles from 0 to 3.
+8. **Nonce management** — Name a condition to check after restart.
+9. **Check the image** — Compare the destination with CBC.
+10. **Verify the tag** — Find the branch enabled by successful verification.
+11. **Stop on failure** — Go back one step and name what changed.
+
+## Experiment
+
+Pause at step 3 and draw A A B A as X X Y X. At step 7 mark where the counter changes. At step 10 find the signal that permits delivery. Why is hiding the outline insufficient?
+
+## Common misconceptions
+
+A noisy picture can still lack authentication. Release data only after the library reports successful verification.
+
+## Glossary
+
+IV means initialization vector. A nonce is a value used once per key. An authentication tag checks integrity and origin under that key.
+
+## Model limitations
+
+Tiles are symbolic. The scene neither runs AES nor renders a real bitmap and cannot secure files.

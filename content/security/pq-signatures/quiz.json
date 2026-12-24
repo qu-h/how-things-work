@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "pq-signatures",
+  "questions": [
+    {
+      "id": "question-1",
+      "type": "single-choice",
+      "objectiveIds": [
+        "compare"
+      ],
+      "prompt": {
+        "vi": "Bước 4 tăng bao nhiêu byte mỗi chữ ký so với bước 3?",
+        "en": "How many extra bytes per signature does step 4 add over step 3?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "64",
+            "en": "64"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "5.436",
+            "en": "5,436"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "7.856",
+            "en": "7,856"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Lấy 7.856 trừ 2.420.",
+        "en": "Subtract 2,420 from 7,856."
+      }
+    },
+    {
+      "id": "question-2",
+      "type": "single-choice",
+      "objectiveIds": [
+        "protect"
+      ],
+      "prompt": {
+        "vi": "Ba chữ ký ML-DSA-44 cần bao nhiêu byte?",
+        "en": "How many bytes do three ML-DSA-44 signatures need?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "7.260",
+            "en": "7,260"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "2.420",
+            "en": "2,420"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "666",
+            "en": "666"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Mỗi chữ ký đóng góp 2.420 byte vào ngân sách truyền.",
+        "en": "Each signature contributes 2,420 bytes to the transmission budget."
+      }
+    },
+    {
+      "id": "question-3",
+      "type": "single-choice",
+      "objectiveIds": [
+        "protect"
+      ],
+      "prompt": {
+        "vi": "Nên khảo sát thiết bị nào trước?",
+        "en": "Which device deserves early migration planning?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Máy đổi khóa dễ dàng",
+            "en": "Easily rekeyed machine"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Máy thử dùng một ngày",
+            "en": "One-day test machine"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Máy có gốc tin cậy cố định lâu năm",
+            "en": "Long-lived device with a fixed root"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Việc thay bộ xác minh có thể cần thay phần cứng.",
+        "en": "Replacing the verifier may require replacing hardware."
+      }
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "blockchain",
+  "slug": "blockchain",
+  "courseId": "security",
+  "moduleId": "cryptocurrency",
+  "order": 2,
+  "title": {
+    "vi": "Khối và bằng chứng công việc",
+    "en": "Blocks & Proof of Work"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 15,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "blockchain",
+  "parameters": [],
+  "steps": [
+    "page",
+    "parents",
+    "edit",
+    "merkle",
+    "candidate",
+    "verify",
+    "difficulty",
+    "fork",
+    "history",
+    "depth",
+    "energy",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "mechanism",
+      "text": {
+        "vi": "Lần theo mã băm từ giao dịch đến khối kế tiếp.",
+        "en": "Trace a hash commitment from a transaction to the next block."
+      }
+    },
+    {
+      "id": "consensus",
+      "text": {
+        "vi": "Giải thích cách nút chọn nhánh và đếm xác nhận.",
+        "en": "Explain branch selection and count confirmations."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — Blocks & Proof of Work",
+      "url": "https://well-kept-secrets.vercel.app/#/blockchain/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Bitcoin Developer Guide — Block Chain",
+      "url": "https://developer.bitcoin.org/devguide/block_chain.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

@@ -1,0 +1,311 @@
+{
+  "lessonId": "practice-retry-storm",
+  "courseId": "system-design",
+  "moduleId": "practice-incidents",
+  "order": 2,
+  "kind": "practice",
+  "practiceType": "incident",
+  "action": "new",
+  "family": "practice",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "designed-to-scale.vercel.app",
+      "sourceId": "retry-storm",
+      "url": "https://designed-to-scale.vercel.app/#/practice/retry-storm"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "retry-storm",
+        "kind": "incident",
+        "title": "The retry storm",
+        "blurb": "Payments had one slow minute. An hour later it still can’t get up. Why, and what stops it?",
+        "lesson": "timeouts-retries",
+        "level": "intermediate",
+        "minutes": 3,
+        "legend": [
+          "req",
+          "res",
+          "retry",
+          "fail"
+        ],
+        "gauges": [
+          {
+            "key": "ok",
+            "label": "Orders succeeding",
+            "icon": "circleCheck"
+          },
+          {
+            "key": "load",
+            "label": "Load on Payments",
+            "icon": "gauge"
+          },
+          {
+            "key": "threads",
+            "label": "Order service threads",
+            "icon": "cpu"
+          }
+        ],
+        "brief": [
+          "Payments had one slow minute. The cause is long gone, but Payments is still flat on its back, and most orders are failing.",
+          "Every caller retries a failed call <b>three times, immediately</b>. So each failed request becomes four, and the struggling service gets four times its normal load."
+        ],
+        "ask": "What gets Payments back on its feet?",
+        "start": {
+          "scene": {
+            "entities": {},
+            "links": {},
+            "flows": [
+              {
+                "route": [
+                  "uo"
+                ],
+                "rate": 1.8,
+                "bounce": true
+              },
+              {
+                "route": [
+                  "op"
+                ],
+                "rate": 7,
+                "bounce": true,
+                "pattern": [
+                  "req",
+                  "slow",
+                  "slow",
+                  "slow"
+                ]
+              }
+            ]
+          },
+          "values": {
+            "ok": [
+              "18%",
+              "bad"
+            ],
+            "load": [
+              "4×",
+              "bad"
+            ],
+            "threads": [
+              "200 / 200 busy",
+              "bad"
+            ]
+          }
+        },
+        "options": [
+          {
+            "text": "Retry five times instead of three, so more orders get through",
+            "verdict": "bad",
+            "title": "You fed the storm",
+            "why": [
+              "Each failed request now becomes six. Payments was drowning at four times its normal load; it has no chance at six.",
+              "When a service is overloaded, more attempts are more load. The retries are what keeps it down."
+            ],
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "uo"
+                  ],
+                  "rate": 1.8,
+                  "bounce": true
+                },
+                {
+                  "route": [
+                    "op"
+                  ],
+                  "rate": 10,
+                  "bounce": true,
+                  "pattern": [
+                    "req",
+                    "slow",
+                    "slow",
+                    "slow",
+                    "slow",
+                    "slow"
+                  ]
+                }
+              ]
+            },
+            "values": {
+              "ok": [
+                "9%",
+                "bad"
+              ],
+              "load": [
+                "6×",
+                "bad"
+              ],
+              "threads": [
+                "200 / 200 busy",
+                "bad"
+              ]
+            }
+          },
+          {
+            "text": "Double the number of Payments servers",
+            "verdict": "bad",
+            "title": "Not enough, and not the cause",
+            "why": [
+              "Twice the servers against four times the load is still overload: every failure still turns into three more calls.",
+              "Capacity can’t fix a feedback loop. The next time anything stumbles, the callers will bury it again."
+            ],
+            "scene": {
+              "entities": {
+                "pay": {
+                  "y": 6
+                },
+                "pay2": {
+                  "y": 6
+                }
+              },
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "uo"
+                  ],
+                  "rate": 1.8,
+                  "bounce": true
+                },
+                {
+                  "route": [
+                    [
+                      "op",
+                      "op2"
+                    ]
+                  ],
+                  "rate": 7,
+                  "bounce": true,
+                  "pattern": [
+                    "req",
+                    "slow",
+                    "slow",
+                    "slow"
+                  ]
+                }
+              ]
+            },
+            "values": {
+              "ok": [
+                "35%",
+                "bad"
+              ],
+              "load": [
+                "2× per server",
+                "bad"
+              ],
+              "threads": [
+                "200 / 200 busy",
+                "bad"
+              ]
+            }
+          },
+          {
+            "text": "Wait before each retry, longer every time, with some randomness. Cap the attempts",
+            "verdict": "best",
+            "title": "That’s the fix",
+            "why": [
+              "Exponential backoff spreads the retries out (100 ms, then 200, then 400), and jitter stops thousands of callers from retrying in the same instant. Payments gets room to recover.",
+              "Cap the attempts too, and the share of traffic that may be retries: about 10% is a common budget."
+            ],
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "uo"
+                  ],
+                  "rate": 1.8,
+                  "bounce": true
+                },
+                {
+                  "route": [
+                    "op"
+                  ],
+                  "rate": 2,
+                  "bounce": true,
+                  "pattern": [
+                    "req",
+                    "req",
+                    "req",
+                    "req",
+                    "req",
+                    "slow"
+                  ]
+                }
+              ]
+            },
+            "values": {
+              "ok": [
+                "96%",
+                "good"
+              ],
+              "load": [
+                "1.2×",
+                "good"
+              ],
+              "threads": [
+                "45 / 200 busy",
+                "good"
+              ]
+            }
+          },
+          {
+            "text": "Turn retries off completely",
+            "verdict": "ok",
+            "title": "The storm stops, at a price",
+            "why": [
+              "With no retries the extra load vanishes and Payments recovers at once.",
+              "But every momentary failure, such as a dropped packet or a server restarting, now reaches the shopper. About one order in twelve fails that a single patient retry would have saved."
+            ],
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "uo"
+                  ],
+                  "rate": 1.8,
+                  "bounce": true
+                },
+                {
+                  "route": [
+                    "op"
+                  ],
+                  "rate": 1.8,
+                  "bounce": true
+                }
+              ]
+            },
+            "values": {
+              "ok": [
+                "92%",
+                "warn"
+              ],
+              "load": [
+                "1×",
+                "good"
+              ],
+              "threads": [
+                "30 / 200 busy",
+                "good"
+              ]
+            }
+          }
+        ],
+        "takeaway": "A retry is extra load, aimed at whatever is already struggling. Space retries out, randomise them and cap them.",
+        "see": "timeouts-retries/5"
+      }
+    }
+  ]
+}

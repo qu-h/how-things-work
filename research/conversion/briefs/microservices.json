@@ -1,0 +1,546 @@
+{
+  "lessonId": "microservices",
+  "courseId": "system-design",
+  "moduleId": "architecture",
+  "order": 1,
+  "kind": "lesson",
+  "action": "new",
+  "family": "scene",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "designed-to-scale.vercel.app",
+      "sourceId": "microservices",
+      "url": "https://designed-to-scale.vercel.app/#/microservices/1"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://designed-to-scale.vercel.app/#/microservices/1",
+      "sourceUrl": "https://designed-to-scale.vercel.app/",
+      "routeRevalidated": false,
+      "sourceFile": "original/assets/index-CYJ8TvT2.js",
+      "data": {
+        "id": "microservices",
+        "title": "Monolith vs Microservices",
+        "summary": "One codebase or many services? What each buys you, what each costs, and how to move between them.",
+        "minutes": 14,
+        "level": "intermediate",
+        "metrics": [
+          "deploys",
+          "blast",
+          "hops",
+          "opsCost"
+        ],
+        "legend": [
+          "req",
+          "res",
+          "fail"
+        ],
+        "goals": [
+          {
+            "text": "What a monolith is good at — and where it hurts",
+            "step": 1
+          },
+          {
+            "text": "Splitting by business capability",
+            "step": 2
+          },
+          {
+            "text": "The costs: a network in the middle",
+            "step": 4
+          },
+          {
+            "text": "Queries across services: local read copies",
+            "step": 7
+          },
+          {
+            "text": "Contract tests and the distributed monolith",
+            "step": 8
+          },
+          {
+            "text": "Migrating safely with a strangler fig",
+            "step": 10
+          }
+        ],
+        "steps": [
+          {
+            "short": "Monolith",
+            "chapter": "setup",
+            "title": "One app, one deploy",
+            "body": [
+              "Your shop is a <span class=\"term\">monolith</span>: one codebase with every feature — accounts, catalog, orders, payments — deployed as one unit, several copies behind a load balancer, all sharing one database.",
+              "For a small team this is great: calls between features are plain function calls, one deploy ships everything, and a stack trace shows the whole story."
+            ],
+            "callout": {
+              "kind": "insight",
+              "text": "Many very large companies ran on a monolith for years. It is a perfectly good architecture — until it isn’t."
+            },
+            "metrics": {
+              "deploys": "1",
+              "blast": "whole site",
+              "hops": "1",
+              "opsCost": "low"
+            },
+            "scene": {
+              "links": {},
+              "flows": [
+                {
+                  "routes": [
+                    {
+                      "path": [
+                        "ul",
+                        "l1",
+                        "d1"
+                      ]
+                    },
+                    {
+                      "path": [
+                        "ul",
+                        "l2",
+                        "d2"
+                      ]
+                    }
+                  ],
+                  "rate": 2.4,
+                  "bounce": true
+                }
+              ]
+            }
+          },
+          {
+            "short": "Growing pains",
+            "chapter": "problem",
+            "title": "Fifty engineers, one codebase",
+            "body": [
+              "The team grows to fifty people across six teams. Every change goes into one weekly release, so a bug in one feature delays everyone’s work.",
+              "A memory leak in the new reports feature crashes the whole process — checkout included. And to give search more memory, you must scale every copy of everything."
+            ],
+            "callout": {
+              "kind": "warn",
+              "text": "The monolith’s problems are mostly about people: teams waiting on each other, and one team’s bug becoming everyone’s outage."
+            },
+            "changes": [
+              "~ 6 teams share one release",
+              "− Reports bug crashes checkout",
+              "~ Scale everything to scale one feature"
+            ],
+            "metrics": {
+              "deploys": "1 / week",
+              "blast": "whole site",
+              "hops": "1",
+              "opsCost": "low"
+            },
+            "scene": {
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "ul",
+                    "l1",
+                    "d1"
+                  ],
+                  "rate": 2.4,
+                  "bounce": true
+                }
+              ]
+            }
+          },
+          {
+            "short": "Split",
+            "chapter": "solution",
+            "title": "Split by business capability",
+            "body": [
+              "Break the app into <span class=\"term\">microservices</span> along business lines: Users, Catalog, Orders, Payments. Each is a separate program, owned by one team, deployed on its own schedule.",
+              "An <b>API gateway</b> gives clients one front door and routes each request to the right service."
+            ],
+            "callout": {
+              "kind": "tip",
+              "text": "Split along business capabilities, not technical layers. A “database service” or “UI service” just moves the coupling around."
+            },
+            "changes": [
+              "− Monolith",
+              "+ 4 services, one per team",
+              "+ API gateway"
+            ],
+            "metrics": {
+              "deploys": "40 / day",
+              "blast": "one feature",
+              "hops": "2–4",
+              "opsCost": "high"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "rate": 2.6,
+                  "bounce": true
+                }
+              ]
+            }
+          },
+          {
+            "short": "Own data",
+            "chapter": "technique",
+            "title": "Each service owns its data",
+            "body": [
+              "If services still share one database, they are still tied together: a schema change by one team can break three others. So each service gets its <b>own database</b>, and nobody else touches it.",
+              "Need payment data in Orders? Ask Payments through its API — or listen to its events."
+            ],
+            "callout": {
+              "kind": "insight",
+              "text": "Database per service is what makes independent deploys real. It also means no more joins or transactions across services — see the Sagas lesson."
+            },
+            "changes": [
+              "− Shared database",
+              "+ A database per service",
+              "+ Orders → Payments via API"
+            ],
+            "metrics": {
+              "deploys": "40 / day",
+              "blast": "one feature",
+              "hops": "2–4",
+              "opsCost": "high"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                {
+                  "route": [
+                    "op"
+                  ],
+                  "rate": 0.8,
+                  "bounce": true
+                }
+              ]
+            }
+          },
+          {
+            "short": "Network",
+            "chapter": "problem",
+            "title": "The network is in the middle now",
+            "body": [
+              "Showing one order page now takes several calls: gateway → Orders → Payments, plus Users and Catalog. Each hop adds latency, and each can be slow or fail on its own — watch one time out.",
+              "Debugging spans four codebases. You need timeouts, retries, tracing and good dashboards (the Reliability module) just to stay where the monolith started."
+            ],
+            "callout": {
+              "kind": "warn",
+              "text": "A function call never fails halfway. A network call does — partially, slowly, and at the worst moment."
+            },
+            "changes": [
+              "+ 6 network hops per page",
+              "− Payments call times out",
+              "~ Page fails or degrades"
+            ],
+            "metrics": {
+              "deploys": "40 / day",
+              "blast": "one feature",
+              "hops": "6",
+              "opsCost": "high"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                {
+                  "route": [
+                    "op"
+                  ],
+                  "rate": 1,
+                  "bounce": true,
+                  "hold": 1.2,
+                  "kind": "slow"
+                }
+              ]
+            }
+          },
+          {
+            "short": "Distributed monolith",
+            "chapter": "problem",
+            "title": "Case: the distributed monolith",
+            "body": [
+              "One company split its monolith into twelve services — but they kept reading each other’s tables, and every feature needed changes in five services released together.",
+              "They got the network costs of microservices <em>and</em> the coupling of a monolith. Releases got slower, not faster."
+            ],
+            "callout": {
+              "kind": "warn",
+              "text": "If services must be deployed together, they are one service. Boundaries come first; the split comes second."
+            },
+            "changes": [
+              "~ Services read each other’s data",
+              "− Must release together",
+              "− Worst of both worlds"
+            ],
+            "metrics": {
+              "deploys": "1 / week",
+              "blast": "whole site",
+              "hops": "6",
+              "opsCost": "high"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "rate": 2.6,
+                  "bounce": true
+                },
+                {
+                  "route": [
+                    "op"
+                  ],
+                  "rate": 1.2,
+                  "bounce": true
+                }
+              ]
+            }
+          },
+          {
+            "short": "Joins?",
+            "chapter": "problem",
+            "title": "Case: the order-history page",
+            "body": [
+              "The order-history page shows each order with its product names and photos. In the monolith that was one SQL join. Now orders live in Orders and products in Catalog — and there are no joins across services.",
+              "So Orders calls Catalog once per order: 20 orders, 20 calls (the <b>N+1</b> problem). The page is slow, and if Catalog is down, order history is down too."
+            ],
+            "callout": {
+              "kind": "warn",
+              "text": "Screens that combine data from many services are where microservices hurt most. Plan for them up front."
+            },
+            "changes": [
+              "+ Order history needs Catalog data",
+              "− 20 calls to Catalog per page"
+            ],
+            "metrics": {
+              "deploys": "40 / day",
+              "blast": "one feature",
+              "hops": "1 + 20",
+              "opsCost": "high"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "ug",
+                    "gord",
+                    "dord"
+                  ],
+                  "rate": 1,
+                  "bounce": true
+                },
+                {
+                  "route": [
+                    "oc"
+                  ],
+                  "rate": 4.5,
+                  "bounce": true
+                }
+              ]
+            }
+          },
+          {
+            "short": "Local copy",
+            "chapter": "solution",
+            "title": "Keep a local read copy",
+            "body": [
+              "Orders keeps its own copy of the few catalog fields it displays — name and photo — and Catalog publishes a <code>ProductUpdated</code> event whenever they change. Orders updates its copy from those events.",
+              "Order history is one query in Orders’ own database again, and it keeps working when Catalog is down. The price stays as it was at purchase anyway: it’s a historical fact, not a live lookup."
+            ],
+            "callout": {
+              "kind": "tip",
+              "text": "The copy is eventually consistent: a renamed product shows the new name a moment later. For a history page, that’s fine."
+            },
+            "changes": [
+              "+ ProductUpdated events",
+              "+ Local copy of name and photo in Orders",
+              "− Calls to Catalog per page"
+            ],
+            "metrics": {
+              "deploys": "40 / day",
+              "blast": "one feature",
+              "hops": "2",
+              "opsCost": "high"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                {
+                  "route": [
+                    "co"
+                  ],
+                  "kind": "msg",
+                  "rate": 0.6
+                }
+              ]
+            }
+          },
+          {
+            "short": "Contracts",
+            "chapter": "technique",
+            "title": "Case: an API change breaks a neighbour",
+            "body": [
+              "The Payments team renames <code>amount</code> to <code>amount_cents</code>. Their own tests pass, they deploy — and every checkout in Orders starts failing. Independent deploys only work if teams can’t break each other by accident.",
+              "With <span class=\"term\">consumer-driven contract tests</span>, Orders publishes exactly which fields it relies on. Payments’ build runs those contracts before every release, and this change is blocked in CI instead of in production."
+            ],
+            "callout": {
+              "kind": "tip",
+              "text": "Pair contracts with the API versioning rules from the REST lesson: add fields freely, remove them only when no contract needs them."
+            },
+            "changes": [
+              "+ Orders publishes a contract for Payments’ API",
+              "~ Breaking change blocked in Payments’ CI"
+            ],
+            "metrics": {
+              "deploys": "40 / day",
+              "blast": "one feature",
+              "hops": "2–4",
+              "opsCost": "high"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                {
+                  "route": [
+                    "op"
+                  ],
+                  "rate": 0.8,
+                  "bounce": true
+                }
+              ]
+            }
+          },
+          {
+            "short": "Choosing",
+            "chapter": "insight",
+            "title": "Which one should you pick?",
+            "body": [
+              "<table class=\"compare\">\n          <thead><tr><th></th><th>Monolith</th><th>Microservices</th></tr></thead>\n          <tbody>\n            <tr><td>Team size</td><td>One to a few teams</td><td>Many teams</td></tr>\n            <tr><td>Deploys</td><td>Together</td><td>Independent</td></tr>\n            <tr><td>Calls</td><td>In-process, fast</td><td>Network, can fail</td></tr>\n            <tr><td>Data</td><td>One DB, joins, transactions</td><td>DB per service, sagas</td></tr>\n            <tr><td>Ops</td><td>Simple</td><td>Needs good tooling</td></tr>\n          </tbody>\n        </table>",
+              "A common path: start with a <b>modular monolith</b> — one deployable with strict internal boundaries — and split out a module only when a team clearly needs independence."
+            ],
+            "callout": {
+              "kind": "tip",
+              "text": "Microservices solve an organisational scaling problem. If you don’t have that problem yet, they mostly add cost."
+            },
+            "metrics": {
+              "deploys": "40 / day",
+              "blast": "one feature",
+              "hops": "2–4",
+              "opsCost": "high"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                {
+                  "route": [
+                    "op"
+                  ],
+                  "rate": 0.8,
+                  "bounce": true
+                }
+              ]
+            }
+          },
+          {
+            "short": "Strangler",
+            "chapter": "technique",
+            "title": "Migrating: the strangler fig",
+            "body": [
+              "Don’t rewrite everything at once. Put the gateway in front of the monolith, build <b>one</b> new service — Payments — and route only <code>/payments/*</code> to it. Everything else still goes to the monolith.",
+              "Move one capability at a time until the monolith is small enough to retire. Each step is shippable and reversible."
+            ],
+            "callout": {
+              "kind": "insight",
+              "text": "Named after the strangler fig, which grows around a tree until it can stand on its own."
+            },
+            "changes": [
+              "+ Gateway in front of the monolith",
+              "+ New Payments service with its own DB",
+              "~ /payments/* → new service"
+            ],
+            "metrics": {
+              "deploys": "5 / day",
+              "blast": "whole site",
+              "hops": "1–2",
+              "opsCost": "medium"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "routes": [
+                    {
+                      "path": [
+                        "ug",
+                        "gm",
+                        "dm"
+                      ],
+                      "weight": 3
+                    },
+                    {
+                      "path": [
+                        "ug",
+                        "gpay",
+                        "dpay"
+                      ]
+                    }
+                  ],
+                  "pick": "weights",
+                  "rate": 2.6,
+                  "bounce": true
+                }
+              ]
+            }
+          },
+          {
+            "short": "Recap",
+            "chapter": "recap",
+            "title": "Recap",
+            "body": [
+              "<ul class=\"takeaways\">\n          <li>A <b>monolith</b> is simple and fast — until many teams share it.</li>\n          <li><b>Microservices</b> split by business capability, each with its <b>own data</b>.</li>\n          <li>You pay with network calls, partial failures and operational tooling.</li>\n          <li>Replace joins with <b>local read copies</b>; protect APIs with <b>contract tests</b>.</li>\n          <li>Avoid the <b>distributed monolith</b>; migrate gradually with a <b>strangler fig</b>.</li>\n        </ul>"
+            ],
+            "callout": {
+              "kind": "next",
+              "text": "Next up: <b>Service Discovery</b> — how services find each other when instances come and go."
+            },
+            "metrics": {
+              "deploys": "40 / day",
+              "blast": "one feature",
+              "hops": "2–4",
+              "opsCost": "high"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                {
+                  "route": [
+                    "op"
+                  ],
+                  "rate": 0.8,
+                  "bounce": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "omittedExpressions": 91
+    }
+  ]
+}

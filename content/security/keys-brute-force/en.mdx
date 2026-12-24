@@ -1,0 +1,41 @@
+## Learning objectives
+
+Distinguish AES key length from block length. Choose safe key generation and storage practices.
+
+## Prerequisites
+
+Know the difference between a message and a secret key.
+
+## Theory
+
+Imagine losing a backup drive. The file format can be public. The key needs to stay secret. Brute force means considering every possibility in a finite set. Here we count bit strings and track custody of the key.
+
+## Step by step
+
+1. **Lost drive** — The drive contains ciphertext and format information. The administrator checks whether the key was on the same drive.
+2. **Public algorithm** — AES is publicly documented. Permission to use the key is granted separately to the backup service.
+3. **One more bit** — Two bits give 4 strings. Appending zero or one to each gives 8 three-bit strings. These are insecure counting examples.
+4. **DES records** — DES has 56 effective key bits. A DES label flags an old backup for migration.
+5. **Rekey during migration** — The service generates a fresh key and checks recovery before retiring the old copy. Renaming a file cannot change its algorithm.
+6. **Reading AES-128** — AES-128 uses a 128-bit key and processes 128-bit blocks. The matching numbers can obscure their different roles.
+7. **Same block size** — AES-256 uses a 256-bit key while its block remains 128 bits. AES-192 also has 128-bit blocks.
+8. **Separate permissions** — The service can request operations from the vault. Reading the drive alone does not grant that permission.
+9. **Who creates the key?** — Do not use a phrase invented by a person or language model as a key. The library needs cryptographically secure randomness.
+10. **Plan for migration** — Record data encryption and key distribution separately. As standards evolve, these components may need different migration schedules.
+11. **Recovery rehearsal** — Rehearse restoration with an authorized account. Losing every key copy can leave even an intact backup unreadable.
+
+## Experiment
+
+Compare steps 6 and 7. Predict the block length when moving from AES-128 to AES-256 and check the diagram. At step 8, locate the key custodian.
+
+## Common misconceptions
+
+A long human-made string need not be uniform. Use a cryptographic library’s key generator.
+
+## Glossary
+
+A bit is zero or one. A key space is the set of valid keys. A block is the unit of data transformed by AES.
+
+## Model limitations
+
+The arrows highlight one aspect at a time. They do not implement encryption or measure security.

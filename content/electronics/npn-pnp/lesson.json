@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "npn-pnp",
+  "slug": "npn-pnp",
+  "courseId": "electronics",
+  "moduleId": "transistors",
+  "order": 4,
+  "title": {
+    "vi": "Đóng cắt bằng NPN và PNP",
+    "en": "Switching with NPN and PNP"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 7,
+  "prerequisites": [],
+  "renderer": "2d",
+  "simulationId": "npn-pnp",
+  "parameters": [
+    {
+      "id": "power",
+      "type": "toggle",
+      "default": true,
+      "label": {
+        "vi": "Bật nguồn",
+        "en": "Power on"
+      }
+    },
+    {
+      "id": "pressed",
+      "type": "toggle",
+      "default": false,
+      "label": {
+        "vi": "Giữ nút ở trạng thái nhấn",
+        "en": "Latch button down"
+      }
+    },
+    {
+      "id": "kind",
+      "type": "select",
+      "default": "npn",
+      "label": {
+        "vi": "Loại transistor",
+        "en": "Transistor type"
+      },
+      "options": [
+        {
+          "value": "npn",
+          "label": {
+            "vi": "NPN · BC547",
+            "en": "NPN · BC547"
+          }
+        },
+        {
+          "value": "pnp",
+          "label": {
+            "vi": "PNP · BC557",
+            "en": "PNP · BC557"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    "drive",
+    "reverse",
+    "release"
+  ],
+  "learningObjectives": [
+    {
+      "id": "drive",
+      "text": {
+        "vi": "Xác định vị trí của NPN trong mạch đèn.",
+        "en": "Locate the NPN in the lamp circuit."
+      }
+    },
+    {
+      "id": "reverse",
+      "text": {
+        "vi": "Dự đoán chiều dòng cực gốc khi đổi loại transistor.",
+        "en": "Predict base current direction when swapping types."
+      }
+    },
+    {
+      "id": "release",
+      "text": {
+        "vi": "Giải thích vì sao thả nút làm đèn tắt.",
+        "en": "Explain why releasing the button turns the light off."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Electronics 101 — NPN and PNP",
+      "url": "https://electronics-101-six.vercel.app/npn-pnp",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Transistor as a Switch",
+      "url": "https://www.electronics-tutorials.ws/transistor/tran_4.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

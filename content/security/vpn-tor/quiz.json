@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "vpn-tor",
+  "questions": [
+    {
+      "id": "tunnel",
+      "type": "single-choice",
+      "objectiveIds": [
+        "observe"
+      ],
+      "prompt": {
+        "vi": "Ở bước 2 trang thấy địa chỉ của ai?",
+        "en": "Whose address does the site see at step 2?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Máy chủ VPN",
+            "en": "VPN server"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Điện thoại Alice",
+            "en": "Alice’s phone"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Trạm giữa Tor",
+            "en": "Tor middle relay"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Máy chủ VPN chuyển tiếp yêu cầu ra ngoài.",
+        "en": "The VPN server forwards the request outward."
+      }
+    },
+    {
+      "id": "trust",
+      "type": "single-choice",
+      "objectiveIds": [
+        "protect"
+      ],
+      "prompt": {
+        "vi": "Điều gì bảo vệ nội dung sau trạm ra?",
+        "en": "What protects content beyond the exit?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Số trạm",
+            "en": "Relay count"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "HTTPS",
+            "en": "HTTPS"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Tên tài khoản",
+            "en": "Account name"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "HTTPS tiếp tục đến máy chủ web.",
+        "en": "HTTPS continues to the web server."
+      }
+    },
+    {
+      "id": "risk-logs",
+      "type": "single-choice",
+      "objectiveIds": [
+        "protect"
+      ],
+      "prompt": {
+        "vi": "Vì sao trang nhận ra Alice ở bước 11?",
+        "en": "Why does the site recognize Alice at step 11?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Trạm giữa đổi chỗ",
+            "en": "The middle moved"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "VPN xóa nhật ký",
+            "en": "VPN deleted logs"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Alice đăng nhập",
+            "en": "Alice signs in"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Danh tính tài khoản độc lập với địa chỉ trạm ra.",
+        "en": "Account identity is independent of the exit address."
+      }
+    }
+  ]
+}

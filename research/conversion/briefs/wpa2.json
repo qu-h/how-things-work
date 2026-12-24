@@ -1,0 +1,324 @@
+{
+  "lessonId": "wpa2",
+  "courseId": "security",
+  "moduleId": "wifi",
+  "order": 3,
+  "kind": "lesson",
+  "action": "new",
+  "family": "scene",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "well-kept-secrets.vercel.app",
+      "sourceId": "wpa2",
+      "url": "https://well-kept-secrets.vercel.app/#/wpa2/1"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "wpa2",
+        "title": "WPA2 & the 4-Way Handshake",
+        "summary": "How a password becomes keys without ever crossing the air.",
+        "minutes": 12,
+        "level": "intermediate",
+        "metrics": [
+          "airLock",
+          "secretSent",
+          "eveReads"
+        ],
+        "legend": [
+          "key",
+          "sealed",
+          "tampered"
+        ],
+        "goals": [
+          {
+            "text": "How the password becomes a master key",
+            "step": 1
+          },
+          {
+            "text": "The four messages, and what each proves",
+            "step": 2
+          },
+          {
+            "text": "Why the password never crosses the air",
+            "step": 6
+          },
+          {
+            "text": "What Eve can still do with a recording",
+            "step": 7
+          },
+          {
+            "text": "KRACK, and what WPA3 changes",
+            "step": 8
+          }
+        ],
+        "steps": [
+          {
+            "short": "One password",
+            "chapter": "setup",
+            "title": "One password for the house",
+            "body": [
+              "Alice’s home network uses <b>WPA2-Personal</b>: one password, typed into every device, and stored in the router.",
+              "Each time her phone connects, the phone and the router need fresh keys for that session. They must agree them over the air, with Eve listening outside, without ever sending the password."
+            ],
+            "metrics": {
+              "airLock": "WPA2",
+              "secretSent": "—",
+              "eveReads": "—"
+            },
+            "scene": {
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Master key",
+            "chapter": "technique",
+            "title": "Stretching the password into a master key",
+            "body": [
+              "First, both sides turn the password into a 256-bit <b>master key</b>. They run it through PBKDF2: 4,096 rounds of HMAC-SHA1, with the network’s name mixed in as salt.",
+              "The rounds make every password guess cost 4,096 times more work. The salt means a table of guesses computed for one network name is useless against another."
+            ],
+            "changes": [
+              "+ a master key on each side"
+            ],
+            "metrics": {
+              "secretSent": "no"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": []
+            }
+          },
+          {
+            "short": "Message 1",
+            "chapter": "technique",
+            "title": "Message 1: the router’s random number",
+            "body": [
+              "The router starts the <b>4-way handshake</b> by sending a fresh random number, the ANonce.",
+              "It isn’t secret. Its job is to make this session’s keys different from every other session’s, even with the same password."
+            ],
+            "changes": [
+              "+ ANonce"
+            ],
+            "metrics": {},
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Message 2",
+            "chapter": "technique",
+            "title": "Message 2: the phone’s number and a seal",
+            "body": [
+              "The phone picks its own random number, the SNonce. Now it can compute the session key: the master key mixed with both random numbers and both devices’ addresses.",
+              "It sends the SNonce with a <b>seal</b> (a MIC) over the message, made with part of that session key. A phone with the wrong password would make a seal that doesn’t match."
+            ],
+            "changes": [
+              "+ SNonce",
+              "+ the session key"
+            ],
+            "metrics": {},
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Message 3",
+            "chapter": "technique",
+            "title": "Message 3: the router checks, and answers",
+            "body": [
+              "The router computes the same session key from the same ingredients and checks the phone’s seal. If it matches, the phone knows the password.",
+              "It replies with the <b>group key</b>, used for broadcasts to every device, encrypted under the session key, plus its own seal, which shows the phone that the router knows the password too."
+            ],
+            "changes": [
+              "+ the group key, sealed"
+            ],
+            "metrics": {},
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Message 4",
+            "chapter": "technique",
+            "title": "Message 4: keys installed",
+            "body": [
+              "The phone confirms with a last sealed message, and both sides install the keys. From now on every frame is encrypted and sealed with AES, and each carries a counter, so a replayed frame is rejected.",
+              "The next time the phone connects, new random numbers give a new session key."
+            ],
+            "changes": [
+              "+ AES on every frame"
+            ],
+            "metrics": {
+              "eveReads": "no"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                {
+                  "route": [
+                    "rn"
+                  ],
+                  "kind": "sealed",
+                  "rate": 0.6
+                },
+                null
+              ]
+            }
+          },
+          {
+            "short": "Never on air",
+            "chapter": "insight",
+            "title": "The password never crossed the air",
+            "body": [
+              "Eve recorded all four messages: two random numbers, a group key she can’t open, and three seals. The password, the master key and the session key never travelled.",
+              "This is the tamper-seal idea from the secret codes module used as proof: making a valid seal shows you hold the key, without showing the key."
+            ],
+            "metrics": {
+              "secretSent": "no",
+              "eveReads": "no"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Eve can test",
+            "chapter": "problem",
+            "title": "What the recording still allows",
+            "body": [
+              "But Eve now has everything needed to <b>check a guess</b>: guess a password, stretch it, mix in the two random numbers and addresses, compute the seal and compare. A match means the guess was right. She can do this at home, as fast as her hardware allows, and the router never knows.",
+              "And anyone who already knows the password, a guest or a café customer, can compute another person’s session key from a recorded handshake. WPA2-Personal has no forward secrecy."
+            ],
+            "changes": [
+              "~ Eve guesses offline"
+            ],
+            "metrics": {
+              "eveReads": "if the password is guessed"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "KRACK",
+            "chapter": "problem",
+            "title": "KRACK, 2017",
+            "body": [
+              "In October 2017 Mathy Vanhoef showed that the handshake could be turned against itself. An attacker in the middle replays message 3; the phone installs the same key again and resets its frame counter to zero.",
+              "Counters starting again means nonces used again, so the same keystream repeats, and frames can be decrypted or replayed. Some Linux and Android versions even installed a key of all zeros. Vendors shipped patches within weeks."
+            ],
+            "changes": [
+              "~ Mallory replays message 3"
+            ],
+            "metrics": {
+              "eveReads": "some frames",
+              "airLock": "WPA2, unpatched"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "replay"
+                  ],
+                  "kind": "tampered",
+                  "caption": "message 3, again",
+                  "rate": 0.6
+                }
+              ]
+            }
+          },
+          {
+            "short": "WPA3",
+            "chapter": "solution",
+            "title": "WPA3: a handshake you can’t test offline",
+            "body": [
+              "<b>WPA3-Personal</b> (2018) replaces the start of the handshake with <b>SAE</b>, a password-authenticated key exchange. Both sides prove they know the password through a Diffie–Hellman-style exchange that gives Eve nothing to check a guess against.",
+              "Each guess now needs a live attempt with the router, and each session key has forward secrecy, so knowing the password later doesn’t open old recordings. New 6 GHz Wi-Fi requires WPA3."
+            ],
+            "changes": [
+              "~ SAE replaces the password handshake"
+            ],
+            "metrics": {
+              "airLock": "WPA3",
+              "eveReads": "no"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Recap",
+            "chapter": "recap",
+            "title": "Recap",
+            "body": [
+              "WPA2-Personal stretches the password into a master key, swaps two random numbers, and proves both sides agree with seals; the password never crosses the air. But a recorded handshake lets anyone test guesses offline, and anyone with the password can open other people’s sessions.",
+              "The scorecard: the AES encryption holds, even against a quantum computer. Weak passwords bend to offline guessing, KRACK showed implementation bugs bend it, and one shared password for everyone is a people problem. WPA3 fixes the first and last."
+            ],
+            "metrics": {
+              "airLock": "WPA2",
+              "secretSent": "no",
+              "eveReads": "no"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null
+              ]
+            }
+          }
+        ]
+      },
+      "omittedExpressions": 66
+    }
+  ]
+}

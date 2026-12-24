@@ -1,0 +1,171 @@
+{
+  "lessonId": "e12",
+  "courseId": "electronics",
+  "moduleId": "resistors",
+  "order": 4,
+  "kind": "lesson",
+  "action": "new",
+  "family": "circuit",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "electronics-101-six.vercel.app",
+      "sourceId": "e12",
+      "url": "https://electronics-101-six.vercel.app/e12"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://electronics-101-six.vercel.app/e12",
+      "sourceUrl": "https://electronics-101-six.vercel.app/",
+      "routeRevalidated": true,
+      "sourceFile": "original/assets/index-D5regKeS.js",
+      "data": {
+        "id": "e12",
+        "title": "Standard values (E12)",
+        "cardTitle": "5. Standard<br />values",
+        "thumb": "e12",
+        "heading": "Standard values",
+        "lede": "Work out the resistor a circuit needs and you may get 5 kΩ — a value you won’t find in a resistor kit. Resistors are made in standard values: the E12 series has twelve in every power of ten, each about a fifth bigger than the last. Use the nearest one, or make the value you need from two: in series they add up, side by side they make less than either.",
+        "features": [
+          [
+            "resistor",
+            "Twelve values in every power of ten"
+          ],
+          [
+            "series",
+            "Join two in series or side by side"
+          ],
+          [
+            "meter",
+            "The meter, set to Ω, reads the pair"
+          ]
+        ],
+        "params": [
+          {
+            "key": "view",
+            "part": "circuit",
+            "label": "Build it",
+            "type": "choice",
+            "value": "picture",
+            "options": [
+              {
+                "value": "picture",
+                "label": "Without a breadboard",
+                "note": "Big parts and thick wires, laid out like the circuit diagram."
+              },
+              {
+                "value": "board",
+                "label": "On a breadboard",
+                "note": "The same circuit as you would really build it: a power supply, a breadboard and jumper wires."
+              }
+            ]
+          },
+          {
+            "key": "goal",
+            "part": "circuit",
+            "label": "Challenge",
+            "type": "choice",
+            "value": 5000,
+            "options": [
+              {
+                "value": 0,
+                "label": "Free choice",
+                "note": "Pick any two and see what they make."
+              },
+              {
+                "value": 5000,
+                "label": "Make 5 kΩ",
+                "note": "5 kΩ isn’t one of the standard values. Two equal resistors side by side make half of one."
+              },
+              {
+                "value": 3000,
+                "label": "Make 3 kΩ",
+                "note": "In series, two resistors add up."
+              },
+              {
+                "value": 9000,
+                "label": "Make 9 kΩ",
+                "note": "Two different values in series."
+              },
+              {
+                "value": 600,
+                "label": "Make 600 Ω",
+                "note": "Less than any resistor here: side by side."
+              }
+            ]
+          },
+          {
+            "key": "join",
+            "part": "circuit",
+            "label": "Joined",
+            "type": "choice",
+            "value": "parallel",
+            "options": [
+              {
+                "value": "series",
+                "label": "In series",
+                "note": "One after the other: R = R1 + R2."
+              },
+              {
+                "value": "parallel",
+                "label": "Side by side",
+                "note": "In parallel: R = R1 × R2 ÷ (R1 + R2)."
+              }
+            ]
+          },
+          null,
+          null
+        ],
+        "power": "meter",
+        "chart": true,
+        "callouts": [
+          {
+            "anchor": "part:r1",
+            "icon": "resistor",
+            "wide": true,
+            "title": "R1",
+            "body": "Click it to pick<br />another value.",
+            "x": -170,
+            "y": -372,
+            "w": 230,
+            "side": "bottom",
+            "at": 140,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:r2",
+            "icon": "resistor",
+            "wide": true,
+            "title": "R2",
+            "body": "Another standard<br />value.",
+            "x": -505,
+            "y": 0,
+            "w": 230,
+            "side": "right",
+            "at": 50,
+            "leg": 36,
+            "ring": true
+          },
+          {
+            "anchor": "part:meter",
+            "icon": "meter",
+            "title": "Multimeter",
+            "body": "Set to Ω, it reads<br />the pair.",
+            "x": 220,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 60,
+            "leg": 30,
+            "ring": true
+          }
+        ]
+      },
+      "omittedExpressions": 6
+    }
+  ]
+}

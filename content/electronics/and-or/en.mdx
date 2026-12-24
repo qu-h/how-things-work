@@ -1,0 +1,38 @@
+## Learning objectives
+
+Predict both LED states from S1 and S2. Explain each outcome by tracing the available paths.
+
+## Prerequisites
+
+A closed switch conducts. A lamp needs a complete loop through a power source to light.
+
+## Theory
+
+Imagine a machine that starts only when its cover is shut and someone presses start. Two contacts in series implement AND because current must pass through both.
+
+A doorbell with a button at each entrance calls for OR. Each button has its own branch between the same two points. Pressing both still completes the loop. The two independent circuits here share controls so you can compare them directly.
+
+## Step by step
+
+1. **Open both switches.** Enable the 3 V supply. Open S1 and S2 and find the gap in each possible path.
+2. **Close only S1.** Trace the upper OR branch from the battery through the LED and resistor and back. S2 still interrupts the AND circuit.
+3. **Close S2 as well.** Both LEDs light. Compare the two LED current readings.
+4. **Reopen S1.** Keep S2 closed. The lower branch sustains the OR current while the AND LED goes dark.
+
+## Experiment
+
+Start with both switches open. Try 00, 10, 11 and 01 in order, using 1 for closed. Record 1 for a lit LED and 0 for a dark one. AND gives 0, 0, 1, 0 and OR gives 0, 1, 1, 1. Turn off the supply to see what assumption the table depends on.
+
+## Common misconceptions
+
+Closing the second OR branch does not double the LED current. Both branches share one LED and one 220 Ω resistor. Contact resistance is already tiny compared with that resistor.
+
+## Glossary
+
+- **Series** contacts lie along a single path.
+- **Parallel** branches share both endpoints.
+- **LED** stands for light-emitting diode. It indicates the output here.
+
+## Model limitations
+
+The DC model uses 0.1 Ω for a closed contact and 100 MΩ for an open one. Small leakage currents can round to 0 mA. The display lights the LED at 0.1 mA and above. Contact bounce is omitted.

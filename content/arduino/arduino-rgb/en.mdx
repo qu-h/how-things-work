@@ -1,0 +1,34 @@
+## Learning objectives
+
+- Calculate the on-time fraction of each PWM channel.
+- Predict the colour produced by three light channels.
+
+## Prerequisites
+
+Know how pulse-width modulation (PWM) dims a single LED.
+
+## Theory
+
+An RGB LED contains red, green and blue emitters with a shared cathode connected to GND. D9, D10 and D11 each drive one colour through a separate 220 Ω resistor. Each channel has 256 settings. A setting of 170 keeps a channel on for two thirds of a period because 170/255 = 2/3.
+
+## Step by step
+
+1. Trace all three branches to the common cathode. Use only 5 V USB and unplug it before rewiring.
+2. Choose Purple. Compare D9 at 170 with D11 at 255. Advance 50 ms to see the wait instruction.
+3. Choose Yellow, then raise blue from 0 to 255. Watch the mix approach white.
+
+## Experiment
+
+Choose White and turn off one channel at a time, restoring White before each trial. Record the two remaining components. Removing red gives cyan.
+
+## Common misconceptions
+
+Light mixes differently from paint. Red and green light add to yellow. One shared resistor could make branch currents depend on the other channels.
+
+## Glossary
+
+RGB stands for red, green and blue. Additive mixing combines light from multiple sources.
+
+## Model limitations
+
+The model writes all channels every 100 ms and shows average duty cycles. The screen preview does not account for emitter efficiency or eye sensitivity.

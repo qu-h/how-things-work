@@ -1,0 +1,15 @@
+## Scenario
+
+An changes a name and reloads the page. The old name appears, then the new one shows up two seconds later. A leader handles writes. Two asynchronous replicas serve reads and can lag by two seconds.
+
+## Your task
+
+Trace reads by An and other users. Send all reads to the leader, then redirect only the writer’s reads. Compare CPU, save time and lost writes.
+
+## Takeaway
+
+Route the writer to the leader during the expected lag window. Leader CPU rises from 30% to 32% here. If lag varies, check that the replica has applied the required version before switching back.
+
+## Review
+
+[Replication · step 5](/en/lessons/replication/?step=own)

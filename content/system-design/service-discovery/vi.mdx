@@ -1,0 +1,46 @@
+## Mục tiêu học tập
+
+- Giải thích vì sao địa chỉ cố định trở nên lỗi thời và cách tra đích theo tên.
+- Phân biệt máy đang chạy với máy sẵn sàng và chọn nơi điều phối lưu lượng.
+
+## Kiến thức cần có
+
+Bạn cần biết địa chỉ IP xác định đích trên mạng và một dịch vụ có thể có nhiều bản chạy.
+
+## Lý thuyết
+
+Khám phá dịch vụ là quá trình tìm đích hiện tại từ tên nghiệp vụ ổn định. Sổ đăng ký lưu danh sách máy và nhận tín hiệu định kỳ. Bên gọi có thể tự chọn đích hoặc giao cho bộ cân bằng tải. Hệ thống tên miền (DNS) giúp tra địa chỉ, nhưng kết quả lưu tạm có thể cũ. Dù tra đúng địa chỉ, yêu cầu vẫn có thể lỗi nếu máy chưa sẵn sàng.
+
+## Từng bước thực hành
+
+1. Theo hai đường gọi luân phiên từ Đơn hàng.
+2. Tìm máy còn chạy nhưng không nhận yêu cầu.
+3. Phân biệt nhịp báo sống với yêu cầu thu tiền.
+4. Đếm số máy sau khi loại máy treo và thêm C.
+5. Chỉ ra nút chọn đích thay cho Đơn hàng.
+6. Dự đoán tác động khi câu trả lời DNS cũ chưa hết hạn.
+7. Tính tỷ lệ lỗi khi một trong ba máy chưa sẵn sàng.
+8. Tìm thời điểm an toàn để tăng tải cho C.
+9. Tách lỗi tra cứu khỏi lỗi thanh toán.
+10. Nêu rủi ro nếu nhiều bên gọi đồng loạt thử lại.
+11. Đếm các proxy trung gian trên tuyến tới A.
+12. Xác định nơi giới hạn tốc độ từ bên ngoài.
+13. Theo một đơn từ ứng dụng đến A và dự đoán điều cần đổi khi A dừng.
+
+## Thí nghiệm
+
+So sánh bước 2 với bước 7. Trong sáu lượt chia đều, cấu hình cũ làm hỏng ba lượt, còn máy chưa sẵn sàng làm hỏng hai lượt. Sang bước 8, số máy vẫn là ba nhưng cả ba đều phục vụ được. Việc sửa danh sách IP có đủ để chữa cả hai lỗi không?
+
+## Ngộ nhận thường gặp
+
+Nhịp báo sống chỉ cho biết máy vừa phát tín hiệu. Máy vẫn có thể thiếu kết nối tới kho dữ liệu. Cổng API ở biên cũng không tự cập nhật mọi địa chỉ nội bộ.
+
+## Thuật ngữ
+
+- Bản chạy là một tiến trình hoặc bản sao đang thực thi dịch vụ.
+- Proxy là thành phần chuyển tiếp yêu cầu. Proxy đi kèm ứng dụng còn gọi là sidecar.
+- Rút tải là ngừng nhận yêu cầu mới và chờ yêu cầu đang xử lý hoàn tất.
+
+## Giới hạn mô hình
+
+Tỷ lệ lỗi chỉ tính lời gọi nghiệp vụ. Mức 33% làm tròn từ một phần ba. Đây là các cảnh độc lập, không đo thời gian lan truyền DNS hay mô phỏng cụm đồng thuận. Đường qua proxy chỉ minh họa nhánh A.

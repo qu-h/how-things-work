@@ -1,0 +1,635 @@
+{
+  "referenceId": "cheatsheet-security",
+  "courseId": "system-design",
+  "kind": "cheatsheet",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. \"see\" values are \"<source lesson id>/<step number>\".",
+  "sources": [
+    {
+      "site": "designed-to-scale.vercel.app",
+      "sourceId": "security",
+      "url": "https://designed-to-scale.vercel.app/"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "security",
+        "module": "security",
+        "title": "Security",
+        "summary": "Proving who someone is, checking what they may do, and protecting data on the wire, on disk and in your own code.",
+        "sections": [
+          {
+            "kind": "path",
+            "title": "Defence in depth",
+            "note": "Assume each layer will fail one day, and make sure another one is behind it.",
+            "steps": [
+              {
+                "title": "Prove identity",
+                "text": "Slow salted hashes, a second factor, passkeys.",
+                "see": "authentication/2"
+              },
+              {
+                "title": "Guard the session",
+                "text": "Protected cookies, or short-lived tokens.",
+                "see": "authentication/3"
+              },
+              {
+                "title": "Check every request",
+                "text": "Is this object really the caller’s?",
+                "see": "authorization/2"
+              },
+              {
+                "title": "Least privilege",
+                "text": "Each service gets only what its job needs.",
+                "see": "authorization/9"
+              },
+              {
+                "title": "Encrypt the wire",
+                "text": "TLS outside, mutual TLS inside.",
+                "see": "encryption/2"
+              },
+              {
+                "title": "Encrypt at rest",
+                "text": "Keys in a KMS, secrets in a manager.",
+                "see": "encryption/6"
+              }
+            ]
+          },
+          {
+            "title": "Authentication",
+            "lesson": "authentication",
+            "icon": "fingerprint",
+            "tone": "blue",
+            "cards": [
+              {
+                "title": "Storing passwords",
+                "blocks": [
+                  {
+                    "list": [
+                      "Never store the password. Store a <b>hash</b>: a one-way fingerprint.",
+                      "Use a hash built for passwords: <b>argon2id</b>, bcrypt or scrypt.",
+                      "A random <b>salt</b> per user makes identical passwords look different.",
+                      "It is <b>slow</b> on purpose, about 100 ms a guess, which turns billions of guesses into years."
+                    ]
+                  },
+                  {
+                    "warn": "MD5 and SHA-256 are the wrong tool: a graphics card tries billions a second."
+                  }
+                ],
+                "see": [
+                  "authentication/1",
+                  "authentication/2"
+                ]
+              },
+              {
+                "title": "Ways in, and how to close them",
+                "span": 2,
+                "blocks": [
+                  {
+                    "table": {
+                      "head": [
+                        "Attack",
+                        "How it works",
+                        "Defence"
+                      ],
+                      "rows": [
+                        [
+                          "<b>Credential stuffing</b>",
+                          "A bot tries a billion leaked email and password pairs. About 0.5% work, because people reuse passwords",
+                          "Rate limits per account and per IP; reject breached passwords; challenge new devices"
+                        ],
+                        [
+                          "<b>Phishing</b>",
+                          "A perfect fake page relays the password and the one-time code within seconds",
+                          "Passkeys: the signature is tied to the real domain"
+                        ],
+                        [
+                          "<b>Password reset</b>",
+                          "Tokens that are guessable or never expire; a form that says “no account with that email”",
+                          "32 random bytes, single use, 15 minutes; the same reply either way; then revoke every session"
+                        ],
+                        [
+                          "<b>A stolen token</b>",
+                          "A token found in a log is as good as a password while it is valid",
+                          "Access tokens that live for minutes; refresh tokens that can be revoked"
+                        ]
+                      ]
+                    }
+                  }
+                ],
+                "see": [
+                  "authentication/4",
+                  "authentication/5",
+                  "authentication/6",
+                  "authentication/8",
+                  "authentication/11"
+                ]
+              },
+              {
+                "title": "After login",
+                "blocks": [
+                  {
+                    "p": "The service gives the browser a random <b>session id</b> in a cookie."
+                  },
+                  {
+                    "kv": [
+                      [
+                        "HttpOnly",
+                        "scripts can’t read it"
+                      ],
+                      [
+                        "Secure",
+                        "HTTPS only"
+                      ],
+                      [
+                        "SameSite",
+                        "not sent from other sites"
+                      ]
+                    ]
+                  },
+                  {
+                    "p": "Treat it like a password: long, random, never in URLs or logs, and gone at logout."
+                  }
+                ],
+                "see": [
+                  "authentication/3"
+                ]
+              },
+              {
+                "title": "A second factor",
+                "blocks": [
+                  {
+                    "table": {
+                      "head": [
+                        "Factor",
+                        "Stolen password",
+                        "Live phishing"
+                      ],
+                      "rows": [
+                        [
+                          "SMS code",
+                          "Stops it, unless the SIM is swapped",
+                          "No"
+                        ],
+                        [
+                          "App code, push",
+                          "Stops it",
+                          "No"
+                        ],
+                        [
+                          "Passkey",
+                          "Nothing to steal",
+                          "Stops it"
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "p": "A <b>passkey</b> is a key pair kept on the device. The server stores only public keys, which are useless to a thief."
+                  }
+                ],
+                "see": [
+                  "authentication/7",
+                  "authentication/8",
+                  "authentication/9"
+                ]
+              },
+              {
+                "title": "Or let a specialist do it",
+                "blocks": [
+                  {
+                    "list": [
+                      "“Sign in with Google” is <b>OpenID Connect</b>, built on OAuth 2.0.",
+                      "Your app sends the user to the identity provider, which returns a signed <b>ID token</b>: “this is Alice”.",
+                      "You verify the signature, and never see, store or leak a password.",
+                      "Companies use the same idea for single sign-on."
+                    ]
+                  }
+                ],
+                "see": [
+                  "authentication/10"
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Authorization",
+            "lesson": "authorization",
+            "icon": "keyhole",
+            "tone": "orange",
+            "cards": [
+              {
+                "title": "Check every request",
+                "blocks": [
+                  {
+                    "list": [
+                      "Logged in is not the same as allowed. Changing <code>/invoices/1042</code> to <code>1043</code> must not show another company’s invoice.",
+                      "Scope every lookup to the caller: <code>WHERE id = 1043 AND org_id = :caller_org</code>.",
+                      "Answer <b>404</b>, not 403, for other people’s objects: don’t confirm that they exist.",
+                      "<b>Deny by default:</b> an endpoint that forgets the check should fail closed."
+                    ]
+                  },
+                  {
+                    "p": "Hiding a button is not authorization. Random ids help, and are no substitute for the check."
+                  }
+                ],
+                "see": [
+                  "authorization/1",
+                  "authorization/2"
+                ]
+              },
+              {
+                "title": "A second layer",
+                "blocks": [
+                  {
+                    "list": [
+                      "<b>Allow-list writable fields.</b> Saving the whole request body lets a user add <code>\"role\": \"admin\"</code>: mass assignment.",
+                      "<b>Row-level security:</b> the database itself filters every query by the caller’s organisation, even <code>SELECT *</code>.",
+                      "<b>Audit log:</b> who saw what, when and from where. Append-only, and out of reach of the people it audits."
+                    ]
+                  },
+                  {
+                    "tip": "Assume any single check will be forgotten one day, and make sure a second one is there."
+                  }
+                ],
+                "see": [
+                  "authorization/3",
+                  "authorization/4",
+                  "authorization/12"
+                ]
+              },
+              {
+                "title": "Least privilege",
+                "blocks": [
+                  {
+                    "list": [
+                      "A component’s permissions are the <b>blast radius</b> of its bugs.",
+                      "A reports service on the admin account turns one SQL injection into a dump of every table.",
+                      "Give it a read-only account that sees the invoices view and nothing else.",
+                      "Apply it everywhere: database grants, cloud IAM roles, API scopes, staff access."
+                    ]
+                  }
+                ],
+                "see": [
+                  "authorization/8",
+                  "authorization/9"
+                ]
+              },
+              {
+                "title": "Three ways to describe who may do what",
+                "span": 2,
+                "blocks": [
+                  {
+                    "table": {
+                      "head": [
+                        "Model",
+                        "It answers",
+                        "Example"
+                      ],
+                      "rows": [
+                        [
+                          "<b>Roles</b> (RBAC)",
+                          "What may this kind of user do?",
+                          "An accountant may edit invoices but not approve them"
+                        ],
+                        [
+                          "<b>Relationships</b> (ReBAC)",
+                          "Why can this person see this thing?",
+                          "Invoice 1042 is in folder Q3, shared with team Finance, and Alice is in Finance"
+                        ],
+                        [
+                          "<b>A central policy</b>",
+                          "Where do the rules live?",
+                          "Every service asks “may Alice edit 1042?” and enforces the yes or no"
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "p": "Keep roles few and meaningful. Checks scattered as if-statements across twenty services drift apart, and nobody can say who may approve invoices."
+                  }
+                ],
+                "see": [
+                  "authorization/5",
+                  "authorization/6",
+                  "authorization/7"
+                ]
+              },
+              {
+                "title": "The confused deputy",
+                "blocks": [
+                  {
+                    "list": [
+                      "A service acting for a user runs the query with its own, wider permissions, and returns another tenant’s data.",
+                      "<b>Act as the user:</b> forward the user’s token, or exchange it for a narrower one.",
+                      "Keep the service’s own credentials for work no user asked for, such as nightly maintenance."
+                    ]
+                  }
+                ],
+                "see": [
+                  "authorization/10",
+                  "authorization/11"
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Encryption & secrets",
+            "lesson": "encryption",
+            "icon": "fileKey",
+            "tone": "violet",
+            "cards": [
+              {
+                "title": "Where to encrypt",
+                "span": 2,
+                "blocks": [
+                  {
+                    "table": {
+                      "head": [
+                        "Where",
+                        "With",
+                        "It protects against"
+                      ],
+                      "rows": [
+                        [
+                          "<b>On the wire</b>, outside",
+                          "TLS (HTTPS), with HSTS so browsers never fall back",
+                          "Anyone on the path: the Wi-Fi, the ISP, a compromised router"
+                        ],
+                        [
+                          "<b>On the wire</b>, inside",
+                          "Mutual TLS: both sides present certificates",
+                          "One compromised machine reading everything"
+                        ],
+                        [
+                          "<b>At rest</b>",
+                          "Encrypted disks, database files and backups",
+                          "A lost disk, a shared snapshot, a public bucket"
+                        ],
+                        [
+                          "<b>End to end</b>",
+                          "Keys that only the two devices hold",
+                          "A breach of the server itself"
+                        ]
+                      ]
+                    }
+                  }
+                ],
+                "see": [
+                  "encryption/1",
+                  "encryption/2",
+                  "encryption/4",
+                  "encryption/5",
+                  "encryption/11"
+                ]
+              },
+              {
+                "title": "The TLS handshake",
+                "blocks": [
+                  {
+                    "steps": [
+                      "The server shows its certificate.",
+                      "The browser checks the certificate authority’s signature.",
+                      "Both agree on fresh session keys.",
+                      "Everything after is encrypted and tamper-proof."
+                    ]
+                  },
+                  {
+                    "warn": "Certificates expire. Renew them automatically (ACME) and alert 30 days before any expiry, on every endpoint."
+                  }
+                ],
+                "see": [
+                  "encryption/2",
+                  "encryption/3"
+                ]
+              },
+              {
+                "title": "Envelope encryption",
+                "blocks": [
+                  {
+                    "list": [
+                      "A key that sits next to the data is stolen with it. Keys live in a <b>KMS</b>, which never hands out its master key.",
+                      "Data is encrypted with a <b>data key</b>, and the data key is encrypted by the KMS.",
+                      "<b>Rotation</b> is cheap: a new master key re-wraps each small data key. The data is never touched.",
+                      "Every use of a key is logged, and access can be revoked."
+                    ]
+                  }
+                ],
+                "see": [
+                  "encryption/6",
+                  "encryption/7"
+                ]
+              },
+              {
+                "title": "Secrets",
+                "blocks": [
+                  {
+                    "list": [
+                      "A secret in code ends up in repos, builds, logs and laptops. Bots find a key in a public repository within minutes.",
+                      "Deleting the line doesn’t help: it is in the git history. <b>Revoke</b> it and issue a new one.",
+                      "A <b>secrets manager</b> hands each app only what it needs, once the app has proved its identity.",
+                      "Rotate secrets, scan commits in CI, and never log them."
+                    ]
+                  }
+                ],
+                "see": [
+                  "encryption/8",
+                  "encryption/9"
+                ]
+              },
+              {
+                "title": "Better still, don’t hold it",
+                "blocks": [
+                  {
+                    "list": [
+                      "<b>Tokenize</b> card numbers: the payment provider keeps the card and returns <code>tok_4f2c</code>. Your database, logs and analytics only ever see tokens.",
+                      "<b>End-to-end encryption:</b> the server stores and forwards ciphertext. The price is that it can’t search, filter or back up readable messages."
+                    ]
+                  },
+                  {
+                    "tip": "The safest sensitive data is data you never store. Ask whether you need it before deciding how to protect it."
+                  }
+                ],
+                "see": [
+                  "encryption/10",
+                  "encryption/11"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "numbers",
+            "title": "Numbers to remember",
+            "items": [
+              {
+                "n": "≈ 100 ms",
+                "text": "per password guess, on purpose"
+              },
+              {
+                "n": "≈ 0.5%",
+                "text": "of stuffed credentials work"
+              },
+              {
+                "n": "32 bytes · 15 min",
+                "text": "a reset token: random, single use"
+              },
+              {
+                "n": "minutes",
+                "text": "an access token should live"
+              },
+              {
+                "n": "404",
+                "text": "not 403, for someone else’s object"
+              },
+              {
+                "n": "30 days",
+                "text": "of warning before a certificate expires"
+              },
+              {
+                "n": "≤ 90 days",
+                "text": "certificate lifetime, to force automation"
+              },
+              {
+                "n": "minutes",
+                "text": "until bots find a key in a public repo"
+              }
+            ]
+          },
+          {
+            "kind": "lookup",
+            "title": "If you see this",
+            "table": {
+              "head": [
+                "You see",
+                "Likely cause",
+                "Reach for"
+              ],
+              "rows": [
+                [
+                  "A leaked backup exposes every password",
+                  "Passwords stored as text, or with a fast hash",
+                  "argon2id or bcrypt, salted",
+                  {
+                    "see": [
+                      "authentication/1"
+                    ]
+                  }
+                ],
+                [
+                  "Thousands of accounts taken over, with no flaw in your code",
+                  "Credential stuffing with reused passwords",
+                  "Rate limits, breach checks, a second factor",
+                  {
+                    "see": [
+                      "authentication/5"
+                    ]
+                  }
+                ],
+                [
+                  "People with one-time codes still get phished",
+                  "A fake page relays the code in real time",
+                  "Passkeys",
+                  {
+                    "see": [
+                      "authentication/8"
+                    ]
+                  }
+                ],
+                [
+                  "An attacker is still signed in weeks after a leak",
+                  "Tokens that never expire",
+                  "Short-lived access tokens; revocable refresh tokens",
+                  {
+                    "see": [
+                      "authentication/11"
+                    ]
+                  }
+                ],
+                [
+                  "Changing an id in the URL shows someone else’s data",
+                  "No ownership check",
+                  "Scope every query to the caller; deny by default",
+                  {
+                    "see": [
+                      "authorization/1"
+                    ]
+                  }
+                ],
+                [
+                  "A user made themselves an admin",
+                  "Mass assignment",
+                  "An allow-list of writable fields",
+                  {
+                    "see": [
+                      "authorization/3"
+                    ]
+                  }
+                ],
+                [
+                  "One injection bug dumped every table",
+                  "A service running with admin credentials",
+                  "Least privilege",
+                  {
+                    "see": [
+                      "authorization/8"
+                    ]
+                  }
+                ],
+                [
+                  "A report includes another tenant’s rows",
+                  "A confused deputy",
+                  "Act as the user; row-level security",
+                  {
+                    "see": [
+                      "authorization/10"
+                    ]
+                  }
+                ],
+                [
+                  "A password read on café Wi-Fi",
+                  "Plain HTTP",
+                  "TLS everywhere, with HSTS",
+                  {
+                    "see": [
+                      "encryption/1"
+                    ]
+                  }
+                ],
+                [
+                  "A full-page browser warning at 3 a.m.",
+                  "An expired certificate",
+                  "Automatic renewal; expiry alerts",
+                  {
+                    "see": [
+                      "encryption/3"
+                    ]
+                  }
+                ],
+                [
+                  "A public bucket leaked customer data",
+                  "Unencrypted backups",
+                  "Encryption at rest, with keys in a KMS",
+                  {
+                    "see": [
+                      "encryption/5"
+                    ]
+                  }
+                ],
+                [
+                  "An API key abused minutes after a commit",
+                  "A secret in the code",
+                  "Revoke it; a secrets manager; scanners in CI",
+                  {
+                    "see": [
+                      "encryption/8"
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

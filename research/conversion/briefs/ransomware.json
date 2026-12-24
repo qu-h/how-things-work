@@ -1,0 +1,389 @@
+{
+  "lessonId": "ransomware",
+  "courseId": "security",
+  "moduleId": "infrastructure",
+  "order": 6,
+  "kind": "lesson",
+  "action": "new",
+  "family": "scene",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "well-kept-secrets.vercel.app",
+      "sourceId": "ransomware",
+      "url": "https://well-kept-secrets.vercel.app/#/ransomware/1"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "ransomware",
+        "title": "Ransomware Meets the Real World",
+        "summary": "WannaCry, Colonial Pipeline and Change Healthcare: when locked files stop hospitals and fuel.",
+        "minutes": 13,
+        "level": "intermediate",
+        "metrics": [
+          "filesLocked",
+          "backups"
+        ],
+        "legend": [
+          "req",
+          "letter",
+          "malware",
+          "coin",
+          "card"
+        ],
+        "goals": [
+          {
+            "text": "How locked files stop real-world services",
+            "step": 3
+          },
+          {
+            "text": "Why one password was enough, twice",
+            "step": 7
+          },
+          {
+            "text": "What double extortion adds",
+            "step": 8
+          },
+          {
+            "text": "Why offline backups and MFA matter most",
+            "step": 11
+          }
+        ],
+        "steps": [
+          {
+            "short": "Ransomware",
+            "chapter": "setup",
+            "title": "Strong encryption, turned around",
+            "body": [
+              "Ransomware encrypts an organisation’s files and sells back the key. The encryption is the same strong maths this course has praised all along, which is exactly the problem: without the key, the files are gone.",
+              "The target isn’t the data so much as the work it allows. A hospital that can’t open patient records, or a pipeline that can’t bill for fuel, is under pressure to pay fast."
+            ],
+            "metrics": {
+              "filesLocked": "0",
+              "backups": "nightly, on the network"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "WannaCry",
+            "chapter": "problem",
+            "title": "WannaCry spreads itself",
+            "body": [
+              "On 12 May 2017 WannaCry spread around the world on its own, with no clicking needed. It used <b>EternalBlue</b>, an exploit for a Windows flaw that had been stolen from the US National Security Agency and leaked by a group called the Shadow Brokers on 14 April.",
+              "Microsoft had released the patch, MS17-010, on 14 March: 59 days before the attack. Every computer that hadn’t installed it was open. Europol counted over 200,000 victims in at least 150 countries."
+            ],
+            "changes": [
+              "+ Mallory",
+              "~ the VPN becomes unpatched Windows"
+            ],
+            "metrics": {
+              "filesLocked": "over 200,000 victims",
+              "backups": "nightly, on the network"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "The NHS",
+            "chapter": "problem",
+            "title": "Appointments cancelled",
+            "body": [
+              "In England, at least 80 of the NHS’s 236 hospital trusts were affected: 34 infected and locked out of devices, 46 disrupted. So were 603 GP practices and other NHS organisations. Five emergency departments had to send patients elsewhere.",
+              "About 19,000 appointments were cancelled, according to the National Audit Office. The government later put the cost at £92 million: £19 million in lost output and £73 million in IT costs."
+            ],
+            "metrics": {
+              "filesLocked": "80 NHS trusts, 603 practices",
+              "backups": "nightly, on the network"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                {
+                  "route": [
+                    "pcs"
+                  ],
+                  "kind": "req",
+                  "caption": "records?",
+                  "rate": 0.25
+                }
+              ]
+            }
+          },
+          {
+            "short": "Kill switch",
+            "chapter": "insight",
+            "title": "Stopped by luck",
+            "body": [
+              "On the evening of 12 May a security researcher noticed that WannaCry checked a web address that nobody had registered. He registered it, and that tripped a kill switch built into the code: new infections stopped spreading.",
+              "On 19 December 2017 the UK and US governments attributed WannaCry to North Korea. The lesson stuck: the fix had been available for 59 days, and luck, not patching, ended the outbreak."
+            ],
+            "metrics": {
+              "filesLocked": "spread stopped",
+              "backups": "nightly, on the network"
+            },
+            "scene": {
+              "entities": {},
+              "links": {
+                "in": {
+                  "style": "cut"
+                }
+              },
+              "flows": []
+            }
+          },
+          {
+            "short": "Colonial",
+            "chapter": "problem",
+            "title": "A pipeline stops",
+            "body": [
+              "Just before 5 a.m. on 7 May 2021, Colonial Pipeline found ransomware on its business network. Its pipeline runs 5,500 miles and carries about 45% of the fuel used on the US East Coast. The company shut the whole pipeline down; it began restarting on the evening of 12 May.",
+              "Colonial paid the gang, DarkSide, 75 bitcoin, about $4.4 million. On 7 June the US Justice Department announced it had seized back 63.7 of them, about $2.3 million."
+            ],
+            "changes": [
+              "~ the hospital becomes Colonial Pipeline"
+            ],
+            "metrics": {
+              "filesLocked": "Colonial’s business network",
+              "backups": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {
+                "pipe": {
+                  "style": "cut"
+                },
+                "pipe2": {
+                  "style": "cut"
+                }
+              },
+              "flows": [
+                null,
+                {
+                  "route": [
+                    "out"
+                  ],
+                  "kind": "coin",
+                  "caption": "75 BTC",
+                  "rate": 0.3
+                }
+              ]
+            }
+          },
+          {
+            "short": "One password",
+            "chapter": "problem",
+            "title": "An old VPN account, no MFA",
+            "body": [
+              "The way in was a legacy VPN account protected only by a password, with no multi-factor authentication, Colonial’s chief executive told the US Senate on 8 June 2021. Investigators later found the password in a batch of leaked credentials, though how the attackers got it isn’t known.",
+              "Small numbers show the gap. With one factor, Mallory needs one secret. With MFA she needs that password and the employee’s phone or security key, which a leaked list doesn’t contain."
+            ],
+            "metrics": {
+              "filesLocked": "Colonial’s business network",
+              "backups": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {
+                "pipe": {
+                  "style": "cut"
+                },
+                "pipe2": {
+                  "style": "cut"
+                }
+              },
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Change",
+            "chapter": "problem",
+            "title": "Change Healthcare, 2024",
+            "body": [
+              "On 12 February 2024 criminals logged in to a Change Healthcare remote-access portal with stolen credentials. The portal had no multi-factor authentication, UnitedHealth’s chief executive told the Senate. Nine days later, on 21 February, the ALPHV gang set off its ransomware.",
+              "Change handles insurance claims and payments for a huge share of US healthcare, so pharmacies and clinics couldn’t process claims normally; it was 7 March before 99% of pharmacies could again. UnitedHealth paid a $22 million ransom and advanced more than $1 billion to providers."
+            ],
+            "changes": [
+              "~ Colonial becomes Change Healthcare"
+            ],
+            "metrics": {
+              "filesLocked": "Change Healthcare’s systems",
+              "backups": "nightly, on the network"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Double",
+            "chapter": "insight",
+            "title": "Steal first, then encrypt",
+            "body": [
+              "Gangs now copy the data out before they encrypt it, then threaten to publish it if the victim doesn’t pay. CISA calls this <b>double extortion</b>. Restoring from backups gets the work going again, but it doesn’t get the data back from the criminals.",
+              "Change Healthcare’s stolen data covered 192.7 million people, the final count it gave US regulators in July 2025: well over half the US population."
+            ],
+            "metrics": {
+              "filesLocked": "Change Healthcare’s systems",
+              "backups": "nightly, on the network"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "out"
+                  ],
+                  "kind": "card",
+                  "caption": "patient data",
+                  "rate": 0.35
+                },
+                null
+              ]
+            }
+          },
+          {
+            "short": "Backups",
+            "chapter": "problem",
+            "title": "They go for the backups too",
+            "body": [
+              "Attackers know backups are the way out, so they look for them before setting off the ransomware. A backup the network can reach, on a server or a drive that stays plugged in, gets encrypted along with everything else.",
+              "Then the victim has two copies of everything, both locked. Paying starts to look like the only option, which is the point."
+            ],
+            "changes": [
+              "~ back to the hospital"
+            ],
+            "metrics": {
+              "filesLocked": "every PC and server",
+              "backups": "encrypted too"
+            },
+            "scene": {
+              "entities": {},
+              "links": {
+                "bk": {
+                  "style": "infected"
+                }
+              },
+              "flows": [
+                null,
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Offline",
+            "chapter": "solution",
+            "title": "A copy they can’t reach",
+            "body": [
+              "CISA’s first piece of advice: “Maintain offline, encrypted backups of critical data,” and test restoring them. A copy that isn’t connected can’t be encrypted by anything on the network, however far in Mallory gets.",
+              "Small numbers make the trade plain. If last night’s offline copy is intact, the worst case is a day of lost work, not a ransom. That only holds if restoring has been practised: an untested backup is a hope."
+            ],
+            "changes": [
+              "+ an offline copy, not connected"
+            ],
+            "metrics": {
+              "filesLocked": "every PC and server",
+              "backups": "offline copy: intact"
+            },
+            "scene": {
+              "entities": {},
+              "links": {
+                "bk": {
+                  "style": "infected"
+                }
+              },
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Defences",
+            "chapter": "solution",
+            "title": "Close the doors they used",
+            "body": [
+              "Each case had a plain way in. CISA’s guide answers each: “Implement phishing-resistant MFA for all services” (Colonial and Change), “Regularly patch and update software” (WannaCry’s 59 days), and segment the network so one break-in can’t reach everything.",
+              "With MFA on the VPN, the leaked password alone opens nothing; with the patch, EternalBlue finds no hole; with segments, the business network’s ransomware can’t reach the pipeline’s controls."
+            ],
+            "changes": [
+              "− the ransom note"
+            ],
+            "metrics": {
+              "filesLocked": "0",
+              "backups": "offline copy: intact"
+            },
+            "scene": {
+              "entities": {},
+              "links": {
+                "in": {
+                  "style": "cut"
+                }
+              },
+              "flows": [
+                null,
+                null,
+                {
+                  "route": [
+                    "in"
+                  ],
+                  "kind": "malware",
+                  "caption": "password: not enough",
+                  "rate": 0.25
+                }
+              ]
+            }
+          },
+          {
+            "short": "Recap",
+            "chapter": "recap",
+            "title": "Recap",
+            "body": [
+              "Ransomware turns strong encryption against its owner, aiming to stop real work. WannaCry used a stolen NSA exploit 59 days after the patch was out and cancelled about 19,000 NHS appointments. Colonial Pipeline and Change Healthcare both began with one account that had no MFA, and gangs now steal data before encrypting it. Phishing-resistant MFA, fast patching, segmentation, and offline backups you’ve practised restoring are the defences.",
+              "The scorecard: brute force and quantum hold; the encryption is the part that works. Bugs break it, from EternalBlue to slow patching. People break it, with one password and no MFA, twice. AI bends it further with faster phishing and intrusion."
+            ],
+            "metrics": {
+              "filesLocked": "0",
+              "backups": "offline copy: intact"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          }
+        ]
+      },
+      "omittedExpressions": 82
+    }
+  ]
+}

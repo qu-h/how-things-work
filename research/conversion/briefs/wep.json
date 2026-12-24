@@ -1,0 +1,323 @@
+{
+  "lessonId": "wep",
+  "courseId": "security",
+  "moduleId": "wifi",
+  "order": 2,
+  "kind": "lesson",
+  "action": "new",
+  "family": "scene",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "well-kept-secrets.vercel.app",
+      "sourceId": "wep",
+      "url": "https://well-kept-secrets.vercel.app/#/wep/1"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "wep",
+        "title": "WEP: Broken by Design",
+        "summary": "The first Wi-Fi lock, and how it fell in a minute.",
+        "minutes": 11,
+        "level": "intermediate",
+        "metrics": [
+          "airLock",
+          "ivRepeats",
+          "malloryChanges"
+        ],
+        "legend": [
+          "sealed",
+          "tampered"
+        ],
+        "goals": [
+          {
+            "text": "How WEP encrypts a frame",
+            "step": 1
+          },
+          {
+            "text": "Why a 24-bit IV repeats so soon",
+            "step": 3
+          },
+          {
+            "text": "Why a checksum is not a seal",
+            "step": 4
+          },
+          {
+            "text": "How the key itself leaked",
+            "step": 5
+          },
+          {
+            "text": "What WPA and WPA2 changed",
+            "step": 8
+          }
+        ],
+        "steps": [
+          {
+            "short": "The first lock",
+            "chapter": "setup",
+            "title": "The first Wi-Fi lock",
+            "body": [
+              "A shop’s card terminal sends payments over Wi-Fi to the back office. The first Wi-Fi standard, in 1997, came with a lock called <b>WEP</b>, “Wired Equivalent Privacy”: one shared key, typed into every device, encrypting every frame.",
+              "The name promised privacy as good as a cable. Within four years it was clear WEP offered much less."
+            ],
+            "metrics": {
+              "airLock": "WEP",
+              "ivRepeats": "—",
+              "malloryChanges": "—"
+            },
+            "scene": {
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Keystream",
+            "chapter": "technique",
+            "title": "A stream of key bytes",
+            "body": [
+              "WEP uses <b>RC4</b>, a stream cipher. RC4 turns the key into a long run of random-looking bytes, the <b>keystream</b>, and each frame is XORed with it bit by bit.",
+              "XOR with the same keystream again and the original comes back. That only stays safe if no keystream is ever used twice, as the one-time pad showed."
+            ],
+            "changes": [
+              "+ RC4 keystream"
+            ],
+            "metrics": {},
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "The IV",
+            "chapter": "technique",
+            "title": "A number to vary the keystream",
+            "body": [
+              "Every frame would use the same keystream if the key alone fed RC4. So WEP puts a 24-bit <b>initialisation vector</b> (IV) in front of the key, a different one per frame, and sends the IV in the clear so the receiver can rebuild the keystream.",
+              "Change the IV and the keystream changes. The question is how many different IVs there are."
+            ],
+            "changes": [
+              "+ a 24-bit IV on each frame"
+            ],
+            "metrics": {},
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Repeats",
+            "chapter": "problem",
+            "title": "The IV runs out",
+            "body": [
+              "24 bits allow 16,777,216 IVs. That sounds like plenty, but by the birthday effect from the hashing lesson there’s a 50% chance two frames share an IV after only about 4,800 frames, a few seconds on a busy network.",
+              "Two frames with the same IV used the same keystream. XOR the two ciphertexts and the keystream cancels out, leaving the two plaintexts XORed together, which known parts of the frames quickly unpick."
+            ],
+            "changes": [
+              "+ Eve collects frames"
+            ],
+            "metrics": {
+              "ivRepeats": "every ~4,800 frames"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Fake seal",
+            "chapter": "problem",
+            "title": "A checksum is not a seal",
+            "body": [
+              "To catch changed frames WEP adds a <b>CRC-32</b>, a checksum built to spot radio noise, then encrypts it with the frame. A CRC has no key, and the way it changes is predictable: flip some bits in the frame and you can work out exactly which bits of the CRC flip too.",
+              "Because XOR encryption passes bit flips straight through, Mallory can flip bits in an encrypted frame and fix its encrypted CRC, without knowing the key. The tamper seals lesson’s point: a seal needs a key."
+            ],
+            "changes": [
+              "~ Mallory changes frames in flight"
+            ],
+            "metrics": {
+              "malloryChanges": "yes"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "tr"
+                  ],
+                  "kind": "sealed",
+                  "rate": 0.7
+                },
+                {
+                  "route": [
+                    "ro"
+                  ],
+                  "kind": "tampered",
+                  "caption": "changed frame",
+                  "rate": 0.7
+                },
+                {
+                  "route": [
+                    "inject"
+                  ],
+                  "kind": "tampered",
+                  "rate": 0.6
+                }
+              ]
+            }
+          },
+          {
+            "short": "Key leaks",
+            "chapter": "problem",
+            "title": "The key itself leaks",
+            "body": [
+              "In August 2001 Scott Fluhrer, Itsik Mantin and Adi Shamir showed something worse. Because WEP puts the IV, which everyone sees, right in front of the key, some IVs make RC4’s first output bytes depend on single bytes of the key.",
+              "Each of those frames gives a small hint. Collect enough hints and the shared key falls out byte by byte. Free tools to do it appeared within weeks."
+            ],
+            "changes": [
+              "~ hints about the key pile up"
+            ],
+            "metrics": {
+              "ivRepeats": "every ~4,800 frames",
+              "malloryChanges": "yes"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "In a minute",
+            "chapter": "problem",
+            "title": "In about a minute",
+            "body": [
+              "In 2007 Erik Tews, Ralf-Philipp Weinmann and Andrei Pyshkin refined the attack: about 40,000 frames give a 50% chance of recovering a 104-bit WEP key.",
+              "WEP also had no protection against replayed frames, so an attacker can resend one captured request and the network keeps answering, producing frames on demand. Whole key recovery took about a minute."
+            ],
+            "changes": [
+              "~ a replayed request makes frames on demand"
+            ],
+            "metrics": {
+              "ivRepeats": "on demand"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "TJX",
+            "chapter": "problem",
+            "title": "TJX, 2005",
+            "body": [
+              "In July 2005 attackers got in through a store’s WEP-protected Wi-Fi; the Wall Street Journal reported it was a Marshalls near St Paul, Minnesota. From the store they reached the central systems of its parent company, TJX.",
+              "When TJX disclosed the breach in 2007, it counted 45.7 million card numbers stolen over about 18 months. The ringleader, Albert Gonzalez, was sentenced in March 2010 to 20 years in prison."
+            ],
+            "changes": [
+              "~ from a car park to head office"
+            ],
+            "metrics": {
+              "airLock": "WEP"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "WPA, WPA2",
+            "chapter": "solution",
+            "title": "The replacements",
+            "body": [
+              "<b>WPA</b> (2003) was a stopgap that ran on old WEP hardware: a fresh key for every frame, a counter that rejects replays, and a real keyed check instead of the CRC.",
+              "<b>WPA2</b> (2004) replaced RC4 with AES in a proper authenticated mode, the AEAD idea from the block modes lesson. From 2006 every new Wi-Fi certified device had to support it. WEP was retired."
+            ],
+            "changes": [
+              "~ WEP replaced by WPA2"
+            ],
+            "metrics": {
+              "airLock": "WPA2",
+              "ivRepeats": "no",
+              "malloryChanges": "detected"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Lessons",
+            "chapter": "insight",
+            "title": "Every mistake, already in this course",
+            "body": [
+              "WEP had a decent cipher and a check, and still failed, because of how they were put together. A nonce too short to stay unique. A checksum used as a seal. A public value placed where it leaked the key. No defence against replays. One key shared by everyone.",
+              "Each is a lesson from the secret codes module. Cryptography breaks at the joins far more often than in the maths."
+            ],
+            "metrics": {},
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Recap",
+            "chapter": "recap",
+            "title": "Recap",
+            "body": [
+              "WEP XORed frames with an RC4 keystream chosen by a 24-bit IV. IVs repeated within seconds, the CRC let anyone change frames, and some IVs leaked the key until it could be recovered in about a minute. TJX lost 45.7 million card numbers through a store’s WEP network.",
+              "The scorecard: it breaks on every technical line long before a quantum computer or a lucky guess is needed, and one key typed into every till bends it further. WPA2 and AES replaced it; if a device still offers WEP, it offers no protection."
+            ],
+            "metrics": {
+              "airLock": "WPA2",
+              "ivRepeats": "no",
+              "malloryChanges": "detected"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          }
+        ]
+      },
+      "omittedExpressions": 57
+    }
+  ]
+}

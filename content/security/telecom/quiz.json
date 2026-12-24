@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "telecom",
+  "questions": [
+    {
+      "id": "area",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Ở bước 3 ai nhận SMS khi vị trí bị lộ?",
+        "en": "Who receives the text during the location leak in step 3?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Alice",
+            "en": "Alice"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Bên lạ",
+            "en": "Outsider"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Không ai",
+            "en": "Nobody"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Tiết lộ vùng phục vụ chưa làm đổi đích tin nhắn.",
+        "en": "Disclosing the serving area has not changed delivery."
+      }
+    },
+    {
+      "id": "sim",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Tình huống nào có thể xảy ra dù báo hiệu được lọc đúng?",
+        "en": "Which incident remains possible despite correct signaling filters?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Yêu cầu bị chặn vẫn được chấp nhận",
+            "en": "A blocked request is accepted"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Cấp lại SIM nhầm người",
+            "en": "SIM issued to the wrong person"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Khóa truy cập tự chuyển thành SMS",
+            "en": "A passkey turns into a text"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Cấp lại SIM phụ thuộc quy trình xác minh thuê bao riêng.",
+        "en": "SIM replacement depends on a separate subscriber verification process."
+      }
+    },
+    {
+      "id": "backup",
+      "type": "single-choice",
+      "objectiveIds": [
+        "defense"
+      ],
+      "prompt": {
+        "vi": "Cách nào giảm phụ thuộc vào SMS khi mất máy?",
+        "en": "What reduces reliance on SMS after phone loss?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Gửi hai SMS",
+            "en": "Send two texts"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Dùng SMS làm cách duy nhất",
+            "en": "Require SMS alone"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Chuẩn bị khóa độc lập và bỏ khôi phục chỉ bằng SMS",
+            "en": "Keep an independent key and remove SMS-only recovery"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Khóa dự phòng vẫn dùng được khi số điện thoại bị chuyển sang SIM khác.",
+        "en": "The backup key remains usable if the number moves to another SIM."
+      }
+    }
+  ]
+}

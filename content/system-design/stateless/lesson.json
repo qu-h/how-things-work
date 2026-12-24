@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "stateless",
+  "slug": "stateless",
+  "courseId": "system-design",
+  "moduleId": "scaling",
+  "order": 3,
+  "title": {
+    "vi": "Dịch vụ không lưu trạng thái cục bộ",
+    "en": "Stateless Services"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 10,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "stateless",
+  "parameters": [],
+  "steps": [
+    "login",
+    "rotate",
+    "sticky",
+    "crash",
+    "shared",
+    "failover",
+    "token",
+    "disk",
+    "objects",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "mechanism",
+      "text": {
+        "vi": "Dự đoán khi nào đổi máy sẽ làm mất phiên.",
+        "en": "Predict when switching servers breaks a session."
+      }
+    },
+    {
+      "id": "tradeoffs",
+      "text": {
+        "vi": "Chọn nơi lưu danh tính, giỏ hàng và tệp khi mở rộng hệ thống.",
+        "en": "Choose where to keep identity, cart data and files as a service scales."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — Stateless Services",
+      "url": "https://designed-to-scale.vercel.app/#/stateless/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "The Twelve-Factor App — VI. Processes",
+      "url": "https://12factor.net/processes",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

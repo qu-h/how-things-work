@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "closed-loop",
+  "slug": "closed-loop",
+  "courseId": "electronics",
+  "moduleId": "basics",
+  "order": 1,
+  "title": {
+    "vi": "Mạch kín và mạch hở",
+    "en": "Open and closed circuits"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 8,
+  "prerequisites": [],
+  "renderer": "2d",
+  "simulationId": "closed-loop",
+  "parameters": [
+    {
+      "id": "closed",
+      "type": "toggle",
+      "default": false,
+      "label": {
+        "vi": "Đóng công tắc",
+        "en": "Close switch"
+      }
+    },
+    {
+      "id": "cut",
+      "type": "select",
+      "default": "none",
+      "label": {
+        "vi": "Ngắt dây",
+        "en": "Cut a wire"
+      },
+      "options": [
+        {
+          "value": "none",
+          "label": {
+            "vi": "Không ngắt",
+            "en": "No cut"
+          }
+        },
+        {
+          "value": "supply",
+          "label": {
+            "vi": "Dây đi (trước đèn)",
+            "en": "Supply wire (before the lamp)"
+          }
+        },
+        {
+          "value": "return",
+          "label": {
+            "vi": "Dây về (sau đèn)",
+            "en": "Return wire (after the lamp)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "voltage",
+      "type": "slider",
+      "unit": "V",
+      "label": {
+        "vi": "Điện áp pin",
+        "en": "Battery voltage"
+      },
+      "min": 1,
+      "max": 9,
+      "step": 1,
+      "default": 6
+    }
+  ],
+  "steps": [
+    "close",
+    "break",
+    "gap",
+    "experiment"
+  ],
+  "learningObjectives": [
+    {
+      "id": "loop",
+      "text": {
+        "vi": "Giải thích vì sao đèn chỉ sáng khi vòng dẫn điện khép kín.",
+        "en": "Explain why a lamp lights only when the conducting loop is complete."
+      }
+    },
+    {
+      "id": "gap",
+      "text": {
+        "vi": "Phân biệt dòng điện và điện áp tại một chỗ hở.",
+        "en": "Tell current and voltage apart at a break in the circuit."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "College Physics 20.1 — Current",
+      "url": "https://pressbooks.bccampus.ca/collegephysics/chapter/current/",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "College Physics 20.2 — Ohm’s Law: Resistance and Simple Circuits",
+      "url": "https://pressbooks.bccampus.ca/collegephysics/chapter/ohms-law-resistance-and-simple-circuits/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

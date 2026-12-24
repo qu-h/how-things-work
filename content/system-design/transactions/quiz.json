@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "transactions",
+  "questions": [
+    {
+      "id": "count",
+      "type": "single-choice",
+      "objectiveIds": [
+        "race"
+      ],
+      "prompt": {
+        "vi": "Cả hai đọc 1 rồi cùng ghi 0 và phát vé. Có bao nhiêu vé?",
+        "en": "Both read 1, write 0 and issue tickets. How many tickets exist?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "0",
+            "en": "0"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "1",
+            "en": "1"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "2",
+            "en": "2"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Mỗi máy phát một vé dù bộ đếm cuối bằng 0.",
+        "en": "Each server issues a ticket despite a final counter of zero."
+      }
+    },
+    {
+      "id": "stale",
+      "type": "single-choice",
+      "objectiveIds": [
+        "guard"
+      ],
+      "prompt": {
+        "vi": "Hàng đã sang phiên bản 9. Lệnh yêu cầu bản 8 sửa được mấy hàng?",
+        "en": "The row is at version 9. How many rows can a write requiring version 8 change?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "0",
+            "en": "0"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "1",
+            "en": "1"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "2",
+            "en": "2"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Điều kiện phiên bản sai nên Ben cần đọc lại.",
+        "en": "The version predicate fails, so Ben must reload."
+      }
+    },
+    {
+      "id": "expiry",
+      "type": "single-choice",
+      "objectiveIds": [
+        "hold"
+      ],
+      "prompt": {
+        "vi": "Thanh toán về sau khi chỗ đã chuyển cho Ben. Làm gì với xác nhận của Ana?",
+        "en": "Payment returns after the hold passes to Ben. What should happen to Ana’s confirmation?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Ghi đè Ben",
+            "en": "Overwrite Ben"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Từ chối và đối soát thanh toán",
+            "en": "Reject and reconcile payment"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Phát thêm vé",
+            "en": "Issue another ticket"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Giao dịch cuối phải kiểm tra lại chủ chỗ và hạn giữ.",
+        "en": "The final transaction must recheck ownership and expiry."
+      }
+    }
+  ]
+}

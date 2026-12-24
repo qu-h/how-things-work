@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "tamper-seals",
+  "slug": "tamper-seals",
+  "courseId": "security",
+  "moduleId": "secret-codes",
+  "order": 5,
+  "title": {
+    "vi": "Dấu niêm phong phát hiện sửa đổi",
+    "en": "Tamper Seals"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 12,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "tamper-seals",
+  "parameters": [],
+  "steps": [
+    "privacy",
+    "digest",
+    "mac",
+    "design",
+    "hmac",
+    "verify",
+    "replay",
+    "ordering",
+    "aead",
+    "identity",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "seal",
+      "text": {
+        "vi": "Phân biệt giá trị băm, HMAC và mã hóa có xác thực.",
+        "en": "Distinguish a digest, HMAC and authenticated encryption."
+      }
+    },
+    {
+      "id": "decision",
+      "text": {
+        "vi": "Giải thích vì sao ngân hàng từ chối lệnh trùng và giới hạn của khóa chung.",
+        "en": "Explain duplicate rejection and the limits of a shared key."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — Tamper Seals",
+      "url": "https://well-kept-secrets.vercel.app/#/tamper-seals/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "RFC 2104 — HMAC: Keyed-Hashing for Message Authentication",
+      "url": "https://www.rfc-editor.org/rfc/rfc2104.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

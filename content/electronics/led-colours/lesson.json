@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "led-colours",
+  "slug": "led-colours",
+  "courseId": "electronics",
+  "moduleId": "leds-diodes",
+  "order": 2,
+  "title": {
+    "vi": "Màu LED và điện áp thuận",
+    "en": "LED colour and forward voltage"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 7,
+  "prerequisites": [
+    "led-polarity"
+  ],
+  "renderer": "2d",
+  "simulationId": "led-colours",
+  "parameters": [
+    {
+      "id": "color",
+      "type": "select",
+      "default": "red",
+      "label": {
+        "vi": "Màu LED",
+        "en": "LED colour"
+      },
+      "options": [
+        {
+          "value": "red",
+          "label": {
+            "vi": "Đỏ",
+            "en": "Red"
+          }
+        },
+        {
+          "value": "orange",
+          "label": {
+            "vi": "Cam",
+            "en": "Orange"
+          }
+        },
+        {
+          "value": "yellow",
+          "label": {
+            "vi": "Vàng",
+            "en": "Yellow"
+          }
+        },
+        {
+          "value": "green",
+          "label": {
+            "vi": "Lục",
+            "en": "Green"
+          }
+        },
+        {
+          "value": "blue",
+          "label": {
+            "vi": "Lam",
+            "en": "Blue"
+          }
+        },
+        {
+          "value": "white",
+          "label": {
+            "vi": "Trắng",
+            "en": "White"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cells",
+      "type": "select",
+      "default": "two",
+      "label": {
+        "vi": "Điện áp nguồn",
+        "en": "Supply voltage"
+      },
+      "options": [
+        {
+          "value": "two",
+          "label": {
+            "vi": "3 V",
+            "en": "3 V"
+          }
+        },
+        {
+          "value": "three",
+          "label": {
+            "vi": "4,5 V",
+            "en": "4.5 V"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    "red",
+    "blue",
+    "raise"
+  ],
+  "learningObjectives": [
+    {
+      "id": "red",
+      "text": {
+        "vi": "Tính dòng từ điện áp trên điện trở.",
+        "en": "Calculate current from the resistor drop."
+      }
+    },
+    {
+      "id": "blue",
+      "text": {
+        "vi": "So sánh dòng qua các màu LED.",
+        "en": "Compare current across LED colours."
+      }
+    },
+    {
+      "id": "raise",
+      "text": {
+        "vi": "Dự đoán tác dụng của tăng điện áp.",
+        "en": "Predict the effect of raising supply voltage."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Electronics 101 — Colours and volts",
+      "url": "https://electronics-101-six.vercel.app/led-colours",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Adafruit — All About LEDs: Forward Voltage and KVL",
+      "url": "https://learn.adafruit.com/all-about-leds/forward-voltage-and-kvl",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

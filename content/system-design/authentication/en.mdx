@@ -1,0 +1,42 @@
+## Learning objectives
+
+Explain password verification and session issuance. Compare throttling, additional codes and passkeys.
+
+## Prerequisites
+
+Know that browsers send requests to servers. A cookie is a small piece of data a browser keeps for a site.
+
+## Theory
+
+Alice can prove her identity once and use a session ID across requests. The two secrets have different lifetimes. The server only needs a slow hash to verify a password, while a live session ID can directly represent Alice. This makes logs and recovery paths part of the security boundary.
+
+## Step by step
+
+1. **Readable passwords.** Trace the write to the account store and predict what losing a copy reveals.
+2. **Slow hashing.** Compare the exposed records for two accounts with matching passwords and different salts.
+3. **Issue a session.** Identify what the browser sends on the next page view.
+4. **Account recovery.** Predict the outcome of reopening a redeemed link.
+5. **Password reuse.** Record the baseline before throttling.
+6. **Throttle attempts.** Calculate the ratio between consecutive success rates.
+7. **Second factor.** Identify the missing evidence despite a correct password.
+8. **Limits of typed codes.** Explain why the rate stays at zero as the risk changes.
+9. **Passkeys.** Locate the key the server can retain.
+10. **Federated sign-in.** Identify who performs the initial identity check.
+11. **Session token in logs.** Distinguish account-store exposure from log exposure.
+12. **Protect the lifecycle.** Trace the path from provider to browser and name where the session ends.
+
+## Experiment
+
+Pause at step 5. For 10,000 pairs, predict successes at steps 6 and 7. The three rates imply 50, 5 and 0 successes. Advance to step 8 and identify a risk the count misses.
+
+## Common misconceptions
+
+A one-time code can still be phished during its lifetime. A passkey binds signing to the relying party’s domain.
+
+## Glossary
+
+A salt is random data unique to a hash creation. Multi-factor authentication combines distinct kinds of evidence such as a password and a device.
+
+## Model limitations
+
+Rates are scenario assumptions. A blank means unmeasured. Exposed data refers only to the account store. The diagram processes no real credentials.

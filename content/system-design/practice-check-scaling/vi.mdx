@@ -1,0 +1,20 @@
+## Tình huống
+
+Cửa hàng vừa thêm máy chủ. Khách đôi lúc phải đăng nhập lại, còn cơ sở dữ liệu vẫn quá tải mỗi khi giá của sản phẩm bán chạy hết hạn trong cache (bộ nhớ đệm).
+
+## Nhiệm vụ
+
+Trả lời sáu câu. Vẽ đường đi của hai yêu cầu liên tiếp từ cùng một khách. Với 100 lượt đọc, đếm số lần phải hỏi cơ sở dữ liệu trước và sau khi tăng tỷ lệ trúng cache.
+
+## Bài học rút ra
+
+Máy mới chỉ chia được việc nếu nó có thể tiếp tục phiên của khách. Với cache, hãy theo dõi cả số lượt trượt lẫn số yêu cầu cùng nạp lại một khóa.
+
+## Xem lại
+
+- [1. Mở rộng theo chiều dọc và chiều ngang · bước 3](/vi/lessons/vertical-horizontal/?step=upgrade)
+- [2. Cân bằng tải · bước 5](/vi/lessons/load-balancing/?step=least)
+- [3. Dịch vụ không lưu trạng thái cục bộ · bước 2](/vi/lessons/stateless/?step=rotate)
+- [4. Bộ nhớ đệm · bước 4](/vi/lessons/caching/?step=hits)
+- [5. Bộ nhớ đệm · bước 9](/vi/lessons/caching/?step=merge)
+- [6. Phân phối nội dung · bước 6](/vi/lessons/cdn/?step=version)

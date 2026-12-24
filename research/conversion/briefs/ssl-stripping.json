@@ -1,0 +1,405 @@
+{
+  "lessonId": "ssl-stripping",
+  "courseId": "security",
+  "moduleId": "https-web",
+  "order": 5,
+  "kind": "lesson",
+  "action": "new",
+  "family": "scene",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "well-kept-secrets.vercel.app",
+      "sourceId": "ssl-stripping",
+      "url": "https://well-kept-secrets.vercel.app/#/ssl-stripping/1"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "ssl-stripping",
+        "title": "SSL Stripping & HSTS",
+        "summary": "The attack that skips the encryption instead of breaking it, and how browsers closed the gap.",
+        "minutes": 10,
+        "level": "intermediate",
+        "metrics": [
+          "firstRequest",
+          "malloryChanges",
+          "addressBar"
+        ],
+        "legend": [
+          "letter",
+          "sealed"
+        ],
+        "goals": [
+          {
+            "text": "Why the first request used to be plain HTTP",
+            "step": 0
+          },
+          {
+            "text": "How stripping keeps Alice on HTTP",
+            "step": 2
+          },
+          {
+            "text": "Why people don’t notice",
+            "step": 4
+          },
+          {
+            "text": "HSTS, and the first-visit gap",
+            "step": 5
+          },
+          {
+            "text": "The preload list and HTTPS-first browsers",
+            "step": 7
+          }
+        ],
+        "steps": [
+          {
+            "short": "bank.example",
+            "chapter": "setup",
+            "title": "Alice types bank.example",
+            "body": [
+              "Alice types bank.example, without https:// in front. For years browsers then tried plain <code>http://</code> first, because that was the old default.",
+              "The bank answers that plain request with a <b>redirect</b>: “go to https://bank.example instead”. The browser follows it, and from there everything is sealed."
+            ],
+            "metrics": {
+              "firstRequest": "http://",
+              "malloryChanges": "—",
+              "addressBar": "padlock"
+            },
+            "scene": {
+              "entities": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "The gap",
+            "chapter": "problem",
+            "title": "The redirect travels in the clear",
+            "body": [
+              "The first request and the redirect are both plain HTTP. They aren’t encrypted and they aren’t sealed, so they are only as trustworthy as the network carrying them.",
+              "Whoever controls the café Wi-Fi at that moment can answer that first request instead of the bank."
+            ],
+            "changes": [
+              "~ the first exchange is unprotected"
+            ],
+            "metrics": {
+              "malloryChanges": "yes"
+            },
+            "scene": {
+              "entities": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Stripping",
+            "chapter": "problem",
+            "title": "Mallory strips the S",
+            "body": [
+              "Mallory runs the Wi-Fi. She keeps the redirect for herself and opens a proper HTTPS connection to the bank. Then she passes the bank’s pages to Alice over plain HTTP, rewriting every https:// link to http://.",
+              "Alice sees the real bank page, with real content, minus the padlock. She signs in, and her password crosses to Mallory in the clear."
+            ],
+            "changes": [
+              "+ Mallory in the middle"
+            ],
+            "metrics": {
+              "firstRequest": "http://",
+              "malloryChanges": "yes",
+              "addressBar": "Not secure"
+            },
+            "scene": {
+              "entities": {},
+              "flows": [
+                {
+                  "route": [
+                    "am"
+                  ],
+                  "kind": "letter",
+                  "caption": "password",
+                  "rate": 0.5
+                },
+                {
+                  "route": [
+                    "mb"
+                  ],
+                  "kind": "sealed",
+                  "caption": "https",
+                  "rate": 0.5
+                },
+                {
+                  "route": [
+                    "bm"
+                  ],
+                  "kind": "sealed",
+                  "rate": 0.5
+                },
+                {
+                  "route": [
+                    "ma"
+                  ],
+                  "kind": "letter",
+                  "caption": "http page",
+                  "rate": 0.5
+                }
+              ]
+            }
+          },
+          {
+            "short": "sslstrip",
+            "chapter": "problem",
+            "title": "sslstrip, 2009",
+            "body": [
+              "The researcher Moxie Marlinspike released a tool called <b>sslstrip</b> at the Black Hat DC conference in February 2009. It broke no cryptography at all. It simply made sure the encrypted connection to Alice never started.",
+              "The bank saw a normal HTTPS visitor. Alice saw a normal bank page. The only clue was something missing from the address bar."
+            ],
+            "callout": {
+              "kind": "insight",
+              "text": "Strong encryption you never get to use protects nothing. Many attacks aim at the moment before security switches on."
+            },
+            "metrics": {
+              "malloryChanges": "yes",
+              "addressBar": "Not secure"
+            },
+            "scene": {
+              "entities": {},
+              "flows": [
+                {
+                  "route": [
+                    "am"
+                  ],
+                  "kind": "letter",
+                  "caption": "password",
+                  "rate": 0.5
+                },
+                {
+                  "route": [
+                    "mb"
+                  ],
+                  "kind": "sealed",
+                  "caption": "https",
+                  "rate": 0.5
+                },
+                {
+                  "route": [
+                    "bm"
+                  ],
+                  "kind": "sealed",
+                  "rate": 0.5
+                },
+                {
+                  "route": [
+                    "ma"
+                  ],
+                  "kind": "letter",
+                  "caption": "http page",
+                  "rate": 0.5
+                }
+              ]
+            }
+          },
+          {
+            "short": "Absence",
+            "chapter": "insight",
+            "title": "People don’t notice what’s missing",
+            "body": [
+              "Warnings work when something appears: a red page, an error, a pop-up. A stripped page shows none of that, just a missing padlock or a small grey “Not secure”.",
+              "In a 2007 study at Harvard and MIT, 67 bank customers signed in to online banking while the researchers quietly removed the HTTPS signs. Not one of them held back their password. So the fix had to move out of Alice’s hands and into the browser."
+            ],
+            "metrics": {},
+            "scene": {
+              "entities": {},
+              "flows": [
+                {
+                  "route": [
+                    "am"
+                  ],
+                  "kind": "letter",
+                  "caption": "password",
+                  "rate": 0.5
+                },
+                {
+                  "route": [
+                    "mb"
+                  ],
+                  "kind": "sealed",
+                  "caption": "https",
+                  "rate": 0.5
+                },
+                {
+                  "route": [
+                    "bm"
+                  ],
+                  "kind": "sealed",
+                  "rate": 0.5
+                },
+                {
+                  "route": [
+                    "ma"
+                  ],
+                  "kind": "letter",
+                  "caption": "http page",
+                  "rate": 0.5
+                }
+              ]
+            }
+          },
+          {
+            "short": "HSTS",
+            "chapter": "solution",
+            "title": "HSTS: the site says “HTTPS only”",
+            "body": [
+              "When Alice’s browser reaches the bank over HTTPS, the bank adds one header: <code>Strict-Transport-Security: max-age=31536000</code>. That is <b>HSTS</b>, standardised in November 2012.",
+              "For the next year (31,536,000 seconds) the browser itself turns any http://bank.example into https:// before sending a byte, and won’t let Alice click past a certificate error on the site. Mallory has nothing plain left to strip."
+            ],
+            "changes": [
+              "+ an HSTS header"
+            ],
+            "metrics": {
+              "firstRequest": "https://",
+              "malloryChanges": "blocked",
+              "addressBar": "padlock"
+            },
+            "scene": {
+              "entities": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "First visit",
+            "chapter": "problem",
+            "title": "The first visit",
+            "body": [
+              "HSTS has a gap. The browser learns it from the site, so it can’t protect the very first visit, a new phone, a cleared browser, or a visit after the year runs out.",
+              "If Mallory is on the network for that first plain request, she strips it, and the HSTS header never arrives."
+            ],
+            "changes": [
+              "~ a brand-new browser"
+            ],
+            "metrics": {
+              "firstRequest": "http:// (first visit)",
+              "malloryChanges": "yes",
+              "addressBar": "Not secure"
+            },
+            "scene": {
+              "entities": {},
+              "flows": [
+                {
+                  "route": [
+                    "am"
+                  ],
+                  "kind": "letter",
+                  "caption": "password",
+                  "rate": 0.5
+                },
+                {
+                  "route": [
+                    "mb"
+                  ],
+                  "kind": "sealed",
+                  "caption": "https",
+                  "rate": 0.5
+                },
+                {
+                  "route": [
+                    "bm"
+                  ],
+                  "kind": "sealed",
+                  "rate": 0.5
+                },
+                {
+                  "route": [
+                    "ma"
+                  ],
+                  "kind": "letter",
+                  "caption": "http page",
+                  "rate": 0.5
+                }
+              ]
+            }
+          },
+          {
+            "short": "Preload",
+            "chapter": "solution",
+            "title": "The preload list",
+            "body": [
+              "So a site can ask to be built into the browser. Chrome has shipped an <b>HSTS preload list</b> since 2010, and Firefox, Safari and Edge use lists based on it. A preloaded site is HTTPS-only from the first visit.",
+              "Google went further with whole top-level domains it runs. Every .app site (open since May 2018) and .dev site (since February 2019) is HTTPS-only before anyone visits it."
+            ],
+            "changes": [
+              "+ the preload list in the browser"
+            ],
+            "metrics": {
+              "firstRequest": "https://",
+              "malloryChanges": "blocked",
+              "addressBar": "padlock"
+            },
+            "scene": {
+              "entities": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "HTTPS first",
+            "chapter": "solution",
+            "title": "Browsers try HTTPS first",
+            "body": [
+              "The list can’t hold every site, so browsers changed the default. Firefox added an HTTPS-Only mode in November 2020. In October 2026 Chrome switched on “Always Use Secure Connections” for everyone: it tries HTTPS first and warns before loading a public site over plain HTTP.",
+              "Sites can also publish an HTTPS record in DNS (2023) that tells the browser to use HTTPS before it connects. Plain http:// is now an exception the browser stops to ask about."
+            ],
+            "changes": [
+              "~ HTTPS first, by default"
+            ],
+            "metrics": {
+              "firstRequest": "https://",
+              "malloryChanges": "blocked",
+              "addressBar": "padlock"
+            },
+            "scene": {
+              "entities": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Recap",
+            "chapter": "recap",
+            "title": "Recap",
+            "body": [
+              "SSL stripping doesn’t break HTTPS; it stops HTTPS from starting, using the plain first request and a padlock nobody misses. HSTS makes the browser remember to use HTTPS, the preload list covers the first visit, and HTTPS-first browsers close the gap for everyone else.",
+              "The scorecard: the sealing holds once it starts. Sites left off the list and people waving past a “Not secure” label still bend it, and recorded traffic still needs the post-quantum key share from the handshake lesson."
+            ],
+            "metrics": {
+              "firstRequest": "https://",
+              "malloryChanges": "blocked",
+              "addressBar": "padlock"
+            },
+            "scene": {
+              "entities": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          }
+        ]
+      },
+      "omittedExpressions": 38
+    }
+  ]
+}

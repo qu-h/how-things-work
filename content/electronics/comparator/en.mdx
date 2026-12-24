@@ -1,0 +1,38 @@
+## Learning objectives
+
+Calculate the reference, explain why sensor voltage falls in the dark and predict when the night light turns on.
+
+## Prerequisites
+
+For two resistors in series, the midpoint voltage above ground equals the supply voltage times the lower resistance divided by the total resistance.
+
+## Theory
+
+The desk lamp stands in for daylight. The red light-emitting diode (LED) is the night light. Two equal 10 kΩ resistors split the 3 V supply, holding the non-inverting input V+ at 1.5 V.
+
+In the other divider, a light-dependent resistor (LDR) sits above a fixed 10 kΩ resistor. Dimming the lamp increases the LDR resistance. The lower resistor gets a smaller share of the voltage, so the inverting input V− falls.
+
+When V+ exceeds V−, the comparator drives its output to 3 V. Current flows through the 330 Ω limiting resistor and the LED. Otherwise the model sets the output to 0 V.
+
+## Step by step
+
+1. **Find the reference.** Leave the desk lamp at 60%. Read V+ and V−. The sensor voltage exceeds 1.5 V, so the night light is off.
+2. **Make it dark.** Tap the desk lamp or use the button below it to switch to 10%. Watch the resistance rise and the LED turn on.
+3. **Locate the threshold.** Set the slider to 33% and raise it one notch. The marker on the graph drops from 3 V to 0 V.
+
+## Experiment
+
+Compare 10% with 20%. Record V− and LED current each time. V− changes while LED current stays constant because the output remains at 3 V. Try 40% and explain why the current disappears.
+
+## Common misconceptions
+
+The LDR does not supply the LED current directly. Together with the lower resistor it produces the signal that tells the comparator when to supply current.
+
+## Glossary
+
+- **Reference voltage** is the level against which the sensor signal is compared.
+- **Switching threshold** is the input value at which the output changes state.
+
+## Model limitations
+
+The model maps brightness p in percent to 0.1 + 0.297 × p lux. The LDR reaches 10 kΩ at 10 lux. This calibration is illustrative. The ideal comparator switches instantly and ignores noise and output current limits.

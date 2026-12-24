@@ -1,0 +1,921 @@
+{
+  "lessonId": "blueprint-saas",
+  "courseId": "system-design",
+  "moduleId": "blueprints",
+  "order": 1,
+  "kind": "lesson",
+  "action": "new",
+  "family": "scene",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "designed-to-scale.vercel.app",
+      "sourceId": "saas",
+      "url": "https://designed-to-scale.vercel.app/#/blueprints/saas"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "saas",
+        "title": "A SaaS web app",
+        "blurb": "A product teams work in all day: accounts, projects, dashboards, files. From one small server to a database split by customer.",
+        "example": "Think of a project tracker, a CRM or an invoicing tool.",
+        "icon": "window",
+        "tone": "blue",
+        "traits": [
+          "Many customers, one system",
+          "Mostly reads",
+          "Busy in office hours"
+        ],
+        "scale": {
+          "label": "Users",
+          "unit": "users",
+          "icon": "users"
+        },
+        "assumes": "A third of users are active on a working day and make about 200 requests each; the peak is three times the average. Bills are rough guesses for one cloud at list prices: read them as “tens” or “thousands”, not as quotes.",
+        "legend": [
+          "req",
+          "res",
+          [
+            "write",
+            "write · copy"
+          ],
+          [
+            "msg",
+            "job · event"
+          ]
+        ],
+        "gauges": [
+          {
+            "key": "users",
+            "label": "Users",
+            "icon": "users"
+          },
+          {
+            "key": "peak",
+            "label": "Peak traffic",
+            "icon": "activity"
+          },
+          {
+            "key": "data",
+            "label": "Data",
+            "icon": "database"
+          },
+          {
+            "key": "servers",
+            "label": "App servers",
+            "icon": "server"
+          },
+          {
+            "key": "bill",
+            "label": "Cloud bill, roughly",
+            "icon": "dollar"
+          }
+        ],
+        "parts": {
+          "a1": {
+            "name": "App server",
+            "icon": "server",
+            "what": "Runs your code: it serves the pages and the API. Kept stateless, so any copy can take any request and a lost one is simply replaced.",
+            "see": "stateless/6"
+          },
+          "a2": {
+            "name": "App server",
+            "icon": "server",
+            "what": "A second copy of the same app, behind the load balancer. Neither server holds anything the other would miss.",
+            "see": "stateless/6"
+          },
+          "db": {
+            "name": "Database",
+            "icon": "database",
+            "what": "The source of truth: accounts, teams, projects, tasks. Relational, because customers, permissions and billing are full of relations and rules.",
+            "see": "sql-nosql/1"
+          },
+          "rep": {
+            "name": "Database followers",
+            "icon": "database",
+            "what": "Copies of the database that replay every change. First a standby that takes over if the leader dies, later also where reports and list views are read.",
+            "see": "replication/3"
+          },
+          "files": {
+            "name": "Object storage",
+            "icon": "package",
+            "what": "Where files live: uploads, exports and backups. Practically unlimited, copied across data centres, and reachable from every server.",
+            "see": "files/3"
+          },
+          "cdn": {
+            "name": "CDN",
+            "icon": "globe",
+            "what": "Serves the front-end’s scripts, styles and images from near each user, so those requests never reach your servers.",
+            "see": "cdn/3"
+          },
+          "lb": {
+            "name": "Load balancer",
+            "icon": "split",
+            "what": "One address for the whole fleet. It spreads requests over healthy servers, and later becomes the gateway that also signs people in, limits each customer and routes by tenant.",
+            "see": "load-balancing/2"
+          },
+          "q": {
+            "name": "Job queue",
+            "icon": "inbox",
+            "what": "Slow work waits here: emails, exports, imports, webhooks. The request that caused it has already answered.",
+            "see": "queues/2"
+          },
+          "w": {
+            "name": "Workers",
+            "icon": "workflow",
+            "what": "Machines that pull jobs from the queue at their own pace. A heavy export can no longer slow anyone’s page.",
+            "see": "queues/4"
+          },
+          "cache": {
+            "name": "Cache",
+            "icon": "zap",
+            "what": "Hot answers kept in memory: dashboards, permissions, settings. It also holds sessions and the counters behind rate limits.",
+            "see": "caching/3"
+          },
+          "search": {
+            "name": "Search index",
+            "icon": "search",
+            "what": "Full-text search over tasks and comments, with ranking and typo tolerance. A copy, fed from the stream, that can be rebuilt at any time.",
+            "see": "sql-nosql/8"
+          },
+          "bus": {
+            "name": "Event stream",
+            "icon": "waves",
+            "what": "Every change is published here once. Search, analytics, notifications and the audit log each subscribe and keep up at their own pace.",
+            "see": "pubsub/3"
+          },
+          "wh": {
+            "name": "Warehouse",
+            "icon": "chart",
+            "what": "A column store for reports and exports across years of data. Heavy scans happen here, never on the database that serves the app.",
+            "see": "batch-stream/2"
+          },
+          "eu": {
+            "name": "EU cell",
+            "icon": "globe",
+            "what": "A complete copy of the stack in another region. European customers are served from it, and their data stays in it.",
+            "see": "redundancy/11"
+          }
+        },
+        "stages": [
+          {
+            "users": "100",
+            "size": "100 users",
+            "title": "Everything on one server",
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "ua",
+                    "ad"
+                  ],
+                  "rate": 0.9,
+                  "bounce": true
+                },
+                {
+                  "route": [
+                    "backup"
+                  ],
+                  "kind": "write",
+                  "rate": 0.2
+                }
+              ]
+            },
+            "values": {
+              "users": "100",
+              "peak": "under 1 / s",
+              "data": "under 1 GB",
+              "servers": "1",
+              "bill": "≈ $20 / mo"
+            },
+            "story": [
+              "A hundred users and a product that is still finding its shape. The whole system is one small server running your app and its database, or a platform that hides even that.",
+              "At this size the only thing that matters is how fast you can change the product. Every box you add is one more thing to look after instead of a customer."
+            ],
+            "adds": [
+              {
+                "part": "a1",
+                "why": "One process serves the pages and the API. A single codebase is the right shape for a team this small.",
+                "see": "microservices/1"
+              },
+              {
+                "part": "db",
+                "why": "A relational database on the same machine. A safe default, and it will carry you much further than you expect.",
+                "see": "sql-nosql/1"
+              },
+              {
+                "part": "files",
+                "name": "Backups",
+                "why": "A copy of the database every night, kept somewhere else. The one thing you can’t add after you needed it.",
+                "see": "replication/9"
+              }
+            ],
+            "also": [
+              {
+                "text": "HTTPS from the first day, with certificates that renew themselves.",
+                "see": "encryption/2"
+              },
+              {
+                "text": "Scope every query to the customer’s organisation. Keeping tenants apart is very hard to retrofit.",
+                "see": "authorization/2"
+              },
+              {
+                "text": "Let an identity provider handle sign-in, or store passwords as slow, salted hashes.",
+                "see": "authentication/10"
+              }
+            ],
+            "skip": [
+              {
+                "name": "A second server",
+                "why": "A restart takes seconds, and a hundred users will forgive you."
+              },
+              {
+                "name": "A cache",
+                "why": "Nothing is slow yet. A cache now would only hide bugs."
+              },
+              {
+                "name": "Microservices",
+                "why": "They solve the problems of many teams. You are one."
+              }
+            ],
+            "next": [
+              "A crash or a deploy is noticed by paying customers.",
+              "The app and the database fight over the same memory.",
+              "Losing this one disk would lose the business."
+            ]
+          },
+          {
+            "users": "1K",
+            "size": "1,000 users",
+            "title": "Get the state off the server",
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "ua",
+                    "ad"
+                  ],
+                  "rate": 1.6,
+                  "bounce": true
+                },
+                {
+                  "route": [
+                    "files"
+                  ],
+                  "kind": "write",
+                  "rate": 0.35
+                }
+              ]
+            },
+            "values": {
+              "users": "1,000",
+              "peak": "≈ 2 / s",
+              "data": "≈ 5 GB",
+              "servers": "1",
+              "bill": "≈ $100 / mo"
+            },
+            "story": [
+              "Customers pay now, and their data is the business. The app server should hold nothing you would miss: if it dies, you start another and carry on.",
+              "So the database moves to a managed service on its own machine, and uploaded files go to object storage. Traffic is still tiny. This step is about safety, not speed."
+            ],
+            "adds": [
+              {
+                "part": "db",
+                "name": "A managed database",
+                "why": "On its own machine and run by your cloud provider. Backups, patches and restoring to any moment become their job.",
+                "see": "replication/9"
+              },
+              {
+                "part": "files",
+                "why": "Uploads and exports live here instead of on the server’s disk, where the next server couldn’t see them.",
+                "see": "stateless/9"
+              }
+            ],
+            "also": [
+              {
+                "text": "Read the slow-query log and add indexes before buying a bigger machine.",
+                "see": "indexes/9"
+              },
+              {
+                "text": "Practise a restore once, and note how long it takes.",
+                "see": "replication/9"
+              },
+              {
+                "text": "An uptime check and error tracking, so you hear about problems before customers write in.",
+                "see": "observability/3"
+              }
+            ],
+            "skip": [
+              {
+                "name": "Read replicas",
+                "why": "One database at this size is nowhere near busy. Look at the query plans instead."
+              },
+              {
+                "name": "NoSQL “for scale”",
+                "why": "You would rebuild joins and transactions by hand, for traffic you don’t have."
+              },
+              {
+                "name": "Kubernetes",
+                "why": "One server and a deploy script is still less to learn and less to break."
+              }
+            ],
+            "next": [
+              "A deploy means a minute of downtime in someone’s working day.",
+              "Emails, imports and exports run inside requests, and time out.",
+              "One server failing still takes the whole product down."
+            ]
+          },
+          {
+            "users": "10K",
+            "size": "10,000 users",
+            "title": "Two servers, and a queue for slow work",
+            "scene": {
+              "entities": {},
+              "flows": [
+                {
+                  "routes": [
+                    {
+                      "path": [
+                        "ul",
+                        "la1",
+                        "d1"
+                      ]
+                    },
+                    {
+                      "path": [
+                        "ul",
+                        "la2",
+                        "d2"
+                      ]
+                    }
+                  ],
+                  "rate": 2.4,
+                  "bounce": true
+                },
+                {
+                  "route": [
+                    "uc"
+                  ],
+                  "rate": 1.3,
+                  "bounce": true
+                },
+                {
+                  "route": [
+                    "jobs",
+                    "pull"
+                  ],
+                  "kind": "msg",
+                  "rate": 0.6
+                },
+                {
+                  "route": [
+                    "copy"
+                  ],
+                  "kind": "write",
+                  "rate": 0.45
+                },
+                {
+                  "route": [
+                    "files2"
+                  ],
+                  "kind": "write",
+                  "rate": 0.25
+                }
+              ]
+            },
+            "values": {
+              "users": "10,000",
+              "peak": "≈ 20 / s",
+              "data": "≈ 50 GB",
+              "servers": "2",
+              "bill": "≈ $600 / mo"
+            },
+            "story": [
+              "Ten thousand people work in the product every day, and downtime has a price. The goal now is that no single machine can take you down, and that a deploy is invisible.",
+              "Peak traffic is still only about twenty requests a second. You add a second server for availability, not for capacity."
+            ],
+            "adds": [
+              {
+                "part": "lb",
+                "why": "One address for both servers. Health checks route around a dead one, and deploys roll through them one at a time.",
+                "see": "load-balancing/11"
+              },
+              {
+                "part": "a2",
+                "name": "A second app server",
+                "why": "The same app twice. Sessions live in a signed token or a shared store, so either server can take any request.",
+                "see": "stateless/5"
+              },
+              {
+                "part": "rep",
+                "name": "A standby database",
+                "why": "A follower in another zone that takes over within a minute if the leader dies.",
+                "see": "redundancy/6"
+              },
+              {
+                "part": "q",
+                "why": "Emails, exports, imports and webhooks become jobs. The request answers at once.",
+                "see": "queues/2"
+              },
+              {
+                "part": "w",
+                "why": "They work through the jobs on their own machines, so a heavy export can’t slow the page loads.",
+                "see": "queues/4"
+              },
+              {
+                "part": "cdn",
+                "why": "The front-end is served from near each user, under file names that change with every build.",
+                "see": "cdn/6"
+              }
+            ],
+            "also": [
+              {
+                "text": "Make every job safe to run twice: a queue delivers at least once.",
+                "see": "queues/6"
+              },
+              {
+                "text": "A pipeline that builds, tests and deploys every change the same way.",
+                "see": "cicd/3"
+              }
+            ],
+            "skip": [
+              {
+                "name": "A cache",
+                "why": "The database is a few percent busy. Slow pages at this size are missing indexes."
+              },
+              {
+                "name": "Autoscaling",
+                "why": "Traffic is small and predictable. Two fixed servers are simpler."
+              },
+              {
+                "name": "Microservices",
+                "why": "A dozen engineers in one codebase is still the fastest way to ship."
+              }
+            ],
+            "next": [
+              "The database is your busiest machine, mostly answering the same dashboard queries.",
+              "One large customer’s import slows the product for everyone else.",
+              "Office hours bring three times the average load, and nights almost none."
+            ]
+          },
+          {
+            "users": "100K",
+            "size": "100,000 users",
+            "title": "Keep the load off the database",
+            "scene": {
+              "entities": {},
+              "flows": [
+                {
+                  "routes": [
+                    {
+                      "path": [
+                        "ul",
+                        "la1",
+                        "ac"
+                      ],
+                      "weight": 0.45
+                    },
+                    {
+                      "path": [
+                        "ul",
+                        "la1",
+                        "reads"
+                      ],
+                      "weight": 0.25
+                    },
+                    {
+                      "path": [
+                        "ul",
+                        "la2",
+                        "d2"
+                      ],
+                      "weight": 0.3
+                    }
+                  ],
+                  "pick": "weights",
+                  "rate": 3.4,
+                  "bounce": true
+                },
+                {
+                  "route": [
+                    "uc"
+                  ],
+                  "rate": 1.6,
+                  "bounce": true
+                },
+                {
+                  "route": [
+                    "jobs",
+                    "pull"
+                  ],
+                  "kind": "msg",
+                  "rate": 0.8
+                },
+                {
+                  "route": [
+                    "copy"
+                  ],
+                  "kind": "write",
+                  "rate": 0.6
+                }
+              ]
+            },
+            "values": {
+              "users": "100,000",
+              "peak": "≈ 200 / s",
+              "data": "≈ 500 GB",
+              "servers": "3 to 6",
+              "bill": "≈ $5,000 / mo"
+            },
+            "story": [
+              "App servers are now the easy part: add more. The database is the one piece that can’t simply be copied, so the work at this size is keeping load away from it.",
+              "You also have customers of very different sizes. One enterprise account can send more traffic than a thousand small ones."
+            ],
+            "adds": [
+              {
+                "part": "cache",
+                "why": "Dashboards and permissions are read constantly and change rarely. Most reads now stop here, in about a millisecond.",
+                "see": "caching/3"
+              },
+              {
+                "part": "rep",
+                "name": "Reads from followers",
+                "why": "The standby earns its keep: list views and reports read from followers. A read straight after a write still goes to the leader.",
+                "see": "replication/5"
+              },
+              {
+                "part": "lb",
+                "name": "Limits per customer",
+                "why": "A request budget for each customer at the front door, so one tenant’s import can’t starve the rest.",
+                "see": "rate-limiting/7"
+              },
+              {
+                "part": "a1",
+                "name": "Autoscaling",
+                "why": "Servers follow the working day: more at ten in the morning, fewer at night.",
+                "see": "vertical-horizontal/8"
+              }
+            ],
+            "also": [
+              {
+                "text": "A timeout, a careful retry and a circuit breaker on every call to a third party: payments, email, single sign-on.",
+                "see": "timeouts-retries/2"
+              },
+              {
+                "text": "Dashboards for rate, errors and latency, and alerts on what customers feel.",
+                "see": "observability/3"
+              },
+              {
+                "text": "Canary releases: a bad deploy should meet 5% of the traffic, not all of it.",
+                "see": "cicd/7"
+              }
+            ],
+            "skip": [
+              {
+                "name": "Sharding",
+                "why": "One leader still takes every write with room to spare. Sharding would cost you joins and simple queries."
+              },
+              {
+                "name": "Microservices",
+                "why": "Draw strict module boundaries inside the monolith first. Split one out when a team is clearly waiting on it."
+              },
+              {
+                "name": "A second region",
+                "why": "Three zones in one region already survive a data centre failing. A region costs far more."
+              }
+            ],
+            "next": [
+              "The search box runs LIKE queries over millions of rows.",
+              "Reports and exports scan years of data on the database that serves the app.",
+              "Fifty engineers share one release, and one team’s bug delays everyone."
+            ]
+          },
+          {
+            "users": "1M",
+            "size": "1 million users",
+            "title": "A store for each kind of work",
+            "scene": {
+              "entities": {},
+              "flows": [
+                {
+                  "routes": [
+                    {
+                      "path": [
+                        "ul",
+                        "la1",
+                        "ac"
+                      ],
+                      "weight": 0.4
+                    },
+                    {
+                      "path": [
+                        "ul",
+                        "la1",
+                        "reads"
+                      ],
+                      "weight": 0.2
+                    },
+                    {
+                      "path": [
+                        "ul",
+                        "la1",
+                        "find"
+                      ],
+                      "weight": 0.12
+                    },
+                    {
+                      "path": [
+                        "ul",
+                        "la2",
+                        "d2"
+                      ],
+                      "weight": 0.28
+                    }
+                  ],
+                  "pick": "weights",
+                  "rate": 4,
+                  "bounce": true
+                },
+                {
+                  "route": [
+                    "uc"
+                  ],
+                  "rate": 1.8,
+                  "bounce": true
+                },
+                {
+                  "route": [
+                    "jobs",
+                    "pull"
+                  ],
+                  "kind": "msg",
+                  "rate": 0.8
+                },
+                {
+                  "route": [
+                    "changes"
+                  ],
+                  "kind": "msg",
+                  "rate": 1
+                },
+                {
+                  "fanout": true,
+                  "routes": [
+                    {
+                      "path": [
+                        "index"
+                      ]
+                    },
+                    {
+                      "path": [
+                        "load"
+                      ]
+                    }
+                  ],
+                  "kind": "msg",
+                  "rate": 0.8
+                }
+              ]
+            },
+            "values": {
+              "users": "1 million",
+              "peak": "≈ 2,000 / s",
+              "data": "≈ 5 TB",
+              "servers": "≈ 20",
+              "bill": "≈ $50,000 / mo"
+            },
+            "story": [
+              "A million users means about two thousand requests a second at peak, and terabytes of data. One database can still take the writes. What it can’t be is the answer to every kind of question.",
+              "So each workload gets a store built for it, fed by a stream of changes from the source of truth. The same stream lets teams add features without touching each other’s code."
+            ],
+            "adds": [
+              {
+                "part": "bus",
+                "why": "Every change is published once. Search, analytics, notifications and the audit log each subscribe.",
+                "see": "pubsub/3"
+              },
+              {
+                "part": "search",
+                "why": "Proper full-text search, with ranking and typo tolerance. A copy that can always be rebuilt.",
+                "see": "sql-nosql/8"
+              },
+              {
+                "part": "wh",
+                "why": "Reports and exports read from here. Heavy scans no longer touch production.",
+                "see": "batch-stream/2"
+              },
+              {
+                "part": "lb",
+                "name": "An API gateway",
+                "why": "The front door now also signs requests in and routes them, as the monolith begins to split into services.",
+                "see": "service-discovery/12"
+              }
+            ],
+            "also": [
+              {
+                "text": "Split out the first services along team lines, each with its own data. Notifications and billing are common first choices.",
+                "see": "microservices/11"
+              },
+              {
+                "text": "Write the event in the same transaction as the change, so the two can never disagree.",
+                "see": "pubsub/8"
+              },
+              {
+                "text": "Contract tests between services, so one team’s release can’t break another’s.",
+                "see": "testing/6"
+              }
+            ],
+            "skip": [
+              {
+                "name": "Sharding the main database",
+                "why": "Still not needed for the writes. Archive old activity and move the biggest tables out first: far cheaper."
+              },
+              {
+                "name": "A service mesh",
+                "why": "Worth it with dozens of services. You have five."
+              },
+              {
+                "name": "Writing in two regions",
+                "why": "Two leaders mean conflicts to resolve. Wait until you have a reason."
+              }
+            ],
+            "next": [
+              "The data has outgrown the biggest machine, or a restore would take a day.",
+              "Your largest customers are each bigger than your first thousand were together.",
+              "Customers in Europe ask where their data is kept, and how far away it is."
+            ]
+          },
+          {
+            "users": "10M",
+            "size": "10 million users",
+            "title": "Split by customer, live in several regions",
+            "scene": {
+              "entities": {},
+              "flows": [
+                {
+                  "routes": [
+                    {
+                      "path": [
+                        "ul",
+                        "la1",
+                        "ac"
+                      ],
+                      "weight": 0.36
+                    },
+                    {
+                      "path": [
+                        "ul",
+                        "la1",
+                        "s1"
+                      ],
+                      "weight": 0.26
+                    },
+                    {
+                      "path": [
+                        "ul",
+                        "la1",
+                        "find"
+                      ],
+                      "weight": 0.1
+                    },
+                    {
+                      "path": [
+                        "ul",
+                        "la2",
+                        "s2"
+                      ],
+                      "weight": 0.28
+                    }
+                  ],
+                  "pick": "weights",
+                  "rate": 4.6,
+                  "bounce": true
+                },
+                {
+                  "route": [
+                    "uc"
+                  ],
+                  "rate": 2,
+                  "bounce": true
+                },
+                {
+                  "route": [
+                    "eu"
+                  ],
+                  "rate": 1.2,
+                  "bounce": true
+                },
+                {
+                  "route": [
+                    "jobs",
+                    "pull"
+                  ],
+                  "kind": "msg",
+                  "rate": 0.9
+                },
+                {
+                  "routes": [
+                    {
+                      "path": [
+                        "changes"
+                      ]
+                    },
+                    {
+                      "path": [
+                        "changes1"
+                      ]
+                    }
+                  ],
+                  "kind": "msg",
+                  "rate": 1.2
+                },
+                {
+                  "fanout": true,
+                  "routes": [
+                    {
+                      "path": [
+                        "index"
+                      ]
+                    },
+                    {
+                      "path": [
+                        "load"
+                      ]
+                    }
+                  ],
+                  "kind": "msg",
+                  "rate": 0.9
+                }
+              ]
+            },
+            "values": {
+              "users": "10 million",
+              "peak": "≈ 20,000 / s",
+              "data": "≈ 50 TB",
+              "servers": "hundreds",
+              "bill": "≈ $500,000 / mo"
+            },
+            "story": [
+              "Ten million users, twenty thousand requests a second, tens of terabytes. No single machine holds the data any more, and no single region is close to all your customers.",
+              "A SaaS product has a natural seam to cut along: the customer. Each one’s data lives together on one shard, in one region, and nearly every query stays inside it."
+            ],
+            "adds": [
+              {
+                "part": "db",
+                "name": "Shards, by customer",
+                "why": "The database is split by tenant. A directory maps each customer to a shard, and the largest get one to themselves. Every shard has followers of its own.",
+                "see": "sharding/2"
+              },
+              {
+                "part": "lb",
+                "name": "Routing by customer",
+                "why": "The gateway looks the customer up and sends the request to the right region and shard.",
+                "see": "service-discovery/12"
+              },
+              {
+                "part": "eu",
+                "why": "A complete copy of the stack in another region. European customers are served there, and their data stays there.",
+                "see": "redundancy/11"
+              }
+            ],
+            "also": [
+              {
+                "text": "Ids that are unique across every shard: UUID v7 or Snowflake, not a counter per database.",
+                "see": "unique-ids/2"
+              },
+              {
+                "text": "Questions about all customers at once go to the warehouse, never to every shard.",
+                "see": "sharding/7"
+              },
+              {
+                "text": "Rehearse losing a shard, and losing a zone. Failover that is never tested doesn’t work.",
+                "see": "redundancy/8"
+              }
+            ],
+            "skip": [
+              {
+                "name": "Sharding by anything but customer",
+                "why": "A random key would spread each customer over every shard, and every page would have to ask all of them."
+              },
+              {
+                "name": "Building your own database",
+                "why": "Managed and distributed SQL databases already do this at your size."
+              }
+            ],
+            "next": [
+              "From here it is the same three moves again: find what is out of capacity, split along a seam the data already has, and keep every change small enough to undo."
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

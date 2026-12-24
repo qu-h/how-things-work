@@ -1,0 +1,46 @@
+## Learning objectives
+
+- Select measurements and alerts that reflect checkout experience.
+- Combine logs and traces to locate time spent.
+- Sequence mitigation and prevention after an incident.
+
+## Prerequisites
+
+Know that one checkout request can trigger several service calls.
+
+## Theory
+
+A server can sit nearly idle waiting for the network. Measuring shopper wait time exposes this delay. At p99, 99% of requests finish within that duration or faster.
+
+To investigate one slow order, correlate events by request ID and align spans on one timeline. Parallel spans can overlap.
+
+## Step by step
+
+1. Follow three branches from Orders. Which can wait on an external service?
+2. Compare detection time with p99. Which fell?
+3. Calculate allowed misses in 10,000 checkouts.
+4. Follow an ID from gateway to risk scoring. What timing evidence is missing?
+5. Divide 2.1 by 2.4 to find the waiting share.
+6. Compare p99 before and after. Why check the target compliance rate separately?
+7. Order the configuration change, spike and rollback. Distinguish a clue from a verified cause.
+8. Inspect recovered p99 and choose a signal to halt rollout if failures recur.
+9. Explain how to find the 2.1-second call and verify the fix.
+
+## Experiment
+
+Move from step 1 to step 3. Detection falls from 120 minutes to 2 minutes while p99 stays at 2,400 ms. Then compare steps 5 and 6. Identify which change helped responders notice sooner and which reduced the shopper’s wait.
+
+## Common misconceptions
+
+A subsecond p99 cannot prove 99.9% compliance. Count qualifying orders in the window. Likewise, events close in time only suggest a causal link.
+
+## Glossary
+
+- An SLI measures actual service quality.
+- An SLO sets a target for that indicator over a window.
+- A span is a timed operation within a trace.
+- A blameless post-mortem records lessons and preventive actions.
+
+## Model limitations
+
+The diagram shows representative paths. Values are illustrative, including the initial p99 that responders cannot yet see. One trace cannot represent a latency distribution. The two incidents have separate detection and isolation times.

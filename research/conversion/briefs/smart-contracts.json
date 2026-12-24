@@ -1,0 +1,425 @@
+{
+  "lessonId": "smart-contracts",
+  "courseId": "security",
+  "moduleId": "cryptocurrency",
+  "order": 5,
+  "kind": "lesson",
+  "action": "new",
+  "family": "scene",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "well-kept-secrets.vercel.app",
+      "sourceId": "smart-contracts",
+      "url": "https://well-kept-secrets.vercel.app/#/smart-contracts/1"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "smart-contracts",
+        "title": "Smart Contracts & DeFi Hacks",
+        "summary": "Code that holds money, and the bugs that drained it, from The DAO to bridge hacks.",
+        "minutes": 13,
+        "level": "intermediate",
+        "metrics": [
+          "contractHolds",
+          "stolen"
+        ],
+        "legend": [
+          "ether",
+          "letter",
+          "tampered"
+        ],
+        "goals": [
+          {
+            "text": "How calling back drains a contract",
+            "step": 4
+          },
+          {
+            "text": "Why a deployed contract is hard to fix",
+            "step": 6
+          },
+          {
+            "text": "How flash loans and price feeds are abused",
+            "step": 9
+          },
+          {
+            "text": "Why bridges are giant targets",
+            "step": 10
+          },
+          {
+            "text": "The defences around the code",
+            "step": 11
+          }
+        ],
+        "steps": [
+          {
+            "short": "Contracts",
+            "chapter": "setup",
+            "title": "Code that holds money",
+            "body": [
+              "Bitcoin’s scripts can only say who may spend a coin. Ethereum, launched on 30 July 2015, lets anyone put a whole program on its ledger, called a <b>smart contract</b>. Every node runs it, and it can hold ether, Ethereum’s coin, and pay it out by its own rules.",
+              "Think of a vending machine with no shopkeeper: put a coin in, and the code decides what comes out. Nobody can stop it, and by default nobody can change its code once it’s there."
+            ],
+            "metrics": {
+              "contractHolds": "100 ETH",
+              "stolen": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "The DAO",
+            "chapter": "setup",
+            "title": "A fund run by code",
+            "body": [
+              "In 2016 a contract called <b>The DAO</b> set out to be an investment fund with no managers. Investors would vote on projects, and anyone could take their share back out whenever they liked.",
+              "Between 30 April and 28 May 2016 it took in about 12 million ether, then worth about $150 million. All of it was guarded by nothing but the contract’s code."
+            ],
+            "metrics": {
+              "contractHolds": "12m ETH (about $150m)",
+              "stolen": "—"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Call back",
+            "chapter": "problem",
+            "title": "Pay first, write it down later",
+            "body": [
+              "To leave, an investor called the contract’s withdraw function. It checked the balance, sent the ether, and only then set the balance to zero. But sending ether to another contract runs that contract’s code.",
+              "Mallory has 1 ETH in a fund of 100. Her contract asks for its 1 ETH, and when the payment arrives, her code asks again before the first call has finished. The balance still says 1, so it pays again. Ten round trips take 10 ETH. This is <b>re-entrancy</b>."
+            ],
+            "changes": [
+              "+ Mallory and her contract"
+            ],
+            "metrics": {
+              "contractHolds": "90 ETH",
+              "stolen": "9 ETH more than her share"
+            },
+            "scene": {
+              "entities": {},
+              "links": {}
+            }
+          },
+          {
+            "short": "Drained",
+            "chapter": "problem",
+            "title": "17 June 2016",
+            "body": [
+              "On 17 June 2016 someone used this flaw in The DAO’s split function, the one investors used to leave. About 3.6 million ether, a third of the fund and worth over $50 million at the time, moved into a copy of the fund that they controlled.",
+              "The fund’s own rules then held that ether in the copy for 27 days. The code had done exactly what it said; it just didn’t say what its authors meant."
+            ],
+            "metrics": {
+              "contractHolds": "about 8.4m ETH",
+              "stolen": "about 3.6m ETH"
+            },
+            "scene": {
+              "entities": {},
+              "links": {}
+            }
+          },
+          {
+            "short": "Fix",
+            "chapter": "solution",
+            "title": "Write it down, then pay",
+            "body": [
+              "The fix is one line moved. Check the balance, set it to zero, and only then send the ether. Now when Mallory’s code calls back, the balance already says 0 and the contract pays nothing more.",
+              "Developers call this order <b>checks, effects, interactions</b>. Many contracts also add a lock that refuses any new call while one is still running."
+            ],
+            "metrics": {
+              "contractHolds": "99 ETH",
+              "stolen": "nothing: she got her own 1 ETH"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "call"
+                  ],
+                  "kind": "letter",
+                  "caption": "withdraw()",
+                  "rate": 0.5
+                },
+                {
+                  "route": [
+                    "payout"
+                  ],
+                  "kind": "ether",
+                  "caption": "1 ETH, once",
+                  "rate": 0.25
+                }
+              ]
+            }
+          },
+          {
+            "short": "Hard fork",
+            "chapter": "tradeoff",
+            "title": "Undo it by changing the rules",
+            "body": [
+              "The DAO’s code couldn’t be patched, so Ethereum changed itself. On 20 July 2016, at block 1,920,000, upgraded nodes moved about 12 million ether out of The DAO and its copies into a recovery contract, where investors could take their ether back.",
+              "Not everyone agreed that the ledger should be rewritten. Those who refused kept running the old rules, and that chain still exists as <b>Ethereum Classic</b>. Undoing the theft split the network in two."
+            ],
+            "changes": [
+              "− Mallory",
+              "+ the two chains after the split"
+            ],
+            "metrics": {
+              "contractHolds": "12m ETH, refunded",
+              "stolen": "none, after the fork"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "f1"
+                  ],
+                  "kind": "ether",
+                  "caption": "refund",
+                  "rate": 0.4
+                },
+                {
+                  "route": [
+                    "f2"
+                  ],
+                  "kind": "letter",
+                  "caption": "old rules",
+                  "rate": 0.3
+                }
+              ]
+            }
+          },
+          {
+            "short": "Flash loan",
+            "chapter": "technique",
+            "title": "Borrow millions for one transaction",
+            "body": [
+              "An Ethereum transaction is all or nothing: if any step fails, every step is undone. A <b>flash loan</b> uses that. A lending contract hands over any amount with no deposit, on one condition: it comes back, plus a small fee, before the same transaction ends. If it doesn’t, the loan never happened.",
+              "So anyone can command $10 million they don’t have, for the length of one transaction. That’s handy for honest traders, and it means an attacker no longer needs to be rich to push hard on a weak contract."
+            ],
+            "changes": [
+              "+ Mallory’s contract",
+              "+ a flash lender"
+            ],
+            "metrics": {
+              "contractHolds": "$10m lent, $10m + fee back",
+              "stolen": "nothing"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "loan"
+                  ],
+                  "kind": "ether",
+                  "caption": "$10m",
+                  "rate": 0.45
+                },
+                {
+                  "route": [
+                    "repay"
+                  ],
+                  "kind": "ether",
+                  "caption": "$10m + fee",
+                  "rate": 0.45
+                }
+              ]
+            }
+          },
+          {
+            "short": "Euler",
+            "chapter": "problem",
+            "title": "A check one function forgot",
+            "body": [
+              "On 13 March 2023 the lending app Euler Finance lost about $197 million. Every way of moving money in Euler checked afterwards that each loan was still covered by its deposit, except one: a newer function that let a borrower donate part of their deposit to the app.",
+              "With flash-loaned millions, the attacker built a large loan, gave away enough deposit to leave it badly under-covered, then from a second account took over that bad loan at the discount the rules offered. By early April the attacker had given back all the funds that could be recovered."
+            ],
+            "metrics": {
+              "contractHolds": "about $197m less",
+              "stolen": "about $197m, later returned"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "loan"
+                  ],
+                  "kind": "ether",
+                  "caption": "flash loan",
+                  "rate": 0.45
+                },
+                {
+                  "route": [
+                    "call"
+                  ],
+                  "kind": "tampered",
+                  "caption": "donate()",
+                  "rate": 0.5
+                },
+                {
+                  "route": [
+                    "payout"
+                  ],
+                  "kind": "ether",
+                  "caption": "collateral",
+                  "rate": 0.6
+                }
+              ]
+            }
+          },
+          {
+            "short": "Prices",
+            "chapter": "problem",
+            "title": "Whose price?",
+            "body": [
+              "A lending contract needs to know what deposits are worth, so it reads a price from somewhere, called an <b>oracle</b>. If that price comes from one small market, it can be moved. Say buying $5 million of a thinly traded token doubles its price: every holder now looks twice as rich, and can borrow twice as much.",
+              "In October 2022 a trader did this to Mango Markets, pushing up the price of its own token and borrowing about $110 million against it. A New York jury convicted him in April 2024, but in May 2025 the judge overturned the verdicts: the case was in the wrong court, and the evidence didn’t show he had lied to anyone."
+            ],
+            "changes": [
+              "− the flash lender",
+              "+ a price feed"
+            ],
+            "metrics": {
+              "contractHolds": "about $110m less",
+              "stolen": "about $110m"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "price"
+                  ],
+                  "kind": "tampered",
+                  "caption": "price × 2",
+                  "rate": 0.45
+                },
+                {
+                  "route": [
+                    "payout"
+                  ],
+                  "kind": "ether",
+                  "caption": "loan",
+                  "rate": 0.6
+                }
+              ]
+            }
+          },
+          {
+            "short": "Bridges",
+            "chapter": "problem",
+            "title": "The bridge that minted from nothing",
+            "body": [
+              "Blockchains can’t see each other, so a <b>bridge</b> joins them. To move ether to Solana, you lock it in the bridge on Ethereum, and once the bridge’s guardians have signed, it mints the same amount of wrapped ether on Solana. Everything locked sits in one contract: a giant target.",
+              "On 2 February 2022 the Wormhole bridge minted 120,000 wrapped ether, more than $320 million, with nothing locked behind it. Its Solana code asked another account whether the guardians’ signatures had been checked, but never confirmed that account was the real system one. The attacker passed in a fake that said yes. The trading firm Jump, which backed Wormhole, put back the missing ether."
+            ],
+            "changes": [
+              "− the price feed",
+              "+ the bridge and its locked ether"
+            ],
+            "metrics": {
+              "contractHolds": "120,000 wETH, unbacked",
+              "stolen": "more than $320m"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "call"
+                  ],
+                  "kind": "tampered",
+                  "caption": "signatures: OK",
+                  "rate": 0.45
+                },
+                {
+                  "route": [
+                    "payout"
+                  ],
+                  "kind": "ether",
+                  "caption": "120,000 wETH",
+                  "rate": 0.6
+                }
+              ]
+            }
+          },
+          {
+            "short": "Defences",
+            "chapter": "solution",
+            "title": "Assume there’s a bug",
+            "body": [
+              "Because deployed code is hard to fix, defences go before it and around it. <b>Audits</b> and formal checks hunt for bugs before launch. <b>Limits</b> cap how much can leave in a day, and <b>time locks</b> make big changes wait, say 48 hours, so people can see them coming.",
+              "Small numbers show why. A bridge holding $320 million with a $10 million daily limit loses at most $10 million to a bug like Wormhole’s before someone hits pause. The cost is trust: whoever holds the pause switch is a new middleman, and their keys become the next target."
+            ],
+            "changes": [
+              "− Mallory"
+            ],
+            "metrics": {
+              "contractHolds": "$320m, at most $10m a day out",
+              "stolen": "at most $10m"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "route": [
+                    "backs"
+                  ],
+                  "kind": "ether",
+                  "caption": "locked",
+                  "rate": 0.4
+                }
+              ]
+            }
+          },
+          {
+            "short": "Recap",
+            "chapter": "recap",
+            "title": "Recap",
+            "body": [
+              "A smart contract is code that holds money, runs on every node and can’t easily be changed. The DAO paid before it updated its books and lost a third of its ether to re-entrancy, and Ethereum split in two to undo it. Flash loans let anyone borrow millions for one transaction, so one missing check (Euler) or one thin price (Mango) is enough. Bridges pool everything in one place, and one unchecked account cost Wormhole $320 million.",
+              "The scorecard: the cryptography holds against guessing, and quantum computers threaten its signatures just as they do Bitcoin’s. Bugs are what break it, because the code is the vault. People bend it through admin and pause keys, and AI cuts both ways: it helps auditors and attackers read code faster."
+            ],
+            "metrics": {
+              "contractHolds": "100 ETH",
+              "stolen": "nothing"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          }
+        ]
+      },
+      "omittedExpressions": 52
+    }
+  ]
+}

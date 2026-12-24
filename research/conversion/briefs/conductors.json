@@ -1,0 +1,102 @@
+{
+  "lessonId": "conductors",
+  "courseId": "electronics",
+  "moduleId": "basics",
+  "order": 2,
+  "kind": "lesson",
+  "action": "new",
+  "family": "circuit",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "electronics-101-six.vercel.app",
+      "sourceId": "conductors",
+      "url": "https://electronics-101-six.vercel.app/conductors"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://electronics-101-six.vercel.app/conductors",
+      "sourceUrl": "https://electronics-101-six.vercel.app/",
+      "routeRevalidated": true,
+      "sourceFile": "original/assets/index-D5regKeS.js",
+      "data": {
+        "id": "conductors",
+        "title": "Conductors & insulators",
+        "cardTitle": "2. Conductors &<br />insulators",
+        "thumb": "materials",
+        "heading": "What lets current through?",
+        "lede": "Some materials let current flow easily — conductors, like metals. Others hardly let any through at all — insulators, like dry wood, plastic and rubber. Lay each across the gap and the bulb tells you which is which.",
+        "features": [
+          [
+            "plug",
+            "Metals conduct: that’s why wires are copper"
+          ],
+          [
+            "lock",
+            "Dry wood and rubber insulate: no light"
+          ],
+          [
+            "ruler",
+            "Graphite conducts, but resists a little"
+          ]
+        ],
+        "params": [
+          {
+            "key": "material",
+            "part": "sample",
+            "label": "Across the contacts",
+            "type": "choice",
+            "value": "copper"
+          }
+        ],
+        "power": "none",
+        "live": true,
+        "callouts": [
+          {
+            "anchor": "part:sample",
+            "icon": "ruler",
+            "title": "Across the Gap",
+            "body": "Click it to try<br />another material.",
+            "x": -160,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 150,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:stand",
+            "icon": "pin",
+            "title": "Contacts",
+            "body": "Two bare posts:<br />the gap to bridge.",
+            "x": -505,
+            "y": 0,
+            "w": 238,
+            "side": "right",
+            "at": 50,
+            "leg": 36,
+            "ring": true
+          },
+          {
+            "anchor": "part:bulb",
+            "icon": "bulb",
+            "title": "Bulb",
+            "body": "Lights when the<br />material conducts.",
+            "x": 210,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 50,
+            "leg": 30,
+            "ring": true
+          }
+        ]
+      },
+      "omittedExpressions": 7
+    }
+  ]
+}

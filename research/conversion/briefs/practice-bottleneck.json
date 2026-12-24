@@ -1,0 +1,178 @@
+{
+  "lessonId": "practice-bottleneck",
+  "courseId": "system-design",
+  "moduleId": "practice-weak-points",
+  "order": 2,
+  "kind": "practice",
+  "practiceType": "spot",
+  "action": "new",
+  "family": "practice",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "designed-to-scale.vercel.app",
+      "sourceId": "bottleneck",
+      "url": "https://designed-to-scale.vercel.app/#/practice/bottleneck"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "bottleneck",
+        "kind": "spot",
+        "title": "One upgrade to spend",
+        "blurb": "Latency is up sevenfold and you can double one part of the system. Which one?",
+        "lesson": "latency-throughput",
+        "level": "beginner",
+        "minutes": 2,
+        "legend": [
+          "req",
+          "res",
+          [
+            "slow",
+            "waiting"
+          ]
+        ],
+        "gauges": [
+          {
+            "key": "p99",
+            "label": "Latency (p99)",
+            "icon": "timer"
+          },
+          {
+            "key": "rps",
+            "label": "Throughput",
+            "icon": "activity"
+          },
+          {
+            "key": "busiest",
+            "label": "Busiest part",
+            "icon": "gauge"
+          }
+        ],
+        "brief": [
+          "Traffic grew by a third this month, and latency went up <b>sevenfold</b>. The gauges on the diagram show how busy each part is.",
+          "You have the budget to double the capacity of one part."
+        ],
+        "ask": "Click the part you would double.",
+        "hint": "Click a part of the diagram, or a name above, to see what doubling it would do.",
+        "undo": "Undo the upgrade",
+        "start": {
+          "values": {
+            "p99": [
+              "1.4 s",
+              "bad"
+            ],
+            "rps": [
+              "480 / s",
+              "warn"
+            ],
+            "busiest": [
+              "96%",
+              "bad"
+            ]
+          }
+        },
+        "targets": {
+          "lb": {
+            "name": "Load balancer",
+            "right": false,
+            "title": "Nothing changes",
+            "why": [
+              "The load balancer only passes requests along, and it is 12% busy. At twice the size it is 6% busy, and every request still waits at the same place."
+            ],
+            "values": {
+              "p99": [
+                "1.4 s",
+                "bad"
+              ],
+              "rps": [
+                "480 / s",
+                "warn"
+              ],
+              "busiest": [
+                "96%",
+                "bad"
+              ]
+            },
+            "see": "latency-throughput/2"
+          },
+          "a": {
+            "name": "App server A",
+            "right": false,
+            "title": "Nothing changes",
+            "why": [
+              "The app servers are 38% busy: they have room to spare. A stronger server A sends the database exactly the same queries, and they queue there as before."
+            ],
+            "values": {
+              "p99": [
+                "1.4 s",
+                "bad"
+              ],
+              "rps": [
+                "480 / s",
+                "warn"
+              ],
+              "busiest": [
+                "96%",
+                "bad"
+              ]
+            },
+            "see": "latency-throughput/2"
+          },
+          "b": {
+            "name": "App server B",
+            "right": false,
+            "title": "Nothing changes",
+            "why": [
+              "The app servers are 38% busy: they have room to spare. A stronger server B sends the database exactly the same queries, and they queue there as before."
+            ],
+            "values": {
+              "p99": [
+                "1.4 s",
+                "bad"
+              ],
+              "rps": [
+                "480 / s",
+                "warn"
+              ],
+              "busiest": [
+                "96%",
+                "bad"
+              ]
+            },
+            "see": "latency-throughput/2"
+          },
+          "db": {
+            "name": "Database",
+            "right": true,
+            "title": "The bottleneck",
+            "why": [
+              "The database is the only part near its limit. At 96% busy it has no room for bursts, so each one queues behind the last and latency explodes.",
+              "With twice the capacity the same traffic keeps it 48% busy. The queue drains and the p99 falls back, though throughput stays the same: demand didn’t change."
+            ],
+            "values": {
+              "p99": [
+                "190 ms",
+                "good"
+              ],
+              "rps": [
+                "480 / s",
+                "good"
+              ],
+              "busiest": [
+                "48%",
+                "good"
+              ]
+            },
+            "see": "latency-throughput/5"
+          }
+        },
+        "takeaway": "Latency under load is set by the busiest part on the request’s path. Find it before you spend: capacity anywhere else buys nothing.",
+        "see": "latency-throughput/3"
+      }
+    }
+  ]
+}

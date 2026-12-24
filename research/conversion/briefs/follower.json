@@ -1,0 +1,124 @@
+{
+  "lessonId": "follower",
+  "courseId": "electronics",
+  "moduleId": "op-amps",
+  "order": 2,
+  "kind": "lesson",
+  "action": "new",
+  "family": "circuit",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "electronics-101-six.vercel.app",
+      "sourceId": "follower",
+      "url": "https://electronics-101-six.vercel.app/follower"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://electronics-101-six.vercel.app/follower",
+      "sourceUrl": "https://electronics-101-six.vercel.app/",
+      "routeRevalidated": true,
+      "sourceFile": "original/assets/index-D5regKeS.js",
+      "data": {
+        "id": "follower",
+        "title": "Voltage follower",
+        "cardTitle": "2. Voltage<br />follower",
+        "thumb": "follower",
+        "heading": "The voltage follower",
+        "lede": "Wire an op-amp’s output straight back to its own − input and it pushes its output until its two inputs match, so its output simply copies, or follows, its + input.\n\nWhy bother? Two 10 kΩ resistors make a neat 1.5 V, but connect a load to them and it sags. Put the follower in between and the load gets the full 1.5 V, because the op-amp supplies the load’s current, not the resistors.\n\nThere are two ways to build it, listed below: switch between them under Build it in the Circuit tab, and click the load to try a heavier or lighter one.",
+        "features": [
+          [
+            "chip",
+            "Through the op-amp: the load gets 1.5 V"
+          ],
+          [
+            "resistor",
+            "Straight from the divider: the load drags it down"
+          ]
+        ],
+        "params": [
+          {
+            "key": "buffer",
+            "part": "circuit",
+            "label": "The load is fed",
+            "type": "choice",
+            "value": "with",
+            "options": [
+              {
+                "value": "with",
+                "label": "Through the op-amp",
+                "note": "The op-amp between the divider and the load: the load gets 1.5 V."
+              },
+              {
+                "value": "without",
+                "label": "Straight from the divider",
+                "note": "No op-amp: the load on the divider’s middle drags it down."
+              }
+            ]
+          },
+          null
+        ],
+        "chart": true,
+        "callouts": [
+          {
+            "anchor": "part:r1",
+            "icon": "divider",
+            "title": "Divider",
+            "body": "Two 10 kΩ make<br />1.5 V from 3 V.",
+            "x": -505,
+            "y": -372,
+            "w": 250,
+            "side": "bottom",
+            "at": 90,
+            "leg": 40,
+            "ring": true
+          },
+          {
+            "anchor": "part:rl",
+            "icon": "resistor",
+            "wide": true,
+            "title": "Load",
+            "body": "Click it to try a<br />heavier or lighter one.",
+            "x": -160,
+            "y": -372,
+            "w": 250,
+            "side": "bottom",
+            "at": 150,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:meter",
+            "icon": "meter",
+            "title": "Multimeter",
+            "body": "Reads the voltage<br />the load gets.",
+            "x": 230,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 60,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:u1",
+            "icon": "opamp",
+            "title": "Op-amp",
+            "body": "Output wired back<br />to its − input.",
+            "x": -505,
+            "y": 0,
+            "w": 238,
+            "side": "right",
+            "at": 50,
+            "leg": 36,
+            "ring": true
+          }
+        ]
+      },
+      "omittedExpressions": 5
+    }
+  ]
+}

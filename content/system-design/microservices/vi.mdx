@@ -1,0 +1,44 @@
+## Mục tiêu học tập
+
+- Chọn ranh giới cho phép từng nhóm phát hành độc lập.
+- So sánh số lượt gọi và độ mới của dữ liệu khi dùng bản đọc.
+
+## Kiến thức cần có
+
+Bạn cần biết cách ứng dụng gửi yêu cầu và đọc bảng dữ liệu.
+
+## Lý thuyết
+
+Trong kiến trúc nguyên khối, các mô-đun gọi hàm trong cùng tiến trình. Vi dịch vụ là chương trình có thể triển khai riêng theo một nghiệp vụ. Giao diện lập trình (API) quy định hai bên trao đổi gì. Qua mạng, bên gọi có thể không nhận được kết quả dù bên kia đã xử lý xong. Vì vậy, khi tách dịch vụ, hãy xác định ai sở hữu dữ liệu và điều gì xảy ra nếu phản hồi đến muộn.
+
+## Từng bước thực hành
+
+1. Đếm số gói phải phát hành khi sửa báo cáo.
+2. Theo dấu lỗi bộ nhớ đến trang đơn hàng.
+3. Tìm bốn nghiệp vụ sau cổng API.
+4. Ghép mỗi kho với dịch vụ có quyền sửa lược đồ.
+5. Dự đoán điều bên gọi biết khi hết thời gian chờ.
+6. Giải thích vì sao lịch phát hành lại quay về một lần mỗi tuần.
+7. Tính số lượt gọi cho 20 đơn trước khi xem chỉ số.
+8. Phân biệt mũi tên cập nhật nền với đường đọc đồng bộ.
+9. So sánh tên trường mà hai bên chờ đợi.
+10. Chọn kiến trúc cho một nhóm nhỏ và nêu chi phí vận hành.
+11. Theo hai tuyến từ cổng và tìm tuyến duy nhất đã chuyển.
+12. Nêu cách kiểm tra tính tương thích trước khi phát hành.
+
+## Thí nghiệm
+
+Dừng ở bước 7. Với 20 đơn, bạn đếm được 21 lượt gọi. Sang bước 8, chỉ còn hai lượt đồng bộ. Giả sử vừa đổi tên sản phẩm nhưng sự kiện chưa đến. Mở lịch sử lúc này sẽ thấy tên cũ. Bạn có chấp nhận độ trễ đó cho số tiền cần thu không?
+
+## Ngộ nhận thường gặp
+
+Nhiều bản chạy vẫn có thể là một khối triển khai. Ngược lại, nhiều dịch vụ cùng phụ thuộc một bảng có thể buộc phải phát hành chung.
+
+## Thuật ngữ
+
+- Hợp đồng API quy định trường, kiểu và ý nghĩa dữ liệu.
+- Nhất quán cuối cùng nghĩa là bản sao sẽ bắt kịp khi các cập nhật được xử lý hết.
+
+## Giới hạn mô hình
+
+Các chỉ số là tình huống minh họa. Bước đầu đếm gói triển khai, các bước sau nêu tần suất. Sơ đồ chỉ vẽ tuyến tiêu biểu, không đo thời gian, không đếm tác vụ nền vào lượt gọi đồng bộ và không bảo đảm lỗi luôn được cô lập.

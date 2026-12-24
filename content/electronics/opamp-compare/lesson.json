@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "opamp-compare",
+  "slug": "opamp-compare",
+  "courseId": "electronics",
+  "moduleId": "op-amps",
+  "order": 1,
+  "title": {
+    "vi": "So sánh điện áp bằng op-amp",
+    "en": "An op-amp compares"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 8,
+  "prerequisites": [],
+  "renderer": "2d",
+  "simulationId": "opamp-compare",
+  "parameters": [
+    {
+      "id": "va",
+      "label": {
+        "vi": "Đầu vào +",
+        "en": "+ input"
+      },
+      "default": 60,
+      "type": "slider",
+      "unit": "%",
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "vb",
+      "label": {
+        "vi": "Đầu vào −",
+        "en": "− input"
+      },
+      "default": 40,
+      "type": "slider",
+      "unit": "%",
+      "min": 0,
+      "max": 100,
+      "step": 1
+    }
+  ],
+  "steps": [
+    "read",
+    "swap",
+    "threshold"
+  ],
+  "learningObjectives": [
+    {
+      "id": "read",
+      "text": {
+        "vi": "Đổi vị trí núm chỉnh thành điện áp.",
+        "en": "Convert knob settings to volts."
+      }
+    },
+    {
+      "id": "swap",
+      "text": {
+        "vi": "Dự đoán trạng thái đèn.",
+        "en": "Predict the LED state."
+      }
+    },
+    {
+      "id": "threshold",
+      "text": {
+        "vi": "Xác định ngưỡng chuyển mức.",
+        "en": "Locate the switching threshold."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Electronics 101 — An op-amp compares",
+      "url": "https://electronics-101-six.vercel.app/opamp-compare",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Analog Devices — Amplifiers as Comparators?",
+      "url": "https://www.analog.com/en/resources/analog-dialogue/articles/amplifiers-as-comparators.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

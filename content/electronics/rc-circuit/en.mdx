@@ -6,7 +6,9 @@ Calculate how long a charging capacitor takes to reach 63.2% of the supply volta
 
 Review Ohm’s law and unit conversions. One kΩ equals 1,000 Ω and one µF equals one millionth of a farad.
 
-## Why does the curve flatten?
+## Theory
+
+An insulator separates two conducting plates. Charging leaves opposite charges on them, each of magnitude Q = CV. As the capacitor approaches 5 V, charging current approaches zero.
 
 A 5 V source charges an initially empty capacitor through a resistor R. At first the full 5 V appears across R. As the capacitor voltage rises, the voltage across R falls, reducing the charging current. The capacitor still gains charge, but it gains less each second.
 
@@ -20,9 +22,13 @@ The time constant τ = RC is in seconds when R is in ohms and C in farads. With 
 
 ## Experiment
 
+Select discharge from 5 V to represent removing power while a load remains. At 5 kΩ compare 100 and 400 µF. The indicator fades with capacitor voltage. Jump to τ in each run. The same brightness occurs at 0.5 s and 2 s. This voltage indicator omits the conduction threshold of a real LED.
+
 Turn discharge off. Raise R to 10 kΩ while keeping C at 200 µF. Predict the time to reach 3.161 V, then check with the τ button. Repeat with 5 kΩ and 400 µF. Both trials take 2 s because the RC products match. Read the time labels carefully since the plot always spans 0 to 5τ.
 
-## Common misconception
+## Common misconceptions
+
+Removing power need not empty the capacitor. An isolated ideal capacitor holds its charge. With a path through R, stored energy supplies the load as voltage falls.
 
 One τ does not fully charge the capacitor. Each τ leaves about 36.8% of the previous gap to the final voltage. Even after 5τ the charging voltage is about 0.034 V below 5 V.
 

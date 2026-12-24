@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "multimeter",
+  "slug": "multimeter",
+  "courseId": "electronics",
+  "moduleId": "basics",
+  "order": 8,
+  "title": {
+    "vi": "Dùng đồng hồ vạn năng",
+    "en": "Using a multimeter"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 8,
+  "prerequisites": [
+    "closed-loop"
+  ],
+  "renderer": "2d",
+  "simulationId": "multimeter",
+  "parameters": [
+    {
+      "id": "test",
+      "label": {
+        "vi": "Phép đo",
+        "en": "Test"
+      },
+      "type": "select",
+      "default": "battery",
+      "options": [
+        {
+          "value": "battery",
+          "label": {
+            "vi": "Điện áp pin",
+            "en": "Battery voltage"
+          }
+        },
+        {
+          "value": "vres",
+          "label": {
+            "vi": "Điện áp trên điện trở",
+            "en": "Resistor voltage"
+          }
+        },
+        {
+          "value": "vbulb",
+          "label": {
+            "vi": "Điện áp trên đèn",
+            "en": "Lamp voltage"
+          }
+        },
+        {
+          "value": "current",
+          "label": {
+            "vi": "Dòng điện",
+            "en": "Current"
+          }
+        },
+        {
+          "value": "resistance",
+          "label": {
+            "vi": "Điện trở",
+            "en": "Resistance"
+          }
+        },
+        {
+          "value": "continuity",
+          "label": {
+            "vi": "Thông mạch",
+            "en": "Continuity"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    "voltage",
+    "current",
+    "resistance"
+  ],
+  "learningObjectives": [
+    {
+      "id": "voltage",
+      "text": {
+        "vi": "Chọn hai điểm đo điện áp.",
+        "en": "Choose two voltage probe points."
+      }
+    },
+    {
+      "id": "current",
+      "text": {
+        "vi": "Xác định vị trí mắc ampe kế.",
+        "en": "Place an ammeter in series."
+      }
+    },
+    {
+      "id": "resistance",
+      "text": {
+        "vi": "Giải thích số đo điện trở và thông mạch.",
+        "en": "Interpret resistance and continuity readings."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Electronics 101 — Using a multimeter",
+      "url": "https://electronics-101-six.vercel.app/multimeter",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Adafruit — Multimeters",
+      "url": "https://learn.adafruit.com/multimeters/overview",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

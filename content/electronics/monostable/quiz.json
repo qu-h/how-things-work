@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "monostable",
+  "questions": [
+    {
+      "id": "cutoff",
+      "type": "single-choice",
+      "objectiveIds": [
+        "trigger"
+      ],
+      "prompt": {
+        "vi": "Với nguồn 6 V, điện áp tụ đạt bao nhiêu thì LED tắt?",
+        "en": "At what capacitor voltage does the LED turn off with a 6 V supply?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "2 V",
+            "en": "2 V"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "4 V",
+            "en": "4 V"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "6 V",
+            "en": "6 V"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Ngưỡng trên bằng hai phần ba điện áp nguồn, tức 4 V.",
+        "en": "The upper threshold is two thirds of the supply, or 4 V."
+      }
+    },
+    {
+      "id": "double",
+      "type": "single-choice",
+      "objectiveIds": [
+        "duration"
+      ],
+      "prompt": {
+        "vi": "Giữ C ở 50 µF và tăng R từ 20 lên 40 kΩ. LED sáng bao lâu?",
+        "en": "With C at 50 µF, raise R from 20 to 40 kΩ. How long is the LED on?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "0,55 s",
+            "en": "0.55 s"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "1,10 s",
+            "en": "1.10 s"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "2,20 s",
+            "en": "2.20 s"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Tích RC tăng gấp đôi nên thời gian sáng cũng tăng gấp đôi.",
+        "en": "Doubling RC doubles the on-time."
+      }
+    },
+    {
+      "id": "wait",
+      "type": "single-choice",
+      "objectiveIds": [
+        "trigger"
+      ],
+      "prompt": {
+        "vi": "Sau khi tụ xả, điều gì xảy ra nếu bạn không kích thêm?",
+        "en": "What happens after discharge if you give no further trigger?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "LED vẫn tắt",
+            "en": "The LED stays off"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "LED chớp liên tục",
+            "en": "The LED keeps flashing"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Tụ nạp đến 6 V",
+            "en": "The capacitor charges to 6 V"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Chân xả giữ tụ ở 0 V trong khi mạch chờ tín hiệu mới.",
+        "en": "The discharge pin holds the capacitor at 0 V while the circuit waits."
+      }
+    }
+  ]
+}

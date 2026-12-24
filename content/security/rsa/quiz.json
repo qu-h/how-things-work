@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "rsa",
+  "questions": [
+    {
+      "id": "compute",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Bob nhận 2790 và tính với d theo môđun 3233. Kết quả là gì?",
+        "en": "Bob processes 2790 with d modulo 3233. What returns?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "65",
+            "en": "65"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "17",
+            "en": "17"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "3120",
+            "en": "3120"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Phép giải mã khôi phục số ban đầu vì ed = 15 × 3120 + 1 và 65 nguyên tố cùng nhau với n.",
+        "en": "Decryption restores the input because ed = 15 × 3120 + 1 and 65 is coprime to n."
+      }
+    },
+    {
+      "id": "compare",
+      "type": "single-choice",
+      "objectiveIds": [
+        "protection"
+      ],
+      "prompt": {
+        "vi": "Mã hóa thô số 65 lần nữa với cùng khóa cho gì?",
+        "en": "What does raw encryption of 65 give again under the same key?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Một số ngẫu nhiên",
+            "en": "A random number"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "2790",
+            "en": "2790"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "2753",
+            "en": "2753"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Phép lũy thừa lấy dư với đầu vào cố định luôn cho cùng kết quả.",
+        "en": "Modular exponentiation with fixed inputs always yields the same output."
+      }
+    },
+    {
+      "id": "protect",
+      "type": "single-choice",
+      "objectiveIds": [
+        "protection"
+      ],
+      "prompt": {
+        "vi": "Trong ví dụ mã lai, thành phần nào bảo vệ tệp lớn?",
+        "en": "In the hybrid example what protects the large file?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "RSA-PSS",
+            "en": "RSA-PSS"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "RSA thô",
+            "en": "Raw RSA"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Mã hóa đối xứng có xác thực",
+            "en": "Authenticated symmetric encryption"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "RSA-OAEP bảo vệ khóa ngắn dùng cho phần dữ liệu lớn.",
+        "en": "RSA-OAEP protects the short key used for the bulk data."
+      }
+    }
+  ]
+}

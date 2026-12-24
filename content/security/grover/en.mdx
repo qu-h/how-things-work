@@ -1,0 +1,53 @@
+## Learning objectives
+
+Recognize quadratic speedup. Distinguish probability from certainty. Explain the rationale for AES-256.
+
+## Prerequisites
+
+Review [qubits](/en/lessons/qubits) and [key exchange](/en/lessons/key-exchange).
+
+## Theory
+
+A cabinet has identical drawers and one winning ticket. There is no index. In the ideal model, Grover lets the required query count grow with the square root of the drawer count instead of linearly. This is a quadratic speedup. Each query still requires a complete quantum computation.
+
+## Step by step
+
+1. **Unlabelled cabinet** — Every drawer looks alike. The outside offers no clue about the ticket.
+
+2. **Even lighting** — Imagine equal light on every drawer. Initially none has an advantage when observed.
+
+3. **Hidden distinction** — An ideal check can distinguish the winning ticket. That quantum distinction is still invisible as a drawer label.
+
+4. **Growing contrast** — Interference can raise the chance of observing the right drawer. Picture light gathering on one drawer.
+
+5. **Bright spot** — The bright drawer is more likely to appear in a measurement. A reading still yields just one outcome.
+
+6. **Overshoot** — Brightness can fade again. Extending the process need not improve the chance of seeing the ticket.
+
+7. **Counting queries** — For one winning ticket, ideal queries grow with the square root of the drawer count. This describes growth, without giving a duration.
+
+8. **Clock time** — Computations depend on earlier processing. Timing also requires knowing the cost of each operation.
+
+9. **More devices** — Partitioning the cabinet changes each part’s size. A proportional drop in elapsed time cannot be assumed from the device count.
+
+10. **Extra margin** — In the ideal query model, doubling random key length in bits offsets the square-root advantage in growth rate. AES-256 offers additional margin.
+
+11. **Change the question** — Finding a designated ticket differs from finding any matching pair. Avoid extending the conclusion to every hash problem.
+
+12. **Review the service** — Review how AES keys are generated and stored. Assess the public-key mechanism used for session establishment separately.
+
+## Experiment
+
+Switch between “Bright spot” and “Overshoot”. Predict which scene offers a better chance of seeing the ticket. Then identify the missing information needed to convert queries to seconds.
+
+## Common misconceptions
+
+A quadratic speedup does not mean everything runs twice as fast. The advantage varies with problem size.
+
+## Glossary
+
+A query is one use of an ideal checking operation. Amplitude is a quantum quantity that contributes to the probability of an outcome.
+
+## Model limitations
+
+Brightness is an analogy. The scene calculates no probabilities, builds no circuit and measures no AES performance.

@@ -1,0 +1,175 @@
+{
+  "lessonId": "cap-tank",
+  "courseId": "electronics",
+  "moduleId": "capacitors",
+  "order": 1,
+  "kind": "lesson",
+  "action": "new",
+  "family": "circuit",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "electronics-101-six.vercel.app",
+      "sourceId": "cap-tank",
+      "url": "https://electronics-101-six.vercel.app/cap-tank"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://electronics-101-six.vercel.app/cap-tank",
+      "sourceUrl": "https://electronics-101-six.vercel.app/",
+      "routeRevalidated": true,
+      "sourceFile": "original/assets/index-D5regKeS.js",
+      "data": {
+        "id": "cap-tank",
+        "title": "Like a water tank",
+        "cardTitle": "1. Like a<br />water tank",
+        "thumb": "tank",
+        "heading": "A capacitor is like a water tank",
+        "lede": "Before the electronics, a picture with water. A supply tank on legs is kept full, like a battery holding its voltage. Open the tap and water flows down through a narrow pipe into a glass tank. It fills quickly at first, then slower and slower, and stops when its water is as high as the supply’s — exactly how a capacitor fills through a resistor.",
+        "features": [
+          [
+            "flow",
+            "Open the tap and watch it fill"
+          ],
+          [
+            "cap",
+            "A wider tank holds more: more capacitance"
+          ],
+          [
+            "resistor",
+            "A narrower pipe fills it slower: more resistance"
+          ]
+        ],
+        "params": [
+          {
+            "key": "tank",
+            "part": "tank",
+            "label": "Tank",
+            "type": "choice",
+            "value": "medium",
+            "options": [
+              {
+                "value": "small",
+                "label": "Small",
+                "note": "Fills to the top quickly: little capacitance."
+              },
+              {
+                "value": "medium",
+                "label": "Medium",
+                "note": "About twice the water for the same height."
+              },
+              {
+                "value": "large",
+                "label": "Large",
+                "note": "Holds the most, so takes longest to fill: lots of capacitance."
+              }
+            ]
+          },
+          {
+            "key": "pipe",
+            "part": "pipe",
+            "label": "Pipe",
+            "type": "choice",
+            "value": "medium",
+            "options": [
+              {
+                "value": "narrow",
+                "label": "Narrow",
+                "note": "Holds the flow back hard: like a big resistor."
+              },
+              {
+                "value": "medium",
+                "label": "Medium",
+                "note": "In between."
+              },
+              {
+                "value": "wide",
+                "label": "Wide",
+                "note": "Lets the water rush in: like a small resistor."
+              }
+            ]
+          }
+        ],
+        "powerWords": {
+          "name": "Tap",
+          "on": "open",
+          "off": "shut",
+          "ask": "open the tap"
+        },
+        "live": true,
+        "chart": true,
+        "callouts": [
+          {
+            "anchor": "part:supply",
+            "icon": "battery",
+            "title": "Supply Tank",
+            "body": "Kept full, like<br />a battery.",
+            "x": -505,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 90,
+            "leg": 40,
+            "ring": true
+          },
+          {
+            "anchor": "part:battery",
+            "icon": "switch",
+            "title": "Tap",
+            "body": "Click it to open<br />or shut it.",
+            "x": -160,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 150,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:pipe",
+            "icon": "resistor",
+            "title": "Narrow Pipe",
+            "body": "Holds the flow<br />back: a resistor.",
+            "x": -160,
+            "y": 0,
+            "w": 238,
+            "side": "top",
+            "at": 150,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:tank",
+            "icon": "cap",
+            "title": "Glass Tank",
+            "body": "Fills like<br />a capacitor.",
+            "x": 210,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 50,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:button",
+            "icon": "button",
+            "title": "Drain",
+            "body": "Hold it to<br />empty the tank.",
+            "x": 210,
+            "y": 0,
+            "w": 238,
+            "side": "top",
+            "at": 50,
+            "leg": 30,
+            "ring": true
+          }
+        ]
+      },
+      "omittedExpressions": 6
+    }
+  ]
+}

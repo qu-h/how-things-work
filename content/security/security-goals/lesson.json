@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "security-goals",
+  "slug": "security-goals",
+  "courseId": "security",
+  "moduleId": "stakes",
+  "order": 3,
+  "title": {
+    "vi": "Thế nào là an toàn?",
+    "en": "What “Secure” Means"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 12,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "security-goals",
+  "parameters": [],
+  "steps": [
+    "pay",
+    "read",
+    "encrypt",
+    "alter",
+    "integrity",
+    "peer",
+    "identity",
+    "repeat",
+    "fresh",
+    "busy",
+    "filter",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "trace",
+      "text": {
+        "vi": "Phân biệt năm mục tiêu bảo vệ một khoản thanh toán.",
+        "en": "Distinguish five security goals for a payment."
+      }
+    },
+    {
+      "id": "protect",
+      "text": {
+        "vi": "Chọn cách xử lý lệnh bị sửa, bị lặp hoặc bị trì hoãn.",
+        "en": "Choose responses to altered, repeated or delayed orders."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — What “Secure” Means",
+      "url": "https://well-kept-secrets.vercel.app/#/security-goals/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "RFC 8446 — The Transport Layer Security (TLS) Protocol Version 1.3",
+      "url": "https://www.rfc-editor.org/rfc/rfc8446.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "led-burn",
+  "questions": [
+    {
+      "id": "limit",
+      "type": "single-choice",
+      "objectiveIds": [
+        "limit"
+      ],
+      "prompt": {
+        "vi": "Ở 3 V, thay 220 Ω bằng 100 Ω có tác dụng gì?",
+        "en": "At 3 V, what happens when 100 Ω replaces 220 Ω?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "Dòng giảm",
+            "en": "Current falls"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "Dòng tăng",
+            "en": "Current rises"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "Dòng bằng 0",
+            "en": "Current becomes zero"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "second"
+      ],
+      "explanation": {
+        "vi": "Giảm điện trở nối tiếp làm dòng tăng từ khoảng 5 lên 11 mA.",
+        "en": "Lower series resistance raises current from about 5 to 11 mA."
+      }
+    },
+    {
+      "id": "edge",
+      "type": "single-choice",
+      "objectiveIds": [
+        "edge"
+      ],
+      "prompt": {
+        "vi": "Điện trở nào cho dòng gần 20 mA nhất?",
+        "en": "Which resistor gives the current closest to 20 mA?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "220 Ω",
+            "en": "220 Ω"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "100 Ω",
+            "en": "100 Ω"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "47 Ω",
+            "en": "47 Ω"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "third"
+      ],
+      "explanation": {
+        "vi": "Ở 47 Ω, dòng hơi vượt 20 mA. Hai giá trị lớn hơn đều cho dòng thấp hơn.",
+        "en": "With 47 Ω the current slightly exceeds 20 mA. Both larger resistances give lower currents."
+      }
+    },
+    {
+      "id": "link",
+      "type": "single-choice",
+      "objectiveIds": [
+        "link"
+      ],
+      "prompt": {
+        "vi": "Với dây nối, vì sao dòng về 0 sau một giây?",
+        "en": "With a wire link, why does current fall to zero after one second?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "LED hỏng làm hở mạch",
+            "en": "The failed LED opens the loop"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "Pin đã hết",
+            "en": "The battery is empty"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "Dây nối có điện trở rất lớn",
+            "en": "The wire has high resistance"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "first"
+      ],
+      "explanation": {
+        "vi": "Mô hình thay LED hỏng bằng chỗ hở. Nguồn vẫn giữ 3 V.",
+        "en": "The model replaces the failed LED with a gap. The source still supplies 3 V."
+      }
+    }
+  ]
+}

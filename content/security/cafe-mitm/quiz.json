@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "cafe-mitm",
+  "questions": [
+    {
+      "id": "observe",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Trang vẫn tải ở bước 4. Có thể kết luận gì?",
+        "en": "The page loads in step 4. What follows?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Vẫn có đường truyền",
+            "en": "A route still works"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Không có trung gian",
+            "en": "There is no intermediary"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Mạng đã được xác thực",
+            "en": "The network is authenticated"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Bên thứ ba vẫn có thể chuyển tiếp dữ liệu.",
+        "en": "A third party can still forward traffic."
+      }
+    },
+    {
+      "id": "compare",
+      "type": "single-choice",
+      "objectiveIds": [
+        "defense"
+      ],
+      "prompt": {
+        "vi": "Ở bước 9 bên trung gian có thể quan sát gì?",
+        "en": "What can the relay observe in step 9?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Mật khẩu trong biểu mẫu",
+            "en": "Password inside the form"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Thời điểm truyền",
+            "en": "Traffic timing"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Nội dung biểu mẫu",
+            "en": "Form contents"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "HTTPS bảo vệ nội dung nhưng thời điểm truyền vẫn có thể lộ.",
+        "en": "HTTPS protects content while timing may remain visible."
+      }
+    },
+    {
+      "id": "protect",
+      "type": "single-choice",
+      "objectiveIds": [
+        "defense"
+      ],
+      "prompt": {
+        "vi": "Trang chào đòi mật khẩu email. An nên làm gì?",
+        "en": "The portal asks for an email password. What should An do?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Gửi nếu có HTTPS",
+            "en": "Submit if HTTPS is present"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Tin biểu tượng của quán",
+            "en": "Trust the café logo"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Đóng trang và xác minh với quán",
+            "en": "Close it and check with staff"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Trang nhận biểu mẫu có thể đọc mật khẩu dù kết nối được mã hóa.",
+        "en": "The form recipient can read a password even over an encrypted connection."
+      }
+    }
+  ]
+}

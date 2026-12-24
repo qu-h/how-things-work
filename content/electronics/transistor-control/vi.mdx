@@ -1,0 +1,36 @@
+## Mục tiêu học tập
+
+Dự đoán dòng qua đèn khi xoay biến trở. Giải thích vai trò của ba cực và giới hạn của nhánh đèn.
+
+## Kiến thức cần có
+
+Biết đọc sơ đồ mạch kín. Một miliampe (mA) bằng 1 000 microampe (µA).
+
+## Lý thuyết
+
+Trên sơ đồ, lần từ cực dương của pin đến chỗ dây chia đôi. Một nhánh qua biến trở và điện trở 100 kΩ đến cực gốc B. Nhánh kia qua điện trở 220 Ω và điốt phát sáng (LED) đến cực góp C. Hai dòng cùng trở về pin qua cực phát E của transistor NPN.
+
+Trong vùng khuếch đại, dòng cực góp IC xấp xỉ 200 lần dòng cực gốc IB. Xoay núm về phía 100% làm giảm điện trở và tăng IB. Trên đồ thị, đọc IB theo chiều ngang và IC theo chiều dọc.
+
+## Từng bước thực hành
+
+1. **Lần theo dây.** Bật nguồn 3 V và đặt núm ở 0%. Biến trở vẫn dẫn qua 1 MΩ, nên IB khoảng 2,14 µA.
+2. **Tăng dòng.** Đặt 50%. Biến trở còn khoảng 91 kΩ. Đổi 12,3 µA sang mA rồi nhân với 200 để dự đoán IC khoảng 2,46 mA.
+3. **Tìm giới hạn.** Đặt 100%. Điện trở 100 kΩ vẫn còn trong mạch. Chấm đo nằm trên đoạn ngang gần 4,18 mA.
+
+## Thí nghiệm
+
+Giảm từ 100% từng nấc nhỏ đến khi IC bắt đầu giảm. Ghi lại IB tại chỗ đường cong đổi hướng. Lấy 4 180 µA chia cho 200 để kiểm tra dự đoán khoảng 21 µA.
+
+## Ngộ nhận thường gặp
+
+**Núm ở 0% nghĩa là ngắt nguồn?** Đó là vị trí có điện trở lớn nhất. Hãy tắt nguồn để so sánh hai số đo với vị trí này.
+
+## Thuật ngữ
+
+- **Biến trở** cho phép thay đổi điện trở bằng núm xoay.
+- **Bão hòa** là vùng mà tăng dòng cực gốc hầu như không làm tăng dòng qua đèn.
+
+## Giới hạn mô hình
+
+Núm có đặc tuyến lôgarit nên nửa vòng xoay không tương ứng với nửa điện trở. Mô hình dùng hệ số khuếch đại cố định và biểu diễn độ sáng tương đối.

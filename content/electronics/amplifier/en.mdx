@@ -1,0 +1,35 @@
+## Learning objectives
+
+Calculate closed-loop gain. Predict output in the linear region. Recognize saturation.
+
+## Prerequisites
+
+Review voltage dividers and negative feedback.
+
+## Theory
+
+A 10 kΩ potentiometer below a 22 kΩ resistor sets a maximum input of 3 × 10/32 = 0.9375 V. Its wiper drives the + input of the operational amplifier (op-amp).
+
+Rf links the output to − and Rg links − to ground. The − input sees the fraction Rg / (Rf + Rg) of the output. In the linear region negative feedback keeps the inputs nearly equal. Thus Vout ≈ Vin × (1 + Rf/Rg).
+
+## Step by step
+
+1. Select 22 kΩ for Rf. With Rg at 10 kΩ, the set gain is 1 + 22/10 = 3.2.
+2. Keep Rf at 22 kΩ. Turn the knob from 30% to 60%. Output rises from about 0.9 V to 1.8 V.
+3. Keep 60% and select 100 kΩ. A gain of 11 calls for over 6 V. Output stops at 3 V and − falls below +.
+
+## Experiment
+
+Select 100 kΩ and try 29% and 30%. At 29% the output is about 2.99 V. One more percentage point reaches the limit. Repeat with 10 kΩ at 100%.
+
+## Common misconceptions
+
+A set gain of 11 does not guarantee an elevenfold output. Once saturated, the output stays fixed as input increases.
+
+## Glossary
+
+**Non-inverting** means output rises with input in the linear region. **Saturation** occurs when the output hits a limit.
+
+## Model limitations
+
+The DC model uses an open-loop gain of 100,000 and limits of 0–3 V. Real outputs may stop short of the rails. Slew rate is omitted.

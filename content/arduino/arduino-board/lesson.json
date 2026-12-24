@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "arduino-board",
+  "slug": "arduino-board",
+  "courseId": "arduino",
+  "moduleId": "getting-started",
+  "order": 1,
+  "title": {
+    "vi": "Làm quen với bo mạch Arduino Uno",
+    "en": "Meet the Arduino Uno"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 7,
+  "prerequisites": [],
+  "renderer": "2d",
+  "simulationId": "arduino-board",
+  "parameters": [],
+  "steps": [
+    "explore",
+    "run",
+    "reset"
+  ],
+  "learningObjectives": [
+    {
+      "id": "pins",
+      "text": {
+        "vi": "Phân biệt chân số, chân tương tự và GND.",
+        "en": "Distinguish digital pins, analog inputs and GND."
+      }
+    },
+    {
+      "id": "loop",
+      "text": {
+        "vi": "Dự đoán trạng thái L sau setup và loop.",
+        "en": "Predict the state of L after setup and loop."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Learn Arduino — Meet the board",
+      "url": "https://learn-arduino-red.vercel.app/",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Arduino — UNO R3",
+      "url": "https://docs.arduino.cc/hardware/uno-rev3/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

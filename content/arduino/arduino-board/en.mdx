@@ -1,0 +1,37 @@
+## Learning objectives
+
+Locate the pin that drives L and explain why the light stays on across repeated loops.
+
+## Prerequisites
+
+Know that current needs a return path. Use only 5 V USB power here. Leave VIN and the barrel jack disconnected.
+
+## Theory
+
+The Uno R3 runs an ATmega328P microcontroller at 16 MHz. USB supplies power and carries the program, called a sketch. The chip has 32 KB of flash for code, 2 KB of SRAM for working data and 1 KB of EEPROM for data that survives power loss.
+
+D0–D13 are the 14 digital pins. A ~ marks D3, D5, D6, D9, D10 and D11 for pulse-width modulation (PWM). A0–A5 measure voltage relative to GND. With a 5 V reference the 10-bit converter reports 0 through 1023. The 5V and 3.3V pins supply compatible parts.
+
+## Step by step
+
+1. **Explore.** Select USB, ATmega328P and A0–A5. Locate D13 near L. Does D13 have a ~ mark?
+2. **Run.** Line 2 sets D13 to output with `pinMode`. Step forward 50 ms to see line 6 write HIGH. L turns on. Step again to see the wait on line 7.
+3. **Reset.** Press Reset. Time returns to zero, L goes dark and `setup()` runs again. Once you resume, only `loop()` repeats.
+
+## Experiment
+
+Predict what L will do after the first wait. Run past 1050 ms and pause. The light stays on because the second write also sends HIGH. Can you find a LOW write anywhere in the sketch?
+
+## Common misconceptions
+
+`delay(1000)` makes the program wait one second. The pin holds its last level. Even a longer delay will leave the light on.
+
+## Glossary
+
+- **GND** is the 0 V reference and return path.
+- **LED_BUILTIN** names the built-in light’s pin, D13 on this board.
+- **HIGH** is the high logic level, ideally 5 V at this Uno output.
+
+## Model limitations
+
+Each observation takes 50 ms. TX/RX illustrate upload only. The simplified pin diagram and simulation omit actual startup timing, noise and voltage droop.

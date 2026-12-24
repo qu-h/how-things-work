@@ -1,0 +1,33 @@
+## Mục tiêu học tập
+
+Dự đoán mức PWM cuối và thời gian tăng từ giới hạn và bước tăng.
+
+## Kiến thức cần có
+
+Ôn vòng lặp đếm và vai trò của điện trở hạn dòng.
+
+## Lý thuyết
+
+Điều chế độ rộng xung (PWM) thay đổi phần thời gian bật trong mỗi chu kỳ. D6 điều khiển cực gốc của transistor TIP120 qua điện trở 1 kΩ. Dòng động cơ đi qua transistor. Điốt mắc song song với động cơ tạo đường cho dòng cảm ứng khi ngắt, với cực âm hướng về phía 5 V.
+
+## Từng bước thực hành
+
+1. Tìm hai đường riêng trên sơ đồ, từ D6 đến cực gốc và từ động cơ đến cực góp.
+2. Đặt giới hạn 50 và bước 25 rồi đặt lại. Tiến hai bước để thấy mức 50.
+3. Tiến thêm một bước để thấy pha giữ. Sau pha giữ 1500 ms, chương trình ghi 0 rồi chờ 1500 ms.
+
+## Thí nghiệm
+
+Giữ bước 25 và tăng giới hạn lên 255. Dự đoán giá trị tại 450 ms. Vòng lặp dừng trước 275 nên mức cuối là 250. Có 11 lần chờ 40 ms kể cả lần ghi 0 đầu tiên.
+
+## Ngộ nhận thường gặp
+
+Ghi 0 ngắt tín hiệu điều khiển. Quán tính vẫn có thể làm trục quay tiếp. Không cấp dòng động cơ trực tiếp từ chân D6.
+
+## Thuật ngữ
+
+Hệ số làm việc là phần thời gian bật, bằng mức PWM chia 255. Cực góp và cực phát nằm trên đường dòng tải.
+
+## Giới hạn mô hình
+
+Sơ đồ chức năng chỉ mô phỏng tín hiệu điều khiển. Mẫu cách nhau 50 ms có thể bỏ qua mức trung gian. Không suy ra tốc độ thực, dòng khởi động hay khả năng cấp nguồn USB từ thanh đo.

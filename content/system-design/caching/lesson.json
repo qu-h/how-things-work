@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "caching",
+  "slug": "caching",
+  "courseId": "system-design",
+  "moduleId": "scaling",
+  "order": 4,
+  "title": {
+    "vi": "Bộ nhớ đệm",
+    "en": "Caching"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 14,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "caching",
+  "parameters": [],
+  "steps": [
+    "direct",
+    "repeat",
+    "aside",
+    "hits",
+    "stale",
+    "expire",
+    "evict",
+    "rush",
+    "merge",
+    "absent",
+    "negative",
+    "layers",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "mechanism",
+      "text": {
+        "vi": "Giải thích khi nào cache giúp giảm số lượt đọc CSDL.",
+        "en": "Explain when a cache reduces database reads."
+      }
+    },
+    {
+      "id": "tradeoffs",
+      "text": {
+        "vi": "Đánh giá độ mới và tải khi một mục hết hạn.",
+        "en": "Evaluate freshness and load when an entry expires."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — Caching",
+      "url": "https://designed-to-scale.vercel.app/#/caching/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Microsoft Azure Architecture Center — Cache-Aside Pattern",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

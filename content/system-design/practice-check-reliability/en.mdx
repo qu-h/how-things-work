@@ -1,0 +1,24 @@
+## Scenario
+
+At 3 a.m. checkout errors rise after a configuration change. Clients keep retrying. Some payments succeeded even though customers never received a response.
+
+## Your task
+
+Answer ten questions. Sketch every component that must work for checkout to succeed. Count the initial attempt when calculating load, then choose an action that can reduce errors immediately.
+
+## Takeaway
+
+Identify shared power supplies and counter scope. During failures, bound retries and reuse one key per payment. Restore service for customers before starting a deeper investigation.
+
+## Review
+
+- [1. Redundancy & Failover · step 1](/en/lessons/redundancy/?step=chain)
+- [2. Redundancy & Failover · step 4](/en/lessons/redundancy/?step=power)
+- [3. Redundancy & Failover · step 7](/en/lessons/redundancy/?step=targets)
+- [4. Rate Limiting · step 4](/en/lessons/rate-limiting/?step=windows)
+- [5. Rate Limiting · step 5](/en/lessons/rate-limiting/?step=shared)
+- [6. Timeouts & Retries · step 4](/en/lessons/timeouts-retries/?step=storm)
+- [7. Timeouts & Retries · step 8](/en/lessons/timeouts-retries/?step=key)
+- [8. Timeouts & Retries · step 6](/en/lessons/timeouts-retries/?step=open)
+- [9. Observability · step 3](/en/lessons/observability/?step=alert)
+- [10. Observability · step 7](/en/lessons/observability/?step=incident)

@@ -1,0 +1,255 @@
+{
+  "lessonId": "keys-brute-force",
+  "courseId": "security",
+  "moduleId": "secret-codes",
+  "order": 2,
+  "kind": "lesson",
+  "action": "new",
+  "family": "scene",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "well-kept-secrets.vercel.app",
+      "sourceId": "keys-brute-force",
+      "url": "https://well-kept-secrets.vercel.app/#/keys-brute-force/1"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "keys-brute-force",
+        "title": "Keys & Brute Force",
+        "summary": "Why a 56-bit key fell in 56 hours and a 128-bit key never will.",
+        "minutes": 11,
+        "level": "beginner",
+        "metrics": [
+          "keys",
+          "guessRate",
+          "crackTime"
+        ],
+        "legend": [
+          "key"
+        ],
+        "goals": [
+          {
+            "text": "Why only the key is secret",
+            "step": 1
+          },
+          {
+            "text": "How each bit doubles the work",
+            "step": 2
+          },
+          {
+            "text": "How DES fell to a purpose-built machine",
+            "step": 4
+          },
+          {
+            "text": "How big 2¹²⁸ really is",
+            "step": 6
+          },
+          {
+            "text": "What AI and quantum change, and don’t",
+            "step": 8
+          }
+        ],
+        "steps": [
+          {
+            "short": "Locked box",
+            "chapter": "setup",
+            "title": "A locked box in enemy hands",
+            "body": [
+              "Eve has copied one of Alice’s encrypted files. It is a locked box she can keep for years, and nobody will notice what she does to it.",
+              "Alice still has the key. Everything in this lesson is about one question: how long would it take Eve to find it?"
+            ],
+            "metrics": {
+              "keys": "—",
+              "guessRate": "—",
+              "crackTime": "—"
+            },
+            "scene": {
+              "links": {},
+              "flows": []
+            }
+          },
+          {
+            "short": "Only the key",
+            "chapter": "technique",
+            "title": "Only the key is secret",
+            "body": [
+              "The ciphers that protect the world are public. Anyone can read how DES and AES work, and researchers spend careers attacking them. That is on purpose: Kerckhoffs’s rule from 1883 says a system must stay safe when the enemy knows everything but the key.",
+              "So the key is the whole defence. If the cipher leaves no pattern, Eve has one move left: try keys until one opens the box."
+            ],
+            "callout": {
+              "kind": "insight",
+              "text": "Trying every key is <b>brute force</b>. It always works in the end. The only question is how long the end is."
+            },
+            "metrics": {},
+            "scene": {
+              "entities": {}
+            }
+          },
+          {
+            "short": "Doubling",
+            "chapter": "technique",
+            "title": "Each bit doubles the work",
+            "body": [
+              "A bike lock with three digits has 1,000 combinations, and a patient thief tries them all. A key is a number written in bits, and each extra bit doubles how many keys there are.",
+              "16 bits make 65,536 keys. 32 bits, about 4.3 billion. Every added bit doubles Eve’s work, while Alice’s work barely changes."
+            ],
+            "metrics": {
+              "keys": 1000
+            },
+            "scene": {
+              "entities": {}
+            }
+          },
+          {
+            "short": "DES",
+            "chapter": "problem",
+            "title": "DES (1977): 56 bits",
+            "body": [
+              "In 1977 the US made <b>DES</b> its standard cipher. Its key had 56 bits: 72,057,594,037,927,936 possible keys, about 72 quadrillion.",
+              "Even then, Whitfield Diffie and Martin Hellman warned that a special machine costing about $20 million could search them all in a day. Computers kept getting faster and cheaper. The key stayed 56 bits."
+            ],
+            "changes": [
+              "~ the box is locked with DES"
+            ],
+            "metrics": {
+              "keys": "72 quadrillion",
+              "crackTime": "years, in 1977"
+            },
+            "scene": {
+              "entities": {}
+            }
+          },
+          {
+            "short": "Deep Crack",
+            "chapter": "problem",
+            "title": "Deep Crack (1998)",
+            "body": [
+              "In 1998 the Electronic Frontier Foundation built <b>Deep Crack</b>, a machine of custom chips that did nothing but try DES keys, for under $250,000. It tried more than 88 billion keys a second, and in July it found a DES key in 56 hours.",
+              "It didn’t need to be clever. It tried keys, fast, until one worked."
+            ],
+            "callout": {
+              "kind": "warn",
+              "text": "In January 1999, Deep Crack and thousands of volunteers’ computers found a DES key in 22 hours and 15 minutes. DES was retired soon after."
+            },
+            "changes": [
+              "~ Eve’s computers become Deep Crack",
+              "~ the box opens"
+            ],
+            "metrics": {
+              "guessRate": "88 billion",
+              "crackTime": "56 hours"
+            },
+            "scene": {
+              "entities": {}
+            }
+          },
+          {
+            "short": "AES",
+            "chapter": "solution",
+            "title": "AES (2001): 128 bits",
+            "body": [
+              "In 2001, after a public contest, the US adopted <b>AES</b>, designed by two Belgian cryptographers. Its shortest key has 128 bits.",
+              "That is 72 more bits than DES. Each one doubles the work, so there are 2⁷² times as many keys: about 3.4 × 10³⁸ in all."
+            ],
+            "changes": [
+              "~ the box is locked with AES"
+            ],
+            "metrics": {
+              "keys": "3.4 × 10³⁸",
+              "crackTime": "longer than the universe"
+            },
+            "scene": {
+              "entities": {}
+            }
+          },
+          {
+            "short": "How big?",
+            "chapter": "insight",
+            "title": "How big is 2¹²⁸?",
+            "body": [
+              "Imagine a billion computers, each trying a billion keys a second. That is 10¹⁸ tries a second, millions of times faster than Deep Crack.",
+              "Trying every AES-128 key would still take about 10 trillion years, which is about 780 times the age of the universe. On average Eve finds the key halfway through: about 390 universe lifetimes."
+            ],
+            "metrics": {
+              "guessRate": "10¹⁸ (imagined)",
+              "crackTime": "780 × the universe’s age"
+            },
+            "scene": {
+              "entities": {}
+            }
+          },
+          {
+            "short": "Everywhere",
+            "chapter": "technique",
+            "title": "AES is everywhere",
+            "body": [
+              "Because it is fast and has held up, AES now locks most of the world’s data: Wi-Fi, the storage on phones and laptops, and the bulk of every HTTPS connection once it is set up.",
+              "Most processors made in the last fifteen years have AES built into the chip, so it costs almost nothing to use."
+            ],
+            "metrics": {},
+            "scene": {
+              "entities": {}
+            }
+          },
+          {
+            "short": "AI?",
+            "chapter": "insight",
+            "title": "Can AI guess faster?",
+            "body": [
+              "AI is very good at finding patterns. But good ciphertext has none to find: every key is equally likely, so a clever guess is no better than a blind one.",
+              "An AI that tries keys is just another computer trying keys. Where AI does help attackers is around the cipher: finding bugs, stealing keys, and guessing human passwords. Those come later in the course."
+            ],
+            "changes": [
+              "+ the Bot"
+            ],
+            "metrics": {},
+            "scene": {
+              "entities": {}
+            }
+          },
+          {
+            "short": "Quantum?",
+            "chapter": "insight",
+            "title": "Can a quantum computer?",
+            "body": [
+              "A quantum computer running <b>Grover’s algorithm</b> could search keys in about the square root of the usual number of steps: about 2⁶⁴ for AES-128, on paper.",
+              "Those steps are slow and must run one after another, so even 2⁶⁴ of them is a huge job, and NIST still rates AES-128 as safe against quantum attack. For extra margin, many systems use AES-256, which leaves 2¹²⁸ steps even for Grover."
+            ],
+            "callout": {
+              "kind": "tip",
+              "text": "Quantum computers threaten public-key locks far more than AES. That story is in modules 12 and 13."
+            },
+            "changes": [
+              "+ a quantum computer"
+            ],
+            "metrics": {
+              "crackTime": "still out of reach"
+            },
+            "scene": {
+              "entities": {}
+            }
+          },
+          {
+            "short": "Recap",
+            "chapter": "recap",
+            "title": "Recap",
+            "body": [
+              "When a cipher leaves no pattern, the only attack is trying keys, and each bit doubles the work. 56 bits fell to a $250,000 machine in 1998. 128 bits is beyond every computer there is.",
+              "The scorecard: brute force and AI can’t touch a 128-bit key, and a quantum computer only halves the bits on paper (AES-256 for extra margin). Real attacks go around the key: stealing it, or guessing the password it came from."
+            ],
+            "metrics": {},
+            "scene": {
+              "entities": {}
+            }
+          }
+        ]
+      },
+      "omittedExpressions": 38
+    }
+  ]
+}

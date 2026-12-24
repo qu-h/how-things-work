@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "nand",
+  "questions": [
+    {
+      "id": "question-1",
+      "type": "single-choice",
+      "objectiveIds": [
+        "predict"
+      ],
+      "prompt": {
+        "vi": "Khi nào NAND cho 0?",
+        "en": "When does NAND give 0?"
+      },
+      "options": [
+        {
+          "id": "choice-0",
+          "label": {
+            "vi": "A = B = 0",
+            "en": "A = B = 0"
+          }
+        },
+        {
+          "id": "choice-1",
+          "label": {
+            "vi": "A = B = 1",
+            "en": "A = B = 1"
+          }
+        },
+        {
+          "id": "choice-2",
+          "label": {
+            "vi": "A = 1, B = 0",
+            "en": "A = 1, B = 0"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "choice-1"
+      ],
+      "explanation": {
+        "vi": "Chỉ khi AND cho 1 thì NAND mới cho 0.",
+        "en": "Only a high AND result makes NAND low."
+      }
+    },
+    {
+      "id": "question-2",
+      "type": "single-choice",
+      "objectiveIds": [
+        "build"
+      ],
+      "prompt": {
+        "vi": "Nối cả hai chân vào A. Khi A = 0, Y bằng bao nhiêu?",
+        "en": "Both pins take A. What is Y when A is low?"
+      },
+      "options": [
+        {
+          "id": "choice-0",
+          "label": {
+            "vi": "1",
+            "en": "1"
+          }
+        },
+        {
+          "id": "choice-1",
+          "label": {
+            "vi": "0",
+            "en": "0"
+          }
+        },
+        {
+          "id": "choice-2",
+          "label": {
+            "vi": "Phụ thuộc B",
+            "en": "Depends on B"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "choice-0"
+      ],
+      "explanation": {
+        "vi": "Hai chân đều bằng 0 nên NAND cho 1.",
+        "en": "Both inputs are low, so NAND gives 1."
+      }
+    },
+    {
+      "id": "question-3",
+      "type": "single-choice",
+      "objectiveIds": [
+        "build"
+      ],
+      "prompt": {
+        "vi": "Trong mạch OR, khi A = B = 0, cổng cuối nhận gì?",
+        "en": "In the OR build with A = B = 0, what reaches the last gate?"
+      },
+      "options": [
+        {
+          "id": "choice-0",
+          "label": {
+            "vi": "0, 0",
+            "en": "0, 0"
+          }
+        },
+        {
+          "id": "choice-1",
+          "label": {
+            "vi": "0, 1",
+            "en": "0, 1"
+          }
+        },
+        {
+          "id": "choice-2",
+          "label": {
+            "vi": "1, 1",
+            "en": "1, 1"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "choice-2"
+      ],
+      "explanation": {
+        "vi": "Mỗi nhánh đảo một số 0 thành 1. Cổng cuối cho 0.",
+        "en": "Each branch turns a zero into a one. The last gate gives zero."
+      }
+    }
+  ]
+}

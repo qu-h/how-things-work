@@ -1,0 +1,141 @@
+{
+  "lessonId": "rgb",
+  "courseId": "electronics",
+  "moduleId": "leds-diodes",
+  "order": 8,
+  "kind": "lesson",
+  "action": "new",
+  "family": "circuit",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "electronics-101-six.vercel.app",
+      "sourceId": "rgb",
+      "url": "https://electronics-101-six.vercel.app/rgb"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://electronics-101-six.vercel.app/rgb",
+      "sourceUrl": "https://electronics-101-six.vercel.app/",
+      "routeRevalidated": true,
+      "sourceFile": "original/assets/index-D5regKeS.js",
+      "data": {
+        "id": "rgb",
+        "title": "RGB colour mixing",
+        "cardTitle": "8. RGB colour<br />mixing",
+        "thumb": "rgb",
+        "heading": "Mixing colours with light",
+        "lede": "An RGB LED is three LEDs — red, green and blue — under one milky lens, sharing one leg to −. Each colour has its own resistor and a knob (a pot) to turn it up or down. Light mixes the opposite way to paint: red and green make yellow, and all three make white.",
+        "features": [
+          [
+            "rgb",
+            "Three LEDs under one lens"
+          ],
+          [
+            "knob",
+            "Turn a knob to change one colour"
+          ],
+          [
+            "check",
+            "Try for yellow, cyan, magenta and white"
+          ]
+        ],
+        "params": [
+          {
+            "key": "goal",
+            "part": "circuit",
+            "label": "Challenge",
+            "type": "choice",
+            "value": 0,
+            "options": [
+              {
+                "value": 0,
+                "label": "Free mixing",
+                "note": "Turn the three knobs and see what you get."
+              },
+              {
+                "value": "yellow",
+                "label": "Make yellow",
+                "note": "Two colours, about equally bright."
+              },
+              {
+                "value": "cyan",
+                "label": "Make cyan",
+                "note": "The colour between green and blue."
+              },
+              {
+                "value": "magenta",
+                "label": "Make magenta",
+                "note": "Two colours that aren’t next to each other in the rainbow."
+              },
+              {
+                "value": "white",
+                "label": "Make white",
+                "note": "All of them."
+              }
+            ]
+          },
+          null
+        ],
+        "callouts": [
+          {
+            "anchor": "part:rgb",
+            "icon": "rgb",
+            "title": "RGB LED",
+            "body": "Three LEDs under<br />one lens.",
+            "x": 210,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 50,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:pot-r",
+            "icon": "knob",
+            "title": "Red Knob",
+            "body": "Drag round it to<br />turn red up.",
+            "x": -505,
+            "y": -372,
+            "w": 250,
+            "side": "bottom",
+            "at": 90,
+            "leg": 40,
+            "ring": true
+          },
+          {
+            "anchor": "part:pot-g",
+            "icon": "knob",
+            "title": "Green Knob",
+            "body": "The same for<br />green.",
+            "x": -160,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 150,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:pot-b",
+            "icon": "knob",
+            "title": "Blue Knob",
+            "body": "And for blue.",
+            "x": -505,
+            "y": 0,
+            "w": 220,
+            "side": "right",
+            "at": 50,
+            "leg": 36,
+            "ring": true
+          }
+        ]
+      },
+      "omittedExpressions": 5
+    }
+  ]
+}

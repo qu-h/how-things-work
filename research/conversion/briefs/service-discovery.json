@@ -1,0 +1,522 @@
+{
+  "lessonId": "service-discovery",
+  "courseId": "system-design",
+  "moduleId": "architecture",
+  "order": 2,
+  "kind": "lesson",
+  "action": "new",
+  "family": "scene",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "designed-to-scale.vercel.app",
+      "sourceId": "service-discovery",
+      "url": "https://designed-to-scale.vercel.app/#/service-discovery/1"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://designed-to-scale.vercel.app/#/service-discovery/1",
+      "sourceUrl": "https://designed-to-scale.vercel.app/",
+      "routeRevalidated": false,
+      "sourceFile": "original/assets/index-CYJ8TvT2.js",
+      "data": {
+        "id": "service-discovery",
+        "title": "Service Discovery & Gateways",
+        "summary": "How services find each other when instances come and go — and one front door for everyone outside.",
+        "minutes": 13,
+        "level": "intermediate",
+        "metrics": [
+          "deadCalls",
+          "instances",
+          "lookup"
+        ],
+        "legend": [
+          "req",
+          "res",
+          [
+            "ping",
+            "heartbeat"
+          ],
+          "fail"
+        ],
+        "goals": [
+          {
+            "text": "Why hard-coded addresses break",
+            "step": 1
+          },
+          {
+            "text": "Registries, heartbeats and DNS",
+            "step": 3
+          },
+          {
+            "text": "Client-side vs server-side discovery",
+            "step": 4
+          },
+          {
+            "text": "Readiness, slow start and draining",
+            "step": 7
+          },
+          {
+            "text": "A registry that can’t go down",
+            "step": 8
+          },
+          {
+            "text": "Service meshes and API gateways",
+            "step": 11
+          }
+        ],
+        "steps": [
+          {
+            "short": "Config",
+            "chapter": "setup",
+            "title": "Orders calls Payments",
+            "body": [
+              "With microservices, Orders needs to call Payments. The simplest way: put the payment servers’ IP addresses in Orders’ config file and spread calls across them.",
+              "It works — as long as those two machines never change."
+            ],
+            "callout": {
+              "kind": "insight",
+              "text": "In a monolith this question doesn’t exist: “calling payments” is a function call in the same process."
+            },
+            "metrics": {
+              "deadCalls": 0,
+              "instances": 2,
+              "lookup": "hard-coded IPs"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Churn",
+            "chapter": "problem",
+            "title": "Instances come and go",
+            "body": [
+              "In the cloud, servers are cattle: the autoscaler adds and removes them, deploys replace them, crashed ones are swapped out. Instance 10.0.3.7 was just replaced by a new one at 10.0.5.21.",
+              "Orders still has the old list. Half its calls go to an address where nothing answers, while the new instance sits idle."
+            ],
+            "callout": {
+              "kind": "warn",
+              "text": "Any address written into config goes stale. In an autoscaled system that can happen many times a day."
+            },
+            "changes": [
+              "− 10.0.3.7 replaced",
+              "+ New instance 10.0.5.21 (unknown to Orders)",
+              "− 50% of calls fail"
+            ],
+            "metrics": {
+              "deadCalls": 50,
+              "instances": 2,
+              "lookup": "hard-coded IPs"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null
+              ]
+            }
+          },
+          {
+            "short": "Registry",
+            "chapter": "solution",
+            "title": "A service registry",
+            "body": [
+              "Every instance <b>registers</b> itself with a <span class=\"term\">service registry</span> when it starts, then keeps sending heartbeats (the green pings). Orders asks the registry “where is payments?” and gets the current list.",
+              "Popular registries: Consul, etcd, ZooKeeper, Eureka — and Kubernetes, which does this for every service automatically."
+            ],
+            "callout": {
+              "kind": "tip",
+              "text": "Orders caches the list for a few seconds instead of asking on every call — the registry must not become a bottleneck."
+            },
+            "changes": [
+              "+ Service registry",
+              "+ Instances register + heartbeat",
+              "~ Orders looks up payments’ addresses"
+            ],
+            "metrics": {
+              "deadCalls": 0,
+              "instances": 2,
+              "lookup": "registry"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Churn again",
+            "chapter": "insight",
+            "title": "Instances join and leave by themselves",
+            "body": [
+              "Now churn is harmless. A new instance (10.0.6.4) starts, registers, and gets traffic within seconds. Instance 10.0.5.21 hangs: it misses three heartbeats, and the registry drops it.",
+              "Nobody edited a config file."
+            ],
+            "callout": {
+              "kind": "insight",
+              "text": "Heartbeats turn “is it alive?” into data the registry can act on — the same idea as load balancer health checks."
+            },
+            "changes": [
+              "+ 10.0.6.4 registers",
+              "− 10.0.5.21 missed 3 heartbeats → removed"
+            ],
+            "metrics": {
+              "deadCalls": 0,
+              "instances": 2,
+              "lookup": "registry"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Who balances",
+            "chapter": "technique",
+            "title": "Client-side or server-side?",
+            "body": [
+              "<b>Client-side discovery</b>: Orders gets the list itself and picks an instance (round robin, least loaded). No extra hop, but every client needs that logic.",
+              "<b>Server-side discovery</b>: Orders calls one stable name, and an internal load balancer — or a Kubernetes Service — looks up the instances and forwards the call. Clients stay simple."
+            ],
+            "callout": {
+              "kind": "tip",
+              "text": "Kubernetes gives every service a stable name and virtual IP; most teams never see the registry at all."
+            },
+            "metrics": {
+              "deadCalls": 0,
+              "instances": 2,
+              "lookup": "registry"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "DNS",
+            "chapter": "technique",
+            "title": "Discovery through DNS",
+            "body": [
+              "The registry can also answer through plain <span class=\"term\">DNS</span>: looking up <code>payments.internal</code> returns the healthy instances’ IPs. Every language and tool already speaks DNS.",
+              "The catch is caching: clients and libraries may keep an answer for its whole TTL (or longer), still calling an instance that has gone away. Keep TTLs short and retry on connection errors."
+            ],
+            "callout": {
+              "kind": "warn",
+              "text": "Some runtimes cache DNS answers forever by default. Check yours before relying on DNS-based discovery."
+            },
+            "changes": [
+              "~ Registry answers DNS queries",
+              "~ payments.internal → healthy IPs · TTL 10 s"
+            ],
+            "metrics": {
+              "deadCalls": 0,
+              "instances": 2,
+              "lookup": "DNS"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Too early",
+            "chapter": "problem",
+            "title": "Case: traffic before it’s ready",
+            "body": [
+              "A new instance registers the moment its process starts — before it has opened database connections or warmed its caches. The registry hands its address out at once, it gets a full share of traffic, and for 30 seconds a third of payment calls time out.",
+              "Being <em>alive</em> is not the same as being <em>ready</em>."
+            ],
+            "callout": {
+              "kind": "warn",
+              "text": "Cold starts are worst right after deploys and autoscaling — exactly when traffic is moving around anyway."
+            },
+            "changes": [
+              "+ New instance 10.0.5.21 · still starting",
+              "− Gets traffic immediately",
+              "− Calls to it time out"
+            ],
+            "metrics": {
+              "deadCalls": 33,
+              "instances": 3,
+              "lookup": "DNS"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Ready",
+            "chapter": "solution",
+            "title": "Readiness, slow start and draining",
+            "body": [
+              "Separate two checks: <b>liveness</b> (“the process is running”) and <b>readiness</b> (“it can serve requests now”). An instance is only listed once it passes its readiness check, and balancers ramp its share up gradually — <span class=\"term\">slow start</span>.",
+              "Shutdown is the mirror image: deregister first, wait for in-flight requests to finish (<b>draining</b>), then stop."
+            ],
+            "callout": {
+              "kind": "tip",
+              "text": "Kubernetes has these built in: readinessProbe, livenessProbe, and a preStop hook plus grace period for draining."
+            },
+            "changes": [
+              "+ Readiness check before listing",
+              "+ Slow start: 10% → 100% over a minute",
+              "+ Deregister, drain, then stop"
+            ],
+            "metrics": {
+              "deadCalls": 0,
+              "instances": 3,
+              "lookup": "DNS"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "routes": [
+                    {
+                      "path": [
+                        "opn"
+                      ],
+                      "weight": 1
+                    },
+                    {
+                      "path": [
+                        "opb"
+                      ],
+                      "weight": 1
+                    },
+                    {
+                      "path": [
+                        "opc"
+                      ],
+                      "weight": 0.25
+                    }
+                  ],
+                  "pick": "weights",
+                  "rate": 2.8,
+                  "bounce": true
+                },
+                null
+              ]
+            }
+          },
+          {
+            "short": "Registry down",
+            "chapter": "insight",
+            "title": "What if the registry goes down?",
+            "body": [
+              "Everything now depends on the registry, so it can’t be a single point of failure. Two things save you. Callers <b>cache</b> their last known list, so traffic keeps flowing even while the registry is unreachable — they just won’t see changes for a while.",
+              "And the registry runs as a small <b>cluster</b> of 3 or 5 nodes that agree by majority vote (Raft or Paxos). Losing one node — or even two out of five — changes nothing."
+            ],
+            "callout": {
+              "kind": "insight",
+              "text": "etcd, Consul and ZooKeeper are all consensus clusters. Odd sizes matter: 3 nodes survive 1 failure, 5 survive 2."
+            },
+            "changes": [
+              "+ Registry runs as 3 nodes",
+              "− One node down",
+              "~ Majority (2 of 3) keeps answering"
+            ],
+            "metrics": {
+              "deadCalls": 0,
+              "instances": 2,
+              "lookup": "registry"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null,
+                {
+                  "route": [
+                    "r3"
+                  ],
+                  "kind": "ping",
+                  "rate": 0.6,
+                  "bounce": true
+                }
+              ]
+            }
+          },
+          {
+            "short": "Plumbing",
+            "chapter": "problem",
+            "title": "Every team rebuilds the same plumbing",
+            "body": [
+              "Discovery is only the start. Every call between services also needs timeouts, retries, circuit breakers, encryption and metrics.",
+              "With services in Java, Go, Python and Node, each team writes its own version of all of that — with its own bugs, and its own defaults."
+            ],
+            "callout": {
+              "kind": "warn",
+              "text": "Five implementations of retry logic means five different behaviours during an outage."
+            },
+            "changes": [
+              "+ Retry/TLS/metrics code in every service"
+            ],
+            "metrics": {
+              "deadCalls": 0,
+              "instances": 2,
+              "lookup": "DNS"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "short": "Mesh",
+            "chapter": "solution",
+            "title": "A service mesh: sidecars do it",
+            "body": [
+              "A <span class=\"term\">service mesh</span> (Istio, Linkerd) runs a small proxy — a <b>sidecar</b> — next to every service. Each service just talks to its local sidecar; the sidecars find instances, retry, time out, encrypt (mTLS) and report metrics.",
+              "A <b>control plane</b> pushes the current instances and policies to every sidecar. The plumbing is written once, in one place."
+            ],
+            "callout": {
+              "kind": "tip",
+              "text": "A mesh adds latency (two extra local hops) and real operational complexity. Worth it with many services; overkill for a handful."
+            },
+            "changes": [
+              "+ Sidecar proxy next to each service",
+              "~ Registry → control plane",
+              "− Plumbing code removed from services"
+            ],
+            "metrics": {
+              "deadCalls": 0,
+              "instances": 2,
+              "lookup": "mesh sidecars"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                {
+                  "route": [
+                    "push"
+                  ],
+                  "rate": 0.35,
+                  "kind": "write"
+                }
+              ]
+            }
+          },
+          {
+            "short": "Gateway",
+            "chapter": "technique",
+            "title": "At the edge: an API gateway",
+            "body": [
+              "Discovery handles calls <em>between</em> services. For clients outside — apps and browsers — an <span class=\"term\">API gateway</span> is the single front door: it authenticates requests, applies rate limits, terminates TLS and routes each path to the right service.",
+              "Clients never learn your internal layout, so you can split, merge or move services freely."
+            ],
+            "callout": {
+              "kind": "tip",
+              "text": "Different clients often get their own gateway — a backend-for-frontend (BFF) — that shapes responses for mobile or web."
+            },
+            "changes": [
+              "+ API gateway in front of the services",
+              "+ Clients only know the gateway"
+            ],
+            "metrics": {
+              "deadCalls": 0,
+              "instances": 2,
+              "lookup": "mesh sidecars"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                {
+                  "routes": [
+                    {
+                      "path": [
+                        "cg",
+                        "go",
+                        "opn"
+                      ]
+                    },
+                    {
+                      "path": [
+                        "cg",
+                        "go",
+                        "opb"
+                      ]
+                    }
+                  ],
+                  "rate": 2.2,
+                  "bounce": true
+                },
+                null
+              ]
+            }
+          },
+          {
+            "short": "Recap",
+            "chapter": "recap",
+            "title": "Recap",
+            "body": [
+              "<ul class=\"takeaways\">\n          <li>Hard-coded addresses go stale as instances come and go.</li>\n          <li>A <b>registry</b> with heartbeats (or <b>DNS</b>) keeps the list current.</li>\n          <li>List instances only when <b>ready</b>; deregister and <b>drain</b> before stopping.</li>\n          <li>Discovery can live in the client, a proxy, or a <b>mesh sidecar</b>.</li>\n          <li>An <b>API gateway</b> is the one front door for outside clients.</li>\n        </ul>"
+            ],
+            "callout": {
+              "kind": "next",
+              "text": "Next up: <b>Sagas</b> — keeping data consistent when one action spans several services."
+            },
+            "metrics": {
+              "deadCalls": 0,
+              "instances": 2,
+              "lookup": "mesh sidecars"
+            },
+            "scene": {
+              "entities": {},
+              "links": {},
+              "flows": [
+                null,
+                null,
+                null
+              ]
+            }
+          }
+        ]
+      },
+      "omittedExpressions": 162
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+## Learning objectives
+
+Explain how a brief press can keep a stair light on. Choose R and C to set the duration.
+
+## Prerequisites
+
+A capacitor stores charge. With the same supply, increasing the resistance reduces the initial charging current.
+
+## Theory
+
+At rest the 555 discharge pin holds the capacitor at 0 V. A short pulse pulls the trigger input below 2 V. The output goes high, the light-emitting diode (LED) turns on and the discharge path opens. The capacitor charges through R.
+
+On a 6 V supply the output goes low and the capacitor discharges when its voltage reaches 4 V. The gap to the supply has fallen to one third of its initial value. Exponential charging gives a pulse width of ln(3) × RC, about 1.1 RC in seconds for ohms and farads.
+
+## Step by step
+
+1. **Trigger.** Set R to 20 kΩ and C to 50 µF. Select Trigger one pulse and watch the LED.
+2. **Find the threshold.** Pause and step around 1.10 s. The voltage trace reaches 4 V and drops to zero.
+3. **Change the duration.** Raise R to 40 kΩ and trigger again. Compare the high time with the first run.
+
+## Experiment
+
+Keep R at 40 kΩ. Which capacitor gives about 4.4 s of light? Try 100 µF. RC is 4 s and the pulse lasts about 4.39 s.
+
+## Common misconceptions
+
+- Releasing the button quickly still gives a full pulse. The circuit remembers its state until the threshold is reached.
+- The 2 V line marks the trigger input threshold. Crossing it while charging does not end the pulse.
+
+## Glossary
+
+- **Monostable** means there is one stable state, here the idle low output.
+- **Pulse width** is the time the output stays high.
+
+## Model limitations
+
+The trigger is brief and discharge is instantaneous. Triggering again starts a fresh simulation. Leakage, component tolerances and propagation delays are omitted. Sampling can give the falling edge a slight slope.

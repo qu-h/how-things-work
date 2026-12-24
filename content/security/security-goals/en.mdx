@@ -1,0 +1,42 @@
+## Learning objectives
+
+Distinguish five security goals for a payment. Choose responses to altered, repeated or delayed orders.
+
+## Prerequisites
+
+Know that a request can cross several networks before reaching the bank.
+
+## Theory
+
+Confidentiality limits readers. Integrity reveals changes. Authenticity links a peer to an expected identity. Freshness distinguishes a new order from a reused one. Availability allows timely processing. Consider what happens to a payment when each condition is missing.
+
+## Step by step
+
+1. **One payment.** Record the intended amount and recipient.
+2. **Who can read it?.** Identify private information on Eve’s branch.
+3. **Keep contents private.** Compare the copies before and after encryption.
+4. **Amount mismatch.** Read both amounts on the route.
+5. **Verify integrity.** Predict whether the bank debits ninety dollars.
+6. **Who is answering?.** Identify where the channel terminates.
+7. **Verify the bank.** Compare the endpoint with step 6.
+8. **An old order still validates.** Count the deliveries to the bank.
+9. **Transaction ID 41.** Compare both outcomes for ID 41.
+10. **Bank overloaded.** Locate where the valid order stalls.
+11. **Filter before processing.** Compare the destinations of the two arrows.
+12. **Five questions.** Match each question to one control in the lesson.
+
+## Experiment
+
+At step 8 predict the debit count if both valid copies are processed. In step 9 ID 41 allows one debit. At step 10 explain why storing transaction IDs still leaves a queue.
+
+## Common misconceptions
+
+A genuine order may still be a duplicate. A server certificate also says nothing about prior processing.
+
+## Glossary
+
+An authentication tag is a keyed check over data. A certificate links an identity to a public key. A transaction ID distinguishes payment orders.
+
+## Model limitations
+
+The counter tracks safeguards introduced in the scenario. Eve only observes. Interference includes impersonation and repeats. The model separates layers for teaching and considers application-level duplicates. Filters cannot guarantee service under every load.

@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "signatures",
+  "questions": [
+    {
+      "id": "digest",
+      "type": "single-choice",
+      "objectiveIds": [
+        "verify"
+      ],
+      "prompt": {
+        "vi": "Ở bước 5, tệp cho 124 còn chữ ký cũ cho 123. Máy Alice sẽ làm gì?",
+        "en": "At step 5 the file yields 124 and the old signature yields 123. What will Alice’s computer do?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Cài vì chỉ lệch một đơn vị",
+            "en": "Install because the difference is only one"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Dừng cài đặt",
+            "en": "Stop installation"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Làm tròn về 123",
+            "en": "Round down to 123"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Phép kiểm tra yêu cầu khớp chính xác. Độ lớn của chênh lệch không quan trọng.",
+        "en": "Verification requires an exact match. The size of the difference is irrelevant."
+      }
+    },
+    {
+      "id": "publisher",
+      "type": "single-choice",
+      "objectiveIds": [
+        "trust"
+      ],
+      "prompt": {
+        "vi": "Chữ ký khớp khóa lạ đi kèm tệp. Alice còn thiếu gì để tin đây là bản của Bob?",
+        "en": "The signature matches an unfamiliar key bundled with the file. What does Alice still need to trust it as Bob’s release?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Bằng chứng đáng tin gắn khóa đó với Bob",
+            "en": "Trusted evidence binding that key to Bob"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Tên tệp có chữ Bob",
+            "en": "Bob’s name in the filename"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Một bản sao cùng chữ ký",
+            "en": "A copy of the same signature"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Người gửi có thể đính kèm khóa công khai của chính họ. Alice cần đối chiếu qua nguồn tin cậy độc lập.",
+        "en": "The sender can attach their own public key. Alice needs an independent trusted source for the binding."
+      }
+    },
+    {
+      "id": "replacement",
+      "type": "single-choice",
+      "objectiveIds": [
+        "protect"
+      ],
+      "prompt": {
+        "vi": "Sau khi khóa ký bị lộ, vì sao chỉ đưa khóa cũ vào két là chưa đủ?",
+        "en": "After exposure, why is moving the old signing key into a vault insufficient?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Két chỉ lưu khóa công khai",
+            "en": "Vaults only store public keys"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Két làm thay đổi nội dung tệp",
+            "en": "The vault changes file contents"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Bản sao khóa cũ có thể vẫn ở ngoài két",
+            "en": "Copies of the old key may remain outside the vault"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Cần thu hồi chứng thư cũ và phân phối thông tin xác thực khóa mới qua kênh tin cậy.",
+        "en": "Revoke the old certificate and distribute authenticated replacement key information through a trusted channel."
+      }
+    }
+  ]
+}

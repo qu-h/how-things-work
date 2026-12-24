@@ -1,0 +1,701 @@
+{
+  "lessonId": "blueprint-marketplace",
+  "courseId": "system-design",
+  "moduleId": "blueprints",
+  "order": 3,
+  "kind": "lesson",
+  "action": "new",
+  "family": "scene",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "designed-to-scale.vercel.app",
+      "sourceId": "marketplace",
+      "url": "https://designed-to-scale.vercel.app/#/blueprints/marketplace"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "marketplace",
+        "title": "A marketplace",
+        "blurb": "People list things, other people find and buy them, and you take a cut. Search, trust and money moving between strangers.",
+        "example": "Think of handmade goods, second-hand gear or places to stay.",
+        "icon": "users",
+        "tone": "green",
+        "traits": [
+          "Two kinds of customer",
+          "Search is the product",
+          "Other people’s money"
+        ],
+        "scale": {
+          "label": "Listings",
+          "unit": "listings",
+          "icon": "layers"
+        },
+        "assumes": "Each listing sells about once in fifty days. An order takes around fifty visits and 150 searches, and the evening peak is five times the average. Bills are rough guesses for one cloud at list prices: read them as “tens” or “thousands”, not as quotes.",
+        "legend": [
+          "req",
+          "res",
+          [
+            "write",
+            "write · copy"
+          ],
+          [
+            "msg",
+            "job · event"
+          ]
+        ],
+        "gauges": [
+          {
+            "key": "listings",
+            "label": "Listings",
+            "icon": "layers"
+          },
+          {
+            "key": "searches",
+            "label": "Searches, peak",
+            "icon": "search"
+          },
+          {
+            "key": "orders",
+            "label": "Orders a day",
+            "icon": "cart"
+          },
+          {
+            "key": "servers",
+            "label": "App servers",
+            "icon": "server"
+          },
+          {
+            "key": "bill",
+            "label": "Cloud bill, roughly",
+            "icon": "dollar"
+          }
+        ],
+        "parts": {
+          "a1": {
+            "name": "App server",
+            "icon": "server",
+            "what": "Listings, search and orders for buyers and sellers alike. From a million listings it becomes the discovery service: everything about finding things.",
+            "see": "stateless/6"
+          },
+          "a2": {
+            "name": "App server",
+            "icon": "cart",
+            "what": "A second copy of the app at first. Later the orders service: holds, charges, refunds and payouts, where nothing may be done twice or half.",
+            "see": "sagas/4"
+          },
+          "db": {
+            "name": "Database",
+            "icon": "database",
+            "what": "Sellers, listings, orders and reviews. Relational, because almost everything here points at something else. Later it keeps the orders and the ledger.",
+            "see": "sql-nosql/1"
+          },
+          "rep": {
+            "name": "Database followers",
+            "icon": "database",
+            "what": "Copies of the database: a standby, then where listing pages are read. Later the listings get a store of their own.",
+            "see": "replication/3"
+          },
+          "pay": {
+            "name": "Payments platform",
+            "icon": "creditCard",
+            "what": "It charges the buyer, keeps your fee and pays the seller, so you never hold other people’s money. Every call to it gets a timeout and an idempotency key.",
+            "see": "timeouts-retries/8"
+          },
+          "files": {
+            "name": "Object storage",
+            "icon": "package",
+            "what": "Listing photos. Sellers’ phones upload straight here, and every photo is kept in the few sizes the pages use.",
+            "see": "files/5"
+          },
+          "cdn": {
+            "name": "CDN",
+            "icon": "globe",
+            "what": "Listing photos and the front-end, served from near each buyer.",
+            "see": "cdn/3"
+          },
+          "lb": {
+            "name": "Load balancer",
+            "icon": "split",
+            "what": "One address for the fleet, and the place to stop scrapers and fake sign-ups. Later the gateway that routes finding and buying to different services.",
+            "see": "load-balancing/2"
+          },
+          "bus": {
+            "name": "Job queue",
+            "icon": "inbox",
+            "what": "Work that can wait: resizing photos, sending notifications, checking new listings. Later a stream of events that many services subscribe to.",
+            "see": "queues/2"
+          },
+          "w": {
+            "name": "Workers",
+            "icon": "workflow",
+            "what": "They resize and check photos, update the search index, send notifications and screen suspicious activity, all away from the request.",
+            "see": "queues/4"
+          },
+          "search": {
+            "name": "Search index",
+            "icon": "search",
+            "what": "Free text with typos, filters and ranking. In a marketplace this is what buyers actually use. A copy of the listings that can be rebuilt at any time.",
+            "see": "sql-nosql/8"
+          },
+          "cache": {
+            "name": "Cache",
+            "icon": "zap",
+            "what": "Popular listings, seller profiles and review counts, in memory.",
+            "see": "caching/3"
+          },
+          "inbox": {
+            "name": "Message store",
+            "icon": "message",
+            "what": "Conversations between buyers and sellers. Every message is stored first, then pushed to whoever is online.",
+            "see": "realtime/8"
+          },
+          "wh": {
+            "name": "Analytics store",
+            "icon": "chart",
+            "what": "Ranking signals, fraud patterns and seller reports, computed away from the databases that serve people.",
+            "see": "batch-stream/2"
+          },
+          "eu": {
+            "name": "Other regions",
+            "icon": "globe",
+            "what": "The same stack near other groups of buyers and sellers. Listings and search are local; accounts and money stay global.",
+            "see": "redundancy/11"
+          }
+        },
+        "stages": [
+          {
+            "users": "100",
+            "size": "100 listings",
+            "title": "Two kinds of customer, one small server",
+            "scene": {
+              "entities": {},
+              "flows": [
+                null,
+                null
+              ]
+            },
+            "values": {
+              "listings": "100",
+              "searches": "≈ 1 a minute",
+              "orders": "≈ 2",
+              "servers": "1",
+              "bill": "≈ $20 / mo"
+            },
+            "story": [
+              "A hundred listings. Your real problem isn’t technology: a marketplace is worth nothing to buyers without sellers, or to sellers without buyers. Spend your time there.",
+              "The system is one server and a database, plus a payments platform that can charge a buyer, keep your cut and pay the seller."
+            ],
+            "adds": [
+              {
+                "part": "a1",
+                "why": "Listings, search and orders in one codebase, for both sides.",
+                "see": "microservices/1"
+              },
+              {
+                "part": "db",
+                "why": "Sellers, listings, orders and reviews: everything points at something else.",
+                "see": "sql-nosql/1"
+              },
+              {
+                "part": "pay",
+                "name": "A payments platform",
+                "why": "It moves the money between strangers. Doing that yourself brings licences and audits.",
+                "see": "encryption/10"
+              }
+            ],
+            "also": [
+              {
+                "text": "On every request, check that the listing belongs to the seller editing it.",
+                "see": "authorization/2"
+              },
+              {
+                "text": "An idempotency key on every charge and every payout.",
+                "see": "timeouts-retries/8"
+              },
+              {
+                "text": "A backup every night, kept somewhere else.",
+                "see": "replication/9"
+              }
+            ],
+            "skip": [
+              {
+                "name": "A search engine",
+                "why": "A hundred listings fit on three pages."
+              },
+              {
+                "name": "Holding money yourself",
+                "why": "Moving money between strangers is a regulated business. Rent it."
+              },
+              {
+                "name": "A second server",
+                "why": "Downtime at this size costs less than the server would."
+              }
+            ],
+            "next": [
+              "Sellers upload ten photos per listing, straight from their phones.",
+              "One seller’s 12 MB upload ties up the server for everyone.",
+              "Pages are slow, and it is the photos."
+            ]
+          },
+          {
+            "users": "1K",
+            "size": "1,000 listings",
+            "title": "Uploads go around the server",
+            "scene": {
+              "entities": {},
+              "flows": [
+                null,
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            "values": {
+              "listings": "1,000",
+              "searches": "under 1 / s",
+              "orders": "≈ 20",
+              "servers": "1",
+              "bill": "≈ $80 / mo"
+            },
+            "story": [
+              "A thousand listings means ten thousand photos, taken on phones, in every size and shape. Photos sell a listing, and they are the heaviest thing you handle.",
+              "They should never pass through your server. The phone uploads straight to storage, a worker makes the sizes the pages need, and a CDN serves them."
+            ],
+            "adds": [
+              {
+                "part": "files",
+                "why": "The app hands out a short-lived upload link, and the phone sends the photo straight here.",
+                "see": "files/5"
+              },
+              {
+                "part": "bus",
+                "why": "“Photo uploaded” becomes a job. The seller gets an answer at once.",
+                "see": "queues/2"
+              },
+              {
+                "part": "w",
+                "why": "They resize each photo, strip its location data and check it before anyone sees it.",
+                "see": "files/7"
+              },
+              {
+                "part": "cdn",
+                "why": "Listing photos, served from near each buyer.",
+                "see": "cdn/3"
+              },
+              {
+                "part": "db",
+                "name": "A managed database",
+                "why": "On its own machine, with backups you can restore to any moment.",
+                "see": "replication/9"
+              }
+            ],
+            "also": [
+              {
+                "text": "Index what buyers filter by: category, place, price.",
+                "see": "indexes/6"
+              },
+              {
+                "text": "Record the photo and its job in one transaction, so neither exists without the other.",
+                "see": "pubsub/8"
+              }
+            ],
+            "skip": [
+              {
+                "name": "A search engine",
+                "why": "Filters on indexed columns still answer in milliseconds."
+              },
+              {
+                "name": "Live chat",
+                "why": "An email saying “you have a message” is enough for now."
+              },
+              {
+                "name": "Ranking by anything clever",
+                "why": "Newest first works while a buyer can still see everything."
+              }
+            ],
+            "next": [
+              "Buyers type “vintage lether bag” and get nothing.",
+              "Results come back in the order they were listed, not the order anyone wants.",
+              "When the one server is down, so is every seller’s shop."
+            ]
+          },
+          {
+            "users": "10K",
+            "size": "10,000 listings",
+            "title": "Search is the product",
+            "scene": {
+              "entities": {},
+              "flows": [
+                null,
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            "values": {
+              "listings": "10,000",
+              "searches": "≈ 2 / s",
+              "orders": "≈ 200",
+              "servers": "2",
+              "bill": "≈ $600 / mo"
+            },
+            "story": [
+              "With ten thousand listings nobody browses any more: they search. If the right listing isn’t on the first page it doesn’t exist, and neither does the sale.",
+              "So search gets an engine built for it. And because sellers now depend on you for income, the site gets a second server and a database that survives a failure."
+            ],
+            "adds": [
+              {
+                "part": "search",
+                "why": "Free text with typos, filters and ranking. Kept up to date by jobs, and rebuildable at any time.",
+                "see": "sql-nosql/8"
+              },
+              {
+                "part": "lb",
+                "why": "One address for both servers, and deploys that roll through them one at a time.",
+                "see": "load-balancing/11"
+              },
+              {
+                "part": "a2",
+                "name": "A second app server",
+                "why": "Either server can take any request: sessions live in a signed token or a shared store.",
+                "see": "stateless/5"
+              },
+              {
+                "part": "rep",
+                "name": "A standby database",
+                "why": "A follower in another zone, promoted if the leader dies.",
+                "see": "redundancy/6"
+              }
+            ],
+            "also": [
+              {
+                "text": "Page through results with a cursor. New listings arrive all the time, and page numbers shift.",
+                "see": "apis/7"
+              },
+              {
+                "text": "Limit sign-ups and new listings per account. Spammers find marketplaces early.",
+                "see": "rate-limiting/2"
+              },
+              {
+                "text": "Offer sellers a second factor. Their account is their shop.",
+                "see": "authentication/7"
+              }
+            ],
+            "skip": [
+              {
+                "name": "A cache",
+                "why": "Search is the load, and the engine already answers from memory."
+              },
+              {
+                "name": "Personalised ranking",
+                "why": "Rank by freshness, price and reviews first. You don’t have the data for more."
+              },
+              {
+                "name": "Microservices",
+                "why": "One codebase is still the fastest way to change both sides at once."
+              }
+            ],
+            "next": [
+              "Two buyers pay for the same one-of-a-kind item.",
+              "A few popular listings are fetched thousands of times an hour.",
+              "Buyers and sellers arrange deals by email, where you can’t see what goes wrong."
+            ]
+          },
+          {
+            "users": "100K",
+            "size": "100,000 listings",
+            "title": "Hot listings, messages and bad actors",
+            "scene": {
+              "entities": {},
+              "flows": [
+                null,
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            "values": {
+              "listings": "100,000",
+              "searches": "≈ 20 / s",
+              "orders": "≈ 2,000",
+              "servers": "3 to 6",
+              "bill": "≈ $5,000 / mo"
+            },
+            "story": [
+              "A hundred thousand listings and a couple of thousand orders a day. The load is real now, but the harder problems are about people: two buyers wanting the same thing, strangers who need to talk, and a few accounts trying to cheat.",
+              "The system gains a cache for what is read constantly, a store for conversations, and rules at the front door."
+            ],
+            "adds": [
+              {
+                "part": "cache",
+                "why": "Popular listings, seller profiles and review counts, read from memory.",
+                "see": "caching/3"
+              },
+              {
+                "part": "inbox",
+                "why": "Buyers and sellers talk inside the product. Messages are stored first, then pushed to whoever is online.",
+                "see": "realtime/8"
+              },
+              {
+                "part": "rep",
+                "name": "Reads from followers",
+                "why": "Listing pages and order history read from followers. Buying always reads the leader.",
+                "see": "replication/5"
+              },
+              {
+                "part": "lb",
+                "name": "Limits at the front door",
+                "why": "A budget per account and per address, so scrapers and fake sign-ups are stopped before they cost anything.",
+                "see": "rate-limiting/7"
+              }
+            ],
+            "also": [
+              {
+                "text": "A unique constraint on what can only be sold once: one item, one buyer.",
+                "see": "transactions/10"
+              },
+              {
+                "text": "Hold the item while the buyer pays, with an expiry rather than a lock.",
+                "see": "transactions/12"
+              },
+              {
+                "text": "Screen new listings and odd orders in the background, and keep a log of who did what.",
+                "see": "authorization/12"
+              }
+            ],
+            "skip": [
+              {
+                "name": "Sharding",
+                "why": "Two thousand orders a day is one every forty seconds. One leader is plenty."
+              },
+              {
+                "name": "Your own fraud models",
+                "why": "Simple rules and a review queue catch the obvious cases. Models need years of data."
+              },
+              {
+                "name": "A second region",
+                "why": "Three zones in one region already survive a data centre failing."
+              }
+            ],
+            "next": [
+              "Ranking, fraud checks and payouts all want to change the same order code.",
+              "A payout fails halfway, and nobody is sure who has the money.",
+              "Analysts run week-long questions against the production database."
+            ]
+          },
+          {
+            "users": "1M",
+            "size": "1 million listings",
+            "title": "Money gets a system of its own",
+            "scene": {
+              "entities": {},
+              "flows": [
+                null,
+                null,
+                null,
+                null,
+                {
+                  "fanout": true,
+                  "routes": [
+                    {
+                      "path": [
+                        "work"
+                      ]
+                    },
+                    {
+                      "path": [
+                        "report"
+                      ]
+                    }
+                  ],
+                  "kind": "msg",
+                  "rate": 0.8
+                },
+                null
+              ]
+            },
+            "values": {
+              "listings": "1 million",
+              "searches": "≈ 200 / s",
+              "orders": "≈ 20,000",
+              "servers": "≈ 20",
+              "bill": "≈ $50,000 / mo"
+            },
+            "story": [
+              "A million listings, twenty thousand orders a day, real money moving between strangers. A wrong search result is an annoyance. A wrong payout is a lawsuit.",
+              "So the part that handles money separates from the part that helps people find things, and every order becomes a series of steps that can each be undone."
+            ],
+            "adds": [
+              {
+                "part": "a1",
+                "name": "A discovery service",
+                "why": "Listings, search and ranking. Read-heavy, and free to be a few seconds stale.",
+                "see": "microservices/3"
+              },
+              {
+                "part": "a2",
+                "name": "An orders service",
+                "why": "Holds, charges, refunds and payouts, with its own database and a ledger where entries are only ever added.",
+                "see": "microservices/4"
+              },
+              {
+                "part": "bus",
+                "name": "An event stream",
+                "why": "Order and listing events, published once. Search, notifications, fraud checks and analytics subscribe.",
+                "see": "pubsub/3"
+              },
+              {
+                "part": "wh",
+                "why": "Ranking signals, fraud patterns and seller reports, computed away from production.",
+                "see": "batch-stream/2"
+              },
+              {
+                "part": "lb",
+                "name": "An API gateway",
+                "why": "One front door that sends finding and buying to different services.",
+                "see": "service-discovery/12"
+              }
+            ],
+            "also": [
+              {
+                "text": "An order is a saga: hold the item, charge the buyer, confirm, pay the seller. Each step has an undo.",
+                "see": "sagas/4"
+              },
+              {
+                "text": "A timeout from the payments platform means “unknown”. Ask before you retry or refund.",
+                "see": "sagas/10"
+              },
+              {
+                "text": "Every step carries an idempotency key, so a restart never pays twice.",
+                "see": "sagas/8"
+              }
+            ],
+            "skip": [
+              {
+                "name": "Two-phase commit across services",
+                "why": "It would lock an order while a payment provider thinks. Use a saga."
+              },
+              {
+                "name": "Sharding the orders",
+                "why": "Twenty thousand a day is one every four seconds."
+              },
+              {
+                "name": "A service mesh",
+                "why": "Worth it with dozens of services. You have a handful."
+              }
+            ],
+            "next": [
+              "Search has outgrown one cluster, and most queries are for places near the searcher.",
+              "Sellers on another continent wait a second for every page.",
+              "The listings are the largest thing you own, and they keep growing."
+            ]
+          },
+          {
+            "users": "10M",
+            "size": "10 million listings",
+            "title": "Split along the map",
+            "scene": {
+              "entities": {},
+              "flows": [
+                null,
+                null,
+                {
+                  "route": [
+                    "away"
+                  ],
+                  "rate": 1.2,
+                  "bounce": true
+                },
+                null,
+                null,
+                {
+                  "fanout": true,
+                  "routes": [
+                    {
+                      "path": [
+                        "work"
+                      ]
+                    },
+                    {
+                      "path": [
+                        "report"
+                      ]
+                    }
+                  ],
+                  "kind": "msg",
+                  "rate": 0.9
+                },
+                null
+              ]
+            },
+            "values": {
+              "listings": "10 million",
+              "searches": "≈ 2,000 / s",
+              "orders": "≈ 200,000",
+              "servers": "hundreds",
+              "bill": "≈ $500,000 / mo"
+            },
+            "story": [
+              "Ten million listings, and almost every search is local: someone in Lisbon wants things in Lisbon. A marketplace has a seam most products lack, and it is geography.",
+              "So listings and search are partitioned by region, each region runs close to its users, and only the accounts and the money stay global."
+            ],
+            "adds": [
+              {
+                "part": "search",
+                "name": "Search, per region",
+                "why": "Each region has its own index, so a search asks one of them instead of all.",
+                "see": "sharding/7"
+              },
+              {
+                "part": "db",
+                "name": "Orders, in shards",
+                "why": "Orders are split by buyer. Accounts and the ledger stay whole.",
+                "see": "sharding/2"
+              },
+              {
+                "part": "eu",
+                "why": "The stack repeated per continent, near the buyers and sellers it serves.",
+                "see": "redundancy/11"
+              }
+            ],
+            "also": [
+              {
+                "text": "Ids that are unique across shards and regions.",
+                "see": "unique-ids/8"
+              },
+              {
+                "text": "Money stays consistent, in one ledger. A listing’s view count may lag: choose per operation.",
+                "see": "cap/9"
+              },
+              {
+                "text": "Rehearse losing a region.",
+                "see": "redundancy/8"
+              }
+            ],
+            "skip": [
+              {
+                "name": "One global search index",
+                "why": "It would be huge, far from everyone, and mostly irrelevant to each search."
+              },
+              {
+                "name": "Splitting the ledger",
+                "why": "Keep money in one consistent place for as long as you possibly can."
+              }
+            ],
+            "next": [
+              "After this it is the same moves again: follow the seam the data already has, keep money boring, and make every step safe to repeat."
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

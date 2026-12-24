@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "transistor-gain",
+  "questions": [
+    {
+      "id": "measure",
+      "type": "single-choice",
+      "objectiveIds": [
+        "predict"
+      ],
+      "prompt": {
+        "vi": "IB bằng 5 µA và IC bằng 1 mA. Hệ số là bao nhiêu?",
+        "en": "IB is 5 µA and IC is 1 mA. What is the gain?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "0,2",
+            "en": "0.2"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "200",
+            "en": "200"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "5",
+            "en": "5"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "second"
+      ],
+      "explanation": {
+        "vi": "Đổi 1 mA thành 1 000 µA rồi chia cho 5 µA.",
+        "en": "Convert 1 mA to 1,000 µA and divide by 5 µA."
+      }
+    },
+    {
+      "id": "scale",
+      "type": "single-choice",
+      "objectiveIds": [
+        "explain"
+      ],
+      "prompt": {
+        "vi": "Đổi từ 220 kΩ sang 470 kΩ thì IC thay đổi ra sao?",
+        "en": "How does IC change from 220 kΩ to 470 kΩ?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "Tăng gấp đôi",
+            "en": "Doubles"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "Giữ nguyên",
+            "en": "Stays constant"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "Giảm còn gần một nửa",
+            "en": "Roughly halves"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "third"
+      ],
+      "explanation": {
+        "vi": "IB giảm gần một nửa và cả hai điểm đều ở vùng khuếch đại.",
+        "en": "IB roughly halves and both points are in the active region."
+      }
+    },
+    {
+      "id": "saturate",
+      "type": "single-choice",
+      "objectiveIds": [
+        "explain"
+      ],
+      "prompt": {
+        "vi": "Điện trở nào đưa transistor vào bão hòa?",
+        "en": "Which resistor drives the transistor into saturation?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "47 kΩ",
+            "en": "47 kΩ"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "470 kΩ",
+            "en": "470 kΩ"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "1 MΩ",
+            "en": "1 MΩ"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "first"
+      ],
+      "explanation": {
+        "vi": "Ở 47 kΩ, tích β nhân IB vượt dòng mà nhánh đèn cho phép.",
+        "en": "At 47 kΩ the product of β and IB exceeds the LED branch limit."
+      }
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "bitcoin-transaction",
+  "slug": "bitcoin-transaction",
+  "courseId": "security",
+  "moduleId": "cryptocurrency",
+  "order": 4,
+  "title": {
+    "vi": "Cấu trúc giao dịch Bitcoin",
+    "en": "Anatomy of a Bitcoin Transaction"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 12,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "bitcoin-transaction",
+  "parameters": [],
+  "steps": [
+    "coins",
+    "inputs",
+    "change",
+    "fee",
+    "space",
+    "script",
+    "relay",
+    "queue",
+    "replace",
+    "pending",
+    "depth"
+  ],
+  "learningObjectives": [
+    {
+      "id": "trace",
+      "text": {
+        "vi": "Giải thích vì sao ví phải chọn hai đầu vào.",
+        "en": "Explain why the wallet selects two inputs."
+      }
+    },
+    {
+      "id": "compare",
+      "text": {
+        "vi": "Tính phí và tiền thừa khi thay đổi mức phí.",
+        "en": "Calculate fees and change as the fee rate varies."
+      }
+    },
+    {
+      "id": "protect",
+      "text": {
+        "vi": "Phân biệt giao dịch đang chờ với giao dịch đã vào khối.",
+        "en": "Distinguish a pending transaction from a confirmed one."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — Anatomy of a Bitcoin Transaction",
+      "url": "https://well-kept-secrets.vercel.app/#/bitcoin-transaction/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "url": "https://developer.bitcoin.org/devguide/transactions.html",
+      "title": "Bitcoin Developer Guide — Transactions",
+      "accessed": "2026-12-24"
+    },
+    {
+      "url": "https://developer.bitcoin.org/devguide/payment_processing.html",
+      "title": "Bitcoin Developer Guide — Payment Processing",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

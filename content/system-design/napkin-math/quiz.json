@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "napkin-math",
+  "questions": [
+    {
+      "id": "average",
+      "type": "single-choice",
+      "objectiveIds": [
+        "estimate"
+      ],
+      "prompt": {
+        "vi": "200 triệu lượt mỗi ngày gần mức nào nhất mỗi giây?",
+        "en": "Which rate is closest to 200 million requests daily?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "2 300",
+            "en": "2 300"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "7 000",
+            "en": "7 000"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "200",
+            "en": "200"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Chia cho 86.400 giây được khoảng 2.315.",
+        "en": "Divide by 86,400 seconds to get about 2,315."
+      }
+    },
+    {
+      "id": "peak",
+      "type": "single-choice",
+      "objectiveIds": [
+        "estimate"
+      ],
+      "prompt": {
+        "vi": "Mười máy chia đều 7.000 lượt mỗi giây. Mỗi máy nhận bao nhiêu?",
+        "en": "Ten servers share 7,000 requests per second equally. How many per server?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "7 000",
+            "en": "7 000"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "700",
+            "en": "700"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "1 000",
+            "en": "1 000"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Chia tải đỉnh cho mười máy.",
+        "en": "Divide peak demand by ten servers."
+      }
+    },
+    {
+      "id": "fleet",
+      "type": "single-choice",
+      "objectiveIds": [
+        "estimate"
+      ],
+      "prompt": {
+        "vi": "Ba bản của 730 TB chiếm bao nhiêu?",
+        "en": "How much space do three copies of 730 TB use?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "730 TB",
+            "en": "730 TB"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "1 460 TB",
+            "en": "1 460 TB"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "2 190 TB",
+            "en": "2 190 TB"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Nhân 730 với ba được 2.190 TB.",
+        "en": "Multiply 730 by three to get 2,190 TB."
+      }
+    }
+  ]
+}

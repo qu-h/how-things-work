@@ -1,0 +1,17 @@
+## Scenario
+
+Traffic grew by a third this month while latency rose sevenfold. Now 99% of requests finish in 1.4 seconds or less (p99). The service handles 480 requests per second.
+
+## Your task
+
+You can double the capacity of one node. Read the utilization percentages, predict p99 and pick a node. Use **Try again** to compare another upgrade at the same demand.
+
+## Takeaway
+
+At 96% utilization, even a brief burst can leave a long queue. At 48%, the queue drains between bursts. In this example p99 falls to 190 ms. Clients still send the same number of requests, so throughput stays flat.
+
+## Review
+
+- [Traffic bursts](/en/lessons/latency-throughput/?step=burst)
+- [A busy server](/en/lessons/latency-throughput/?step=busy)
+- [Adding capacity](/en/lessons/latency-throughput/?step=cores)

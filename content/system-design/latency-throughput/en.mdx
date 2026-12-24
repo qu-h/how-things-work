@@ -1,0 +1,40 @@
+## Learning objectives
+
+Use utilization and percentiles to explain waiting, then estimate concurrency and the effect of batching.
+
+## Prerequisites
+
+Divide milliseconds by 1,000 to get seconds.
+
+## Theory
+
+Latency includes queueing. Little’s law gives mean occupancy in a stable system as throughput times mean time in the system. When all independent branches must finish, the probability of a slow branch is one minus the probability that all are fast.
+
+## Step by step
+
+1. Read the units of the two measures separately.
+2. Divide 350 by 500 to check utilization.
+3. Compare p99 growth with throughput growth.
+4. Read the 50th and 99th percentiles together.
+5. Check which value stays fixed as capacity doubles.
+6. Subtract the previous p50 from 195 ms.
+7. Predict when a limit of 50 would be exceeded.
+8. Identify which branch controls completion.
+9. Compute the gain over single-row writes.
+10. Find an earlier scene with equal throughput and higher p99.
+
+## Experiment
+
+Compare the 350-per-second scenes before and after adding capacity. Record utilization and p99. Then cross the ocean to isolate network delay.
+
+## Common misconceptions
+
+The median cannot generally replace the mean in Little’s law. Both happen to be 120 ms by assumption in the concurrency example.
+
+## Glossary
+
+p50 is the median. About 99% finish at or below p99. Utilization measures the fraction of time a server is busy.
+
+## Model limitations
+
+Percentiles are illustrative and cannot be inferred from utilization alone. Shared resources can correlate delays. Batching uses a separate write workload.

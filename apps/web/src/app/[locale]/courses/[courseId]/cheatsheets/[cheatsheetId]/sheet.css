@@ -1,0 +1,26 @@
+.cheatsheet :is(th, td) {
+  padding: clamp(.5rem, 2vw, 1rem);
+  border: 1px solid var(--line);
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.cheatsheet thead { background: var(--tint); }
+.cheatsheet th:first-child { width: 38%; }
+
+@media print {
+  body:has(.cheatsheet) {
+    color-scheme: light;
+    --page: white;
+    --surface: white;
+    --ink: black;
+    --muted: #333;
+    --accent: black;
+    --line: #888;
+    --tint: white;
+  }
+  body:has(.cheatsheet) :is(header, .skip-link) { display: none; }
+  main:has(.cheatsheet), .cheatsheet section { padding: 0; border: 0; }
+  .cheatsheet :is(h1, h2, thead) { break-after: avoid; }
+  .cheatsheet :is(tr, li) { break-inside: avoid; }
+}

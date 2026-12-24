@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "authentication",
+  "slug": "authentication",
+  "courseId": "system-design",
+  "moduleId": "security",
+  "order": 1,
+  "title": {
+    "vi": "Xác thực danh tính",
+    "en": "Authentication"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 13,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "authentication",
+  "parameters": [],
+  "steps": [
+    "plain",
+    "hash",
+    "session",
+    "reset",
+    "reuse",
+    "limit",
+    "factor",
+    "phishing",
+    "passkey",
+    "identity",
+    "token",
+    "review"
+  ],
+  "learningObjectives": [
+    {
+      "id": "mechanism",
+      "text": {
+        "vi": "Giải thích cách xác minh mật khẩu và cấp phiên.",
+        "en": "Explain password verification and session issuance."
+      }
+    },
+    {
+      "id": "risk",
+      "text": {
+        "vi": "So sánh khả năng bảo vệ của giới hạn lượt thử, mã bổ sung và khóa đăng nhập.",
+        "en": "Compare throttling, additional codes and passkeys."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — Authentication",
+      "url": "https://designed-to-scale.vercel.app/#/authentication/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "OWASP — Authentication Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

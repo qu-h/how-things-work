@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "arduino-sensor",
+  "questions": [
+    {
+      "id": "echo",
+      "type": "single-choice",
+      "objectiveIds": [
+        "sample"
+      ],
+      "prompt": {
+        "vi": "Xung 1160 µs cho kết quả nào?",
+        "en": "What does a 1160 µs pulse yield?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "10 cm",
+            "en": "10 cm"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "20 cm",
+            "en": "20 cm"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "40 cm",
+            "en": "40 cm"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "1160 chia 58 bằng 20. Hệ số đã tính đường về.",
+        "en": "1160 divided by 58 is 20. The factor includes the return trip."
+      }
+    },
+    {
+      "id": "hold",
+      "type": "single-choice",
+      "objectiveIds": [
+        "compare"
+      ],
+      "prompt": {
+        "vi": "Từ 30 cm, lấy mẫu mỗi 1000 ms. Sau 500 ms cổng nối tiếp hiện gì?",
+        "en": "Start at 30 cm and sample every 1000 ms. What is printed by 500 ms?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "30",
+            "en": "30"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "35",
+            "en": "35"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "40",
+            "en": "40"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Chưa đến mốc lấy mẫu tiếp theo nên chỉ có mẫu đầu.",
+        "en": "Only the initial sample is available until the next interval ends."
+      }
+    },
+    {
+      "id": "miss",
+      "type": "single-choice",
+      "objectiveIds": [
+        "compare"
+      ],
+      "prompt": {
+        "vi": "Bóng đứng yên ở 45 cm cho số 0. Vì sao?",
+        "en": "A stationary ball at 45 cm gives zero. Why?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Vật chạm cảm biến",
+            "en": "The target touches the sensor"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Mất nguồn",
+            "en": "Power failed"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Mất phản hồi",
+            "en": "Missing echo"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Mô hình giả định bóng ở xa hơn 40 cm làm lệch âm phản xạ.",
+        "en": "The model assumes the ball deflects the echo beyond 40 cm."
+      }
+    }
+  ]
+}

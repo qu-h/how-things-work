@@ -1,0 +1,969 @@
+{
+  "schemaVersion": 1,
+  "id": "cheatsheet-interview",
+  "courseId": "system-design",
+  "title": {
+    "vi": "Phỏng vấn thiết kế hệ thống",
+    "en": "Design interview"
+  },
+  "summary": {
+    "vi": "Dùng sáu bước để phân bổ thời gian và chọn nội dung cần trình bày. Bạn cũng có thể áp dụng trình tự này khi đánh giá thiết kế thực tế.",
+    "en": "The six steps of a design session, what to say at each one, and how long to stay there. The same order works for a real design review."
+  },
+  "sections": [
+    {
+      "kind": "path",
+      "title": {
+        "vi": "45 phút, sáu bước",
+        "en": "Forty-five minutes, six steps"
+      },
+      "note": {
+        "vi": "Có thể điều chỉnh thời lượng theo người phỏng vấn. Hãy luôn dành thời gian cho hai bước đầu.",
+        "en": "A common split. Bend it to the interviewer, but don’t skip the first two."
+      },
+      "steps": [
+        {
+          "title": {
+            "vi": "Yêu cầu · 5 phút",
+            "en": "Requirements · 5 min"
+          },
+          "text": {
+            "vi": "Hệ thống phải làm gì và đâu là ưu tiên hàng đầu?",
+            "en": "What must it do, and what matters most?"
+          },
+          "see": {
+            "lessonId": "design-url-shortener",
+            "step": "brief"
+          }
+        },
+        {
+          "title": {
+            "vi": "Ước tính · 5 phút",
+            "en": "Estimates · 5 min"
+          },
+          "text": {
+            "vi": "Tính số yêu cầu mỗi giây, dung lượng mỗi năm và số lượt đọc trên mỗi lượt ghi.",
+            "en": "Requests a second, bytes a year, reads per write."
+          },
+          "see": {
+            "lessonId": "design-url-shortener",
+            "step": "volume"
+          }
+        },
+        {
+          "title": {
+            "vi": "API và dữ liệu · 5 phút",
+            "en": "API and data · 5 min"
+          },
+          "text": {
+            "vi": "Phác thảo hai hoặc ba điểm cuối API và bảng dữ liệu phía sau.",
+            "en": "Two or three endpoints, and the table behind them."
+          },
+          "see": {
+            "lessonId": "design-url-shortener",
+            "step": "baseline"
+          }
+        },
+        {
+          "title": {
+            "vi": "Kiến trúc tổng thể · 10 phút",
+            "en": "High-level · 10 min"
+          },
+          "text": {
+            "vi": "Vẽ các thành phần và đường truyền đơn giản nhất đáp ứng đề bài.",
+            "en": "The simplest boxes and arrows that meet the brief."
+          },
+          "see": {
+            "lessonId": "hld-lld",
+            "step": "map"
+          }
+        },
+        {
+          "title": {
+            "vi": "Phân tích sâu · 15 phút",
+            "en": "Deep dives · 15 min"
+          },
+          "text": {
+            "vi": "Chọn một hoặc hai điểm khó nhất để giải thích chi tiết.",
+            "en": "The one or two places where it gets hard."
+          },
+          "see": {
+            "lessonId": "design-news-feed",
+            "step": "star"
+          }
+        },
+        {
+          "title": {
+            "vi": "Sự cố · 5 phút",
+            "en": "Failures · 5 min"
+          },
+          "text": {
+            "vi": "Thành phần nào có thể hỏng, dữ liệu nào có thể mất và bạn đã đánh đổi điều gì?",
+            "en": "What breaks, what is lost, what you traded away."
+          },
+          "see": {
+            "lessonId": "design-chat",
+            "step": "failure"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Việc cần làm · 1 · Yêu cầu",
+        "en": "What to do at each step · 1 · Requirements"
+      },
+      "note": {
+        "vi": "Một nhượng bộ như “chậm vài giây cũng được” có thể mở ra phương án khả thi.",
+        "en": "The freedom you find here, such as “a few seconds late is fine”, is what makes the design possible."
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Phân biệt điều bắt buộc và điều nên có. Tạo liên kết và chuyển hướng là cốt lõi. Hạn dùng và thống kê lượt nhấp có thể bổ sung sau.",
+            "en": "Split must from should: create a link and redirect, as against expiry and click counts."
+          },
+          "see": {
+            "lessonId": "design-url-shortener",
+            "step": "brief"
+          }
+        },
+        {
+          "text": {
+            "vi": "Nêu rõ thao tác nào phải nhanh, dữ liệu nào không được mất, kết quả nào có thể chậm hoặc chỉ cần gần đúng.",
+            "en": "Name the qualities: what has to be fast, what may never be lost, what may be late or approximate."
+          },
+          "see": {
+            "lessonId": "design-news-feed",
+            "step": "goal"
+          }
+        },
+        {
+          "text": {
+            "vi": "Xác định phần nằm ngoài phạm vi rồi chuyển sang bước tiếp theo.",
+            "en": "Say what is out of scope, and move on."
+          },
+          "see": {
+            "lessonId": "design-chat",
+            "step": "goal"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Việc cần làm · 2 · Ước tính",
+        "en": "What to do at each step · 2 · Estimates"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Lấy số người dùng nhân số thao tác mỗi người mỗi ngày rồi chia gần đúng cho 100.000 để ra số yêu cầu mỗi giây. Nhân ba để ước tính tải đỉnh.",
+            "en": "Estimate requests per second as daily users × actions per user per day ÷ 100,000. Multiply by three for peak traffic."
+          },
+          "see": {
+            "lessonId": "napkin-math",
+            "step": "average"
+          }
+        },
+        {
+          "text": {
+            "vi": "Nếu cứ 100 lượt đọc mới có 1 lượt ghi, hãy cân nhắc cache. Với bảng tin có tỷ lệ 40 trên 1, thử tính trước khi ghi.",
+            "en": "Reads per write: 100 to 1 says cache, 40 to 1 says precompute."
+          },
+          "see": {
+            "lessonId": "design-url-shortener",
+            "step": "volume"
+          }
+        },
+        {
+          "text": {
+            "vi": "Dung lượng một năm bằng số mục mỗi ngày × kích thước mỗi mục × 365 × số bản lưu.",
+            "en": "Storage: items a day × size × 365 × copies."
+          },
+          "see": {
+            "lessonId": "design-news-feed",
+            "step": "traffic"
+          }
+        },
+        {
+          "text": {
+            "vi": "Tìm con số khác thường như 20 triệu kết nối đang mở hoặc 50 triệu người theo dõi một tài khoản.",
+            "en": "Look for the one unusual number: 20 million open connections, 50 million followers."
+          },
+          "see": {
+            "lessonId": "design-chat",
+            "step": "load"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Việc cần làm · 3 · API và mô hình dữ liệu",
+        "en": "What to do at each step · 3 · API and data model"
+      },
+      "note": {
+        "vi": "Kiểu truy cập quyết định cách lưu. Tra một mã phù hợp với kho khóa–giá trị. Lấy 50 tin mới nhất của cuộc trò chuyện 88 cần khóa phân vùng và khóa sắp xếp.",
+        "en": "The access pattern picks the store. “Get this one code” wants key–value. “the latest 50 of conversation 88” wants a partition key and a sort key."
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Nêu đầu vào và kết quả của hai hoặc ba điểm cuối API.",
+            "en": "Two or three endpoints: what goes in, what comes back."
+          },
+          "see": {
+            "lessonId": "design-url-shortener",
+            "step": "baseline"
+          }
+        },
+        {
+          "text": {
+            "vi": "Phác thảo một bảng hoặc cách bố trí khóa, chỉ rõ khóa chính và chỉ mục phục vụ truy vấn chủ đạo.",
+            "en": "One table or key layout, with its primary key and the index for the main query."
+          },
+          "see": {
+            "lessonId": "design-url-shortener",
+            "step": "partition"
+          }
+        },
+        {
+          "text": {
+            "vi": "Giải thích cách từng truy vấn tìm dữ liệu theo khóa, theo khoảng hay bằng phép nối.",
+            "en": "Say how every query reaches its data: by one key, by a range, or by a join."
+          },
+          "see": {
+            "lessonId": "design-chat",
+            "step": "commit"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Việc cần làm · 4 · Kiến trúc tổng thể",
+        "en": "What to do at each step · 4 · High-level design"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Vẽ phương án đơn giản nhất đáp ứng yêu cầu với các máy chủ không giữ trạng thái, một bộ cân bằng tải và một cơ sở dữ liệu.",
+            "en": "Draw the simplest thing that works: stateless servers, a load balancer, one database."
+          },
+          "see": {
+            "lessonId": "design-url-shortener",
+            "step": "baseline"
+          }
+        },
+        {
+          "text": {
+            "vi": "Tìm thành phần sẽ quá tải đầu tiên và chỉ thay đổi phần đó.",
+            "en": "Then ask what breaks first, and change only that."
+          },
+          "see": {
+            "lessonId": "hld-lld",
+            "step": "map"
+          }
+        },
+        {
+          "text": {
+            "vi": "Giải thích từng mũi tên là lời gọi hay sự kiện, từng kho lưu trữ thuộc loại nào và vì sao.",
+            "en": "Every arrow is a decision: a call or an event? Every store too: which kind, and why?"
+          },
+          "see": {
+            "lessonId": "hld-lld",
+            "step": "events"
+          }
+        },
+        {
+          "text": {
+            "vi": "Nêu rõ mỗi lựa chọn khiến bạn phải đánh đổi điều gì.",
+            "en": "With each choice, say what you gave up."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Việc cần làm · 5 · Đi sâu vào điểm khó",
+        "en": "What to do at each step · 5 · Deep dives"
+      },
+      "note": {
+        "vi": "Số trung bình che khuất điểm nghẽn. Tài khoản điển hình có 200 người theo dõi nhưng vài nghìn tài khoản lại có hàng triệu người theo dõi mỗi tài khoản.",
+        "en": "Averages hide the trouble. The typical account has 200 followers. A few thousand have millions."
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Chọn một hoặc hai vấn đề khó nhất để trình bày thiết kế chi tiết.",
+            "en": "Pick the one or two places where the hard problem lives, and go down to low-level design there."
+          },
+          "see": {
+            "lessonId": "hld-lld",
+            "step": "risk"
+          }
+        },
+        {
+          "text": {
+            "vi": "Tìm nơi tải phân bố lệch như khóa nóng, tài khoản nổi tiếng hoặc liên kết lan truyền nhanh.",
+            "en": "Follow the skew: the hot key, the celebrity, the viral link."
+          },
+          "see": {
+            "lessonId": "design-news-feed",
+            "step": "star"
+          }
+        },
+        {
+          "text": {
+            "vi": "Lần theo một yêu cầu từ đầu đến cuối, kể cả khi phải thử lại.",
+            "en": "Walk one request through from end to end, including the retry."
+          },
+          "see": {
+            "lessonId": "design-chat",
+            "step": "retry"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Việc cần làm · 6 · Sự cố và đánh đổi",
+        "en": "What to do at each step · 6 · Failures and trade-offs"
+      },
+      "note": {
+        "vi": "Kết thúc bằng cách đối chiếu thiết kế với từng yêu cầu ban đầu.",
+        "en": "End where you began: read the requirements back, and say which ones the design meets."
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Giả sử từng thành phần lần lượt dừng hoạt động. Người dùng thấy gì?",
+            "en": "Kill each box in turn. What do users see?"
+          },
+          "see": {
+            "lessonId": "design-chat",
+            "step": "failure"
+          }
+        },
+        {
+          "text": {
+            "vi": "Dữ liệu nào là bản gốc có thẩm quyền và phần nào có thể dựng lại?",
+            "en": "Which data is the source of truth, and which can be rebuilt?"
+          },
+          "see": {
+            "lessonId": "design-news-feed",
+            "step": "rebuild"
+          }
+        },
+        {
+          "text": {
+            "vi": "Điều gì xảy ra khi thử lại, nhận trùng hoặc nhận tin sai thứ tự?",
+            "en": "What happens on a retry, a duplicate, a message out of order?"
+          }
+        },
+        {
+          "text": {
+            "vi": "Hệ thống có thể bị lạm dụng như thế nào?",
+            "en": "How would someone abuse it?"
+          },
+          "see": {
+            "lessonId": "design-url-shortener",
+            "step": "abuse"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "lookup",
+      "title": {
+        "vi": "Đọc tín hiệu từ đề bài",
+        "en": "What the brief is telling you"
+      },
+      "rows": [
+        {
+          "when": {
+            "vi": "Đọc nhiều hơn ghi rất nhiều, dữ liệu ít đổi",
+            "en": "Reads far outnumber writes, and data rarely changes"
+          },
+          "use": {
+            "vi": "Dùng cache và tính trước khi ghi",
+            "en": "A cache. Work done at write time"
+          },
+          "why": {
+            "vi": "Dữ liệu có thể cũ và phải có cách vô hiệu hóa cache.",
+            "en": "Staleness, and something to invalidate"
+          },
+          "see": {
+            "lessonId": "caching",
+            "step": "aside"
+          }
+        },
+        {
+          "when": {
+            "vi": "Lượng ghi hoặc dữ liệu vượt sức một máy",
+            "en": "Writes or storage beyond one machine"
+          },
+          "use": {
+            "vi": "Phân mảnh theo hàm băm của khóa",
+            "en": "Partitioning by a hash of the key"
+          },
+          "why": {
+            "vi": "Truy vấn không dùng khóa phân mảnh có thể phải đọc mọi mảnh.",
+            "en": "Queries off the key touch every shard"
+          },
+          "see": {
+            "lessonId": "sharding",
+            "step": "hash"
+          }
+        },
+        {
+          "when": {
+            "vi": "Mọi truy vấn đều tra một khóa",
+            "en": "Every query is by one key"
+          },
+          "use": {
+            "vi": "Kho khóa–giá trị",
+            "en": "A key–value store"
+          },
+          "why": {
+            "vi": "Mô hình đơn giản này không hỗ trợ nối bảng hay giao dịch nhiều hàng.",
+            "en": "In this simple model, no joins or multi-row transactions."
+          },
+          "see": {
+            "lessonId": "design-url-shortener",
+            "step": "partition"
+          }
+        },
+        {
+          "when": {
+            "vi": "Tiền, tồn kho hoặc đặt chỗ",
+            "en": "Money, stock, bookings"
+          },
+          "use": {
+            "vi": "Cơ sở dữ liệu quan hệ có giao dịch và ràng buộc",
+            "en": "A relational database, transactions, constraints"
+          },
+          "why": {
+            "vi": "Trong mô hình một nút chính, mọi lượt ghi đều đi qua nút đó.",
+            "en": "In a single-leader design, writes pass through one leader."
+          },
+          "see": {
+            "lessonId": "transactions",
+            "step": "unique"
+          }
+        },
+        {
+          "when": {
+            "vi": "Công việc lâu hơn thời gian người dùng sẵn lòng chờ",
+            "en": "Work slower than a person will wait"
+          },
+          "use": {
+            "vi": "Hàng đợi và tiến trình xử lý nền",
+            "en": "A queue and workers"
+          },
+          "why": {
+            "vi": "Tác vụ có thể chạy hai lần nên phải xử lý lặp mà không gây thêm tác dụng.",
+            "en": "Jobs can run twice: make them idempotent"
+          },
+          "see": {
+            "lessonId": "queues",
+            "step": "enqueue"
+          }
+        },
+        {
+          "when": {
+            "vi": "Nhiều bên cùng phản ứng với một sự kiện",
+            "en": "Several things must react to one event"
+          },
+          "use": {
+            "vi": "Phát sự kiện theo chủ đề",
+            "en": "A topic to publish it on"
+          },
+          "why": {
+            "vi": "Luồng xử lý trải qua nhiều dịch vụ, khó theo dõi hơn.",
+            "en": "The flow is spread over many services"
+          },
+          "see": {
+            "lessonId": "pubsub",
+            "step": "publish"
+          }
+        },
+        {
+          "when": {
+            "vi": "Máy chủ cần chủ động báo cho ứng dụng",
+            "en": "The server must tell the client"
+          },
+          "use": {
+            "vi": "WebSocket hoặc SSE, lưu trước rồi đồng bộ",
+            "en": "WebSockets or SSE, and store-then-sync"
+          },
+          "why": {
+            "vi": "Phải quản lý trạng thái kết nối và danh bạ máy chủ.",
+            "en": "Stateful servers and a registry"
+          },
+          "see": {
+            "lessonId": "realtime",
+            "step": "socket"
+          }
+        },
+        {
+          "when": {
+            "vi": "Tệp lớn",
+            "en": "Large files"
+          },
+          "use": {
+            "vi": "Kho đối tượng, URL tải lên có chữ ký sẵn và CDN",
+            "en": "Object storage, presigned uploads, a CDN"
+          },
+          "why": {
+            "vi": "Phải giữ bản ghi và tệp tương ứng khớp nhau.",
+            "en": "Rows and files to keep in step"
+          },
+          "see": {
+            "lessonId": "files",
+            "step": "signed"
+          }
+        },
+        {
+          "when": {
+            "vi": "Một vài khóa chịu tải vượt trội",
+            "en": "A few keys far heavier than the rest"
+          },
+          "use": {
+            "vi": "Xử lý riêng bằng cache, chia tải hoặc lấy dữ liệu khi đọc",
+            "en": "Treating them separately: cache, split or pull"
+          },
+          "why": {
+            "vi": "Cần duy trì hai nhánh xử lý.",
+            "en": "Two code paths"
+          },
+          "see": {
+            "lessonId": "sharding",
+            "step": "split"
+          }
+        },
+        {
+          "when": {
+            "vi": "Người dùng trên nhiều châu lục",
+            "en": "People on several continents"
+          },
+          "use": {
+            "vi": "Bắt đầu với CDN rồi mở rộng sang nhiều khu vực",
+            "en": "A CDN, then regions"
+          },
+          "why": {
+            "vi": "Trong ví dụ, sao chép qua đại dương trễ khoảng 100 ms.",
+            "en": "About 100 ms of replication lag across an ocean"
+          },
+          "see": {
+            "lessonId": "cdn",
+            "step": "edges"
+          }
+        },
+        {
+          "when": {
+            "vi": "“Không được ngừng dịch vụ”",
+            "en": "“It must never be down”"
+          },
+          "use": {
+            "vi": "Loại điểm lỗi duy nhất, phân tán qua các vùng và diễn tập chuyển đổi",
+            "en": "No single point of failure. Zones. Rehearsed failover"
+          },
+          "why": {
+            "vi": "Phương án dự phòng toàn phần cần gấp đôi số máy và mỗi bên phải gánh được toàn tải.",
+            "en": "Twice the machines, and a spare that can carry everything"
+          },
+          "see": {
+            "lessonId": "redundancy",
+            "step": "zones"
+          }
+        },
+        {
+          "when": {
+            "vi": "“Không được trả kết quả sai”",
+            "en": "“It must never be wrong”"
+          },
+          "use": {
+            "vi": "Ưu tiên nhất quán, yêu cầu đa số xác nhận và chống xử lý trùng",
+            "en": "Consistency over availability. Majorities. Idempotency"
+          },
+          "why": {
+            "vi": "Độ trễ tăng và có thể phải từ chối yêu cầu khi mạng bị chia cắt.",
+            "en": "Latency, and refusing requests during a partition"
+          },
+          "see": {
+            "lessonId": "cap",
+            "step": "consistent"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Đào sâu các đánh đổi",
+        "en": "Explore the trade-offs"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Tính trước bảng tin",
+            "en": "Precomputing feeds"
+          },
+          "see": {
+            "lessonId": "design-news-feed",
+            "step": "push"
+          }
+        },
+        {
+          "text": {
+            "vi": "Truy vấn nhiều mảnh",
+            "en": "Cross-shard queries"
+          },
+          "see": {
+            "lessonId": "sharding",
+            "step": "gather"
+          }
+        },
+        {
+          "text": {
+            "vi": "Giao lại tác vụ",
+            "en": "Redelivery"
+          },
+          "see": {
+            "lessonId": "queues",
+            "step": "ack"
+          }
+        },
+        {
+          "text": {
+            "vi": "Nhận sự kiện trùng",
+            "en": "Duplicate events"
+          },
+          "see": {
+            "lessonId": "pubsub",
+            "step": "duplicates"
+          }
+        },
+        {
+          "text": {
+            "vi": "Danh bạ kết nối",
+            "en": "Connection registry"
+          },
+          "see": {
+            "lessonId": "design-chat",
+            "step": "registry"
+          }
+        },
+        {
+          "text": {
+            "vi": "Dọn tệp mồ côi",
+            "en": "Orphan cleanup"
+          },
+          "see": {
+            "lessonId": "files",
+            "step": "cleanup"
+          }
+        },
+        {
+          "text": {
+            "vi": "Kết hợp đẩy và kéo",
+            "en": "Hybrid fan-out"
+          },
+          "see": {
+            "lessonId": "design-news-feed",
+            "step": "hybrid"
+          }
+        },
+        {
+          "text": {
+            "vi": "Sao chép liên vùng",
+            "en": "Regional replication"
+          },
+          "see": {
+            "lessonId": "redundancy",
+            "step": "regions"
+          }
+        },
+        {
+          "text": {
+            "vi": "Chuyển sang máy dự phòng",
+            "en": "Failover"
+          },
+          "see": {
+            "lessonId": "redundancy",
+            "step": "switch"
+          }
+        },
+        {
+          "text": {
+            "vi": "Chi phí đồng thuận",
+            "en": "Cost of consensus"
+          },
+          "see": {
+            "lessonId": "consensus",
+            "step": "cost"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Thói quen · Nên làm",
+        "en": "Habits · Do"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Nêu giả định rồi tiếp tục. Điều chỉnh khi có số liệu.",
+            "en": "State an assumption and move on. Correct it when the numbers arrive."
+          }
+        },
+        {
+          "text": {
+            "vi": "Gắn con số vào nhận định, chẳng hạn “khoảng 4.000 lượt đọc mỗi giây”.",
+            "en": "Put a number on everything: “about 4,000 reads a second”."
+          }
+        },
+        {
+          "text": {
+            "vi": "Bắt đầu đơn giản và phát triển thiết kế ngay trong buổi trao đổi.",
+            "en": "Start simple, and grow the design in front of them."
+          },
+          "see": {
+            "lessonId": "design-url-shortener",
+            "step": "baseline"
+          }
+        },
+        {
+          "text": {
+            "vi": "Với mỗi quyết định, nêu phương án còn lại và điều phải đánh đổi.",
+            "en": "Name the alternative with every choice, and what you gave up."
+          },
+          "see": {
+            "lessonId": "hld-lld",
+            "step": "events"
+          }
+        },
+        {
+          "text": {
+            "vi": "Ưu tiên số đo nếu có. Ví dụ minh họa cho cách báo cáo là “kiểm thử tải cho thấy mỗi máy xử lý 1.000 yêu cầu mỗi giây”.",
+            "en": "Use a measured number where you can: “a load test shows 1,000 requests a second per server”."
+          },
+          "see": {
+            "lessonId": "napkin-math",
+            "step": "fleet"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "vi": "Thói quen · Cần tránh",
+        "en": "Habits · Avoid"
+      },
+      "items": [
+        {
+          "text": {
+            "vi": "Dành 20 phút vẽ sơ đồ lớp trước khi đưa ra con số đầu tiên.",
+            "en": "Twenty minutes of class diagrams before a single number."
+          },
+          "see": {
+            "lessonId": "hld-lld",
+            "step": "risk"
+          }
+        },
+        {
+          "text": {
+            "vi": "Đưa vi dịch vụ, Kafka và phân mảnh vào khi yêu cầu chưa cần đến.",
+            "en": "Microservices, Kafka and sharding before the brief needs them."
+          },
+          "see": {
+            "lessonId": "microservices",
+            "step": "choice"
+          }
+        },
+        {
+          "text": {
+            "vi": "Vẽ một thành phần mà chưa biết điều gì xảy ra nếu nó hỏng.",
+            "en": "Boxes with no answer to “what happens when this one fails?”"
+          }
+        },
+        {
+          "text": {
+            "vi": "Không xác định dữ liệu gốc có thẩm quyền.",
+            "en": "A design in which nothing is the source of truth."
+          },
+          "see": {
+            "lessonId": "design-news-feed",
+            "step": "rebuild"
+          }
+        },
+        {
+          "text": {
+            "vi": "Coi mã định danh khó đoán là đủ để bảo mật.",
+            "en": "Calling an unguessable id security."
+          },
+          "see": {
+            "lessonId": "design-url-shortener",
+            "step": "permute"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "numbers",
+      "title": {
+        "vi": "Thói quen · Đánh đổi cần nêu rõ",
+        "en": "Habits · Trade-offs worth naming"
+      },
+      "rows": [
+        {
+          "label": {
+            "vi": "Cache",
+            "en": "A cache"
+          },
+          "value": {
+            "vi": "Đọc nhanh hơn nhưng có thể nhận dữ liệu cũ",
+            "en": "Faster reads at the risk of stale data"
+          },
+          "see": {
+            "lessonId": "caching",
+            "step": "stale"
+          }
+        },
+        {
+          "label": {
+            "vi": "Bản sao",
+            "en": "Replicas"
+          },
+          "value": {
+            "vi": "Tăng tải đọc chịu được nhưng dữ liệu có độ trễ",
+            "en": "More read capacity with replication lag"
+          },
+          "see": {
+            "lessonId": "replication",
+            "step": "lag"
+          }
+        },
+        {
+          "label": {
+            "vi": "Phân mảnh",
+            "en": "Sharding"
+          },
+          "value": {
+            "vi": "Tăng khả năng ghi nhưng truy vấn phức tạp hơn",
+            "en": "More write capacity with more complex queries"
+          },
+          "see": {
+            "lessonId": "sharding",
+            "step": "gather"
+          }
+        },
+        {
+          "label": {
+            "vi": "Hàng đợi",
+            "en": "A queue"
+          },
+          "value": {
+            "vi": "Phản hồi sớm nhưng kết quả đến sau",
+            "en": "A quick acknowledgment with a later result"
+          },
+          "see": {
+            "lessonId": "queues",
+            "step": "enqueue"
+          }
+        },
+        {
+          "label": {
+            "vi": "Sự kiện",
+            "en": "Events"
+          },
+          "value": {
+            "vi": "Giảm phụ thuộc nhưng khó lần theo quy trình",
+            "en": "Looser coupling with a harder-to-follow workflow"
+          },
+          "see": {
+            "lessonId": "pubsub",
+            "step": "duplicates"
+          }
+        },
+        {
+          "label": {
+            "vi": "Vi dịch vụ",
+            "en": "Microservices"
+          },
+          "value": {
+            "vi": "Các nhóm độc lập hơn nhưng phải gọi qua mạng",
+            "en": "Independent releases with extra network calls"
+          },
+          "see": {
+            "lessonId": "microservices",
+            "step": "network"
+          }
+        },
+        {
+          "label": {
+            "vi": "Saga",
+            "en": "A saga"
+          },
+          "value": {
+            "vi": "Tăng tính sẵn sàng nhưng giảm khả năng cô lập giao dịch",
+            "en": "Greater availability with weaker isolation"
+          },
+          "see": {
+            "lessonId": "sagas",
+            "step": "pending"
+          }
+        },
+        {
+          "label": {
+            "vi": "Đồng thuận",
+            "en": "Consensus"
+          },
+          "value": {
+            "vi": "Đảm bảo tính đúng đắn nhưng tăng độ trễ",
+            "en": "Stronger correctness guarantees with added latency"
+          },
+          "see": {
+            "lessonId": "consensus",
+            "step": "cost"
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — Design interview",
+      "url": "https://designed-to-scale.vercel.app/",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Microsoft Azure Architecture Center — Microservices architecture style",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/microservices",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Google SRE — Software Engineering in SRE",
+      "url": "https://sre.google/sre-book/software-engineering-in-sre/",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "RFC 6455 — The WebSocket Protocol",
+      "url": "https://www.rfc-editor.org/rfc/rfc6455.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

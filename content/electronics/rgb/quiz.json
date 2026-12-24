@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "rgb",
+  "questions": [
+    {
+      "id": "yellow",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mix"
+      ],
+      "prompt": {
+        "vi": "Đỏ ở 100%, hai kênh kia ở 0%. Tăng kênh nào lên 100% để pha vàng?",
+        "en": "Red is at 100% and the others at 0%. Which channel should you turn fully up for yellow?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Xanh lá",
+            "en": "Green"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Xanh lam",
+            "en": "Blue"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Cả hai",
+            "en": "Both"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Ánh sáng đỏ và xanh lá cộng lại cho màu vàng. Thêm cả xanh lam sẽ cho trắng.",
+        "en": "Red and green light add to yellow. Adding full blue as well gives white."
+      }
+    },
+    {
+      "id": "remove",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mix"
+      ],
+      "prompt": {
+        "vi": "Từ trắng ở ba mức tối đa, tắt đỏ thì còn màu gì?",
+        "en": "Starting at full white, what remains when red is off?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Đỏ tía",
+            "en": "Magenta"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Vàng",
+            "en": "Yellow"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Xanh lơ",
+            "en": "Cyan"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Hai kênh còn lại là xanh lá và xanh lam. Chúng tạo màu xanh lơ.",
+        "en": "The remaining green and blue channels make cyan."
+      }
+    },
+    {
+      "id": "independent",
+      "type": "single-choice",
+      "objectiveIds": [
+        "branch"
+      ],
+      "prompt": {
+        "vi": "Giữ đỏ ở 100%, giảm xanh lam. Dòng qua LED đỏ ra sao?",
+        "en": "Keep red at 100% and reduce blue. What happens to the red LED current?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Giảm",
+            "en": "It falls"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Vẫn khoảng 10 mA",
+            "en": "It stays near 10 mA"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Tăng gấp đôi",
+            "en": "It doubles"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Nhánh đỏ có biến trở và điện trở riêng. Nguồn lý tưởng vẫn giữ 5 V.",
+        "en": "Red has its own potentiometer and resistor. The ideal supply stays at 5 V."
+      }
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "thermistor",
+  "slug": "thermistor",
+  "courseId": "electronics",
+  "moduleId": "sensors",
+  "order": 3,
+  "title": {
+    "vi": "Cảm biến nhiệt độ dùng nhiệt điện trở",
+    "en": "Temperature sensing with a thermistor"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 7,
+  "prerequisites": [],
+  "renderer": "2d",
+  "simulationId": "thermistor",
+  "parameters": [
+    {
+      "id": "power",
+      "type": "toggle",
+      "default": true,
+      "label": {
+        "vi": "Bật nguồn 3 V",
+        "en": "Enable 3 V supply"
+      }
+    }
+  ],
+  "steps": [
+    "room",
+    "warm",
+    "cool"
+  ],
+  "learningObjectives": [
+    {
+      "id": "ntc",
+      "text": {
+        "vi": "Dự đoán điện trở của NTC khi nóng lên.",
+        "en": "Predict how NTC resistance changes with heat."
+      }
+    },
+    {
+      "id": "voltage",
+      "text": {
+        "vi": "Giải thích điện áp đo trên điện trở cố định.",
+        "en": "Explain the voltage across the fixed resistor."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Electronics 101 — Temperature sensor",
+      "url": "https://electronics-101-six.vercel.app/thermistor",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Adafruit — Using a Thermistor",
+      "url": "https://learn.adafruit.com/thermistor/using-a-thermistor",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

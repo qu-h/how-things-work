@@ -1,0 +1,40 @@
+## Learning objectives
+
+Identify five protections in the simulated city. Distinguish encryption, hashing and signing during a service interruption.
+
+## Prerequisites
+
+You only need to know that a phone communicates through a carrier tower.
+
+## Theory
+
+A balance check has two protection boundaries. A radio key covers the first segment. HTTPS uses TLS to protect web data between an application and an authenticated server. A signature lets others check the origin of a public transaction while its contents remain readable.
+
+## Step by step
+
+1. **Checking a balance.** Follow the request and the reply.
+2. **A city of messages.** Find both devices that contact the bank.
+3. **Eve’s copy.** Notice the branch to Eve while the bank replies.
+4. **Five protections.** Count the radio link and bank session separately.
+5. **Four components.** Match transaction signing to the public-key group.
+6. **Setup and transfer.** Identify both holders of the bank session keys.
+7. **Two components offline.** Predict which path remains active and check the diagram.
+8. **Restoring service.** Compare active protections before and after maintenance.
+9. **Planning for change.** Pick two services to review when signature technology changes.
+10. **Review by service.** Explain why a public transaction still needs a signature.
+
+## Experiment
+
+Select steps 6 and 7. Taking two public-key components offline reduces active protections from five to one. Return to step 3. Eve can read the balance there, while maintenance sends no balance at all. Why do these states differ?
+
+## Common misconceptions
+
+A digest comparison needs a trusted reference. Establishing who sent the data requires authentication.
+
+## Glossary
+
+A session key is a secret used during a connection. A digital signature is evidence verifiable with the corresponding public key.
+
+## Model limitations
+
+The diagram groups intermediate networks and illustrates one technology mix. The four components are examples. Active layer counts do not measure security strength. A dash means unobserved or unavailable.

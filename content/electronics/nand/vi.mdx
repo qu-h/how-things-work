@@ -1,0 +1,37 @@
+## Mục tiêu học tập
+
+- Dự đoán đầu ra của NAND cho từng cặp đầu vào.
+- Dùng riêng cổng NAND để dựng NOT, AND và OR.
+
+## Kiến thức cần có
+
+Bạn đã biết đọc bảng chân trị và nhận ra hai mức logic 0 và 1.
+
+## Lý thuyết
+
+Hãy tìm cách làm đèn tắt với một cổng NAND. Vì NAND đảo kết quả của AND, chỉ cặp A = B = 1 mới cho Y = 0. Vòng tròn nhỏ ở đầu ra trên ký hiệu cổng thường dùng biểu thị phép đảo.
+
+Nếu nối cả hai chân vào A, ta được phép đảo A. Nhờ vậy có thể đảo kết quả của NAND để lấy AND, hoặc đảo riêng từng đầu vào trước khi đưa vào NAND cuối để lấy OR. Ba phép cơ bản này đủ để dựng mọi hàm logic tổ hợp.
+
+## Từng bước thực hành
+
+1. Chọn NAND, giữ A ở 1 rồi bật B. Đèn tắt khi cả hai cùng ở 1.
+2. Chọn NOT. Thay đổi A và thử đổi B. Chỉ A điều khiển hai chân vào.
+3. Chọn AND với A = B = 1. Cổng đầu cho 0, cổng sau nhận hai số 0 nên cho 1.
+4. Chọn OR và đặt A = 1, B = 0. Hai nhánh cho 0 và 1, vì vậy cổng cuối cho 1.
+
+## Thí nghiệm
+
+Chọn lần lượt từng hàng trong bảng của OR. Ghi hai giá trị ngay trước cổng cuối. Khi nào cả hai bằng 1? Đối chiếu với hàng duy nhất làm đèn tắt, khi A và B cùng bằng 0.
+
+## Ngộ nhận thường gặp
+
+Đảo cả hai đầu vào khác với đảo đầu ra. Khi A = 1 và B = 0, cách dựng OR cho 1 còn cách dựng AND cho 0.
+
+## Thuật ngữ
+
+Bảng chân trị liệt kê kết quả cho từng tổ hợp đầu vào. Cổng vạn năng là loại cổng đủ để dựng mọi hàm logic tổ hợp.
+
+## Giới hạn mô hình
+
+Cổng chuyển mức tức thời. Bộ giải tính dòng qua đèn LED đỏ và điện trở 330 Ω với đầu ra lý tưởng 0 V hoặc 3 V. Mô hình bỏ qua giới hạn dòng của vi mạch.

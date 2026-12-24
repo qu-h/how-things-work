@@ -1,0 +1,105 @@
+{
+  "lessonId": "ldr-meter",
+  "courseId": "electronics",
+  "moduleId": "sensors",
+  "order": 1,
+  "kind": "lesson",
+  "action": "new",
+  "family": "circuit",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "electronics-101-six.vercel.app",
+      "sourceId": "ldr-meter",
+      "url": "https://electronics-101-six.vercel.app/ldr-meter"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://electronics-101-six.vercel.app/ldr-meter",
+      "sourceUrl": "https://electronics-101-six.vercel.app/",
+      "routeRevalidated": true,
+      "sourceFile": "original/assets/index-D5regKeS.js",
+      "data": {
+        "id": "ldr-meter",
+        "title": "Light sensor",
+        "cardTitle": "1. Light<br />sensor",
+        "thumb": "ldr",
+        "heading": "A resistor that sees light",
+        "lede": "A light-dependent resistor (LDR) is made of a material that conducts better the more light falls on it. In bright light it is about 1 kΩ; in the dark it climbs to a megohm. Dim the lamp and watch the meter.",
+        "features": [
+          [
+            "sun",
+            "More light, less resistance"
+          ],
+          [
+            "lamp",
+            "Click the lamp to change its brightness"
+          ],
+          [
+            "meter",
+            "The meter reads the LDR, set to Ω"
+          ]
+        ],
+        "params": [
+          {
+            "key": "light",
+            "part": "lamp",
+            "label": "Lamp brightness",
+            "type": "range",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "value": 60,
+            "unit": "%"
+          }
+        ],
+        "power": "meter",
+        "callouts": [
+          {
+            "anchor": "part:lamp",
+            "icon": "lamp",
+            "title": "Desk Lamp",
+            "body": "Click it to make it<br />brighter or dimmer.",
+            "x": -160,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 150,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:ldr",
+            "icon": "sun",
+            "title": "Light Sensor",
+            "body": "Less resistance the<br />more light it gets.",
+            "x": 210,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 50,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:meter",
+            "icon": "meter",
+            "title": "Multimeter",
+            "body": "Set to Ω, it reads<br />the LDR.",
+            "x": -505,
+            "y": 0,
+            "w": 238,
+            "side": "right",
+            "at": 50,
+            "leg": 36,
+            "ring": true
+          }
+        ]
+      },
+      "omittedExpressions": 4
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "online-payments",
+  "questions": [
+    {
+      "id": "vault",
+      "type": "single-choice",
+      "objectiveIds": [
+        "data"
+      ],
+      "prompt": {
+        "vi": "Sau bước 3, kho cửa hàng có gì cho lần mua sau?",
+        "en": "After step 3 what can the shop retain for repeat orders?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Mã bảo mật",
+            "en": "Security code"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Mã đại diện",
+            "en": "Token"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Vân tay",
+            "en": "Fingerprint"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Cổng nhận số thẻ và trả mã có phạm vi giới hạn.",
+        "en": "The provider receives the number and returns a scoped reference."
+      }
+    },
+    {
+      "id": "widget",
+      "type": "single-choice",
+      "objectiveIds": [
+        "checks"
+      ],
+      "prompt": {
+        "vi": "Điều gì giúp phát hiện tệp tiện ích tĩnh bị sửa?",
+        "en": "What helps detect a modified static widget file?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Đối chiếu bằng SRI",
+            "en": "An SRI check"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Lưu số thẻ",
+            "en": "Saving card numbers"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Đổi giá áo",
+            "en": "Changing the price"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Trình duyệt so sánh dấu vân tay tệp với giá trị đã duyệt.",
+        "en": "The browser compares the file digest with the approved value."
+      }
+    },
+    {
+      "id": "app",
+      "type": "single-choice",
+      "objectiveIds": [
+        "checks"
+      ],
+      "prompt": {
+        "vi": "Sang bước 9, chỉ số nào đổi?",
+        "en": "Which indicator changes at step 9?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Cả hai",
+            "en": "Both"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Dữ liệu cửa hàng",
+            "en": "Merchant storage"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Bên xác minh",
+            "en": "Buyer verifier"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Ngân hàng yêu cầu xác nhận trong khi cửa hàng vẫn lưu mã đại diện.",
+        "en": "The issuer requests confirmation while the merchant keeps a token."
+      }
+    }
+  ]
+}

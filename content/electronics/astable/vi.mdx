@@ -1,0 +1,37 @@
+## Mục tiêu học tập
+
+Giải thích vì sao điốt phát quang (LED) tự chớp. Điều chỉnh nhịp chớp và phần thời gian đèn sáng trong mỗi chu kỳ.
+
+## Kiến thức cần có
+
+Ở chế độ đơn ổn, 555 chờ xung kích mới sau mỗi lần xả. Trong mạch đa hài tự dao động, điện áp tụ cũng được đưa về chân kích.
+
+## Lý thuyết
+
+Với nguồn 6 V, tụ nạp từ 2 V lên 4 V qua R1 và R2 nối tiếp. LED sáng trong pha này. Khi đạt 4 V, chân xả dẫn và LED tắt. Tụ xả qua riêng R2 đến 2 V rồi tự kích pha nạp tiếp theo.
+
+Trong mỗi pha, khoảng cách tới điện áp đích giảm một nửa. Vì vậy thời gian sáng bằng ln(2) × (R1 + R2) × C và thời gian tắt bằng ln(2) × R2 × C. Dùng ôm và fara để nhận kết quả theo giây. Cộng hai khoảng được chu kỳ T. Tần số bằng 1/T.
+
+## Từng bước thực hành
+
+1. **Theo dõi lúc nạp.** Đặt R1 và R2 cùng bằng 20 kΩ, C = 50 µF. Bấm Chạy ba chu kỳ. Đoạn đi lên kéo dài khoảng 1,386 s.
+2. **Theo dõi lúc xả.** Tạm dừng ở đoạn đi xuống. LED tắt trong khoảng 0,693 s rồi sáng lại khi điện áp tụ xuống 2 V.
+3. **So sánh hai pha.** Bấm Đổi R2 để tăng lên 30 kΩ. Cả hai pha dài hơn nhưng phần thời gian sáng giảm từ khoảng 66,7% xuống 62,5%.
+
+## Thí nghiệm
+
+Trở về hai điện trở 20 kΩ rồi tăng C từ 50 lên 100 µF. Dự đoán trước khi chạy. Tần số giảm từ khoảng 0,481 Hz xuống 0,240 Hz nhưng đèn vẫn sáng trong hai phần ba chu kỳ.
+
+## Ngộ nhận thường gặp
+
+- Hai điện trở bằng nhau vẫn cho thời gian sáng dài hơn vì chỉ pha nạp dùng cả hai.
+- Tụ không cần xả hết. Ngưỡng dưới khởi động lần nạp tiếp theo.
+
+## Thuật ngữ
+
+- **Đa hài tự dao động** là mạch tự chuyển qua lại giữa hai trạng thái.
+- **Hệ số lấp đầy** là thời gian mức cao chia cho chu kỳ, thường viết theo phần trăm.
+
+## Giới hạn mô hình
+
+Mô phỏng bắt đầu ở ngưỡng dưới trong chế độ tuần hoàn và chỉ phát ba chu kỳ để dễ quan sát. Mạch thật tiếp tục chạy khi còn nguồn. Mô hình bỏ qua lần nạp đầu từ 0 V, điện áp dư ở chân xả và sai số linh kiện.

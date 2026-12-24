@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "latency-throughput",
+  "slug": "latency-throughput",
+  "courseId": "system-design",
+  "moduleId": "foundations",
+  "order": 2,
+  "title": {
+    "vi": "Độ trễ và thông lượng",
+    "en": "Latency & Throughput"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 11,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "latency-throughput",
+  "parameters": [],
+  "steps": [
+    "light",
+    "busy",
+    "burst",
+    "tail",
+    "cores",
+    "ocean",
+    "flight",
+    "fan",
+    "batch",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "estimate",
+      "text": {
+        "vi": "Dùng mức bận và các phân vị để giải thích thời gian chờ, rồi ước lượng số lượt trong hệ thống và tác động của gom lô.",
+        "en": "Use utilization and percentiles to explain waiting, then estimate concurrency and the effect of batching."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — Latency & Throughput",
+      "url": "https://designed-to-scale.vercel.app/#/latency-throughput/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Google SRE — Monitoring Distributed Systems",
+      "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

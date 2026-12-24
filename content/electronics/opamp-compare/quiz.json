@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "opamp-compare",
+  "questions": [
+    {
+      "id": "read",
+      "type": "single-choice",
+      "objectiveIds": [
+        "read"
+      ],
+      "prompt": {
+        "vi": "Chân + ở 60% có điện áp bao nhiêu?",
+        "en": "What voltage does 60% give at +?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "0,6 V",
+            "en": "0.6 V"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "1,8 V",
+            "en": "1.8 V"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "3 V",
+            "en": "3 V"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Nhân 3 V với 0,6 được 1,8 V.",
+        "en": "Multiply 3 V by 0.6 to get 1.8 V."
+      }
+    },
+    {
+      "id": "swap",
+      "type": "single-choice",
+      "objectiveIds": [
+        "swap"
+      ],
+      "prompt": {
+        "vi": "Đặt + ở 40%, − ở 60%. Đầu ra là bao nhiêu?",
+        "en": "With + at 40% and − at 60%, what is the output?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "0 V",
+            "en": "0 V"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "1,2 V",
+            "en": "1.2 V"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "3 V",
+            "en": "3 V"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Chân + thấp hơn chân − nên đèn tắt.",
+        "en": "The lower + input drives the output low and the LED goes dark."
+      }
+    },
+    {
+      "id": "threshold",
+      "type": "single-choice",
+      "objectiveIds": [
+        "threshold"
+      ],
+      "prompt": {
+        "vi": "Giữ − ở 75%. Mức + nhỏ nhất để bật đèn là bao nhiêu?",
+        "en": "With − at 75%, what is the first + setting that lights the LED?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "74%",
+            "en": "74%"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "75%",
+            "en": "75%"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "76%",
+            "en": "76%"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Hai mức bằng nhau vẫn cho 0 V. Mỗi bước tăng là một điểm phần trăm.",
+        "en": "A tie still gives 0 V. Each step adds one percentage point."
+      }
+    }
+  ]
+}

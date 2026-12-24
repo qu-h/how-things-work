@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "certificates",
+  "questions": [
+    {
+      "id": "exposure",
+      "type": "single-choice",
+      "objectiveIds": [
+        "exposure"
+      ],
+      "prompt": {
+        "vi": "Nếu chỉ nhận một khóa, trình duyệt còn thiếu gì?",
+        "en": "If given only a key, what is the browser missing?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Độ dài trang",
+            "en": "Page length"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Bằng chứng khóa gắn với tên đã nhập",
+            "en": "Evidence binding the key to the typed name"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Màu biểu tượng",
+            "en": "Icon color"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Khóa công khai tự nó không xác nhận tên miền.",
+        "en": "A public key alone cannot establish a domain name."
+      }
+    },
+    {
+      "id": "trust",
+      "type": "single-choice",
+      "objectiveIds": [
+        "trust"
+      ],
+      "prompt": {
+        "vi": "Điều gì làm gốc ở bước 5 đáng tin với trình duyệt?",
+        "en": "Why does the browser trust the root in step 5?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Gốc đã được chọn trong kho tin cậy",
+            "en": "It was selected in the trust store"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Máy chủ gửi gốc trước",
+            "en": "The server sent it first"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Tên gốc giống tên ngân hàng",
+            "en": "Its name resembles the bank name"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Chính sách tin cậy cục bộ xác định điểm neo cho chuỗi.",
+        "en": "Local trust policy establishes the anchor for the chain."
+      }
+    },
+    {
+      "id": "limits",
+      "type": "single-choice",
+      "objectiveIds": [
+        "limits"
+      ],
+      "prompt": {
+        "vi": "Chứng chỉ hợp lệ ở bước 9 xác nhận điều gì?",
+        "en": "What does the valid certificate at step 9 establish?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Ngân hàng sở hữu cả hai tên",
+            "en": "The bank owns both names"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Trang đã được kiểm toán tài chính",
+            "en": "The site passed a financial audit"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Khóa gắn với bank-verify.example",
+            "en": "The key is bound to bank-verify.example"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Tên này khác bank.example nên Alice cần kiểm tra lại địa chỉ.",
+        "en": "This differs from bank.example, so Alice should recheck the address."
+      }
+    }
+  ]
+}

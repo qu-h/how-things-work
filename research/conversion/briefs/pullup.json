@@ -1,0 +1,156 @@
+{
+  "lessonId": "pullup",
+  "courseId": "electronics",
+  "moduleId": "resistors",
+  "order": 7,
+  "kind": "lesson",
+  "action": "new",
+  "family": "circuit",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "electronics-101-six.vercel.app",
+      "sourceId": "pullup",
+      "url": "https://electronics-101-six.vercel.app/pullup"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://electronics-101-six.vercel.app/pullup",
+      "sourceUrl": "https://electronics-101-six.vercel.app/",
+      "routeRevalidated": true,
+      "sourceFile": "original/assets/index-D5regKeS.js",
+      "data": {
+        "id": "pullup",
+        "title": "Pull-up and pull-down",
+        "cardTitle": "8. Pull-up &<br />pull-down",
+        "thumb": "pullup",
+        "heading": "Pull-up and pull-down resistors",
+        "lede": "A button wired to an input only connects it while you press. Let go and the input is joined to nothing: it “floats”, and may read high, low or anything in between. A resistor from the input to − (a pull-down) or to + (a pull-up) holds it steady until the button overrides it. The input here is a MOSFET, a transistor worked by voltage alone, switching an LED.",
+        "features": [
+          [
+            "button",
+            "Hold the button down, then let go"
+          ],
+          [
+            "resistor",
+            "The 10 kΩ holds the input when you let go"
+          ],
+          [
+            "flow",
+            "Without it, the input floats"
+          ]
+        ],
+        "params": [
+          {
+            "key": "view",
+            "part": "circuit",
+            "label": "Build it",
+            "type": "choice",
+            "value": "picture",
+            "options": [
+              {
+                "value": "picture",
+                "label": "Without a breadboard",
+                "note": "Big parts and thick wires, laid out like the circuit diagram."
+              },
+              {
+                "value": "board",
+                "label": "On a breadboard",
+                "note": "The same circuit as you would really build it: a power supply, a breadboard and jumper wires."
+              }
+            ]
+          },
+          {
+            "key": "pull",
+            "part": "rp",
+            "also": [
+              "circuit",
+              "button"
+            ],
+            "label": "Input resistor",
+            "type": "choice",
+            "value": "down",
+            "options": [
+              {
+                "value": "down",
+                "label": "Pull-down",
+                "note": "10 kΩ to −: the input reads low until the button joins it to +."
+              },
+              {
+                "value": "up",
+                "label": "Pull-up",
+                "note": "10 kΩ to +: the input reads high until the button joins it to −."
+              },
+              {
+                "value": "none",
+                "label": "None",
+                "note": "Only the button, to +: let go and the input floats."
+              }
+            ]
+          }
+        ],
+        "live": true,
+        "chart": true,
+        "callouts": [
+          {
+            "anchor": "part:button",
+            "icon": "button",
+            "title": "Push Button",
+            "body": "Hold it down,<br />then let go.",
+            "x": -160,
+            "y": -372,
+            "w": 238,
+            "side": "bottom",
+            "at": 150,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:rp",
+            "icon": "resistor",
+            "wide": true,
+            "title": "10 kΩ",
+            "body": "Holds the input<br />when you let go.",
+            "x": -505,
+            "y": 0,
+            "w": 238,
+            "side": "right",
+            "at": 50,
+            "leg": 36,
+            "ring": true
+          },
+          {
+            "anchor": "part:t1",
+            "icon": "npn",
+            "title": "MOSFET",
+            "body": "Its gate is the input:<br />it takes no current.",
+            "x": 210,
+            "y": -372,
+            "w": 250,
+            "side": "bottom",
+            "at": 50,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:led-red",
+            "icon": "led",
+            "title": "LED",
+            "body": "Lights while the<br />input reads high.",
+            "x": 250,
+            "y": 0,
+            "w": 238,
+            "side": "left",
+            "at": 50,
+            "leg": 30,
+            "ring": true
+          }
+        ]
+      },
+      "omittedExpressions": 6
+    }
+  ]
+}

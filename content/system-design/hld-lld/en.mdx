@@ -1,0 +1,38 @@
+## Learning objectives
+
+Distinguish high-level design (HLD) from low-level design (LLD). Assess how changes affect other services.
+
+## Prerequisites
+
+Know how an application sends HTTP requests and stores rows.
+
+## Theory
+
+HLD assigns responsibilities and maps traffic between services. LLD describes algorithms and data within a service. An API specifies calls and results. An event records a fact for another service to process later.
+
+## Step by step
+
+1. **Two views of a food order** — Find the first service behind the gateway.
+2. **Who owns each record?** — Trace each write to its store.
+3. **Dispatch after acceptance** — Predict where messages collect if Couriers slows down.
+4. **Open the Orders service** — Identify which layer needs to know how to write rows.
+5. **When can an order be cancelled?** — Explain why an index on (user_id, created_at) helps history queries yet permits late cancellation.
+6. **Keep the public contract** — Identify the consumer affected by a change in event meaning.
+7. **Pick a risk to examine** — Classify both risks by decision scope.
+8. **Document each decision** — Summarize where an order goes and who allows cancellation.
+
+## Experiment
+
+Compare steps 3 and 5. Pause event consumption while cooking starts. Dispatch may still be pending in the queue, yet the new kitchen state already prevents cancellation under the sample rule.
+
+## Common misconceptions
+
+A timeout does not prove payment failed. The reply may be lost after the ledger was updated.
+
+## Glossary
+
+A contract specifies data and behavior. Idempotency means repeating the same operation has the same effect as performing it once.
+
+## Model limitations
+
+Steps change perspective on one application. The 40,000 rate is hypothetical. Scenes omit concurrent transactions and refunds.

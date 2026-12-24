@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "amplifier",
+  "questions": [
+    {
+      "id": "gain",
+      "type": "single-choice",
+      "objectiveIds": [
+        "gain"
+      ],
+      "prompt": {
+        "vi": "Rf bằng 47 kΩ và Rg bằng 10 kΩ cho độ lợi nào?",
+        "en": "What gain do 47 kΩ for Rf and 10 kΩ for Rg give?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "4,7",
+            "en": "4.7"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "5,7",
+            "en": "5.7"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "47",
+            "en": "47"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Cộng một vào tỉ số 47/10.",
+        "en": "Add one to the ratio 47/10."
+      }
+    },
+    {
+      "id": "scale",
+      "type": "single-choice",
+      "objectiveIds": [
+        "scale"
+      ],
+      "prompt": {
+        "vi": "Ở 60% với Rf bằng 22 kΩ, đầu ra gần mức nào?",
+        "en": "At 60% with 22 kΩ feedback, what output is closest?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "1,8 V",
+            "en": "1.8 V"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "0,9 V",
+            "en": "0.9 V"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "3 V",
+            "en": "3 V"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Điện áp vào là 0,5625 V. Nhân với 3,2 được 1,8 V.",
+        "en": "The input is 0.5625 V. Multiplying by 3.2 gives 1.8 V."
+      }
+    },
+    {
+      "id": "limit",
+      "type": "single-choice",
+      "objectiveIds": [
+        "limit"
+      ],
+      "prompt": {
+        "vi": "Ở 100% với Rf bằng 100 kΩ, đầu ra là bao nhiêu?",
+        "en": "At 100% with 100 kΩ feedback, what is the output?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "10,31 V",
+            "en": "10.31 V"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "0,94 V",
+            "en": "0.94 V"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "3 V",
+            "en": "3 V"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Giá trị tính theo độ lợi vượt quá giới hạn 3 V nên mạch bão hòa.",
+        "en": "The gain calculation exceeds the 3 V limit, so the circuit saturates."
+      }
+    }
+  ]
+}

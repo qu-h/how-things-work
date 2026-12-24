@@ -1,0 +1,34 @@
+## Learning objectives
+
+- Predict D2 and D13 while holding the button.
+- Explain why each press toggles the LED only once.
+
+## Prerequisites
+
+Recognise HIGH and LOW from the Blink lesson.
+
+## Theory
+
+Pressing the switch connects 5 V to D2. A 10 kΩ pull-down resistor ties D2 to GND when released. Hold copies the digitalRead result to D13. Toggle compares consecutive samples and reverses the light only on a LOW to HIGH transition.
+
+## Step by step
+
+1. Trace D2 and the D13 path through 220 Ω and the LED to GND. Use only 5 V USB and disconnect power before rewiring.
+2. Select Hold. Hold Space on Hold D2, then release it. Compare both logic levels.
+3. Reset, select Toggle and press and release twice. Record D13 after each release.
+
+## Experiment
+
+Reset in Toggle mode. Choose Press, advance three steps and choose Release. D2 falls to LOW while D13 remains HIGH. Step back to inspect the held state.
+
+## Common misconceptions
+
+A longer hold does not count as another press. Consecutive HIGH samples belong to the same hold.
+
+## Glossary
+
+A rising edge is a LOW to HIGH transition. A floating input lacks a defined voltage level.
+
+## Model limitations
+
+Each press or release advances one 50 ms sample. Contact bounce and pulses between samples are omitted.

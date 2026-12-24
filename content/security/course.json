@@ -2,12 +2,217 @@
   "schemaVersion": 1,
   "id": "security",
   "slug": "security",
-  "title": { "vi": "Bảo mật", "en": "Security" },
+  "title": {
+    "vi": "Bảo mật",
+    "en": "Security"
+  },
   "modules": [
     {
-      "id": "fundamentals",
-      "title": { "vi": "Kiến thức cơ bản", "en": "Fundamentals" },
-      "lessonIds": ["public-key", "tls-handshake"]
+      "id": "stakes",
+      "title": {
+        "vi": "Bức tranh toàn cảnh",
+        "en": "The stakes"
+      },
+      "lessonIds": [
+        "what-runs-on-crypto",
+        "who-is-on-the-wire",
+        "security-goals",
+        "hard-problems"
+      ]
+    },
+    {
+      "id": "secret-codes",
+      "title": {
+        "vi": "Mã hóa đối xứng và băm",
+        "en": "Secret codes"
+      },
+      "lessonIds": [
+        "caesar-to-enigma",
+        "keys-brute-force",
+        "block-modes",
+        "hashing",
+        "tamper-seals",
+        "randomness"
+      ]
+    },
+    {
+      "id": "public-keys",
+      "title": {
+        "vi": "Mật mã khóa công khai",
+        "en": "Public keys"
+      },
+      "lessonIds": [
+        "public-key",
+        "key-exchange",
+        "rsa",
+        "factoring",
+        "elliptic-curves",
+        "signatures"
+      ]
+    },
+    {
+      "id": "https-web",
+      "title": {
+        "vi": "HTTPS và web",
+        "en": "HTTPS and the web"
+      },
+      "lessonIds": [
+        "http-in-the-clear",
+        "certificates",
+        "tls-handshake",
+        "dns-spoofing",
+        "ssl-stripping"
+      ]
+    },
+    {
+      "id": "wifi",
+      "title": {
+        "vi": "Wi-Fi và mạng công cộng",
+        "en": "Wi-Fi and the café"
+      },
+      "lessonIds": [
+        "how-wifi-works",
+        "wep",
+        "wpa2",
+        "wifi-cracking",
+        "cafe-mitm"
+      ]
+    },
+    {
+      "id": "identity",
+      "title": {
+        "vi": "Đăng nhập và định danh",
+        "en": "Logins and identity"
+      },
+      "lessonIds": [
+        "password-storage",
+        "sessions-cookies",
+        "phishing-2fa",
+        "passkeys",
+        "oauth"
+      ]
+    },
+    {
+      "id": "breaking-software",
+      "title": {
+        "vi": "Lỗ hổng phần mềm",
+        "en": "Breaking software"
+      },
+      "lessonIds": [
+        "sql-injection",
+        "xss",
+        "memory-bugs",
+        "zero-days",
+        "supply-chain"
+      ]
+    },
+    {
+      "id": "money",
+      "title": {
+        "vi": "Thanh toán",
+        "en": "Money"
+      },
+      "lessonIds": [
+        "card-payment",
+        "stripe-to-chip",
+        "contactless",
+        "online-payments",
+        "bank-heists"
+      ]
+    },
+    {
+      "id": "cryptocurrency",
+      "title": {
+        "vi": "Tiền mã hóa",
+        "en": "Cryptocurrency"
+      },
+      "lessonIds": [
+        "double-spend",
+        "blockchain",
+        "bitcoin-keys",
+        "bitcoin-transaction",
+        "smart-contracts",
+        "breaking-bitcoin",
+        "crypto-heists"
+      ]
+    },
+    {
+      "id": "infrastructure",
+      "title": {
+        "vi": "Hạ tầng trọng yếu",
+        "en": "Critical infrastructure"
+      },
+      "lessonIds": [
+        "bgp",
+        "cables-satellites",
+        "telecom",
+        "power-grid",
+        "stuxnet",
+        "ransomware",
+        "one-bad-update"
+      ]
+    },
+    {
+      "id": "ai-age",
+      "title": {
+        "vi": "Thời đại AI",
+        "en": "The AI age"
+      },
+      "lessonIds": [
+        "ai-vs-encryption",
+        "ai-bug-hunters",
+        "deepfakes",
+        "prompt-injection",
+        "ai-agents",
+        "poisoned-models",
+        "guarding-models"
+      ]
+    },
+    {
+      "id": "quantum",
+      "title": {
+        "vi": "Máy tính lượng tử",
+        "en": "Quantum computers"
+      },
+      "lessonIds": [
+        "qubits",
+        "interference",
+        "shor",
+        "grover",
+        "error-correction",
+        "breaking-rsa-2048",
+        "quantum-headlines",
+        "harvest-now",
+        "bitcoin-vs-quantum"
+      ]
+    },
+    {
+      "id": "post-quantum",
+      "title": {
+        "vi": "Hậu lượng tử",
+        "en": "Post-quantum"
+      },
+      "lessonIds": [
+        "lattices",
+        "ml-kem",
+        "pq-tls",
+        "pq-signatures",
+        "pq-messaging",
+        "pq-migration"
+      ]
+    },
+    {
+      "id": "whole-systems",
+      "title": {
+        "vi": "Trọn hệ thống",
+        "en": "Whole systems"
+      },
+      "lessonIds": [
+        "e2e-encryption",
+        "vpn-tor",
+        "anatomy-of-a-breach",
+        "what-breaks-the-world"
+      ]
     }
   ]
 }

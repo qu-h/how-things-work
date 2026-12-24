@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "bitcoin-vs-quantum",
+  "questions": [
+    {
+      "id": "lock",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Đầu ra P2PKH mới ghi gì?",
+        "en": "What does a fresh P2PKH output record?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Giá trị băm của khóa",
+            "en": "Key hash"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Khóa riêng",
+            "en": "Private key"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Chữ ký tương lai",
+            "en": "Future signature"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Khóa công khai được cung cấp khi chi tiêu.",
+        "en": "The public key is supplied at spend time."
+      }
+    },
+    {
+      "id": "hash",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Khóa đầu ra Taproot hiện khi nào?",
+        "en": "When is the Taproot output key visible?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Chỉ khi chi tiêu",
+            "en": "Only at spend time"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Khi tạo đầu ra",
+            "en": "At output creation"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Sau hai khối",
+            "en": "After two blocks"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Khóa nằm trong chính đầu ra.",
+        "en": "The key is part of the output."
+      }
+    },
+    {
+      "id": "inventory",
+      "type": "single-choice",
+      "objectiveIds": [
+        "tradeoffs"
+      ],
+      "prompt": {
+        "vi": "Ba chữ ký mặc định trong ví dụ chiếm bao nhiêu?",
+        "en": "How large are three default signatures in the example?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "96 byte",
+            "en": "96 bytes"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "64 byte",
+            "en": "64 bytes"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "192 byte",
+            "en": "192 bytes"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Mỗi chữ ký chiếm 64 byte, chưa tính các trường khác.",
+        "en": "Each occupies 64 bytes before other fields."
+      }
+    }
+  ]
+}

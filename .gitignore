@@ -13,3 +13,5 @@ research/.cache/
 research/evidence/*.png
 research/screenshots/
 next-env.d.ts
+graphify-out/
+research/source-snapshots/

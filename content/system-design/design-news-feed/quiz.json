@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "design-news-feed",
+  "questions": [
+    {
+      "id": "backlog",
+      "type": "single-choice",
+      "objectiveIds": [
+        "cost"
+      ],
+      "prompt": {
+        "vi": "50 triệu lượt ghi ở tốc độ 100.000 mỗi giây cần bao lâu?",
+        "en": "How long do 50 million writes take at 100,000 per second?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "50 s",
+            "en": "50 s"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "500 s",
+            "en": "500 s"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "5 s",
+            "en": "5 s"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Chia số lượt ghi cho tốc độ được 500 giây, tức 8 phút 20 giây.",
+        "en": "Dividing work by throughput gives 500 seconds, or 8 minutes 20 seconds."
+      }
+    },
+    {
+      "id": "merge",
+      "type": "single-choice",
+      "objectiveIds": [
+        "cost"
+      ],
+      "prompt": {
+        "vi": "Ở bước 8, bài của ca sĩ vào bảng tin bằng cách nào?",
+        "en": "How does the singer enter the feed at step 8?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Ghép lúc mở",
+            "en": "Merge on open"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Ghi 50 triệu danh sách",
+            "en": "Write 50 million lists"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Bỏ qua bài",
+            "en": "Discard the post"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Dịch vụ đọc riêng nguồn lớn khi cần để tránh hàng triệu lượt ghi.",
+        "en": "The service reads large timelines on demand to avoid millions of writes."
+      }
+    },
+    {
+      "id": "boundary",
+      "type": "single-choice",
+      "objectiveIds": [
+        "recovery"
+      ],
+      "prompt": {
+        "vi": "Ba bài mới chen lên đầu. Đọc tiếp từ đâu để tránh lặp?",
+        "en": "Three posts arrive at the top. Where should reading resume to avoid repeats?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Bỏ qua 20 bài",
+            "en": "Skip 20"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Từ đầu",
+            "en": "From the top"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Sau khóa sắp xếp cuối trang",
+            "en": "After the last sort key"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Vị trí thay đổi nhưng cặp thời điểm và mã của bài cuối vẫn xác định ranh giới.",
+        "en": "Positions shift but the last timestamp and ID still define the boundary."
+      }
+    }
+  ]
+}

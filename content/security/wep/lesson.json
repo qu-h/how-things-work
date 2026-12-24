@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "wep",
+  "slug": "wep",
+  "courseId": "security",
+  "moduleId": "wifi",
+  "order": 2,
+  "title": {
+    "vi": "WEP và những lỗi thiết kế",
+    "en": "WEP: Broken by Design"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 11,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "wep",
+  "parameters": [],
+  "steps": [
+    "legacy",
+    "stream",
+    "iv",
+    "repeat",
+    "integrity",
+    "key",
+    "time",
+    "retail",
+    "replace",
+    "properties",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "mechanism",
+      "text": {
+        "vi": "Giải thích giới hạn IV và vai trò của CRC.",
+        "en": "Explain the IV limit and the role of CRC."
+      }
+    },
+    {
+      "id": "defense",
+      "text": {
+        "vi": "Chọn cách thay WEP an toàn hơn.",
+        "en": "Choose a safer replacement for WEP."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Well-Kept Secrets — WEP: Broken by Design",
+      "url": "https://well-kept-secrets.vercel.app/#/wep/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "NIST SP 800-97 — A Guide to IEEE 802.11i (historical)",
+      "url": "https://csrc.nist.gov/pubs/sp/800/97/final",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

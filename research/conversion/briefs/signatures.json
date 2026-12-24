@@ -1,0 +1,263 @@
+{
+  "lessonId": "signatures",
+  "courseId": "security",
+  "moduleId": "public-keys",
+  "order": 6,
+  "kind": "lesson",
+  "action": "new",
+  "family": "scene",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "well-kept-secrets.vercel.app",
+      "sourceId": "signatures",
+      "url": "https://well-kept-secrets.vercel.app/#/signatures/1"
+    }
+  ],
+  "records": [
+    {
+      "data": {
+        "id": "signatures",
+        "title": "Digital Signatures",
+        "summary": "Proof of who wrote something that anyone can check and nobody can forge.",
+        "minutes": 12,
+        "level": "intermediate",
+        "metrics": [
+          "authentic",
+          "malloryChanges",
+          "signedBy"
+        ],
+        "legend": [
+          "cert",
+          "malware"
+        ],
+        "goals": [
+          {
+            "text": "Signing and verifying, with real numbers",
+            "step": 2
+          },
+          {
+            "text": "Why one changed byte fails",
+            "step": 4
+          },
+          {
+            "text": "What a signature can’t tell you: whose key it is",
+            "step": 5
+          },
+          {
+            "text": "Stolen keys, and keeping keys in vaults",
+            "step": 7
+          },
+          {
+            "text": "Why signatures move to post-quantum second",
+            "step": 10
+          }
+        ],
+        "steps": [
+          {
+            "short": "An update",
+            "chapter": "setup",
+            "title": "Bob ships an update",
+            "body": [
+              "Bob writes software. When he ships an update, it reaches millions of computers through download mirrors he doesn’t run, and each computer installs it with full control of the machine.",
+              "Alice’s computer needs to know two things before it installs: did Bob really make this, and is it exactly what he made?"
+            ],
+            "metrics": {
+              "authentic": "no",
+              "malloryChanges": "—",
+              "signedBy": "—"
+            },
+            "scene": {}
+          },
+          {
+            "short": "Fake mirror",
+            "chapter": "problem",
+            "title": "A fake mirror",
+            "body": [
+              "Mallory runs a mirror too, or breaks into a real one. She serves her own version of the update with malware inside, and Alice’s computer can’t tell the difference.",
+              "A hash published next to the download doesn’t help, because Mallory can change that too. That is what happened to Linux Mint in 2016, as the hashing lesson showed. Alice needs something only Bob can make."
+            ],
+            "changes": [
+              "~ Mallory serves the download"
+            ],
+            "metrics": {
+              "authentic": "no",
+              "malloryChanges": "yes"
+            },
+            "scene": {}
+          },
+          {
+            "short": "Sign",
+            "chapter": "technique",
+            "title": "Sign: hash, then the private key",
+            "body": [
+              "Bob signs the update. He hashes it, then runs the hash through his <b>private</b> key: with the toy RSA key from the RSA lesson, a hash of 123 becomes 123²⁷⁵³ mod 3233 = <b>2746</b>. That number is the signature, and it ships with the file.",
+              "Only the holder of the private key 2753 can produce it. Real signatures use RSA-2048 or a curve, and a full SHA-256 hash rather than 123."
+            ],
+            "changes": [
+              "+ a signature with the file"
+            ],
+            "metrics": {
+              "signedBy": "Bob"
+            },
+            "scene": {
+              "entities": {}
+            }
+          },
+          {
+            "short": "Verify",
+            "chapter": "technique",
+            "title": "Verify with the public key",
+            "body": [
+              "Alice’s computer already has Bob’s public key, (3233, 17). It undoes the signature with it: 2746¹⁷ mod 3233 = 123. Then it hashes the file it received and also gets 123.",
+              "The two match, so this file is exactly what the holder of Bob’s private key signed. Anyone with the public key can run this check; nobody needs a shared secret."
+            ],
+            "changes": [
+              "+ Bob’s public key on Alice’s computer"
+            ],
+            "metrics": {
+              "authentic": "yes",
+              "malloryChanges": "no"
+            },
+            "scene": {
+              "entities": {}
+            }
+          },
+          {
+            "short": "One byte",
+            "chapter": "solution",
+            "title": "One changed byte fails",
+            "body": [
+              "Now Mallory adds her malware. Her file hashes to something else, say 124. Bob’s signature still opens to 123, so the check fails and Alice’s computer refuses to install.",
+              "To make it pass, Mallory needs a signature that opens to 124. That number is 3101, but computing it takes the private key 2753, which she doesn’t have."
+            ],
+            "changes": [
+              "~ Mallory changes the file"
+            ],
+            "metrics": {
+              "authentic": "yes",
+              "malloryChanges": "detected"
+            },
+            "scene": {
+              "entities": {}
+            }
+          },
+          {
+            "short": "Whose key?",
+            "chapter": "problem",
+            "title": "Mallory signs with her own key",
+            "body": [
+              "So Mallory makes her own key pair, signs her malware and sends her public key along with it. The signature is perfectly valid. It just proves the file came from Mallory’s key.",
+              "A signature only answers “which key signed this?”. Alice still needs to know which key is really Bob’s. That is what certificates do, at the start of the next module."
+            ],
+            "changes": [
+              "+ Mallory’s own key pair"
+            ],
+            "metrics": {
+              "authentic": "no",
+              "malloryChanges": "yes",
+              "signedBy": "Mallory’s key"
+            },
+            "scene": {
+              "entities": {}
+            }
+          },
+          {
+            "short": "Vs seals",
+            "chapter": "insight",
+            "title": "Signatures vs shared-key seals",
+            "body": [
+              "A MAC from the tamper-seals lesson also detects changes, but both sides hold the same key, so either could have made the tag. It can’t prove to anyone else who wrote the message.",
+              "A signature can. Only one key can sign and anyone can check, so a signature convinces a third party, even years later. That is why software, contracts, certificates and Bitcoin payments use signatures."
+            ],
+            "metrics": {
+              "authentic": "yes",
+              "malloryChanges": "no",
+              "signedBy": "Bob"
+            },
+            "scene": {
+              "entities": {}
+            }
+          },
+          {
+            "short": "Stolen keys",
+            "chapter": "problem",
+            "title": "Stolen signing keys",
+            "body": [
+              "A signature is only as safe as the private key. Stuxnet, the malware found in 2010 that sabotaged Iran’s uranium centrifuges, installed drivers signed with private keys stolen from two hardware companies, Realtek and JMicron. Windows trusted them.",
+              "Verisign revoked those certificates in July 2010, but the malware had been spreading for a year by then."
+            ],
+            "callout": {
+              "kind": "warn",
+              "text": "In 2023 a China-based group used a stolen Microsoft signing key from 2016 to forge logins and read the email of 22 organisations and over 500 people, including US government officials. A US review board called it a cascade of security failures."
+            },
+            "changes": [
+              "~ the private key is stolen"
+            ],
+            "metrics": {
+              "authentic": "no",
+              "malloryChanges": "yes",
+              "signedBy": "a stolen key"
+            },
+            "scene": {
+              "entities": {}
+            }
+          },
+          {
+            "short": "Vaults",
+            "chapter": "solution",
+            "title": "Keys in vaults, and ways to take them back",
+            "body": [
+              "Serious signing keys now live in <b>hardware security modules</b>: tamper-resistant boxes that sign on request but never let the key out. Since June 2023 every publicly trusted code-signing certificate must keep its key in hardware like this.",
+              "When a key does leak, <b>revocation</b> tells computers to stop trusting it, and <b>timestamps</b> prove a file was signed before the leak, so old, honest software keeps working."
+            ],
+            "changes": [
+              "~ the key moves into a vault"
+            ],
+            "metrics": {
+              "authentic": "yes",
+              "malloryChanges": "no",
+              "signedBy": "Bob"
+            },
+            "scene": {
+              "entities": {}
+            }
+          },
+          {
+            "short": "Everywhere",
+            "chapter": "technique",
+            "title": "Where you meet signatures",
+            "body": [
+              "Every app store install and operating system update is checked against a signature. Every HTTPS site proves itself with a signed certificate, and every Bitcoin payment is a signature.",
+              "The chip in a passport carries data signed by the issuing country, so a border gate can tell it wasn’t altered. Email systems sign outgoing mail so the receiver can tell which domain sent it."
+            ],
+            "metrics": {},
+            "scene": {
+              "entities": {}
+            }
+          },
+          {
+            "short": "Recap",
+            "chapter": "recap",
+            "title": "Recap",
+            "body": [
+              "A signature is a hash run through a private key. Anyone with the public key can check it, and one changed byte makes it fail. It proves which key signed, not whose key it is, and it is only as safe as that key.",
+              "The scorecard: a quantum computer could forge new signatures, but only once it exists; it can’t go back and break the ones already checked. So signatures move to post-quantum schemes such as ML-DSA (2024) after key exchange, except long-lived roots like firmware and passports, which must move first."
+            ],
+            "metrics": {
+              "authentic": "yes",
+              "malloryChanges": "no",
+              "signedBy": "Bob"
+            },
+            "scene": {
+              "entities": {}
+            }
+          }
+        ]
+      },
+      "omittedExpressions": 40
+    }
+  ]
+}

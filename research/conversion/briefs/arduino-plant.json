@@ -1,0 +1,230 @@
+{
+  "lessonId": "arduino-plant",
+  "courseId": "arduino",
+  "moduleId": "inputs",
+  "order": 4,
+  "kind": "lesson",
+  "action": "new",
+  "family": "arduino",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "learn-arduino-red.vercel.app",
+      "sourceId": "plant",
+      "url": "https://learn-arduino-red.vercel.app/#lesson-14"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://learn-arduino-red.vercel.app/#lesson-14",
+      "sourceUrl": "https://learn-arduino-red.vercel.app/",
+      "routeRevalidated": false,
+      "sourceFile": "original/assets/main-3CRPKzgL.js",
+      "data": {
+        "id": "plant",
+        "title": "Smart plant",
+        "cardTitle": "14. Smart plant",
+        "thumb": "plant",
+        "heading": "Smart plant monitor",
+        "lede": "A capacitive sensor in the soil says how wet it is, and a little OLED screen turns that into a percentage and a mood. Let the soil dry out until the plant asks for water, then hold the watering can over it.",
+        "features": [
+          [
+            "drop",
+            "<code>map()</code> turns the reading into 0–100 %"
+          ],
+          [
+            "screen",
+            "Text and a bar on a 128 × 64 OLED screen"
+          ],
+          [
+            "can",
+            "Hold the watering can down to water the plant"
+          ]
+        ],
+        "pinout": [
+          [
+            "5V · GND",
+            "Sensor VCC and GND",
+            "Power for the soil sensor.",
+            "#d64a3a"
+          ],
+          [
+            "A0",
+            "Sensor AOUT",
+            "Lower the wetter the soil is.",
+            "#f0b53a"
+          ],
+          [
+            "3V3 · GND",
+            "OLED VCC and GND",
+            "The screen runs on 3.3 V.",
+            "#ee7f62"
+          ],
+          [
+            "SCL · SDA",
+            "OLED SCL and SDA",
+            "I²C: a clock and a data line (the same pins as A5 and A4).",
+            "#3d6fc4"
+          ]
+        ],
+        "example": [
+          "A capacitive sensor has no bare metal in the soil, so it doesn’t corrode. Wetter soil reads <em>lower</em>: about 520 in dry air, about 260 in a glass of water.",
+          "<code>map(raw, DRY, WET, 0, 100)</code> stretches those two readings to 0 and 100 %, and <code>constrain()</code> keeps the result in range. Measure your own sensor in air and in water and put its numbers in.",
+          "The screen listens on the I²C bus at address 0x3C. The Adafruit SSD1306 library draws text and shapes in memory; <code>display()</code> sends the whole picture.",
+          "<code>if</code>, <code>else if</code> and <code>else</code> pick one of three messages."
+        ],
+        "specs": [
+          [
+            "Sensor",
+            "Capacitive soil moisture v1.2, 3.3–5.5 V"
+          ],
+          [
+            "Output",
+            "About 2.5 V in dry air, 1.3 V in water"
+          ],
+          [
+            "Screen",
+            "0.96″ OLED, 128 × 64, SSD1306"
+          ],
+          [
+            "Bus",
+            "I²C, address 0x3C"
+          ],
+          [
+            "Reading",
+            "Every 500 ms"
+          ]
+        ],
+        "params": [
+          {
+            "key": "thirsty",
+            "part": "oled",
+            "label": "“Water me!” below",
+            "type": "range",
+            "min": 10,
+            "max": 50,
+            "step": 5,
+            "value": 30,
+            "unit": "%"
+          },
+          {
+            "key": "soggy",
+            "part": "oled",
+            "label": "“Too wet!” above",
+            "type": "range",
+            "min": 60,
+            "max": 95,
+            "step": 5,
+            "value": 85,
+            "unit": "%"
+          },
+          {
+            "key": "dry",
+            "part": "soil",
+            "label": "Reading in dry air",
+            "type": "range",
+            "min": 400,
+            "max": 700,
+            "step": 10,
+            "value": 520
+          },
+          {
+            "key": "wet",
+            "part": "soil",
+            "label": "Reading in water",
+            "type": "range",
+            "min": 150,
+            "max": 400,
+            "step": 10,
+            "value": 260
+          },
+          {
+            "key": "sun",
+            "part": "plant",
+            "label": "Where it stands",
+            "type": "choice",
+            "value": "window",
+            "options": [
+              {
+                "value": "shade",
+                "label": "Shade",
+                "note": "The soil dries out slowly."
+              },
+              {
+                "value": "window",
+                "label": "Window",
+                "note": "Thirsty again in a few seconds."
+              },
+              {
+                "value": "sun",
+                "label": "Full sun",
+                "note": "The soil dries out fast."
+              }
+            ]
+          }
+        ],
+        "code": "#include <Wire.h>\n#include <Adafruit_SSD1306.h>\n\nconst int SENSOR = A0;\nconst int DRY = {{dry}};  // the reading in dry air\nconst int WET = {{wet}};  // the reading in water\nAdafruit_SSD1306 screen(128, 64, &Wire);\n\nvoid setup() {\n  Serial.begin(9600);\n  screen.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  screen.setTextColor(SSD1306_WHITE);\n}\n\nvoid loop() {\n  int raw = analogRead(SENSOR);\n  int moisture = map(raw, DRY, WET, 0, 100);\n  moisture = constrain(moisture, 0, 100);\n  Serial.println(moisture);\n\n  screen.clearDisplay();\n  screen.setTextSize(3);\n  screen.setCursor(0, 0);\n  screen.print(moisture);\n  screen.print(\"%\");\n  screen.drawRect(0, 28, 128, 8, SSD1306_WHITE);\n  screen.fillRect(0, 28, moisture * 128 / 100, 8, SSD1306_WHITE);\n\n  screen.setTextSize(2);\n  screen.setCursor(0, 46);\n  if (moisture < {{thirsty}}) {\n    screen.print(\"Water me!\");\n  } else if (moisture > {{soggy}}) {\n    screen.print(\"Too wet!\");\n  } else {\n    screen.print(\"Happy :)\");\n  }\n  screen.display();\n  delay(500);\n}",
+        "callouts": [
+          {
+            "anchor": "part:oled",
+            "icon": "screen",
+            "title": "OLED screen",
+            "body": "The sketch draws the reading on it.",
+            "x": -162,
+            "y": -350,
+            "w": 250,
+            "side": "bottom",
+            "at": 200,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:soil",
+            "icon": "drop",
+            "wide": true,
+            "title": "Soil sensor",
+            "body": "Reads lower the wetter the soil is.",
+            "x": 290,
+            "y": -350,
+            "w": 238,
+            "side": "bottom",
+            "at": 40,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:can",
+            "icon": "can",
+            "wide": true,
+            "title": "Watering can",
+            "body": "Hold it down to water the plant.",
+            "x": 300,
+            "y": 206,
+            "w": 238,
+            "side": "top",
+            "at": 60,
+            "leg": 26,
+            "ring": true
+          },
+          {
+            "anchor": "pin:A0",
+            "icon": "wave",
+            "title": "Pin A0",
+            "body": "<code>analogRead()</code> gives 0–1023.",
+            "x": -498,
+            "y": 130,
+            "w": 250,
+            "side": "top",
+            "at": 150,
+            "leg": 40,
+            "ring": true
+          }
+        ],
+        "sim": "plant"
+      },
+      "omittedExpressions": 1
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "card-payment",
+  "questions": [
+    {
+      "id": "hold",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Sau hai giây, 4,20 bảng ở trạng thái nào?",
+        "en": "What happens to £4.20 after two seconds?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Được tạm giữ",
+            "en": "Reserved"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Đã trả quán",
+            "en": "Paid out"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Đã hoàn lại",
+            "en": "Refunded"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Cấp phép giữ tiền cho lần thu sau.",
+        "en": "Authorization reserves funds for later capture."
+      }
+    },
+    {
+      "id": "settle",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Bước nào tính nghĩa vụ giữa các ngân hàng?",
+        "en": "Which process calculates interbank obligations?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Nhập mã PIN",
+            "en": "Entering a PIN"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Bù trừ",
+            "en": "Clearing"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Đọc thẻ",
+            "en": "Reading the card"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Bù trừ tổng hợp các khoản trước quyết toán.",
+        "en": "Clearing aggregates obligations before settlement."
+      }
+    },
+    {
+      "id": "outage",
+      "type": "single-choice",
+      "objectiveIds": [
+        "tradeoffs"
+      ],
+      "prompt": {
+        "vi": "Mạng dừng chuyển tiếp. Có thể kết luận gì?",
+        "en": "The network stops forwarding. What follows?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Tài khoản trống",
+            "en": "The account is empty"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Quán đã nhận tiền",
+            "en": "The shop has been paid"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Quán có thể thiếu phản hồi",
+            "en": "The shop may lack a reply"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Đường truyền lỗi có thể ngăn yêu cầu đến ngân hàng.",
+        "en": "A broken route may keep the request from reaching the issuer."
+      }
+    }
+  ]
+}

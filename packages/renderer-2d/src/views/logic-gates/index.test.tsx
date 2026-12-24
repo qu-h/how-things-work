@@ -15,6 +15,9 @@ it('marks the active row, requests input changes and mirrors the shell including
   expect(onParametersChange).toHaveBeenCalledWith({ a: true, b: true });
   view.rerender(<LogicGates {...props} parameters={{ gate: 'and', a: true, b: true }} />);
   view.getByText('Y = 1');
+  view.getByText(/LED on · 3 V/);
+  fireEvent.click(view.getByText('Flip B'));
+  expect(onParametersChange).toHaveBeenLastCalledWith({ b: false });
   expect(current()[0]).toBe(view.getAllByRole('row')[4]);
   view.rerender(<LogicGates {...props} locale="vi" parameters={{ gate: 'not', a: true, b: true }} />);
   view.getByText('Y = 0');

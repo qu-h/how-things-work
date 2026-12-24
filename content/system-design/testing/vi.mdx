@@ -1,0 +1,46 @@
+## Mục tiêu học tập
+
+- Chọn tầng kiểm thử phù hợp cho lỗi tính tiền, truy vấn và giao tiếp giữa dịch vụ.
+- Phân biệt lỗi chập chờn với giới hạn chịu tải và thiết kế phép kiểm tra tương ứng.
+
+## Kiến thức cần có
+
+Biết hàm nhận đầu vào và trả kết quả. Hiểu đơn hàng được lưu sau khi mua.
+
+## Lý thuyết
+
+Mỗi phép thử cần đầu vào, hành vi quan sát được và kết quả mong đợi độc lập. Với giỏ hàng, hãy tính bằng xu theo quy tắc cửa hàng. Nếu lấy chính hàm đang kiểm tra để tính đáp án, hai bên có thể cùng sai.
+
+Tầng kiểm thử quyết định điều ta quan sát được. Hàm tính giá không biết tên cột trong bảng. Trình duyệt thấy cả hành trình nhưng khó chỉ ra dòng mã gây lỗi.
+
+## Từng bước thực hành
+
+1. Theo các nhánh từ quầy thanh toán và kể tên ba dịch vụ phụ thuộc.
+2. Tính 3 × 8,99 rồi đối chiếu số tiền gửi sang cổng thẻ.
+3. Tìm các nhánh đã biến mất và dự đoán lỗi nào còn lọt qua.
+4. Chọn công cụ để phát hiện hai lần thu tiền cho cùng một đơn.
+5. So sánh thời gian với bước trước và tìm nơi có thể phát hiện lỗi SQL.
+6. Dự đoán kết quả nếu kho chỉ trả về available.
+7. Tìm điểm bắt đầu mới và giải thích vì sao cần cả trình duyệt.
+8. Đặt lỗi làm tròn và lỗi nút mua hàng vào hai tầng thích hợp.
+9. Dự đoán kết quả khi thư đến sau ba giây dù đơn đã được ghi.
+10. Tách phép thử tăng tải khỏi phép thử cổng thẻ chậm bằng cách giữ cố định một biến.
+11. So sánh hai mốc phản hồi và chọn phép thử chạy trước khi sửa giá.
+
+## Thí nghiệm
+
+So sánh bước 3 và 5. Giả sử hàm trả đúng 2 697 xu nhưng tên cột bị gõ sai. Ghi dự đoán trước khi xem nhánh lưu đơn. Bộ 30 giây không truy vấn bảng. Bộ 4 phút có thể bắt lỗi khi ghi.
+
+## Ngộ nhận thường gặp
+
+Chạy lại thấy đạt không chứng minh lần trước báo sai. Cần đối chiếu thời điểm thư đến với thời hạn và kiểm tra trạng thái đơn.
+
+## Thuật ngữ
+
+- Hồi quy là lỗi xuất hiện lại sau thay đổi.
+- Kiểm thử chập chờn cho kết quả khác nhau dù mã không đổi.
+- Hợp đồng API mô tả dữ liệu hai dịch vụ cam kết trao đổi.
+
+## Giới hạn mô hình
+
+Các mốc thời gian và tần suất lỗi là tình huống minh họa. Sơ đồ gộp các bản mô phỏng vào một nút, không chạy truy vấn hay thu tiền.

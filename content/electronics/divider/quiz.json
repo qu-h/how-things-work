@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "divider",
+  "questions": [
+    {
+      "id": "equal",
+      "type": "single-choice",
+      "objectiveIds": [
+        "sum"
+      ],
+      "prompt": {
+        "vi": "V1 là 0,8 V. V2 bằng bao nhiêu?",
+        "en": "V1 reads 0.8 V. What is V2?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "0,8 V",
+            "en": "0.8 V"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "2,2 V",
+            "en": "2.2 V"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "3 V",
+            "en": "3 V"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Hai độ sụt áp cộng lại bằng 3 V nên V2 bằng 3 − 0,8 = 2,2 V.",
+        "en": "The drops sum to 3 V, leaving 3 − 0.8 = 2.2 V for V2."
+      }
+    },
+    {
+      "id": "ratio",
+      "type": "single-choice",
+      "objectiveIds": [
+        "ratio"
+      ],
+      "prompt": {
+        "vi": "R1 gấp đôi R2. Điện áp ra là bao nhiêu?",
+        "en": "R1 is twice R2. What is the output?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "1 V",
+            "en": "1 V"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "1,5 V",
+            "en": "1.5 V"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "2 V",
+            "en": "2 V"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "R2 chiếm một phần ba tổng điện trở nên nhận một phần ba của 3 V.",
+        "en": "R2 accounts for one third of the total and drops one third of 3 V."
+      }
+    },
+    {
+      "id": "scale",
+      "type": "single-choice",
+      "objectiveIds": [
+        "scale"
+      ],
+      "prompt": {
+        "vi": "Tăng cả hai điện trở gấp đôi thì dòng điện thế nào?",
+        "en": "What happens to current if both resistances double?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Tăng gấp đôi",
+            "en": "It doubles"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Giữ nguyên",
+            "en": "It stays constant"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Giảm một nửa",
+            "en": "It halves"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Tổng điện trở tăng gấp đôi trong khi nguồn vẫn là 3 V.",
+        "en": "Total resistance doubles with the supply fixed at 3 V."
+      }
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "resistor",
+  "questions": [
+    {
+      "id": "start",
+      "type": "single-choice",
+      "objectiveIds": [
+        "start"
+      ],
+      "prompt": {
+        "vi": "Ở 3 V, điện trở 10 Ω và tải 10 Ω mắc nối tiếp cho dòng bao nhiêu?",
+        "en": "At 3 V, what current flows through a 10 Ω resistor in series with a 10 Ω load?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "300 mA",
+            "en": "300 mA"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "150 mA",
+            "en": "150 mA"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "30 mA",
+            "en": "30 mA"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "second"
+      ],
+      "explanation": {
+        "vi": "Tổng trở là 20 Ω nên dòng bằng 3/20 A.",
+        "en": "The total is 20 Ω, giving 3/20 A."
+      }
+    },
+    {
+      "id": "limit",
+      "type": "single-choice",
+      "objectiveIds": [
+        "limit"
+      ],
+      "prompt": {
+        "vi": "Đổi điện trở từ 10 Ω lên 30 Ω khi đang cấp nguồn. Dòng mới bằng bao nhiêu?",
+        "en": "With power on, replace 10 Ω with 30 Ω. What is the new current?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "50 mA",
+            "en": "50 mA"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "100 mA",
+            "en": "100 mA"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "75 mA",
+            "en": "75 mA"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "third"
+      ],
+      "explanation": {
+        "vi": "Tổng điện trở tăng gấp đôi từ 20 lên 40 Ω nên dòng giảm một nửa.",
+        "en": "Total resistance doubles from 20 to 40 Ω, halving the current."
+      }
+    },
+    {
+      "id": "stall",
+      "type": "single-choice",
+      "objectiveIds": [
+        "stall"
+      ],
+      "prompt": {
+        "vi": "Ở 90 Ω và 3 V, quạt đứng yên. Dòng qua tải là bao nhiêu?",
+        "en": "At 90 Ω and 3 V the fan is stationary. What current flows?"
+      },
+      "options": [
+        {
+          "id": "first",
+          "label": {
+            "vi": "30 mA",
+            "en": "30 mA"
+          }
+        },
+        {
+          "id": "second",
+          "label": {
+            "vi": "0 mA",
+            "en": "0 mA"
+          }
+        },
+        {
+          "id": "third",
+          "label": {
+            "vi": "50 mA",
+            "en": "50 mA"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "first"
+      ],
+      "explanation": {
+        "vi": "Dòng 3/100 A thấp hơn ngưỡng quay 50 mA.",
+        "en": "The current of 3/100 A falls below the 50 mA starting threshold."
+      }
+    }
+  ]
+}

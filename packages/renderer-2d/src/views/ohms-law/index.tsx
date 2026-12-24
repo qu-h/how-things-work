@@ -31,6 +31,12 @@ export default function OhmView({ locale, parameters, stepId }: LessonViewProps)
   return (
     <figure style={{ margin: 0, color: 'var(--ink)' }}>
       <p>{prompt}</p>
+      <p>{locale === 'vi' ? 'Vôn (V) đo độ chênh điện thế · Ampe (A) đo dòng điện · Ôm (Ω) đo mức cản dòng'
+        : 'Volts (V) measure the push · Amperes (A) measure flow · Ohms (Ω) measure resistance'}</p>
+      <label style={{ display: 'grid' }}>
+        {locale === 'vi' ? 'Dòng điện so với 24 V ở cùng điện trở' : 'Current relative to 24 V at the same resistance'}
+        <meter style={{ width: '100%' }} min={0} max={24 / state.resistance} value={state.current} />
+      </label>
       <Stage title={text.title} description={description} viewBox={[0, 0, 340, 168]}
         style={{ display: 'block', maxWidth: 510, margin: 'auto' }}>
         <Wire d="M64 60V36H146 M194 36H278V60 M278 108V136H64V108"

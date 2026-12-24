@@ -1,0 +1,331 @@
+{
+  "lessonId": "observability",
+  "courseId": "system-design",
+  "moduleId": "reliability",
+  "order": 4,
+  "kind": "lesson",
+  "action": "new",
+  "family": "scene",
+  "renderer": "graph",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "designed-to-scale.vercel.app",
+      "sourceId": "observability",
+      "url": "https://designed-to-scale.vercel.app/#/observability/1"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://designed-to-scale.vercel.app/#/observability/1",
+      "sourceUrl": "https://designed-to-scale.vercel.app/",
+      "routeRevalidated": false,
+      "sourceFile": "original/assets/index-CYJ8TvT2.js",
+      "data": {
+        "id": "observability",
+        "title": "Observability",
+        "summary": "Metrics, logs and traces: how to find out what’s wrong, where, and why — fast.",
+        "minutes": 11,
+        "level": "intermediate",
+        "metrics": [
+          "detect",
+          "locate",
+          "p99",
+          "signals"
+        ],
+        "legend": [
+          "req",
+          "res",
+          [
+            "mine",
+            "traced request"
+          ],
+          "fail"
+        ],
+        "goals": [
+          {
+            "text": "Why “it’s slow” is hard to debug",
+            "step": 0
+          },
+          {
+            "text": "Metrics and dashboards (RED)",
+            "step": 1
+          },
+          {
+            "text": "Alerting on SLOs, not CPU",
+            "step": 2
+          },
+          {
+            "text": "Logs and distributed traces",
+            "step": 4
+          },
+          {
+            "text": "Handling an incident, and the post-mortem",
+            "step": 7
+          }
+        ],
+        "steps": [
+          {
+            "short": "It’s slow",
+            "chapter": "problem",
+            "title": "“Checkout is slow.” Where?",
+            "body": [
+              "Support tickets pile up: checkout takes several seconds. A checkout touches the gateway, orders, inventory, payments, a database and a third-party fraud API.",
+              "You can see a request waiting somewhere in this diagram — but the team can’t. Every server’s CPU looks fine, and nobody knows where to start."
+            ],
+            "callout": {
+              "kind": "warn",
+              "text": "If users find problems before you do, you are flying blind."
+            },
+            "metrics": {
+              "detect": "2 h (support tickets)",
+              "locate": "—",
+              "p99": 2400,
+              "signals": "none"
+            },
+            "scene": {
+              "entities": {}
+            }
+          },
+          {
+            "short": "Metrics",
+            "chapter": "technique",
+            "title": "Metrics: numbers over time",
+            "body": [
+              "Every service records a few numbers about the requests it handles — the <span class=\"term\">RED</span> method: <b>R</b>ate (requests/s), <b>E</b>rrors (failed share) and <b>D</b>uration (latency percentiles) — and sends them to a time-series store with dashboards.",
+              "Now the picture is clear: inventory and the database are fast; the slowness lives on the payments path."
+            ],
+            "callout": {
+              "kind": "tip",
+              "text": "Common stacks: Prometheus + Grafana, Datadog, CloudWatch. Measure p99, not just averages. RED describes requests; for machines, watch <b>USE</b>: utilization, saturation, errors."
+            },
+            "changes": [
+              "+ RED metrics on every service",
+              "+ Dashboard: p99 per service"
+            ],
+            "metrics": {
+              "detect": "5 min",
+              "locate": "payments path",
+              "p99": 2400,
+              "signals": "metrics"
+            },
+            "scene": {
+              "entities": {}
+            }
+          },
+          {
+            "short": "Alerts",
+            "chapter": "technique",
+            "title": "Alert on what users feel",
+            "body": [
+              "Don’t page people for “CPU above 80%” — it fires constantly and often means nothing. Alert on <b>symptoms</b> users feel.",
+              "Pick an <span class=\"term\">SLI</span> (say, the share of checkouts faster than 1 s), set an <span class=\"term\">SLO</span> target (99.9%), and alert when you’re burning through the remaining <span class=\"term\">error budget</span> too fast."
+            ],
+            "callout": {
+              "kind": "tip",
+              "text": "An error budget turns reliability into a shared number: while it lasts, ship features; when it’s gone, fix reliability first."
+            },
+            "changes": [
+              "+ SLO: 99.9% of checkouts under 1 s",
+              "+ Alert on error-budget burn"
+            ],
+            "metrics": {
+              "detect": "2 min",
+              "locate": "payments path",
+              "p99": 2400,
+              "signals": "metrics + alerts"
+            },
+            "scene": {
+              "entities": {}
+            }
+          },
+          {
+            "short": "Logs",
+            "chapter": "technique",
+            "title": "Logs: the story, line by line",
+            "body": [
+              "Metrics say <em>where</em>; <span class=\"term\">logs</span> say <em>what happened</em>. Each service writes timestamped events — but at thousands of requests a second, lines from different requests interleave into noise.",
+              "The trick: give every request an id at the gateway, pass it along, and include it in every log line. Filter by one id and you get one request’s story."
+            ],
+            "callout": {
+              "kind": "tip",
+              "text": "Log structured JSON, not free text — so you can filter by request id, user, service or status."
+            },
+            "changes": [
+              "+ Request id on every log line"
+            ],
+            "metrics": {
+              "detect": "2 min",
+              "locate": "payments → fraud API?",
+              "p99": 2400,
+              "signals": "metrics + logs"
+            },
+            "scene": {
+              "entities": {},
+              "flows": [
+                null,
+                {
+                  "route": [
+                    "ug",
+                    "go",
+                    "op",
+                    "pf"
+                  ],
+                  "rate": 0.35,
+                  "bounce": true,
+                  "hold": 1.6,
+                  "kind": "mine"
+                }
+              ]
+            }
+          },
+          {
+            "short": "Traces",
+            "chapter": "solution",
+            "title": "Traces: follow one request everywhere",
+            "body": [
+              "A <span class=\"term\">distributed trace</span> records every hop of one request as a <b>span</b> with a start time and duration, all joined by the same trace id. Drawn as a waterfall, it shows exactly where the time goes.",
+              "Follow the violet request: 2.1 of its 2.4 seconds are spent waiting for the third-party fraud API."
+            ],
+            "callout": {
+              "kind": "insight",
+              "text": "Tools: OpenTelemetry to collect, Jaeger, Tempo, Honeycomb or Datadog to explore. Instrument once, use everywhere."
+            },
+            "changes": [
+              "+ Trace id propagated across services",
+              "~ Cause found: fraud API ≈ 88% of the time"
+            ],
+            "metrics": {
+              "detect": "2 min",
+              "locate": "5 min",
+              "p99": 2400,
+              "signals": "metrics + logs + traces"
+            },
+            "scene": {
+              "entities": {},
+              "flows": [
+                null,
+                {
+                  "route": [
+                    "ug",
+                    "go",
+                    "op",
+                    "pf"
+                  ],
+                  "rate": 0.45,
+                  "bounce": true,
+                  "hold": 1.6,
+                  "kind": "mine"
+                }
+              ]
+            }
+          },
+          {
+            "short": "Fixed",
+            "chapter": "solution",
+            "title": "Fix it, then prove it",
+            "body": [
+              "With the cause known, the fix is quick: call the fraud API with a 300 ms timeout, cache recent scores, and review the rare slow cases afterwards.",
+              "The same dashboards prove it worked: p99 drops from 2.4 s to 310 ms, and the SLO alert clears. Total time from page to cause: minutes, not hours."
+            ],
+            "callout": {
+              "kind": "tip",
+              "text": "Metrics tell you something is wrong, traces show where, logs explain why. You need all three."
+            },
+            "changes": [
+              "+ 300 ms timeout + cache on fraud checks",
+              "~ Checkout p99 2.4 s → 310 ms"
+            ],
+            "metrics": {
+              "detect": "2 min",
+              "locate": "5 min",
+              "p99": 310,
+              "signals": "metrics + logs + traces"
+            },
+            "scene": {
+              "entities": {}
+            }
+          },
+          {
+            "short": "Incident",
+            "chapter": "problem",
+            "title": "Case: 3 a.m. — errors spike",
+            "body": [
+              "The pager fires: checkout errors jumped from 0.1% to 6% at 03:12. Inventory is the culprit on the dashboard. The deploy log shows a config change to inventory at 03:10.",
+              "Good practice is to <b>mitigate first</b>: roll the change back and restore service, and investigate the root cause afterwards — not the other way round."
+            ],
+            "callout": {
+              "kind": "tip",
+              "text": "Put deploys and config changes on your dashboards as markers. “What changed?” is the first question in almost every incident."
+            },
+            "changes": [
+              "+ Config change to inventory at 03:10",
+              "− Checkout errors 0.1% → 6%",
+              "~ Rolled back at 03:16"
+            ],
+            "metrics": {
+              "detect": "1 min",
+              "locate": "4 min",
+              "p99": 900,
+              "signals": "metrics + logs + traces"
+            },
+            "scene": {
+              "entities": {},
+              "links": {}
+            }
+          },
+          {
+            "short": "Post-mortem",
+            "chapter": "insight",
+            "title": "Learn from it: the post-mortem",
+            "body": [
+              "After the incident, the team writes a <span class=\"term\">post-mortem</span>: a timeline, the impact, the root cause, and the actions that stop it happening again.",
+              "It’s <b>blameless</b> — the question is how the system let a mistake through, not who made it. Here: config changes now go through the same canary rollout as code."
+            ],
+            "callout": {
+              "kind": "insight",
+              "text": "Each incident is expensive training data. Teams that write good post-mortems make the same mistake much less often."
+            },
+            "changes": [
+              "+ Post-mortem written",
+              "+ Action: canary rollout for config too"
+            ],
+            "metrics": {
+              "detect": "1 min",
+              "locate": "4 min",
+              "p99": 310,
+              "signals": "metrics + logs + traces"
+            },
+            "scene": {
+              "entities": {}
+            }
+          },
+          {
+            "short": "Recap",
+            "chapter": "recap",
+            "title": "Recap",
+            "body": [
+              "<ul class=\"takeaways\">\n          <li><b>Metrics</b> (rate, errors, duration) show where it hurts.</li>\n          <li><b>Alert on SLOs</b> — what users feel — not on raw CPU.</li>\n          <li><b>Logs</b> with a request id tell one request’s story.</li>\n          <li><b>Traces</b> follow a request across every service.</li>\n          <li>In an incident, <b>mitigate first</b>; then write a <b>blameless post-mortem</b>.</li>\n        </ul>",
+              "Instrument before you need it — the outage is the wrong time to add logging."
+            ],
+            "callout": {
+              "kind": "next",
+              "text": "That completes Reliability. Next module: <b>Architecture</b> — starting with monoliths vs microservices."
+            },
+            "metrics": {
+              "detect": "2 min",
+              "locate": "5 min",
+              "p99": 310,
+              "signals": "metrics + logs + traces"
+            },
+            "scene": {
+              "entities": {}
+            }
+          }
+        ]
+      },
+      "omittedExpressions": 44
+    }
+  ]
+}

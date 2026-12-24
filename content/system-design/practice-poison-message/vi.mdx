@@ -1,0 +1,15 @@
+## Tình huống
+
+Có 4.200 video chờ chuyển mã, video lâu nhất đã chờ 40 phút. Mỗi lần máy xử lý dừng đột ngột, nhật ký đều ghi tác vụ 7731 với tệp hỏng. Sau 60 giây không có xác nhận, hàng đợi giao lại tác vụ cho máy khác.
+
+## Nhiệm vụ
+
+Thử thêm máy rồi thử xóa hàng đợi. Đối chiếu số máy hoạt động với số video mất. Thử lại với giới hạn ba lần thất bại và tìm vị trí cuối của tác vụ 7731.
+
+## Bài học rút ra
+
+Sau ba lần thất bại trong mô phỏng, đưa tác vụ vào hàng đợi riêng cho thông điệp lỗi (DLQ). Theo dõi số tác vụ ở đó, điều tra nguyên nhân và chỉ gửi lại sau khi sửa lỗi.
+
+## Xem lại
+
+[Hàng đợi thông điệp · bước 7](/vi/lessons/queues/?step=dlq)

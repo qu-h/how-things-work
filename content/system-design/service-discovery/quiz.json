@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "service-discovery",
+  "questions": [
+    {
+      "id": "stale",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Hai địa chỉ luân phiên, một địa chỉ đã hết hiệu lực. Bao nhiêu phần trăm lượt gọi lỗi?",
+        "en": "Two addresses alternate and one is retired. What fraction fails?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "0%",
+            "en": "0%"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "33%",
+            "en": "33%"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "50%",
+            "en": "50%"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Mỗi cặp có một lượt đi đến địa chỉ cũ.",
+        "en": "One call in each pair goes to the retired address."
+      }
+    },
+    {
+      "id": "startup",
+      "type": "single-choice",
+      "objectiveIds": [
+        "tradeoffs"
+      ],
+      "prompt": {
+        "vi": "Máy còn sống nhưng chưa kết nối kho dữ liệu. Cần làm gì?",
+        "en": "A live instance lacks a required database connection. What should happen?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Chờ kiểm tra sẵn sàng đạt",
+            "en": "Wait for readiness"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Chia đều ngay",
+            "en": "Split traffic immediately"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Chỉ đổi tên máy",
+            "en": "Just rename the host"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Chỉ công bố đích khi máy có thể xử lý yêu cầu.",
+        "en": "Advertise the instance only when it can serve."
+      }
+    },
+    {
+      "id": "fallback",
+      "type": "single-choice",
+      "objectiveIds": [
+        "mechanism"
+      ],
+      "prompt": {
+        "vi": "Vì sao bước 9 vẫn thu tiền được?",
+        "en": "Why can charges succeed at step 9?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Cổng tự thu tiền",
+            "en": "The gateway charges directly"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Địa chỉ lưu tạm còn đúng",
+            "en": "Cached addresses remain valid"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Không cần địa chỉ",
+            "en": "Addresses are unnecessary"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Đơn hàng vẫn gọi được hai máy trong danh sách gần nhất.",
+        "en": "Orders can reach both endpoints on its last known list."
+      }
+    }
+  ]
+}

@@ -1,0 +1,1355 @@
+{
+  "schemaVersion": 1,
+  "id": "cheatsheet-architecture",
+  "courseId": "system-design",
+  "title": {
+    "vi": "Kiến trúc hệ thống",
+    "en": "Architecture"
+  },
+  "summary": {
+    "vi": "Khi nào nên tách dịch vụ? Xem cách các dịch vụ tìm nhau, phối hợp giao dịch và xử lý dữ liệu theo lô hoặc theo luồng.",
+    "en": "Decide when to split services, how they locate one another, how to coordinate changes and when to process events in batches or streams."
+  },
+  "relatedModule": "architecture",
+  "sections": [
+    {
+      "kind": "path",
+      "title": {
+        "vi": "Từ một ứng dụng đến nhiều dịch vụ",
+        "en": "From one app to many services"
+      },
+      "note": {
+        "vi": "Chỉ chuyển bước khi nhóm thực sự cần thêm khả năng đó.",
+        "en": "Take each step only when a team clearly needs it."
+      },
+      "steps": [
+        {
+          "title": {
+            "vi": "Khối nguyên",
+            "en": "Monolith"
+          },
+          "text": {
+            "vi": "Bắt đầu với một cơ sở mã và một đơn vị triển khai.",
+            "en": "One codebase, one deploy. Start here."
+          },
+          "see": {
+            "lessonId": "microservices",
+            "step": "mono"
+          }
+        },
+        {
+          "title": {
+            "vi": "Mô-đun",
+            "en": "Modules"
+          },
+          "text": {
+            "vi": "Giữ ranh giới rõ ngay trong ứng dụng.",
+            "en": "Strict boundaries inside one deployable."
+          },
+          "see": {
+            "lessonId": "microservices",
+            "step": "choice"
+          }
+        },
+        {
+          "title": {
+            "vi": "Tách dần",
+            "en": "Strangle"
+          },
+          "text": {
+            "vi": "Đặt cổng phía trước và chuyển một chức năng ra ngoài.",
+            "en": "A gateway in front; move one capability out."
+          },
+          "see": {
+            "lessonId": "microservices",
+            "step": "migrate"
+          }
+        },
+        {
+          "title": {
+            "vi": "Sở hữu dữ liệu",
+            "en": "Own the data"
+          },
+          "text": {
+            "vi": "Mỗi dịch vụ quản lý dữ liệu riêng. Hỏi qua API hoặc nhận sự kiện.",
+            "en": "A database per service. Ask, or listen."
+          },
+          "see": {
+            "lessonId": "microservices",
+            "step": "ownership"
+          }
+        },
+        {
+          "title": {
+            "vi": "Tìm dịch vụ",
+            "en": "Discover"
+          },
+          "text": {
+            "vi": "Tra sổ đăng ký để tìm máy đang phục vụ.",
+            "en": "A registry, so services can find each other."
+          },
+          "see": {
+            "lessonId": "service-discovery",
+            "step": "registry"
+          }
+        },
+        {
+          "title": {
+            "vi": "Giao dịch saga",
+            "en": "Saga"
+          },
+          "text": {
+            "vi": "Mỗi bước tự ghi nhận kết quả. Khi lỗi, chạy hành động bù.",
+            "en": "Steps that commit, and undo on failure."
+          },
+          "see": {
+            "lessonId": "sagas",
+            "step": "compensate"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Ứng dụng nguyên khối và vi dịch vụ · Chọn cách triển khai",
+        "en": "Monolith vs microservices · Which one"
+      },
+      "kind": "lookup",
+      "rows": [
+        {
+          "when": {
+            "vi": "Ít nhóm",
+            "en": "Few teams"
+          },
+          "use": {
+            "vi": "Khối nguyên",
+            "en": "Monolith"
+          },
+          "why": {
+            "vi": "Một vài nhóm có thể triển khai chung và dùng phép nối cùng giao dịch trong một cơ sở dữ liệu. Khi sáu nhóm phải chờ nhau, cân nhắc tách.",
+            "en": "A few teams can share a deployment, joins and local transactions. Reconsider when six teams wait on each release."
+          },
+          "see": {
+            "lessonId": "microservices",
+            "step": "teams"
+          }
+        },
+        {
+          "when": {
+            "vi": "Phát hành độc lập",
+            "en": "Independent releases"
+          },
+          "use": {
+            "vi": "Vi dịch vụ",
+            "en": "Microservices"
+          },
+          "why": {
+            "vi": "Dịch vụ độc lập thay lời gọi nội bộ bằng lời gọi mạng có thể lỗi. Chi phí vận hành tăng.",
+            "en": "Independent services replace local calls with fallible network calls and require more operational tooling."
+          },
+          "see": {
+            "lessonId": "microservices",
+            "step": "network"
+          }
+        },
+        {
+          "when": {
+            "vi": "Chưa cần tách",
+            "en": "No split needed yet"
+          },
+          "use": {
+            "vi": "Khối chia mô-đun",
+            "en": "Modular monolith"
+          },
+          "why": {
+            "vi": "Giữ một khối chia mô-đun đến khi nhóm cần phát hành độc lập.",
+            "en": "Keep a modular monolith until teams need independent releases."
+          },
+          "see": {
+            "lessonId": "microservices",
+            "step": "choice"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Ứng dụng nguyên khối và vi dịch vụ · Ranh giới nghiệp vụ",
+        "en": "Monolith vs microservices · Drawing the lines"
+      },
+      "kind": "list",
+      "items": [
+        {
+          "text": {
+            "vi": "Tách theo nghiệp vụ như danh mục, đơn hàng và thanh toán. Dùng cổng API làm lối vào chung.",
+            "en": "Split by business capability such as catalog, orders and payments. Expose one API gateway."
+          },
+          "see": {
+            "lessonId": "microservices",
+            "step": "split"
+          }
+        },
+        {
+          "text": {
+            "vi": "Mỗi dịch vụ giữ bảng riêng. Đọc qua API của chủ dữ liệu hoặc theo dõi sự kiện.",
+            "en": "Each service owns its tables. Query the owner’s API or subscribe to events."
+          },
+          "see": {
+            "lessonId": "microservices",
+            "step": "ownership"
+          }
+        },
+        {
+          "text": {
+            "vi": "Dùng chung bảng và luôn phát hành cùng nhau tạo ra một khối nguyên phân tán, vừa phụ thuộc vừa chịu độ trễ mạng.",
+            "en": "Shared tables and synchronized releases create a distributed monolith with both coupling and network overhead."
+          },
+          "see": {
+            "lessonId": "microservices",
+            "step": "coupling"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Ứng dụng nguyên khối và vi dịch vụ · Ghép dữ liệu để hiển thị",
+        "en": "Monolith vs microservices · Screens that join data"
+      },
+      "kind": "list",
+      "items": [
+        {
+          "text": {
+            "vi": "Một truy vấn lấy 20 đơn kéo theo 20 lần hỏi tên sản phẩm. Đó là 21 lượt truy cập theo mẫu N+1.",
+            "en": "One query for 20 orders triggers 20 catalog calls, or 21 accesses in the N+1 pattern."
+          },
+          "see": {
+            "lessonId": "microservices",
+            "step": "history"
+          }
+        },
+        {
+          "text": {
+            "vi": "Cập nhật bản đọc cục bộ qua ProductUpdated. Một truy vấn vẫn chạy khi Danh mục ngừng hoạt động, đổi lại tên có thể cũ trong chốc lát.",
+            "en": "Maintain a local projection from ProductUpdated. One query survives a catalog outage at the cost of briefly stale names."
+          },
+          "see": {
+            "lessonId": "microservices",
+            "step": "projection"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Ứng dụng nguyên khối và vi dịch vụ · Giữ tương thích",
+        "en": "Monolith vs microservices · Not breaking the neighbours"
+      },
+      "kind": "list",
+      "items": [
+        {
+          "text": {
+            "vi": "Đổi amount thành amount_cents có thể làm hỏng thanh toán. Chạy hợp đồng do bên gọi cung cấp trước mỗi lần phát hành. Giữ trường cũ đến khi hết bên dùng.",
+            "en": "Renaming amount to amount_cents can break checkout. Run consumer contracts before release and retain old fields until all readers migrate."
+          },
+          "see": {
+            "lessonId": "microservices",
+            "step": "contract"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Ứng dụng nguyên khối và vi dịch vụ · Tách dần qua cổng",
+        "en": "Monolith vs microservices · Migrating: the strangler fig"
+      },
+      "kind": "path",
+      "steps": [
+        {
+          "title": {
+            "vi": "Chuẩn bị",
+            "en": "Prepare"
+          },
+          "text": {
+            "vi": "Đặt cổng trước ứng dụng đã chia mô-đun. Chọn một chức năng có thể chuyển riêng.",
+            "en": "Front the modular app with a gateway and select one separable capability."
+          },
+          "see": {
+            "lessonId": "microservices",
+            "step": "choice"
+          }
+        },
+        {
+          "title": {
+            "vi": "Chuyển tuyến",
+            "en": "Reroute"
+          },
+          "text": {
+            "vi": "Chỉ chuyển /payments/* sang dịch vụ mới. Giữ đường quay lại, lặp từng phần rồi ngừng khối cũ khi hết việc.",
+            "en": "Route only /payments/* to the new service. Keep each move reversible and retire the old app when drained."
+          },
+          "see": {
+            "lessonId": "microservices",
+            "step": "migrate"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Tìm dịch vụ và định tuyến · Sổ đăng ký",
+        "en": "Service discovery & gateways · The registry"
+      },
+      "kind": "list",
+      "items": [
+        {
+          "text": {
+            "vi": "Địa chỉ trong cấu hình nhanh lỗi thời khi thay máy hoặc tăng tải.",
+            "en": "Static addresses go stale as deployments and scaling replace instances."
+          },
+          "see": {
+            "lessonId": "service-discovery",
+            "step": "replace"
+          }
+        },
+        {
+          "text": {
+            "vi": "Mỗi tiến trình đăng ký khi khởi động. Trong ví dụ, thiếu 3 nhịp báo liên tiếp thì bị loại.",
+            "en": "Instances register at startup. Here, three missed heartbeats trigger removal."
+          },
+          "see": {
+            "lessonId": "service-discovery",
+            "step": "registry"
+          }
+        },
+        {
+          "text": {
+            "vi": "Bên gọi lưu danh sách địa chỉ vài giây và làm mới khi máy thay đổi.",
+            "en": "Callers cache addresses for a few seconds and refresh as instances change."
+          },
+          "see": {
+            "lessonId": "service-discovery",
+            "step": "churn"
+          }
+        },
+        {
+          "text": {
+            "vi": "Cụm 3 hoặc 5 nút cần đa số nên chịu được 1 hoặc 2 nút hỏng. Khi mất liên lạc, tạm dùng danh sách gần nhất.",
+            "en": "A 3- or 5-node majority cluster tolerates 1 or 2 failures. Use the last known list during registry outages."
+          },
+          "see": {
+            "lessonId": "service-discovery",
+            "step": "outage"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Tìm dịch vụ và định tuyến · Ai chọn máy?",
+        "en": "Service discovery & gateways · Who picks the instance?"
+      },
+      "kind": "lookup",
+      "rows": [
+        {
+          "when": {
+            "vi": "Chọn máy",
+            "en": "Instance selection"
+          },
+          "use": {
+            "vi": "Bên gọi hoặc proxy",
+            "en": "Caller or proxy"
+          },
+          "why": {
+            "vi": "Bên gọi tự cân bằng tải thì không thêm chặng nhưng phải có logic chọn máy. Proxy chọn hộ sẽ thêm một chặng.",
+            "en": "Client balancing avoids an extra hop but needs selection logic in each caller. A proxy adds one hop."
+          },
+          "see": {
+            "lessonId": "service-discovery",
+            "step": "selection"
+          }
+        },
+        {
+          "when": {
+            "vi": "Tra theo tên",
+            "en": "Name resolution"
+          },
+          "use": {
+            "vi": "DNS",
+            "en": "DNS"
+          },
+          "why": {
+            "vi": "DNS có thể trả IP khỏe cho payments.internal. Dùng TTL ngắn và thử lại có giới hạn khi kết nối lỗi vì bộ nhớ đệm có thể giữ IP cũ.",
+            "en": "DNS can resolve payments.internal to healthy IPs. Use short TTLs and bounded connection retries to handle stale caches."
+          },
+          "see": {
+            "lessonId": "service-discovery",
+            "step": "dns"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Tìm dịch vụ và định tuyến · Sẵn sàng nhận tải",
+        "en": "Service discovery & gateways · Alive is not ready"
+      },
+      "note": {
+        "vi": "Tiến trình đang chạy chưa chắc đã sẵn sàng. Nhận tải quá sớm có thể gây hết thời gian chờ trong 30 giây đầu. Chỉ đưa máy sẵn sàng vào danh sách rồi tăng tải dần. Khi dừng, hủy đăng ký, đợi xử lý xong yêu cầu rồi thoát.",
+        "en": "A live process may still be warming up. Premature routing can cause timeouts for 30 seconds. Admit ready instances gradually. Deregister on shutdown, drain open requests and exit."
+      },
+      "kind": "numbers",
+      "rows": [
+        {
+          "label": {
+            "vi": "Tiến trình đang chạy",
+            "en": "Process running"
+          },
+          "value": {
+            "vi": "Liveness",
+            "en": "Liveness"
+          },
+          "see": {
+            "lessonId": "service-discovery",
+            "step": "cold"
+          }
+        },
+        {
+          "label": {
+            "vi": "Có thể nhận tải",
+            "en": "Able to serve"
+          },
+          "value": {
+            "vi": "Readiness",
+            "en": "Readiness"
+          },
+          "see": {
+            "lessonId": "service-discovery",
+            "step": "ready"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Tìm dịch vụ và định tuyến · Mạng lưới dịch vụ",
+        "en": "Service discovery & gateways · A service mesh"
+      },
+      "kind": "list",
+      "items": [
+        {
+          "text": {
+            "vi": "Với 5 ngôn ngữ, nhóm có thể phải duy trì 5 bộ quy tắc thử lại, ngắt mạch, giới hạn chờ, mã hóa và đo lường.",
+            "en": "Five languages can mean five implementations of retries, circuit breaking, timeouts, encryption and metrics."
+          },
+          "see": {
+            "lessonId": "service-discovery",
+            "step": "policy"
+          }
+        },
+        {
+          "text": {
+            "vi": "Service mesh phân phối chính sách và địa chỉ đến proxy cạnh mỗi dịch vụ. Hai proxy xử lý mTLS và thêm 2 chặng cục bộ. Cân nhắc chi phí vận hành.",
+            "en": "A mesh control plane distributes policies and endpoints to sidecar proxies. They handle mTLS at the cost of two local hops and extra operations."
+          },
+          "see": {
+            "lessonId": "service-discovery",
+            "step": "mesh"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Tìm dịch vụ và định tuyến · Cổng API",
+        "en": "Service discovery & gateways · An API gateway"
+      },
+      "kind": "list",
+      "items": [
+        {
+          "text": {
+            "vi": "Cổng API kết thúc TLS, xác thực, giới hạn tốc độ và định tuyến. Có thể dùng cổng riêng cho web và di động để định dạng phản hồi phù hợp.",
+            "en": "An API gateway terminates TLS, authenticates, limits rates and routes requests. Separate web and mobile gateways can tailor responses."
+          },
+          "see": {
+            "lessonId": "service-discovery",
+            "step": "gateway"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Saga và giao dịch phân tán · Cam kết hai pha và saga",
+        "en": "Sagas & distributed transactions · Two-phase commit or a saga"
+      },
+      "kind": "lookup",
+      "rows": [
+        {
+          "when": {
+            "vi": "Một cơ sở dữ liệu",
+            "en": "One database"
+          },
+          "use": {
+            "vi": "Giao dịch cục bộ",
+            "en": "Local transaction"
+          },
+          "why": {
+            "vi": "Một giao dịch cục bộ không thể tự hủy các đặt chỗ ở dịch vụ khác.",
+            "en": "A local transaction cannot undo bookings in other services."
+          },
+          "see": {
+            "lessonId": "sagas",
+            "step": "partial"
+          }
+        },
+        {
+          "when": {
+            "vi": "Cần quyết định chung",
+            "en": "Shared decision"
+          },
+          "use": {
+            "vi": "Cam kết hai pha",
+            "en": "Two-phase commit"
+          },
+          "why": {
+            "vi": "Cam kết hai pha yêu cầu mọi bên hỗ trợ chuẩn bị và giữ khóa đến khi có quyết định chung.",
+            "en": "Two-phase commit requires every participant to prepare and hold locks until a shared decision."
+          },
+          "see": {
+            "lessonId": "sagas",
+            "step": "prepare"
+          }
+        },
+        {
+          "when": {
+            "vi": "Bộ điều phối hỏng",
+            "en": "Coordinator failure"
+          },
+          "use": {
+            "vi": "Kiểm tra khóa bị giữ",
+            "en": "Check held locks"
+          },
+          "why": {
+            "vi": "Nếu bộ điều phối ngừng giữa chừng, các bên có thể phải chờ trong lúc vẫn giữ khóa.",
+            "en": "Coordinator failure can leave participants waiting with locks held."
+          },
+          "see": {
+            "lessonId": "sagas",
+            "step": "blocked"
+          }
+        },
+        {
+          "when": {
+            "vi": "Cho phép trạng thái chờ",
+            "en": "Pending states allowed"
+          },
+          "use": {
+            "vi": "Saga",
+            "en": "Saga"
+          },
+          "why": {
+            "vi": "Saga ghi từng bước cục bộ và bù khi lỗi. Trạng thái dở dang có thể hiện ra, nhưng không phải giữ khóa xuyên dịch vụ.",
+            "en": "A saga commits locally and compensates on failure. Intermediate states can be visible without cross-service locks."
+          },
+          "see": {
+            "lessonId": "sagas",
+            "step": "compensate"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Saga và giao dịch phân tán · Bù từng bước",
+        "en": "Sagas & distributed transactions · A saga, step by step"
+      },
+      "kind": "path",
+      "steps": [
+        {
+          "title": {
+            "vi": "Hủy theo thứ tự ngược",
+            "en": "Reverse the bookings"
+          },
+          "text": {
+            "vi": "Đặt chuyến bay rồi khách sạn. Khi hết xe, hủy khách sạn trước rồi hủy chuyến bay.",
+            "en": "Book a flight and hotel. If no car remains, cancel the hotel first and then the flight."
+          },
+          "see": {
+            "lessonId": "sagas",
+            "step": "compensate"
+          }
+        },
+        {
+          "title": {
+            "vi": "Đối soát",
+            "en": "Reconcile"
+          },
+          "text": {
+            "vi": "Bù là giao dịch mới. Hoàn tiền vẫn để lại lịch sử đã thu tiền.",
+            "en": "Compensation is a new transaction. A refund leaves a record of the charge."
+          },
+          "see": {
+            "lessonId": "sagas",
+            "step": "pending"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Saga và giao dịch phân tán · Điều phối và sự kiện",
+        "en": "Sagas & distributed transactions · Who runs it"
+      },
+      "kind": "lookup",
+      "rows": [
+        {
+          "when": {
+            "vi": "Nhiều bước",
+            "en": "Long workflow"
+          },
+          "use": {
+            "vi": "Điều phối tập trung",
+            "en": "Orchestration"
+          },
+          "why": {
+            "vi": "Quy trình dài hợp với bộ điều phối lưu bền trạng thái để tiếp tục sau sự cố, chẳng hạn Temporal.",
+            "en": "A long workflow benefits from a durable orchestrator such as Temporal that resumes after failure."
+          },
+          "see": {
+            "lessonId": "sagas",
+            "step": "orchestrate"
+          }
+        },
+        {
+          "when": {
+            "vi": "Ít bước",
+            "en": "Short workflow"
+          },
+          "use": {
+            "vi": "Phối hợp qua sự kiện",
+            "en": "Choreography"
+          },
+          "why": {
+            "vi": "Quy trình ngắn có thể để dịch vụ phản ứng với sự kiện. Muốn hiểu toàn bộ luồng phải xem nhiều nơi.",
+            "en": "Short flows can use event choreography, with workflow logic distributed among participants."
+          },
+          "see": {
+            "lessonId": "sagas",
+            "step": "events"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Saga và giao dịch phân tán · Thứ tự thao tác",
+        "en": "Sagas & distributed transactions · Order the steps"
+      },
+      "kind": "path",
+      "steps": [
+        {
+          "title": {
+            "vi": "Để việc khó bù đến cuối",
+            "en": "Defer irreversible work"
+          },
+          "text": {
+            "vi": "Kiểm tra xe trước, giữ vé và phòng ở trạng thái chờ, thu tiền sau cùng rồi mới xác nhận và gửi thư khó thu hồi.",
+            "en": "Check car availability first, hold flight and hotel as pending, charge last, then confirm and send the irreversible email."
+          },
+          "see": {
+            "lessonId": "sagas",
+            "step": "pending"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Saga và giao dịch phân tán · Ba quy tắc khi gặp lỗi",
+        "en": "Sagas & distributed transactions · Three rules for every step"
+      },
+      "kind": "list",
+      "items": [
+        {
+          "text": {
+            "vi": "Gắn mã saga và bước làm khóa chống lặp để khi chạy lại vẫn trả đặt chỗ cũ.",
+            "en": "Use saga ID and step as an idempotency key so retries return the existing booking."
+          },
+          "see": {
+            "lessonId": "sagas",
+            "step": "resume"
+          }
+        },
+        {
+          "text": {
+            "vi": "Thử bù lại với khoảng chờ tăng dần. Sau vài giờ vẫn lỗi thì chuyển cho người xử lý.",
+            "en": "Retry compensation with backoff and queue unresolved cases for human review after a few hours."
+          },
+          "see": {
+            "lessonId": "sagas",
+            "step": "retry"
+          }
+        },
+        {
+          "text": {
+            "vi": "Hết hạn chờ là chưa biết kết quả. Hỏi lại trạng thái hoặc gửi lại cùng khóa.",
+            "en": "A timeout leaves the outcome unknown. Query status or retry with the same key."
+          },
+          "see": {
+            "lessonId": "sagas",
+            "step": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Xử lý theo lô và theo luồng · Chọn lô hay luồng",
+        "en": "Batch & stream processing · Batch or stream"
+      },
+      "kind": "lookup",
+      "rows": [
+        {
+          "when": {
+            "vi": "Truy vấn nặng",
+            "en": "Heavy queries"
+          },
+          "use": {
+            "vi": "Tách tải",
+            "en": "Isolate analytics"
+          },
+          "why": {
+            "vi": "Tách phân tích nặng khỏi cơ sở dữ liệu phục vụ ứng dụng.",
+            "en": "Keep heavy analytics off the production database."
+          },
+          "see": {
+            "lessonId": "batch-stream",
+            "step": "scan"
+          }
+        },
+        {
+          "when": {
+            "vi": "Chấp nhận trễ hàng giờ",
+            "en": "Hours of delay allowed"
+          },
+          "use": {
+            "vi": "Theo lô",
+            "en": "Batch"
+          },
+          "why": {
+            "vi": "Ghi sự kiện vào kho đối tượng để chạy theo lô. Kết quả có thể cũ vài giờ nhưng dễ chạy lại từ tệp.",
+            "en": "Batch over event files in object storage. Results can be hours old but reruns are simple."
+          },
+          "see": {
+            "lessonId": "batch-stream",
+            "step": "batch"
+          }
+        },
+        {
+          "when": {
+            "vi": "Cần kết quả sau vài giây",
+            "en": "Seconds matter"
+          },
+          "use": {
+            "vi": "Theo luồng",
+            "en": "Stream"
+          },
+          "why": {
+            "vi": "Dùng luồng cho chỉ số cần cập nhật trong vài giây. Giữ nhật ký để phát lại khi sửa lỗi.",
+            "en": "Stream results that must refresh in seconds. Retain the log for replay after fixes."
+          },
+          "see": {
+            "lessonId": "batch-stream",
+            "step": "stream"
+          }
+        },
+        {
+          "when": {
+            "vi": "Nhiều mức độ trễ",
+            "en": "Mixed latency needs"
+          },
+          "use": {
+            "vi": "Kết hợp",
+            "en": "Hybrid"
+          },
+          "why": {
+            "vi": "Kết hợp hai cách nếu chỉ vài kết quả cần độ trễ thấp.",
+            "en": "Combine both approaches when only a few outputs need low latency."
+          },
+          "see": {
+            "lessonId": "batch-stream",
+            "step": "both"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Xử lý theo lô và theo luồng · Đếm phân tán",
+        "en": "Batch & stream processing · Map, shuffle, reduce"
+      },
+      "kind": "path",
+      "steps": [
+        {
+          "title": {
+            "vi": "Phân phối công việc",
+            "en": "Distribute work"
+          },
+          "text": {
+            "vi": "Map đếm từng phần, shuffle gom theo khóa, reduce cộng tổng. Ví dụ 100 máy xử lý 2 tỷ sự kiện trong khoảng 20 phút.",
+            "en": "Map counts chunks, shuffle groups keys and reduce sums counts. Here 100 workers process 2 billion events in about 20 minutes."
+          },
+          "see": {
+            "lessonId": "batch-stream",
+            "step": "shuffle"
+          }
+        },
+        {
+          "title": {
+            "vi": "Tìm khóa nóng",
+            "en": "Locate skew"
+          },
+          "text": {
+            "vi": "Một video chiếm 40% số dòng có thể khiến một máy kéo dài cả tác vụ dù 99 máy đã xong.",
+            "en": "A viral video with 40% of rows can stall one reducer after 99 finish."
+          },
+          "see": {
+            "lessonId": "batch-stream",
+            "step": "skew"
+          }
+        },
+        {
+          "title": {
+            "vi": "Chia lại tải",
+            "en": "Rebalance"
+          },
+          "text": {
+            "vi": "Cộng sơ bộ ở mỗi máy hoặc chia khóa nóng cho 10 máy rồi gộp kết quả.",
+            "en": "Combine locally or salt a hot key across 10 reducers and merge the partial totals."
+          },
+          "see": {
+            "lessonId": "batch-stream",
+            "step": "combine"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Xử lý theo lô và theo luồng · Cửa sổ thời gian",
+        "en": "Batch & stream processing · Windows"
+      },
+      "note": {
+        "vi": "Cửa sổ cố định đếm từng phút. Cửa sổ trượt tính 10 phút gần nhất mỗi phút. Cửa sổ phiên gom từng đợt hoạt động. So các cửa sổ để phát hiện đột biến.",
+        "en": "Tumbling windows count separate minutes. Sliding windows cover the last 10 minutes every minute. Sessions group bursts. Compare windows for spikes."
+      },
+      "kind": "numbers",
+      "rows": [
+        {
+          "label": {
+            "vi": "Cố định",
+            "en": "Tumbling"
+          },
+          "value": {
+            "vi": "1 phút",
+            "en": "1 minute"
+          },
+          "see": {
+            "lessonId": "batch-stream",
+            "step": "windows"
+          }
+        },
+        {
+          "label": {
+            "vi": "Trượt",
+            "en": "Sliding"
+          },
+          "value": {
+            "vi": "10 phút, cập nhật mỗi phút",
+            "en": "10 minutes, refreshed every minute"
+          }
+        },
+        {
+          "label": {
+            "vi": "Phiên",
+            "en": "Session"
+          },
+          "value": {
+            "vi": "Đợt hoạt động",
+            "en": "Activity burst"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Xử lý theo lô và theo luồng · Sự kiện muộn và trùng",
+        "en": "Batch & stream processing · Late and duplicate events"
+      },
+      "kind": "list",
+      "items": [
+        {
+          "text": {
+            "vi": "Điện thoại gửi muộn 2 giờ vẫn tính theo lúc xem. Dùng mốc tiến độ với độ trễ 5 phút để công bố rồi hiệu chỉnh. Kết hợp mã sự kiện, điểm kiểm tra và ghi chống lặp.",
+            "en": "Count by event time even if a phone uploads 2 hours late. Publish with a 5-minute watermark delay and correct later. Combine event IDs, checkpoints and idempotent writes."
+          },
+          "see": {
+            "lessonId": "batch-stream",
+            "step": "late"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Xử lý theo lô và theo luồng · Xử lý không kịp",
+        "en": "Batch & stream processing · Falling behind"
+      },
+      "kind": "list",
+      "items": [
+        {
+          "text": {
+            "vi": "Cảnh báo độ trễ xử lý theo giây hoặc số sự kiện trước khi dữ liệu vượt thời hạn lưu.",
+            "en": "Alert on consumer lag in seconds or events before retention runs out."
+          },
+          "see": {
+            "lessonId": "batch-stream",
+            "step": "lag"
+          }
+        },
+        {
+          "text": {
+            "vi": "Chia luồng theo khóa và tăng số tiến trình. Số phân vùng giới hạn mức song song nên cần dự trù tăng trưởng.",
+            "en": "Partition by key and add processors. Plan spare partitions because their count limits parallelism."
+          },
+          "see": {
+            "lessonId": "batch-stream",
+            "step": "partitions"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Xử lý theo lô và theo luồng · Đếm người xem riêng biệt",
+        "en": "Batch & stream processing · Counting unique viewers"
+      },
+      "note": {
+        "vi": "Mỗi video trong một cửa sổ cần 50 triệu mã × 16 byte ≈ 800 MB để đếm chính xác. HyperLogLog dùng 12 KB với sai số khoảng 1% và có thể gộp. Dùng count-min sketch cho tần suất, t-digest cho phân vị.",
+        "en": "Per video and window, 50 million IDs × 16 bytes ≈ 800 MB exactly stored. Mergeable HyperLogLog uses 12 KB at about 1% error. Count-min sketches estimate frequencies and t-digests estimate quantiles."
+      },
+      "kind": "numbers",
+      "rows": [
+        {
+          "label": {
+            "vi": "Đếm chính xác",
+            "en": "Exact count"
+          },
+          "value": {
+            "vi": "≈ 800 MB",
+            "en": "≈ 800 MB"
+          },
+          "see": {
+            "lessonId": "batch-stream",
+            "step": "unique"
+          }
+        },
+        {
+          "label": {
+            "vi": "HyperLogLog",
+            "en": "HyperLogLog"
+          },
+          "value": {
+            "vi": "12 KB · ≈ 1%",
+            "en": "12 KB · ≈ 1%"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "numbers",
+      "title": {
+        "vi": "Các con số cần nhớ",
+        "en": "Numbers to remember"
+      },
+      "note": {
+        "vi": "Các giá trị minh họa cho tình huống trong bài.",
+        "en": "These figures illustrate the lesson scenarios."
+      },
+      "rows": [
+        {
+          "label": {
+            "vi": "Tra sản phẩm cho 20 đơn theo mẫu N+1",
+            "en": "for 20 orders: the N+1 problem"
+          },
+          "value": {
+            "vi": "20 lời gọi",
+            "en": "20 calls"
+          }
+        },
+        {
+          "label": {
+            "vi": "Ngưỡng loại máy khỏi danh sách",
+            "en": "heartbeats, and an instance is dropped"
+          },
+          "value": {
+            "vi": "3 nhịp bị lỡ",
+            "en": "3 missed"
+          }
+        },
+        {
+          "label": {
+            "vi": "Số nút đăng ký chịu được 1 hoặc 2 lỗi",
+            "en": "registry nodes: survive 1 or 2 failures"
+          },
+          "value": {
+            "vi": "3 hoặc 5",
+            "en": "3 or 5"
+          }
+        },
+        {
+          "label": {
+            "vi": "Phần đường đi thêm qua hai proxy",
+            "en": "a service mesh adds to every call"
+          },
+          "value": {
+            "vi": "2 chặng",
+            "en": "2 hops"
+          }
+        },
+        {
+          "label": {
+            "vi": "Thành công, thất bại hoặc chưa rõ",
+            "en": "of a remote step: yes, no, unknown"
+          },
+          "value": {
+            "vi": "3 kết quả",
+            "en": "3 outcomes"
+          }
+        },
+        {
+          "label": {
+            "vi": "Xử lý 2 tỷ sự kiện với 100 máy",
+            "en": "2 billion events on 100 workers"
+          },
+          "value": {
+            "vi": "≈ 20 phút",
+            "en": "≈ 20 min"
+          }
+        },
+        {
+          "label": {
+            "vi": "HyperLogLog cho 50 triệu mã với sai số khoảng 1%",
+            "en": "a HyperLogLog: 50M ids at ≈ 1% error"
+          },
+          "value": {
+            "vi": "12 KB",
+            "en": "12 KB"
+          }
+        },
+        {
+          "label": {
+            "vi": "Độ cũ của kết quả theo lô · theo luồng",
+            "en": "how old batch · stream results are"
+          },
+          "value": {
+            "vi": "Giờ · giây",
+            "en": "hours · seconds"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "lookup",
+      "title": {
+        "vi": "Tra nhanh theo dấu hiệu",
+        "en": "If you see this"
+      },
+      "rows": [
+        {
+          "when": {
+            "vi": "Lỗi báo cáo làm sập thanh toán, sáu nhóm chờ cùng một đợt mỗi tuần",
+            "en": "A bug in reports crashes checkout, and six teams wait on one weekly release"
+          },
+          "why": {
+            "vi": "Chung đơn vị triển khai",
+            "en": "Many teams in one deployable"
+          },
+          "use": {
+            "vi": "Tách theo nghiệp vụ",
+            "en": "Services split by business capability"
+          },
+          "see": {
+            "lessonId": "microservices",
+            "step": "teams"
+          }
+        },
+        {
+          "when": {
+            "vi": "Tính năng nào cũng phải phát hành 5 dịch vụ cùng lúc",
+            "en": "Every feature needs five services released together"
+          },
+          "why": {
+            "vi": "Chung bảng và ranh giới sai",
+            "en": "A distributed monolith: shared tables, wrong boundaries"
+          },
+          "use": {
+            "vi": "Chỉnh ranh giới rồi tách dữ liệu",
+            "en": "Fix the boundaries first; a database per service"
+          },
+          "see": {
+            "lessonId": "microservices",
+            "step": "coupling"
+          }
+        },
+        {
+          "when": {
+            "vi": "Mỗi dòng trên trang gọi dịch vụ khác một lần",
+            "en": "A page makes one call per row to another service"
+          },
+          "why": {
+            "vi": "N+1 giữa các dịch vụ",
+            "en": "N+1 across services"
+          },
+          "use": {
+            "vi": "Cập nhật bản đọc qua sự kiện",
+            "en": "A local read copy fed by events"
+          },
+          "see": {
+            "lessonId": "microservices",
+            "step": "history"
+          }
+        },
+        {
+          "when": {
+            "vi": "Đội khác phát hành khiến lời gọi lỗi",
+            "en": "A neighbour’s deploy breaks your calls"
+          },
+          "why": {
+            "vi": "Trường cần dùng bị đổi tên",
+            "en": "A field you rely on was renamed"
+          },
+          "use": {
+            "vi": "Hợp đồng do bên gọi định nghĩa",
+            "en": "Consumer-driven contract tests"
+          },
+          "see": {
+            "lessonId": "microservices",
+            "step": "contract"
+          }
+        },
+        {
+          "when": {
+            "vi": "Một nửa lời gọi đến địa chỉ không phản hồi",
+            "en": "Half the calls go to an address where nothing answers"
+          },
+          "why": {
+            "vi": "Địa chỉ cố định trong cấu hình",
+            "en": "Addresses written into config"
+          },
+          "use": {
+            "vi": "Sổ đăng ký có nhịp báo",
+            "en": "A service registry with heartbeats"
+          },
+          "see": {
+            "lessonId": "service-discovery",
+            "step": "replace"
+          }
+        },
+        {
+          "when": {
+            "vi": "Vẫn gọi máy đã ngừng",
+            "en": "Calls still go to an instance that is gone"
+          },
+          "why": {
+            "vi": "Lưu DNS quá lâu",
+            "en": "DNS answers cached too long"
+          },
+          "use": {
+            "vi": "TTL ngắn và thử lại khi lỗi kết nối",
+            "en": "Short TTLs; retry on connection errors"
+          },
+          "see": {
+            "lessonId": "service-discovery",
+            "step": "dns"
+          }
+        },
+        {
+          "when": {
+            "vi": "Hết hạn chờ trong 30 giây sau triển khai",
+            "en": "Timeouts for 30 seconds after each deploy or scale-up"
+          },
+          "why": {
+            "vi": "Máy nhận tải quá sớm",
+            "en": "Traffic arrives before the instance is ready"
+          },
+          "use": {
+            "vi": "Kiểm tra sẵn sàng, tăng tải dần và rút tải trước khi dừng",
+            "en": "Readiness checks, slow start, draining"
+          },
+          "see": {
+            "lessonId": "service-discovery",
+            "step": "cold"
+          }
+        },
+        {
+          "when": {
+            "vi": "Có vé và phòng nhưng không có xe",
+            "en": "A flight and a hotel booked, but no car"
+          },
+          "why": {
+            "vi": "Đặt chỗ qua nhiều cơ sở dữ liệu",
+            "en": "One action across several databases"
+          },
+          "use": {
+            "vi": "Saga có bước bù",
+            "en": "A saga with compensations"
+          },
+          "see": {
+            "lessonId": "sagas",
+            "step": "partial"
+          }
+        },
+        {
+          "when": {
+            "vi": "Ghế bị khóa khi bộ điều phối ngừng",
+            "en": "Seats stay locked while a coordinator is down"
+          },
+          "why": {
+            "vi": "Cam kết hai pha bị chặn",
+            "en": "Two-phase commit blocks"
+          },
+          "use": {
+            "vi": "Cân nhắc saga để tránh khóa liên dịch vụ",
+            "en": "A saga: no locks held across services"
+          },
+          "see": {
+            "lessonId": "sagas",
+            "step": "blocked"
+          }
+        },
+        {
+          "when": {
+            "vi": "Khách bị tính tiền hai phòng",
+            "en": "A traveller charged for two rooms"
+          },
+          "why": {
+            "vi": "Lặp bước sau sự cố",
+            "en": "A saga step repeated after a crash"
+          },
+          "use": {
+            "vi": "Khóa chống lặp cho từng bước",
+            "en": "An idempotency key on every step"
+          },
+          "see": {
+            "lessonId": "sagas",
+            "step": "resume"
+          }
+        },
+        {
+          "when": {
+            "vi": "Bảng theo dõi làm chậm ứng dụng",
+            "en": "The dashboard query slows the whole app"
+          },
+          "why": {
+            "vi": "Phân tích trên cơ sở dữ liệu chính",
+            "en": "Analytics on the production database"
+          },
+          "use": {
+            "vi": "Nạp kho phân tích theo lô",
+            "en": "A batch job into a warehouse"
+          },
+          "see": {
+            "lessonId": "batch-stream",
+            "step": "scan"
+          }
+        },
+        {
+          "when": {
+            "vi": "Một tác vụ chạy hàng giờ, 99 tác vụ xong sau vài phút",
+            "en": "One task runs for hours while 99 finish in minutes"
+          },
+          "why": {
+            "vi": "Khóa lệch tải",
+            "en": "A skewed key"
+          },
+          "use": {
+            "vi": "Cộng sơ bộ và chia khóa nóng",
+            "en": "Combiners; salt the hot key"
+          },
+          "see": {
+            "lessonId": "batch-stream",
+            "step": "skew"
+          }
+        },
+        {
+          "when": {
+            "vi": "Bảng trực tiếp chậm vài phút",
+            "en": "The “live” dashboard is minutes old"
+          },
+          "why": {
+            "vi": "Bên đọc không theo kịp",
+            "en": "Consumer lag"
+          },
+          "use": {
+            "vi": "Thêm phân vùng và tiến trình",
+            "en": "More partitions and processors"
+          },
+          "see": {
+            "lessonId": "batch-stream",
+            "step": "lag"
+          }
+        },
+        {
+          "when": {
+            "vi": "Số đếm sai khi điện thoại mất mạng",
+            "en": "Counts are wrong for phones that were offline"
+          },
+          "why": {
+            "vi": "Tính theo lúc nhận",
+            "en": "Counting by arrival time"
+          },
+          "use": {
+            "vi": "Dùng thời gian sự kiện, mốc tiến độ và mã sự kiện",
+            "en": "Event time, watermarks and event ids"
+          },
+          "see": {
+            "lessonId": "batch-stream",
+            "step": "late"
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — Architecture",
+      "url": "https://designed-to-scale.vercel.app/",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Microsoft Azure Architecture Center — Microservices architecture style",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/microservices",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Kubernetes — Service",
+      "url": "https://kubernetes.io/docs/concepts/services-networking/service/",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Microsoft Azure Architecture Center — Saga distributed transactions pattern",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/saga",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Apache Beam Programming Guide — Windowing, watermarks and late data",
+      "url": "https://beam.apache.org/documentation/programming-guide/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

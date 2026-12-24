@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "files",
+  "slug": "files",
+  "courseId": "system-design",
+  "moduleId": "data-storage",
+  "order": 11,
+  "title": {
+    "vi": "Tệp và đa phương tiện",
+    "en": "Files & Media"
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 14,
+  "prerequisites": [],
+  "renderer": "graph",
+  "simulationId": "files",
+  "parameters": [],
+  "steps": [
+    "blob",
+    "growth",
+    "objects",
+    "relay",
+    "signed",
+    "parts",
+    "process",
+    "edge",
+    "video",
+    "cleanup",
+    "archive",
+    "private",
+    "recap"
+  ],
+  "learningObjectives": [
+    {
+      "id": "split",
+      "text": {
+        "vi": "Tính dung lượng tiết kiệm trong cơ sở dữ liệu khi tách ảnh khỏi thông tin mô tả.",
+        "en": "Calculate database space saved by separating photos from metadata."
+      }
+    },
+    {
+      "id": "upload",
+      "text": {
+        "vi": "Mô tả cách tải trực tiếp và thử lại từng phần.",
+        "en": "Describe direct uploads and part-level retries."
+      }
+    },
+    {
+      "id": "serve",
+      "text": {
+        "vi": "Chọn cách phân phối và bảo vệ từng phiên bản tệp.",
+        "en": "Choose how to deliver and protect each file version."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Designed to Scale — Files & Media",
+      "url": "https://designed-to-scale.vercel.app/#/files/1",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "Amazon S3 — Presigned URLs",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Amazon S3 — Multipart upload overview",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}

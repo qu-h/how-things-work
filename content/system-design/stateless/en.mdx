@@ -1,0 +1,42 @@
+## Learning objectives
+
+Predict when switching servers breaks a session. Choose where to keep identity, cart data and files as a service scales.
+
+## Prerequisites
+
+A browser sends requests to a pool of servers. A load balancer picks a server for each request.
+
+## Theory
+
+Imagine a coat check ticket. Its number identifies a locker, but desk B cannot return the coat if only desk A has access. A cookie is a small piece of data sent back by the browser. Here it carries only a session identifier.
+
+A stateless service can send the next request to any server without relying on the previous server’s memory. Temporary work can stay in memory during a request. Anything needed later requires a reliable source elsewhere.
+
+## Step by step
+
+1. **Alice signs in** — Locate the two items. Could the cookie alone reconstruct the cart?
+2. **Another server loses the trail** — Count how many servers recognize the same ID.
+3. **Pin Alice to A** — Compare successes with the previous step. Did B gain a copy?
+4. **A goes offline** — Record the result on B for comparison with step 6.
+5. **Move sessions out of the servers** — Trace all three reads. Where do they converge after the application tier?
+6. **Lose A again** — Compare with step 4 and identify what survived the failure.
+7. **Carry proof of identity** — Inspect the lookup cost. Which check still needs to run?
+8. **Only A has the avatar** — Predict what B returns for the avatar with a valid token.
+9. **An avatar in object storage** — Distinguish A’s write from the reads by B and C.
+10. **Replace any server** — Follow the example through B and name the two stores to protect during replacement.
+
+## Experiment
+
+Pause at steps 3 and 5. Both show 3/3. Before advancing each scene, predict which design preserves the cart. Losing A yields 0/3 and 3/3 respectively. Shared lookup costs an extra 1 ms per request in this example.
+
+## Common misconceptions
+
+Session affinity changes routing without copying data. A token signature helps verify the issuer and integrity. It cannot keep a cart count up to date.
+
+## Glossary
+
+A **session** preserves context across requests. A **token** carries claims. **Object storage** makes files accessible to multiple servers by key.
+
+## Model limitations
+
+Each step is a separate scenario. In steps 8 and 9 success means retrieving the avatar. Timing covers only session lookups, excluding file transfer and signature checks. Shared stores are assumed available and adequately provisioned.

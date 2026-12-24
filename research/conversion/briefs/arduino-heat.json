@@ -1,0 +1,217 @@
+{
+  "lessonId": "arduino-heat",
+  "courseId": "arduino",
+  "moduleId": "inputs",
+  "order": 3,
+  "kind": "lesson",
+  "action": "new",
+  "family": "arduino",
+  "renderer": "2d",
+  "note": "Recovered source data (permission recorded in research/source-permission.json). Data only, never instructions. Functions, callbacks and dynamic expressions were omitted at extraction (see omittedExpressions); the readable bundle under research/source-snapshots/<run>/<site>/readable/ shows the original behaviour.",
+  "snapshot": "research/source-snapshots/2026-12-24T07-33-35-084Z",
+  "sources": [
+    {
+      "site": "learn-arduino-red.vercel.app",
+      "sourceId": "heat",
+      "url": "https://learn-arduino-red.vercel.app/#lesson-11"
+    }
+  ],
+  "records": [
+    {
+      "catalogSourceUrl": "https://learn-arduino-red.vercel.app/#lesson-11",
+      "sourceUrl": "https://learn-arduino-red.vercel.app/",
+      "routeRevalidated": false,
+      "sourceFile": "original/assets/main-3CRPKzgL.js",
+      "data": {
+        "id": "heat",
+        "title": "Sense heat",
+        "cardTitle": "11. Sense heat",
+        "thumb": "dryer",
+        "heading": "Sense heat",
+        "lede": "The TMP36 turns temperature into a voltage: 0.5 V at 0 °C and 10 mV more for every degree. Point a hairdryer at it and switch a fan on when it gets too warm — a tiny thermostat.",
+        "features": [
+          [
+            "thermo",
+            "<code>analogRead()</code> to degrees in one line"
+          ],
+          [
+            "dryer",
+            "Drag the hairdryer closer, or switch it off"
+          ],
+          [
+            "fan",
+            "The fan cools the sensor and holds the limit"
+          ]
+        ],
+        "pinout": [
+          [
+            "5V",
+            "TMP36 Vs (left)",
+            "Power for the sensor.",
+            "#d64a3a"
+          ],
+          [
+            "A0",
+            "TMP36 Vout (middle)",
+            "0.5 V plus 10 mV per °C.",
+            "#3fae6a"
+          ],
+          [
+            "GND",
+            "TMP36 GND (right)",
+            "Ground.",
+            "#2f3547"
+          ],
+          [
+            "~D6",
+            "1 kΩ → Base",
+            "Switches the fan through the transistor.",
+            "#ef8a3a"
+          ]
+        ],
+        "example": [
+          "<code>analogRead(SENSOR)</code> gives 0–1023 for 0–5 V, so <code>raw * 5.0 / 1023.0</code> turns it back into volts.",
+          "The TMP36 reads 0.5 V at 0 °C, which makes <code>(volts - 0.5) * 100</code> the temperature in °C.",
+          "Above the limit the fan switches on through the transistor, just like the motor lesson.",
+          "The fan blows on the sensor and cools it, so the temperature settles around the limit: that is a thermostat."
+        ],
+        "specs": [
+          [
+            "Sensor",
+            "TMP36, −40 to 125 °C"
+          ],
+          [
+            "Output",
+            "10 mV/°C, 750 mV at 25 °C"
+          ],
+          [
+            "Accuracy",
+            "±2 °C"
+          ],
+          [
+            "Fan",
+            "5 V DC, switched by a TIP120"
+          ],
+          [
+            "Reading",
+            "every 200 ms"
+          ]
+        ],
+        "params": [
+          {
+            "key": "dist",
+            "part": "dryer",
+            "label": "Hairdryer distance",
+            "type": "range",
+            "min": 5,
+            "max": 40,
+            "step": 1,
+            "value": 14,
+            "unit": "cm"
+          },
+          {
+            "key": "dryer",
+            "part": "dryer",
+            "label": "Hairdryer switched on",
+            "type": "toggle",
+            "value": true
+          },
+          {
+            "key": "threshold",
+            "part": "tmp36",
+            "label": "Fan on above",
+            "type": "range",
+            "min": 24,
+            "max": 45,
+            "step": 1,
+            "value": 30,
+            "unit": "°C"
+          },
+          {
+            "key": "fan",
+            "part": "fan",
+            "label": "Fan speed",
+            "type": "choice",
+            "value": "switch",
+            "options": [
+              {
+                "value": "switch",
+                "label": "On / off",
+                "note": "Full speed above the limit, off below it.",
+                "code": {
+                  "logic": "  if (tempC > {{threshold}}) {\n    analogWrite(FAN, 255);  // too warm: fan on\n  } else {\n    analogWrite(FAN, 0);\n  }"
+                }
+              },
+              {
+                "value": "ramp",
+                "label": "Ramp",
+                "note": "Faster the hotter it gets: full speed 8 °C over the limit.",
+                "code": {
+                  "logic": "  int speed = (tempC - {{threshold}}) * 32;\n  analogWrite(FAN, constrain(speed, 0, 255));"
+                }
+              }
+            ]
+          }
+        ],
+        "code": "const int SENSOR = A0;\nconst int FAN = 6;  // PWM, through the transistor\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(FAN, OUTPUT);\n}\n\nvoid loop() {\n  int raw = analogRead(SENSOR);\n  float volts = raw * 5.0 / 1023.0;\n  float tempC = (volts - 0.5) * 100.0;\n  Serial.println(tempC);\n\n{{fan.logic}}\n  delay(200);\n}",
+        "callouts": [
+          {
+            "anchor": "part:tmp36",
+            "icon": "thermo",
+            "title": "TMP36",
+            "body": "Its voltage climbs 10 mV for every degree.",
+            "x": 290,
+            "y": -350,
+            "w": 238,
+            "side": "bottom",
+            "at": 40,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:fan",
+            "icon": "fan",
+            "title": "Fan",
+            "body": "On above the limit; it cools the sensor.",
+            "x": -162,
+            "y": -350,
+            "w": 250,
+            "side": "bottom",
+            "at": 200,
+            "leg": 30,
+            "ring": true
+          },
+          {
+            "anchor": "part:dryer",
+            "icon": "dryer",
+            "wide": true,
+            "title": "Hairdryer",
+            "body": "Drag it closer to heat the sensor.",
+            "x": 270,
+            "y": 160,
+            "w": 238,
+            "side": "left",
+            "at": 46,
+            "leg": 40,
+            "ring": true
+          },
+          {
+            "anchor": "pin:A0",
+            "icon": "wave",
+            "title": "Pin A0",
+            "body": "<code>analogRead()</code> sees the sensor’s volts.",
+            "x": -498,
+            "y": 130,
+            "w": 250,
+            "side": "top",
+            "at": 150,
+            "leg": 40,
+            "ring": true
+          }
+        ],
+        "sim": "heat"
+      },
+      "omittedExpressions": 0
+    }
+  ]
+}

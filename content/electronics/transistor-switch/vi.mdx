@@ -1,0 +1,36 @@
+## Mục tiêu học tập
+
+Dự đoán trạng thái đèn khi nhấn và nhả nút. Giải thích vì sao tỉ số dòng khi bão hòa nhỏ hơn 200.
+
+## Kiến thức cần có
+
+Nhận biết cực gốc B, cực góp C và cực phát E của transistor NPN. Nhớ rằng 1 mA bằng 1 000 µA.
+
+## Lý thuyết
+
+Nút nhấn nằm trên nhánh cực gốc. Khi giữ nút, pin 3 V cấp dòng qua điện trở 47 kΩ tới B. Transistor dẫn và dòng lớn hơn chạy từ pin qua điện trở 220 Ω, đèn LED, cực góp rồi về pin qua cực phát.
+
+Nếu còn ở vùng khuếch đại, 50 µA nhân với 200 sẽ cho 10 mA. Riêng điện trở 220 Ω khi đó đã cần 2,2 V. Phần còn lại của nguồn 3 V không đủ cho đèn đỏ và transistor ở dòng này. Transistor đi vào bão hòa.
+
+## Từng bước thực hành
+
+1. **Nhả nút.** Bật nguồn. Khi nhánh B hở, cả hai số đo dòng đều bằng 0.
+2. **Giữ nút.** Dùng ngón tay hoặc đưa tiêu điểm đến nút rồi giữ phím cách. Đọc IB gần 50 µA và IC gần 4,18 mA.
+3. **So sánh.** Chia 4 180 µA cho 50 µA để được khoảng 84. Nhả nút và quan sát đèn tắt.
+
+## Thí nghiệm
+
+Tắt nguồn rồi giữ nút. Dự đoán xem đèn có sáng không. Bật nguồn và thử lại. Nút chỉ nối nhánh điều khiển, năng lượng thắp sáng đèn do pin cung cấp.
+
+## Ngộ nhận thường gặp
+
+**Nút phải chịu toàn bộ dòng đèn?** Hai nhánh tách nhau ở cực dương. Dòng đèn đi qua cực góp, còn nút chỉ mang dòng cực gốc.
+
+## Thuật ngữ
+
+- **Ngắt** là trạng thái dòng cực góp gần bằng 0.
+- **Bão hòa** là trạng thái dẫn mạnh với dòng do nhánh tải giới hạn.
+
+## Giới hạn mô hình
+
+Mô hình bỏ qua thời gian chuyển mạch và hiện tượng tiếp điểm nảy. Tỉ số khoảng 84 phụ thuộc vào tải và nguồn đã chọn.

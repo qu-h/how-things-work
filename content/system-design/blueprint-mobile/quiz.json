@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "blueprint-mobile",
+  "questions": [
+    {
+      "id": "path",
+      "type": "single-choice",
+      "objectiveIds": [
+        "path"
+      ],
+      "prompt": {
+        "vi": "Mất kết nối khi tải ảnh thì gửi lại gì?",
+        "en": "What should be resent after an interrupted upload?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Phần lỗi",
+            "en": "Failed part"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Toàn bộ hồ sơ",
+            "en": "Entire profile"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Mọi ảnh",
+            "en": "All photos"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Kho giữ các phần đã nhận thành công.",
+        "en": "Storage retains completed parts."
+      }
+    },
+    {
+      "id": "scale",
+      "type": "single-choice",
+      "objectiveIds": [
+        "scale"
+      ],
+      "prompt": {
+        "vi": "Ở 1M, tải sau thông báo gấp mấy lần đỉnh?",
+        "en": "At 1M how many times peak is the post-push rate?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "80",
+            "en": "80"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "8",
+            "en": "8"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "3",
+            "en": "3"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "8 000 chia 1 000 bằng 8.",
+        "en": "8,000 divided by 1,000 is eight."
+      }
+    },
+    {
+      "id": "choice",
+      "type": "single-choice",
+      "objectiveIds": [
+        "choice"
+      ],
+      "prompt": {
+        "vi": "Máy cũ cần tên trường cũ. Nơi nào đổi phản hồi?",
+        "en": "Older phones need legacy fields. Where can responses be adapted?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Kho ảnh",
+            "en": "Photo store"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Hàng đợi đẩy",
+            "en": "Push queue"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Cổng API",
+            "en": "API gateway"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Cổng biết phiên bản ứng dụng và có thể giữ hợp đồng cũ.",
+        "en": "The gateway can identify the version and preserve its contract."
+      }
+    }
+  ]
+}

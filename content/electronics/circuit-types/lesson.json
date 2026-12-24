@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "circuit-types",
+  "slug": "circuit-types",
+  "courseId": "electronics",
+  "moduleId": "basics",
+  "order": 4,
+  "title": {
+    "vi": "Sáu kiểu mạch điện",
+    "en": "Six circuit configurations"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 8,
+  "prerequisites": [],
+  "renderer": "2d",
+  "simulationId": "circuit-types",
+  "parameters": [
+    {
+      "id": "type",
+      "type": "select",
+      "label": {
+        "vi": "Kiểu mạch",
+        "en": "Circuit"
+      },
+      "default": "closed",
+      "options": [
+        {
+          "value": "closed",
+          "label": {
+            "vi": "Mạch kín",
+            "en": "Closed"
+          }
+        },
+        {
+          "value": "open",
+          "label": {
+            "vi": "Mạch hở",
+            "en": "Open"
+          }
+        },
+        {
+          "value": "short",
+          "label": {
+            "vi": "Ngắn mạch",
+            "en": "Short"
+          }
+        },
+        {
+          "value": "series",
+          "label": {
+            "vi": "Nối tiếp",
+            "en": "Series"
+          }
+        },
+        {
+          "value": "parallel",
+          "label": {
+            "vi": "Song song",
+            "en": "Parallel"
+          }
+        },
+        {
+          "value": "mixed",
+          "label": {
+            "vi": "Hỗn hợp",
+            "en": "Mixed"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    "paths",
+    "split",
+    "mixed"
+  ],
+  "learningObjectives": [
+    {
+      "id": "identify",
+      "text": {
+        "vi": "Phân biệt mạch kín, mạch hở và ngắn mạch.",
+        "en": "Distinguish closed, open and short circuits."
+      }
+    },
+    {
+      "id": "predict",
+      "text": {
+        "vi": "Dự đoán dòng qua từng đèn khi đổi cách mắc.",
+        "en": "Predict lamp currents after rewiring."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Electronics 101 — Types of circuit",
+      "url": "https://electronics-101-six.vercel.app/circuit-types",
+      "accessed": "2026-12-24",
+      "license": "Reuse permission confirmed by the project owner (research/source-permission.json)"
+    },
+    {
+      "title": "College Physics — Resistors in Series and Parallel",
+      "url": "https://pressbooks.bccampus.ca/collegephysics/chapter/resistors-in-series-and-parallel/",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "reviewStatus": "draft"
+}
