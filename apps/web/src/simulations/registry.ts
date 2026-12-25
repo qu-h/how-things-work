@@ -166,6 +166,7 @@ export const simulationRegistry = {
   'arduino-servo': () => import('@htw/content/arduino/arduino-servo/view'),
   'arduino-project': () => import('@htw/content/arduino/arduino-project/view'),
   'piston': () => import('@htw/content/mechanics/piston/view'),
+  'electric-fan': () => import('@htw/content/mechanics/electric-fan/view'),
   'btree-index': () => import('@htw/content/databases/btree-index/view'),
   'dns-resolution': () => import('@htw/content/networking/dns-resolution/view'),
   'extract-method': () => import('@htw/content/software-design/extract-method/view'),

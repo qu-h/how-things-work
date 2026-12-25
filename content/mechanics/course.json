@@ -16,6 +16,16 @@
       "lessonIds": [
         "piston"
       ]
+    },
+    {
+      "id": "machines",
+      "title": {
+        "vi": "Máy móc quanh ta",
+        "en": "Everyday machines"
+      },
+      "lessonIds": [
+        "electric-fan"
+      ]
     }
   ]
 }

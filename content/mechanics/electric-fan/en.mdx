@@ -1,0 +1,77 @@
+## One motor, two motions
+
+A desk fan has a single motor, yet the blades spin more than a thousand times a minute while the head drifts slowly from side to side. Choose **Exploded** to see the parts lined up along one axis, then click any part to learn what it does.
+
+## Where does the current go?
+
+Open **Circuit**. Current from the plug passes the speed switch and splits into two branches:
+
+1. The **orange branch** goes straight to the main winding.
+2. The **teal branch** passes through the capacitor before reaching the auxiliary winding.
+
+The branches meet again and return to the plug along the blue wire. The 50 Hz supply keeps reversing, so the yellow charges only swing around their places. Energy still reaches the motor.
+
+Look at the two waves. When the orange current is zero, the teal current is at its strongest. The capacitor creates this quarter-cycle shift.
+
+## What do the coils do?
+
+Each coil is enamelled copper wire wound many times around a steel stator tooth. When current flows, the coil and its tooth become an electromagnet. When the current reverses, the magnet's poles swap.
+
+| | Main winding (orange) | Auxiliary winding (teal) |
+|---|---|---|
+| Connected to the supply | Directly | Through the capacitor |
+| Position | Four evenly spaced teeth | Between the main coils |
+| Strongest | When the auxiliary is weakest | When the main is weakest |
+| Role | Provides the main share of the field | Makes the field rotate so the rotor can start |
+
+The enamel insulates each turn from the next. Long overheating can damage it and burn out the winding.
+
+## A turning field pulls the rotor
+
+Open **Motor**. The eight coils alternate and take turns growing strong, so the red and blue magnetic poles run around the rotor. With four poles and a 50 Hz supply the field turns at:
+
+**120 × 50 / 4 = 1500 rpm**
+
+No wire connects to the rotor. The field sweeps across its aluminium bars, induces currents in them and then pushes on those currents. Bars glow yellow where the induced current is strong.
+
+If the rotor matched the field, nothing would sweep across the bars and the pull would vanish. The rotor therefore always runs a little slower. The difference is called **slip**.
+
+## Break the capacitor
+
+In the **Controls** tab, set the speed to 0 and wait for the rotor to stop. Turn off **Working capacitor**, then select speed 3.
+
+The field now only flips in place and the rotor stays still. A real fan would hum without turning while its windings heat up. Turn the capacitor back on and the fan starts at once.
+
+Now turn the capacitor off while the fan is running. The rotor slows but keeps going, because a flipping field can still pull a rotor that is already moving.
+
+## How does the switch change the speed?
+
+The switch sits right after the live wire from the plug. Pressing one button releases the previous one, so only one setting is connected at a time.
+
+- **0** breaks the circuit. The coils lose power and the fan coasts to a stop.
+- **3** sends the current through the fewest turns of wire. The field is strongest and the rotor reaches about 1300 rpm.
+- **2 and 1** make the current pass through extra turns. The current drops, the field weakens and the rotor settles near 1180 and 1020 rpm.
+
+The field turns at 1500 rpm on every setting. A weaker field pulls less, so the rotor slips more. Press the buttons on the base and watch the rpm.
+
+## From fast spin to slow swing
+
+Open **Swing gears** and follow the colours:
+
+1. The blue **worm** on the tail of the shaft pushes the purple 24-tooth **worm wheel**. The wheel turns once for every 24 turns of the shaft.
+2. The orange **clutch** joins the wheel to a small 10-tooth pinion.
+3. The pinion drives the green 30-tooth **gear**, which is 3 times slower again. That makes 24 × 3 = 72 shaft turns for one swing out and back.
+4. The white **crank** pushes and pulls the link. The far end of the link is fixed to the neck, so the head has to turn.
+
+Click the knob on top to pull the clutch up. The worm wheel keeps turning but passes nothing on, and the fan faces one way.
+
+## Safety
+
+Always unplug the fan before removing the grille or opening the cover. The capacitor can hold charge after the plug is out.
+
+## Model limits
+
+- The picture is slowed 8 or 100 times. The rpm shown is the model's real speed.
+- Real fans usually gear down by more than 72 and swing more slowly.
+- Speeds come from a simplified model: pull grows with voltage squared times slip, and air drag with speed squared. The spin-up time is illustrative.
+- The windings are drawn as eight separate coils and assumed to be perfectly balanced. Capacitor position and gear layout vary between fans.

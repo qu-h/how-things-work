@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "electric-fan",
+  "questions": [
+    {
+      "id": "hum",
+      "type": "single-choice",
+      "objectiveIds": [
+        "motor"
+      ],
+      "prompt": {
+        "vi": "Quạt kêu ù nhưng không quay. Đẩy nhẹ cánh thì quạt chạy. Bộ phận nào đáng nghi nhất?",
+        "en": "A fan hums but does not turn. A gentle push gets it going. Which part is the most likely culprit?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Cánh quạt",
+            "en": "The blades"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Tụ điện",
+            "en": "The capacitor"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Bánh vít",
+            "en": "The worm wheel"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Mất tụ thì cuộn phụ không có dòng điện, từ trường chỉ đổi cực tại chỗ. Nó không khởi động được rôto nhưng kéo tiếp được rôto đang quay.",
+        "en": "Without the capacitor the auxiliary winding carries no current and the field only flips in place. It cannot start the rotor but can keep a moving one going."
+      }
+    },
+    {
+      "id": "slip",
+      "type": "single-choice",
+      "objectiveIds": [
+        "motor"
+      ],
+      "prompt": {
+        "vi": "Vì sao rôto luôn quay chậm hơn từ trường?",
+        "en": "Why does the rotor always turn slower than the field?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Nếu nhanh bằng nhau thì các thanh nhôm không còn dòng điện cảm ứng",
+            "en": "At equal speed no current would be induced in the bars"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Vì cánh quạt quá nặng",
+            "en": "Because the blades are too heavy"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Vì trục vít giảm tốc rôto",
+            "en": "Because the worm slows the rotor"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Từ trường phải quét qua các thanh thì mới có dòng cảm ứng và lực kéo.",
+        "en": "The field has to sweep across the bars to induce current and produce a pull."
+      }
+    },
+    {
+      "id": "knob",
+      "type": "single-choice",
+      "objectiveIds": [
+        "swing"
+      ],
+      "prompt": {
+        "vi": "Kéo núm lắc lên khi quạt đang chạy. Điều gì xảy ra?",
+        "en": "You pull the swing knob up while the fan runs. What happens?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Bánh vít dừng, cánh quay nhanh hơn",
+            "en": "The worm wheel stops and the blades speed up"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Cả động cơ dừng lại",
+            "en": "The whole motor stops"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Bánh vít vẫn quay nhưng đầu quạt thôi lắc",
+            "en": "The worm wheel keeps turning but the head stops swinging"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": {
+        "vi": "Trục vít luôn kéo bánh vít. Chốt đã rời ra nên chuyển động không tới bánh răng và tay quay.",
+        "en": "The worm always drives the wheel. With the clutch lifted, motion no longer reaches the gear and crank."
+      }
+    },
+    {
+      "id": "ratio",
+      "type": "single-choice",
+      "objectiveIds": [
+        "swing"
+      ],
+      "prompt": {
+        "vi": "Trục động cơ quay 144 vòng thì đầu quạt trong mô hình lắc được mấy lượt qua lại?",
+        "en": "How many full swings does the model’s head make in 144 shaft turns?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "2",
+            "en": "2"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "6",
+            "en": "6"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "72",
+            "en": "72"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": {
+        "vi": "Mỗi lượt cần 24 × 3 = 72 vòng trục, nên 144 vòng cho 2 lượt.",
+        "en": "Each swing takes 24 × 3 = 72 shaft turns, so 144 turns give 2 swings."
+      }
+    },
+    {
+      "id": "shaft",
+      "type": "single-choice",
+      "objectiveIds": [
+        "parts"
+      ],
+      "prompt": {
+        "vi": "Bộ phận nào nối cánh quạt với động cơ và mang cả trục vít ở đuôi?",
+        "en": "Which part joins the blades to the motor and also carries the worm on its tail?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "vi": "Stato",
+            "en": "The stator"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "vi": "Trục rôto",
+            "en": "The rotor shaft"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "vi": "Vỏ động cơ",
+            "en": "The motor housing"
+          }
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": {
+        "vi": "Một trục duy nhất đi xuyên qua động cơ: đầu trước gắn cánh, đầu sau gắn trục vít.",
+        "en": "A single shaft runs through the motor, with the blades at the front and the worm at the back."
+      }
+    }
+  ]
+}

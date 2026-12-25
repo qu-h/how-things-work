@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "electric-fan",
+  "slug": "electric-fan",
+  "courseId": "mechanics",
+  "moduleId": "machines",
+  "order": 1,
+  "title": {
+    "vi": "Bên trong chiếc quạt điện",
+    "en": "Inside an electric fan"
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 15,
+  "prerequisites": [],
+  "renderer": "3d",
+  "simulationId": "electric-fan",
+  "parameters": [
+    {
+      "id": "speed",
+      "type": "select",
+      "label": { "vi": "Số quạt", "en": "Speed" },
+      "options": [
+        { "value": "off", "label": { "vi": "0 · Tắt", "en": "0 · Off" } },
+        { "value": "low", "label": { "vi": "1 · Nhẹ", "en": "1 · Low" } },
+        { "value": "medium", "label": { "vi": "2 · Vừa", "en": "2 · Medium" } },
+        { "value": "high", "label": { "vi": "3 · Mạnh", "en": "3 · High" } }
+      ],
+      "default": "high"
+    },
+    {
+      "id": "oscillate",
+      "type": "toggle",
+      "label": { "vi": "Lắc", "en": "Swing" },
+      "default": true
+    },
+    {
+      "id": "capacitor",
+      "type": "toggle",
+      "label": { "vi": "Tụ điện còn tốt", "en": "Working capacitor" },
+      "default": true
+    }
+  ],
+  "steps": ["overview", "parts", "circuit", "field", "swing"],
+  "learningObjectives": [
+    {
+      "id": "parts",
+      "text": {
+        "vi": "Kể tên các bộ phận chính của quạt và việc mỗi bộ phận làm.",
+        "en": "Name the main parts of a fan and what each one does."
+      }
+    },
+    {
+      "id": "motor",
+      "text": {
+        "vi": "Giải thích vì sao quạt cần tụ điện và cuộn phụ để tự khởi động.",
+        "en": "Explain why the fan needs a capacitor and an auxiliary winding to start."
+      }
+    },
+    {
+      "id": "swing",
+      "text": {
+        "vi": "Lần theo chuyển động từ trục động cơ tới đầu quạt đang lắc.",
+        "en": "Trace the motion from the motor shaft to the swinging head."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Tech Note 313: Single Phase Motors",
+      "publisher": "Michigan State University",
+      "url": "https://www.maec.msu.edu/application/files/1116/4555/7425/Tech_Note_313_Single_Phase_Motors.pdf",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Reliability and Mechanism Design: oscillating fan, SolidWorks Model",
+      "publisher": "University of Texas at Austin",
+      "url": "https://cloud.wikis.utexas.edu/wiki/spaces/RMD/pages/51053780/1+SolidWorks+Model",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "US4737701A: Tapped auxiliary winding for multi-speed operation of electric motor",
+      "publisher": "Google Patents",
+      "url": "https://patents.google.com/patent/US4737701",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "assets": [],
+  "reviewStatus": "draft"
+}
