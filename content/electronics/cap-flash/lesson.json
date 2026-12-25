@@ -7,8 +7,8 @@
   "moduleId": "capacitors",
   "order": 3,
   "title": {
-    "vi": "Vì sao đèn chỉ lóe lên khi nạp tụ?",
-    "en": "Why does the LED flash during charging?"
+    "vi": "Chỉ khi đang nạp",
+    "en": "Only while charging"
   },
   "difficulty": "beginner",
   "estimatedMinutes": 7,

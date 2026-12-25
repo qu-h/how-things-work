@@ -7,7 +7,7 @@
   "moduleId": "getting-started",
   "order": 3,
   "title": {
-    "vi": "Điều khiển LED bằng nút nhấn",
+    "vi": "Nhấn nút",
     "en": "Push a button"
   },
   "difficulty": "beginner",

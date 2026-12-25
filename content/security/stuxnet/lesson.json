@@ -7,8 +7,8 @@
   "moduleId": "infrastructure",
   "order": 5,
   "title": {
-    "vi": "Stuxnet và màn hình đánh lừa người vận hành",
-    "en": "Stuxnet and the Misleading Display"
+    "vi": "Stuxnet",
+    "en": "Stuxnet"
   },
   "difficulty": "intermediate",
   "estimatedMinutes": 13,

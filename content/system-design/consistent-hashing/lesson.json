@@ -7,7 +7,7 @@
   "moduleId": "data-storage",
   "order": 6,
   "title": {
-    "vi": "Băm nhất quán",
+    "vi": "Consistent hashing",
     "en": "Consistent Hashing"
   },
   "difficulty": "intermediate",

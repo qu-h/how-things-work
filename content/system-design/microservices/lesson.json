@@ -7,7 +7,7 @@
   "moduleId": "architecture",
   "order": 1,
   "title": {
-    "vi": "Kiến trúc nguyên khối và vi dịch vụ",
+    "vi": "Monolith hay microservice",
     "en": "Monolith vs Microservices"
   },
   "difficulty": "intermediate",

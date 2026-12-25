@@ -7,7 +7,7 @@
   "moduleId": "whole-systems",
   "order": 4,
   "title": {
-    "vi": "Thiết kế hệ thống trò chuyện",
+    "vi": "Thiết kế một hệ thống chat",
     "en": "Design a Chat System"
   },
   "difficulty": "advanced",

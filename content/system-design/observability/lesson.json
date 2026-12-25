@@ -7,7 +7,7 @@
   "moduleId": "reliability",
   "order": 4,
   "title": {
-    "vi": "Khả năng quan sát hệ thống",
+    "vi": "Khả năng quan sát",
     "en": "Observability"
   },
   "difficulty": "intermediate",

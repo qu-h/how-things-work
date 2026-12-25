@@ -7,8 +7,8 @@
   "moduleId": "timer-555",
   "order": 3,
   "title": {
-    "vi": "Mạch tạo âm dùng 555",
-    "en": "555 tone generator"
+    "vi": "Bộ tạo âm",
+    "en": "Tone generator"
   },
   "difficulty": "beginner",
   "estimatedMinutes": 6,

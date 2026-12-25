@@ -7,7 +7,7 @@
   "moduleId": "communication",
   "order": 2,
   "title": {
-    "vi": "Hàng đợi thông điệp",
+    "vi": "Hàng đợi tin nhắn",
     "en": "Message Queues"
   },
   "difficulty": "beginner",

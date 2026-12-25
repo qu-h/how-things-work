@@ -7,7 +7,7 @@
   "moduleId": "timer-555",
   "order": 4,
   "title": {
-    "vi": "Điều chỉnh độ sáng bằng PWM",
+    "vi": "Bộ chỉnh sáng PWM",
     "en": "PWM dimmer"
   },
   "difficulty": "beginner",

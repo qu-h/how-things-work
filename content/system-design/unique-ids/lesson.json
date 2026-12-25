@@ -7,7 +7,7 @@
   "moduleId": "data-storage",
   "order": 7,
   "title": {
-    "vi": "Mã định danh duy nhất ở quy mô lớn",
+    "vi": "ID duy nhất ở quy mô lớn",
     "en": "Unique IDs at Scale"
   },
   "difficulty": "intermediate",

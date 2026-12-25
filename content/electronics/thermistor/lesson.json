@@ -7,8 +7,8 @@
   "moduleId": "sensors",
   "order": 3,
   "title": {
-    "vi": "Cảm biến nhiệt độ dùng nhiệt điện trở",
-    "en": "Temperature sensing with a thermistor"
+    "vi": "Cảm biến nhiệt độ",
+    "en": "Temperature sensor"
   },
   "difficulty": "beginner",
   "estimatedMinutes": 7,

@@ -7,8 +7,8 @@
   "moduleId": "https-web",
   "order": 4,
   "title": {
-    "vi": "Giả mạo phản hồi DNS",
-    "en": "DNS spoofing"
+    "vi": "Làm giả danh bạ của Internet",
+    "en": "Forging the Internet’s Phone Book"
   },
   "difficulty": "intermediate",
   "estimatedMinutes": 12,

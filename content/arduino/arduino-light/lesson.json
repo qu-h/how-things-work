@@ -7,8 +7,8 @@
   "moduleId": "inputs",
   "order": 1,
   "title": {
-    "vi": "Đèn ngủ dùng quang trở",
-    "en": "A night light with a photoresistor"
+    "vi": "Cảm nhận ánh sáng",
+    "en": "Sense light"
   },
   "difficulty": "beginner",
   "estimatedMinutes": 12,

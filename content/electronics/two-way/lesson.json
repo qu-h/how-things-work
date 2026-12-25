@@ -7,8 +7,8 @@
   "moduleId": "switches",
   "order": 4,
   "title": {
-    "vi": "Điều khiển đèn từ hai nơi",
-    "en": "Two-way switching"
+    "vi": "Công tắc hai chiều",
+    "en": "Two-way switch"
   },
   "difficulty": "beginner",
   "estimatedMinutes": 7,

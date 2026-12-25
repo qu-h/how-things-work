@@ -7,7 +7,7 @@
   "moduleId": "post-quantum",
   "order": 1,
   "title": {
-    "vi": "Mạng điểm",
+    "vi": "Lưới",
     "en": "Lattices"
   },
   "difficulty": "intermediate",

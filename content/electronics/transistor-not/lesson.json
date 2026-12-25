@@ -7,8 +7,8 @@
   "moduleId": "transistors",
   "order": 6,
   "title": {
-    "vi": "Cổng đảo NOT dùng transistor",
-    "en": "A transistor NOT gate"
+    "vi": "Đảo ngược: NOT",
+    "en": "Turn it round: NOT"
   },
   "difficulty": "beginner",
   "estimatedMinutes": 7,

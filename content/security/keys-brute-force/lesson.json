@@ -7,8 +7,8 @@
   "moduleId": "secret-codes",
   "order": 2,
   "title": {
-    "vi": "Khóa bí mật và không gian khóa",
-    "en": "Secret keys and key spaces"
+    "vi": "Khóa và vét cạn",
+    "en": "Keys & Brute Force"
   },
   "difficulty": "beginner",
   "estimatedMinutes": 11,

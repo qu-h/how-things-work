@@ -7,7 +7,7 @@
   "moduleId": "getting-started",
   "order": 2,
   "title": {
-    "vi": "Lập trình LED nhấp nháy",
+    "vi": "Nháy đèn LED",
     "en": "Blink an LED"
   },
   "difficulty": "beginner",

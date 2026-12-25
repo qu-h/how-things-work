@@ -7,7 +7,7 @@
   "moduleId": "ai-age",
   "order": 4,
   "title": {
-    "vi": "Chèn chỉ dẫn vào ngữ cảnh AI",
+    "vi": "Prompt injection",
     "en": "Prompt Injection"
   },
   "difficulty": "intermediate",

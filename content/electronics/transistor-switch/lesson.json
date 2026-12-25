@@ -7,8 +7,8 @@
   "moduleId": "transistors",
   "order": 2,
   "title": {
-    "vi": "Transistor làm công tắc",
-    "en": "Using a transistor as a switch"
+    "vi": "Công tắc dòng điện",
+    "en": "A current switch"
   },
   "difficulty": "beginner",
   "estimatedMinutes": 7,

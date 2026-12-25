@@ -7,7 +7,7 @@
   "moduleId": "resistors",
   "order": 6,
   "title": {
-    "vi": "Biến trở điều chỉnh độ sáng",
+    "vi": "Biến trở",
     "en": "Variable resistor"
   },
   "difficulty": "beginner",

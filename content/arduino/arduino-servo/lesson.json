@@ -7,7 +7,7 @@
   "moduleId": "sound-motion",
   "order": 4,
   "title": {
-    "vi": "Quét góc bằng servo",
+    "vi": "Quay servo",
     "en": "Sweep a servo"
   },
   "difficulty": "beginner",

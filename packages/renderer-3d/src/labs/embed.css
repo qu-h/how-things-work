@@ -1,0 +1,7 @@
+/* A lab brings its own page styles: undo the reset and element rules of the site first. Drawings keep their attributes. */
+.lab :where(:not(svg, svg *, img, canvas)) { all: revert; }
+.lab :where(img, canvas) { display: revert; max-width: none; height: revert; vertical-align: revert; }
+.lab :where(svg) { vertical-align: revert; }
+.lab.lab { position: relative; height: 100dvh; color-scheme: light; line-height: normal; }
+.lab.lab.compact { height: auto; min-height: 100dvh; overflow: visible; }
+.lab .brand-text h1 a { color: inherit; text-decoration: none; }

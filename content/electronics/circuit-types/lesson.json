@@ -7,8 +7,8 @@
   "moduleId": "basics",
   "order": 4,
   "title": {
-    "vi": "Sáu kiểu mạch điện",
-    "en": "Six circuit configurations"
+    "vi": "Các loại mạch",
+    "en": "Types of circuit"
   },
   "difficulty": "beginner",
   "estimatedMinutes": 8,

@@ -7,7 +7,7 @@
   "moduleId": "transistors",
   "order": 3,
   "title": {
-    "vi": "Hệ số khuếch đại dòng điện",
+    "vi": "Hệ số khuếch đại dòng",
     "en": "Current gain"
   },
   "difficulty": "beginner",

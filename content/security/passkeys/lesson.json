@@ -7,7 +7,7 @@
   "moduleId": "identity",
   "order": 4,
   "title": {
-    "vi": "Khóa truy cập",
+    "vi": "Passkey",
     "en": "Passkeys"
   },
   "difficulty": "beginner",

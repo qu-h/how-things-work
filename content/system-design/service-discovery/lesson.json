@@ -7,7 +7,7 @@
   "moduleId": "architecture",
   "order": 2,
   "title": {
-    "vi": "Khám phá dịch vụ và cổng API",
+    "vi": "Khám phá dịch vụ & gateway",
     "en": "Service Discovery & Gateways"
   },
   "difficulty": "intermediate",

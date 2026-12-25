@@ -7,7 +7,7 @@
   "moduleId": "ai-age",
   "order": 2,
   "title": {
-    "vi": "AI hỗ trợ tìm và sửa lỗi",
+    "vi": "AI săn lỗi",
     "en": "AI Bug Hunters"
   },
   "difficulty": "intermediate",

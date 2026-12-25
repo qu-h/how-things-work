@@ -7,8 +7,8 @@
   "moduleId": "secret-codes",
   "order": 3,
   "title": {
-    "vi": "Chim cánh cụt ECB",
-    "en": "The ECB penguin"
+    "vi": "Chú chim cánh cụt ECB",
+    "en": "The ECB Penguin"
   },
   "difficulty": "intermediate",
   "estimatedMinutes": 12,

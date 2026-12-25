@@ -7,8 +7,8 @@
   "moduleId": "switches",
   "order": 3,
   "title": {
-    "vi": "Phép VÀ và HOẶC với công tắc",
-    "en": "AND and OR with switches"
+    "vi": "AND & OR",
+    "en": "AND & OR"
   },
   "difficulty": "beginner",
   "estimatedMinutes": 7,

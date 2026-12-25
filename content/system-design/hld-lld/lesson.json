@@ -7,7 +7,7 @@
   "moduleId": "whole-systems",
   "order": 1,
   "title": {
-    "vi": "Thiết kế tổng thể và thiết kế chi tiết",
+    "vi": "HLD & LLD",
     "en": "HLD & LLD"
   },
   "difficulty": "beginner",

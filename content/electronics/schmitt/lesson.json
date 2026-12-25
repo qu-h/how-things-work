@@ -7,8 +7,8 @@
   "moduleId": "op-amps",
   "order": 5,
   "title": {
-    "vi": "Mạch Schmitt và hiện tượng trễ",
-    "en": "Hysteresis in a Schmitt trigger"
+    "vi": "Trễ (mạch Schmitt trigger)",
+    "en": "Hysteresis (Schmitt trigger)"
   },
   "difficulty": "beginner",
   "estimatedMinutes": 10,

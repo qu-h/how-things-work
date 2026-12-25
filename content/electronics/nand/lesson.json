@@ -7,8 +7,8 @@
   "moduleId": "digital-logic",
   "order": 2,
   "title": {
-    "vi": "Dựng các cổng logic từ NAND",
-    "en": "Building logic gates with NAND"
+    "vi": "NAND dựng nên mọi thứ",
+    "en": "NAND builds everything"
   },
   "difficulty": "beginner",
   "estimatedMinutes": 8,

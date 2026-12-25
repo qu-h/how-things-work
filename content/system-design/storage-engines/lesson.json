@@ -7,7 +7,7 @@
   "moduleId": "data-storage",
   "order": 3,
   "title": {
-    "vi": "Bộ máy lưu trữ",
+    "vi": "Storage engine",
     "en": "Storage Engines"
   },
   "difficulty": "intermediate",

@@ -7,7 +7,7 @@
   "moduleId": "data-storage",
   "order": 10,
   "title": {
-    "vi": "Giao dịch và mức cô lập",
+    "vi": "Giao dịch & cô lập",
     "en": "Transactions & Isolation"
   },
   "difficulty": "intermediate",

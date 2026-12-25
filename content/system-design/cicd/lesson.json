@@ -7,7 +7,7 @@
   "moduleId": "shipping",
   "order": 2,
   "title": {
-    "vi": "CI/CD và triển khai phần mềm",
+    "vi": "CI/CD & triển khai",
     "en": "CI/CD & Deployments"
   },
   "difficulty": "intermediate",

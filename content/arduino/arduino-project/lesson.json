@@ -7,8 +7,8 @@
   "moduleId": "projects",
   "order": 1,
   "title": {
-    "vi": "Lắp cảm biến đỗ xe với ba đèn báo",
-    "en": "Build a three-light parking sensor"
+    "vi": "Làm một dự án",
+    "en": "Build a project"
   },
   "difficulty": "beginner",
   "estimatedMinutes": 12,

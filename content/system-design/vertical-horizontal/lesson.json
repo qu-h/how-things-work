@@ -7,8 +7,8 @@
   "moduleId": "scaling",
   "order": 1,
   "title": {
-    "vi": "Mở rộng theo chiều dọc và chiều ngang",
-    "en": "Vertical vs Horizontal"
+    "vi": "Mở rộng theo chiều dọc hay chiều ngang",
+    "en": "Vertical vs Horizontal Scaling"
   },
   "difficulty": "beginner",
   "estimatedMinutes": 15,

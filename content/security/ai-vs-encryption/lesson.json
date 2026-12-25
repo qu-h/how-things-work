@@ -7,8 +7,8 @@
   "moduleId": "ai-age",
   "order": 1,
   "title": {
-    "vi": "AI có thể phá mã không?",
-    "en": "Can AI break encryption?"
+    "vi": "AI phá được mã hóa không?",
+    "en": "Can AI Break Encryption?"
   },
   "difficulty": "beginner",
   "estimatedMinutes": 10,

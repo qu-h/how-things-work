@@ -7,7 +7,7 @@
   "moduleId": "resistors",
   "order": 4,
   "title": {
-    "vi": "Các giá trị điện trở chuẩn (E12)",
+    "vi": "Giá trị chuẩn (E12)",
     "en": "Standard values (E12)"
   },
   "difficulty": "beginner",

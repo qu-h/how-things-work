@@ -7,7 +7,7 @@
   "moduleId": "post-quantum",
   "order": 5,
   "title": {
-    "vi": "Tin nhắn và SSH hậu lượng tử",
+    "vi": "Chat và SSH hậu lượng tử",
     "en": "Post-Quantum Chat & SSH"
   },
   "difficulty": "intermediate",

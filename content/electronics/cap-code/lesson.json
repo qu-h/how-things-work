@@ -7,8 +7,8 @@
   "moduleId": "capacitors",
   "order": 7,
   "title": {
-    "vi": "Đọc mã điện dung trên tụ",
-    "en": "Reading a capacitor code"
+    "vi": "Đọc mã",
+    "en": "Reading the code"
   },
   "difficulty": "beginner",
   "estimatedMinutes": 7,

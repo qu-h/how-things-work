@@ -7,8 +7,8 @@
   "moduleId": "architecture",
   "order": 3,
   "title": {
-    "vi": "Saga và giao dịch phân tán",
-    "en": "Sagas and distributed transactions"
+    "vi": "Saga & giao dịch phân tán",
+    "en": "Sagas & Distributed Transactions"
   },
   "difficulty": "advanced",
   "estimatedMinutes": 13,

@@ -7,8 +7,8 @@
   "moduleId": "digital-logic",
   "order": 4,
   "title": {
-    "vi": "Chốt NAND ghi nhớ một bit",
-    "en": "A NAND latch remembers one bit"
+    "vi": "Mạch chốt biết ghi nhớ",
+    "en": "A latch that remembers"
   },
   "difficulty": "beginner",
   "estimatedMinutes": 8,

@@ -7,7 +7,7 @@
   "moduleId": "wifi",
   "order": 2,
   "title": {
-    "vi": "WEP và những lỗi thiết kế",
+    "vi": "WEP: hỏng từ thiết kế",
     "en": "WEP: Broken by Design"
   },
   "difficulty": "intermediate",

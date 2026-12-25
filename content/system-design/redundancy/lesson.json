@@ -7,7 +7,7 @@
   "moduleId": "reliability",
   "order": 1,
   "title": {
-    "vi": "Dự phòng và chuyển đổi khi gặp sự cố",
+    "vi": "Dự phòng & failover",
     "en": "Redundancy & Failover"
   },
   "difficulty": "intermediate",

@@ -7,7 +7,7 @@
   "moduleId": "stakes",
   "order": 1,
   "title": {
-    "vi": "Mật mã bảo vệ những gì?",
+    "vi": "Những gì chạy trên mật mã",
     "en": "What Runs on Cryptography"
   },
   "difficulty": "beginner",

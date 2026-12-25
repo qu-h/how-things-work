@@ -7,8 +7,8 @@
   "moduleId": "architecture",
   "order": 4,
   "title": {
-    "vi": "Xử lý theo lô và theo luồng",
-    "en": "Batch and stream processing"
+    "vi": "Xử lý theo lô & luồng",
+    "en": "Batch & Stream Processing"
   },
   "difficulty": "intermediate",
   "estimatedMinutes": 15,

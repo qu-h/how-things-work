@@ -1,0 +1,10 @@
+/* Adjustments for embedding the player in How Things Work. */
+.step-player { min-height: 100dvh; overflow-wrap: normal; }
+.step-player .step-player__loading { padding: 24px; }
+.step-player[data-layout="stack"] { overflow: visible; }
+body:has(.step-player.is-drawer), body:has(.step-player.has-full) { overflow: hidden; }
+.step-player a.nav__item { color: inherit; text-decoration: none; }
+/* The site offers two languages instead of the source's 22. */
+.step-player .lang__menu { width: 280px; }
+.step-player .lang__grid { grid-template: none; grid-auto-flow: row; }
+.step-player a.lang__item { color: inherit; text-decoration: none; }

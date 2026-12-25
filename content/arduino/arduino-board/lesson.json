@@ -7,8 +7,8 @@
   "moduleId": "getting-started",
   "order": 1,
   "title": {
-    "vi": "Làm quen với bo mạch Arduino Uno",
-    "en": "Meet the Arduino Uno"
+    "vi": "Làm quen với bo mạch",
+    "en": "Meet the board"
   },
   "difficulty": "beginner",
   "estimatedMinutes": 7,

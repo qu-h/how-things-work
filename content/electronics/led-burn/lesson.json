@@ -7,8 +7,8 @@
   "moduleId": "leds-diodes",
   "order": 3,
   "title": {
-    "vi": "Khi dòng qua LED quá lớn",
-    "en": "LED overcurrent"
+    "vi": "Dòng điện quá lớn",
+    "en": "Too much current"
   },
   "difficulty": "beginner",
   "estimatedMinutes": 7,

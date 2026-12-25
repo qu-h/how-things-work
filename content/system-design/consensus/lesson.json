@@ -7,8 +7,8 @@
   "moduleId": "data-storage",
   "order": 9,
   "title": {
-    "vi": "Đồng thuận và bầu nút lãnh đạo",
-    "en": "Consensus & Leaders"
+    "vi": "Đồng thuận & bầu leader",
+    "en": "Consensus & Leader Election"
   },
   "difficulty": "advanced",
   "estimatedMinutes": 14,

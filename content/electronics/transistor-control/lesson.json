@@ -7,8 +7,8 @@
   "moduleId": "transistors",
   "order": 1,
   "title": {
-    "vi": "Điều khiển dòng điện bằng transistor",
-    "en": "Controlling current with a transistor"
+    "vi": "Điều khiển dòng điện",
+    "en": "Current control"
   },
   "difficulty": "beginner",
   "estimatedMinutes": 7,

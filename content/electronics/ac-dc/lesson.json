@@ -7,8 +7,8 @@
   "moduleId": "basics",
   "order": 6,
   "title": {
-    "vi": "Dòng điện một chiều và xoay chiều",
-    "en": "Direct and alternating current"
+    "vi": "Xoay chiều và một chiều",
+    "en": "AC and DC"
   },
   "difficulty": "beginner",
   "estimatedMinutes": 8,

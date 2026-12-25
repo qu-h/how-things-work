@@ -7,8 +7,8 @@
   "moduleId": "inputs",
   "order": 2,
   "title": {
-    "vi": "Đo khoảng cách bằng siêu âm",
-    "en": "Measure distance with ultrasound"
+    "vi": "Đọc cảm biến",
+    "en": "Read a sensor"
   },
   "difficulty": "beginner",
   "estimatedMinutes": 12,

@@ -7,7 +7,7 @@
   "moduleId": "breaking-software",
   "order": 2,
   "title": {
-    "vi": "Chèn mã vào trang web (XSS)",
+    "vi": "Tấn công XSS",
     "en": "Cross-Site Scripting"
   },
   "difficulty": "beginner",

@@ -31,20 +31,21 @@ test("course is reachable from the catalog", async ({ page }) => {
   await page.getByRole("main").getByRole("link", { name: /Điện tử/ }).click();
   await expect(page).toHaveURL(new RegExp(`${course}$`));
   await expectHeading(page, /Điện tử/);
-  await expect(page.getByRole("main").getByRole("link", { name: /Định luật Ohm/i })).toBeVisible();
+  await expect(page.getByRole("main").getByRole("link", { name: /Vôn, ampe & ôm/ })).toBeVisible();
 });
 
 test("lesson opens through navigation and as a static deep link", async ({ page }) => {
   await requireExport(page, course);
   await requireExport(page, lesson);
   await page.goto(course);
-  await page.getByRole("main").getByRole("link", { name: /Định luật Ohm/i }).click();
+  await page.getByRole("main").getByRole("link", { name: /Vôn, ampe & ôm/ }).click();
   await expect(page).toHaveURL(new RegExp(`${lesson}$`));
-  await expectHeading(page, /Định luật Ohm/i);
+  await expect(page).toHaveTitle(/Vôn, ampe & ôm/);
+  await expect(page.locator(".lab #app")).toBeAttached();
   const response = await page.reload();
   expect(response?.ok()).toBe(true);
-  await expectHeading(page, /Định luật Ohm/i);
-  await expect(page.getByText("I = 50 mA", { exact: true })).toBeVisible();
+  await expect(page).toHaveTitle(/Vôn, ampe & ôm/);
+  await expect(page.locator(".lab #app")).toBeAttached();
 });
 
 test("locale switch translates the catalog and marks the active language", async ({ page }) => {

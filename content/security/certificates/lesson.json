@@ -7,7 +7,7 @@
   "moduleId": "https-web",
   "order": 2,
   "title": {
-    "vi": "Chứng chỉ và tổ chức cấp chứng chỉ",
+    "vi": "Chứng chỉ và CA",
     "en": "Certificates & Authorities"
   },
   "difficulty": "intermediate",

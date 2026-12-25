@@ -7,7 +7,7 @@
   "moduleId": "communication",
   "order": 3,
   "title": {
-    "vi": "Phát và đăng ký sự kiện",
+    "vi": "Pub/Sub & sự kiện",
     "en": "Pub/Sub & Events"
   },
   "difficulty": "intermediate",

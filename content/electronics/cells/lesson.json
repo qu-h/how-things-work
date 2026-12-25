@@ -7,8 +7,8 @@
   "moduleId": "basics",
   "order": 5,
   "title": {
-    "vi": "Ghép pin nối tiếp và song song",
-    "en": "Cells in series and parallel"
+    "vi": "Pin: nối tiếp & song song",
+    "en": "Batteries: series & parallel"
   },
   "difficulty": "beginner",
   "estimatedMinutes": 8,

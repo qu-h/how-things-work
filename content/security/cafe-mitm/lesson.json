@@ -7,8 +7,8 @@
   "moduleId": "wifi",
   "order": 5,
   "title": {
-    "vi": "Ai ở giữa khi dùng Wi-Fi công cộng?",
-    "en": "Who’s in the middle on public Wi-Fi?"
+    "vi": "Kẻ tấn công ở quán",
+    "en": "The Café Attacker"
   },
   "difficulty": "beginner",
   "estimatedMinutes": 12,

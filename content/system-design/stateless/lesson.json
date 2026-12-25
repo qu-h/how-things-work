@@ -7,7 +7,7 @@
   "moduleId": "scaling",
   "order": 3,
   "title": {
-    "vi": "Dịch vụ không lưu trạng thái cục bộ",
+    "vi": "Dịch vụ phi trạng thái",
     "en": "Stateless Services"
   },
   "difficulty": "beginner",

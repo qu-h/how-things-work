@@ -7,7 +7,7 @@
   "moduleId": "communication",
   "order": 1,
   "title": {
-    "vi": "API với REST, RPC và GraphQL",
+    "vi": "REST, RPC & GraphQL",
     "en": "REST, RPC & GraphQL"
   },
   "difficulty": "beginner",

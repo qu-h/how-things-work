@@ -7,7 +7,7 @@
   "moduleId": "secret-codes",
   "order": 5,
   "title": {
-    "vi": "Dấu niêm phong phát hiện sửa đổi",
+    "vi": "Dấu niêm phong",
     "en": "Tamper Seals"
   },
   "difficulty": "intermediate",

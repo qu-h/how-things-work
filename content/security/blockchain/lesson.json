@@ -7,7 +7,7 @@
   "moduleId": "cryptocurrency",
   "order": 2,
   "title": {
-    "vi": "Khối và bằng chứng công việc",
+    "vi": "Khối và proof of work",
     "en": "Blocks & Proof of Work"
   },
   "difficulty": "beginner",

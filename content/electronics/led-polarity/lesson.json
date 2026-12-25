@@ -7,8 +7,8 @@
   "moduleId": "leds-diodes",
   "order": 1,
   "title": {
-    "vi": "Chiều mắc LED",
-    "en": "LED polarity"
+    "vi": "Chỉ một chiều",
+    "en": "One way only"
   },
   "difficulty": "beginner",
   "estimatedMinutes": 7,

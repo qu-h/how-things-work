@@ -7,7 +7,7 @@
   "moduleId": "infrastructure",
   "order": 1,
   "title": {
-    "vi": "Chiếm tuyến trên bản đồ Internet",
+    "vi": "Chiếm bản đồ Internet",
     "en": "Hijacking the Internet’s Map"
   },
   "difficulty": "intermediate",

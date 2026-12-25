@@ -7,8 +7,8 @@
   "moduleId": "sensors",
   "order": 1,
   "title": {
-    "vi": "Đo điện trở của cảm biến ánh sáng",
-    "en": "Measuring a light sensor"
+    "vi": "Cảm biến ánh sáng",
+    "en": "Light sensor"
   },
   "difficulty": "beginner",
   "estimatedMinutes": 7,

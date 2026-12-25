@@ -39,7 +39,7 @@ export default async function CoursePage(props: Props) {
       </Link>
       <h1 className="my-6 text-4xl font-bold">{course.title[locale]}</h1>
       {!!sheets.length && <Card className="mb-5 max-w-3xl">
-        <h2 className="text-2xl font-bold">{vi ? "Bảng tra cứu" : "Cheatsheets"}</h2>
+        <h2 id="cheatsheets" className="text-2xl font-bold">{vi ? "Bảng tra cứu" : "Cheatsheets"}</h2>
         <ul className="divide-y divide-line">{sheets.map(sheet => <li key={sheet.id} className="py-3">
           <Link className="inline-block py-2 font-semibold text-accent underline"
             href={`/${locale}/courses/${course.slug}/cheatsheets/${sheet.id}/`}>{sheet.title[locale]}</Link>
@@ -48,7 +48,7 @@ export default async function CoursePage(props: Props) {
       </Card>}
       {courseOutline(course, manifests).map(module => (
         <Card className="mb-5 max-w-3xl" key={module.id}>
-          <h2 className="text-2xl font-bold">{module.title[locale]}</h2>
+          <h2 id={module.id} className="text-2xl font-bold">{module.title[locale]}</h2>
           <ol className="divide-y divide-line">
             {module.lessons.map(lesson => (
               <li key={lesson.id} className="py-3">

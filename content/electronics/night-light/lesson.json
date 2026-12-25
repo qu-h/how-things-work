@@ -7,8 +7,8 @@
   "moduleId": "sensors",
   "order": 2,
   "title": {
-    "vi": "Đèn đêm tự bật khi trời tối",
-    "en": "A night light that switches on at dusk"
+    "vi": "Đèn ngủ",
+    "en": "Night light"
   },
   "difficulty": "beginner",
   "estimatedMinutes": 7,

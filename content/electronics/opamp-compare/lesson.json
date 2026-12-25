@@ -7,7 +7,7 @@
   "moduleId": "op-amps",
   "order": 1,
   "title": {
-    "vi": "So sánh điện áp bằng op-amp",
+    "vi": "Op-amp so sánh",
     "en": "An op-amp compares"
   },
   "difficulty": "beginner",

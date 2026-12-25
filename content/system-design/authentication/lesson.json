@@ -7,7 +7,7 @@
   "moduleId": "security",
   "order": 1,
   "title": {
-    "vi": "Xác thực danh tính",
+    "vi": "Xác thực",
     "en": "Authentication"
   },
   "difficulty": "beginner",

@@ -7,8 +7,8 @@
   "moduleId": "wifi",
   "order": 1,
   "title": {
-    "vi": "Wi-Fi hoạt động thế nào? Ai có thể nghe thấy?",
-    "en": "How Wi-Fi Works: Radio Anyone Can Hear"
+    "vi": "Sóng ai cũng nghe",
+    "en": "Radio Anyone Can Hear"
   },
   "difficulty": "beginner",
   "estimatedMinutes": 11,

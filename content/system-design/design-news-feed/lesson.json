@@ -7,7 +7,7 @@
   "moduleId": "whole-systems",
   "order": 3,
   "title": {
-    "vi": "Thiết kế bảng tin",
+    "vi": "Thiết kế news feed",
     "en": "Design a News Feed"
   },
   "difficulty": "intermediate",

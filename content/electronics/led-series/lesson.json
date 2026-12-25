@@ -7,7 +7,7 @@
   "moduleId": "leds-diodes",
   "order": 7,
   "title": {
-    "vi": "LED mắc nối tiếp",
+    "vi": "LED nối tiếp",
     "en": "LEDs in series"
   },
   "difficulty": "beginner",

@@ -7,7 +7,7 @@
   "moduleId": "reliability",
   "order": 2,
   "title": {
-    "vi": "Giới hạn tốc độ yêu cầu",
+    "vi": "Giới hạn tốc độ",
     "en": "Rate Limiting"
   },
   "difficulty": "intermediate",

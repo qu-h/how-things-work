@@ -7,8 +7,8 @@
   "moduleId": "inputs",
   "order": 3,
   "title": {
-    "vi": "Đo nhiệt độ và điều khiển quạt",
-    "en": "Measure temperature and control a fan"
+    "vi": "Cảm nhận nhiệt",
+    "en": "Sense heat"
   },
   "difficulty": "beginner",
   "estimatedMinutes": 12,

@@ -7,8 +7,8 @@
   "moduleId": "timer-555",
   "order": 1,
   "title": {
-    "vi": "Tạo một xung với 555 đơn ổn",
-    "en": "A one-shot pulse with the monostable 555"
+    "vi": "Hẹn giờ một xung",
+    "en": "One-shot timer"
   },
   "difficulty": "beginner",
   "estimatedMinutes": 8,

@@ -7,8 +7,8 @@
   "moduleId": "capacitors",
   "order": 4,
   "title": {
-    "vi": "Hai tụ điện nối tiếp và song song",
-    "en": "Two capacitors in series and parallel"
+    "vi": "Nối tiếp & song song",
+    "en": "In series & parallel"
   },
   "difficulty": "beginner",
   "estimatedMinutes": 7,

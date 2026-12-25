@@ -7,8 +7,8 @@
   "moduleId": "basics",
   "order": 3,
   "title": {
-    "vi": "Định luật Ohm",
-    "en": "Ohm's Law"
+    "vi": "Vôn, ampe & ôm",
+    "en": "Volts, amps & ohms"
   },
   "difficulty": "beginner",
   "estimatedMinutes": 10,

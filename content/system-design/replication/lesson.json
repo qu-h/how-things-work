@@ -7,7 +7,7 @@
   "moduleId": "data-storage",
   "order": 4,
   "title": {
-    "vi": "Nhân bản dữ liệu",
+    "vi": "Sao chép dữ liệu",
     "en": "Replication"
   },
   "difficulty": "beginner",

@@ -29,16 +29,18 @@ it("omits reserved lessons and incomplete translations without losing the next l
 it("exports all visible slugs and compiles both local translations", async () => {
   vi.stubEnv("HTW_PREVIEW_DRAFTS", "true");
   const { lessons } = catalog();
-  expect(generateStaticParams()).toContainEqual({ lessonId: "ohms-law" });
+  // Each call reads the whole content tree, so ask once.
+  const params = generateStaticParams();
+  expect(params).toContainEqual({ lessonId: "ohms-law" });
   for (const { manifest, translations } of lessons) {
-    expect(generateStaticParams()).toContainEqual({ lessonId: manifest.slug });
+    expect(params).toContainEqual({ lessonId: manifest.slug });
     for (const source of Object.values(translations)) {
       expect(renderToStaticMarkup(await renderTheory(source))).toContain("<article");
     }
   }
   vi.stubEnv("HTW_PREVIEW_DRAFTS", "false");
   expect(catalog().lessons.every(l => l.manifest.reviewStatus !== "draft")).toBe(true);
-});
+}, 60_000);
 
 it("renders GFM and math while rejecting code", async () => {
   const html = renderToStaticMarkup(await renderTheory("~~old~~ and $x^2$"));

@@ -7,7 +7,7 @@
   "moduleId": "post-quantum",
   "order": 3,
   "title": {
-    "vi": "TLS hậu lượng tử với X25519MLKEM768",
+    "vi": "X25519MLKEM768: TLS hậu lượng tử",
     "en": "X25519MLKEM768: Post-Quantum TLS"
   },
   "difficulty": "intermediate",

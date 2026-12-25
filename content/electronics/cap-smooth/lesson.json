@@ -7,8 +7,8 @@
   "moduleId": "capacitors",
   "order": 5,
   "title": {
-    "vi": "Làm phẳng điện áp sau chỉnh lưu",
-    "en": "Smoothing a rectified voltage"
+    "vi": "Làm phẳng",
+    "en": "Smoothing"
   },
   "difficulty": "beginner",
   "estimatedMinutes": 7,

@@ -7,8 +7,8 @@
   "moduleId": "digital-logic",
   "order": 3,
   "title": {
-    "vi": "Điện áp nào được đọc là 1?",
-    "en": "Which voltages count as 1?"
+    "vi": "Thế nào là 1",
+    "en": "What counts as a 1"
   },
   "difficulty": "beginner",
   "estimatedMinutes": 8,

@@ -5,7 +5,12 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./views/*": "./src/views/*/index.tsx"
+    "./views/*": "./src/views/*/index.tsx",
+    "./designed-to-scale": "./src/designed-to-scale/index.tsx",
+    "./designed-to-scale/lessons": "./src/designed-to-scale/lesson-ids.ts",
+    "./well-kept-secrets": "./src/well-kept-secrets/index.tsx",
+    "./well-kept-secrets/lessons": "./src/well-kept-secrets/lesson-ids.ts",
+    "./step-player": "./src/step-player/index.tsx"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",

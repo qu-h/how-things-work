@@ -7,8 +7,8 @@
   "moduleId": "timer-555",
   "order": 2,
   "title": {
-    "vi": "Mạch đa hài 555 và hệ số lấp đầy",
-    "en": "555 flasher and duty cycle"
+    "vi": "Đèn nháy và chu kỳ làm việc",
+    "en": "Flasher and duty cycle"
   },
   "difficulty": "beginner",
   "estimatedMinutes": 8,

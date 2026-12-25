@@ -7,8 +7,8 @@
   "moduleId": "leds-diodes",
   "order": 2,
   "title": {
-    "vi": "Màu LED và điện áp thuận",
-    "en": "LED colour and forward voltage"
+    "vi": "Màu sắc và vôn",
+    "en": "Colours and volts"
   },
   "difficulty": "beginner",
   "estimatedMinutes": 7,

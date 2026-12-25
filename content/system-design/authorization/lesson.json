@@ -7,7 +7,7 @@
   "moduleId": "security",
   "order": 2,
   "title": {
-    "vi": "Phân quyền truy cập",
+    "vi": "Phân quyền",
     "en": "Authorization"
   },
   "difficulty": "beginner",

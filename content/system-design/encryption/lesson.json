@@ -7,7 +7,7 @@
   "moduleId": "security",
   "order": 3,
   "title": {
-    "vi": "Mã hóa và quản lý bí mật",
+    "vi": "Mã hóa & bí mật",
     "en": "Encryption & Secrets"
   },
   "difficulty": "beginner",

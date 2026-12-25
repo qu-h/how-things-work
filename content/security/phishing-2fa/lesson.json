@@ -7,7 +7,7 @@
   "moduleId": "identity",
   "order": 3,
   "title": {
-    "vi": "Lừa đảo và xác thực hai yếu tố",
+    "vi": "Lừa đảo và 2FA",
     "en": "Phishing & Two-Factor"
   },
   "difficulty": "beginner",

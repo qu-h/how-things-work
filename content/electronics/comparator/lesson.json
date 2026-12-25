@@ -7,8 +7,8 @@
   "moduleId": "op-amps",
   "order": 4,
   "title": {
-    "vi": "Đèn ngủ dùng bộ so sánh",
-    "en": "A comparator night light"
+    "vi": "Đèn ngủ dùng mạch so sánh",
+    "en": "Comparator night light"
   },
   "difficulty": "beginner",
   "estimatedMinutes": 8,

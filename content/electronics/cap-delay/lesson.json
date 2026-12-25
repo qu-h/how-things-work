@@ -7,8 +7,8 @@
   "moduleId": "capacitors",
   "order": 6,
   "title": {
-    "vi": "Đèn hẹn giờ bằng tụ điện",
-    "en": "A capacitor timer for an LED"
+    "vi": "Hẹn giờ tắt",
+    "en": "Timed delay"
   },
   "difficulty": "beginner",
   "estimatedMinutes": 7,

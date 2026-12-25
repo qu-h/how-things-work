@@ -7,7 +7,7 @@
   "moduleId": "resistors",
   "order": 2,
   "title": {
-    "vi": "Đọc mã màu điện trở",
+    "vi": "Đọc mã màu",
     "en": "Read the colour code"
   },
   "difficulty": "beginner",

@@ -7,7 +7,7 @@
   "moduleId": "cryptocurrency",
   "order": 4,
   "title": {
-    "vi": "Cấu trúc giao dịch Bitcoin",
+    "vi": "Giải phẫu giao dịch Bitcoin",
     "en": "Anatomy of a Bitcoin Transaction"
   },
   "difficulty": "intermediate",

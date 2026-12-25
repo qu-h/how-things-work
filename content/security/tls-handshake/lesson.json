@@ -8,7 +8,7 @@
   "order": 3,
   "title": {
     "vi": "Bắt tay TLS 1.3",
-    "en": "TLS 1.3 handshake"
+    "en": "The TLS 1.3 Handshake"
   },
   "difficulty": "intermediate",
   "estimatedMinutes": 9,
@@ -38,9 +38,19 @@
     }
   ],
   "steps": [
-    "exchange",
-    "authentication",
-    "experiment"
+    "opening",
+    "clienthello",
+    "serverhello",
+    "sealed",
+    "certificate",
+    "verify",
+    "finished",
+    "one-trip",
+    "mallory",
+    "forward-secrecy",
+    "removed",
+    "quantum",
+    "recap"
   ],
   "learningObjectives": [
     {

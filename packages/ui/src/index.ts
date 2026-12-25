@@ -3,4 +3,4 @@ export { Select, Slider, Toggle } from "./controls";
 export { Drawer, Tabs, TabsContent, TabsList, TabsTrigger } from "./panels";
 export { LocaleSwitch, ThemeToggle } from "./preferences";
 export { PlaybackControls, type PlaybackControlsProps } from "./playback-controls";
-export { themeInitScript } from "./theme-config";
+export { themeConfig, themeInitScript } from "./theme-config";

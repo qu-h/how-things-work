@@ -7,7 +7,7 @@
   "moduleId": "ai-age",
   "order": 6,
   "title": {
-    "vi": "Mô hình và dữ liệu bị đầu độc",
+    "vi": "Mô hình bị đầu độc",
     "en": "Poisoned Models & Data"
   },
   "difficulty": "intermediate",

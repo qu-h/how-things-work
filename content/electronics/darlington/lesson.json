@@ -7,8 +7,8 @@
   "moduleId": "transistors",
   "order": 5,
   "title": {
-    "vi": "Công tắc cảm ứng Darlington",
-    "en": "Darlington touch switch"
+    "vi": "Công tắc cảm ứng",
+    "en": "Touch switch"
   },
   "difficulty": "beginner",
   "estimatedMinutes": 7,

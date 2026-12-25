@@ -7,7 +7,7 @@
   "moduleId": "leds-diodes",
   "order": 8,
   "title": {
-    "vi": "Pha màu ánh sáng RGB",
+    "vi": "Pha màu RGB",
     "en": "RGB colour mixing"
   },
   "difficulty": "beginner",

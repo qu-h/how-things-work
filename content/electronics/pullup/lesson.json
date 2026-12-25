@@ -7,7 +7,7 @@
   "moduleId": "resistors",
   "order": 7,
   "title": {
-    "vi": "Điện trở kéo lên và kéo xuống",
+    "vi": "Kéo lên và kéo xuống",
     "en": "Pull-up and pull-down"
   },
   "difficulty": "beginner",

@@ -7,8 +7,8 @@
   "moduleId": "transistors",
   "order": 4,
   "title": {
-    "vi": "Đóng cắt bằng NPN và PNP",
-    "en": "Switching with NPN and PNP"
+    "vi": "NPN và PNP",
+    "en": "NPN and PNP"
   },
   "difficulty": "beginner",
   "estimatedMinutes": 7,

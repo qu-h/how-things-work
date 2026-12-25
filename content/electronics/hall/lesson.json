@@ -7,7 +7,7 @@
   "moduleId": "sensors",
   "order": 7,
   "title": {
-    "vi": "Cảm biến hiệu ứng Hall",
+    "vi": "Cảm biến Hall",
     "en": "Hall-effect sensor"
   },
   "difficulty": "beginner",

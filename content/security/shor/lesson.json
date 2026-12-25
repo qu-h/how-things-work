@@ -7,8 +7,8 @@
   "moduleId": "quantum",
   "order": 3,
   "title": {
-    "vi": "Thuật toán Shor và khóa công khai",
-    "en": "Shor’s algorithm and public keys"
+    "vi": "Thuật toán Shor",
+    "en": "Shor’s Algorithm"
   },
   "difficulty": "beginner",
   "estimatedMinutes": 10,

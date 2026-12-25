@@ -7,7 +7,7 @@
   "moduleId": "reliability",
   "order": 3,
   "title": {
-    "vi": "Giới hạn chờ và thử lại",
+    "vi": "Timeout & thử lại",
     "en": "Timeouts & Retries"
   },
   "difficulty": "intermediate",

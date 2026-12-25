@@ -7,8 +7,8 @@
   "moduleId": "quantum",
   "order": 4,
   "title": {
-    "vi": "Thuật toán Grover và khóa đối xứng",
-    "en": "Grover’s algorithm and symmetric keys"
+    "vi": "Thuật toán Grover",
+    "en": "Grover’s Algorithm"
   },
   "difficulty": "beginner",
   "estimatedMinutes": 10,

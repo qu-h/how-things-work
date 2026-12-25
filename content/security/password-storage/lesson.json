@@ -7,8 +7,8 @@
   "moduleId": "identity",
   "order": 1,
   "title": {
-    "vi": "Dịch vụ lưu mật khẩu như thế nào?",
-    "en": "How services store passwords"
+    "vi": "Lưu và bẻ mật khẩu",
+    "en": "Storing & Cracking Passwords"
   },
   "difficulty": "beginner",
   "estimatedMinutes": 12,

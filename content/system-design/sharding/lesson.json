@@ -7,7 +7,7 @@
   "moduleId": "data-storage",
   "order": 5,
   "title": {
-    "vi": "Phân mảnh dữ liệu",
+    "vi": "Sharding",
     "en": "Sharding"
   },
   "difficulty": "intermediate",

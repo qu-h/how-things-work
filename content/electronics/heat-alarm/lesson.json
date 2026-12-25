@@ -7,7 +7,7 @@
   "moduleId": "sensors",
   "order": 5,
   "title": {
-    "vi": "Đèn báo nóng",
+    "vi": "Báo động nhiệt",
     "en": "Heat alarm"
   },
   "difficulty": "beginner",

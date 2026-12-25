@@ -7,8 +7,8 @@
   "moduleId": "op-amps",
   "order": 3,
   "title": {
-    "vi": "Mạch khuếch đại không đảo",
-    "en": "Non-inverting amplifier"
+    "vi": "Mạch khuếch đại có độ lợi",
+    "en": "Amplifier with gain"
   },
   "difficulty": "beginner",
   "estimatedMinutes": 8,

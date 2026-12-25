@@ -7,7 +7,7 @@
   "moduleId": "data-storage",
   "order": 8,
   "title": {
-    "vi": "CAP và tính nhất quán",
+    "vi": "CAP & tính nhất quán",
     "en": "CAP & Consistency"
   },
   "difficulty": "intermediate",

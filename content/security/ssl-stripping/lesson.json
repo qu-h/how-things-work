@@ -7,8 +7,8 @@
   "moduleId": "https-web",
   "order": 5,
   "title": {
-    "vi": "Hạ cấp kết nối và HSTS",
-    "en": "SSL stripping and HSTS"
+    "vi": "SSL stripping và HSTS",
+    "en": "SSL Stripping & HSTS"
   },
   "difficulty": "intermediate",
   "estimatedMinutes": 10,

@@ -7,7 +7,7 @@
   "moduleId": "breaking-software",
   "order": 1,
   "title": {
-    "vi": "Chèn lệnh SQL",
+    "vi": "Chèn mã SQL",
     "en": "SQL Injection"
   },
   "difficulty": "beginner",

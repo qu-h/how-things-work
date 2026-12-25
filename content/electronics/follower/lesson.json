@@ -7,7 +7,7 @@
   "moduleId": "op-amps",
   "order": 2,
   "title": {
-    "vi": "Mạch theo điện áp",
+    "vi": "Mạch đệm điện áp",
     "en": "Voltage follower"
   },
   "difficulty": "beginner",

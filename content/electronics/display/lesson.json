@@ -7,7 +7,7 @@
   "moduleId": "digital-logic",
   "order": 6,
   "title": {
-    "vi": "Màn hình LED bảy đoạn",
+    "vi": "Màn hình LED 7 đoạn",
     "en": "7-segment display"
   },
   "difficulty": "beginner",

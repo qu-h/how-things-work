@@ -7,8 +7,8 @@
   "moduleId": "wifi",
   "order": 4,
   "title": {
-    "vi": "Bảo vệ mật khẩu Wi-Fi",
-    "en": "Protecting Wi-Fi passwords"
+    "vi": "Bẻ mật khẩu Wi-Fi",
+    "en": "Cracking Wi-Fi Passwords"
   },
   "difficulty": "beginner",
   "estimatedMinutes": 12,

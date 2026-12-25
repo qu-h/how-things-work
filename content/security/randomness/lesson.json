@@ -7,7 +7,7 @@
   "moduleId": "secret-codes",
   "order": 6,
   "title": {
-    "vi": "Nguồn ngẫu nhiên",
+    "vi": "Tính ngẫu nhiên",
     "en": "Randomness"
   },
   "difficulty": "intermediate",

@@ -7,7 +7,7 @@
   "moduleId": "leds-diodes",
   "order": 5,
   "title": {
-    "vi": "Điốt ổn áp Zener",
+    "vi": "Điốt zener",
     "en": "Zener diode"
   },
   "difficulty": "beginner",
