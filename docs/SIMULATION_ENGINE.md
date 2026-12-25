@@ -4,7 +4,7 @@
 
 ## Viết model
 
-- Đặt mỗi model trong `packages/simulation-engine/src/models/<id>/index.ts` và dùng đường dẫn import `@htw/simulation-engine/models/<id>`.
+- Đặt mỗi model trong `content/<course>/<id>/model/index.ts`; view của bài nhập bằng `../model`.
 - Chọn `ContinuousModel<Params, State, Snapshot>` với `kind: 'continuous'` và `step(dt)` tính bằng giây, hoặc `StepBasedModel<Params, State, Snapshot>` với `kind: 'step-based'` và `stepTo(n)` nhận chỉ số tuyệt đối. `stepTo(n)` có thể được gọi để nhảy nhiều bước. Kết quả phải tương đương với đi qua từng bước.
 - Gọi `init(parameters, seed)` với tham số ban đầu đã kiểm tra trước khi tạo `Timeline`. Định nghĩa một seed mặc định cố định cho model.
 - Khi gọi `setParameters` với bộ tham số đầy đủ, trả `{ ok: true }` nếu cập nhật được hoặc `{ ok: false, issues }` nếu có lỗi. Mỗi issue gồm `path` và `message`. Khi từ chối, giữ nguyên tham số, trạng thái và PRNG.

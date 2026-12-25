@@ -77,7 +77,8 @@ export function readContentTree(root = workspaceRoot()) {
   }
   const base = join(root, "content");
   for (const course of entries(base)) {
-    if (!course.isDirectory()) continue;
+    // content/ is also a workspace package, so pnpm links its dependencies here.
+    if (!course.isDirectory() || course.name === "node_modules") continue;
     const dir = join(base, course.name);
     const files = entries(dir);
     if (files.some(f => f.name === "course.json")) {

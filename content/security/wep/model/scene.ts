@@ -1,0 +1,108 @@
+import type { SceneLesson } from '@htw/simulation-engine/core/scene';
+
+const t = (vi: string, en: string) => ({ vi, en });
+const ivCount = 2 ** 24;
+
+export const scene: SceneLesson = {
+  id: 'wep',
+  entities: [
+    { id: 'a', kind: 'generic', label: t("Thiết bị", "Device"), x: 110, y: 75 },
+    { id: 'b', kind: 'generic', label: t("Điểm truy cập", "Access point"), x: 610, y: 75 },
+    { id: 'c', kind: 'generic', label: t("Khóa chung", "Shared key"), x: 110, y: 245 },
+    { id: 'd', kind: 'generic', label: t("Khung Wi-Fi", "Wi-Fi frame"), x: 610, y: 245 },
+  ],
+  links: [["a","b"],["c","a"],["a","d"],["d","b"],["c","d"]],
+  legend: { focus: t('Quan hệ đang xét', 'Relationship in focus') },
+  metrics: [{ id: 'state', label: t("Cơ chế đang xét", "Mechanism in focus"), direction: 'neutral' }],
+  steps: [
+    {
+      id: 'legacy', chapter: t("WEP và những lỗi thiết kế", "WEP: Broken by Design"),
+      title: t("Đường truyền vô tuyến", "The radio link"),
+      body: [t("WEP từng bảo vệ đoạn vô tuyến giữa thiết bị và điểm truy cập. Dữ liệu đi tiếp qua mạng khác nằm ngoài phạm vi đó.", "WEP once protected the radio hop between device and access point. Traffic beyond that hop lies outside its scope.")],
+      changes: [t("~ WEP", "~ WEP")],
+      metrics: { state: t("WEP", "WEP") }, highlighted: ["a","b"],
+      flows: [{ kind: 'focus', route: ["a","b"], caption: t("Đường truyền vô tuyến", "The radio link") }],
+    },
+    {
+      id: 'stream', chapter: t("WEP và những lỗi thiết kế", "WEP: Broken by Design"),
+      title: t("Dòng byte", "A byte stream"),
+      body: [t("RC4 sinh dòng byte để kết hợp với dữ liệu bằng XOR. Bên nhận cần cùng dòng byte để đọc khung.", "RC4 generates bytes combined with data using XOR. The receiver needs the same stream to read the frame.")],
+      changes: [t("~ RC4", "~ RC4")],
+      metrics: { state: t("RC4", "RC4") }, highlighted: ["c","a","d"],
+      flows: [{ kind: 'focus', route: ["c","a","d"], caption: t("Dòng byte", "A byte stream") }],
+    },
+    {
+      id: 'iv', chapter: t("WEP và những lỗi thiết kế", "WEP: Broken by Design"),
+      title: t("Giá trị khởi tạo", "Initialization vector"),
+      body: [t("Mỗi khung mang một IV công khai dài 24 bit. WEP dùng IV cùng khóa chung để thay đổi dòng byte giữa các khung.", "Each frame carries a public 24-bit IV. WEP uses it with the shared key to vary the stream across frames.")],
+      changes: [t("~ 24 bit", "~ 24 bits")],
+      metrics: { state: t("24 bit", "24 bits") }, highlighted: ["d","b"],
+      flows: [{ kind: 'focus', route: ["d","b"], caption: t("Giá trị khởi tạo", "Initialization vector") }],
+    },
+    {
+      id: 'repeat', chapter: t("WEP và những lỗi thiết kế", "WEP: Broken by Design"),
+      title: t("Không gian hữu hạn", "A finite space"),
+      body: [t("Sau 16 777 216 giá trị khác nhau, IV tiếp theo buộc phải trùng. Nếu khóa giữ nguyên, dòng byte cũng lặp và tính bí mật bị ảnh hưởng.", "After 16,777,216 distinct values the next IV must repeat. Under the same key the stream repeats too, compromising confidentiality.")],
+      changes: [t("~ 2²⁴ = 16 777 216", "~ 2²⁴ = 16 777 216")],
+      metrics: { state: t(`2²⁴ = ${ivCount.toLocaleString('vi-VN')}`, `2²⁴ = ${ivCount.toLocaleString('en-US')}`) },
+      highlighted: ["c","d"],
+      flows: [{ kind: 'focus', route: ["c","d"], caption: t("Không gian hữu hạn", "A finite space") }],
+    },
+    {
+      id: 'integrity', chapter: t("WEP và những lỗi thiết kế", "WEP: Broken by Design"),
+      title: t("Lỗi truyền và giả mạo", "Noise and forgery"),
+      body: [t("CRC-32 phát hiện nhiều lỗi ngẫu nhiên nhưng không dùng khóa bí mật để chứng minh nguồn gốc. Khung qua kiểm tra vẫn có thể bị sửa.", "CRC-32 detects many accidental errors but uses no secret to prove origin. A frame can pass the check despite deliberate alteration.")],
+      changes: [t("~ CRC-32", "~ CRC-32")],
+      metrics: { state: t("CRC-32", "CRC-32") }, highlighted: ["d","b"],
+      flows: [{ kind: 'focus', route: ["d","b"], caption: t("Lỗi truyền và giả mạo", "Noise and forgery") }],
+    },
+    {
+      id: 'key', chapter: t("WEP và những lỗi thiết kế", "WEP: Broken by Design"),
+      title: t("Một khóa cho nhiều khung", "One key across frames"),
+      body: [t("Cách WEP kết hợp IV với khóa lâu dài làm lộ quan hệ thống kê giữa các khung. Thay mật khẩu thường xuyên vẫn giữ nguyên thiết kế này.", "WEP’s handling of IVs and a long-lived key exposes statistical relationships across frames. Frequent password changes leave this design in place.")],
+      changes: [t("~ RC4 + IV", "~ RC4 + IV")],
+      metrics: { state: t("RC4 + IV", "RC4 + IV") }, highlighted: ["c","a"],
+      flows: [{ kind: 'focus', route: ["c","a"], caption: t("Một khóa cho nhiều khung", "One key across frames") }],
+    },
+    {
+      id: 'time', chapter: t("WEP và những lỗi thiết kế", "WEP: Broken by Design"),
+      title: t("Không có đồng hồ đếm ngược", "No fixed countdown"),
+      body: [t("Thời gian trong một cuộc trình diễn phụ thuộc lưu lượng và điều kiện thực nghiệm. Mạng ít dùng vẫn có cùng giới hạn IV.", "A demonstration’s timing depends on traffic and experimental conditions. A quiet network has the same IV limit.")],
+      changes: [t("~ Lưu lượng", "~ Traffic")],
+      metrics: { state: t("Lưu lượng", "Traffic") }, highlighted: ["a","d"],
+      flows: [{ kind: 'focus', route: ["a","d"], caption: t("Không có đồng hồ đếm ngược", "No fixed countdown") }],
+    },
+    {
+      id: 'retail', chapter: t("WEP và những lỗi thiết kế", "WEP: Broken by Design"),
+      title: t("Tình huống cửa hàng", "A retail scenario"),
+      body: [t("Từ bối cảnh vụ TJX, hãy xét một cửa hàng giả định. Nếu Wi-Fi cũ nối thẳng vào hệ thống bán hàng, sự cố có thể lan sang dữ liệu nhạy cảm.", "Inspired by the TJX case, consider a hypothetical shop. If legacy Wi-Fi directly reaches checkout systems, an incident could expose sensitive data.")],
+      changes: [t("~ Phân vùng", "~ Segmentation")],
+      metrics: { state: t("Phân vùng", "Segmentation") }, highlighted: ["a","b"],
+      flows: [{ kind: 'focus', route: ["a","b"], caption: t("Tình huống cửa hàng", "A retail scenario") }],
+    },
+    {
+      id: 'replace', chapter: t("WEP và những lỗi thiết kế", "WEP: Broken by Design"),
+      title: t("Loại bỏ WEP", "Retiring WEP"),
+      body: [t("Ưu tiên WPA3. Khi cần tương thích, dùng WPA2 với AES-CCMP và thiết bị đã vá. Tắt cả WEP lẫn TKIP.", "Prefer WPA3. For compatibility use WPA2 with AES-CCMP and patched devices. Disable WEP and TKIP.")],
+      changes: [t("~ WPA3 / WPA2-CCMP", "~ WPA3 / WPA2-CCMP")],
+      metrics: { state: t("WPA3 / WPA2-CCMP", "WPA3 / WPA2-CCMP") }, highlighted: ["a","b"],
+      flows: [{ kind: 'focus', route: ["a","b"], caption: t("Loại bỏ WEP", "Retiring WEP") }],
+    },
+    {
+      id: 'properties', chapter: t("WEP và những lỗi thiết kế", "WEP: Broken by Design"),
+      title: t("Hai yêu cầu độc lập", "Two separate requirements"),
+      body: [t("CCMP kết hợp mã hóa và xác thực dữ liệu. Bên nhận còn theo dõi số gói để từ chối bản phát lại.", "CCMP combines encryption with data authentication. The receiver also tracks packet numbers to reject replays.")],
+      changes: [t("~ CCMP", "~ CCMP")],
+      metrics: { state: t("CCMP", "CCMP") }, highlighted: ["d","b"],
+      flows: [{ kind: 'focus', route: ["d","b"], caption: t("Hai yêu cầu độc lập", "Two separate requirements") }],
+    },
+    {
+      id: 'recap', chapter: t("WEP và những lỗi thiết kế", "WEP: Broken by Design"),
+      title: t("Kiểm tra sau chuyển đổi", "After migration"),
+      body: [t("Rà soát cả mạng khách và thiết bị cũ. Thay thiết bị chỉ có WEP và xác nhận không còn chế độ dự phòng yếu.", "Review guest networks and legacy devices. Replace WEP-only equipment and confirm weak fallback modes are gone.")],
+      changes: [t("~ Tắt WEP", "~ WEP disabled")],
+      metrics: { state: t("Tắt WEP", "WEP disabled") }, highlighted: ["a","b"],
+      flows: [{ kind: 'focus', route: ["a","b"], caption: t("Kiểm tra sau chuyển đổi", "After migration") }],
+    },
+  ],
+};

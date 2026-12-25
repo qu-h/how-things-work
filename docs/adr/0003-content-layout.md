@@ -1,6 +1,6 @@
 # ADR 0003 · Bố cục nội dung theo khóa học và bài học
 
-**Trạng thái** — Chấp nhận.
+**Trạng thái** — Chấp nhận; [ADR 0014](0014-lesson-colocation.md) bổ sung `model/`, `view/` và `player/` vào thư mục bài.
 
 Đặt `course.json` trong `content/<course>/`. Mỗi thư mục `content/<course>/<id>/` chứa `lesson.json`, `vi.mdx`, `en.mdx`, `quiz.json` và `assets/` khi cần. Mỗi khóa học khai báo thứ tự module và thứ tự bài trong từng module. `order` trong lesson manifest khớp vị trí của bài trong module.
 

@@ -5,7 +5,7 @@ const config: NextConfig = {
   experimental: { globalNotFound: true },
   trailingSlash: true,
   images: { unoptimized: true },
-  transpilePackages: ["@htw/ui", "@htw/renderer-2d", "@htw/renderer-3d", "@htw/renderer-graph", "@htw/simulation-engine", "@htw/learning-engine", "@htw/content-schema"],
+  transpilePackages: ["@htw/content", "@htw/ui", "@htw/renderer-2d", "@htw/renderer-3d", "@htw/renderer-graph", "@htw/simulation-engine", "@htw/learning-engine", "@htw/content-schema"],
 };
 
 export default config;

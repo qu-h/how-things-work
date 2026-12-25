@@ -1,12 +1,12 @@
 # Chuyển bản trích thành bài học theo cảnh
 
-Đọc [hướng dẫn chuyển đổi](CONVERSION_GUIDE.md) trước. Dùng [Caching](../packages/simulation-engine/src/models/caching/scene.ts) cho chỉ số số học và [Sessions & Cookies](../packages/simulation-engine/src/models/sessions-cookies/scene.ts) cho chỉ số định tính.
+Đọc [hướng dẫn chuyển đổi](CONVERSION_GUIDE.md) trước. Dùng [Caching](../content/system-design/caching/model/scene.ts) cho chỉ số số học và [Sessions & Cookies](../content/security/sessions-cookies/model/scene.ts) cho chỉ số định tính.
 
 ## 1. Lập bảng bước
 
 Tra `research/conversion/plan.json` theo lessonId. Giữ courseId, moduleId và thứ tự trong kế hoạch. Đọc `records[].data` cùng `sources` trong brief. Mỗi bước nguồn tương ứng một bước trong `scene.steps`. Chọn id ngắn, duy nhất, ổn định. Chép đúng dãy id vào `lesson.json.steps`. Đặt renderer là `graph`, simulationId bằng lessonId, parameters là `[]` và reviewStatus là `draft`.
 
-Trong `packages/simulation-engine/src/models/<id>/scene.ts`, xuất `export const scene: SceneLesson = { ... }`. Nhập kiểu từ `../../core/scene`. Dùng hàm `const t = (vi: string, en: string) => ({ vi, en })` cho mọi nhãn, đoạn văn và giá trị định tính. Tất cả dữ liệu là hằng số TypeScript tin cậy do tác giả viết. Không chạy mã của bundle.
+Trong `content/<course>/<id>/model/scene.ts`, xuất `export const scene: SceneLesson = { ... }`. Nhập kiểu từ `@htw/simulation-engine/core/scene`. Dùng hàm `const t = (vi: string, en: string) => ({ vi, en })` cho mọi nhãn, đoạn văn và giá trị định tính. Tất cả dữ liệu là hằng số TypeScript tin cậy do tác giả viết. Không chạy mã của bundle.
 
 ## 2. Dựng sơ đồ
 
@@ -24,25 +24,25 @@ Viết chapter, title, body (mảng đoạn ngắn), changes (mảng dòng bắt
 
 ## 4. Nối model, view và nội dung
 
-Trong `models/<id>/index.ts`:
+Trong `content/<course>/<id>/model/index.ts`:
 
 ```ts
-import { createSceneModel } from '../../core/scene';
+import { createSceneModel } from '@htw/simulation-engine/core/scene';
 import { scene } from './scene';
 export { scene };
 export const createModel = () => createSceneModel(scene);
 ```
 
-Trong `packages/renderer-graph/src/views/<id>/index.tsx`, thay ID bằng mã thật:
+Trong `content/<course>/<id>/view/index.tsx`:
 
 ```tsx
 'use client';
-import { scene } from '@htw/simulation-engine/models/ID';
-import { makeSceneView } from '../../core/scene';
+import { scene } from '../model';
+import { makeSceneView } from '@htw/renderer-graph/core/scene';
 export default makeSceneView(scene);
 ```
 
-Đọc lại registry và thêm đúng một mục lazy import từ `@htw/renderer-graph/views/ID`. Shell điều khiển bước qua stepId. Nút phát, lùi, tiến và thanh trượt chỉ thay đổi phiên xem cục bộ. Chọn bước mới ở shell sẽ đưa phiên về bước đó.
+Đọc lại registry và thêm đúng một mục lazy import từ `@htw/content/<course>/<id>/view`. Shell điều khiển bước qua stepId. Nút phát, lùi, tiến và thanh trượt chỉ thay đổi phiên xem cục bộ. Chọn bước mới ở shell sẽ đưa phiên về bước đó.
 
 Viết đủ tám mục MDX theo closed-loop ở cả hai ngôn ngữ. Giải thích kiến thức nền, đưa một thao tác hoặc dự đoán cho từng bước theo thứ tự, thiết kế thí nghiệm so sánh hai trạng thái, giải thích ngộ nhận và giới hạn số liệu. Tránh chép lại lời kể. Ghi nguồn gốc, quyền sử dụng và ít nhất một nguồn kiểm chứng đã mở theo hướng dẫn chuyển đổi. Tạo ít nhất ba câu quiz có objectiveIds hợp lệ và giải thích VI/EN.
 
@@ -54,8 +54,8 @@ Chạy `node tools/source-recovery/sync-courses.mjs`. Script đánh số liên t
 
 Đọc [ADR 0011](adr/0011-practice-engine.md). Với bài có mô phỏng, đặt kind là practice, practiceType là incident, spot hoặc drill, renderer là graph và parameters là mảng rỗng. Dùng một bước cho cả phiên, chẳng hạn choose hoặc round. Bài practice/quiz theo ADR 0010 không dùng engine này.
 
-1. Xuất `scenario` và `export const createModel = () => createPracticeModel(scenario)` từ models/ID/index.ts. Nhập kiểu và hàm từ `../../core/practice`. Viết brief và takeaway song ngữ.
-2. Với [incident](../packages/simulation-engine/src/models/practice-db-melting/index.ts), khai báo ask, gauges, start và options. Mỗi start hoặc outcome chứa scene đúng một bước theo quy tắc ở trên và values đủ khóa gauge. Mỗi giá trị gồm value song ngữ và tone good, bad, warn hoặc none. Mỗi phương án có id, text, verdict best, ok hoặc bad, explanation và outcome. Có ít nhất một best để reveal chọn. So sánh mọi kết quả với start. Với spot, dùng id của nút hiện trên cảnh đầu làm id phương án, đổi right thành best và giải thích từng đích sai.
-3. Với [drill](../packages/simulation-engine/src/models/practice-napkin/index.ts), truyền questions là mảng hoặc hàm thuần nhận seed. Mỗi câu có id riêng, prompt, unit, answer hữu hạn, tolerance và working gồm các dòng lời giải. Ví dụ `{ factor: 2 }` nhận từ 50 đến 200 khi đáp án là 100, còn `{ absolute: 2 }` nhận từ 98 đến 102. Dùng giá trị gốc để chấm, chỉ làm tròn khi hiển thị. retry(id) giữ đề, reveal(id) mở lời giải và nextRound() đổi bộ số.
-4. Trong view có 'use client', nhập scenario từ `@htw/simulation-engine/models/ID` và makePracticeView từ `../../core/practice`. Dùng `export default makePracticeView(scenario)`. Thêm đúng một lazy import trong registry.
+1. Xuất `scenario` và `export const createModel = () => createPracticeModel(scenario)` từ `model/index.ts` của bài. Nhập kiểu và hàm từ `@htw/simulation-engine/core/practice`. Viết brief và takeaway song ngữ.
+2. Với [incident](../content/system-design/practice-db-melting/model/index.ts), khai báo ask, gauges, start và options. Mỗi start hoặc outcome chứa scene đúng một bước theo quy tắc ở trên và values đủ khóa gauge. Mỗi giá trị gồm value song ngữ và tone good, bad, warn hoặc none. Mỗi phương án có id, text, verdict best, ok hoặc bad, explanation và outcome. Có ít nhất một best để reveal chọn. So sánh mọi kết quả với start. Với spot, dùng id của nút hiện trên cảnh đầu làm id phương án, đổi right thành best và giải thích từng đích sai.
+3. Với [drill](../content/system-design/practice-napkin/model/index.ts), truyền questions là mảng hoặc hàm thuần nhận seed. Mỗi câu có id riêng, prompt, unit, answer hữu hạn, tolerance và working gồm các dòng lời giải. Ví dụ `{ factor: 2 }` nhận từ 50 đến 200 khi đáp án là 100, còn `{ absolute: 2 }` nhận từ 98 đến 102. Dùng giá trị gốc để chấm, chỉ làm tròn khi hiển thị. retry(id) giữ đề, reveal(id) mở lời giải và nextRound() đổi bộ số.
+4. Trong view có 'use client', nhập scenario từ `../model` và makePracticeView từ `@htw/renderer-graph/core/practice`. Dùng `export default makePracticeView(scenario)`. Thêm đúng một lazy import trong registry.
 5. Viết MDX bốn mục theo hướng dẫn chuyển đổi, ánh xạ see sang bước thực của bài đích, thêm quiz riêng có ít nhất ba câu và chạy đồng bộ khóa. Khi rà soát, so sánh từng nhánh với cảnh ban đầu và kiểm tra cả hai biên dung sai.

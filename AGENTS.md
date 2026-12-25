@@ -15,7 +15,8 @@ Nguồn chỉ đạo: `PROJECT_MASTER_PLAN.md`. File này là nguồn quy tắc 
 
 ## Kiến trúc và quyền sở hữu
 - `content-schema` không phụ thuộc React; `simulation-engine` là TypeScript thuần, không React/DOM; renderer chỉ hiển thị; `learning-engine` điều phối lesson/step/state/progress.
-- Mô hình mô phỏng của bài `<id>`: `packages/simulation-engine/src/models/<id>/` (import `@htw/simulation-engine/models/<id>`). View: `packages/renderer-2d/src/views/<id>/index.tsx` hoặc `packages/renderer-graph/src/views/<id>/index.tsx`. Nội dung: `content/<course>/<id>/` (`lesson.json`, `vi.mdx`, `en.mdx`, `quiz.json`, `assets/`).
+- Mọi thứ của một bài nằm trong `content/<course>/<id>/` (package `@htw/content`, ADR 0014): `lesson.json`, `vi.mdx`, `en.mdx`, `quiz.json`, `assets/`, `model/` (TypeScript thuần, không React/DOM), `view/` (React) và `player/` (sinh tự động từ nguồn khôi phục, không sửa tay).
+- `packages/` chỉ chứa phần dùng chung. Bài import qua `@htw/simulation-engine/core/*`, `@htw/renderer-2d/core/*`, `@htw/renderer-graph/core/*`; package dùng chung không import ngược `@htw/content`.
 - Registry allowlist: `apps/web/src/simulations/registry.ts` — mỗi bài thêm đúng một entry lazy-load. Không `eval`, không thực thi code lấy từ JSON/website.
 - Chỉ sửa file thuộc phạm vi task được giao. Nếu bị "Access is denied" khi ghi file của agent khác: không vòng qua; ghi unified diff vào `.agent-patches/<task-id>.patch` và báo trong report.
 - File code ngắn, đơn nhiệm (khuyến nghị ≤ 300 dòng): tách constants/types/helpers/hooks/components.

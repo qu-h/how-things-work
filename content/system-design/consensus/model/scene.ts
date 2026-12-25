@@ -1,0 +1,173 @@
+import type { SceneLesson } from '@htw/simulation-engine/core/scene';
+
+const t = (vi: string, en: string) => ({ vi, en });
+
+export const scene: SceneLesson = {
+  id: 'consensus',
+  entities: [
+    { id: "u", kind: "client", label: t("Ứng dụng 1", "App 1"), x: 80, y: 60 },
+    { id: "v", kind: "client", label: t("Ứng dụng 2", "App 2"), x: 80, y: 260 },
+    { id: "a", kind: "server", label: t("Nút A", "Node A"), x: 320, y: 60 },
+    { id: "b", kind: "server", label: t("Nút B", "Node B"), x: 320, y: 260 },
+    { id: "c", kind: "server", label: t("Nút C", "Node C"), x: 520, y: 160 },
+    { id: "s", kind: "database", label: t("Kho ngoài", "External store"), x: 640, y: 275 },
+  ],
+  links: [["u","a"],["b","a"],["a","c"],["b","v"],["b","c"],["s","b"],["c","s"]],
+  legend: { send: t('Truyền', 'Send'), risk: t('Rủi ro', 'Risk'), ack: t('Phản hồi', 'Reply') },
+  metrics: [
+    { id: "leaders", label: t("Nút nhận lãnh đạo", "Claimed leaders"), direction: "neutral" },
+    { id: "term", label: t("Nhiệm kỳ", "Term"), direction: "neutral" },
+    { id: "writes", label: t("Ghi dữ liệu", "Writes"), direction: "neutral" },
+    { id: "canLose", label: t("Số nút có thể mất", "Tolerable failures"), direction: "neutral" },
+  ],
+  steps: [
+    {
+      id: 'leader', chapter: t("Tình huống", "Scenario"),
+      title: t("Một đầu mối ghi", "One write coordinator"),
+      body: [t("A nhận yêu cầu rồi sao chép sang B và C. Nếu A im lặng, B không phân biệt được máy hỏng với mạng chậm.", "A accepts writes and replicates to B and C. Silence alone cannot tell B whether A crashed or the network is slow.")],
+      changes: [t("~ Gửi yêu cầu ghi", "~ Submit write")],
+      metrics: { leaders: 1, term: t("—", "—"), writes: t("Được", "OK"), canLose: t("?", "?") },
+      visible: ["u","a","b","c"], highlighted: ["a"],
+      flows: [
+        { route: ["u","a"], kind: "send", caption: t("Gửi yêu cầu ghi", "Submit write") },
+        { route: ["a","b"], kind: "send", caption: t("Sao chép sang B", "Copy to B") },
+        { route: ["a","c"], kind: "send", caption: t("Sao chép sang C", "Copy to C") },
+      ],
+    },
+    {
+      id: 'split', chapter: t("Tình huống", "Scenario"),
+      title: t("Hai bên tự quyết", "Split brain"),
+      body: [t("B tự lên thay khi mất liên lạc với A. A bán ghế 7 cho Ana trong khi B bán cho Ben. Hai ứng dụng đều nhận thành công.", "B promotes itself after losing contact with A. A sells seat 7 to Ana while B sells it to Ben. Both apps receive success.")],
+      changes: [t("~ Ana nhận ghế 7", "~ Ana gets seat 7")],
+      metrics: { leaders: 2, term: t("—", "—"), writes: t("Mâu thuẫn", "Diverging"), canLose: t("?", "?") },
+      visible: ["u","a","v","b","c"], highlighted: ["a"],
+      flows: [
+        { route: ["u","a"], kind: "send", caption: t("Ana nhận ghế 7", "Ana gets seat 7") },
+        { route: ["v","b","c"], kind: "risk", caption: t("Ben cũng nhận ghế 7", "Ben also gets seat 7") },
+      ],
+    },
+    {
+      id: 'majority', chapter: t("Cơ chế", "Mechanism"),
+      title: t("Cần hai trong ba", "Two of three required"),
+      body: [t("Chạy lại với quy tắc đa số. A chỉ có một phiếu nên không thể xác nhận. B và C có thể cùng quyết định.", "Replay with majority voting. A has only one vote and cannot confirm. B and C can decide together.")],
+      changes: [t("~ Đủ hai nút", "~ Two nodes reachable")],
+      metrics: { leaders: 1, term: 2, writes: t("Được", "OK"), canLose: t("1/3", "1/3") },
+      visible: ["b","c","u","a"], highlighted: ["c"],
+      flows: [
+        { route: ["b","c"], kind: "send", caption: t("Đủ hai nút", "Two nodes reachable") },
+        { route: ["u","a"], kind: "risk", caption: t("Hết hạn chờ", "Request times out") },
+      ],
+    },
+    {
+      id: 'vote', chapter: t("Cơ chế", "Mechanism"),
+      title: t("Bầu B ở nhiệm kỳ 2", "Elect B in term 2"),
+      body: [t("B hết thời gian chờ, tăng nhiệm kỳ và tự bỏ phiếu. C chưa bỏ phiếu và nhật ký của B đủ mới nên C đồng ý.", "B times out, increments its term and votes for itself. C has not voted and B’s log is sufficiently up to date, so C agrees.")],
+      changes: [t("~ Xin phiếu nhiệm kỳ 2", "~ Request term 2 vote")],
+      metrics: { leaders: 1, term: 2, writes: t("Được", "OK"), canLose: t("1/3", "1/3") },
+      visible: ["b","c"], highlighted: ["c"],
+      flows: [
+        { route: ["b","c"], kind: "send", caption: t("Xin phiếu nhiệm kỳ 2", "Request term 2 vote") },
+        { route: ["c","b"], kind: "ack", caption: t("C bỏ phiếu cho B", "C votes for B") },
+      ],
+    },
+    {
+      id: 'commit', chapter: t("Cơ chế", "Mechanism"),
+      title: t("Chốt một mục nhật ký", "Commit a log entry"),
+      body: [t("B lưu yêu cầu của Ben trong nhiệm kỳ hiện tại. Sau khi C lưu bền vững và phản hồi, B có đa số, chốt mục rồi áp dụng trước khi trả lời.", "B persists Ben’s request in the current term. Once C persists and acknowledges it, B has a majority, commits and applies the entry before replying.")],
+      changes: [t("~ Ghi ghế 7 cho Ben", "~ Record seat 7 for Ben")],
+      metrics: { leaders: 1, term: 2, writes: t("Được", "OK"), canLose: t("1/3", "1/3") },
+      visible: ["v","b","c"], highlighted: ["c"],
+      flows: [
+        { route: ["v","b","c"], kind: "send", caption: t("Ghi ghế 7 cho Ben", "Record seat 7 for Ben") },
+        { route: ["c","b","v"], kind: "ack", caption: t("Xác nhận rồi trả kết quả", "Acknowledge then reply") },
+      ],
+    },
+    {
+      id: 'return', chapter: t("Cơ chế", "Mechanism"),
+      title: t("A trở lại", "A rejoins"),
+      body: [t("Thông báo định kỳ từ B mang nhiệm kỳ 2. A đang ở nhiệm kỳ 1 nên hạ vai trò và đồng bộ phần nhật ký chưa chốt bị lệch.", "B’s heartbeat carries term 2. A is in term 1, steps down and reconciles its conflicting uncommitted suffix.")],
+      changes: [t("~ Báo nhiệm kỳ 2", "~ Announce term 2")],
+      metrics: { leaders: 1, term: 2, writes: t("Được", "OK"), canLose: t("1/3", "1/3") },
+      visible: ["b","a","c"], highlighted: ["a"],
+      flows: [
+        { route: ["b","a"], kind: "send", caption: t("Báo nhiệm kỳ 2", "Announce term 2") },
+        { route: ["b","c"], kind: "send", caption: t("Duy trì liên lạc", "Maintain contact") },
+      ],
+    },
+    {
+      id: 'size', chapter: t("Cơ chế", "Mechanism"),
+      title: t("Chọn số nút", "Size the cluster"),
+      body: [t("Với ba nút cần hai phiếu. Thêm nút thứ tư làm ngưỡng tăng lên ba nên vẫn chỉ chịu được một lỗi. Năm nút chịu được hai lỗi.", "Three nodes need two votes. A fourth raises the threshold to three, still tolerating only one failure. Five tolerate two.")],
+      changes: [t("~ Giữ đa số với C", "~ Maintain majority with C")],
+      metrics: { leaders: 1, term: 2, writes: t("Được", "OK"), canLose: t("1/3", "1/3") },
+      visible: ["b","c","a"], highlighted: ["c"],
+      flows: [
+        { route: ["b","c"], kind: "send", caption: t("Giữ đa số với C", "Maintain majority with C") },
+        { route: ["b","a"], kind: "send", caption: t("Bản sao bổ sung", "Additional copy") },
+      ],
+    },
+    {
+      id: 'pause', chapter: t("Cơ chế", "Mechanism"),
+      title: t("B tỉnh lại sau khi tạm dừng", "B resumes after a pause"),
+      body: [t("Trong lúc B dừng, A và C bầu C. B tỉnh lại và gửi lệnh cũ đến kho ngoài cụm. Kho không kiểm tra nhiệm kỳ có thể ghi đè dữ liệu mới.", "While B pauses, A and C elect C. B resumes and sends an old operation to external storage. Without a term check the store may overwrite newer data.")],
+      changes: [t("~ Lệnh cũ đến muộn", "~ Delayed stale command")],
+      metrics: { leaders: t("1 + 1 cũ", "1 + 1 stale"), term: 3, writes: t("Mâu thuẫn", "Diverging"), canLose: t("1/3", "1/3") },
+      visible: ["b","s","c","a"], highlighted: ["s"],
+      flows: [
+        { route: ["b","s"], kind: "risk", caption: t("Lệnh cũ đến muộn", "Delayed stale command") },
+        { route: ["c","s"], kind: "send", caption: t("Lệnh mới của C", "New command from C") },
+        { route: ["a","c"], kind: "send", caption: t("Bầu C", "Elect C") },
+      ],
+    },
+    {
+      id: 'fencing', chapter: t("Cơ chế", "Mechanism"),
+      title: t("Chặn lệnh cũ", "Fence stale writes"),
+      body: [t("Kho đã nhận mã 3 từ C và lưu mốc đó. Khi lệnh của B mang mã 2 đến, kho so sánh và từ chối ngay tại nơi ghi.", "The store has accepted token 3 from C and retained that high-water mark. When B presents token 2 the store compares and rejects it at the point of write.")],
+      changes: [t("~ Từ chối mã 2", "~ Reject token 2")],
+      metrics: { leaders: 1, term: 3, writes: t("Được", "OK"), canLose: t("1/3", "1/3") },
+      visible: ["s","b","c"], highlighted: ["b"],
+      flows: [
+        { route: ["s","b"], kind: "ack", caption: t("Từ chối mã 2", "Reject token 2") },
+        { route: ["c","s"], kind: "send", caption: t("Chấp nhận mã 3", "Accept token 3") },
+      ],
+    },
+    {
+      id: 'cost', chapter: t("Cơ chế", "Mechanism"),
+      title: t("Chi phí xác nhận", "Acknowledgement cost"),
+      body: [t("C đã lưu cục bộ nhưng phải đợi ít nhất một nút khác. Đường truyền xa làm tăng thời gian chờ ngay cả khi không có lỗi.", "C has saved locally but must wait for at least one peer. A long network path adds delay even without failures.")],
+      changes: [t("~ Sao chép mục mới", "~ Replicate entry")],
+      metrics: { leaders: 1, term: 3, writes: t("Được", "OK"), canLose: t("1/3", "1/3") },
+      visible: ["c","a","b"], highlighted: ["a"],
+      flows: [
+        { route: ["c","a"], kind: "send", caption: t("Sao chép mục mới", "Replicate entry") },
+        { route: ["a","c"], kind: "ack", caption: t("Xác nhận đã lưu", "Confirm persistence") },
+        { route: ["c","b"], kind: "send", caption: t("Gửi thêm bản sao", "Send another copy") },
+      ],
+    },
+    {
+      id: 'uses', chapter: t("Ứng dụng", "Application"),
+      title: t("Chọn dữ liệu cần đồng thuận", "What needs consensus?"),
+      body: [t("Cụm có thể chốt cấu hình phân công máy chủ. Các máy đọc phân công đó để xử lý công việc mà không đưa từng tác vụ qua cuộc bầu cử.", "A cluster can commit server assignments. Workers use that configuration without holding an election for every job.")],
+      changes: [t("~ Sao chép cấu hình", "~ Replicate configuration")],
+      metrics: { leaders: 1, term: 3, writes: t("Được", "OK"), canLose: t("1/3", "1/3") },
+      visible: ["c","b"], highlighted: ["b"],
+      flows: [
+        { route: ["c","b"], kind: "send", caption: t("Sao chép cấu hình", "Replicate configuration") },
+        { route: ["b","c"], kind: "ack", caption: t("Đã lưu cấu hình", "Configuration saved") },
+      ],
+    },
+    {
+      id: 'recap', chapter: t("Ứng dụng", "Application"),
+      title: t("Hai nơi kiểm tra", "Two enforcement points"),
+      body: [t("Trong cụm, đa số bảo vệ nhật ký. Ngoài cụm, kho phải tự kiểm tra mã tăng dần trước khi thực hiện tác dụng phụ.", "Inside the cluster a majority protects the log. Outside it the store must check increasing tokens before applying side effects.")],
+      changes: [t("~ Sao chép mục mới", "~ Replicate entry")],
+      metrics: { leaders: 1, term: 3, writes: t("Được", "OK"), canLose: t("1/3", "1/3") },
+      visible: ["c","a","s"], highlighted: ["a"],
+      flows: [
+        { route: ["c","a"], kind: "send", caption: t("Sao chép mục mới", "Replicate entry") },
+        { route: ["a","c"], kind: "ack", caption: t("Xác nhận đã lưu", "Confirm persistence") },
+        { route: ["c","s"], kind: "send", caption: t("Ghi với mã 3", "Write with token 3") },
+      ],
+    },
+  ],
+};

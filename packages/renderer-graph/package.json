@@ -5,12 +5,18 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./views/*": "./src/views/*/index.tsx",
     "./designed-to-scale": "./src/designed-to-scale/index.tsx",
     "./designed-to-scale/lessons": "./src/designed-to-scale/lesson-ids.ts",
     "./well-kept-secrets": "./src/well-kept-secrets/index.tsx",
     "./well-kept-secrets/lessons": "./src/well-kept-secrets/lesson-ids.ts",
-    "./step-player": "./src/step-player/index.tsx"
+    "./step-player": "./src/step-player/index.tsx",
+    "./core/practice": "./src/core/practice.tsx",
+    "./core/scene": "./src/core/scene.tsx",
+    "./core/sequence": "./src/core/sequence.tsx",
+    "./core/timeline": "./src/core/timeline.tsx",
+    "./designed-to-scale/engine": "./src/designed-to-scale/generated/engine.js",
+    "./well-kept-secrets/engine": "./src/well-kept-secrets/generated/engine.js",
+    "./step-player/types": "./src/step-player/types.ts"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",

@@ -7,8 +7,8 @@ import { themeConfig } from "@htw/ui";
 import { updateProgress, useProgress } from "../lib/use-progress";
 
 const players = {
-  "system-design": dynamic<StepPlayerProps>(() => import("@htw/renderer-graph/designed-to-scale"), { ssr: false }),
-  security: dynamic<StepPlayerProps>(() => import("@htw/renderer-graph/well-kept-secrets"), { ssr: false }),
+  "system-design": dynamic<StepPlayerProps>(() => import("@htw/content/system-design/player"), { ssr: false }),
+  security: dynamic<StepPlayerProps>(() => import("@htw/content/security/player"), { ssr: false }),
 };
 
 function visit(id: string, stepId: string, last: boolean) {

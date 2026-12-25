@@ -1,12 +1,11 @@
 "use client";
 
 import "./generated/style.css";
-import { StepPlayer, type StepPlayerProps } from "../step-player";
 import type { StepCourse } from "../step-player/types";
 import { engine } from "./generated/engine.js";
-import { lessonLoaders, viLoaders } from "./generated/loaders.js";
 
-const course: StepCourse = {
+/** The frame and engine of this course. Its lessons live with the content, in `content/system-design/<id>/player/`. */
+export const createCourse = ({ lessonLoaders, viLoaders }: Pick<StepCourse, "lessonLoaders" | "viLoaders">): StepCourse => ({
   rootClass: "dts", engine, lessonLoaders, viLoaders, ui: () => import("./generated/vi/ui.json"),
   nav: [
     { label: "Learn", icon: "book" },
@@ -14,6 +13,4 @@ const course: StepCourse = {
     { label: "Blueprints", icon: "window", link: "blueprints" },
     { label: "Cheatsheets", icon: "sheets", link: "cheatsheets" },
   ],
-};
-
-export default function ScaleCourse(props: StepPlayerProps) { return <StepPlayer {...props} course={course} />; }
+});

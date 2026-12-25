@@ -60,5 +60,5 @@ Chạy `pnpm build` trước lần chạy E2E đầu tiên và sau mỗi thay đ
 ## Thêm bài học
 
 1. Tạo thư mục `content/<course>/<lesson>/` với `lesson.json`, `vi.mdx`, `en.mdx`, `quiz.json` và `assets/` nếu cần. Thêm bài vào danh sách của khóa học trong `course.json`. Ghi nguồn kiểm chứng và giữ `reviewStatus: "draft"` khi bài chưa được chuyên gia duyệt.
-2. Nếu bài có mô phỏng, thêm mô hình trong `packages/simulation-engine/src/models/<id>/`, thêm view phù hợp và một mục lazy-load vào registry. Xem [quy ước cho bài học và mô phỏng](AGENTS.md#kiến-trúc-và-quyền-sở-hữu).
+2. Nếu bài có mô phỏng, thêm `model/` và `view/` ngay trong thư mục của bài, rồi thêm một mục lazy-load vào registry. Xem [quy ước cho bài học và mô phỏng](AGENTS.md#kiến-trúc-và-quyền-sở-hữu).
 3. Chạy `pnpm content:validate`, `pnpm typecheck` và `pnpm test --exclude '**/e2e/**'`. Kiểm tra bài bằng `pnpm dev`; chạy lại build và E2E khi thay đổi ảnh hưởng đến luồng học trên trình duyệt.

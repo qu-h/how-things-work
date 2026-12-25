@@ -13,6 +13,7 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@htw/content": "workspace:*",
     "@htw/content-schema": "workspace:*",
     "@htw/learning-engine": "workspace:*",
     "@htw/renderer-2d": "workspace:*",

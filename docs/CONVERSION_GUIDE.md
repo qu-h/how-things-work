@@ -12,22 +12,22 @@
 
 Mẫu chuẩn là bài `closed-loop`:
 [lesson.json](../content/electronics/closed-loop/lesson.json), [vi.mdx](../content/electronics/closed-loop/vi.mdx),
-[model](../packages/simulation-engine/src/models/closed-loop/index.ts), [view](../packages/renderer-2d/src/views/closed-loop/index.tsx).
+[model](../content/electronics/closed-loop/model/index.ts), [view](../content/electronics/closed-loop/view/index.tsx).
 
 1. `content/<course>/<id>/lesson.json`: hợp lệ theo `@htw/content-schema` và giữ `reviewStatus: "draft"`. `steps` là các id ngắn. Tham số do shell hiển thị khai báo ở đây. `sources` gồm:
    - Bài gốc: `{ "title": "<Site> — <tiêu đề gốc>", "url": "<url trong brief>", "accessed": "2026-12-24", "license": "Reuse permission confirmed by the project owner (research/source-permission.json)" }`.
    - Ít nhất một nguồn kiểm chứng độc lập: sách mở, RFC, datasheet hoặc tài liệu chính thức. Chỉ ghi URL đã mở được trong task, hoặc URL đã có trong `content/`. Không bịa URL.
 2. `vi.mdx` và `en.mdx` dùng đủ các mục như bài mẫu: Mục tiêu học tập, Kiến thức cần có, Lý thuyết, Từng bước thực hành (khớp `steps`), Thí nghiệm, Ngộ nhận thường gặp, Thuật ngữ, Giới hạn mô hình. Viết lại bằng giọng văn của dự án dựa trên brief, không dịch máy từng câu. Tiếng Việt phải có dấu đầy đủ. Thuật ngữ kỹ thuật quen dùng như cache, load balancer hay pull-up giữ tiếng Anh và giải thích ở lần đầu xuất hiện. Số liệu phải khớp với model.
 3. `quiz.json`: từ 3 câu trở lên, mỗi câu có giải thích ở cả hai ngôn ngữ và tham chiếu `learningObjectives`. Ưu tiên câu hỏi dự đoán kết quả thí nghiệm trên mô phỏng.
-4. Model TypeScript thuần ở `packages/simulation-engine/src/models/<id>/`, kèm test Vitest cho công thức, bất biến, biên, reset và step.
-5. View ở `packages/<renderer-2d|renderer-graph>/src/views/<id>/index.tsx`, default export nhận `LessonViewProps`. Các thao tác phải thay đổi model, không chỉ là hoạt ảnh trang trí. View cần có mô tả bằng văn bản, nút tương đương cho bàn phím và màn hình cảm ứng, tôn trọng reduced motion và dùng biến theme. Có thêm một test jsdom.
+4. Model TypeScript thuần ở `content/<course>/<id>/model/`, kèm test Vitest cho công thức, bất biến, biên, reset và step.
+5. View ở `content/<course>/<id>/view/index.tsx`, default export nhận `LessonViewProps`. Các thao tác phải thay đổi model, không chỉ là hoạt ảnh trang trí. View cần có mô tả bằng văn bản, nút tương đương cho bàn phím và màn hình cảm ứng, tôn trọng reduced motion và dùng biến theme. Có thêm một test jsdom.
 6. Đúng một entry lazy-load trong `apps/web/src/simulations/registry.ts`. Đọc lại file ngay trước khi sửa, vì các agent khác cũng thêm entry.
 
 ## Theo họ bài (family)
 
 - `circuit` (Electronics 101): dùng bộ giải mạch dùng chung `@htw/simulation-engine` (`src/core/circuit/`, xem `docs/CIRCUIT_SOLVER.md`) và các primitive trong `packages/renderer-2d/src/core/`. Model của bài chỉ dựng netlist và tham số, không tự viết lại thuật toán giải. Riêng các bài không phải mạch, như đọc vạch màu, E12, mã tụ hay breadboard, viết model riêng. Không hướng dẫn thao tác với điện lưới.
 - `arduino` (Learn Arduino): dùng `docs/ARDUINO_LESSONS.md`. Hành vi của sketch được mô phỏng bằng TypeScript theo thời gian cố định. Code Arduino trong brief chỉ để hiển thị, tô dòng đang chạy, không bao giờ được thông dịch hay thực thi.
-- `scene` (Designed to Scale, Well-Kept Secrets): dùng `docs/SCENE_LESSONS.md`. Dữ liệu cảnh (thực thể, liên kết, luồng, chỉ số và nội dung từng bước VI/EN) là module TypeScript trong `models/<id>/scene.ts`. View là lớp bọc mỏng quanh scene view dùng chung. Bản trích đã lược toạ độ thực thể, nên phải tự dựng bố cục từ route và mô tả trong bước. Với chủ đề tấn công, chỉ giải thích cơ chế và cách phòng thủ, không đưa payload hay hướng dẫn dùng được ngay.
+- `scene` (Designed to Scale, Well-Kept Secrets): dùng `docs/SCENE_LESSONS.md`. Dữ liệu cảnh (thực thể, liên kết, luồng, chỉ số và nội dung từng bước VI/EN) là module TypeScript trong `model/scene.ts` của bài. View là lớp bọc mỏng quanh scene view dùng chung. Bản trích đã lược toạ độ thực thể, nên phải tự dựng bố cục từ route và mô tả trong bước. Với chủ đề tấn công, chỉ giải thích cơ chế và cách phòng thủ, không đưa payload hay hướng dẫn dùng được ngay.
 - `enrich`: bổ sung phần còn thiếu của bài đã có bằng dữ liệu từ brief, như bước, ngộ nhận hay thí nghiệm. Giữ id, model và các test đang đạt.
 
 ## Practice, blueprint và cheatsheet (Designed to Scale, đợt V2)
@@ -44,9 +44,8 @@ Mẫu chuẩn là bài `closed-loop`:
 ```powershell
 $env:PNPM_CONFIG_VERIFY_DEPS_BEFORE_RUN='false'
 node tools/source-recovery/sync-courses.mjs
-pnpm --filter @htw/simulation-engine exec vitest run --pool=threads --configLoader runner src/models/<id>
-pnpm --filter @htw/<renderer> exec vitest run --pool=threads --configLoader runner src/views/<id>
-pnpm --filter @htw/simulation-engine typecheck; pnpm --filter @htw/<renderer> typecheck; pnpm --filter @htw/web typecheck
+pnpm --filter @htw/content exec vitest run --pool=threads --configLoader runner <course>/<id>
+pnpm --filter @htw/content typecheck; pnpm --filter @htw/web typecheck
 pnpm --filter @htw/content-validator exec vitest run --pool=threads --configLoader runner
 ```
 

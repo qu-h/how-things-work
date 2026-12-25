@@ -51,7 +51,7 @@ Với NPN, dòng base bằng phần dương của (Vbe − 0,65 V) / 100 Ω. Dò
 
 ## Tích hợp vào bài
 
-Với bài tĩnh, xem [conductors](../packages/simulation-engine/src/models/conductors/index.ts). Kiểm tra tham số trước khi dựng netlist, lấy số đo từ kết quả và lưu state mới. Đặt lại bước quan sát khi reset, giữ tham số đã chọn. View đồng bộ qua `session.setParameters` và gửi thay đổi về shell qua `onParametersChange`.
+Với bài tĩnh, xem [conductors](../content/electronics/conductors/model/index.ts). Kiểm tra tham số trước khi dựng netlist, lấy số đo từ kết quả và lưu state mới. Đặt lại bước quan sát khi reset, giữ tham số đã chọn. View đồng bộ qua `session.setParameters` và gửi thay đổi về shell qua `onParametersChange`.
 
 Với bài động, model lưu điện áp từng tụ theo id và dùng cùng một dt (giây) ở mọi bước. Ví dụ với tụ c nối từ out xuống ground và dt bằng 1 µs, trong `step` gọi:
 

@@ -5,7 +5,14 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./models/*": "./src/models/*/index.ts"
+    "./core/arduino": "./src/core/arduino/index.ts",
+    "./core/circuit": "./src/core/circuit/index.ts",
+    "./core/lesson-view": "./src/core/lesson-view.ts",
+    "./core/model": "./src/core/model.ts",
+    "./core/practice": "./src/core/practice/index.ts",
+    "./core/scene": "./src/core/scene/index.ts",
+    "./core/seeded-random": "./src/core/seeded-random.ts",
+    "./core/timeline": "./src/core/timeline.ts"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",

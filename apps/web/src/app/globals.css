@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@source "../../../../content/**/*.{ts,tsx,js}";
 @source "../../../../packages/ui/src";
 @source "../../../../packages/renderer-2d/src";
 @source "../../../../packages/renderer-3d/src";

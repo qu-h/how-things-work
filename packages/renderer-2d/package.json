@@ -5,7 +5,13 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./views/*": "./src/views/*/index.tsx"
+    "./core/arduino": "./src/core/arduino/index.tsx",
+    "./core/circuit": "./src/core/circuit.tsx",
+    "./core/components": "./src/core/components.tsx",
+    "./core/curve-chart": "./src/core/curve-chart.tsx",
+    "./core/prefers-reduced-motion": "./src/core/prefers-reduced-motion.ts",
+    "./core/stage": "./src/core/stage.tsx",
+    "./core/use-simulation": "./src/core/use-simulation.ts"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",

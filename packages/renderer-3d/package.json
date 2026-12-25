@@ -5,7 +5,6 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./views/*": "./src/views/*/index.tsx",
     "./labs": "./src/labs/lab.tsx",
     "./labs/*/lessons": "./src/labs/*/lessons.ts",
     "./labs/*": "./src/labs/*/index.tsx"
